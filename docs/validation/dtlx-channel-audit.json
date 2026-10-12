@@ -1,0 +1,503 @@
+{
+  "status": "passed",
+  "sampled_conditions": 70,
+  "draws_per_condition": 20000,
+  "draws": 1400000,
+  "nonoverlap_and_leaf_support": true,
+  "exact_rational_reference": true,
+  "eta_zero_identity": true,
+  "JC_pair_difference": 0.309,
+  "JC_pair_expected": 0.31001533536747616,
+  "checks": [
+    {
+      "leaves": 1,
+      "shape": 0,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 1,
+      "shape": 0,
+      "eta": 0.05,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 1,
+      "shape": 0,
+      "eta": 0.2,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 1,
+      "shape": 0,
+      "eta": 0.5,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 1,
+      "shape": 0,
+      "eta": 1.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 2,
+      "shape": 0,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 2,
+      "shape": 0,
+      "eta": 0.05,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 2,
+      "shape": 0,
+      "eta": 0.2,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 2,
+      "shape": 0,
+      "eta": 0.5,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 2,
+      "shape": 0,
+      "eta": 1.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 3,
+      "shape": 0,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 3,
+      "shape": 0,
+      "eta": 0.05,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.002950000000000008
+    },
+    {
+      "leaves": 3,
+      "shape": 0,
+      "eta": 0.2,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.003249999999999975
+    },
+    {
+      "leaves": 3,
+      "shape": 0,
+      "eta": 0.5,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.0017500000000000016
+    },
+    {
+      "leaves": 3,
+      "shape": 0,
+      "eta": 1.0,
+      "support": 2,
+      "max_absolute_frequency_delta": 0.00545000000000001
+    },
+    {
+      "leaves": 3,
+      "shape": 1,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 3,
+      "shape": 1,
+      "eta": 0.05,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.0010499999999999954
+    },
+    {
+      "leaves": 3,
+      "shape": 1,
+      "eta": 0.2,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.0027500000000000024
+    },
+    {
+      "leaves": 3,
+      "shape": 1,
+      "eta": 0.5,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.006900000000000017
+    },
+    {
+      "leaves": 3,
+      "shape": 1,
+      "eta": 1.0,
+      "support": 2,
+      "max_absolute_frequency_delta": 0.0025000000000000022
+    },
+    {
+      "leaves": 3,
+      "shape": 2,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 3,
+      "shape": 2,
+      "eta": 0.05,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.0006500000000000394
+    },
+    {
+      "leaves": 3,
+      "shape": 2,
+      "eta": 0.2,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.0021999999999999797
+    },
+    {
+      "leaves": 3,
+      "shape": 2,
+      "eta": 0.5,
+      "support": 3,
+      "max_absolute_frequency_delta": 0.0024500000000000077
+    },
+    {
+      "leaves": 3,
+      "shape": 2,
+      "eta": 1.0,
+      "support": 2,
+      "max_absolute_frequency_delta": 0.00024999999999997247
+    },
+    {
+      "leaves": 4,
+      "shape": 0,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 4,
+      "shape": 0,
+      "eta": 0.05,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.0019999999999999983
+    },
+    {
+      "leaves": 4,
+      "shape": 0,
+      "eta": 0.2,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.005199999999999982
+    },
+    {
+      "leaves": 4,
+      "shape": 0,
+      "eta": 0.5,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.0046499999999999875
+    },
+    {
+      "leaves": 4,
+      "shape": 0,
+      "eta": 1.0,
+      "support": 2,
+      "max_absolute_frequency_delta": 0.0007000000000000339
+    },
+    {
+      "leaves": 4,
+      "shape": 7,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 4,
+      "shape": 7,
+      "eta": 0.05,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.0024000000000000687
+    },
+    {
+      "leaves": 4,
+      "shape": 7,
+      "eta": 0.2,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.003799999999999998
+    },
+    {
+      "leaves": 4,
+      "shape": 7,
+      "eta": 0.5,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.004150000000000001
+    },
+    {
+      "leaves": 4,
+      "shape": 7,
+      "eta": 1.0,
+      "support": 2,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 4,
+      "shape": 14,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 4,
+      "shape": 14,
+      "eta": 0.05,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.0015000000000000013
+    },
+    {
+      "leaves": 4,
+      "shape": 14,
+      "eta": 0.2,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.00264999999999993
+    },
+    {
+      "leaves": 4,
+      "shape": 14,
+      "eta": 0.5,
+      "support": 5,
+      "max_absolute_frequency_delta": 0.0029499999999999943
+    },
+    {
+      "leaves": 4,
+      "shape": 14,
+      "eta": 1.0,
+      "support": 4,
+      "max_absolute_frequency_delta": 0.006299999999999972
+    },
+    {
+      "leaves": 5,
+      "shape": 0,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 5,
+      "shape": 0,
+      "eta": 0.05,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.001749999999999998
+    },
+    {
+      "leaves": 5,
+      "shape": 0,
+      "eta": 0.2,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.0039000000000000007
+    },
+    {
+      "leaves": 5,
+      "shape": 0,
+      "eta": 0.5,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.004699999999999996
+    },
+    {
+      "leaves": 5,
+      "shape": 0,
+      "eta": 1.0,
+      "support": 4,
+      "max_absolute_frequency_delta": 0.005900000000000016
+    },
+    {
+      "leaves": 5,
+      "shape": 52,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 5,
+      "shape": 52,
+      "eta": 0.05,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.003974999999999951
+    },
+    {
+      "leaves": 5,
+      "shape": 52,
+      "eta": 0.2,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.0040999999999999925
+    },
+    {
+      "leaves": 5,
+      "shape": 52,
+      "eta": 0.5,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.0034499999999999947
+    },
+    {
+      "leaves": 5,
+      "shape": 52,
+      "eta": 1.0,
+      "support": 4,
+      "max_absolute_frequency_delta": 0.0031999999999999806
+    },
+    {
+      "leaves": 5,
+      "shape": 104,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 5,
+      "shape": 104,
+      "eta": 0.05,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.0009750000000000002
+    },
+    {
+      "leaves": 5,
+      "shape": 104,
+      "eta": 0.2,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.0040999999999999925
+    },
+    {
+      "leaves": 5,
+      "shape": 104,
+      "eta": 0.5,
+      "support": 11,
+      "max_absolute_frequency_delta": 0.0030999999999999917
+    },
+    {
+      "leaves": 5,
+      "shape": 104,
+      "eta": 1.0,
+      "support": 6,
+      "max_absolute_frequency_delta": 0.0021000000000000046
+    },
+    {
+      "leaves": 6,
+      "shape": 0,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 6,
+      "shape": 0,
+      "eta": 0.05,
+      "support": 21,
+      "max_absolute_frequency_delta": 0.0024624999999999994
+    },
+    {
+      "leaves": 6,
+      "shape": 0,
+      "eta": 0.2,
+      "support": 21,
+      "max_absolute_frequency_delta": 0.00984999999999997
+    },
+    {
+      "leaves": 6,
+      "shape": 0,
+      "eta": 0.5,
+      "support": 21,
+      "max_absolute_frequency_delta": 0.0023000000000000034
+    },
+    {
+      "leaves": 6,
+      "shape": 0,
+      "eta": 1.0,
+      "support": 4,
+      "max_absolute_frequency_delta": 0.0040999999999999925
+    },
+    {
+      "leaves": 6,
+      "shape": 472,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 6,
+      "shape": 472,
+      "eta": 0.05,
+      "support": 17,
+      "max_absolute_frequency_delta": 0.0032250000000000334
+    },
+    {
+      "leaves": 6,
+      "shape": 472,
+      "eta": 0.2,
+      "support": 17,
+      "max_absolute_frequency_delta": 0.005099999999999993
+    },
+    {
+      "leaves": 6,
+      "shape": 472,
+      "eta": 0.5,
+      "support": 17,
+      "max_absolute_frequency_delta": 0.002600000000000005
+    },
+    {
+      "leaves": 6,
+      "shape": 472,
+      "eta": 1.0,
+      "support": 8,
+      "max_absolute_frequency_delta": 0.0037500000000000033
+    },
+    {
+      "leaves": 6,
+      "shape": 944,
+      "eta": 0.0,
+      "support": 1,
+      "max_absolute_frequency_delta": 0.0
+    },
+    {
+      "leaves": 6,
+      "shape": 944,
+      "eta": 0.05,
+      "support": 21,
+      "max_absolute_frequency_delta": 0.0023250000000000007
+    },
+    {
+      "leaves": 6,
+      "shape": 944,
+      "eta": 0.2,
+      "support": 21,
+      "max_absolute_frequency_delta": 0.002599999999999998
+    },
+    {
+      "leaves": 6,
+      "shape": 944,
+      "eta": 0.5,
+      "support": 21,
+      "max_absolute_frequency_delta": 0.0030000000000000027
+    },
+    {
+      "leaves": 6,
+      "shape": 944,
+      "eta": 1.0,
+      "support": 8,
+      "max_absolute_frequency_delta": 0.003049999999999997
+    }
+  ]
+}

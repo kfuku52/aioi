@@ -1,0 +1,160 @@
+{
+  "100": {
+    "methods": {
+      "DTL": {
+        "inputs": 48,
+        "RF": 0.20833333333333334,
+        "perfect": 38
+      },
+      "DTLX": {
+        "inputs": 48,
+        "RF": 0.20833333333333334,
+        "perfect": 38
+      },
+      "GeneRax_DTL": {
+        "inputs": 48,
+        "RF": 0.14583333333333334,
+        "perfect": 41
+      },
+      "sequence_only": {
+        "inputs": 48,
+        "RF": 0.041666666666666664,
+        "perfect": 46
+      },
+      "exhaustive_DTL": {
+        "inputs": 48,
+        "RF": 0.20833333333333334,
+        "perfect": 38
+      },
+      "exhaustive_DTLX": {
+        "inputs": 48,
+        "RF": 0.20833333333333334,
+        "perfect": 38
+      },
+      "MSC_max_root": {
+        "inputs": 48,
+        "RF": 0.0625,
+        "perfect": 45
+      },
+      "MSC_sum_roots": {
+        "inputs": 48,
+        "RF": 0.08333333333333333,
+        "perfect": 44
+      }
+    },
+    "pairs": {
+      "DTLX-DTL": {
+        "families": 48,
+        "delta": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 48,
+        "losses": 0
+      },
+      "MSC_max_root-exhaustive_DTLX": {
+        "families": 48,
+        "delta": -0.14583333333333334,
+        "CI95": [
+          -0.25,
+          -0.0625
+        ],
+        "wins": 7,
+        "ties": 41,
+        "losses": 0
+      },
+      "MSC_sum_roots-exhaustive_DTLX": {
+        "families": 48,
+        "delta": -0.125,
+        "CI95": [
+          -0.22916666666666666,
+          -0.020833333333333332
+        ],
+        "wins": 7,
+        "ties": 40,
+        "losses": 1
+      }
+    }
+  },
+  "500": {
+    "methods": {
+      "DTL": {
+        "inputs": 48,
+        "RF": 0.041666666666666664,
+        "perfect": 46
+      },
+      "DTLX": {
+        "inputs": 48,
+        "RF": 0.041666666666666664,
+        "perfect": 46
+      },
+      "GeneRax_DTL": {
+        "inputs": 48,
+        "RF": 0.020833333333333332,
+        "perfect": 47
+      },
+      "sequence_only": {
+        "inputs": 48,
+        "RF": 0.0,
+        "perfect": 48
+      },
+      "exhaustive_DTL": {
+        "inputs": 48,
+        "RF": 0.041666666666666664,
+        "perfect": 46
+      },
+      "exhaustive_DTLX": {
+        "inputs": 48,
+        "RF": 0.041666666666666664,
+        "perfect": 46
+      },
+      "MSC_max_root": {
+        "inputs": 48,
+        "RF": 0.020833333333333332,
+        "perfect": 47
+      },
+      "MSC_sum_roots": {
+        "inputs": 48,
+        "RF": 0.020833333333333332,
+        "perfect": 47
+      }
+    },
+    "pairs": {
+      "DTLX-DTL": {
+        "families": 48,
+        "delta": 0.0,
+        "CI95": [
+          0.0,
+          0.0
+        ],
+        "wins": 0,
+        "ties": 48,
+        "losses": 0
+      },
+      "MSC_max_root-exhaustive_DTLX": {
+        "families": 48,
+        "delta": -0.020833333333333332,
+        "CI95": [
+          -0.0625,
+          0.0
+        ],
+        "wins": 1,
+        "ties": 47,
+        "losses": 0
+      },
+      "MSC_sum_roots-exhaustive_DTLX": {
+        "families": 48,
+        "delta": -0.020833333333333332,
+        "CI95": [
+          -0.0625,
+          0.0
+        ],
+        "wins": 1,
+        "ties": 47,
+        "losses": 0
+      }
+    }
+  }
+}

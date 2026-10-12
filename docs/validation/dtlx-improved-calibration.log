@@ -1,0 +1,168 @@
+{"dataset": "bootstrap-a0-b0-n100", "method": "lambda0", "status": "success", "wall_seconds": 1.064949833031278}
+{"dataset": "bootstrap-a0-b0-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.14981987496139482}
+{"dataset": "bootstrap-a0-b0-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.20615187496878207}
+{"dataset": "bootstrap-a0-b0-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.1494354999740608}
+{"dataset": "bootstrap-a0-b0-n100", "method": "DTL", "status": "success", "wall_seconds": 0.08575879200361669}
+{"dataset": "bootstrap-a0-b1-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.1510092089883983}
+{"dataset": "bootstrap-a0-b1-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.20633683301275596}
+{"dataset": "bootstrap-a0-b1-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.2014126659487374}
+{"dataset": "bootstrap-a0-b1-n100", "method": "DTL", "status": "success", "wall_seconds": 0.08539070899132639}
+{"dataset": "bootstrap-a0-b1-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.20306620898190886}
+{"dataset": "bootstrap-a0-b2-n500", "method": "lambda16", "status": "success", "wall_seconds": 0.3185382090159692}
+{"dataset": "bootstrap-a0-b2-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.31734933296684176}
+{"dataset": "bootstrap-a0-b2-n500", "method": "DTL", "status": "success", "wall_seconds": 0.14165083301486447}
+{"dataset": "bootstrap-a0-b2-n500", "method": "lambda0", "status": "success", "wall_seconds": 0.3196869579842314}
+{"dataset": "bootstrap-a0-b2-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.31887166597880423}
+{"dataset": "bootstrap-a0-b3-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.20494137500645593}
+{"dataset": "bootstrap-a0-b3-n100", "method": "DTL", "status": "success", "wall_seconds": 0.08664774999488145}
+{"dataset": "bootstrap-a0-b3-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.19888625002931803}
+{"dataset": "bootstrap-a0-b3-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.204389207996428}
+{"dataset": "bootstrap-a0-b3-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.1989833329571411}
+{"dataset": "bootstrap-a0-b4-n500", "method": "DTL", "status": "success", "wall_seconds": 0.1429648749763146}
+{"dataset": "bootstrap-a0-b4-n500", "method": "lambda0", "status": "success", "wall_seconds": 0.31547237501945347}
+{"dataset": "bootstrap-a0-b4-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.30757345899473876}
+{"dataset": "bootstrap-a0-b4-n500", "method": "lambda16", "status": "success", "wall_seconds": 0.31738520896760747}
+{"dataset": "bootstrap-a0-b4-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.3137342089903541}
+{"dataset": "bootstrap-a1-b0-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.3764593329979107}
+{"dataset": "bootstrap-a1-b0-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.46958791703218594}
+{"dataset": "bootstrap-a1-b0-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.48291712504578754}
+{"dataset": "bootstrap-a1-b0-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.42620699998224154}
+{"dataset": "bootstrap-a1-b0-n100", "method": "DTL", "status": "success", "wall_seconds": 0.1909452920081094}
+{"dataset": "bootstrap-a1-b1-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.25762129202485085}
+{"dataset": "bootstrap-a1-b1-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.3161160830059089}
+{"dataset": "bootstrap-a1-b1-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.29611295799259096}
+{"dataset": "bootstrap-a1-b1-n100", "method": "DTL", "status": "success", "wall_seconds": 0.15145487495465204}
+{"dataset": "bootstrap-a1-b1-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.259958042006474}
+{"dataset": "bootstrap-a1-b2-n500", "method": "lambda16", "status": "success", "wall_seconds": 0.7632291659829207}
+{"dataset": "bootstrap-a1-b2-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.7270107909571379}
+{"dataset": "bootstrap-a1-b2-n500", "method": "DTL", "status": "success", "wall_seconds": 0.36305962497135624}
+{"dataset": "bootstrap-a1-b2-n500", "method": "lambda0", "status": "success", "wall_seconds": 0.5962972499546595}
+{"dataset": "bootstrap-a1-b2-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.6027075829915702}
+{"dataset": "bootstrap-a1-b3-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.26182249997509643}
+{"dataset": "bootstrap-a1-b3-n100", "method": "DTL", "status": "success", "wall_seconds": 0.14010870800120756}
+{"dataset": "bootstrap-a1-b3-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.1909062079503201}
+{"dataset": "bootstrap-a1-b3-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.19501270895125344}
+{"dataset": "bootstrap-a1-b3-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.30685033299960196}
+{"dataset": "bootstrap-a1-b4-n500", "method": "DTL", "status": "success", "wall_seconds": 0.2531163329840638}
+{"dataset": "bootstrap-a1-b4-n500", "method": "lambda0", "status": "success", "wall_seconds": 0.4847199579817243}
+{"dataset": "bootstrap-a1-b4-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.4817555000190623}
+{"dataset": "bootstrap-a1-b4-n500", "method": "lambda16", "status": "success", "wall_seconds": 0.6042687500012107}
+{"dataset": "bootstrap-a1-b4-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.6463339580222964}
+{"dataset": "bootstrap-a2-b0-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.482932000013534}
+{"dataset": "bootstrap-a2-b0-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.42696087498916313}
+{"dataset": "bootstrap-a2-b0-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.4978923330199905}
+{"dataset": "bootstrap-a2-b0-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.4956217500148341}
+{"dataset": "bootstrap-a2-b0-n100", "method": "DTL", "status": "success", "wall_seconds": 0.1968209999613464}
+{"dataset": "bootstrap-a2-b1-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.44711845903657377}
+{"dataset": "bootstrap-a2-b1-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.48567087500123307}
+{"dataset": "bootstrap-a2-b1-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.49060070904670283}
+{"dataset": "bootstrap-a2-b1-n100", "method": "DTL", "status": "success", "wall_seconds": 0.19320116698509082}
+{"dataset": "bootstrap-a2-b1-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.4919576660031453}
+{"dataset": "bootstrap-a2-b2-n500", "method": "lambda16", "status": "success", "wall_seconds": 1.1028317920281552}
+{"dataset": "bootstrap-a2-b2-n500", "method": "lambda64", "status": "success", "wall_seconds": 1.0734243330080062}
+{"dataset": "bootstrap-a2-b2-n500", "method": "DTL", "status": "success", "wall_seconds": 0.37177949998294935}
+{"dataset": "bootstrap-a2-b2-n500", "method": "lambda0", "status": "success", "wall_seconds": 1.0515809579519555}
+{"dataset": "bootstrap-a2-b2-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.9147622919990681}
+{"dataset": "bootstrap-a2-b3-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.4346435419865884}
+{"dataset": "bootstrap-a2-b3-n100", "method": "DTL", "status": "success", "wall_seconds": 0.14857633400242776}
+{"dataset": "bootstrap-a2-b3-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.4350025840103626}
+{"dataset": "bootstrap-a2-b3-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.4322229999816045}
+{"dataset": "bootstrap-a2-b3-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.4307264999952167}
+{"dataset": "bootstrap-a2-b4-n500", "method": "DTL", "status": "success", "wall_seconds": 0.3698347079916857}
+{"dataset": "bootstrap-a2-b4-n500", "method": "lambda0", "status": "success", "wall_seconds": 1.0455666669877246}
+{"dataset": "bootstrap-a2-b4-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.8799613750306889}
+{"dataset": "bootstrap-a2-b4-n500", "method": "lambda16", "status": "success", "wall_seconds": 1.0429134580190293}
+{"dataset": "bootstrap-a2-b4-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.9963894999818876}
+{"dataset": "bootstrap-a3-b0-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.20658533298410475}
+{"dataset": "bootstrap-a3-b0-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.19199320796178654}
+{"dataset": "bootstrap-a3-b0-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.19524508295580745}
+{"dataset": "bootstrap-a3-b0-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.2011668750201352}
+{"dataset": "bootstrap-a3-b0-n100", "method": "DTL", "status": "success", "wall_seconds": 0.08606837497791275}
+{"dataset": "bootstrap-a3-b1-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.19797816703794524}
+{"dataset": "bootstrap-a3-b1-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.1980311669758521}
+{"dataset": "bootstrap-a3-b1-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.2038507079705596}
+{"dataset": "bootstrap-a3-b1-n100", "method": "DTL", "status": "success", "wall_seconds": 0.07982558303046972}
+{"dataset": "bootstrap-a3-b1-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.18791354197310284}
+{"dataset": "bootstrap-a3-b2-n500", "method": "lambda16", "status": "success", "wall_seconds": 0.31764016702072695}
+{"dataset": "bootstrap-a3-b2-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.3188534580403939}
+{"dataset": "bootstrap-a3-b2-n500", "method": "DTL", "status": "success", "wall_seconds": 0.14355020801303908}
+{"dataset": "bootstrap-a3-b2-n500", "method": "lambda0", "status": "success", "wall_seconds": 0.3204259159974754}
+{"dataset": "bootstrap-a3-b2-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.32005733298137784}
+{"dataset": "bootstrap-a3-b3-n100", "method": "lambda64", "status": "success", "wall_seconds": 0.20115237502614036}
+{"dataset": "bootstrap-a3-b3-n100", "method": "DTL", "status": "success", "wall_seconds": 0.08124749996932223}
+{"dataset": "bootstrap-a3-b3-n100", "method": "lambda0", "status": "success", "wall_seconds": 0.20142237498657778}
+{"dataset": "bootstrap-a3-b3-n100", "method": "lambda4", "status": "success", "wall_seconds": 0.1891097910120152}
+{"dataset": "bootstrap-a3-b3-n100", "method": "lambda16", "status": "success", "wall_seconds": 0.19948312500491738}
+{"dataset": "bootstrap-a3-b4-n500", "method": "DTL", "status": "success", "wall_seconds": 0.1414627080084756}
+{"dataset": "bootstrap-a3-b4-n500", "method": "lambda0", "status": "success", "wall_seconds": 0.30074129201238975}
+{"dataset": "bootstrap-a3-b4-n500", "method": "lambda4", "status": "success", "wall_seconds": 0.3146367910085246}
+{"dataset": "bootstrap-a3-b4-n500", "method": "lambda16", "status": "success", "wall_seconds": 0.31624887499492615}
+{"dataset": "bootstrap-a3-b4-n500", "method": "lambda64", "status": "success", "wall_seconds": 0.3203954999917187}
+{
+  "policy": {
+    "seed": 20261077,
+    "bootstrap": "JC sequences conditional on four fitted eta-zero DTL trees",
+    "anchors": [
+      "x1-00-s8-eta0-n500-NJ",
+      "x1-01-s8-eta0-n500-NJ",
+      "x1-02-s8-eta0-n500-NJ",
+      "msc-N0.05-00-etaNone-n500-NJ"
+    ],
+    "draws_per_anchor": 5,
+    "sites": [
+      100,
+      100,
+      500,
+      100,
+      500
+    ],
+    "candidates": [
+      0,
+      4,
+      16,
+      64
+    ],
+    "target_positive_eta_fraction": 0.05,
+    "eta_threshold": 0.0001,
+    "criterion": "smallest predeclared lambda with <=1/20 positive eta results and all runs successful",
+    "no_holdout_use": true,
+    "limitation": "conditional-on-tree calibration, four anchor families; no unconditional or universal false-positive guarantee"
+  },
+  "summaries": [
+    {
+      "penalty": 0,
+      "successful": 20,
+      "draws": 20,
+      "positive_eta": 5,
+      "mean_RF": 0.0,
+      "qualifies": false
+    },
+    {
+      "penalty": 4,
+      "successful": 20,
+      "draws": 20,
+      "positive_eta": 3,
+      "mean_RF": 0.02,
+      "qualifies": false
+    },
+    {
+      "penalty": 16,
+      "successful": 20,
+      "draws": 20,
+      "positive_eta": 3,
+      "mean_RF": 0.02,
+      "qualifies": false
+    },
+    {
+      "penalty": 64,
+      "successful": 20,
+      "draws": 20,
+      "positive_eta": 0,
+      "mean_RF": 0.02,
+      "qualifies": true
+    }
+  ],
+  "selected_penalty": 64,
+  "accuracy_used_for_selection": false,
+  "interpretation": "explicit experimental regularization calibrated on conditional null draws"
+}

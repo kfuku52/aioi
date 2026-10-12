@@ -1,0 +1,235 @@
+{
+  "all_primary_runs": 576,
+  "sequence_ablation_runs": 192,
+  "sequence_ablation_posthoc": true,
+  "all_primary_inputs_retained": true,
+  "no_known_MSC_speed_or_GeneRax_superiority_claim": true,
+  "mechanism_study": {
+    "100": {
+      "all_starts": {
+        "DTL": {
+          "inputs": 96,
+          "mean_RF": 0.20833333333333334
+        },
+        "DTLX": {
+          "inputs": 96,
+          "mean_RF": 0.20833333333333334
+        },
+        "GeneRax_DTL": {
+          "inputs": 96,
+          "mean_RF": 0.20833333333333334
+        },
+        "sequence_only": {
+          "inputs": 96,
+          "mean_RF": 0.052083333333333336
+        }
+      },
+      "by_start": {
+        "NJ": {
+          "DTL": 0.20833333333333334,
+          "DTLX": 0.20833333333333334,
+          "GeneRax_DTL": 0.14583333333333334,
+          "sequence_only": 0.041666666666666664
+        },
+        "random": {
+          "DTL": 0.20833333333333334,
+          "DTLX": 0.20833333333333334,
+          "GeneRax_DTL": 0.2708333333333333,
+          "sequence_only": 0.0625
+        }
+      },
+      "paired_family_bootstrap": {
+        "DTLX-DTL": {
+          "independent_families": 48,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ]
+        },
+        "DTL-sequence_only": {
+          "independent_families": 48,
+          "delta": 0.15625,
+          "CI95": [
+            0.03125,
+            0.2916666666666667
+          ]
+        },
+        "DTLX-sequence_only": {
+          "independent_families": 48,
+          "delta": 0.15625,
+          "CI95": [
+            0.03125,
+            0.2916666666666667
+          ]
+        },
+        "GeneRax_DTL-DTL": {
+          "independent_families": 48,
+          "delta": 0.0,
+          "CI95": [
+            -0.07291666666666667,
+            0.07291666666666667
+          ]
+        }
+      },
+      "known_MSC_diagnostics": {
+        "MSC_max_root": {
+          "inputs": 48,
+          "mean_RF": 0.0625
+        },
+        "MSC_sum_roots": {
+          "inputs": 48,
+          "mean_RF": 0.08333333333333333
+        }
+      }
+    },
+    "500": {
+      "all_starts": {
+        "DTL": {
+          "inputs": 96,
+          "mean_RF": 0.041666666666666664
+        },
+        "DTLX": {
+          "inputs": 96,
+          "mean_RF": 0.041666666666666664
+        },
+        "GeneRax_DTL": {
+          "inputs": 96,
+          "mean_RF": 0.08333333333333333
+        },
+        "sequence_only": {
+          "inputs": 96,
+          "mean_RF": 0.0
+        }
+      },
+      "by_start": {
+        "NJ": {
+          "DTL": 0.041666666666666664,
+          "DTLX": 0.041666666666666664,
+          "GeneRax_DTL": 0.020833333333333332,
+          "sequence_only": 0.0
+        },
+        "random": {
+          "DTL": 0.041666666666666664,
+          "DTLX": 0.041666666666666664,
+          "GeneRax_DTL": 0.14583333333333334,
+          "sequence_only": 0.0
+        }
+      },
+      "paired_family_bootstrap": {
+        "DTLX-DTL": {
+          "independent_families": 48,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ]
+        },
+        "DTL-sequence_only": {
+          "independent_families": 48,
+          "delta": 0.041666666666666664,
+          "CI95": [
+            0.0,
+            0.10416666666666667
+          ]
+        },
+        "DTLX-sequence_only": {
+          "independent_families": 48,
+          "delta": 0.041666666666666664,
+          "CI95": [
+            0.0,
+            0.10416666666666667
+          ]
+        },
+        "GeneRax_DTL-DTL": {
+          "independent_families": 48,
+          "delta": 0.041666666666666664,
+          "CI95": [
+            0.0,
+            0.09375
+          ]
+        }
+      },
+      "known_MSC_diagnostics": {
+        "MSC_max_root": {
+          "inputs": 48,
+          "mean_RF": 0.020833333333333332
+        },
+        "MSC_sum_roots": {
+          "inputs": 48,
+          "mean_RF": 0.020833333333333332
+        }
+      }
+    }
+  },
+  "process_calibration": {
+    "100": {
+      "0": {
+        "independent_H": 60,
+        "supported_X": 4,
+        "positive_eta": 7,
+        "realized_X_families": 0,
+        "mean_DTL_RF": 0.03111111111111111,
+        "mean_X_RF": 0.03111111111111111,
+        "support_fraction": 0.06666666666666667,
+        "binomial_descriptive_CI95": [
+          0.0184617775758815,
+          0.1619867551977289
+        ],
+        "CI_limitation": "Conditional shared calibration thresholds can correlate decisions; interval does not integrate calibration uncertainty."
+      },
+      "0.5": {
+        "independent_H": 60,
+        "supported_X": 7,
+        "positive_eta": 10,
+        "realized_X_families": 39,
+        "mean_DTL_RF": 0.06722222222222222,
+        "mean_X_RF": 0.050555555555555555,
+        "support_fraction": 0.11666666666666667,
+        "binomial_descriptive_CI95": [
+          0.04821484187134192,
+          0.22571615314564827
+        ],
+        "CI_limitation": "Conditional shared calibration thresholds can correlate decisions; interval does not integrate calibration uncertainty.",
+        "support_among_realized_X_posthoc": {
+          "families": 39,
+          "supported": 6
+        }
+      }
+    },
+    "500": {
+      "0": {
+        "independent_H": 60,
+        "supported_X": 6,
+        "positive_eta": 9,
+        "realized_X_families": 0,
+        "mean_DTL_RF": 0.0,
+        "mean_X_RF": 0.0,
+        "support_fraction": 0.1,
+        "binomial_descriptive_CI95": [
+          0.037591269108566035,
+          0.20505773670806393
+        ],
+        "CI_limitation": "Conditional shared calibration thresholds can correlate decisions; interval does not integrate calibration uncertainty."
+      },
+      "0.5": {
+        "independent_H": 60,
+        "supported_X": 11,
+        "positive_eta": 14,
+        "realized_X_families": 39,
+        "mean_DTL_RF": 0.004166666666666667,
+        "mean_X_RF": 0.0,
+        "support_fraction": 0.18333333333333332,
+        "binomial_descriptive_CI95": [
+          0.09523582291656381,
+          0.3043960547407762
+        ],
+        "CI_limitation": "Conditional shared calibration thresholds can correlate decisions; interval does not integrate calibration uncertainty.",
+        "support_among_realized_X_posthoc": {
+          "families": 39,
+          "supported": 10
+        }
+      }
+    }
+  }
+}

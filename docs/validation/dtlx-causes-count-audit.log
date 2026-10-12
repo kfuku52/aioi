@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "single_species_analytic_maximum_delta": 1.1102230246251565e-16,
+  "deterministic_species_count_distribution": true,
+  "independent_forward_draws": 50000,
+  "event_cap_rejections": 0,
+  "generating_count_range_probability": 0.0976483188493445,
+  "observed_range_frequency": 0.09368,
+  "mean_count": 2.191767989196727,
+  "scope": "rho1 uniform origin finite branching, counts up to22. Range conditional score is diagnostic only; not native product objective."
+}

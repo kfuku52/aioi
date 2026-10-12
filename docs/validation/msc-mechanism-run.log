@@ -1,0 +1,576 @@
+{"dataset": "msc4-000-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02576404099818319}
+{"dataset": "msc4-000-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.047481333022005856}
+{"dataset": "msc4-000-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13110045797657222}
+{"dataset": "msc4-000-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.047922917059622705}
+{"dataset": "msc4-000-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07884054200258106}
+{"dataset": "msc4-000-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.023865125025622547}
+{"dataset": "msc4-000-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07948950002901256}
+{"dataset": "msc4-000-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02467991702724248}
+{"dataset": "msc4-000-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.048316666041500866}
+{"dataset": "msc4-000-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.024521916988305748}
+{"dataset": "msc4-000-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04848150000907481}
+{"dataset": "msc4-000-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07840945804491639}
+{"dataset": "msc4-001-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08100679097697139}
+{"dataset": "msc4-001-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08149424998555332}
+{"dataset": "msc4-001-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02464933297596872}
+{"dataset": "msc4-001-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08301495795603842}
+{"dataset": "msc4-001-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.04559654102195054}
+{"dataset": "msc4-001-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0846648330334574}
+{"dataset": "msc4-001-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.03584987507201731}
+{"dataset": "msc4-001-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0832642080495134}
+{"dataset": "msc4-001-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08316608297172934}
+{"dataset": "msc4-001-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0871704580495134}
+{"dataset": "msc4-001-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.09081970900297165}
+{"dataset": "msc4-001-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04519541596528143}
+{"dataset": "msc4-002-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0844585420563817}
+{"dataset": "msc4-002-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025182166951708496}
+{"dataset": "msc4-002-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04612720897421241}
+{"dataset": "msc4-002-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.024651833926327527}
+{"dataset": "msc4-002-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.042625959031283855}
+{"dataset": "msc4-002-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07779675000347197}
+{"dataset": "msc4-002-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04838041600305587}
+{"dataset": "msc4-002-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08665187505539507}
+{"dataset": "msc4-002-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.022974667022936046}
+{"dataset": "msc4-002-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08719737490173429}
+{"dataset": "msc4-002-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04515487502794713}
+{"dataset": "msc4-002-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08081262500490993}
+{"dataset": "msc4-003-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02433012507390231}
+{"dataset": "msc4-003-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04812633397523314}
+{"dataset": "msc4-003-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08100987505167723}
+{"dataset": "msc4-003-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04914424999151379}
+{"dataset": "msc4-003-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13051450008060783}
+{"dataset": "msc4-003-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02491441706661135}
+{"dataset": "msc4-003-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07077779097016901}
+{"dataset": "msc4-003-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04733620793558657}
+{"dataset": "msc4-003-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0780254160054028}
+{"dataset": "msc4-003-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.0451227918965742}
+{"dataset": "msc4-003-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08517229103017598}
+{"dataset": "msc4-003-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.084913625032641}
+{"dataset": "msc4-004-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07806158403400332}
+{"dataset": "msc4-004-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08004274999257177}
+{"dataset": "msc4-004-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02508562500588596}
+{"dataset": "msc4-004-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08051150001119822}
+{"dataset": "msc4-004-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.03736641595605761}
+{"dataset": "msc4-004-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08327141602057964}
+{"dataset": "msc4-004-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04868491692468524}
+{"dataset": "msc4-004-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0905198329128325}
+{"dataset": "msc4-004-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07467841694597155}
+{"dataset": "msc4-004-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08578333398327231}
+{"dataset": "msc4-004-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08559929195325822}
+{"dataset": "msc4-004-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04888687503989786}
+{"dataset": "msc4-005-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0830226669786498}
+{"dataset": "msc4-005-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.045966167002916336}
+{"dataset": "msc4-005-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08467579109128565}
+{"dataset": "msc4-005-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02401637495495379}
+{"dataset": "msc4-005-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.043582416023127735}
+{"dataset": "msc4-005-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08534104202408344}
+{"dataset": "msc4-005-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08451887499541044}
+{"dataset": "msc4-005-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08464070898480713}
+{"dataset": "msc4-005-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.048164541949518025}
+{"dataset": "msc4-005-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08441216591745615}
+{"dataset": "msc4-005-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.048894083010964096}
+{"dataset": "msc4-005-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09154933306854218}
+{"dataset": "msc4-006-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04521933302748948}
+{"dataset": "msc4-006-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08716212504077703}
+{"dataset": "msc4-006-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0775077500147745}
+{"dataset": "msc4-006-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04921658302191645}
+{"dataset": "msc4-006-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07655374996829778}
+{"dataset": "msc4-006-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.040250750025734305}
+{"dataset": "msc4-006-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08539799996651709}
+{"dataset": "msc4-006-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.046046749921515584}
+{"dataset": "msc4-006-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08350595901720226}
+{"dataset": "msc4-006-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04772266699001193}
+{"dataset": "msc4-006-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07357662497088313}
+{"dataset": "msc4-006-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07982658303808421}
+{"dataset": "msc4-007-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0822635421063751}
+{"dataset": "msc4-007-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08522716606967151}
+{"dataset": "msc4-007-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02430683304555714}
+{"dataset": "msc4-007-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08446458296384662}
+{"dataset": "msc4-007-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.021320875035598874}
+{"dataset": "msc4-007-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04613729193806648}
+{"dataset": "msc4-007-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02497641695663333}
+{"dataset": "msc4-007-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08016341703478247}
+{"dataset": "msc4-007-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07611487503163517}
+{"dataset": "msc4-007-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07853879092726856}
+{"dataset": "msc4-007-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07447474997024983}
+{"dataset": "msc4-007-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.0438393329968676}
+{"dataset": "msc4-008-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07626895804423839}
+{"dataset": "msc4-008-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025388875044882298}
+{"dataset": "msc4-008-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.047904583043418825}
+{"dataset": "msc4-008-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02495154202915728}
+{"dataset": "msc4-008-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04638758301734924}
+{"dataset": "msc4-008-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07260929199401289}
+{"dataset": "msc4-008-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.046677791979163885}
+{"dataset": "msc4-008-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0793866669991985}
+{"dataset": "msc4-008-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.0234239170094952}
+{"dataset": "msc4-008-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07719750003889203}
+{"dataset": "msc4-008-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.02407991699874401}
+{"dataset": "msc4-008-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04138908302411437}
+{"dataset": "msc4-009-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025176167022436857}
+{"dataset": "msc4-009-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.048275416949763894}
+{"dataset": "msc4-009-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08752062497660518}
+{"dataset": "msc4-009-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.049183082999661565}
+{"dataset": "msc4-009-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07533687504474074}
+{"dataset": "msc4-009-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02369829104281962}
+{"dataset": "msc4-009-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08471316611394286}
+{"dataset": "msc4-009-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04746500006876886}
+{"dataset": "msc4-009-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0464809590484947}
+{"dataset": "msc4-009-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.02512595895677805}
+{"dataset": "msc4-009-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.047340249991975725}
+{"dataset": "msc4-009-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08207504206802696}
+{"dataset": "msc4-010-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08198774990160018}
+{"dataset": "msc4-010-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08597308397293091}
+{"dataset": "msc4-010-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025636125006712973}
+{"dataset": "msc4-010-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08202820795122534}
+{"dataset": "msc4-010-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02209770807530731}
+{"dataset": "msc4-010-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.049245917005464435}
+{"dataset": "msc4-010-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02328795799985528}
+{"dataset": "msc4-010-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08224937506020069}
+{"dataset": "msc4-010-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08771200000774115}
+{"dataset": "msc4-010-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08660166605841368}
+{"dataset": "msc4-010-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07193437498062849}
+{"dataset": "msc4-010-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04232045798562467}
+{"dataset": "msc4-011-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08078283397480845}
+{"dataset": "msc4-011-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024320875061675906}
+{"dataset": "msc4-011-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0461945419665426}
+{"dataset": "msc4-011-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.024641709052957594}
+{"dataset": "msc4-011-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04851995804347098}
+{"dataset": "msc4-011-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08066995802801102}
+{"dataset": "msc4-011-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08050966693554074}
+{"dataset": "msc4-011-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08836416702251881}
+{"dataset": "msc4-011-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024853333015926182}
+{"dataset": "msc4-011-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08604029193520546}
+{"dataset": "msc4-011-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.02464662492275238}
+{"dataset": "msc4-011-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08886341692414135}
+{"dataset": "msc4-012-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025170458015054464}
+{"dataset": "msc4-012-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04902787506580353}
+{"dataset": "msc4-012-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08787645900156349}
+{"dataset": "msc4-012-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.049464166979305446}
+{"dataset": "msc4-012-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07857574999798089}
+{"dataset": "msc4-012-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.024427375057712197}
+{"dataset": "msc4-012-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08093795797321945}
+{"dataset": "msc4-012-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04920466593466699}
+{"dataset": "msc4-012-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0482500409707427}
+{"dataset": "msc4-012-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04208745795767754}
+{"dataset": "msc4-012-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08239212492480874}
+{"dataset": "msc4-012-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13888891704846174}
+{"dataset": "msc4-013-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0869984159944579}
+{"dataset": "msc4-013-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08052225003484637}
+{"dataset": "msc4-013-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024125666939653456}
+{"dataset": "msc4-013-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08472466701641679}
+{"dataset": "msc4-013-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.0243669580668211}
+{"dataset": "msc4-013-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07835220801644027}
+{"dataset": "msc4-013-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02468950010370463}
+{"dataset": "msc4-013-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.047881375066936016}
+{"dataset": "msc4-013-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08134658297058195}
+{"dataset": "msc4-013-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04840329196304083}
+{"dataset": "msc4-013-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0778033749666065}
+{"dataset": "msc4-013-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.02566458296496421}
+{"dataset": "msc4-014-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08280162501614541}
+{"dataset": "msc4-014-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024491499993018806}
+{"dataset": "msc4-014-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04462958301883191}
+{"dataset": "msc4-014-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.022614957997575402}
+{"dataset": "msc4-014-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.048485292005352676}
+{"dataset": "msc4-014-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07517008297145367}
+{"dataset": "msc4-014-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04365783301182091}
+{"dataset": "msc4-014-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07902191602624953}
+{"dataset": "msc4-014-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02515316696371883}
+{"dataset": "msc4-014-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.09039829100947827}
+{"dataset": "msc4-014-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.02514837507624179}
+{"dataset": "msc4-014-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04816566698718816}
+{"dataset": "msc4-015-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024151250021532178}
+{"dataset": "msc4-015-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08741737506352365}
+{"dataset": "msc4-015-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07323274994269013}
+{"dataset": "msc4-015-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08297962497454137}
+{"dataset": "msc4-015-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07726945797912776}
+{"dataset": "msc4-015-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.0252064170781523}
+{"dataset": "msc4-015-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08306395797990263}
+{"dataset": "msc4-015-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.049146207980811596}
+{"dataset": "msc4-015-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07954150007572025}
+{"dataset": "msc4-015-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04455004201736301}
+{"dataset": "msc4-015-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08817908307537436}
+{"dataset": "msc4-015-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0827930000377819}
+{"dataset": "msc4-016-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04724262503441423}
+{"dataset": "msc4-016-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07681104191578925}
+{"dataset": "msc4-016-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.023451916058547795}
+{"dataset": "msc4-016-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08054287498816848}
+{"dataset": "msc4-016-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.040911125019192696}
+{"dataset": "msc4-016-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08881966699846089}
+{"dataset": "msc4-016-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.0493322080001235}
+{"dataset": "msc4-016-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08555266703478992}
+{"dataset": "msc4-016-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07509920804295689}
+{"dataset": "msc4-016-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08670954196713865}
+{"dataset": "msc4-016-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08870191604364663}
+{"dataset": "msc4-016-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04921537498012185}
+{"dataset": "msc4-017-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08698008302599192}
+{"dataset": "msc4-017-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025155792012810707}
+{"dataset": "msc4-017-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0900911670178175}
+{"dataset": "msc4-017-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.04716170800384134}
+{"dataset": "msc4-017-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08671045792289078}
+{"dataset": "msc4-017-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08627874997910112}
+{"dataset": "msc4-017-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08467866701539606}
+{"dataset": "msc4-017-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08869970799423754}
+{"dataset": "msc4-017-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.0438545000506565}
+{"dataset": "msc4-017-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08104808290954679}
+{"dataset": "msc4-017-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.03833604196552187}
+{"dataset": "msc4-017-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0908802499761805}
+{"dataset": "msc4-018-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.047030540998093784}
+{"dataset": "msc4-018-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08090129098854959}
+{"dataset": "msc4-018-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07734037504997104}
+{"dataset": "msc4-018-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04676558298524469}
+{"dataset": "msc4-018-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07796212495304644}
+{"dataset": "msc4-018-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.022471249918453395}
+{"dataset": "msc4-018-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07924245798494667}
+{"dataset": "msc4-018-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04866974998731166}
+{"dataset": "msc4-018-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0905338330194354}
+{"dataset": "msc4-018-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.047715417109429836}
+{"dataset": "msc4-018-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08386991708539426}
+{"dataset": "msc4-018-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08428091695532203}
+{"dataset": "msc4-019-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.14746145904064178}
+{"dataset": "msc4-019-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0769669160945341}
+{"dataset": "msc4-019-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04888016602490097}
+{"dataset": "msc4-019-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07445541594643146}
+{"dataset": "msc4-019-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.03974745899904519}
+{"dataset": "msc4-019-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07942712493240833}
+{"dataset": "msc4-019-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04642529203556478}
+{"dataset": "msc4-019-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08557108405511826}
+{"dataset": "msc4-019-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08472966693807393}
+{"dataset": "msc4-019-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0907418749993667}
+{"dataset": "msc4-019-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08077729097567499}
+{"dataset": "msc4-019-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.0468627909431234}
+{"dataset": "msc4-020-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13847129105124623}
+{"dataset": "msc4-020-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025034458958543837}
+{"dataset": "msc4-020-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08327220799401402}
+{"dataset": "msc4-020-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.04484054201748222}
+{"dataset": "msc4-020-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08565916691441089}
+{"dataset": "msc4-020-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08446499996352941}
+{"dataset": "msc4-020-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0914854999864474}
+{"dataset": "msc4-020-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08781749999616295}
+{"dataset": "msc4-020-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04944354190956801}
+{"dataset": "msc4-020-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08226762502454221}
+{"dataset": "msc4-020-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04682687507010996}
+{"dataset": "msc4-020-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08362908300478011}
+{"dataset": "msc4-021-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024345957906916738}
+{"dataset": "msc4-021-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04861699999310076}
+{"dataset": "msc4-021-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07865066698286682}
+{"dataset": "msc4-021-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07236441702116281}
+{"dataset": "msc4-021-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13802004198078066}
+{"dataset": "msc4-021-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.04626454191748053}
+{"dataset": "msc4-021-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08107387507334352}
+{"dataset": "msc4-021-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.049249749979935586}
+{"dataset": "msc4-021-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08440879103727639}
+{"dataset": "msc4-021-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.049152208026498556}
+{"dataset": "msc4-021-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0862699169665575}
+{"dataset": "msc4-021-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07881695893593132}
+{"dataset": "msc4-022-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.045381708070635796}
+{"dataset": "msc4-022-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07814079197123647}
+{"dataset": "msc4-022-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025115541997365654}
+{"dataset": "msc4-022-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0766651249723509}
+{"dataset": "msc4-022-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02303658297751099}
+{"dataset": "msc4-022-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04750870796851814}
+{"dataset": "msc4-022-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024035582900978625}
+{"dataset": "msc4-022-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08946341590490192}
+{"dataset": "msc4-022-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07814395800232887}
+{"dataset": "msc4-022-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09114837506785989}
+{"dataset": "msc4-022-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07518225000239909}
+{"dataset": "msc4-022-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04891183297149837}
+{"dataset": "msc4-023-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08060283295344561}
+{"dataset": "msc4-023-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024847834021784365}
+{"dataset": "msc4-023-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0491092090960592}
+{"dataset": "msc4-023-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.0254130830289796}
+{"dataset": "msc4-023-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.04961812507826835}
+{"dataset": "msc4-023-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07994570804294199}
+{"dataset": "msc4-023-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08617737505119294}
+{"dataset": "msc4-023-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0766350420890376}
+{"dataset": "msc4-023-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02442908298689872}
+{"dataset": "msc4-023-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.086769292014651}
+{"dataset": "msc4-023-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.024965290911495686}
+{"dataset": "msc4-023-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08920870802830905}
+{"dataset": "msc4-024-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02466391702182591}
+{"dataset": "msc4-024-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0839509159559384}
+{"dataset": "msc4-024-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0779651659540832}
+{"dataset": "msc4-024-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09155595803167671}
+{"dataset": "msc4-024-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08044716599397361}
+{"dataset": "msc4-024-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02350912499241531}
+{"dataset": "msc4-024-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08175220899283886}
+{"dataset": "msc4-024-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04886812495533377}
+{"dataset": "msc4-024-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.09013145894277841}
+{"dataset": "msc4-024-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04858104104641825}
+{"dataset": "msc4-024-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08302975003607571}
+{"dataset": "msc4-024-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.1286422919947654}
+{"dataset": "msc4-025-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08184937504120171}
+{"dataset": "msc4-025-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07036808296106756}
+{"dataset": "msc4-025-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04795195790939033}
+{"dataset": "msc4-025-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08156737498939037}
+{"dataset": "msc4-025-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.04364041693042964}
+{"dataset": "msc4-025-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07927179196849465}
+{"dataset": "msc4-025-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04241316707339138}
+{"dataset": "msc4-025-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0451781660085544}
+{"dataset": "msc4-025-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07447566592600197}
+{"dataset": "msc4-025-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08957887510769069}
+{"dataset": "msc4-025-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07787679205648601}
+{"dataset": "msc4-025-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04835137503687292}
+{"dataset": "msc4-026-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08071083400864154}
+{"dataset": "msc4-026-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024985000025480986}
+{"dataset": "msc4-026-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08689391706138849}
+{"dataset": "msc4-026-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02475004200823605}
+{"dataset": "msc4-026-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.045425791991874576}
+{"dataset": "msc4-026-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07626441703177989}
+{"dataset": "msc4-026-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08924179198220372}
+{"dataset": "msc4-026-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07591762498486787}
+{"dataset": "msc4-026-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02576724998652935}
+{"dataset": "msc4-026-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08167966594919562}
+{"dataset": "msc4-026-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.0464477080386132}
+{"dataset": "msc4-026-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08832083293236792}
+{"dataset": "msc4-027-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025518540991470218}
+{"dataset": "msc4-027-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08394141693133861}
+{"dataset": "msc4-027-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07991679105907679}
+{"dataset": "msc4-027-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0486594169633463}
+{"dataset": "msc4-027-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08824383397586644}
+{"dataset": "msc4-027-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.022763459011912346}
+{"dataset": "msc4-027-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.127507625031285}
+{"dataset": "msc4-027-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.036996208014898}
+{"dataset": "msc4-027-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08219375007320195}
+{"dataset": "msc4-027-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04714345803949982}
+{"dataset": "msc4-027-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09019941696897149}
+{"dataset": "msc4-027-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13041341700591147}
+{"dataset": "msc4-028-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08687150001060218}
+{"dataset": "msc4-028-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08566179103218019}
+{"dataset": "msc4-028-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02168579096905887}
+{"dataset": "msc4-028-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08428129204548895}
+{"dataset": "msc4-028-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02511525002773851}
+{"dataset": "msc4-028-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07810812501702458}
+{"dataset": "msc4-028-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025108500034548342}
+{"dataset": "msc4-028-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0784687080886215}
+{"dataset": "msc4-028-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08086300001014024}
+{"dataset": "msc4-028-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0789910409366712}
+{"dataset": "msc4-028-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08012112509459257}
+{"dataset": "msc4-028-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04915079101920128}
+{"dataset": "msc4-029-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08130491699557751}
+{"dataset": "msc4-029-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02535229199565947}
+{"dataset": "msc4-029-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07506179192569107}
+{"dataset": "msc4-029-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02150745806284249}
+{"dataset": "msc4-029-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07161737501155585}
+{"dataset": "msc4-029-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.12245991604868323}
+{"dataset": "msc4-029-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.09212079097051173}
+{"dataset": "msc4-029-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07689320796635002}
+{"dataset": "msc4-029-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.045559999998658895}
+{"dataset": "msc4-029-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08933762507513165}
+{"dataset": "msc4-029-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04754408402368426}
+{"dataset": "msc4-029-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08752391708549112}
+{"dataset": "msc4-030-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025455459021031857}
+{"dataset": "msc4-030-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04864375002216548}
+{"dataset": "msc4-030-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08078283292707056}
+{"dataset": "msc4-030-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08490270900074393}
+{"dataset": "msc4-030-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.1368845000397414}
+{"dataset": "msc4-030-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.025707207969389856}
+{"dataset": "msc4-030-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.12288995808921754}
+{"dataset": "msc4-030-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.03941220906563103}
+{"dataset": "msc4-030-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07427233294583857}
+{"dataset": "msc4-030-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.046226375037804246}
+{"dataset": "msc4-030-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08967850008048117}
+{"dataset": "msc4-030-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08736229198984802}
+{"dataset": "msc4-031-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08405916695483029}
+{"dataset": "msc4-031-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08233641600236297}
+{"dataset": "msc4-031-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.022179958992637694}
+{"dataset": "msc4-031-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07986424991395324}
+{"dataset": "msc4-031-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.025534957996569574}
+{"dataset": "msc4-031-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08758766704704612}
+{"dataset": "msc4-031-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04443541599903256}
+{"dataset": "msc4-031-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08077045809477568}
+{"dataset": "msc4-031-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08538895903620869}
+{"dataset": "msc4-031-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08308849995955825}
+{"dataset": "msc4-031-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08931800001300871}
+{"dataset": "msc4-031-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04914062505122274}
+{"dataset": "msc4-032-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07554699992761016}
+{"dataset": "msc4-032-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.041217375081032515}
+{"dataset": "msc4-032-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07484270900022238}
+{"dataset": "msc4-032-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.047962874989025295}
+{"dataset": "msc4-032-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09073429193813354}
+{"dataset": "msc4-032-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07760845799930394}
+{"dataset": "msc4-032-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08395908295642585}
+{"dataset": "msc4-032-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07924754195846617}
+{"dataset": "msc4-032-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.047495583072304726}
+{"dataset": "msc4-032-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07723387505393475}
+{"dataset": "msc4-032-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04904912493657321}
+{"dataset": "msc4-032-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08623270795214921}
+{"dataset": "msc4-033-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.022307500010356307}
+{"dataset": "msc4-033-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08027233404573053}
+{"dataset": "msc4-033-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08627383294515312}
+{"dataset": "msc4-033-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09073829103726894}
+{"dataset": "msc4-033-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0786266669165343}
+{"dataset": "msc4-033-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.024160792003385723}
+{"dataset": "msc4-033-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08123187499586493}
+{"dataset": "msc4-033-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.043000750010833144}
+{"dataset": "msc4-033-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.09015729208476841}
+{"dataset": "msc4-033-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.046560916933231056}
+{"dataset": "msc4-033-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08449750009458512}
+{"dataset": "msc4-033-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07073908299207687}
+{"dataset": "msc4-034-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07821841700933874}
+{"dataset": "msc4-034-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07309174991678447}
+{"dataset": "msc4-034-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025525124976411462}
+{"dataset": "msc4-034-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08247720811050385}
+{"dataset": "msc4-034-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.048474084003828466}
+{"dataset": "msc4-034-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07853974995668977}
+{"dataset": "msc4-034-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.047228333074599504}
+{"dataset": "msc4-034-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08947474998421967}
+{"dataset": "msc4-034-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08325204194989055}
+{"dataset": "msc4-034-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07870700000785291}
+{"dataset": "msc4-034-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08028229197952896}
+{"dataset": "msc4-034-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04680112504865974}
+{"dataset": "msc4-035-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.137652917066589}
+{"dataset": "msc4-035-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02491587505210191}
+{"dataset": "msc4-035-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08491429104469717}
+{"dataset": "msc4-035-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.04694962501525879}
+{"dataset": "msc4-035-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.048713541007600725}
+{"dataset": "msc4-035-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08566700003575534}
+{"dataset": "msc4-035-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07471912493929267}
+{"dataset": "msc4-035-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07900483289267868}
+{"dataset": "msc4-035-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04340454202610999}
+{"dataset": "msc4-035-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08036125008948147}
+{"dataset": "msc4-035-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04194100003223866}
+{"dataset": "msc4-035-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08764670800883323}
+{"dataset": "msc4-036-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024211916024796665}
+{"dataset": "msc4-036-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08734933298546821}
+{"dataset": "msc4-036-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0856444580713287}
+{"dataset": "msc4-036-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.049174249987117946}
+{"dataset": "msc4-036-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08377283299341798}
+{"dataset": "msc4-036-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02537549997214228}
+{"dataset": "msc4-036-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08397999999579042}
+{"dataset": "msc4-036-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.0447122500045225}
+{"dataset": "msc4-036-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.07610812492202967}
+{"dataset": "msc4-036-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.03991041600238532}
+{"dataset": "msc4-036-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08587787498254329}
+{"dataset": "msc4-036-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0780844580149278}
+{"dataset": "msc4-037-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0864722499391064}
+{"dataset": "msc4-037-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08576816704589874}
+{"dataset": "msc4-037-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.042291499907150865}
+{"dataset": "msc4-037-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08108754199929535}
+{"dataset": "msc4-037-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.049427791964262724}
+{"dataset": "msc4-037-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08803783298935741}
+{"dataset": "msc4-037-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04925475001800805}
+{"dataset": "msc4-037-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.12881725002080202}
+{"dataset": "msc4-037-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08772262500133365}
+{"dataset": "msc4-037-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.14367791695985943}
+{"dataset": "msc4-037-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08061775006353855}
+{"dataset": "msc4-037-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.049257292062975466}
+{"dataset": "msc4-038-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08722779201343656}
+{"dataset": "msc4-038-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02437395800370723}
+{"dataset": "msc4-038-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04960495908744633}
+{"dataset": "msc4-038-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.045128250028938055}
+{"dataset": "msc4-038-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.0818515409482643}
+{"dataset": "msc4-038-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08553725003730506}
+{"dataset": "msc4-038-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08409070794004947}
+{"dataset": "msc4-038-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08413054200354964}
+{"dataset": "msc4-038-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04324345802888274}
+{"dataset": "msc4-038-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08928383293095976}
+{"dataset": "msc4-038-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04855508299078792}
+{"dataset": "msc4-038-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08333349996246397}
+{"dataset": "msc4-039-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04920779203530401}
+{"dataset": "msc4-039-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08223525003995746}
+{"dataset": "msc4-039-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08562516595702618}
+{"dataset": "msc4-039-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08477212500292808}
+{"dataset": "msc4-039-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08409999997820705}
+{"dataset": "msc4-039-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.047846792032942176}
+{"dataset": "msc4-039-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08297537500038743}
+{"dataset": "msc4-039-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.08501545805484056}
+{"dataset": "msc4-039-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.19629887503106147}
+{"dataset": "msc4-039-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.13892408297397196}
+{"dataset": "msc4-039-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.2627677080454305}
+{"dataset": "msc4-039-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0817456659860909}
+{"dataset": "msc4-040-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0748605829430744}
+{"dataset": "msc4-040-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.12204012495931238}
+{"dataset": "msc4-040-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.024942415999248624}
+{"dataset": "msc4-040-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08553179097361863}
+{"dataset": "msc4-040-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.023972957977093756}
+{"dataset": "msc4-040-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09085020807106048}
+{"dataset": "msc4-040-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04227800003718585}
+{"dataset": "msc4-040-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.13300950010307133}
+{"dataset": "msc4-040-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07849816605448723}
+{"dataset": "msc4-040-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09071208303794265}
+{"dataset": "msc4-040-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.13048454094678164}
+{"dataset": "msc4-040-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04744500003289431}
+{"dataset": "msc4-041-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08269629196729511}
+{"dataset": "msc4-041-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04498812498059124}
+{"dataset": "msc4-041-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08669733302667737}
+{"dataset": "msc4-041-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.0494124999968335}
+{"dataset": "msc4-041-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08151375001762062}
+{"dataset": "msc4-041-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0853816670132801}
+{"dataset": "msc4-041-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.13168604101520032}
+{"dataset": "msc4-041-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.14086662500631064}
+{"dataset": "msc4-041-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.049284499953500926}
+{"dataset": "msc4-041-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.1287690419703722}
+{"dataset": "msc4-041-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.049878958030603826}
+{"dataset": "msc4-041-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.1386530000017956}
+{"dataset": "msc4-042-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02133887493982911}
+{"dataset": "msc4-042-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08194291603285819}
+{"dataset": "msc4-042-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07993279199581593}
+{"dataset": "msc4-042-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.07297329197172076}
+{"dataset": "msc4-042-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08303558407351375}
+{"dataset": "msc4-042-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.023520000046119094}
+{"dataset": "msc4-042-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.12311729206703603}
+{"dataset": "msc4-042-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04936316597741097}
+{"dataset": "msc4-042-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08825124998111278}
+{"dataset": "msc4-042-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.041647041914984584}
+{"dataset": "msc4-042-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08106933406088501}
+{"dataset": "msc4-042-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.12883345794398338}
+{"dataset": "msc4-043-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08009016700088978}
+{"dataset": "msc4-043-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08770237490534782}
+{"dataset": "msc4-043-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025134583935141563}
+{"dataset": "msc4-043-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07878058298956603}
+{"dataset": "msc4-043-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.02400270791258663}
+{"dataset": "msc4-043-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08412945794407278}
+{"dataset": "msc4-043-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04709466698113829}
+{"dataset": "msc4-043-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08938816701993346}
+{"dataset": "msc4-043-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08045645791571587}
+{"dataset": "msc4-043-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08332350000273436}
+{"dataset": "msc4-043-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0910314170178026}
+{"dataset": "msc4-043-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04862541693728417}
+{"dataset": "msc4-044-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08000683295540512}
+{"dataset": "msc4-044-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.02509466710034758}
+{"dataset": "msc4-044-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08279587503056973}
+{"dataset": "msc4-044-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.025081540923565626}
+{"dataset": "msc4-044-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08477158402092755}
+{"dataset": "msc4-044-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08745837491005659}
+{"dataset": "msc4-044-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.0884232500102371}
+{"dataset": "msc4-044-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.12881116603966802}
+{"dataset": "msc4-044-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.03850733395665884}
+{"dataset": "msc4-044-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07890791702084243}
+{"dataset": "msc4-044-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.047005082946270704}
+{"dataset": "msc4-044-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08933720795903355}
+{"dataset": "msc4-045-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.026004417100921273}
+{"dataset": "msc4-045-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.091222291928716}
+{"dataset": "msc4-045-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08023566601332277}
+{"dataset": "msc4-045-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08580312493722886}
+{"dataset": "msc4-045-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08214620791841298}
+{"dataset": "msc4-045-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.0254722919780761}
+{"dataset": "msc4-045-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08599470893386751}
+{"dataset": "msc4-045-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.049474500003270805}
+{"dataset": "msc4-045-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08989291696343571}
+{"dataset": "msc4-045-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04944233293645084}
+{"dataset": "msc4-045-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.08814958401490003}
+{"dataset": "msc4-045-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.0815681250533089}
+{"dataset": "msc4-046-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.08980791596695781}
+{"dataset": "msc4-046-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08128920791205019}
+{"dataset": "msc4-046-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.04140062490478158}
+{"dataset": "msc4-046-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08791600004769862}
+{"dataset": "msc4-046-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.047861707978881896}
+{"dataset": "msc4-046-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.13643404201138765}
+{"dataset": "msc4-046-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.0442710000788793}
+{"dataset": "msc4-046-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.15105858398601413}
+{"dataset": "msc4-046-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08135962497908622}
+{"dataset": "msc4-046-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.14745087502524257}
+{"dataset": "msc4-046-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.1316138330148533}
+{"dataset": "msc4-046-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.08696620899718255}
+{"dataset": "msc4-047-n100-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08417441695928574}
+{"dataset": "msc4-047-n100-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.025302167050540447}
+{"dataset": "msc4-047-n100-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.04926345800049603}
+{"dataset": "msc4-047-n100-random", "method": "DTL", "status": "success", "wall_seconds": 0.049352125031873584}
+{"dataset": "msc4-047-n100-random", "method": "DTLX", "status": "success", "wall_seconds": 0.048185375053435564}
+{"dataset": "msc4-047-n100-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.07657316699624062}
+{"dataset": "msc4-047-n500-NJ", "method": "DTLX", "status": "success", "wall_seconds": 0.09288350003771484}
+{"dataset": "msc4-047-n500-NJ", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.08483037503901869}
+{"dataset": "msc4-047-n500-NJ", "method": "DTL", "status": "success", "wall_seconds": 0.0473879580385983}
+{"dataset": "msc4-047-n500-random", "method": "GeneRax_DTL", "repetition": 0, "status": "success", "wall_seconds": 0.1343871250282973}
+{"dataset": "msc4-047-n500-random", "method": "DTL", "status": "success", "wall_seconds": 0.04934200004208833}
+{"dataset": "msc4-047-n500-random", "method": "DTLX", "status": "success", "wall_seconds": 0.09190450003370643}

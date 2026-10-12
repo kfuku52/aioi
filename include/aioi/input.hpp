@@ -1,0 +1,78 @@
+#pragma once
+#include "aioi/tree.hpp"
+#include <cstdint>
+#include <filesystem>
+#include <map>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <vector>
+
+namespace aioi {
+enum class Datatype { dna, aa, codon };
+std::string datatype_name(Datatype datatype);
+struct Alignment {
+    Datatype datatype = Datatype::dna;
+    std::size_t columns = 0;
+    std::size_t sites = 0;
+    std::map<std::string, std::vector<std::uint64_t>> masks;
+};
+struct Model {
+    std::string text;
+    std::string base;
+    std::string frequencies;
+    std::string asrv = "constant";
+    int categories = 1;
+    bool invariant = false;
+};
+struct Table {
+    std::vector<std::string> header;
+    std::vector<std::map<std::string, std::string>> rows;
+};
+std::string read_text(const std::filesystem::path& path);
+double parse_number(std::string_view text, const std::string& context);
+bool missing(std::string_view text);
+Table parse_tsv(std::string_view text);
+Alignment parse_fasta(std::string_view text, std::string_view datatype);
+Model parse_model(std::string_view text, Datatype datatype);
+std::map<std::string, std::string> parse_mapping(std::string_view text);
+struct Quality {
+    double detection = 1;
+    std::string source = "unknown";
+    std::string selected_from;
+    std::map<std::string, std::string> supplied;
+};
+struct QualityResult {
+    std::map<std::string, Quality> species;
+    std::vector<std::string> warnings;
+    std::string observation_mode;
+};
+QualityResult validate_quality(const std::optional<Table>& table,
+    const std::vector<std::string>& species,
+    const std::map<std::string, std::size_t>& observed,
+    std::optional<double> default_detection = {}, double fragmented_weight = 0);
+
+struct ValidationOptions {
+    std::filesystem::path species_tree, gene_tree, alignment, mapping;
+    std::optional<std::filesystem::path> species_quality, species_metadata;
+    std::string datatype = "auto", model;
+    std::string species_units = "topology", dtl_mode = "auto";
+    std::string reconciliation = "DTLX", discordance_model = "X1";
+    std::string x_rate = "auto", origin = "uniform", ascertainment = "at-least-one";
+    std::optional<double> default_detection, stem_length;
+    double fragmented_weight = 0;
+};
+struct ValidationReport {
+    Tree species_tree, gene_tree;
+    Alignment alignment;
+    Model model;
+    QualityResult quality;
+    std::string dtl_mode, species_units, reconciliation;
+    std::optional<double> crown_height, stem_length;
+    std::vector<std::string> warnings;
+};
+ValidationReport validate_inputs(const ValidationOptions& options);
+std::string validation_json(const ValidationReport& report);
+std::string json_string(std::string_view text);
+}
+

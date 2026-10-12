@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "old_result_archives": {
+    "dtlx-heldout": {
+      "files": 5140,
+      "unchanged": true
+    },
+    "dtlx-mlmsc2-heldout": {
+      "files": 730,
+      "unchanged": true
+    },
+    "dtlx-cause-diagnostics": {
+      "files": 5045,
+      "unchanged": true
+    }
+  },
+  "specification_files": 21,
+  "specification_zip_files": 22,
+  "native_frozen_source_unchanged": true,
+  "native_frozen_binary_unchanged": true,
+  "old_frozen_binaries_unchanged": true,
+  "dense_replays": 832,
+  "independent_RF_checks": 1664,
+  "aioi_sha256": "9b8f36f005ae4b5b1155f29bbd728bba1c49678402e5a42066ca703abfa1ba4a",
+  "result_manifest_sha256": "fbb00ffcfc1d2c5f2eb04c0a27783d624d87ebe5a036c6ac23ac40540c97c728"
+}

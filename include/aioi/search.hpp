@@ -1,0 +1,45 @@
+#pragma once
+#include "aioi/likelihood.hpp"
+#include "aioi/reconciliation.hpp"
+#include <functional>
+
+namespace aioi {
+struct JointScore {
+    double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
+    double parameter_prior=0;
+};
+struct SearchOptions {
+    std::size_t max_evaluations=10000,max_rounds=10;
+    bool optimize_branches=true;
+    std::string topology_moves="nni",root_search="fixed";
+    std::size_t spr_radius=0,candidate_refinements=8,branch_iterations=30;
+};
+struct SearchResult {
+    Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
+    bool budget_exhausted=false;std::string stop_reason;
+    std::size_t rescue_candidates=0;
+    std::size_t root_moves=0,spr_moves=0,root_candidates=0,topology_candidates=0;
+    std::size_t root_eta_evaluations=0;
+    std::vector<std::string> trace;
+};
+struct SearchModel {
+    SequenceLikelihood& sequence;
+    const UndatedDtl* reconciliation=nullptr;
+    double eta=0;
+    std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_parameters;
+    std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_sequence_parameters={};
+    double eta_penalty=0;
+    bool profile_root_eta=false;
+};
+JointScore score_tree(const Tree&,SequenceLikelihood&,const UndatedDtl*,double eta,double eta_penalty=0);
+struct RootEtaProfile {JointScore score;double eta=0;bool complete=true;std::size_t evaluations=0;};
+// Fixed D/T/L and sequence term; endpoint/grid/Brent trials use the true X1
+// likelihood. Partial profiles preserve the best evaluated eta within the cap.
+RootEtaProfile profile_root_eta(const Tree&,const UndatedDtl&,const JointScore&,
+    double eta,double penalty,std::size_t& evaluations,std::size_t budget);
+std::vector<Tree> nni_neighbors(const Tree&);
+std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
+std::vector<Tree> root_candidates(const Tree&);
+SearchResult search_nni(Tree,SequenceLikelihood&,const UndatedDtl*,double eta,SearchOptions={});
+SearchResult search_joint(Tree,SearchModel&,SearchOptions={});
+}

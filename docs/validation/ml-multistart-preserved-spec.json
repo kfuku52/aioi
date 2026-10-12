@@ -1,0 +1,28 @@
+{
+  "spec_version": "0.3.0",
+  "unchanged_files": 21,
+  "all_match": true,
+  "checks": {
+    "AGENTS.md": true,
+    "AIOI_SPEC.md": true,
+    "CHANGELOG.md": true,
+    "CODEX_PROMPT.md": true,
+    "NAME_POLICY.md": true,
+    "README.md": true,
+    "examples/README.md": true,
+    "examples/family.aa.fasta": true,
+    "examples/family.codon.fasta": true,
+    "examples/family.dna.fasta": true,
+    "examples/gene_to_species.tsv": true,
+    "examples/initial_gene.nwk": true,
+    "examples/species.nwk": true,
+    "examples/species_metadata.tsv": true,
+    "examples/species_quality.tsv": true,
+    "package_validation.json": true,
+    "reference/validate_package.py": true,
+    "reference/verification_result.json": true,
+    "reference/verify_x1_channel.py": true,
+    "revision_validation.json": true,
+    "schemas/run.schema.json": true
+  }
+}

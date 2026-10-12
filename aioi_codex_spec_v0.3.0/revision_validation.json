@@ -1,0 +1,54 @@
+{
+  "artifact": "aioi specification package",
+  "spec_version": "0.3.0",
+  "date": "2026-10-09",
+  "status": "passed",
+  "validation_scope": "revision_integrity_only",
+  "baseline_archive": "TRUSS_codex_spec_v0.2.0.zip",
+  "baseline_sha256": "f3d18a4fc4d959d591b4927c6c29f7ae98e9cdbc9daf019dc30114d1c8ed6229",
+  "scientific_section_comparisons": [
+    {
+      "section": "3",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "4",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "5",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "6",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "7",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "8",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "9",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "10",
+      "equal_after_name_substitution": true
+    },
+    {
+      "section": "Appendix A",
+      "equal_after_name_substitution": true
+    }
+  ],
+  "synthetic_fixture_data_byte_identical": true,
+  "x1_oracle_unchanged_except_project_labels": true,
+  "schema_changed_only_in_project_identifiers_and_descriptions": true,
+  "schema_version": "0.1.0",
+  "not_validated": [
+    "No native C++ product, DTL backend, biological calibration, or production-scale performance is tested by this comparison."
+  ]
+}

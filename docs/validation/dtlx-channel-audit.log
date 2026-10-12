@@ -1,0 +1,1 @@
+{"status": "passed", "sampled_conditions": 70, "draws_per_condition": 20000, "draws": 1400000, "nonoverlap_and_leaf_support": true, "exact_rational_reference": true, "eta_zero_identity": true, "JC_pair_difference": 0.309, "JC_pair_expected": 0.31001533536747616}

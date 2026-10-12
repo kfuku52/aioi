@@ -1,0 +1,274 @@
+#include "aioi/reconciliation.hpp"
+#include "aioi/likelihood.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <functional>
+#include <limits>
+#include <numeric>
+
+namespace aioi {
+namespace {
+constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
+struct Lu {
+    std::size_t n;std::vector<double> original,a;std::vector<std::size_t> pivots;
+    explicit Lu(std::vector<double> matrix):n(static_cast<std::size_t>(std::sqrt(matrix.size()))),original(matrix),a(std::move(matrix)),pivots(n) {
+        for(std::size_t k=0;k<n;++k) {
+            std::size_t pivot=k;for(std::size_t i=k+1;i<n;++i) if(std::abs(a[i*n+k])>std::abs(a[pivot*n+k])) pivot=i;
+            if(std::abs(a[pivot*n+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
+            pivots[k]=pivot;if(pivot!=k) for(std::size_t j=0;j<n;++j) std::swap(a[k*n+j],a[pivot*n+j]);
+            for(std::size_t i=k+1;i<n;++i) {a[i*n+k]/=a[k*n+k];for(std::size_t j=k+1;j<n;++j) a[i*n+j]-=a[i*n+k]*a[k*n+j];}
+        }
+    }
+    std::vector<double> solve(std::vector<double> b) const {
+        const auto source=b;
+        for(std::size_t k=0;k<n;++k) if(pivots[k]!=k) std::swap(b[k],b[pivots[k]]);
+        for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<i;++j) b[i]-=a[i*n+j]*b[j];
+        for(std::size_t i=n;i-->0;) {for(std::size_t j=i+1;j<n;++j) b[i]-=a[i*n+j]*b[j];b[i]/=a[i*n+i];}
+        double norm=0,solve_residual=0;
+        for(std::size_t i=0;i<n;++i) {double value=0;for(std::size_t j=0;j<n;++j) value+=original[i*n+j]*b[j];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
+        if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");
+        return b;
+    }
+};
+std::vector<double> identity_minus(std::vector<double> matrix,std::size_t n) {
+    for(double& x:matrix) x=-x;for(std::size_t i=0;i<n;++i) matrix[i*n+i]+=1;return matrix;
+}
+void normalize(Inside& inside) {
+    double maximum=0;
+    for(double& x:inside.values) {if(x < -1e-11) throw Error(ExitCode::numerical,"Negative reconciliation inside value");x=std::max(0.0,x);maximum=std::max(maximum,x);}
+    if(maximum==0) {inside.log_scale=negative_infinity;return;}
+    for(double& x:inside.values) x/=maximum;inside.log_scale+=std::log(maximum);
+}
+Inside add_terms(const std::vector<std::pair<double,Inside>>& terms) {
+    Inside sum=terms.front().second;sum.values.assign(sum.values.size(),0);sum.log_scale=negative_infinity;
+    for(const auto& [weight,term]:terms) if(weight>0) sum.log_scale=std::max(sum.log_scale,std::log(weight)+term.log_scale);
+    if(sum.log_scale==negative_infinity) return sum;
+    for(const auto& [weight,term]:terms) if(weight>0&&term.log_scale!=negative_infinity) {
+        const double scale=std::exp(std::log(weight)+term.log_scale-sum.log_scale);
+        for(std::size_t i=0;i<sum.values.size();++i) sum.values[i]+=scale*term.values[i];
+    }
+    normalize(sum);return sum;
+}
+}
+struct UndatedDtl::Impl {
+    Tree species;std::map<std::string,std::string> mapping;std::map<std::string,std::size_t> leaf_index;
+    std::vector<double> ps,pd,pt,pl,rho,e,e_ext,q;std::vector<std::vector<std::size_t>> recipients;
+    mutable std::unique_ptr<Lu> solver;std::vector<double> dense_system,certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
+    std::size_t n;bool optimized,triangular;
+    std::vector<NodeId> order;
+    std::vector<double> diagonal,left,right;
+    mutable std::map<std::string,Inside> cache;
+    mutable LinearSolverStatistics statistics;
+    std::vector<double> recipient_means(const std::vector<double>& values) const {
+        std::vector<double> means(n,0);
+        if(!optimized) {for(std::size_t i=0;i<n;++i) {for(auto j:recipients[i]) means[i]+=values[j];if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return means;}
+        std::vector<long double> subtree(n),ancestors(n,0);
+        for(auto i:order) {subtree[i]=values[i];for(auto c:species.nodes[i].children) subtree[i]+=subtree[c];}
+        for(auto it=order.rbegin();it!=order.rend();++it) for(auto c:species.nodes[*it].children) ancestors[c]=ancestors[*it]+values[*it];
+        const auto total=subtree[species.root];
+        for(std::size_t i=0;i<n;++i) if(!recipients[i].empty()) {
+            auto sum=total-subtree[i]-ancestors[i];
+            // Subtracting nearly all mass can lose relative precision. Keep a
+            // positive explicit sum on this exceptional path, including zeros.
+            if(sum<1e-10L*total) {sum=0;for(auto j:recipients[i]) sum+=values[j];}
+            means[i]=static_cast<double>(sum/static_cast<long double>(recipients[i].size()));
+        }
+        return means;
+    }
+    std::vector<double> solve(std::vector<double> source) const {
+        if(!triangular) {
+            if(optimized&&n>=31&&hidden_bound<.95) {
+                double norm=0;for(double v:source) norm=std::max(norm,std::abs(v));
+                if(norm==0) return source;
+                auto x=source;std::vector<double> next(n);
+                for(unsigned iteration=0;iteration<128;++iteration) {
+                    const auto means=recipient_means(x);double delta=0;
+                    for(std::size_t i=0;i<n;++i) {
+                        next[i]=source[i]+(1-diagonal[i])*x[i]+pt[i]*e[i]*means[i];
+                        const auto& c=species.nodes[i].children;if(!c.empty()) next[i]+=left[i]*x[c[0]]+right[i]*x[c[1]];
+                        delta=std::max(delta,std::abs(next[i]-x[i])/certificate[i]);
+                    }
+                    x.swap(next);
+                    // H is nonnegative and H*h <= c*h. Its Neumann tail is
+                    // bounded in the weighted infinity norm by c/(1-c).
+                    const double tail=delta*hidden_bound/(1-hidden_bound);bool relative=true;
+                    for(std::size_t i=0;i<n;++i) if(tail*certificate[i]>1e-12*std::abs(x[i])) {relative=false;break;}
+                    if(relative) {
+                        const auto means_x=recipient_means(x);double residual_x=0;
+                        for(std::size_t i=0;i<n;++i) {double value=diagonal[i]*x[i]-pt[i]*e[i]*means_x[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*x[c[0]]+right[i]*x[c[1]];residual_x=std::max(residual_x,std::abs(value-source[i]));}
+                        if(residual_x<=1e-12*norm) {++statistics.iterative;statistics.max_iterations=std::max(statistics.max_iterations,std::size_t(iteration+1));return x;}
+                        break;
+                    }
+                }
+            }
+            // Same exact model/equation, numerical fallback only. The dense
+            // factorization is created lazily and then reused for this model.
+            if(!solver) solver=std::make_unique<Lu>(dense_system);
+            ++statistics.dense;return solver->solve(std::move(source));
+        }
+        ++statistics.triangular;auto result=source;
+        for(auto i:order) {
+            const auto& children=species.nodes[i].children;
+            if(!children.empty()) result[i]+=left[i]*result[children[0]]+right[i]*result[children[1]];
+            result[i]/=diagonal[i];
+        }
+        double solve_residual=0,norm=0;
+        for(auto i:order) {double value=diagonal[i]*result[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*result[c[0]]+right[i]*result[c[1]];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
+        if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
+        return result;
+    }
+    Impl(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,DtlParameters p,const std::string& origin,bool condition,bool optimize):species(s),mapping(m),ascertainment(condition),n(s.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(postorder(s)) {
+        for(double x:{p.duplication,p.transfer,p.loss}) if(!(x>=0&&std::isfinite(x))) invalid("Undated DTL propensities must be finite and nonnegative");
+        ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);rho.assign(n,0);recipients.resize(n);q.assign(n,origin=="uniform"?1.0/static_cast<double>(n):0);
+        if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
+        auto ancestor=[&](std::size_t a,std::size_t b) {while(s.nodes[b].parent) {b=*s.nodes[b].parent;if(a==b) return true;}return false;};
+        for(std::size_t i=0;i<n;++i) {
+            if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
+            for(std::size_t j=0;j<n;++j) if(i!=j&&!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
+            const double transfer=recipients[i].empty()?0:p.transfer;
+            const double denominator=1+p.duplication+transfer+p.loss;
+            ps[i]=1/denominator;pd[i]=p.duplication/denominator;pt[i]=transfer/denominator;pl[i]=p.loss/denominator;
+        }
+        // A positive h with M h < h certifies spectral radius(M)<1 even when
+        // row sums exceed one (e.g. deterministic finite species speciations).
+        if(triangular) {
+            certificate.assign(n,0);
+            for(auto i:order) {double value=1;for(auto c:s.nodes[i].children) value+=ps[i]*certificate[c];certificate[i]=value/(1-2*pd[i]);}
+        } else {
+            std::vector<double> mean(n*n,0);
+            for(std::size_t i=0;i<n;++i) {
+                mean[i*n+i]=2*pd[i]+pt[i];
+                for(auto j:recipients[i]) mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());
+                for(auto j:s.nodes[i].children) mean[i*n+j]+=ps[i];
+            }
+            try {certificate=Lu(identity_minus(mean,n)).solve(std::vector<double>(n,1));}
+            catch(const Error&) {invalid("Undated DTL process is not certified subcritical (singular mean-progeny system)");}
+        }
+        const auto recipient_certificate=recipient_means(certificate);
+        for(std::size_t i=0;i<n;++i) {
+            if(!(certificate[i]>0&&std::isfinite(certificate[i]))) invalid("Undated DTL process is supercritical or critical");
+            double mh=(2*pd[i]+pt[i])*certificate[i]+pt[i]*recipient_certificate[i];
+            for(auto c:s.nodes[i].children) mh+=ps[i]*certificate[c];
+            finite_bound=std::max(finite_bound,mh/certificate[i]);
+        }
+        if(!(finite_bound<1-1e-12)) invalid("Undated DTL process cannot be certified subcritical within numerical precision");
+        auto solve_extinction=[&](bool biological) {
+            std::vector<double> current(n,0),next(n,0);bool converged=false;
+            for(std::size_t iteration=0;iteration<100000;++iteration) {
+                double difference=0;const auto means=recipient_means(current);
+                for(std::size_t i=0;i<n;++i) {
+                    const double w=means[i];
+                    const auto& children=s.nodes[i].children;
+                    const double terminal=biological?0:1-rho[i];
+                    const double speciation=children.empty()?terminal:current[children[0]]*current[children[1]];
+                    next[i]=pl[i]+pd[i]*current[i]*current[i]+pt[i]*current[i]*w+ps[i]*speciation;
+                    if(next[i]<current[i]-1e-14||next[i]>1+1e-12) throw Error(ExitCode::numerical,"Invalid extinction iteration");
+                    difference=std::max(difference,std::abs(next[i]-current[i]));
+                }
+                current.swap(next);
+                if(difference<1e-14) {converged=true;break;}
+            }
+            if(!converged) throw Error(ExitCode::numerical,"Extinction minimal fixed point did not converge");
+            // Report the residual of the returned iterate, rather than its
+            // last update. Observed and biological extinction are both checked.
+            const auto means=recipient_means(current);
+            for(std::size_t i=0;i<n;++i) {
+                const double w=means[i];
+                const auto& children=s.nodes[i].children;
+                const double terminal=biological?0:1-rho[i];
+                const double speciation=children.empty()?terminal:current[children[0]]*current[children[1]];
+                const double rhs=pl[i]+pd[i]*current[i]*current[i]+pt[i]*current[i]*w+ps[i]*speciation;
+                residual=std::max(residual,std::abs(rhs-current[i]));
+            }
+            return current;
+        };
+        e=solve_extinction(false);e_ext=solve_extinction(true);
+        std::vector<double> hidden(triangular?0:n*n,0);diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=recipient_means(e);
+        for(std::size_t i=0;i<n;++i) {
+            const double w=means[i];diagonal[i]=1-2*pd[i]*e[i]-pt[i]*w;
+            const auto& children=s.nodes[i].children;
+            if(!children.empty()) {left[i]=ps[i]*e[children[1]];right[i]=ps[i]*e[children[0]];}
+            if(triangular) {if(!(diagonal[i]>1e-14)) throw Error(ExitCode::numerical,"Singular triangular reconciliation system");continue;}
+            hidden[i*n+i]=1-diagonal[i];
+            for(auto j:recipients[i]) hidden[i*n+j]+=pt[i]*e[i]/static_cast<double>(recipients[i].size());
+            if(!children.empty()) {hidden[i*n+children[0]]+=left[i];hidden[i*n+children[1]]+=right[i];}
+        }
+        if(!triangular) {
+            dense_system=identity_minus(hidden,n);hidden_bound=0;const auto means_h=recipient_means(certificate);
+            for(std::size_t i=0;i<n;++i) {double value=(1-diagonal[i])*certificate[i]+pt[i]*e[i]*means_h[i];const auto& c=species.nodes[i].children;if(!c.empty()) value+=left[i]*certificate[c[0]]+right[i]*certificate[c[1]];hidden_bound=std::max(hidden_bound,value/certificate[i]);}
+            if(!optimized) solver=std::make_unique<Lu>(dense_system);
+        }
+        z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);
+        if(ascertainment&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
+    }
+};
+UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize):impl_(std::make_unique<Impl>(s,q,m,p,origin,condition,optimize)) {}
+UndatedDtl::~UndatedDtl()=default;
+const std::vector<double>& UndatedDtl::extinction() const {return impl_->e;}
+const std::vector<double>& UndatedDtl::biological_extinction() const {return impl_->e_ext;}
+double UndatedDtl::ascertainment_probability() const {return impl_->z;}
+double UndatedDtl::extinction_residual() const {return impl_->residual;}
+double UndatedDtl::finite_process_bound() const {return impl_->finite_bound;}
+LinearSolverStatistics UndatedDtl::linear_solver_statistics() const {auto s=impl_->statistics;s.contraction_bound=impl_->hidden_bound;return s;}
+Inside UndatedDtl::leaf(const std::string& gene) const {
+    const auto& p=*impl_;Inside result;result.counts.assign(p.leaf_index.size(),0);
+    const auto& species=p.mapping.at(gene);result.counts[p.leaf_index.at(species)]=1;
+    std::vector<double> source(p.n,0);for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf()&&p.species.nodes[i].label==species) source[i]=p.ps[i]*p.rho[i];
+    result.values=p.solve(source);normalize(result);return result;
+}
+Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
+    const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
+    for(std::size_t i=0;i<u.counts.size();++i) {
+        result.counts[i]=u.counts[i]+v.counts[i];
+        label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
+    }
+    result.log_scale=u.log_scale+v.log_scale+label_scale;
+    std::vector<double> source(p.n,0);const auto um=p.recipient_means(u.values),vm=p.recipient_means(v.values);
+    for(std::size_t i=0;i<p.n;++i) {
+        const double wu=um[i],wv=vm[i];
+        source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
+        const auto& c=p.species.nodes[i].children;
+        if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
+    }
+    result.values=p.solve(source);normalize(result);return result;
+}
+double UndatedDtl::log_probability(const Inside& inside) const {
+    double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
+    return result>0?std::log(result)+inside.log_scale:negative_infinity;
+}
+ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
+    if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
+    ReconciliationScore score;std::vector<Inside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
+    const auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
+    if(impl_->cache.size()>4096) impl_->cache.clear();
+    auto b=[&](const Inside& u,const Inside& v) {++score.bilinear_operations;return join(u,v);};
+    for(auto id:postorder(tree)) {
+        const auto& node=tree.nodes[id];
+        if(node.leaf()) keys[id]=json_string(impl_->mapping.at(node.label));
+        else {auto a=keys[node.children[0]],other=keys[node.children[1]];if(a>other) std::swap(a,other);keys[id]="("+a+","+other+")";}
+        const auto cache_key=eta_key+keys[id];
+        if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;continue;}}
+        if(node.leaf()) {f[id]=leaf(node.label);if(impl_->optimized) impl_->cache[cache_key]=f[id];continue;}
+        if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
+        const auto l=node.children[0],r=node.children[1];
+        const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
+        std::vector<std::pair<double,Inside>> terms;
+        terms.emplace_back(internal?1-eta:1,b(f[l],f[r]));
+        if(eta>0) for(unsigned side=0;side<2;++side) {
+            const auto child=node.children[side],c=node.children[1-side];
+            if(tree.nodes[child].leaf()) continue;
+            const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
+            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
+            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+        }
+        f[id]=add_terms(terms);if(impl_->optimized) impl_->cache[cache_key]=f[id];
+    }
+    score.log_unconditional=log_probability(f[tree.root]);
+    score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
+    score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
+    return score;
+}
+}

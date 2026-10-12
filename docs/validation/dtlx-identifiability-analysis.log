@@ -1,0 +1,42 @@
+{
+  "MSC:all": {
+    "scenarios": 8,
+    "independent_families": 8,
+    "truth_positive_T_DTL": 4,
+    "truth_positive_T_X": 5,
+    "truth_positive_eta_X": 5,
+    "truth_X_gain_over_DTL": 5,
+    "DTL_wrong_candidate_preferred": 8,
+    "X_wrong_candidate_preferred": 9
+  },
+  "MLMSC-II:all": {
+    "scenarios": 8,
+    "independent_families": 8,
+    "truth_positive_T_DTL": 7,
+    "truth_positive_T_X": 7,
+    "truth_positive_eta_X": 3,
+    "truth_X_gain_over_DTL": 3,
+    "DTL_wrong_candidate_preferred": 10,
+    "X_wrong_candidate_preferred": 8
+  },
+  "X1:eta0": {
+    "scenarios": 12,
+    "independent_families": 12,
+    "truth_positive_T_DTL": 8,
+    "truth_positive_T_X": 8,
+    "truth_positive_eta_X": 2,
+    "truth_X_gain_over_DTL": 2,
+    "DTL_wrong_candidate_preferred": 6,
+    "X_wrong_candidate_preferred": 6
+  },
+  "X1:eta0.5": {
+    "scenarios": 12,
+    "independent_families": 12,
+    "truth_positive_T_DTL": 12,
+    "truth_positive_T_X": 8,
+    "truth_positive_eta_X": 10,
+    "truth_X_gain_over_DTL": 10,
+    "DTL_wrong_candidate_preferred": 12,
+    "X_wrong_candidate_preferred": 9
+  }
+}

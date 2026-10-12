@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aioi:schema:run:0.1.0",
+  "title": "aioi run record — minimum output contract",
+  "description": "A design-time schema, not an example of a completed aioi run.",
+  "type": "object",
+  "required": ["schema_version", "software_version", "software_name", "model_id", "status", "exit_code", "inputs", "model", "scores", "search", "warnings"],
+  "properties": {
+    "schema_version": {"const": "0.1.0"},
+    "software_version": {"type": "string", "minLength": 1},
+    "software_name": {"const": "aioi"},
+    "git_commit": {"type": ["string", "null"]},
+    "model_id": {"type": "string", "minLength": 1},
+    "status": {"enum": ["success", "budget_exhausted", "interrupted", "failed"]},
+    "exit_code": {"enum": [0, 2, 3, 4, 5, 6, 130, 143]},
+    "inputs": {
+      "type": "object",
+      "required": ["species_tree", "gene_tree", "alignment", "mapping"],
+      "properties": {
+        "species_tree": {"$ref": "#/$defs/inputFile"},
+        "gene_tree": {"$ref": "#/$defs/inputFile"},
+        "alignment": {"$ref": "#/$defs/inputFile"},
+        "mapping": {"$ref": "#/$defs/inputFile"},
+        "species_quality": {"anyOf": [{"$ref": "#/$defs/inputFile"}, {"type": "null"}]}
+      },
+      "additionalProperties": true
+    },
+    "model": {
+      "type": "object",
+      "required": ["datatype", "substitution", "reconciliation", "dtl_mode", "discordance_model", "eta", "observation_mode", "ascertainment", "species_units", "origin"],
+      "properties": {
+        "datatype": {"enum": ["dna", "aa", "codon"]},
+        "substitution": {"type": "string", "minLength": 1},
+        "reconciliation": {"enum": ["none", "DL", "DTL", "DTLX"]},
+        "dtl_mode": {"enum": ["none", "undated", "dated"]},
+        "discordance_model": {"enum": ["none", "X1"]},
+        "eta": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
+        "observation_mode": {"enum": ["complete-assumption", "species-probabilities"]},
+        "ascertainment": {"enum": ["at-least-one", "none"]},
+        "species_units": {"enum": ["topology", "coalescent", "time"]},
+        "coalescent_lengths_used": {"const": false},
+        "origin": {"type": "object"},
+        "dtl_parameters": {"type": "object"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"reconciliation": {"const": "DTLX"}}, "required": ["reconciliation"]},
+          "then": {"properties": {"discordance_model": {"const": "X1"}, "eta": {"type": "number", "minimum": 0, "maximum": 1}}}
+        },
+        {
+          "if": {"properties": {"dtl_mode": {"const": "dated"}}, "required": ["dtl_mode"]},
+          "then": {"properties": {"species_units": {"const": "time"}}}
+        }
+      ],
+      "additionalProperties": true
+    },
+    "scores": {
+      "type": "object",
+      "required": ["feasible", "log_sequence", "log_reconciliation", "log_ascertainment_correction", "log_parameter_prior", "objective_value", "objective_kind"],
+      "properties": {
+        "feasible": {"type": "boolean"},
+        "log_sequence": {"type": ["number", "null"]},
+        "log_reconciliation": {"type": ["number", "null"]},
+        "log_ascertainment_correction": {"type": ["number", "null"]},
+        "log_parameter_prior": {"type": ["number", "null"]},
+        "objective_value": {"type": ["number", "null"]},
+        "objective_kind": {"enum": ["joint_tree_ml", "joint_tree_map", "penalized_joint_tree", "sequence_ml"]}
+      },
+      "additionalProperties": true
+    },
+    "search": {
+      "type": "object",
+      "required": ["seed", "exhaustive", "stop_reason"],
+      "properties": {
+        "seed": {"type": "integer", "minimum": 0},
+        "exhaustive": {"type": "boolean"},
+        "stop_reason": {"type": "string", "minLength": 1},
+        "evaluations": {"type": "integer", "minimum": 0},
+        "accepted_moves": {"type": "integer", "minimum": 0},
+        "root_search_mode": {"enum": ["all", "adaptive", "fixed"]}
+      },
+      "additionalProperties": true
+    },
+    "runtime": {"type": "object"},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "outputs": {"type": "object"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "success"}}, "required": ["status"]},
+      "then": {"properties": {"exit_code": {"const": 0}, "scores": {"properties": {"feasible": {"const": true}, "objective_value": {"type": "number"}}}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "budget_exhausted"}}, "required": ["status"]},
+      "then": {"properties": {"exit_code": {"const": 6}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "interrupted"}}, "required": ["status"]},
+      "then": {"properties": {"exit_code": {"enum": [130, 143]}}}
+    },
+    {
+      "if": {"properties": {"status": {"const": "failed"}}, "required": ["status"]},
+      "then": {"properties": {"exit_code": {"enum": [2, 3, 4, 5]}}}
+    }
+  ],
+  "$defs": {
+    "inputFile": {
+      "type": "object",
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

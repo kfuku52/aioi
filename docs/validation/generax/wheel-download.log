@@ -1,0 +1,69 @@
+Collecting asymmetree==2.3.2 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 1))
+  Using cached asymmetree-2.3.2-py3-none-any.whl.metadata (3.5 kB)
+Collecting contourpy==1.4.0 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 2))
+  Using cached contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (3.8 kB)
+Collecting cycler==0.12.1 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 3))
+  Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting DendroPy==5.0.8 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 4))
+  Using cached DendroPy-5.0.8-py3-none-any.whl.metadata (6.1 kB)
+Collecting fonttools==4.66.1 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 5))
+  Using cached fonttools-4.66.1-cp312-cp312-macosx_10_13_universal2.whl.metadata (130 kB)
+Collecting kiwisolver==1.5.1 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 6))
+  Using cached kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl.metadata (5.2 kB)
+Collecting matplotlib==3.11.2 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 7))
+  Using cached matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl.metadata (80 kB)
+Collecting networkx==3.7 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 8))
+  Using cached networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+Collecting numpy==2.5.4 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 9))
+  Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Collecting packaging==26.3 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 10))
+  Using cached packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow==12.3.0 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 11))
+  Using cached pillow-12.3.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (9.1 kB)
+Collecting pyparsing==3.3.3 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 12))
+  Using cached pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil==2.9.0.post0 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 13))
+  Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+Collecting scipy==1.18.1 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 14))
+  Using cached scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting setuptools==84.0.0 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 15))
+  Using cached setuptools-84.0.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting six==1.17.0 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 16))
+  Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tralda==2.0.3 (from -r benchmarks/results/generax-first/benchmark-requirements.txt (line 17))
+  Using cached tralda-2.0.3-py3-none-any.whl.metadata (5.2 kB)
+Using cached asymmetree-2.3.2-py3-none-any.whl (88 kB)
+Using cached tralda-2.0.3-py3-none-any.whl (78 kB)
+Using cached contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl (284 kB)
+Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Using cached DendroPy-5.0.8-py3-none-any.whl (465 kB)
+Using cached fonttools-4.66.1-cp312-cp312-macosx_10_13_universal2.whl (3.1 MB)
+Using cached kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl (64 kB)
+Using cached matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl (9.3 MB)
+Using cached networkx-3.7-py3-none-any.whl (2.1 MB)
+Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+Using cached packaging-26.3-py3-none-any.whl (129 kB)
+Using cached pillow-12.3.0-cp312-cp312-macosx_11_0_arm64.whl (4.8 MB)
+Using cached pyparsing-3.3.3-py3-none-any.whl (126 kB)
+Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+Using cached scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl (20.5 MB)
+Using cached setuptools-84.0.0-py3-none-any.whl (818 kB)
+Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+Saved ./.bench-deps/wheels/asymmetree-2.3.2-py3-none-any.whl
+Saved ./.bench-deps/wheels/tralda-2.0.3-py3-none-any.whl
+Saved ./.bench-deps/wheels/contourpy-1.4.0-cp312-cp312-macosx_11_0_arm64.whl
+Saved ./.bench-deps/wheels/cycler-0.12.1-py3-none-any.whl
+Saved ./.bench-deps/wheels/DendroPy-5.0.8-py3-none-any.whl
+Saved ./.bench-deps/wheels/fonttools-4.66.1-cp312-cp312-macosx_10_13_universal2.whl
+Saved ./.bench-deps/wheels/kiwisolver-1.5.1-cp312-cp312-macosx_11_0_arm64.whl
+Saved ./.bench-deps/wheels/matplotlib-3.11.2-cp312-cp312-macosx_11_0_arm64.whl
+Saved ./.bench-deps/wheels/networkx-3.7-py3-none-any.whl
+Saved ./.bench-deps/wheels/numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl
+Saved ./.bench-deps/wheels/packaging-26.3-py3-none-any.whl
+Saved ./.bench-deps/wheels/pillow-12.3.0-cp312-cp312-macosx_11_0_arm64.whl
+Saved ./.bench-deps/wheels/pyparsing-3.3.3-py3-none-any.whl
+Saved ./.bench-deps/wheels/python_dateutil-2.9.0.post0-py2.py3-none-any.whl
+Saved ./.bench-deps/wheels/scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl
+Saved ./.bench-deps/wheels/setuptools-84.0.0-py3-none-any.whl
+Saved ./.bench-deps/wheels/six-1.17.0-py2.py3-none-any.whl
+Successfully downloaded asymmetree tralda contourpy cycler DendroPy fonttools kiwisolver matplotlib networkx numpy packaging pillow pyparsing python-dateutil scipy setuptools six

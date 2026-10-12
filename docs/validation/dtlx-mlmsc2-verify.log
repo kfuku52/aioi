@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "inputs_unchanged": true,
+  "original_bundle_manifest_unchanged": true,
+  "independent_RF_checks": 128,
+  "fixed_score_dense_replays": 64,
+  "max_dense_score_delta": 9.094947017729282e-13,
+  "independent_SciPy_sequence_checks": 64,
+  "max_SciPy_sequence_delta": 4.547473508864641e-12,
+  "DTLX_eta0_equals_DTL_checks": 32,
+  "max_nesting_delta": 0.0,
+  "DTLX_incumbent_and_shared_cap_checks": 32,
+  "schemas_valid": true,
+  "global_best_traces_monotone": true,
+  "binaries_unchanged": {
+    "/opt/benchmark/user/benchmark/import/install-dtlx/bin/aioi": true,
+    "/opt/benchmark/user/benchmark/import/install-optimized-final/bin/aioi": true,
+    "/opt/benchmark/user/benchmark/import/build/aioi_dtlx_profile": true,
+    "/opt/benchmark/user/benchmark/import/install-dtlx/lib/libhmsbeagle.1.dylib": true,
+    "/opt/benchmark/user/benchmark/import/install-dtlx/lib/libhmsbeagle.dylib": true,
+    "/opt/benchmark/user/benchmark/import/install-dtlx/lib/libhmsbeagle-cpu.41.so": true,
+    "/opt/benchmark/user/benchmark/import/install-optimized-final/lib/libhmsbeagle.1.dylib": true,
+    "/opt/benchmark/user/benchmark/import/install-optimized-final/lib/libhmsbeagle.dylib": true,
+    "/opt/benchmark/user/benchmark/import/install-optimized-final/lib/libhmsbeagle-cpu.41.so": true
+  }
+}

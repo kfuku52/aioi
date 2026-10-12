@@ -1,0 +1,61 @@
+dl-00-100 verified
+dl-00-500 verified
+dl-01-100 verified
+dl-01-500 verified
+dl-02-100 verified
+dl-02-500 verified
+dl-03-100 verified
+dl-03-500 verified
+dl-04-100 verified
+dl-04-500 verified
+dl-05-100 verified
+dl-05-500 verified
+dl-06-100 verified
+dl-06-500 verified
+dl-07-100 verified
+dl-07-500 verified
+dl-08-100 verified
+dl-08-500 verified
+dl-09-100 verified
+dl-09-500 verified
+dl-10-100 verified
+dl-10-500 verified
+dl-11-100 verified
+dl-11-500 verified
+dtl-00-100 verified
+dtl-00-500 verified
+dtl-01-100 verified
+dtl-01-500 verified
+dtl-02-100 verified
+dtl-02-500 verified
+dtl-03-100 verified
+dtl-03-500 verified
+dtl-04-100 verified
+dtl-04-500 verified
+dtl-05-100 verified
+dtl-05-500 verified
+dtl-06-100 verified
+dtl-06-500 verified
+dtl-07-100 verified
+dtl-07-500 verified
+dtl-08-100 verified
+dtl-08-500 verified
+dtl-09-100 verified
+dtl-09-500 verified
+dtl-10-100 verified
+dtl-10-500 verified
+dtl-11-100 verified
+dtl-11-500 verified
+{
+  "inputs_unchanged": true,
+  "independent_RF_comparisons": 768,
+  "dendropy_version": "5.0.8",
+  "aioi_final_tree_reevaluations": 144,
+  "cross_evaluations": 576,
+  "maximum_aioi_reevaluation_score_error": 1.8189894035458565e-12,
+  "maximum_JC_sequence_difference_from_rounded_GeneRax_stats": 0.004838656149331655,
+  "all_aioi_minimum_schemas_valid": true,
+  "all_search_traces_monotone": true,
+  "generax_fixed_parameter_records_verified": 96,
+  "same_aioi_model_search_misses_above_1e_6": 42
+}

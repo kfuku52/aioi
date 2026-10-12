@@ -1,0 +1,14 @@
+/build*/
+/.tools/
+/.deps/
+/install*/
+__pycache__/
+*.pyc
+/aioi_codex_spec_v0.3.0.zip
+
+/.bench-deps/
+
+.DS_Store
+/.validation/
+/benchmarks/results/
+/.venv*/

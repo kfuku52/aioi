@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-11",
+  "milestone": "M0 local foundation; CI and full acceptance pending",
+  "software_version": "0.1.0-dev",
+  "specification_version": "0.3.0",
+  "original_bundle_hashes_verified": 21,
+  "native_ctest": {
+    "passed": 5,
+    "failed": 0,
+    "input_contract_checks": 83
+  },
+  "sanitizers": {
+    "address": true,
+    "undefined_behavior": true,
+    "ctest_passed": 5
+  },
+  "reference": {
+    "exact_rational_x1_cases": 4280,
+    "validates_dtl": false,
+    "validates_cpp_x1": false
+  },
+  "installed_binary": {
+    "sha256": "4cb77594822f3fbf931020787c444ec25035f93df4351e0bb7de8edc4dc688b7",
+    "platform": "macOS arm64",
+    "relocated_working_directory": "/private/tmp",
+    "path": "/nonexistent",
+    "dependencies": [
+      "/usr/lib/libc++.1.dylib",
+      "/usr/lib/libSystem.B.dylib"
+    ]
+  },
+  "implemented": [
+    "validate",
+    "models (validation syntax only)",
+    "resources (backend-not-linked)",
+    "--help",
+    "--version"
+  ],
+  "not_implemented": [
+    "sequence likelihood",
+    "DTL",
+    "C++ X1",
+    "infer",
+    "evaluate",
+    "quality from-busco",
+    "checkpoint/resume"
+  ],
+  "not_verified": [
+    "remote CI",
+    "Linux targets",
+    "full T-B01 through T-B08",
+    "no-tool clean OS environment",
+    "large datasets",
+    "inference accuracy",
+    "speed benchmarks"
+  ]
+}

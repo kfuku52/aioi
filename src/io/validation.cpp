@@ -1,0 +1,138 @@
+#include "aioi/input.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <cmath>
+#include <iomanip>
+#include <set>
+#include <sstream>
+
+namespace aioi {
+namespace {
+template<typename T> void choice(const T& value, std::initializer_list<T> allowed, const std::string& name) {
+    if (std::find(allowed.begin(),allowed.end(),value) == allowed.end()) unsupported("Unknown " + name + ": " + value);
+}
+std::optional<double> metadata_height(const Table& table, const Tree& tree, bool time) {
+    const std::set<std::string> columns{"species_node_id","age","coalescent_length"};
+    if (std::find(table.header.begin(),table.header.end(),"species_node_id") == table.header.end()) invalid("Metadata requires species_node_id");
+    for (const auto& column : table.header) if (!columns.contains(column)) unsupported("Unsupported metadata column: " + column);
+    std::map<std::string,NodeId> names;
+    for (NodeId i=0;i<tree.nodes.size();++i) if (!tree.nodes[i].label.empty()) names.emplace(tree.nodes[i].label,i);
+    std::map<NodeId,double> ages;
+    std::set<std::string> seen;
+    for (const auto& row : table.rows) {
+        const auto& id = row.at("species_node_id");
+        if (!names.contains(id)) invalid("Metadata node ID does not match a named species node: " + id);
+        if (!seen.insert(id).second) invalid("Duplicate species metadata node: " + id);
+        for (const std::string field : {"age","coalescent_length"}) {
+            const auto value = row.find(field);
+            if (value == row.end() || missing(value->second)) continue;
+            const double number = parse_number(value->second, id + ":" + field);
+            if (number < 0) invalid("Negative " + field + " for " + id);
+            if (field == "age") ages.emplace(names.at(id),number);
+        }
+    }
+    if (!time || ages.empty()) return {};
+    for (NodeId i = 0; i < tree.nodes.size(); ++i) {
+        if (tree.nodes[i].leaf()) {
+            if (ages.contains(i) && ages.at(i) != 0) unsupported("Noncontemporaneous species tips are not supported by M0 validation");
+            ages[i] = 0;
+        } else if (!ages.contains(i)) invalid("Explicit age table requires every internal species node to be named and assigned an age");
+    }
+    for (NodeId i = 0; i < tree.nodes.size(); ++i) for (const auto child : tree.nodes[i].children)
+        if (ages.at(i) < ages.at(child)) invalid("Species parent age is younger than its child");
+    return ages.at(tree.root);
+}
+}
+ValidationReport validate_inputs(const ValidationOptions& options) {
+    choice(options.species_units,{std::string("time"),std::string("coalescent"),std::string("topology")},"species units");
+    choice(options.dtl_mode,{std::string("auto"),std::string("dated"),std::string("undated")},"DTL mode");
+    choice(options.reconciliation,{std::string("none"),std::string("DL"),std::string("DTL"),std::string("DTLX")},"reconciliation");
+    choice(options.discordance_model,{std::string("X1")},"discordance model");
+    choice(options.origin,{std::string("uniform"),std::string("crown")},"origin");
+    choice(options.ascertainment,{std::string("at-least-one"),std::string("none")},"ascertainment");
+    if (options.x_rate != "auto") {
+        if (!options.x_rate.starts_with("fixed:")) unsupported("x-rate must be auto or fixed:<fraction>");
+        const double eta = parse_number(std::string_view(options.x_rate).substr(6),"fixed x-rate");
+        if (eta < 0 || eta > 1) invalid("X1 rate must be in [0,1]");
+    }
+    ValidationReport result;
+    result.species_units = options.species_units;
+    result.reconciliation = options.reconciliation;
+    result.species_tree = parse_newick(read_text(options.species_tree),true);
+    result.gene_tree = parse_newick(read_text(options.gene_tree),false);
+    result.alignment = parse_fasta(read_text(options.alignment),options.datatype);
+    const auto model = options.model.empty() ? (result.alignment.datatype == Datatype::dna ? "GTR+G4" : result.alignment.datatype == Datatype::aa ? "LG+G4" : "GY94+F3X4+G4") : options.model;
+    result.model = parse_model(model,result.alignment.datatype);
+    const auto mapping = parse_mapping(read_text(options.mapping));
+    std::vector<std::string> alignment_ids, mapping_ids;
+    for (const auto& [id,masks] : result.alignment.masks) { (void)masks; alignment_ids.push_back(id); }
+    for (const auto& [id,species] : mapping) { (void)species; mapping_ids.push_back(id); }
+    if (alignment_ids != result.gene_tree.leaf_labels() || alignment_ids != mapping_ids) invalid("Gene tree, FASTA and mapping ID sets must match exactly");
+    const auto species = result.species_tree.leaf_labels();
+    std::map<std::string,std::size_t> observed;
+    for (const auto& [id,sp] : mapping) {
+        (void)id;
+        if (!std::binary_search(species.begin(),species.end(),sp)) invalid("Mapped species is absent from species tree: " + sp);
+        ++observed[sp];
+    }
+    std::optional<Table> quality;
+    if (options.species_quality) quality = parse_tsv(read_text(*options.species_quality));
+    result.quality = validate_quality(quality,species,observed,options.default_detection,options.fragmented_weight);
+    result.warnings = result.quality.warnings;
+    result.dtl_mode = options.dtl_mode == "auto" ? (options.species_units == "time" ? "dated" : "undated") : options.dtl_mode;
+    if (result.dtl_mode == "dated" && options.species_units != "time") invalid("Dated DTL requires --species-units time; numeric lengths alone do not declare time");
+    if (options.species_metadata) {
+        const auto ages = metadata_height(parse_tsv(read_text(*options.species_metadata)),result.species_tree,options.species_units == "time");
+        if (ages) { result.crown_height = ages; result.warnings.push_back("Species times use the explicit node-age table; Newick branch lengths do not override it"); }
+        else if (options.species_units != "time") result.warnings.push_back("Species metadata is validated but does not define time in the declared units");
+    }
+    if (options.species_units == "time" && !result.crown_height) result.crown_height = validate_ultrametric(result.species_tree);
+    if (options.species_units != "time") {
+        bool lengths = false;
+        for (const auto& node : result.species_tree.nodes) if (node.length) lengths = true;
+        if (lengths) result.warnings.push_back("unused_species_branch_lengths: species lengths are not calendar time and do not enter the common-eta X1 kernel");
+    }
+    if (options.stem_length && (!std::isfinite(*options.stem_length) || *options.stem_length < 0)) invalid("Stem length must be finite and nonnegative");
+    if (result.dtl_mode == "dated") {
+        result.stem_length = options.stem_length ? options.stem_length : result.species_tree.nodes[result.species_tree.root].length;
+        if (!result.stem_length) {
+            result.stem_length = *result.crown_height;
+            result.warnings.push_back("Root stem defaults to crown height; this is a computational assumption, not an estimated age");
+        }
+        if (*result.crown_height == 0 && *result.stem_length <= 0) invalid("Zero-height dated tree requires a positive explicit root stem");
+    } else if (options.stem_length) unsupported("stem-length is defined only for dated DTL");
+    result.warnings.push_back("M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented");
+    return result;
+}
+std::string validation_json(const ValidationReport& report) {
+    std::ostringstream out;
+    out << std::setprecision(17);
+    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.0-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
+    out << ",\n  \"report_kind\": \"validation\",\n  \"status\": \"valid\",\n  \"validation_scope\": \"input_and_model_syntax\",\n  \"analysis_supported\": false,\n";
+    out << "  \"datatype\": " << json_string(datatype_name(report.alignment.datatype)) << ",\n  \"model\": " << json_string(report.model.text);
+    out << ",\n  \"resolved_frequency_mode\": " << json_string(report.model.frequencies) << ",\n  \"species_count\": " << report.species_tree.leaf_labels().size();
+    out << ",\n  \"sequence_count\": " << report.alignment.masks.size() << ",\n  \"alignment_columns\": " << report.alignment.columns << ",\n  \"sites\": " << report.alignment.sites;
+    out << ",\n  \"gene_tree_rooting\": " << json_string(report.gene_tree.unrooted ? "unrooted" : "rooted");
+    out << ",\n  \"species_units\": " << json_string(report.species_units) << ",\n  \"dtl_mode\": " << json_string(report.dtl_mode);
+    if (report.crown_height) out << ",\n  \"crown_height\": " << *report.crown_height;
+    if (report.stem_length) out << ",\n  \"stem_length\": " << *report.stem_length;
+    out << ",\n  \"observation_mode\": " << json_string(report.quality.observation_mode) << ",\n  \"species_quality\": [";
+    bool first = true;
+    for (const auto& [species,q] : report.quality.species) {
+        if (!first) out << ',';
+        first = false;
+        out << "\n    {\"species\": " << json_string(species) << ", \"detection_prob\": " << q.detection << ", \"selected_from\": " << json_string(q.selected_from) << ", \"source\": " << json_string(q.source) << ", \"supplied\": {";
+        bool first_field = true;
+        for (const auto& [name,value] : q.supplied) {
+            if (!first_field) out << ',';
+            first_field = false;
+            out << json_string(name) << ':' << json_string(value);
+        }
+        out << "}}";
+    }
+    out << "\n  ],\n  \"warnings\": [";
+    for (std::size_t i=0;i<report.warnings.size();++i) { if (i) out << ','; out << "\n    " << json_string(report.warnings[i]); }
+    out << "\n  ]\n}\n";
+    return out.str();
+}
+}

@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {"name":"release", "binaryDir":"${sourceDir}/build", "cacheVariables": {"CMAKE_BUILD_TYPE":"Release", "BUILD_TESTING":"ON", "AIOI_ENABLE_REFERENCE_TESTS":"OFF"}},
+    {"name":"sanitize", "inherits":"release", "binaryDir":"${sourceDir}/build-sanitize", "cacheVariables":{"CMAKE_BUILD_TYPE":"Debug", "AIOI_ENABLE_SANITIZERS":"ON"}},
+    {"name":"reference", "inherits":"release", "binaryDir":"${sourceDir}/build-reference", "cacheVariables":{"AIOI_ENABLE_REFERENCE_TESTS":"ON"}}
+  ],
+  "buildPresets": [{"name":"release","configurePreset":"release"},{"name":"sanitize","configurePreset":"sanitize"},{"name":"reference","configurePreset":"reference"}],
+  "testPresets": [{"name":"release","configurePreset":"release","output":{"outputOnFailure":true}},{"name":"sanitize","configurePreset":"sanitize","output":{"outputOnFailure":true}},{"name":"reference","configurePreset":"reference","output":{"outputOnFailure":true}}]
+}
+

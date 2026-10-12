@@ -1,0 +1,48 @@
+Cloning into '.bench-deps/GeneRax-2.1.3'...
+Note: switching to '56f3ed0fb55a6e57397d2816348b70e4c31a3890'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+Submodule 'ext/GeneRaxCore' (https://github.com/BenoitMorel/GeneRaxCore.git) registered for path 'ext/GeneRaxCore'
+Submodule 'ext/MPIScheduler' (https://github.com/BenoitMorel/MPIScheduler) registered for path 'ext/MPIScheduler'
+Cloning into '/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/ext/GeneRaxCore'...
+Cloning into '/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/ext/MPIScheduler'...
+From https://github.com/BenoitMorel/GeneRaxCore
+ * branch            8487673d1d8e1aa8780bb0ae344387da25702dd4 -> FETCH_HEAD
+Submodule path 'ext/GeneRaxCore': checked out '8487673d1d8e1aa8780bb0ae344387da25702dd4'
+Submodule 'ext/MPIScheduler' (https://github.com/BenoitMorel/MPIScheduler.git) registered for path 'ext/GeneRaxCore/ext/MPIScheduler'
+Submodule 'ext/coraxlib' (https://codeberg.org/Exelixis-Lab/coraxlib.git) registered for path 'ext/GeneRaxCore/ext/coraxlib'
+Cloning into '/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/ext/GeneRaxCore/ext/MPIScheduler'...
+Cloning into '/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/ext/GeneRaxCore/ext/coraxlib'...
+From https://github.com/BenoitMorel/MPIScheduler
+ * branch            fcb850f914c241784b20a47e7ed749eedd853803 -> FETCH_HEAD
+Submodule path 'ext/GeneRaxCore/ext/MPIScheduler': checked out 'fcb850f914c241784b20a47e7ed749eedd853803'
+From https://codeberg.org/Exelixis-Lab/coraxlib
+ * branch            a2cf11af8639aa91341ce49a827bd2ef4fc719fb -> FETCH_HEAD
+Submodule path 'ext/GeneRaxCore/ext/coraxlib': checked out 'a2cf11af8639aa91341ce49a827bd2ef4fc719fb'
+Submodule 'lib/difficulty_prediction' (https://github.com/tschuelia/CPythia.git) registered for path 'ext/GeneRaxCore/ext/coraxlib/lib/difficulty_prediction'
+Submodule 'lib/googletest' (https://github.com/lukashuebner/googletest.git) registered for path 'ext/GeneRaxCore/ext/coraxlib/lib/googletest'
+Cloning into '/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/ext/GeneRaxCore/ext/coraxlib/lib/difficulty_prediction'...
+Cloning into '/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/ext/GeneRaxCore/ext/coraxlib/lib/googletest'...
+From https://github.com/tschuelia/CPythia
+ * branch            48bc66139bdca94f49ee521b7e3ef27adac84129 -> FETCH_HEAD
+Submodule path 'ext/GeneRaxCore/ext/coraxlib/lib/difficulty_prediction': checked out '48bc66139bdca94f49ee521b7e3ef27adac84129'
+From https://github.com/lukashuebner/googletest
+ * branch            44dd29722650b78491a65b6f1339a03dd4a480ba -> FETCH_HEAD
+Submodule path 'ext/GeneRaxCore/ext/coraxlib/lib/googletest': checked out '44dd29722650b78491a65b6f1339a03dd4a480ba'
+From https://github.com/BenoitMorel/MPIScheduler
+ * branch            4de3738a7d6f59ec8700737eac257780e63b3ee9 -> FETCH_HEAD
+Submodule path 'ext/MPIScheduler': checked out '4de3738a7d6f59ec8700737eac257780e63b3ee9'

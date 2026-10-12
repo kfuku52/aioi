@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "inputs_unchanged": true,
+  "original_bundle_manifest_unchanged": true,
+  "independent_RF_checks": 124,
+  "fixed_score_dense_replays": 62,
+  "max_dense_score_delta": 9.094947017729282e-13,
+  "independent_SciPy_sequence_checks": 62,
+  "max_SciPy_sequence_delta": 4.092726157978177e-12,
+  "DTLX_eta0_equals_DTL_checks": 22,
+  "max_nesting_delta": 0.0,
+  "DTLX_incumbent_and_shared_cap_checks": 22,
+  "schemas_valid": true,
+  "global_best_traces_monotone": true,
+  "binaries_unchanged": {}
+}

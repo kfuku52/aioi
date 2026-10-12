@@ -1,0 +1,36 @@
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:LG+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "aa",
+  "model": "LG+G4",
+  "resolved_frequency_mode": "",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 12,
+  "sites": 12,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}

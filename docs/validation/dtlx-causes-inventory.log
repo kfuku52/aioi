@@ -1,0 +1,139 @@
+{
+  "primary_pairs": 224,
+  "paired_T_transitions": {
+    "same_zero_status": 180,
+    "zero_to_positive": 6,
+    "positive_to_zero": 6
+  },
+  "six_case_channel": [
+    {
+      "dataset": "x1-06-s8-eta0.05-n100-NJ",
+      "species_induced_tree": "(((((g001,g002),g003),g004),g000),g005)",
+      "returned_tree": "((((g001,g002),(g003,g004)),g000),g005)",
+      "true_tree": "((((g003,g004),g005),(g001,g002)),g000)",
+      "channel_probability_returned": "2/27",
+      "channel_probability_truth": "0",
+      "polynomial_returned": [
+        "0",
+        "1/2",
+        "-1",
+        "1/2",
+        "0"
+      ],
+      "polynomial_truth": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "degree_bound": 4,
+      "eta_probe": "1/3",
+      "support": 21,
+      "probability_sum": "1"
+    },
+    {
+      "dataset": "x1-06-s8-eta0.2-n100-NJ",
+      "species_induced_tree": "(((((g001,g002),g003),g004),g000),g005)",
+      "returned_tree": "((((g001,g002),(g003,g004)),g000),g005)",
+      "true_tree": "((((g003,g004),g005),(g001,g002)),g000)",
+      "channel_probability_returned": "2/27",
+      "channel_probability_truth": "0",
+      "polynomial_returned": [
+        "0",
+        "1/2",
+        "-1",
+        "1/2",
+        "0"
+      ],
+      "polynomial_truth": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "degree_bound": 4,
+      "eta_probe": "1/3",
+      "support": 21,
+      "probability_sum": "1"
+    },
+    {
+      "dataset": "x1-06-s8-eta0.5-n100-NJ",
+      "species_induced_tree": "(((((g001,g002),g003),g004),g000),g005)",
+      "returned_tree": "(((((g001,g002),g003),g000),g004),g005)",
+      "true_tree": "((((g004,g005),g003),g000),(g001,g002))",
+      "channel_probability_returned": "2/27",
+      "channel_probability_truth": "0",
+      "polynomial_returned": [
+        "0",
+        "1/2",
+        "-1",
+        "1/2",
+        "0"
+      ],
+      "polynomial_truth": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "degree_bound": 4,
+      "eta_probe": "1/3",
+      "support": 21,
+      "probability_sum": "1"
+    },
+    {
+      "dataset": "msc-N0.5-01-etaNone-n100-NJ",
+      "species_induced_tree": "((((((g001,g002),g003),g004),(g006,g007)),g005),g000)",
+      "returned_tree": "((((g001,g002),(g003,g004)),((g006,g007),g005)),g000)",
+      "true_tree": "((((g001,g002),(g003,g004)),((g006,g007),g005)),g000)",
+      "channel_probability_returned": "1/27",
+      "channel_probability_truth": "1/27",
+      "polynomial_returned": [
+        "0",
+        "0",
+        "1/4",
+        "-1/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "polynomial_truth": [
+        "0",
+        "0",
+        "1/4",
+        "-1/4",
+        "0",
+        "0",
+        "0"
+      ],
+      "degree_bound": 6,
+      "eta_probe": "2/3",
+      "support": 73,
+      "probability_sum": "1"
+    }
+  ],
+  "positive_eta_draws": 24,
+  "positive_eta_draws_with_unrooted_change": 16,
+  "positive_eta_draws_without_blocks": 7,
+  "positive_eta_draws_root_change": 7,
+  "baseline_ceiling": {
+    "100": {
+      "inputs": 64,
+      "perfect_unrooted": 38,
+      "mean_RF": 0.06077302631578947
+    },
+    "500": {
+      "inputs": 64,
+      "perfect_unrooted": 62,
+      "mean_RF": 0.001644736842105263
+    },
+    "2000": {
+      "inputs": 64,
+      "perfect_unrooted": 64,
+      "mean_RF": 0.0
+    }
+  }
+}

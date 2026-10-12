@@ -1,0 +1,15 @@
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "DNA_undated_baseline_validation",
+  "native_ctest": "7/7",
+  "sanitizer_ctest": "7/7",
+  "native_model_checks": 13904,
+  "minimum_run_schema_reports_validated": 5,
+  "original_spec_file_hashes_verified": 21,
+  "performance_report": "docs/performance_first.md",
+  "complete_specification": false,
+  "remote_ci_executed": false,
+  "final_tree_reevaluation_matches": true
+}

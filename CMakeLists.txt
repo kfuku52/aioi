@@ -1,0 +1,108 @@
+cmake_minimum_required(VERSION 3.20)
+project(aioi VERSION 0.1.0 LANGUAGES CXX)
+
+include(CTest)
+include(GNUInstallDirs)
+option(AIOI_ENABLE_REFERENCE_TESTS "Run development-only Python mathematical oracles" OFF)
+option(AIOI_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
+option(AIOI_BUILD_BENCHMARKS "Build development-only deterministic CPU benchmark" OFF)
+include(cmake/Beagle.cmake)
+
+add_library(aioi_core
+    src/tree/newick.cpp
+    src/io/input.cpp
+    src/observation/quality.cpp
+    src/io/validation.cpp
+    src/sequence/likelihood.cpp
+    src/reconciliation/undated.cpp
+    src/search/nni.cpp
+    src/search/optimize.cpp
+    src/search/parameters.cpp
+    src/io/sha256.cpp
+    src/cli/analysis.cpp
+)
+target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS})
+add_dependencies(aioi_core aioi_beagle_cpu)
+target_compile_features(aioi_core PUBLIC cxx_std_20)
+set_target_properties(aioi_core PROPERTIES CXX_EXTENSIONS OFF)
+target_include_directories(aioi_core PUBLIC include)
+target_compile_options(aioi_core PRIVATE
+    $<$<CXX_COMPILER_ID:GNU,Clang,AppleClang>:-Wall;-Wextra;-Wpedantic;-Wconversion;-Wshadow>
+)
+
+add_executable(aioi src/cli/main.cpp)
+target_link_libraries(aioi PRIVATE aioi_core)
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
+if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_benchmark benchmarks/first_baseline.cpp)
+    target_link_libraries(aioi_benchmark PRIVATE aioi_core)
+    add_executable(aioi_dtlx_profile benchmarks/dtlx_profile.cpp)
+    target_link_libraries(aioi_dtlx_profile PRIVATE aioi_core)
+endif()
+
+if(AIOI_ENABLE_SANITIZERS)
+    if(NOT CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        message(FATAL_ERROR "Sanitizers require a supported GCC or Clang compiler")
+    endif()
+    target_compile_options(aioi_core PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+    target_link_options(aioi_core PUBLIC -fsanitize=address,undefined)
+    foreach(target IN ITEMS aioi_beagle aioi_beagle_cpu)
+        target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+    endforeach()
+endif()
+
+if(BUILD_TESTING)
+    add_executable(aioi_model_tests tests/unit/model_tests.cpp)
+    target_link_libraries(aioi_model_tests PRIVATE aioi_core)
+    add_test(NAME model_correctness COMMAND aioi_model_tests)
+    add_executable(aioi_input_tests tests/unit/input_tests.cpp)
+    target_link_libraries(aioi_input_tests PRIVATE aioi_core)
+    add_test(NAME input_contract COMMAND aioi_input_tests)
+    set_tests_properties(input_contract PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}")
+    foreach(datatype IN ITEMS dna aa codon)
+        if(datatype STREQUAL "dna")
+            set(model "GTR+G4")
+        elseif(datatype STREQUAL "aa")
+            set(model "LG+G4")
+        else()
+            set(model "GY94+F3X4+G4")
+        endif()
+        add_test(NAME validate_${datatype} COMMAND aioi validate
+            --species-tree "${CMAKE_CURRENT_SOURCE_DIR}/examples/species.nwk"
+            --gene-tree "${CMAKE_CURRENT_SOURCE_DIR}/examples/initial_gene.nwk"
+            --alignment "${CMAKE_CURRENT_SOURCE_DIR}/examples/family.${datatype}.fasta"
+            --mapping "${CMAKE_CURRENT_SOURCE_DIR}/examples/gene_to_species.tsv"
+            --species-quality "${CMAKE_CURRENT_SOURCE_DIR}/examples/species_quality.tsv"
+            --datatype ${datatype} --model ${model} --species-units time)
+    endforeach()
+    add_test(NAME cli_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/cli_contract.cmake")
+    add_test(NAME analysis_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/analysis_contract.cmake")
+endif()
+
+if(AIOI_ENABLE_REFERENCE_TESTS)
+    if(NOT BUILD_TESTING)
+        message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
+    endif()
+    find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
+        --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
+endif()
+
+install(TARGETS aioi RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
+if(APPLE)
+    set_target_properties(aioi PROPERTIES INSTALL_RPATH "@executable_path/../${CMAKE_INSTALL_LIBDIR}")
+else()
+    set_target_properties(aioi PROPERTIES INSTALL_RPATH "$ORIGIN/../${CMAKE_INSTALL_LIBDIR}")
+endif()
+install(FILES LICENSE THIRD_PARTY_NOTICES dependencies.lock.json
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/aioi")
+install(FILES docs/dependencies/beagle-LICENSE.txt
+    DESTINATION "${CMAKE_INSTALL_DATADIR}/aioi/licenses")

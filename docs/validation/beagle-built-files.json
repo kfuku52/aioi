@@ -1,0 +1,44 @@
+{
+  "commit": "615c85312953c7febffc0d79b213d060e5302412",
+  "archive_sha256": "266e503b29780dc16c1d2ec692466dd7c8a50a2e460fc8cf6fa35941c9c79c40",
+  "active_link_objects": [
+    "CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o",
+    "CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/Plugin.cpp.o",
+    "CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o",
+    "CMakeFiles/aioi_beagle_cpu.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o"
+  ],
+  "upstream_files_verified_against_archive": 20,
+  "built_files": {
+    "libhmsbeagle/BeagleImpl.h": "1e29ad85b43d3e3f51ce882430726ac90e2bcab199983596fce37343ba502c80",
+    "libhmsbeagle/CPU/BeagleCPU4StateImpl.h": "bc866d351c0bb4b376d8053926ddb040330b51f890cc9c6a7c01cbea8f88ef02",
+    "libhmsbeagle/CPU/BeagleCPU4StateImpl.hpp": "85f67b8ef6c136d43b78f021e5f11e417a19fc5bb5df38efbcd03d8f5ed074fb",
+    "libhmsbeagle/CPU/BeagleCPUImpl.h": "7a3c8c6d5c10495cf673d56c691b33707eeaebbac313d37476d3fb9fcb898428",
+    "libhmsbeagle/CPU/BeagleCPUImpl.hpp": "8a007e95060b1def0f63a348ee555ec68db771a78d9ea5e6291e4391457bbbe5",
+    "libhmsbeagle/CPU/BeagleCPUPlugin.cpp": "8efd00f6f274872dbc50349fa6206abb22b517bc174ce5ca731011702a6650ee",
+    "libhmsbeagle/CPU/BeagleCPUPlugin.h": "90400024a15200142b892c5af13c460076b5207bd579e64bb308e9b07af0b0de",
+    "libhmsbeagle/CPU/EigenDecomposition.h": "8cc0f04cd66b93db113f673237283759917f8149333ee887cda7831c5be3f993",
+    "libhmsbeagle/CPU/EigenDecompositionCube.h": "8634e9c153017bf4ced74f0cf60c70bab2d87318b87120f218cb8a0422366e45",
+    "libhmsbeagle/CPU/EigenDecompositionCube.hpp": "662f02d1289887b49229702207adcf39355e7e8b4c83d3c6cddf7b2d51e7c3e3",
+    "libhmsbeagle/CPU/EigenDecompositionSquare.h": "a1c047265cf47934f40a2ad2a54984b9d846c40513c1c0f365a3017a98d5f90a",
+    "libhmsbeagle/CPU/EigenDecompositionSquare.hpp": "f462a3494cd85bb619bdf651bdc48be71ad96f1ba43f75531407c87bd9a92898",
+    "libhmsbeagle/CPU/Precision.h": "b475bf821a4bf41b9fa5b260867b323b7f1c991d6a74210b0064ef62f7d348bd",
+    "libhmsbeagle/beagle.h": "e52cf212c6fa4e5861b6f5ec57e69b0abb2a69ee3e2b04de22c6bb81ec5c0282",
+    "libhmsbeagle/benchmark/BenchmarkHelper.h": "7be91676ba16c12b0d2a64d3996dafe0f3853399d99a39e357ac4a343f48d8ad",
+    "libhmsbeagle/platform.h": "d5cda68ccd754b9139e6de4a33b71d456764b92131f38a6fe1de278284eaaca5",
+    "libhmsbeagle/plugin/Plugin.cpp": "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af",
+    "libhmsbeagle/plugin/Plugin.h": "b3169fd02248be6ef14aa531271cea71d03d424bf692d7e51bf4faf1fb0faf32",
+    "libhmsbeagle/plugin/SharedLibrary.h": "e92f48fe33be2cdff36ba303e34e8b9ad574ff7947e1b74e5f126b0605ab0005",
+    "libhmsbeagle/plugin/UnixSharedLibrary.cpp": "e8297973c737eec7ee76d022a3a7b23655be1203a5fd2e9d6f6442400d5aec13"
+  },
+  "generated_overlays": {
+    "beagle-overlay/beagle.cpp": "fdf4df1a2908368baafc6ed100e67ead6d77c57f1acc26789f31ada5aee3054c",
+    "beagle-overlay/libhmsbeagle/plugin/UnixSharedLibrary.h": "d2a350bf950a6e5e73b41bbfcbdb3f665b1bb81c7a665f26cda909482c0d95bb"
+  },
+  "excluded": [
+    "libhmsbeagle/benchmark/linalg.cpp",
+    "libhmsbeagle/benchmark/linalg.h",
+    "libhmsbeagle/benchmark/BeagleBenchmark.cpp",
+    "beagleGetBenchmarkedResourceList API definition"
+  ],
+  "audit_scope": "local macOS arm64 generic CPU build; other targets pending"
+}

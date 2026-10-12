@@ -1,0 +1,25 @@
+# Development history
+
+[Migration verification](validation/repository-handoff.json) records source and
+specification integrity. [Fresh native tests](validation/repository-handoff-ctest.log)
+record verification from the new root.
+
+## Recovered checkpoint
+
+- Production baseline: CPU C++20 DNA, undated DTL/DTLX, ML parameter and branch
+  fitting, NNI/SPR and all-edge root exploration. The full specification remains
+  partially implemented; see [implementation status](implementation_status.md).
+- Completed research: T/ILS identifiability diagnostics, process calibration,
+  independently verified MSC topology probabilities, X2 reference checks, and
+  fresh X1/X2 comparisons. Two X layers did not improve the ILS-condition tree
+  accuracy in the completed comparison.
+- Interrupted work: `benchmarks/msc_search.cpp` had passed a four-species smoke
+  run and an address/undefined-behavior sanitizer smoke. The pending step is a
+  fresh four/eight-species study comparing root maximization, root summation,
+  and sequence-only exploration with the same search settings.
+
+MSC here is an experimental single-copy topology prior with known species
+coalescent branches. It does not integrate gene times with the sequence model,
+estimate demography, or implement D/T/L plus MSC. It is not an installed CLI
+feature. Public repositories, pushes, and releases remain outside the authorized
+scope.

@@ -1,0 +1,33 @@
+{
+  "command": [
+    "/tmp/benchmark/T/aioi-optimized-relocated-ft0kk6wh/distribution/bin/aioi",
+    "infer",
+    "--species-tree",
+    "/opt/benchmark/user/benchmark/import/examples/species.nwk",
+    "--gene-tree",
+    "/opt/benchmark/user/benchmark/import/examples/initial_gene.nwk",
+    "--alignment",
+    "/opt/benchmark/user/benchmark/import/examples/family.dna.fasta",
+    "--mapping",
+    "/opt/benchmark/user/benchmark/import/examples/gene_to_species.tsv",
+    "--datatype",
+    "dna",
+    "--model",
+    "JC",
+    "--reconciliation",
+    "DL",
+    "--root-search",
+    "all",
+    "--topology-moves",
+    "spr",
+    "--max-rounds",
+    "100",
+    "--max-evaluations",
+    "500000"
+  ],
+  "exit_code": 0,
+  "cleared_environment": true,
+  "PATH": "/nonexistent",
+  "requires_developer_tools_for_runtime": false,
+  "local_smoke_not_full_clean_OS_acceptance": true
+}

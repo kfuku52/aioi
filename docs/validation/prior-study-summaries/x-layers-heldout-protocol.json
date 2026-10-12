@@ -1,0 +1,64 @@
+{
+  "seed": 20261123,
+  "independent_H": 48,
+  "observed_genealogies": 72,
+  "inputs": 144,
+  "DTL_histories": 24,
+  "DTL_histories_per_phi": 8,
+  "phi": [
+    [
+      0.03,
+      0,
+      0.1
+    ],
+    [
+      0.12,
+      0.06,
+      0.2
+    ],
+    [
+      0.05,
+      0.2,
+      0.15
+    ]
+  ],
+  "DTL_eta": [
+    0,
+    0.5
+  ],
+  "MSC_genealogies": 24,
+  "MSC_populations": [
+    0.05,
+    0.5,
+    2
+  ],
+  "species": 4,
+  "observed_copies": 4,
+  "selection": "DTL history count exactly four; no selection on realized X, shape discordance, inferred RF or outcome. MSC has one haploid sample per species.",
+  "models": [
+    "one X1 layer",
+    "two identical X1 layers with shared eta"
+  ],
+  "fairness": "Same actual native DTL backend, molecular branch fits, all three U/all 15 roots, four parameters, [0,20]/[0,1] bounds, starts, 240 simplex iterations, five coordinate passes, 15000 objective calls/root and 60 seconds/profile process. Serial rotated model order.",
+  "objective": "JC optimized branch likelihood + actual summed native DTL composed with normalized X channel(s). Root point ML.",
+  "initialization": "Identical all-root DTL fits used as seeds; no true root/tree/parameters used.",
+  "limits": [
+    "Small-tree enumeration only, not a production model or scaling claim.",
+    "Same-root local continuous optimization is not globally certified.",
+    "Copy-count selector differs from native N>=1; shared across methods.",
+    "Reconciliation profiles depend on species/mapping/topology, not DNA; shared across 100/500 prefixes.",
+    "No model was selected from held-out RF."
+  ],
+  "statistics": "Paired bootstrap over the 24 independent genealogies in each condition; shared prefixes and paired eta keep the same H identifier.",
+  "source_sha256": {
+    "/opt/benchmark/user/benchmark/import/benchmarks/generax/x_layers_heldout.py": "251554636f33372e6f003bc10acd177168658115796357d449520ededfc8f07b",
+    "/opt/benchmark/user/benchmark/import/benchmarks/x_layers_reference.cpp": "f27957eb2e20f85102e2075c9581ef1afaaf3c6a4d169f427c176fc80fd116dd",
+    "/opt/benchmark/user/benchmark/import/benchmarks/dtlx_identifiability.cpp": "f73ee0d68b977c5d18c8ea18cfff79528caf5e497235702a151b6bf3ef5f29a6"
+  },
+  "executables_sha256": {
+    "/opt/benchmark/user/benchmark/import/.validation/dtlx-identifiability/aioi_x_layers_reference": "e53fd31b662c3d9da590d37379b10202c76f35c06f62260aa85f57abf2305e57",
+    "/opt/benchmark/user/benchmark/import/.validation/dtlx-identifiability/aioi_diagnostic": "871819a5b415b7d4c6b81a7776a88e2db69f90d9e659dfb6561dc868612c19f4",
+    "/opt/benchmark/user/benchmark/import/install-dtlx-improved/bin/aioi": "9b8f36f005ae4b5b1155f29bbd728bba1c49678402e5a42066ca703abfa1ba4a"
+  },
+  "kernel_sha256": "a10665c4f8145871342cc335a6611993258e67f69182dbfa4ee193c94c522c4a"
+}

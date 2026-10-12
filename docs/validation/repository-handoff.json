@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "date": "2026-10-12",
+  "source_files_verified": 365,
+  "original_spec_files_verified": 21,
+  "original_zip_sha256": "f4903f2e94f05966dc0dc809a974a9290d10ffe7347541ffc9686d85d01581da",
+  "prior_summary_sha256": {
+    "docs/validation/prior-study-summaries/msc-mechanism-study-analysis.json": "dc1f5fba646eb9a360d9f6710f3f34d0de280eba5ef7afce4e1f117142cd07f5",
+    "docs/validation/prior-study-summaries/msc-mechanism-study-protocol.json": "0f7adab6bf4c64512dd4907396549e19a499e052b6a592c9407f11cf0cc5dfb0",
+    "docs/validation/prior-study-summaries/dtlx-process-calibration-analysis.json": "ea0020d1154fb1f08dfea3ffc58a80177d00cf14be798202ff22fa4069456466",
+    "docs/validation/prior-study-summaries/dtlx-process-calibration-protocol.json": "5fc83a4764c28943418132faff654a9ae9066aa147b58ee48bda47be1f897f4b",
+    "docs/validation/prior-study-summaries/x2-reference-study-analysis.json": "4bf7e8c0a426e77d52393e290c1df52e56b3d6c35116cfbf1366dcba345bcb16",
+    "docs/validation/prior-study-summaries/x2-reference-study-protocol.json": "a876a0d3f1c7efdaffca5bd9136fcf6ffc17c11807caa6a67b1a67479a9d0ca2",
+    "docs/validation/prior-study-summaries/x-layers-heldout-analysis.json": "f42005542e387a9e6d0429a7c669fca579aafb9e257b8e61b1e57b5fb6753824",
+    "docs/validation/prior-study-summaries/x-layers-heldout-protocol.json": "35eadae241544c26724b6a1104edb5ddad9a2c1ef40fcde03a1b22f5b4165435"
+  },
+  "policy": "Original directory preserved. Native builds are regenerated; bulk prior results are copied locally and ignored by Git. Historical JSON retains original absolute paths as provenance."
+}

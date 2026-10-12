@@ -1,0 +1,80 @@
+{
+  "DTL-X1:eta0:n100": {
+    "independent_families": 24,
+    "X1_RF": 0.08333333333333333,
+    "X2_RF": 0.041666666666666664,
+    "delta": -0.041666666666666664,
+    "CI95": [
+      -0.125,
+      0.0
+    ],
+    "wins": 1,
+    "ties": 23,
+    "losses": 0
+  },
+  "DTL-X1:eta0:n500": {
+    "independent_families": 24,
+    "X1_RF": 0.0,
+    "X2_RF": 0.0,
+    "delta": 0.0,
+    "CI95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 24,
+    "losses": 0
+  },
+  "DTL-X1:eta0.5:n100": {
+    "independent_families": 24,
+    "X1_RF": 0.125,
+    "X2_RF": 0.125,
+    "delta": 0.0,
+    "CI95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 24,
+    "losses": 0
+  },
+  "DTL-X1:eta0.5:n500": {
+    "independent_families": 24,
+    "X1_RF": 0.0,
+    "X2_RF": 0.0,
+    "delta": 0.0,
+    "CI95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 24,
+    "losses": 0
+  },
+  "MSC:etaNone:n100": {
+    "independent_families": 24,
+    "X1_RF": 0.3333333333333333,
+    "X2_RF": 0.3333333333333333,
+    "delta": 0.0,
+    "CI95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 24,
+    "losses": 0
+  },
+  "MSC:etaNone:n500": {
+    "independent_families": 24,
+    "X1_RF": 0.20833333333333334,
+    "X2_RF": 0.20833333333333334,
+    "delta": 0.0,
+    "CI95": [
+      0.0,
+      0.0
+    ],
+    "wins": 0,
+    "ties": 24,
+    "losses": 0
+  }
+}

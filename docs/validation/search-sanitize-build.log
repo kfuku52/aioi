@@ -1,0 +1,17 @@
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: /opt/benchmark/user/benchmark/import/build-sanitize
+[  9%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  9%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[ 13%] Linking CXX shared library lib/libhmsbeagle.dylib
+[ 18%] Built target aioi_beagle
+[ 22%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 27%] Built target aioi_beagle_cpu
+[ 72%] Built target aioi_core
+[ 86%] Linking CXX executable aioi
+[ 86%] Linking CXX executable aioi_input_tests
+[ 86%] Building CXX object CMakeFiles/aioi_model_tests.dir/tests/unit/model_tests.cpp.o
+[ 90%] Built target aioi_input_tests
+[ 95%] Built target aioi
+[100%] Linking CXX executable aioi_model_tests
+[100%] Built target aioi_model_tests

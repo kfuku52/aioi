@@ -1,0 +1,85 @@
+# aioi
+
+C++20 software for single-family gene-tree reconstruction with a fixed species
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.0-dev
+provides a **DNA / undated scientific baseline**, with summed DTL+X1 likelihoods
+and heuristic NNI/SPR/root search with native ML parameter estimation.
+It is not the completed specification.
+
+Numerical models: JC/HKY/GTR, conditional-mean Gamma and invariant sites;
+undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
+Default ML estimates DNA/ASRV and shared undated DTL/X1 parameters; explicit fixed
+mode preserves supplied values. Numerical evaluation uses CPU BEAGLE and double
+precision. AA/codon syntax validation is available; their likelihoods, FreeRate,
+dated inference, MAP priors, traceback and resume
+remain unsupported (exit 3).
+
+Build with a C++20 compiler and CMake >=3.20:
+
+```sh
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_TESTING=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
+cmake --build build --parallel
+ctest --test-dir build --output-on-failure
+cmake --install build --prefix "$PWD/install"
+install/bin/aioi resources
+```
+
+Configure fetches immutable, SHA-256-verified BEAGLE source if absent. For offline
+builds pass `-DAIOI_BEAGLE_SOURCE_DIR=/path/to/pinned/beagle-source`.
+[Dependency audit](docs/dependency_audit.md) explains the generic CPU subset,
+license boundary and generated source overlays. Runtime never downloads code.
+Normal configure/build/install/CLI never calls Python, pip, Rust or nwkit.
+
+The workstation's CMake is
+`.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake`, with sibling
+`ctest`. This bootstrap is optional if CMake is already installed.
+
+Put `{"duplication":0.08,"transfer":0.04,"loss":0.15}` in rates.json, then:
+
+```sh
+build/aioi evaluate --species-tree examples/species.nwk \
+  --gene-tree examples/initial_gene.nwk --alignment examples/family.dna.fasta \
+  --mapping examples/gene_to_species.tsv --datatype dna --model 'GTR+G4' \
+  --species-quality examples/species_quality.tsv --parameter-mode fixed \
+  --dtl-parameters rates.json --x-rate fixed:0.1 --prefix result/family
+```
+
+Use `infer` for bounded branch optimization and NNI/SPR/all-edge root search.
+For ML inference, omit `--parameter-mode fixed` and `--x-rate fixed:0.1` above;
+the DTL file is optional and supplies starting values if present.
+All gene branches need explicit lengths for `evaluate`; `infer` initializes
+missing lengths to 0.1 and records the count. Fixed substitution defaults and
+explicit overrides are documented by `aioi --help`. No model fallback occurs.
+Search budgets return 6 and retain best-so-far; existing outputs require --force.
+
+Auto-DTLX profiles eta in current-tree root candidates and retains an eta=0
+incumbent obtained with a sequence start inside the shared cap. Optional
+`--x-penalty LAMBDA` adds an explicitly labelled linear eta penalty; default 0
+keeps ML. Positive values require calibration for the intended data and do not
+guarantee better tree accuracy. `--root-support conditional` reports root weights
+at fitted parameters; they are not bootstrap support or integrated posteriors.
+Use `--root-support off` to avoid that diagnostic cost.
+
+Analysis JSON meets the minimum run schema, but its **file contract is
+baseline-partial**: gene tree, run/diagnostics, quality and search trace only.
+Latent tree/reconciliation are unavailable; no completed marker is emitted.
+`validate` remains a separate input/model-syntax report (analysis_supported=false).
+
+Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
+`build/aioi_benchmark new-output-directory`. It generates a deterministic
+50-species/100-sequence workload and separates sequence/DTL/DTLX timings.
+See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
+[DTLX failure causes and diagnostic evidence](docs/dtlx_failure_causes.md),
+[implemented DTLX improvements and fresh evaluation](docs/dtlx_improvements.md),
+[optimized implementation and fresh comparison](docs/accuracy_generax_optimized.md),
+[expanded condition comparison and improvement priorities](docs/accuracy_generax_expanded.md),
+[final held-out ML comparison](docs/accuracy_generax_ml_multistart.md),
+[earlier ML comparison](docs/accuracy_generax_ml.md),
+[first performance evaluation](docs/performance_first.md),
+[implementation status](docs/implementation_status.md),
+[numeric models](docs/substitution_models.md), [model](docs/model.md), and
+[file formats](docs/file_formats.md).
+
+The original ZIP, extracted bundle and 21-file SHA-256 manifest are unchanged.
+MIT project; no publication, remote repository or push has been performed.

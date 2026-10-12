@@ -1,0 +1,13 @@
+{"dataset": "dl-02-500", "method": "aioi_DL_ml", "status": "success", "wall_seconds": 0.896039042}
+{"dataset": "dl-02-500", "method": "aioi_DTL_ml", "status": "success", "wall_seconds": 0.953806958}
+{"dataset": "dl-02-500", "method": "aioi_DTLX_ml", "status": "success", "wall_seconds": 1.2502301249999999}
+{"dataset": "dtl-07-100", "method": "aioi_DTL_ml", "status": "success", "wall_seconds": 1.5099819169999997}
+{"dataset": "dtl-07-100", "method": "aioi_DTLX_ml", "status": "success", "wall_seconds": 2.853274708}
+{"dataset": "dtl-07-100", "method": "aioi_DL_ml", "status": "success", "wall_seconds": 2.225990834}
+{"dataset": "dtl-17-100", "method": "aioi_DTLX_ml", "status": "success", "wall_seconds": 0.777399707999999}
+{"dataset": "dtl-17-100", "method": "aioi_DL_ml", "status": "success", "wall_seconds": 0.6038957499999995}
+{"dataset": "dtl-17-100", "method": "aioi_DTL_ml", "status": "success", "wall_seconds": 0.4382498340000005}
+{"dataset": "dtl-27-100", "method": "aioi_DL_ml", "status": "success", "wall_seconds": 0.3675322919999999}
+{"dataset": "dtl-27-100", "method": "aioi_DTL_ml", "status": "success", "wall_seconds": 0.42807137500000003}
+{"dataset": "dtl-27-100", "method": "aioi_DTLX_ml", "status": "success", "wall_seconds": 0.5895872499999992}
+{"completed": 12, "partial": 0}

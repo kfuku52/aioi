@@ -1,0 +1,76 @@
+# Native dependency audit, 2026-10-11
+
+BEAGLE is pinned to commit 615c85312953c7febffc0d79b213d060e5302412, source
+version 4.1.0 (PRE-RELEASE). Archive SHA-256 is in dependencies.lock.json.
+Source: https://github.com/beagle-dev/beagle-lib/tree/615c85312953c7febffc0d79b213d060e5302412
+License: MIT, copyright 2025 Phylogenetic Likelihood Working Group, preserved
+in dependencies/beagle-LICENSE.txt and installed with the binary.
+
+Compiled subset: beagle.cpp, plugin/Plugin.cpp, plugin/UnixSharedLibrary.cpp,
+CPU/BeagleCPUPlugin.cpp and generic CPU headers. No CUDA/OpenCL/JNI/OpenMP/SSE/AVX
+plugin target, libtool, third-party Eigen, Python or Rust dependency is compiled.
+CPU eigen headers consume supplied eigensystems; aioi defines its own DNA Q.
+
+Further review found MrBayes/PAUP provenance notes in upstream benchmark/linalg.cpp.
+**That file, BeagleBenchmark.cpp, its include and the resource-benchmark API
+beagleGetBenchmarkedResourceList are excluded.** Ordinary likelihood APIs remain.
+cmake/Beagle.cmake generates an explicit core-source overlay; original pinned
+sources stay unchanged. Initial preliminary measurements used a broader build;
+retained final performance evidence uses this CPU subset. The provenance-noted
+source is not compiled or packaged in the final subset.
+
+Upstream CMake forces native CPU tuning and a universal macOS build. aioi defines
+minimal targets with no -march=native and no forced architecture. A generated
+loader-header overlay resolves plugins beside the core library via dladdr, without
+development-library-path environment variables. API/core/license hashes are
+checked at configure time. FetchContent verifies the archive when downloaded;
+a source-directory option permits offline builds. Compiled source/overlay hashes
+are recorded in validation/beagle-built-files.json. This is an internal modified
+subset, not a general-purpose BEAGLE SDK/replacement distribution.
+
+beagleCreateInstance requires CPU, double, manual log scaling and no threading.
+Returned CPU/double flags are checked. Observed resource: CPU (arm64),
+CPU-4State-Double; effective threads=1. RAII releases instances on exception and
+normal paths. Both aioi and BEAGLE targets are ASan/UBSan-instrumented for tests.
+Native pruning independently checks CPU likelihoods.
+
+Local linkage: aioi, libhmsbeagle.1.dylib and libhmsbeagle-cpu.41.so depend only on
+the pinned subset, libc++ and libSystem. A relocated install is smoke-tested with
+a cleared environment and unusable PATH. This is macOS arm64 evidence, not a clean
+OS or other-platform acceptance test. 20/61 states, SIMD, Linux/Windows packaging,
+and full inference/traceback/resume distribution remain pending.
+
+CMake 3.31.8 is a development tool and is not shipped. Runtime is offline.
+No remote repository, publication or push was performed.
+
+## 2026-10-11 search follow-up
+
+The generated `beagle.cpp` overlay additionally changes `scoreFlags`'s mask to
+`unsigned long`. Its 64-bit scan otherwise shifts a negative signed value, as
+reported by UBSan. The pinned upstream source remains unchanged. Both aioi and
+BEAGLE are instrumented; the follow-up CTest uses `UBSAN_OPTIONS=halt_on_error=1`
+and `ASAN_OPTIONS=halt_on_error=1`, so recovery cannot hide a sanitizer error.
+The active source closure and generated overlays are recorded separately in
+`validation/beagle-search-built-files.json`; baseline manifests remain historical.
+
+GeneRax 2.1.3/AGPL and its dependencies are fetched only under `.bench-deps/`
+for independent executable comparison. They are not included in aioi CMake,
+linked, installed, or copied into product implementation. AsymmeTree 2.3.2/MIT
+and its Python dependencies are likewise confined to the development benchmark
+environment. No runtime Python dependency or binding has been added. The
+benchmark environment has its own lock/provenance and reproduction instructions.
+
+DTLX validation additionally uses development-only msprime 1.4.4 / tskit 1.0.3
+and the external GPL-3.0 MLMSC checkout at
+6efa679add6a429ae5fbe98c56f56366b0922449. These are isolated in .bench-deps and
+neither copied, translated nor linked into aioi/aioi_core or its installed
+runtime. The independent benchmark wrapper for the scikit-bio API rename
+contains no MLMSC scientific code. The original simulator source and license
+hashes are recorded in the DTLX study's provenance. A transfer-path regression
+in that pinned simulator invalidates its joint DTL+ILS cohort; logs are
+retained and that cohort is excluded. A separate MLMSC-II checkout at
+d4b364521f1a3a67d02edda68a6209912afe6c9e successfully supplies the later
+independent DTL+ILS benchmark. Its GPL code remains external and unchanged;
+the zero-DTL MSC limit is independently audited, with full joint normalization
+explicitly not certified. Native product runtime dependencies remain
+BEAGLE's audited CPU subset, the C++ standard library and OS libraries.

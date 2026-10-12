@@ -1,0 +1,52 @@
+{
+  "seed": 20261109,
+  "independent_families": 48,
+  "species": 4,
+  "sites": [
+    100,
+    500
+  ],
+  "starts": [
+    "NJ",
+    "random"
+  ],
+  "intervals": [
+    0.05,
+    0.5,
+    2
+  ],
+  "shapes": [
+    "balanced",
+    "ladder"
+  ],
+  "families_per_interval_and_shape": 8,
+  "sequence_scale": 0.1,
+  "native_caps": {
+    "seconds": 60,
+    "evaluations": 500000,
+    "threads": 1
+  },
+  "primary": "Current DTL/DTLX and GeneRax free-DTL infer on identical alignments/initial U, serial rotated order.",
+  "diagnostics": "All three U with locally fitted JC branches and all 15 rooted topologies; native DTL/X profiles and known-MSC probabilities.",
+  "MSC_information": "Known coalescent-unit species branches, one haploid sample per species, true D/T/L zero. This is extra information.",
+  "MSC_objectives": [
+    "sequence+log max_root P_MSC(rooted G|known S)",
+    "sequence+log sum_root P_MSC(rooted G|known S)"
+  ],
+  "no_general_superiority_claim": true,
+  "no_selection_on_realized_discordance": true,
+  "statistics": "paired bootstrap over independent genealogies; sites/starts share the same genealogy",
+  "model_limits": "No D/T/L, CNH, demographic estimation, gene-time/sequence joint integration, or product MSC CLI.",
+  "source_sha256": {
+    "/opt/benchmark/user/benchmark/import/benchmarks/generax/msc_mechanism_study.py": "03eff45eccd64345e572e16e2ffa396ab105506d47c46159623499d85b863827",
+    "/opt/benchmark/user/benchmark/import/benchmarks/msc_reference.cpp": "4f8beb06d8a1be576c5c3736d631ff09d68043067f0f10e5dbb8fcacfe2f9a4b",
+    "/opt/benchmark/user/benchmark/import/include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+    "/opt/benchmark/user/benchmark/import/benchmarks/dtlx_identifiability.cpp": "f73ee0d68b977c5d18c8ea18cfff79528caf5e497235702a151b6bf3ef5f29a6"
+  },
+  "executables_sha256": {
+    "/opt/benchmark/user/benchmark/import/install-dtlx-improved/bin/aioi": "9b8f36f005ae4b5b1155f29bbd728bba1c49678402e5a42066ca703abfa1ba4a",
+    "/opt/benchmark/user/benchmark/import/.bench-deps/GeneRax-2.1.3/build-assert/bin/generax": "c047f6eb0732b61acab3faa2a4753471086bc03e0e29838884e3112c9b797856",
+    "/opt/benchmark/user/benchmark/import/.validation/dtlx-identifiability/aioi_diagnostic": "871819a5b415b7d4c6b81a7776a88e2db69f90d9e659dfb6561dc868612c19f4",
+    "/opt/benchmark/user/benchmark/import/.validation/dtlx-identifiability/aioi_msc_reference": "cf212de189f879a2ce7cc6875cd0973fac21b2703ef7075a45fc4f733f3d7e35"
+  }
+}

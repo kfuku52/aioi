@@ -1,0 +1,21 @@
+{"dataset": "calibration-phi0-00-eta0-n100", "method": "DTL", "status": "success", "wall_seconds": 0.026087375008501112}
+{"dataset": "calibration-phi0-00-eta0-n100", "method": "DTLX", "status": "success", "wall_seconds": 0.08143758296500891}
+{"dataset": "calibration-phi0-00-eta0-n500", "method": "DTLX", "status": "success", "wall_seconds": 0.08190820796880871}
+{"dataset": "calibration-phi0-00-eta0-n500", "method": "DTL", "status": "success", "wall_seconds": 0.04703437490388751}
+Traceback (most recent call last):
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/dtlx_process_calibration.py", line 129, in <module>
+    p=argparse.ArgumentParser();p.add_argument('action',choices=['setup','run','analyze']);o=p.parse_args();globals()[o.action]()
+                                                                                                            ^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/dtlx_process_calibration.py", line 89, in run
+    rows.append(inference(d,model,dict(executable=str(EXE),model=model,arguments=['--root-support','off']),BASE))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/dtlx_improved_run.py", line 65, in run
+    row.update(tree_path=str(tree), metrics=metrics(parse(Path(dataset['truth']).read_text()),
+                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/conditions_metrics.py", line 8, in metrics
+    result=exact_metrics(truth,estimate);result['quartet_mode']='exact';return result
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/trees.py", line 95, in metrics
+    'unrooted_rf': unrooted, 'unrooted_rf_normalized': unrooted/(2*(len(a[0])-3)),
+                                                       ~~~~~~~~^^~~~~~~~~~~~~~~~~
+ZeroDivisionError: division by zero

@@ -1,0 +1,182 @@
+{
+  "status_counts": {
+    "success": 62
+  },
+  "runs": 62,
+  "inputs": 22,
+  "by_eta": {
+    "0": {
+      "first": "DTL",
+      "second": "DTLX",
+      "pairs": 6,
+      "independent_families": 3,
+      "RF_first": 0.03333333333333333,
+      "RF_second": 0.03333333333333333,
+      "RF_delta": 0.0,
+      "RF_delta_family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "rooted_RF_first": 0.05555555555555555,
+      "rooted_RF_second": 0.1111111111111111,
+      "root_accuracy_first": 0.8333333333333334,
+      "root_accuracy_second": 0.6666666666666666,
+      "second_wins": 0,
+      "ties": 6,
+      "second_losses": 0,
+      "median_wall_ratio": 2.0494295146583212,
+      "eta_median": 0.0,
+      "eta_zero": 5,
+      "T_first_median": 0.0,
+      "T_second_median": 0.0,
+      "objective_delta_min": 0.0
+    },
+    "0.2": {
+      "first": "DTL",
+      "second": "DTLX",
+      "pairs": 6,
+      "independent_families": 3,
+      "RF_first": 0.0,
+      "RF_second": 0.0,
+      "RF_delta": 0.0,
+      "RF_delta_family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "rooted_RF_first": 0.05555555555555555,
+      "rooted_RF_second": 0.16666666666666666,
+      "root_accuracy_first": 0.6666666666666666,
+      "root_accuracy_second": 0.6666666666666666,
+      "second_wins": 0,
+      "ties": 6,
+      "second_losses": 0,
+      "median_wall_ratio": 2.1256484134768088,
+      "eta_median": 0.3333526912304461,
+      "eta_zero": 2,
+      "T_first_median": 0.07387294639076313,
+      "T_second_median": 0.0,
+      "objective_delta_min": 1.2485543265938759e-08
+    },
+    "0.5": {
+      "first": "DTL",
+      "second": "DTLX",
+      "pairs": 6,
+      "independent_families": 3,
+      "RF_first": 0.0,
+      "RF_second": 0.0,
+      "RF_delta": 0.0,
+      "RF_delta_family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "rooted_RF_first": 0.12037037037037039,
+      "rooted_RF_second": 0.17592592592592593,
+      "root_accuracy_first": 0.3333333333333333,
+      "root_accuracy_second": 0.0,
+      "second_wins": 0,
+      "ties": 6,
+      "second_losses": 0,
+      "median_wall_ratio": 2.3340040504624318,
+      "eta_median": 0.20000022657587452,
+      "eta_zero": 2,
+      "T_first_median": 0.0,
+      "T_second_median": 0.0,
+      "objective_delta_min": 0.0
+    }
+  },
+  "biological": {
+    "MSC": {
+      "first": "DTL",
+      "second": "DTLX",
+      "pairs": 4,
+      "independent_families": 2,
+      "RF_first": 0.2,
+      "RF_second": 0.2,
+      "RF_delta": 0.0,
+      "RF_delta_family_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "rooted_RF_first": 0.3333333333333333,
+      "rooted_RF_second": 0.3333333333333333,
+      "root_accuracy_first": 0.0,
+      "root_accuracy_second": 0.0,
+      "second_wins": 0,
+      "ties": 4,
+      "second_losses": 0,
+      "median_wall_ratio": 2.215031725320137,
+      "eta_median": 0.24998463640191243,
+      "eta_zero": 2,
+      "T_first_median": 0.08594064606128665,
+      "T_second_median": 0.0,
+      "objective_delta_min": 0.0
+    },
+    "MLMSC": {
+      "pairs": 0
+    }
+  },
+  "new_vs_before_X": {
+    "first": "DTLX_before",
+    "second": "DTLX",
+    "pairs": 9,
+    "independent_families": 3,
+    "RF_first": 0.0,
+    "RF_second": 0.0,
+    "RF_delta": 0.0,
+    "RF_delta_family_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "rooted_RF_first": 0.13271604938271606,
+    "rooted_RF_second": 0.15123456790123457,
+    "root_accuracy_first": 0.5555555555555556,
+    "root_accuracy_second": 0.4444444444444444,
+    "second_wins": 0,
+    "ties": 9,
+    "second_losses": 0,
+    "median_wall_ratio": 1.9126518510589583,
+    "eta_median": 0.20000022659016148,
+    "eta_zero": 4,
+    "T_first_median": 0.0,
+    "T_second_median": 0.0,
+    "objective_delta_min": -2.5224835553672165e-09
+  },
+  "known_eta_extra_information": {
+    "first": "DTL",
+    "second": "DTLX_known_eta",
+    "pairs": 9,
+    "independent_families": 3,
+    "RF_first": 0.0,
+    "RF_second": 0.0,
+    "RF_delta": 0.0,
+    "RF_delta_family_bootstrap_95": [
+      0.0,
+      0.0
+    ],
+    "rooted_RF_first": 0.058641975308641965,
+    "rooted_RF_second": 0.11419753086419752,
+    "root_accuracy_first": 0.6666666666666666,
+    "root_accuracy_second": 0.5555555555555556,
+    "second_wins": 0,
+    "ties": 9,
+    "second_losses": 0,
+    "median_wall_ratio": 1.0425133102312767,
+    "eta_median": 0.2,
+    "eta_zero": 3,
+    "T_first_median": 0.0,
+    "T_second_median": 0.0,
+    "objective_delta_min": -2.07944153897688
+  },
+  "visible_HGT_zero_T_by_method": {
+    "DTL": {
+      "runs": 6,
+      "zero_T": 1
+    },
+    "DTLX": {
+      "runs": 6,
+      "zero_T": 4
+    }
+  },
+  "statistics": "10,000 paired family bootstrap draws; paired sites/start/eta draws are grouped by original H. Eta subsets descriptive. No eta-zero LRT or confidence interval for eta.",
+  "truth": "G. H metrics kept separate and never used to choose solutions. Known eta is diagnostic with extra information, excluded from primary claim."
+}

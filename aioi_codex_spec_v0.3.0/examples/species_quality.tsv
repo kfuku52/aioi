@@ -1,0 +1,5 @@
+species	source	completeness	detection_prob
+A	genome	0.98	NA
+B	transcriptome	0.72	NA
+C	transcriptome	NA	0.60
+D	genome	0.95	NA

@@ -1,0 +1,184 @@
+#include "aioi/parameters.hpp"
+#include "aioi/optimize.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <cmath>
+#include <iomanip>
+#include <limits>
+#include <sstream>
+
+namespace aioi {
+namespace {
+constexpr double rate_upper=20,negative_infinity=-std::numeric_limits<double>::infinity();
+double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
+}
+ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::string,std::string> m,
+    std::string origin,bool ascertainment,bool estimate_eta,SubstitutionParameters& s,
+    DtlParameters& p,std::unique_ptr<UndatedDtl>& d,SearchModel& model):
+    report_(r),mapping_(std::move(m)),origin_(std::move(origin)),ascertainment_(ascertainment),
+    estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model) {
+    if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting propensities must be within [0,20]");
+    if(s.kappa<.01||s.kappa>100||s.invariant_fraction>.99) invalid("ML starting DNA parameters exceed recorded optimization bounds");
+    if(r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
+    if(r.model.base=="GTR") {
+        const double anchor=s.exchangeabilities.back();for(double& x:s.exchangeabilities) x/=anchor;
+        for(double x:s.exchangeabilities) if(x<1e-4||x>1e4) invalid("ML relative exchangeabilities must be within [0.0001,10000]");
+    }
+}
+std::unique_ptr<UndatedDtl> ParameterEstimator::make_dtl(DtlParameters p) const {
+    return std::make_unique<UndatedDtl>(report_.species_tree,report_.quality,mapping_,p,origin_,ascertainment_);
+}
+bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
+    // Every parameter trial uses the actual likelihood; infeasible processes are
+    // rejected. Numerical failures propagate, rather than becoming dummy scores.
+    if(dtl_) {
+        DtlParameters global=rates_;double global_eta=model_.eta;auto global_score=score;
+        auto same=[](const DtlParameters& a,const DtlParameters& b) {return a.duplication==b.duplication&&a.transfer==b.transfer&&a.loss==b.loss;};
+        // Extinction, hidden propagation and ascertainment do not depend on eta.
+        // Keep one backend for consecutive eta trials; its subtree keys include eta.
+        DtlParameters cached_rates=rates_;std::unique_ptr<UndatedDtl> cached;
+        auto evaluate=[&](DtlParameters p,double eta,JointScore& out) {
+            if(!consume()) return false;
+            out=score;
+            try {
+                const UndatedDtl* backend=nullptr;
+                if(same(p,rates_)) {backend=dtl_.get();++backend_reuses_;}
+                else if(cached&&same(p,cached_rates)) {backend=cached.get();++backend_reuses_;}
+                else {cached=make_dtl(p);cached_rates=p;backend=cached.get();++backend_builds_;}
+                const auto r=backend->evaluate(tree,eta);
+                out.reconciliation=r.log_likelihood;out.ascertainment_correction=r.log_ascertainment_correction;out.parameter_prior=-model_.eta_penalty*eta;out.objective=out.sequence+r.log_likelihood+out.parameter_prior;
+                if(out.objective>global_score.objective+1e-8) {global=p;global_eta=eta;global_score=out;++updates_;}
+            } catch(const Error& e) {
+                if(e.code()!=ExitCode::input) throw;
+                ++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;
+            }
+            return true;
+        };
+        bool complete=true;std::vector<DtlParameters> starts{rates_};
+        if(first_) {starts.push_back({.01,report_.reconciliation=="DL"?0:.01,.1});starts.push_back({.3,report_.reconciliation=="DL"?0:.1,1});}
+        for(std::size_t start_index=0;start_index<starts.size();++start_index) {
+            auto p=starts[start_index];
+            double eta=estimate_eta_&&first_?std::vector<double>{model_.eta,.2,.5}[start_index]:model_.eta;JointScore local=score;
+            if(!evaluate(p,eta,local)) {complete=false;break;}
+            std::vector<unsigned> dimensions{0,2};if(report_.reconciliation!="DL") dimensions.insert(dimensions.begin()+1,1);
+            std::vector<double> simplex_start;for(auto axis:dimensions) simplex_start.push_back(std::log1p(rate(p,axis)));
+            const double eta_scale=std::log1p(rate_upper);
+            if(estimate_eta_) simplex_start.push_back(eta*eta_scale);
+            JointScore simplex_score=local;
+            const auto simplex=maximize_simplex(simplex_start,local.objective,0,std::log1p(rate_upper),[&](const auto& x,double& f) {
+                auto q=p;for(std::size_t i=0;i<dimensions.size();++i) rate(q,dimensions[i])=std::expm1(x[i]);JointScore s;
+                if(!evaluate(q,estimate_eta_?x.back()/eta_scale:eta,s)) return false;f=s.objective;if(f>simplex_score.objective) simplex_score=s;return true;
+            });
+            for(std::size_t i=0;i<dimensions.size();++i) rate(p,dimensions[i])=std::expm1(simplex.x[i]);
+            if(estimate_eta_) eta=simplex.x.back()/eta_scale;local=simplex_score;
+            if(!simplex.complete) {complete=false;break;}
+            for(unsigned pass=0;pass<5;++pass) {
+                const double before=local.objective;
+                for(unsigned axis=0;axis<3;++axis) {
+                    if(axis==1&&report_.reconciliation=="DL") continue;
+                    JointScore selected=local;
+                    auto trial=[&](double x,double& f) {auto q=p;rate(q,axis)=std::expm1(x);JointScore s;if(!evaluate(q,eta,s)) return false;f=s.objective;if(f>selected.objective) selected=s;return true;};
+                    const auto best=maximize_bounded(0,std::log1p(rate_upper),std::log1p(rate(p,axis)),local.objective,trial,2e-5,40);
+                    rate(p,axis)=std::expm1(best.x);local=selected;
+                    if(!best.complete) {complete=false;break;}
+                }
+                if(!complete) break;
+                if(estimate_eta_) {
+                    JointScore selected=local;
+                    auto trial=[&](double x,double& f) {JointScore s;if(!evaluate(p,x,s)) return false;f=s.objective;if(f>selected.objective) selected=s;return true;};
+                    // Coupled simplex starts handle T/eta ridges. Brent also
+                    // tests the exact zero and one boundaries on every pass.
+                    const auto best=maximize_bounded(0,1,eta,local.objective,trial,2e-5,40);
+                    eta=best.x;local=selected;if(!best.complete) complete=false;
+                }
+                if(!complete||!(local.objective>before+1e-5)) break;
+            }
+            if(!complete) break;
+        }
+        if(!same(global,rates_)) {
+            if(cached&&same(global,cached_rates)) dtl_=std::move(cached);
+            else {dtl_=make_dtl(global);++backend_builds_;}
+        }
+        rates_=global;model_.eta=global_eta;score=global_score;model_.reconciliation=dtl_.get();
+        if(!complete) return false;
+    }
+    const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
+}
+bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
+    // Sequence likelihood is independent of reconciliation parameters. Updating
+    // Q/ASRV invalidates every transition matrix before the next pruning pass.
+    struct Coordinate {std::string name;double low,high;std::function<double(const SubstitutionParameters&)> get;std::function<void(SubstitutionParameters&,double)> set;};
+    std::vector<Coordinate> axes;
+    if(report_.model.base!="JC") for(unsigned i=0;i<3;++i) axes.push_back({"frequency_logratio",-11.5,11.5,
+        [i](const auto& p) {return std::log(p.frequencies[i]/p.frequencies[3]);},
+        [i](auto& p,double x) {p.frequencies[i]=std::exp(x)*p.frequencies[3];double sum=0;for(double f:p.frequencies) sum+=f;for(double& f:p.frequencies) f/=sum;}});
+    if(report_.model.base=="HKY") axes.push_back({"kappa",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.kappa);},[](auto& p,double x) {p.kappa=std::exp(x);}});
+    if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) axes.push_back({"exchangeability",std::log(1e-4),std::log(1e4),[i](const auto& p) {return std::log(p.exchangeabilities[i]);},[i](auto& p,double x) {p.exchangeabilities[i]=std::exp(x);}});
+    if(report_.model.asrv=="gamma") axes.push_back({"gamma_shape",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.gamma_shape);},[](auto& p,double x) {p.gamma_shape=std::clamp(std::exp(x),.01,100.);}});
+    if(report_.model.invariant) axes.push_back({"invariant_fraction",0,.99,[](const auto& p) {return p.invariant_fraction;},[](auto& p,double x) {p.invariant_fraction=x;}});
+    if(axes.size()>1) {
+        const auto original=substitution_;auto best_parameters=original;auto best_score=score;
+        std::vector<double> x,low,high;for(const auto& axis:axes) {x.push_back(axis.get(original));low.push_back(axis.low);high.push_back(axis.high);}
+        auto trial=[&](const auto& values,double& f) {
+            if(!consume()) return false;auto candidate=original;
+            for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
+            model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,candidate));
+            auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
+            if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
+        };
+        const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
+        if(best_score.objective>score.objective+1e-8) ++updates_;
+        substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,substitution_));
+        if(!best.complete) return false;
+    }
+    for(unsigned pass=0;pass<1;++pass) {
+        const double before=score.objective;
+        for(const auto& axis:axes) {
+            const auto original=substitution_;auto best_parameters=original;auto best_score=score;
+            auto trial=[&](double x,double& f) {
+                if(!consume()) return false;
+                auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,candidate));
+                auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
+                if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
+            };
+            const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);
+            if(best_score.objective>score.objective+1e-8) ++updates_;
+            substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,substitution_));
+            if(!best.complete) return false;
+        }
+        if(!(score.objective>before+1e-5)) break;
+    }
+    return true;
+}
+std::string ParameterEstimator::diagnostics(const Tree& tree) {
+    std::ostringstream out;out<<std::setprecision(17);
+    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":\"explicit_linear_eta_penalty\",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
+    bool comma=false;
+    if(dtl_) for(unsigned axis=0;axis<4;++axis) {
+        if((axis==1&&report_.reconciliation=="DL")||(axis==3&&!estimate_eta_)) continue;
+        if(comma) out<<",";comma=true;
+        const char* name=axis==0?"duplication":axis==1?"transfer":axis==2?"loss":"eta";
+        auto p=rates_;const double estimate=axis==3?model_.eta:rate(p,axis),upper=axis==3?1:rate_upper;
+        out<<"{\"parameter\":"<<json_string(name)<<",\"estimate\":"<<estimate<<",\"at_lower_bound\":"<<(estimate<=1e-5?"true":"false")<<",\"at_upper_bound\":"<<(estimate>=upper-1e-3?"true":"false")<<",\"points\":[";
+        std::vector<double> points=axis==3?std::vector<double>{0,.05,.2,.5,1,estimate}:std::vector<double>{0,.01,.1,1,5,20,estimate};
+        std::sort(points.begin(),points.end());points.erase(std::unique(points.begin(),points.end()),points.end());bool pc=false;
+        for(double x:points) {
+            if(pc) out<<",";pc=true;auto candidate=rates_;double eta=model_.eta;if(axis==3) eta=x;else rate(candidate,axis)=x;
+            out<<"{\"value\":"<<x<<",\"log_reconciliation\":";
+            ++profiles_;try {auto d=make_dtl(candidate);const double ll=d->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
+        }
+        out<<"]}";
+    }
+    out<<"],\"DNA_boundary_axes\":[";bool bc=false;
+    auto boundary=[&](const std::string& name,double x,double low,double high) {if(x>low+1e-3*(high-low)&&x<high-1e-3*(high-low)) return;if(bc) out<<",";bc=true;out<<json_string(name);};
+    if(report_.model.base!="JC") for(unsigned i=0;i<3;++i) boundary("frequency_logratio_"+std::to_string(i),std::log(substitution_.frequencies[i]/substitution_.frequencies[3]),-11.5,11.5);
+    if(report_.model.base=="HKY") boundary("kappa",std::log(substitution_.kappa),std::log(.01),std::log(100));
+    if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) boundary("exchangeability_"+std::to_string(i),std::log(substitution_.exchangeabilities[i]),std::log(1e-4),std::log(1e4));
+    if(report_.model.asrv=="gamma") boundary("gamma_shape",std::log(substitution_.gamma_shape),std::log(.01),std::log(100));
+    if(report_.model.invariant) boundary("invariant_fraction",substitution_.invariant_fraction,0,.99);
+    out<<"],\"diagnostic_evaluations\":"<<profiles_<<",\"slice_kind\":\"other_parameters_and_tree_fixed_not_profile_likelihood_or_confidence_intervals\"}";
+    return out.str();
+}
+}

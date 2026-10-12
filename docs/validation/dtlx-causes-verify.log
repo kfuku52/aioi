@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "branch_and_rate_profile_replays": 37,
+  "maximum_dense_joint_delta": 2.877698079828406e-13,
+  "maximum_SciPy_sequence_delta": 4.547473508864641e-12,
+  "unrooted_topologies": 105,
+  "root_positions_each": 9,
+  "rooted_topologies": 945,
+  "alignment_profiles": 12,
+  "continuous_global_optimum_certified": false,
+  "independent_count_draws": 1000000,
+  "maximum_count_standardized_deviation": 2.171970682191509,
+  "independent_range_frequency": 0.097625,
+  "PGF_range_probability": 0.0976483188493445,
+  "old_cohort_inputs_unchanged": {
+    "dtlx-heldout": true,
+    "dtlx-mlmsc2-heldout": true
+  }
+}

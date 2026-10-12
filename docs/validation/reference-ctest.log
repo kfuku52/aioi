@@ -1,0 +1,12 @@
+[OUTPUT] 
+Internal ctest changing into directory: /opt/benchmark/user/benchmark/import/build-reference
+
+[HANDLER_OUTPUT] 
+Test project /opt/benchmark/user/benchmark/import/build-reference
+
+    Start 6: x1_exact_reference
+1/1 Test #6: x1_exact_reference ...............   Passed    2.13 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.13 sec

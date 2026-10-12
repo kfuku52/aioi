@@ -1,0 +1,18 @@
+[
+  {
+    "coalescent_rate": 1,
+    "draws": 5000,
+    "correct": 2784,
+    "observed_concordance": 0.5568,
+    "analytic_expected": 0.5531199693095739,
+    "internal_unrooted_species_length": 0.4
+  },
+  {
+    "coalescent_rate": 10,
+    "draws": 5000,
+    "correct": 4943,
+    "observed_concordance": 0.9886,
+    "analytic_expected": 0.9877895740741772,
+    "internal_unrooted_species_length": 0.4
+  }
+]

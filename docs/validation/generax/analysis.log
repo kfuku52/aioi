@@ -1,0 +1,51 @@
+{
+  "runs": 336,
+  "successful": 336,
+  "partial": 0,
+  "mean_RF": [
+    {
+      "condition": "DL/100",
+      "initial_NJ": 0.1622,
+      "aioi_DL": 0.0961,
+      "aioi_DTL": 0.0928,
+      "aioi_DTLX_eta01": 0.0809,
+      "GeneRax_DL_fixed": 0.1019,
+      "GeneRax_DTL_fixed": 0.0858,
+      "GeneRax_DL_ml": 0.1019,
+      "GeneRax_DTL_ml": 0.09
+    },
+    {
+      "condition": "DL/500",
+      "initial_NJ": 0.055,
+      "aioi_DL": 0.0,
+      "aioi_DTL": 0.0104,
+      "aioi_DTLX_eta01": 0.0,
+      "GeneRax_DL_fixed": 0.0128,
+      "GeneRax_DTL_fixed": 0.0,
+      "GeneRax_DL_ml": 0.0128,
+      "GeneRax_DTL_ml": 0.0128
+    },
+    {
+      "condition": "DTL/100",
+      "initial_NJ": 0.2323,
+      "aioi_DL": 0.1766,
+      "aioi_DTL": 0.1141,
+      "aioi_DTLX_eta01": 0.1201,
+      "GeneRax_DL_fixed": 0.184,
+      "GeneRax_DTL_fixed": 0.1449,
+      "GeneRax_DL_ml": 0.1771,
+      "GeneRax_DTL_ml": 0.1507
+    },
+    {
+      "condition": "DTL/500",
+      "initial_NJ": 0.0966,
+      "aioi_DL": 0.0611,
+      "aioi_DTL": 0.0688,
+      "aioi_DTLX_eta01": 0.0688,
+      "GeneRax_DL_fixed": 0.0867,
+      "GeneRax_DTL_fixed": 0.0119,
+      "GeneRax_DL_ml": 0.0575,
+      "GeneRax_DTL_ml": 0.0641
+    }
+  ]
+}

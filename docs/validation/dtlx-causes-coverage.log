@@ -1,0 +1,22 @@
+{
+  "rooted_reachable": 5,
+  "unrooted_reachable": 5,
+  "families": 8,
+  "barrier": {
+    "template": "(((((g001,g002),g003),g004),g000),g005)",
+    "new_root_tree": "((((g001,g002),(g003,g004)),g005),g000)",
+    "same_unrooted_as_original_X": true,
+    "new_root_polynomial": [
+      "0",
+      "0",
+      "1/4",
+      "0",
+      "0"
+    ],
+    "old_root_probability_eta_third": "2/27",
+    "new_root_probability_eta_third": "1/36",
+    "new_root_probability_eta_one": "1/4",
+    "old_root_probability_eta_one": "0",
+    "scope": "Changing only root or only eta decreases likelihood from the eta=1/3 basin; changing both can increase it. This improves objective, not RF."
+  }
+}

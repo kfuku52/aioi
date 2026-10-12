@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/benchmark/import/docs/validation/dtlx_roadmap_extra_verify.py", line 56, in <module>
+    result=subprocess.run(command,capture_output=True,text=True,timeout=60);assert result.returncode in [0,4],result.stderr
+                                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: aioi: evaluate requires explicit substitution length on every non-root gene branch
+

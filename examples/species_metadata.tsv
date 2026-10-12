@@ -1,0 +1,8 @@
+species_node_id	age	coalescent_length
+A	0	NA
+B	0	NA
+C	0	NA
+D	0	NA
+N_AB	1	0.3
+N_CD	1	0.7
+ROOT	2	NA

@@ -1,0 +1,6 @@
+{
+  "datasets": 48,
+  "families": 24,
+  "rejected": 23,
+  "output": "benchmarks/results/generax-first"
+}

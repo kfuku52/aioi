@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "families": 5,
+  "maximum_dense_log_delta": 1.0103029524088925e-14,
+  "checks": [
+    {
+      "family": "new-msc-N0.05-00",
+      "native_log_probability": -0.45645105727545054,
+      "dense_log_probability": -0.4564510572754426,
+      "delta": 7.93809462606987e-15,
+      "native_maximum_states": 12
+    },
+    {
+      "family": "new-msc-N0.05-02",
+      "native_log_probability": -0.35133669847180904,
+      "dense_log_probability": -0.35133669847179894,
+      "delta": 1.0103029524088925e-14,
+      "native_maximum_states": 21
+    },
+    {
+      "family": "new-msc-N0.5-00",
+      "native_log_probability": -8.17508292736604,
+      "dense_log_probability": -8.17508292736603,
+      "delta": 8.881784197001252e-15,
+      "native_maximum_states": 9
+    },
+    {
+      "family": "new-msc-N0.5-02",
+      "native_log_probability": -5.654035783846787,
+      "dense_log_probability": -5.654035783846785,
+      "delta": 1.7763568394002505e-15,
+      "native_maximum_states": 10
+    },
+    {
+      "family": "new-msc-N2-00",
+      "native_log_probability": -10.929836691415176,
+      "dense_log_probability": -10.929836691415174,
+      "delta": 1.7763568394002505e-15,
+      "native_maximum_states": 4
+    }
+  ]
+}

@@ -1,0 +1,530 @@
+# Implementation status
+
+As of 2026-10-12. Specification v0.3.0, software 0.1.0-dev. The first **DNA,
+undated, 50-species/100-sequence CPU baseline** is implemented and measured.
+The follow-up adds continuous branch optimization, SPR/all-edge root search,
+and an actual independent DL/DTL accuracy comparison against GeneRax 2.1.3.
+The ML follow-up estimates DNA/ASRV, shared DTL and X1 parameters and adds
+verified single-edge branch likelihoods, transition reuse and broader candidate
+refinement. An additional native sequence-only internal start retains the input
+result and its parameter state, with a shared evaluation cap. The final separate
+frozen held-out comparison is complete: 64 independent families, 1152/1152 runs.
+An expanded frozen study adds 122 histories/338 inputs/1068 runs; it exposes
+GTR/ASRV, sampling and scaling weaknesses, including six size-condition timeouts.
+The optimization revision adds dependency-keyed sequence and reconciliation
+reuse, exact zero-transfer postorder solves, certified tree-operator iteration
+with same-equation dense fallback, analytic branch derivatives, coupled DNA
+optimization, cached Gamma mixtures and adaptive secondary-start work. The final
+source/binary were frozen before generating a fresh comparison cohort (seed
+20261047): 68 histories, 140 inputs, 618 commands; 613 success and five archived-
+version timeouts. All 140 optimized primary inputs succeeded, including four
+50-species inputs. GTR/Gamma runtime improves; short-sequence accuracy and
+32/50-species runtime versus GeneRax still prevent a general superiority claim.
+This does not complete all milestones or the full specification. The downloaded
+original bundle's 21 SHA-256 entries remain unchanged.
+
+| Milestone | Actual status and limits |
+|---|---|
+| M0 | Local C++20/CMake, input validation, docs and tests done; remote CI pending. |
+| M1 | DNA JC/HKY/GTR, Gamma/+I, CPU BEAGLE and independent pruning verified. Native local ML estimates applicable DNA/ASRV parameters, with GTR scale anchor, explicit bounds and boundary flags. Single-edge spectral branch trials match full BEAGLE and the two-tip JC analytic maximum. AA/codon, FreeRate and global optimality remain pending. |
+| M2 | Undated DTL core, sampling, origin, ascertainment and label scaling locally verified. Dense reference retained; linear recipient aggregation, exact DL postorder and checked Neumann/dense DTL solvers verified locally, including 50-species cases. |
+| M3 | Native inverse X1 with actual undated DTL agrees with all-latent-tree oracle through 6 leaves. Production never enumerates H. Dated integration pending. |
+| M4 | NNI/SPR, bounded branches, all-edge roots and per-family ML D/L/T/eta implemented, including coupled T/eta simplex, eta-only backend reuse and an explicitly budgeted eta=0 incumbent plus positive-eta input start; fixed-model warmup then alternating ML. Bounded simplex/Brent and several starts address correlated rates. Joint/sequence/reconciliation/exploratory candidate union and candidate root scans are heuristic. Dependency-keyed BEAGLE/native partials and bounded reconciliation F caches are now verified against full recomputation in 10,000 moves/rollbacks. Coupled DNA BFGS, initial DNA fitting and post-convergence stall refinement are implemented. A fixed-phi probe skips redundant secondary topology basins; optional full starts with less remaining work than the primary needed are explicitly skipped if the probe has no gain. Conditional slices are not optimized profiles or confidence intervals. In-place move logs, traceback and full output/checkpoint contract pending. |
+| M5 | Not implemented; dated analysis returns 3. Time syntax validation is separate. |
+| M6 | Historical 50/100 timing retained. Pilot, first ML and final multistart studies completed; 64-family final study improves aggregate DL/DTL accuracy/runtime. Expanded 122-history/338-input/1068-run study covers sites/rates/starts/GTR/Gamma/sampling/16–50 species: 1061 success, one partial, six size timeouts. GTR/ASRV/sampling accuracy and large-scale runtime weaknesses prevent a general superiority claim. DTLX superiority, maximum target sizes, other datatypes, parallelism, maximum-size scaling and resume remain unestablished/pending; the optimized solver/cache revision has separate current correctness and frozen comparison evidence below. Its 140 primary inputs all succeed; universal precision/runtime superiority remains unestablished. |
+| M7 | Local relocatable DNA evaluate/infer smoke passed with cleared environment/PATH. Clean OS, other platforms, all models, full commands and distribution acceptance pending. |
+
+| Requirement | Evidence / limitation |
+|---|---|
+| RQ-01/02 | Exactly one fixed rooted species tree and one initial gene tree; species tree is never optimized. |
+| RQ-03/04 | Full alignment/tree/mapping consistency; paralogs permitted and factorial label scaling tested. |
+| RQ-05 | Actual D/T/L undated summed likelihood; dated pending. |
+| RQ-06 | Normalized nonoverlapping X1 only, not a causal/full ILS claim. |
+| RQ-07 | Quality priority/BUSCO input validation, exact rho=0/1, actual sampling and E/E_ext implemented. No loss posterior/traceback output yet. |
+| RQ-08 | DNA numerical models only; AA/codon syntax does not imply likelihood support. |
+| RQ-09 | Typical 50/100 CPU baseline measured; 1000/10000 goal unverified. |
+| RQ-10/12 | Native C++20, aioi/aioi_core and audited BEAGLE CPU subset. Local macOS arm64 only. |
+| RQ-11 | NNI/SPR, continuous branches, all-edge roots and local ML model parameters. Three largest first-pilot same-model counterexamples are matched/exceeded by the new fixed search; global optimality is not established. Held-out search diagnostics are separate. |
+| RQ-13 | MIT project/CPU subset; provenance-noted upstream resource benchmark excluded. Other-target audits pending. |
+| RQ-14 | CLI evaluate/infer and minimum JSON schema available, explicitly baseline-partial. No fake traceback or completed marker. Resume/quality subcommand pending. |
+| RQ-15 | Units checked, no coalescent-to-time conversion. Undated likelihood rejects dated selection. |
+| RQ-16/17 | Objective is log_sequence+log_summed_reconciliation, including ascertainment exactly once; no surrogate weight or dummy score. |
+| RQ-18 | At most 9 raw B calls per observed internal node; virtual clade scaling and latent denominator tests pass. Dense reference is retained; exact DL and certified Neumann/tree-operator DTL accelerations are tested through 50 species, not the maximum target. |
+| RQ-19/20 | No nwkit/binding/product Python/Rust. Development oracles opt-in only. Local installation is not full T-B03/04 acceptance. |
+| RQ-21 | aioi/aioi_core, include/aioi/, namespace aioi, AIOI_ options, separate software/spec/schema versions. No stable external SDK. |
+
+## Optimization revision: current correctness evidence
+
+- Native Release build, **67,535 numerical checks** and CTest **7/7 passed** ([check count](validation/optimized-final-model-tests.log)): [build](validation/optimized-final-build.log), [tests](validation/optimized-final-ctest.log).
+- 10,000 deterministic SPR/root/length changes and rollbacks compare cached versus full BEAGLE, cached native edge profiles versus full BEAGLE, and cached X1 F values versus dense uncached recurrence. Q/Gamma changes and node-ID/buffer reassignments are included; matching negative infinity is checked as zero probability.
+- Analytic edge gradients/Hessians agree with central finite differences. Coupled BFGS reaches correlated/bounded analytic optima; 80 interrupted DNA fits restore independently re-evaluable Q/Gamma/I and respect the cap.
+- Fifty-species tests compare certified Neumann solves with pivoted dense LU, including a conservative-bound dense-fallback case and tiny crown-origin probabilities. The normalized probability model and ML bounds are preserved.
+- Cached Gamma mixtures match full log-sum-exp, including finite probabilities below linear floating-point range and explicit derivative-free fallback. Every command performs a fresh **uncached** final BEAGLE and dense reconciliation verification. [Numerical policy](model.md#exact-numerical-accelerations-2026-10-11).
+- Sanitizer and Python-oracle follow-up logs: [ASan/UBSan](validation/optimized-final-sanitize-ctest.log), [optional reference tests](validation/optimized-final-reference-ctest.log). ASan/UBSan **7/7 passed** with halt-on-error; optional mathematical reference CTest **8/8 passed**. All precede the final performance freeze.
+- Local relocation with cleared environment and `PATH=/nonexistent`: [record](validation/optimized-final-relocation.json), [actual infer](validation/optimized-final-relocated-infer.json). This remains local smoke, not full clean-OS acceptance.
+- Original package: [21 manifest and 22 ZIP-byte checks](validation/optimized-final-preserved-spec.json). The old frozen binary and previous studies are preserved.
+
+
+## Final frozen optimization comparison
+
+[Full condition report](accuracy_generax_optimized.md), seed **20261047**, frozen
+before data generation: **68 independent histories, 140 inputs, 618 serial
+commands; 613 success, five timeout, zero partial/ordinary failures**. All five
+timeouts belong to the archived version. The optimized primary implementation
+succeeds on **140/140 inputs**, including **4/4 50-species inputs in 17.9–24.1 s**;
+the archived version times out on all four of those plus one 32-species input.
+
+GTR and GTR+G4 RF means match both comparison tools on these six-family strata.
+Paired wall ratios optimized/archived are **0.2390/0.2813**, and optimized/GeneRax
+are **0.5418/0.8055**. Thirty-two-species optimized/archived ratio is **0.1963**
+on the three complete pairs; the old timeout is separately retained. New/Gen
+ratios are **1.2961/1.5093** at 32/50 species, so those remain slower than GeneRax.
+Short 50-site scale-.3 RF means **0.1633 vs 0.1233** favor GeneRax. Eleven inputs
+lose unrooted accuracy; no universal precision advantage is established.
+
+Independent evidence: **1226 RF checks**, **441 fixed-parameter re-evaluations**
+(max joint-score difference **7.28e-12**), **313 SciPy sequence checks** (max
+**8.74e-11**), schemas and monotone traces pass, repeated tree bytes match.
+There are **0** better GeneRax trees under native fixed final phi across the
+checked candidates; fourteen zero-probability candidates remain explicit. This
+does not prove a global optimum or show that other parameter/branch fits cannot
+improve. Sampling, X and optional-start ablations retain unfavorable results.
+Additional-start overhead and one-family rate/root identifiability remain limits.
+
+The intermediate optimization study (seed 20261031) is preserved in
+`generax-optimized-heldout/`: 610 success/four optional-start partial/four old
+version timeout. It was development evidence for the finalized Gamma kernel and
+optional-start budget policy, and is not reused as an unseen test for this binary.
+The older expanded cohort was also used for development regressions. The final
+cohort was not tuned after inspecting its inference outputs.
+
+Logs: [freeze](validation/generax/optimized-final-freeze.log),
+[generation](validation/generax/optimized-final-generation.log),
+[serial comparison](validation/generax/optimized-final-comparison.log),
+[independent verification](validation/generax/optimized-final-verification.log),
+[analysis](validation/generax/optimized-final-analysis.log).
+Frozen binary: `install-optimized-final/bin/aioi`, SHA-256
+`62a9812e180cdbce5370123a987f7a848c0b2ee33888829198aa3296c9e3674c`.
+Inputs, full simulation/rejection histories, source snapshot, raw commands,
+results, allocation diagnostics and SHA manifests are in
+`benchmarks/results/generax-optimized-final-heldout/`.
+
+## Archived baseline checks
+
+The following checks describe the earlier frozen multistart implementation;
+current optimized-code evidence is above.
+
+
+Local host: Apple M2 Max, macOS arm64, AppleClang 21.0.0, CMake 3.31.8.
+CPU BEAGLE 4.1.0 PRE-RELEASE, immutable source commit
+615c85312953c7febffc0d79b213d060e5302412, generic CPU double, effective threads=1.
+
+- Release CTest **7/7 passed**: numerical model/search/ML tests (**15,825 checks**),
+  input tests, three syntax fixtures and CLI/analysis contracts.
+  Logs: [final ML build](validation/ml-multistart-build.log),
+  [CTest](validation/ml-multistart-ctest.log),
+  [numeric checks](validation/ml-multistart-model-tests.log). Earlier checks remain historical evidence.
+- ASan+UBSan instrument both aioi and BEAGLE targets; **7/7 passed**, no reported
+  sanitizer errors under `UBSAN_OPTIONS=halt_on_error=1` and
+  `ASAN_OPTIONS=halt_on_error=1`. [Final ML log](validation/ml-multistart-sanitize-ctest.log).
+  The follow-up exposed and fixed a signed-shift UB in the generated BEAGLE
+  resource-flag mask; previous recoverable runs alone did not establish absence
+  of hidden sanitizer diagnostics.
+- Native sequence tests: Q/P conventions, uniformization/analytic JC exponential,
+  conditional-mean Gamma including shape boundaries, +I weighted mean, ambiguity,
+  compression, repeat scalers, re-root invariance and independent scaled pruning.
+- Actual DTL tests: one-species labelled pure-birth mass through 6 copies,
+  supercritical rejection, minimal extinction fixed point, sampling monotonicity,
+  at-least-one mass across copy counts with an analytic geometric tail bound,
+  zero-DTL analytic cases and X1 three-leaf probabilities.
+- Native inverse DTLX vs independent forward K and all latent H: 1–6 leaves,
+  4 eta values including 0/1, paralog/species mappings and incomplete detection.
+  These are small-tree checks, not all parameter/scale acceptance tests.
+- NNI/SPR neighbors preserve labels/connectivity/parents and match full pruning;
+  all 2n-3 root positions preserve reversible sequence likelihood, unrooted
+  input edge lengths are retained, and joint root search recovers an analytic
+  species-concordant case. Continuous branch coordinates match the two-tip JC
+  maximum within the objective tolerance. Budgets 1–120 retain the actual best
+  returned score without regression; distant six-tip SPR cases preserve binary
+  connectivity. Output overwrite remains explicit.
+  This archived build had no partial/reconciliation cache; the optimization revision now tests those caches on copied-tree moves and rollback.
+- ML checks: single-species conditioned three-copy likelihood reaches its analytic
+  maximum; nucleotide frequencies reach the multinomial maximum; actual estimated
+  GTR/Gamma/+I scores match independent pruning. Correlated-quadratic simplex,
+  scalar endpoint/interior optima and interrupted fits are tested. Budgets 1–80
+  preserve a matching best parameter/model/score state. Transition invalidation
+  across Q, ASRV, roots and branch lengths is independently checked. One-tip CPU
+  BEAGLE allocation now reserves the required extra internal buffer (tested with
+  assertions and sanitizers enabled). No model-identifiability guarantee follows.
+- Internal sequence-start contract: input-start objective exactly matches the
+  off-mode result; the returned state never regresses and the total trial cap is
+  shared. Full final fixed-parameter re-evaluation separately checks restoration
+  of the selected start's model. Warmup is capped at five rounds to avoid delaying
+  parameter updates on slowly improving branch coordinates. Short sequence-start
+  budget exhaustion is diagnostic; an incomplete joint start returns 6.
+- Optional Python Fraction oracle separately passes **4,280** abstract channel
+  cases. [Log](validation/baseline-reference-ctest.log). Native builds keep
+  AIOI_ENABLE_REFERENCE_TESTS=OFF and do not search for Python.
+- Pinned compiled BEAGLE source closure: 20 upstream files checked against the
+  archive plus generated overlays; provenance-noted benchmark code/API excluded.
+  [Current manifest](validation/beagle-search-built-files.json),
+  [linkage](validation/baseline-linkage.log). No -march=native or GPU plugin.
+- Installed libraries load from a changed /private/tmp prefix under env -i and
+  PATH=/nonexistent. DNA evaluate and nontrivial infer succeed. This is a local
+  relocation smoke, not a machine without developer tools or full T-B03/04.
+  New search also installs under `install-search` and runs from a changed prefix
+  under PATH=/nonexistent, with libraries loaded from that prefix; see
+  [new infer](validation/search-relocated-infer.json) and
+  [new loaded libraries](validation/search-relocated-libraries.log).
+  [Evaluate](validation/baseline-relocated-evaluate.json),
+  [infer](validation/baseline-relocated-infer.json),
+  [actual loaded libraries](validation/baseline-relocated-libraries.log).
+- Final multistart ML also runs after relocation with PATH=/nonexistent and only
+  the installed libraries. It performs actual rate estimation and selects an
+  improving alternate start: [record](validation/ml-multistart-relocation.json),
+  [inference](validation/ml-multistart-relocated-infer.json),
+  [loaded libraries](validation/ml-multistart-relocated-libraries.log).
+- [Original specification hashes](validation/ml-multistart-preserved-spec.json): 21/21
+  match. Earlier M0 evidence remains under validation/m0-result.json and related
+  logs; it describes that earlier validator-only build, not the current backend.
+
+## First performance evaluation
+
+See [measured results, method and limits](performance_first.md) and the immutable
+workload/result files under benchmarks/results/first-50x100-final/. This first
+baseline uses DNA JC+G4, fixed D/T/L/eta, 1000 sites, compressed pattern count
+reported from the real input, 1 effective CPU thread, and full recomputation.
+This is historical evidence for the earlier coarse-NNI/fixed-root implementation,
+not a timing measurement of the new search. No AA/codon/dated/large-scale speed
+claim is made.
+
+## First GeneRax accuracy comparison
+
+See [full results and limitations](accuracy_generax_first.md). Independent
+AsymmeTree 2.3.2 generates 24 families (12 DL/12 DTL), each with 8 species and
+6–24 observed genes, with complete D/T/L and species histories. Identical NJ
+initial trees and 100/500-site JC alignments go to all tools. aioi DL/DTL/DTLX
+(fixed eta=.1) and GeneRax DL/DTL fixed/ML produce **336/336 successful runs**,
+no failed/partial result exclusion. GeneRax source is unchanged, tag 2.1.3 and
+recursive submodules fixed, assertions enabled (-O3), MPI disabled.
+
+DendroPy independently agrees on **768 RF comparisons**. All 144 aioi final
+trees re-evaluate within **1.82e-12**; run schemas and monotone traces pass.
+96 GeneRax fixed-rate records match settings. Bootstrap intervals are calculated
+per condition over 12 independent families, without treating paired lengths as
+independent. Quartets/root errors are also saved. Model definitions/searches
+differ; raw scores never rank accuracy.
+
+Results vary by condition. On DTL/100 sites, mean normalized unrooted RF is
+0.114 for aioi DTL versus 0.151 for GeneRax DTL ML; on DTL/500 sites, it is
+0.069 versus 0.064 (GeneRax fixed DTL is 0.012). No general superiority is
+established. Same-aioi-model cross-evaluation identifies **20 of 144** aioi runs
+with a better GeneRax candidate, maximum objective improvement 7.312, confirming
+remaining search/branch-optimization gaps. Event precision/recall, sampling/ILS,
+AA/codon, larger scales and full model estimation are not validated by this pilot.
+
+Logs: [comparison](validation/generax/comparison.log),
+[verification](validation/generax/verification.log). Data, commands, dependencies,
+binary/source checksums and source snapshot are under
+`benchmarks/results/generax-first/`; reproduction scripts are
+`benchmarks/generax/`. GeneRax/AsymmeTree and all benchmark dependencies are
+external development tools under `.bench-deps`, never product dependencies.
+
+## Archived frozen ML/multistart comparison
+
+See [results and fair-comparison limits](accuracy_generax_ml_multistart.md).
+The first frozen ML experiment (seed 20261015, 64 families, 1920 runs) showed
+2.29x aggregate speed but no accuracy advantage, and 10 same-aioi-model candidate
+counterexamples. It is preserved in `generax-ml-heldout/` and was then used for
+development diagnostics, not as final evidence for the changed implementation.
+The native internal sequence start improved both primary search-loss examples.
+
+The changed implementation and protocol were frozen before a second independent
+64-family cohort (seed 20261017). Same input files and one CPU worker, nominal
+SPR radius 5, and all three method orders are used in three repeated timings.
+Both tools estimate shared per-family D/L/T; JC has no substitution parameters.
+On the prespecified regime-matched DL/DTL comparison, mean normalized unrooted RF
+is **0.03961 vs 0.04636** for GeneRax, paired difference **-0.00675**
+[95% exploratory family-bootstrap interval **-0.01406, -0.00042**].
+The paired geometric mean wall ratio is **0.74154** [**0.68836, 0.79898**],
+about **1.35x faster** overall. Individual cases still lose; the DTL/100-site
+timing interval includes parity. This is not a general-platform or all-model claim.
+
+DTLX RF difference is -0.00102 [-0.01022, +0.00798], without demonstrated accuracy
+advantage, and wall ratio 1.09247 [1.00312, 1.19057], about 9% slower overall.
+In particular, DL/100 sites is worse with DTLX. The CLI keeps explicit model
+selection; it does not silently substitute DL/DTL for DTLX to claim a win.
+
+Final **1152/1152** runs succeed, with no partial/failed exclusions. Independent
+DendroPy agrees on **2304 RF comparisons**; **768** fixed-final-parameter output
+re-evaluations agree within **9.10e-13**. All schemas and monotone best-state traces
+pass; all repeated tree bytes match. Scoring 256 GeneRax trees under the same final
+aioi parameters finds **0** better external candidates (two zero-probability
+candidates retained explicitly). This limited candidate set does not certify a
+global optimum. DTL recipient definitions differ between tools; models, domains,
+solver/search budgets and stopping criteria are documented, and raw cross-tool
+joint LLs do not rank accuracy. No ILS/X1 simulation, incomplete detection,
+AA/codon, dated or larger-scale biological comparison was performed in that cohort.
+
+Logs: [final comparison](validation/generax/ml-multistart-heldout-comparison.log),
+[verification](validation/generax/ml-multistart-heldout-verification.log),
+[analysis](validation/generax/ml-multistart-heldout-analysis.log). Complete raw
+inputs/histories, commands, pinned environment, binaries/source hashes, source
+snapshot and results are in `benchmarks/results/generax-ml-multistart-heldout/`.
+
+## Archived expanded frozen comparison (2026-10-11)
+
+That expanded study used the unchanged multistart frozen binary
+`install-ml-multistart/bin/aioi` (SHA-256 `5be493774476d49a43326b70c22457685697ef36db8d1eb1f80dd77f3af62d55`).
+New development-only benchmark drivers evaluate **122 independent histories,
+338 inputs, 1068 serial commands**: 1061 successful, one evaluation-budget partial,
+six aioi timeouts, no ordinary failures. Both primary tools receive the same inputs,
+regime-matched DL/DTL ML, one effective CPU worker, SPR radius 5 and a 60-second
+whole-command limit. Baseline NJ inputs have four balanced timing repetitions;
+other stress inputs have one timing measurement. All incomplete cases remain in
+the inventory, with completion/output denominators and right-censoring reported.
+
+New conditions: JC 50/250/2000 sites at scales .05/.3/1.2; six D/L/T-rate profiles;
+random starts and sequence-start/DTLX ablations; JC+G4, GTR and GTR+G4; 16/32/50
+species; Bernoulli rho=.6 copy detection. The primary missing-detection comparison
+withholds rho from both tools. A separate aioi known-rho diagnostic supplies extra
+information and is not included in claims against GeneRax. GTR sequences use
+AsymmeTree's unmodified CUSTOM/PAML parser, because its dedicated 2.3.2 GTR
+constructor has inconsistent arity/frequency handling; actual Q and parameters
+are asserted and retained. Continuous Gamma(shape .4) is approximated by G4
+conditional means in both tools; GeneRax uses explicit +FO for ML frequencies.
+
+**Expanded conditions do not support universal superiority.** Baseline JC/250 sites
+has mean normalized RF .03064 versus GeneRax .04634 and wall ratio .72678, but GTR
+has .04381 versus .03339 / ratio 1.95728, and GTR+G4 .05397 versus .03611 / ratio
+3.63349. High-transfer and missing-detection mean RF are also worse. These strata
+are small and exploratory, with family-paired intervals and no multiple-testing
+claim; DTL recipient definitions and optimizer bounds/stopping rules still differ.
+
+At 32 species aioi completes 4/6 inputs; at 50 species (80–120 observed copies)
+it completes **0/4** within 60 seconds. GeneRax completes all of these inputs;
+50-species times are 10.8–20.7 seconds. Missing aioi final trees have no imputed RF.
+Paired-completion RF/time statistics cannot establish overall size-condition
+superiority. Maximum 1000-species/10000-copy operation remains untested.
+
+The extra sequence start has identical RF to disabled starts on all 24 NJ and
+24 random baseline inputs, with off/on wall ratios .612/.594; it still improves
+joint objective on 3 NJ and 5 random inputs. DTLX adds cost without a demonstrated
+accuracy advantage here; true X1/ILS was not simulated. Known rho changes root
+accuracy in the eight missing-detection families but does not establish unrooted
+RF benefit. Conditional rate slices remain diagnostic, not optimized profiles/CIs.
+
+Independent verification: **2124** rooted/unrooted RF comparisons agree with
+DendroPy; **652** emitted aioi output re-evaluations at all fixed final parameters
+agree within **1.10e-11**; **436** independent SciPy matrix-exponential/Gamma
+pruning checks agree within **7.28e-11**. All minimum schemas, monotone best-state
+traces and repeated tree bytes pass. Frozen inputs, binaries/libraries, native
+source and the original 21 specification files remain unchanged. No native code
+was changed or rebuilt for that benchmark. Its archived native/sanitizer evidence
+applies to the multistart binary; the current optimized binary has separate checks
+and fresh comparison evidence above.
+
+Fixed-final-parameter scoring of 664 truth/external candidates retains 11 exact
+zero-reconciliation-probability cases. Eight GeneRax candidates have higher aioi
+objective (maximum +36.51), all with different unrooted topology; this is evidence
+of search omissions, not cross-tool likelihood ranking. Of 24 accuracy losses,
+five have a better fixed-parameter external objective, while 19 do not; this limited
+candidate test cannot certify a global optimum or isolate the causal mechanism.
+
+Evidence and prioritized improvement proposals:
+[expanded report](accuracy_generax_expanded.md),
+`benchmarks/results/generax-expanded/{evaluation-protocol,protocol,datasets,results,summary,findings,verification}.json`,
+raw commands/stdout/stderr/output trees, CSV, PNG/SVG, frozen source snapshot,
+binary/input/result hashes. Logs: `validation/generax/expanded-{generation,comparison,verification,analysis}.log`.
+Reproduction: [benchmark README](../benchmarks/generax/README.md).
+Native runtime/build dependencies remain independent of this Python benchmark.
+
+## Remaining work
+
+Current performance/accuracy limits include the 32/50-species runtime gap to
+GeneRax, additional-start overhead, short-sequence/event-rate/sampling accuracy,
+and correlated one-family parameter/root inference. Instrument aggregate runtime
+components and consider in-place move logs/root-outside reuse, generative
+calibration and optimized parameter profiles before claiming those are solved.
+Exact DL solves, recipient aggregation, partial caching, coupled DNA/ASRV fits,
+adaptive secondary starts and broader stall refinement are already implemented
+and validated above; do not treat them as still-pending baseline proposals.
+
+Finish M1 AA/codon/FreeRate, representative latent-tree/DTL/X traceback, dated
+solver, the full atomic output/checkpoint/resume contract, site streaming,
+parallelism and maximum-target scaling benchmarks. Optimized parameter profiles,
+per-tree support/bootstrap uncertainty and all-platform/native clean-target checks
+are unperformed. The accuracy-cohort bootstrap intervals above are separate.
+Unsupported commands/options return 3. No product publication, new remote
+repository, push or release has been created. Existing upstream repositories were
+cloned only into the independent benchmark environment.
+
+
+## Current DTLX revision (2026-10-12)
+
+The normalized X1 model is unchanged. Native parameter fitting couples D/T/L/eta
+and reuses eta-independent DTL backend work. Auto-X search preserves an actual
+eta=0 boundary incumbent within the same total evaluation cap, with an optional
+positive-eta input-tree start and the existing sequence start. All selected
+models retain DTLX identifiers; likelihood improvement does not guarantee RF or
+root accuracy. Exact final full BEAGLE/dense verification remains mandatory.
+
+Release native CTest passes 7/7, ASan/UBSan 7/7, optional mathematical-reference
+CTest 8/8; native model tests report 67,561 checks. Logs:
+`docs/validation/dtlx-{build,ctest,model-tests,sanitize-build,sanitize-ctest,reference-build,reference-ctest,install}.log`.
+An independent forward sampler passes 70 conditions / 1,400,000 draws against
+exact rational X1 distributions; independent msprime triplet MSC sampling
+matches analytic probabilities in two haploid coalescent-length conditions
+(20,000 draws). Development v2 has 62/62 successful runs, 124 independent RF
+checks, 62 dense score replays and 62 SciPy sequence checks; maximum score
+error 9.10e-13 and sequence error 4.10e-12. Eta=0 equals DTL exactly in all 22
+checks. A relocated DTLX infer passes with PATH=/nonexistent; installed native
+runtime does not require Python, Rust or a compiler.
+
+Source and binary were frozen before fresh heldout generation (seed 20261057,
+aioi SHA-256 eb1d7fe36580ec3811119ceb732b2b1c9eab8809bd067857562f3fe24cd44c8d).
+The heldout study has 8 independent latent DTL histories and 8 independent MSC
+genealogies, 224 inputs / 512 successful runs. A separate frozen-engine MLMSC-II
+supplement adds 8 independent joint DTL+ILS families, 32 inputs / 64 successful
+runs (seed 20261061). Independent replay passes 576 dense score checks, 576 SciPy
+sequence checks and 1,152 RF comparisons; maximum joint error 1.10e-11 and
+sequence error 7.28e-11. All 256 eta-zero nesting / incumbent / shared-cap checks
+pass. Three locally reoptimized T/eta grids and two post-primary warm-DTL
+diagnostics are separately verified, not substituted into heldout results.
+
+DTLX has no general superiority: eta=0 unrooted RF ties DTL in 48/48 inputs;
+positive-X conditions have 1 win / 136 ties / 7 losses. MSC high-ILS mean RF is
+.375 -> .275 (low-ILS unchanged), and MLMSC-II c=1 mean RF is .3000 -> .2736,
+but c=10 worsens .1084 -> .1292. Family intervals include zero. Primary wall
+ratios are about 2.0-2.3; underlying native runtimes confirm the extra cost.
+Budget allocation and possible low-information overfitting remain current limitations.
+See [DTLX evaluation](dtlx_evaluation.md) for full conditions, denominators,
+root metrics, frozen provenance and diagnostics.
+
+The original MLMSC checkout fails in its transfer path; the affected cohort is
+excluded. MLMSC-II d4b364521f1a3a67d02edda68a6209912afe6c9e runs unchanged through
+an external TreeNode API-rename wrapper. Its zero-DTL MSC limit matches analytic
+quartet probabilities in 10,000 draws; full joint-process normalization is not
+certified by this audit. Both GPL simulators remain external development-only,
+never copied or linked into the native product. Original bundle 21/21 manifest
+and 22/22 ZIP byte checks are unchanged.
+
+## DTLX cause diagnosis (2026-10-12, posthoc)
+
+No native inference, CMake, public headers, native tests or frozen executable
+prefixes changed for this investigation. New C++20 tools
+`benchmarks/dtlx_causes.cpp` / `benchmarks/dtlx_counts_sample.cpp` link the existing
+core archive and BEAGLE only as external development diagnostics; they are not
+installed with aioi. Compile logs:
+`validation/dtlx-causes-build.log`, `validation/dtlx-counts-sample-build.log`.
+The preceding native CTest evidence applies to the same frozen implementation;
+those suites were not rerun or counted as fresh tests for this documentation work.
+
+All 105 unrooted / 945 rooted six-tip topologies were evaluated with 12 sequence
+alignments, local branch/rate profiles, fixed-generating-rate controls and a
+separate copy-count-selection diagnostic. Continuous global optima are not
+certified. The main six RF regressions share one family: sequence penalties
+.21-.38 are outweighed by reconciliation gains 2.18-3.47. Exact X1 factorization
+confirms an alternative species-induced H at D=T=0, eta≈1/3; the true G has zero
+support only at these chosen boundary parameters. Known generating D/T/L/eta
+still prefer erroneous G at 100 sites in this case. At 500/2000 sites the locally
+profiled X optimum recovers the unrooted truth, with eta=0. DTL profiles can also
+prefer errors: further objective optimization alone cannot ensure RF recovery.
+
+The previous aggregate T-zero statement is corrected: within 192 paired X1
+inputs, six positive-to-zero and six zero-to-positive transitions cancel in the
+totals. All six new T zeros match those six accuracy regressions. A fixed-rate
+root/eta slice proves a simultaneous-move gain log(27/8)=1.2164, although the
+better state retains the wrong unrooted tree. Three-candidate/all-root profiles
+also cover the 22-copy X1 loss, the MSC benefit and the 9-copy MLMSC-II loss.
+The last case has eta=0: extra X search finds a higher-scoring erroneous DTL
+solution, rather than an error caused by a positive X channel.
+
+Independent verification passes 37 dense frozen-CLI joint score replays (max
+2.88e-13) and 37 SciPy sequence checks (max 4.55e-12). Count PGF agrees with
+single-species analytic formulas and an independent million-draw branching
+sampler (max bin deviation 2.172 standard deviations). Eight selected-profile
+winners agree with independent full-PGF iteration plus native unconditional
+scoring to 3.55e-15. Copy-count conditioning does not remove X regressions and
+can drive L to 20 with selection probability ≈8.9e-17; no stable or unbiased
+rate recovery is claimed. All native source/tests, frozen binaries, old inputs
+and prior result archives are retained.
+
+Known-rate conditional root weights on 32 true unrooted G draws retain weak
+root identification; these are not parameter-integrated posteriors. Three of
+eight MSC truths are outside the zero-DTL species-template X1 support, which
+does not imply zero support of full positive-D/T DTLX. Existing longer-site
+comparisons also have little improvement headroom (DTL RF=0 on 62/64 at 500
+sites, 64/64 at 2000 sites). Proposed model-selection/regularization calibration,
+root-candidate profiles, budget allocation and uncertainty reporting remain
+unimplemented and need fresh fixed-protocol evaluation. No general DTLX
+superiority or production fix is claimed.
+
+See [cause report](dtlx_failure_causes.md),
+`benchmarks/results/dtlx-cause-diagnostics/{protocol,diagnosis-summary,verification,selected-verification,final-provenance,result-sha256}.json`,
+and `validation/dtlx-causes-*.log`. Original specification and previous heldout
+results are checked without modification. No publication or push was performed.
+
+## Implemented DTLX improvements and independent evaluation (2026-10-12)
+
+Current native code adds fixed-D/T/L root-candidate eta profiles with exact
+endpoints, grid/Brent trials and matching tree/eta/score retention under strict
+shared caps. Auto-X now uses up to 3/4 of the cap for its eta-zero boundary,
+including the sequence start. Optional basin admission uses a minimum pilot
+rather than the entire previous basin's cost. Positive input starts are skipped
+when a positive-eta basin already exists. This improves tested objective
+coverage, not globally certified optimization or guaranteed RF accuracy.
+
+`--x-penalty lambda` implements explicit -lambda*eta regularization consistently
+in rate/eta, root, branch, DNA and final full scoring. Default 0 preserves ML;
+positive values use the existing schema's `penalized_joint_tree` identifier and
+separate `log_parameter_prior`, with normalization constant omitted. General
+MAP remains unsupported. DTLX identifiers remain DTLX when eta=0: no implicit
+fallback is introduced. `--root-support conditional` enumerates roots at fixed
+fitted parameters, with normalized weights/entropy and separate diagnostic
+counts. These are not bootstrap or parameter-integrated posterior support.
+
+Release CTest passes **7/7**, ASan/UBSan plus optional exact reference **8/8**.
+New tests cover the root/eta probability barrier, analytic penalized eta maximum,
+budget-interrupted profile state restoration and coupled penalized fitting.
+Fixed HKY+G4+I at fitted exact I=0 is also checked through its equivalent
+four-category independent SciPy calculation (sequence difference 8.53e-14).
+Builds/install use new `build-dtlx-improved`, `build-dtlx-improved-check` and
+`install-dtlx-improved` prefixes; previous frozen executable/core prefixes
+remain preserved. Logs: `validation/dtlx-improved-{configure,build,ctest,check-configure,check-build,check-ctest,install}.log`.
+
+Conditional parametric JC sequence bootstrap of four fitted eta-zero DTL anchor
+trees (20 draws) tested lambda=0/4/16/64. The prespecified positive-eta rule selects
+64, without using RF, but that criterion is not a calibration of topology error
+or unconditional false-positive risk. It remains experimental and is not the
+default. Preliminary schema/budget-development archives and an entirely
+uninferred earlier generated cohort are retained outside primary claims.
+
+The final engine/protocol is frozen before new seed20261091 generation:
+28 independent families, 208 inputs, **832 runs: 820 success, 12 exit6 partial**,
+no timeouts/numerical failures, all best-so-far trees emitted. Both new-X partial
+sets are retained in fixed-budget accuracy; DTL and old X each converge 208/208.
+New X has 36 improved / 172 tied / 0 worse raw objectives versus old X at 1e-6;
+unrooted RF has 3 improvements / 202 ties / 3 losses. General superiority is
+not established. All-emitted mean RF: positive-X1 DTL .08335 -> X .06853,
+MSC .12981 -> .14712, MLMSC-II .15826 -> .13594. Family intervals include zero.
+The calibrated penalty worsens positive-X1 RF to .09025 and makes MSC/joint RF
+tie DTL, removing gains as well as some harms. It is not an accuracy recommendation.
+New X wall/DTL medians are about2.29-2.53, new/old X median1.11; no speed gain.
+
+Fresh verification passes **832** dense score replays (max1.82e-12), **832**
+independent SciPy sequence checks (9.10e-12), **1,664** DendroPy RF checks,
+624 exact eta-zero/DTL nesting checks, and conditional root normalization on
+28 independent families. Penalties, shared caps, monotone traces, boundary
+incumbents and native source/binary/input hashes pass. The original frozen
+reporting helper's DTL eta=null issue was repaired in a separate document-side
+copy, without changing inference/source snapshots or resampling the cohort.
+Converged-only and all-emitted paired summaries stay separate; the latter
+preserves actual family input counts in cluster bootstrap.
+
+Full-MSC/deep-discordance inference, integrated parameter/topology uncertainty,
+event posterior/traceback, dated/AA/codon/FreeRate, and maximum-target scaling
+remain pending. Native runtime/build remains independent of Python/Rust/nwkit.
+See [implementation and results](dtlx_improvements.md),
+`benchmarks/results/dtlx-improved-heldout/{evaluation-protocol,provenance,results,analysis,budget-analysis,verification,independent-RF-verification}.json`,
+and calibration/regression records. No publication, remote creation or push.

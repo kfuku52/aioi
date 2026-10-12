@@ -1,0 +1,16 @@
+independently verified X2 balanced-t0.05
+independently verified X2 balanced-t0.5
+independently verified X2 balanced-t2
+independently verified X2 ladder-t0.05
+independently verified X2 ladder-t0.5
+independently verified X2 ladder-t2
+{
+  "status": "passed",
+  "sequence_ablation_SciPy_checks": 192,
+  "sequence_ablation_RF_checks": 384,
+  "sequence_ablation_max_delta": 3.183231456205249e-12,
+  "X2_fitted_rooted_profile_checks": 90,
+  "X2_fresh_native_DTL_weights": 1350,
+  "X2_explicit_zero_probabilities": 1092,
+  "X2_independent_direct_convolution_max_delta": 8.881784197001252e-16
+}

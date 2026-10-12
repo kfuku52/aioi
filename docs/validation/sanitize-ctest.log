@@ -1,0 +1,20 @@
+[OUTPUT] 
+Internal ctest changing into directory: /opt/benchmark/user/benchmark/import/build-sanitize
+
+[HANDLER_OUTPUT] 
+Test project /opt/benchmark/user/benchmark/import/build-sanitize
+
+    Start 1: input_contract
+1/5 Test #1: input_contract ...................   Passed    0.33 sec
+    Start 2: validate_dna
+2/5 Test #2: validate_dna .....................   Passed    0.29 sec
+    Start 3: validate_aa
+3/5 Test #3: validate_aa ......................   Passed    0.02 sec
+    Start 4: validate_codon
+4/5 Test #4: validate_codon ...................   Passed    0.02 sec
+    Start 5: cli_contract
+5/5 Test #5: cli_contract .....................   Passed    0.21 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.86 sec

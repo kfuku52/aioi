@@ -1,0 +1,12 @@
+[OUTPUT] 
+Internal ctest changing into directory: /opt/benchmark/user/benchmark/import/build
+
+[HANDLER_OUTPUT] 
+Test project /opt/benchmark/user/benchmark/import/build
+
+    Start 1: model_correctness
+1/1 Test #1: model_correctness ................   Passed    0.84 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.84 sec

@@ -1,0 +1,10 @@
+[ 14%] Built target aioi_beagle
+[ 21%] Built target aioi_beagle_cpu
+[ 64%] Built target aioi_core
+[ 67%] Building CXX object CMakeFiles/aioi_dtlx_profile.dir/benchmarks/dtlx_profile.cpp.o
+[ 96%] Built target aioi_benchmark
+[ 96%] Built target aioi
+[ 96%] Built target aioi_model_tests
+[ 96%] Built target aioi_input_tests
+[100%] Linking CXX executable aioi_dtlx_profile
+[100%] Built target aioi_dtlx_profile

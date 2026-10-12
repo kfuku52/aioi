@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /opt/benchmark/user/benchmark/import/build-reference
+Test project /opt/benchmark/user/benchmark/import/build-reference
+    Start 1: model_correctness
+1/8 Test #1: model_correctness ................   Passed    2.47 sec
+    Start 2: input_contract
+2/8 Test #2: input_contract ...................   Passed    0.29 sec
+    Start 3: validate_dna
+3/8 Test #3: validate_dna .....................   Passed    0.21 sec
+    Start 4: validate_aa
+4/8 Test #4: validate_aa ......................   Passed    0.00 sec
+    Start 5: validate_codon
+5/8 Test #5: validate_codon ...................   Passed    0.00 sec
+    Start 6: cli_contract
+6/8 Test #6: cli_contract .....................   Passed    0.04 sec
+    Start 7: analysis_contract
+7/8 Test #7: analysis_contract ................   Passed    0.12 sec
+    Start 8: x1_exact_reference
+8/8 Test #8: x1_exact_reference ...............   Passed    2.05 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   5.20 sec

@@ -1,0 +1,440 @@
+#include "aioi/likelihood.hpp"
+#include "aioi/error.hpp"
+#include <libhmsbeagle/beagle.h>
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <functional>
+#include <iomanip>
+#include <limits>
+#include <map>
+#include <numeric>
+#include <sstream>
+#include <stdexcept>
+
+namespace aioi {
+namespace {
+void checked(int code, const char* operation) {
+    if (code < 0) throw Error(ExitCode::numerical,std::string("BEAGLE ")+operation+" failed: "+std::to_string(code));
+}
+double gamma_cdf(double a, double x) {
+    if (x<=0) return 0;
+    constexpr double eps=2e-15, tiny=1e-300;
+    const double factor=std::exp(a*std::log(x)-x-std::lgamma(a));
+    if (x<a+1) {
+        double term=1/a, sum=term;
+        for (int k=1;k<10000;++k) {
+            term*=x/(a+k); sum+=term;
+            if (std::abs(term)<eps*sum) return sum*factor;
+        }
+    } else {
+        double b=x+1-a,c=1/tiny,d=1/b,h=d;
+        for (int k=1;k<10000;++k) {
+            const double an=-static_cast<double>(k)*(k-a); b+=2;
+            d=an*d+b; if(std::abs(d)<tiny) d=tiny;
+            c=b+an/c; if(std::abs(c)<tiny) c=tiny;
+            d=1/d; const double delta=d*c; h*=delta;
+            if(std::abs(delta-1)<eps) return 1-factor*h;
+        }
+    }
+    throw Error(ExitCode::numerical,"Gamma CDF did not converge");
+}
+double gamma_quantile(double a,double p) {
+    double upper=std::max(1.0,a);while(gamma_cdf(a,upper)<p) upper*=2;
+    // Quantiles for small shape can be far below 1e-100. Linear bisection
+    // cannot resolve them reliably; bracket in log x instead.
+    double lo=std::log(std::numeric_limits<double>::denorm_min()),hi=std::log(upper);
+    for(int k=0;k<100;++k) {const double mid=(lo+hi)/2;if(gamma_cdf(a,std::exp(mid))<p) lo=mid;else hi=mid;}
+    return std::exp((lo+hi)/2);
+}
+void eigensystem(Substitution& s) {
+    const auto n=s.states;
+    std::vector<double> a(n*n); s.eigenvectors.assign(n*n,0);
+    for(std::size_t i=0;i<n;++i) {
+        s.eigenvectors[i*n+i]=1;
+        for(std::size_t j=0;j<n;++j) a[i*n+j]=std::sqrt(s.frequencies[i]/s.frequencies[j])*s.q[i*n+j];
+    }
+    bool converged=false;
+    for(std::size_t sweep=0;sweep<100*n*n;++sweep) {
+        std::size_t p=0,r=1; double largest=0;
+        for(std::size_t i=0;i<n;++i) for(std::size_t j=i+1;j<n;++j)
+            if(std::abs(a[i*n+j])>largest) {largest=std::abs(a[i*n+j]);p=i;r=j;}
+        if(largest<1e-14) {converged=true;break;}
+        const double angle=.5*std::atan2(2*a[p*n+r],a[r*n+r]-a[p*n+p]);
+        const double c=std::cos(angle),t=std::sin(angle);
+        const double ap=a[p*n+p],ar=a[r*n+r],apr=a[p*n+r];
+        a[p*n+p]=c*c*ap-2*c*t*apr+t*t*ar;
+        a[r*n+r]=t*t*ap+2*c*t*apr+c*c*ar;
+        a[p*n+r]=a[r*n+p]=0;
+        for(std::size_t k=0;k<n;++k) {
+            if(k!=p&&k!=r) {
+                const double akp=a[k*n+p],akr=a[k*n+r];
+                a[k*n+p]=a[p*n+k]=c*akp-t*akr;
+                a[k*n+r]=a[r*n+k]=t*akp+c*akr;
+            }
+            const double vkp=s.eigenvectors[k*n+p],vkr=s.eigenvectors[k*n+r];
+            s.eigenvectors[k*n+p]=c*vkp-t*vkr;
+            s.eigenvectors[k*n+r]=t*vkp+c*vkr;
+        }
+    }
+    if(!converged) throw Error(ExitCode::numerical,"Substitution eigensystem did not converge");
+    s.eigenvalues.resize(n);
+    for(std::size_t i=0;i<n;++i) {
+        const double eigenvalue=a[i*n+i];
+        if(eigenvalue>1e-12) throw Error(ExitCode::numerical,"Positive generator eigenvalue");
+        s.eigenvalues[i]=std::abs(eigenvalue)<1e-14?0:eigenvalue;
+    }
+}
+double logadd(double a,double b) {
+    if(a==-std::numeric_limits<double>::infinity()) return b;
+    if(b==-std::numeric_limits<double>::infinity()) return a;
+    const double m=std::max(a,b); return m+std::log(std::exp(a-m)+std::exp(b-m));
+}
+}
+std::vector<NodeId> postorder(const Tree& tree) {
+    std::vector<NodeId> order;
+    std::function<void(NodeId)> visit=[&](NodeId id) {for(auto c:tree.nodes.at(id).children) visit(c); order.push_back(id);};
+    visit(tree.root); return order;
+}
+std::string canonical_newick(const Tree& tree,bool lengths) {
+    std::function<std::string(NodeId)> visit=[&](NodeId id) {
+        const auto& node=tree.nodes.at(id); std::string result;
+        if(node.leaf()) {
+            result="'"; for(char c:node.label) {result+=c;if(c=='\'') result+='\'';} result+="'";
+        } else {
+            std::vector<std::string> children; for(auto c:node.children) children.push_back(visit(c));
+            std::sort(children.begin(),children.end()); result="(";
+            for(std::size_t k=0;k<children.size();++k) {if(k) result+=",";result+=children[k];} result+=")";
+        }
+        if(lengths&&id!=tree.root) {std::ostringstream out;out<<std::setprecision(17)<<node.length.value_or(.1);result+=":"+out.str();}
+        return result;
+    };
+    return visit(tree.root)+";";
+}
+Substitution make_substitution(const Model& model,Datatype datatype,const SubstitutionParameters& p) {
+    if(datatype!=Datatype::dna) unsupported("Sequence likelihood currently implements DNA only; AA/codon syntax validation is available");
+    if(model.asrv=="free-rate") unsupported("FreeRate likelihood is not implemented");
+    if(p.frequencies.size()!=4||p.exchangeabilities.size()!=6) invalid("DNA parameters need four frequencies and six exchangeabilities");
+    Substitution s; s.frequencies=model.base=="JC"?std::vector<double>(4,.25):p.frequencies;
+    double sum=0;for(double f:s.frequencies) {if(!(f>0&&std::isfinite(f))) invalid("State frequencies must be finite and positive");sum+=f;}
+    if(std::abs(sum-1)>1e-10) invalid("State frequencies must sum to one");
+    if(!(p.kappa>0&&std::isfinite(p.kappa))) invalid("Kappa must be finite and positive");
+    s.q.assign(16,0);std::size_t pair=0;
+    for(std::size_t i=0;i<4;++i) for(std::size_t j=i+1;j<4;++j) {
+        double r=1;
+        if(model.base=="HKY") r=((i==0&&j==2)||(i==1&&j==3))?p.kappa:1;
+        else if(model.base=="GTR") r=p.exchangeabilities[pair];
+        else if(model.base!="JC") unsupported("Undefined DNA substitution model: "+model.base);
+        ++pair;if(!(r>0&&std::isfinite(r))) invalid("Exchangeabilities must be finite and positive");
+        s.q[i*4+j]=r*s.frequencies[j];s.q[j*4+i]=r*s.frequencies[i];
+    }
+    double mean=0;
+    for(std::size_t i=0;i<4;++i) {for(std::size_t j=0;j<4;++j) if(i!=j) s.q[i*4+i]-=s.q[i*4+j];mean-=s.frequencies[i]*s.q[i*4+i];}
+    for(double& x:s.q) x/=mean;
+    s.rates={1};s.weights={1};
+    if(model.asrv=="gamma") {
+        if(!(p.gamma_shape>0&&std::isfinite(p.gamma_shape))) invalid("Gamma shape must be finite and positive");
+        if(p.gamma_shape<.01||p.gamma_shape>100) unsupported("Baseline gamma shape range is [0.01,100]");
+        const auto k=static_cast<std::size_t>(model.categories);s.rates.clear();s.weights.assign(k,1.0/static_cast<double>(k));
+        double previous=0;
+        for(std::size_t i=1;i<=k;++i) {
+            const double current=i==k?1:gamma_cdf(p.gamma_shape+1,gamma_quantile(p.gamma_shape,static_cast<double>(i)/static_cast<double>(k)));
+            s.rates.push_back(static_cast<double>(k)*(current-previous)); previous=current;
+        }
+    } else if(model.asrv!="constant") unsupported("Undefined ASRV likelihood: "+model.asrv);
+    if(model.invariant) {
+        if(!(p.invariant_fraction>=0&&p.invariant_fraction<1)) invalid("Invariant fraction must be in [0,1)");
+        for(double& r:s.rates) r/=1-p.invariant_fraction;
+        for(double& w:s.weights) w*=1-p.invariant_fraction;
+        s.rates.insert(s.rates.begin(),0);s.weights.insert(s.weights.begin(),p.invariant_fraction);
+    }
+    eigensystem(s);return s;
+}
+std::vector<double> Substitution::transition(double length) const {
+    if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
+    std::vector<double> result(states*states,0);
+    if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
+    for(std::size_t i=0;i<states;++i) for(std::size_t j=0;j<states;++j) {
+        double value=0;
+        for(std::size_t k=0;k<states;++k) value+=eigenvectors[i*states+k]*std::exp(eigenvalues[k]*length)*eigenvectors[j*states+k];
+        value*=std::sqrt(frequencies[j]/frequencies[i]);
+        if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
+        result[i*states+j]=std::max(0.0,value);
+    }
+    return result;
+}
+Patterns compress_patterns(const Alignment& alignment) {
+    Patterns p;for(const auto& [label,masks]:alignment.masks) { (void)masks;p.taxa.push_back(label); }
+    std::map<std::vector<std::uint64_t>,std::size_t> index;
+    for(std::size_t site=0;site<alignment.sites;++site) {
+        std::vector<std::uint64_t> pattern;for(const auto& taxon:p.taxa) pattern.push_back(alignment.masks.at(taxon).at(site));
+        auto [it,added]=index.emplace(pattern,p.masks.size());
+        if(added) {p.masks.push_back(std::move(pattern));p.weights.push_back(0);}
+        p.weights[it->second]+=1;
+    }
+    return p;
+}
+double reference_sequence_log_likelihood(const Tree& tree,const Patterns& p,const Substitution& s) {
+    const auto order=postorder(tree);const auto n=s.states;
+    std::map<std::string,std::size_t> tips;for(std::size_t i=0;i<p.taxa.size();++i) tips[p.taxa[i]]=i;
+    double result=0;
+    for(std::size_t site=0;site<p.masks.size();++site) {
+        double mixture=-std::numeric_limits<double>::infinity();
+        for(std::size_t cat=0;cat<s.rates.size();++cat) {
+            if(s.weights[cat]==0) continue;
+            std::vector<std::vector<double>> partial(tree.nodes.size(),std::vector<double>(n,1));
+            std::vector<double> scale(tree.nodes.size(),0);
+            for(auto id:order) {
+                const auto& node=tree.nodes[id];
+                if(node.leaf()) {const auto mask=p.masks[site][tips.at(node.label)];for(std::size_t i=0;i<n;++i) partial[id][i]=(mask&(std::uint64_t{1}<<i))?1:0;}
+                else {
+                    for(auto child:node.children) {
+                        const auto matrix=s.transition(tree.nodes[child].length.value_or(.1)*s.rates[cat]);
+                        scale[id]+=scale[child];
+                        for(std::size_t i=0;i<n;++i) {double sum=0;for(std::size_t j=0;j<n;++j) sum+=matrix[i*n+j]*partial[child][j];partial[id][i]*=sum;}
+                    }
+                    const double maximum=*std::max_element(partial[id].begin(),partial[id].end());
+                    if(maximum>0) {for(double& x:partial[id]) x/=maximum;scale[id]+=std::log(maximum);}
+                }
+            }
+            double probability=0;for(std::size_t i=0;i<n;++i) probability+=s.frequencies[i]*partial[tree.root][i];
+            if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+scale[tree.root]);
+        }
+        result+=p.weights[site]*mixture;
+    }
+    return result;
+}
+struct SequenceLikelihood::Impl {
+    Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
+    bool incremental;
+    std::vector<double> matrix_lengths,native_lengths;
+    std::vector<std::string> beagle_keys,native_keys;
+    std::vector<int> buffer_layout;
+    std::vector<std::vector<double>> native_partials,native_scales,native_matrices;
+    std::vector<std::string> keys(const Tree& tree) const {
+        std::vector<std::string> result(tree.nodes.size());
+        for(auto id:postorder(tree)) {
+            const auto& node=tree.nodes[id];
+            if(node.leaf()) result[id]=json_string(node.label);
+            else for(auto c:node.children) result[id]+="("+result[c]+":"+std::to_string(std::bit_cast<std::uint64_t>(tree.nodes[c].length.value_or(.1)))+")";
+        }
+        return result;
+    }
+    void prepare_native(const Tree& tree) {
+        const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
+        if(native_keys.size()!=n) {native_keys.assign(n,"");native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);}
+        const auto current=keys(tree);std::map<std::string,std::size_t> taxa;
+        for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
+        for(auto id:postorder(tree)) {
+            const auto& node=tree.nodes[id];
+            if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
+                native_matrices[id].clear();for(double rate:substitution.rates) {auto m=substitution.transition(node.length.value_or(.1)*rate);native_matrices[id].insert(native_matrices[id].end(),m.begin(),m.end());}
+                native_lengths[id]=node.length.value_or(.1);
+            }
+            if(incremental&&native_keys[id]==current[id]) continue;
+            auto& values=native_partials[id];auto& scales=native_scales[id];values.assign(sites*cats*4,0);scales.assign(sites*cats,0);
+            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                const auto k=site*cats+cat,offset=k*4;
+                if(node.leaf()) {auto mask=patterns.masks[site][taxa.at(node.label)];for(unsigned i=0;i<4;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
+                else {
+                    if(node.children.size()!=2) unsupported("Edge likelihood requires binary DNA tree");
+                    const auto a=node.children[0],b=node.children[1];scales[k]=native_scales[a][k]+native_scales[b][k];
+                    double maximum=0;
+                    for(unsigned i=0;i<4;++i) {double x=0,y=0;for(unsigned j=0;j<4;++j) {x+=native_matrices[a][cat*16+i*4+j]*native_partials[a][offset+j];y+=native_matrices[b][cat*16+i*4+j]*native_partials[b][offset+j];}values[offset+i]=x*y;maximum=std::max(maximum,x*y);}
+                    if(maximum>0) {for(unsigned i=0;i<4;++i) values[offset+i]/=maximum;scales[k]+=std::log(maximum);}else scales[k]=-std::numeric_limits<double>::infinity();
+                }
+            }
+            native_keys[id]=current[id];
+        }
+    }
+    Impl(const Alignment& a,Substitution s,bool cache):patterns(compress_patterns(a)),substitution(std::move(s)),incremental(cache) {
+        const int tips=static_cast<int>(patterns.taxa.size());
+        BeagleInstanceDetails info{};
+        const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
+        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1),0,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips,nullptr,0,flags,flags,&info);
+        checked(handle,"create CPU double instance");
+        try {
+            if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
+            backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
+            for(int tip=0;tip<tips;++tip) {
+                std::vector<double> partial(patterns.masks.size()*substitution.states);
+                for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<substitution.states;++state)
+                    partial[site*substitution.states+state]=(patterns.masks[site][static_cast<std::size_t>(tip)]&(std::uint64_t{1}<<state))?1:0;
+                checked(beagleSetTipPartials(handle,tip,partial.data()),"tip partials");
+            }
+            checked(beagleSetPatternWeights(handle,patterns.weights.data()),"pattern weights");
+            checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
+            checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
+        } catch(...) {beagleFinalizeInstance(handle);handle=-1;throw;}
+    }
+    ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
+};
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):impl_(std::make_unique<Impl>(a,std::move(s),cache)) {}
+SequenceLikelihood::~SequenceLikelihood()=default;
+std::size_t SequenceLikelihood::pattern_count() const {return impl_->patterns.masks.size();}
+std::string SequenceLikelihood::backend() const {return impl_->backend;}
+void SequenceLikelihood::set_substitution(Substitution s) {
+    if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
+        unsupported("Updating a substitution model cannot change its state/category count");
+    checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
+    checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
+    impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();impl_->native_keys.clear();
+}
+EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge) const {
+    if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
+    const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
+    EdgeLikelihood profile;profile.substitution=s;profile.pattern_weights=patterns.weights;
+    const auto categories=s.rates.size(),count=patterns.masks.size();
+    profile.coefficients.resize(count*categories*4);profile.log_scales.resize(count*categories);
+    profile.inside.resize(count*categories*4);profile.outside.resize(count*categories*4);
+    impl_->prepare_native(tree);
+    std::vector<NodeId> path;for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
+    std::array<double,16> left_basis{},right_basis{};
+    for(unsigned i=0;i<4;++i) for(unsigned k=0;k<4;++k) {const double root=std::sqrt(s.frequencies[i]);left_basis[i*4+k]=s.eigenvectors[i*4+k]/root;right_basis[i*4+k]=s.eigenvectors[i*4+k]*root;}
+    auto normalize=[](double* values) {const double maximum=*std::max_element(values,values+4);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<4;++i) values[i]/=maximum;return std::log(maximum);};
+    for(std::size_t cat=0;cat<categories;++cat) {
+        for(std::size_t site=0;site<count;++site) {
+            const auto k=site*categories+cat,offset=k*4;
+            const auto& matrices=impl_->native_matrices;
+            const auto& partial=impl_->native_partials;
+            const auto& scales=impl_->native_scales;
+            std::vector<double> outside=s.frequencies;double log_scale=0;NodeId parent=tree.root;
+            auto through_sibling=[&](NodeId child) {
+                const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
+                for(unsigned i=0;i<4;++i) {double value=0;for(unsigned j=0;j<4;++j) value+=matrices[sibling][cat*16+i*4+j]*partial[sibling][offset+j];outside[i]*=value;}
+                log_scale+=scales[sibling][k]+normalize(outside.data());
+            };
+            for(auto child:path) {
+                through_sibling(child);std::vector<double> next(4,0);for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) next[j]+=outside[i]*matrices[child][cat*16+i*4+j];
+                outside=std::move(next);log_scale+=normalize(outside.data());parent=child;
+            }
+            through_sibling(edge);
+            profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
+            for(unsigned i=0;i<4;++i) {profile.inside[offset+i]=partial[edge][offset+i];profile.outside[offset+i]=outside[i];}
+            for(unsigned k=0;k<4;++k) {
+                double left=0,right=0;for(unsigned i=0;i<4;++i) {left+=outside[i]*left_basis[i*4+k];right+=partial[edge][offset+i]*right_basis[i*4+k];}
+                profile.coefficients[offset+k]=left*right;
+            }
+        }
+    }
+    if(impl_->incremental) profile.prepare_mixture();
+    return profile;
+}
+void EdgeLikelihood::prepare_mixture() {
+    const auto cats=substitution.rates.size();mixture_centers.assign(pattern_weights.size(),-std::numeric_limits<double>::infinity());category_scales.assign(pattern_weights.size()*cats,0);
+    for(std::size_t site=0;site<pattern_weights.size();++site) {
+        for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) mixture_centers[site]=std::max(mixture_centers[site],std::log(substitution.weights[cat])+log_scales[site*cats+cat]);
+        if(std::isfinite(mixture_centers[site])) for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) category_scales[site*cats+cat]=std::exp(std::log(substitution.weights[cat])+log_scales[site*cats+cat]-mixture_centers[site]);
+    }
+}
+double EdgeLikelihood::evaluate(double length) const {
+    if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+    const auto& s=substitution;const auto categories=s.rates.size();std::vector<double> decay(categories*4);
+    for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<4;++k) decay[cat*4+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
+    std::vector<std::vector<double>> fallback(categories);double result=0;
+    const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*categories;
+    std::vector<double> probabilities(categories);
+    for(std::size_t site=0;site<pattern_weights.size();++site) {
+        double mixture=-std::numeric_limits<double>::infinity(),total=0;
+        for(std::size_t cat=0;cat<categories;++cat) {
+            if(s.weights[cat]==0) continue;const auto offset=(site*categories+cat)*4;double probability=0;
+            for(unsigned k=0;k<4;++k) probability+=coefficients[offset+k]*decay[cat*4+k];
+            // Cancellation at very short edges can obscure a genuinely zero
+            // probability. Recompute as a sum of positive transition products.
+            if(probability<1e-9||length*s.rates[cat]==0) {
+                if(fallback[cat].empty()) fallback[cat]=s.transition(length*s.rates[cat]);probability=0;
+                for(unsigned i=0;i<4;++i) for(unsigned j=0;j<4;++j) probability+=outside[offset+i]*fallback[cat][i*4+j]*inside[offset+j];
+            }
+            probabilities[cat]=probability;
+            if(cached) total+=category_scales[site*categories+cat]*probability;
+            else if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+log_scales[site*categories+cat]);
+        }
+        if(cached) {
+            if(total>1e-200) mixture=std::log(total)+mixture_centers[site];
+            else for(std::size_t cat=0;cat<categories;++cat) if(s.weights[cat]>0&&probabilities[cat]>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probabilities[cat])+log_scales[site*categories+cat]);
+        }
+        result+=pattern_weights[site]*mixture;
+    }
+    return result;
+}
+
+std::array<double,3> EdgeLikelihood::derivatives(double length) const {
+    if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+    const auto& s=substitution;const auto cats=s.rates.size();std::vector<double> decay(cats*4);
+    for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<4;++k) decay[cat*4+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
+    std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
+    const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*cats;
+    for(std::size_t site=0;site<pattern_weights.size();++site) {
+        double center=-std::numeric_limits<double>::infinity();
+        if(cached) center=mixture_centers[site];
+        else for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) center=std::max(center,std::log(s.weights[cat])+log_scales[site*cats+cat]);
+        if(!std::isfinite(center)) return {-std::numeric_limits<double>::infinity(),NAN,NAN};
+        double total=0,d1=0,d2=0;
+        for(std::size_t cat=0;cat<cats;++cat) {
+            if(s.weights[cat]==0) continue;const auto offset=(site*cats+cat)*4;double p=0,a=0,b=0;
+            for(unsigned k=0;k<4;++k) {const double v=coefficients[offset+k]*decay[cat*4+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+            if(p<1e-9||length*s.rates[cat]==0) {
+                if(matrix[cat].empty()) {
+                    matrix[cat]=s.transition(length*s.rates[cat]);first[cat].assign(16,0);second[cat].assign(16,0);
+                    for(unsigned i=0;i<4;++i) for(unsigned j=0;j<4;++j) for(unsigned k=0;k<4;++k) first[cat][i*4+j]+=s.rates[cat]*s.q[i*4+k]*matrix[cat][k*4+j];
+                    for(unsigned i=0;i<4;++i) for(unsigned j=0;j<4;++j) for(unsigned k=0;k<4;++k) second[cat][i*4+j]+=s.rates[cat]*s.q[i*4+k]*first[cat][k*4+j];
+                }
+                p=a=b=0;
+                for(unsigned i=0;i<4;++i) for(unsigned j=0;j<4;++j) {const double v=outside[offset+i]*inside[offset+j];p+=v*matrix[cat][i*4+j];a+=v*first[cat][i*4+j];b+=v*second[cat][i*4+j];}
+            }
+            const double weight=cached?category_scales[site*cats+cat]:std::exp(std::log(s.weights[cat])+log_scales[site*cats+cat]-center);total+=weight*p;d1+=weight*a;d2+=weight*b;
+        }
+        if(!(total>1e-200)) return {evaluate(length),NAN,NAN};
+        const double slope=d1/total;result[0]+=pattern_weights[site]*(std::log(total)+center);result[1]+=pattern_weights[site]*slope;result[2]+=pattern_weights[site]*(d2/total-slope*slope);
+    }
+    return result;
+}
+double SequenceLikelihood::evaluate(const Tree& tree) {
+    if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
+    const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;const auto order=postorder(tree);
+    const int tips=static_cast<int>(patterns.taxa.size());
+    if(impl_->matrix_lengths.size()!=tree.nodes.size()) impl_->matrix_lengths.assign(tree.nodes.size(),std::numeric_limits<double>::quiet_NaN());
+    std::vector<int> buffer(tree.nodes.size(),-1);std::map<std::string,int> tip_index;
+    for(int i=0;i<tips;++i) tip_index[patterns.taxa[static_cast<std::size_t>(i)]]=i;
+    std::vector<BeagleOperation> operations;std::vector<int> scale_indices;
+    const auto keys=impl_->keys(tree);
+    if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),"");
+    int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?tip_index.at(tree.nodes[id].label):tips+internal++;
+    if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),"");
+    impl_->buffer_layout=buffer;
+
+    for(auto id:order) {
+        const auto& node=tree.nodes[id];
+        if(node.leaf()) buffer[id]=tip_index.at(node.label);
+        else {
+            if(node.children.size()!=2) unsupported("Baseline sequence backend requires binary gene tree");
+            const int scale=buffer[id]-tips;scale_indices.push_back(scale);
+            if(!impl_->incremental||impl_->beagle_keys[id]!=keys[id]+":"+std::to_string(buffer[id]))
+                operations.push_back({buffer[id],scale,BEAGLE_OP_NONE,buffer[node.children[0]],static_cast<int>(node.children[0]),buffer[node.children[1]],static_cast<int>(node.children[1])});
+            impl_->beagle_keys[id]=keys[id]+":"+std::to_string(buffer[id]);
+        }
+        if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
+            std::vector<double> matrices;
+            for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
+            checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");
+            impl_->matrix_lengths[id]=node.length.value_or(.1);
+        }
+    }
+    const int cumulative=tips-1;
+    checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
+    if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
+    if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
+    const int root=buffer[tree.root],zero=0;double result=0;
+    checked(beagleCalculateRootLogLikelihoods(impl_->handle,&root,&zero,&zero,&cumulative,1,&result),"root likelihood");
+    if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
+    return result;
+}
+std::string beagle_resources_json() {
+    const auto* resources=beagleGetResourceList();std::ostringstream out;
+    if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.0-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
+    out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
+    for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();
+}
+}

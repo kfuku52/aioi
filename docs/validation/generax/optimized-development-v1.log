@@ -1,0 +1,27 @@
+{"dataset": "information-dl-01-s0.05-n50-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 0.6089909999864176}
+{"dataset": "information-dl-01-s0.3-n250-random", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 3.6724506670143455}
+{"dataset": "information-dl-08-s1.2-n50-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 2.120018457993865}
+{"dataset": "information-dl-11-s1.2-n50-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 0.9729899169760756}
+{"dataset": "information-dtl-00-s0.05-n50-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 0.48760079202475026}
+{"dataset": "information-dtl-04-s1.2-n50-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 1.654715665965341}
+{"dataset": "information-dtl-08-s0.3-n250-random", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 1.4513173750019632}
+{"dataset": "information-dtl-11-s0.05-n50-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 0.7653981249895878}
+{"dataset": "gtr-g4-dl-00-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 14.474766707979143}
+{"dataset": "gtr-g4-dl-01-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 7.55580429098336}
+{"dataset": "gtr-g4-dl-02-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 3.466659541998524}
+{"dataset": "gtr-g4-dl-03-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 5.15128133399412}
+{"dataset": "gtr-g4-dtl-00-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 7.782226707960945}
+{"dataset": "gtr-g4-dtl-01-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 10.182227624987718}
+{"dataset": "gtr-g4-dtl-02-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 10.492394000000786}
+{"dataset": "gtr-g4-dtl-03-s0.3-n500-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 3.656551542051602}
+{"dataset": "size-32-dl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 3.1589282090426423}
+{"dataset": "size-32-dl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 3.537823540973477}
+{"dataset": "size-32-dl-02-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 3.2028294590418227}
+{"dataset": "size-32-dtl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 5.062897625030018}
+{"dataset": "size-32-dtl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 10.680510208010674}
+{"dataset": "size-32-dtl-02-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 18.39323120797053}
+{"dataset": "size-50-dl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 19.288992916990537}
+{"dataset": "size-50-dl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 15.09582483296981}
+{"dataset": "size-50-dtl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 39.84344099997543}
+{"dataset": "size-50-dtl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 27.256931332987733}
+{"runs": 26, "statuses": {"partial": 5, "success": 21}}

@@ -1,0 +1,16 @@
+{
+  "commit": "56f3ed0fb55a6e57397d2816348b70e4c31a3890",
+  "files": {
+    "src/GeneRax/GeneRaxArguments.cpp": "9c0c040b163cb9e80ae6056f132fc18c1771b6aceb85b92dcae887075b130c21",
+    "ext/GeneRaxCore/src/IO/ArgumentsHelper.hpp": "356b6758609154000009cd22a9af674443c67d0025687229089d5662fea2edd1",
+    "ext/GeneRaxCore/src/search/Moves.cpp": "10e659a7b0245e7ae51ef2c552391d7831abacaf9c86a6ed5e184702c9fa7096",
+    "ext/GeneRaxCore/src/search/Rollbacks.cpp": "908857958de14a1d588610f7da325edc382b4faf0fb93c012ffd0e98a78203c1",
+    "install.sh": "7617b8dc3d9f217f0f844bc99dc50300441d80a592c265eea088a07d34d2627f"
+  },
+  "checks": {
+    "strategy": "GeneRaxArguments.cpp --strategy and --geneSearchStrategy parsed; SPR accepted",
+    "fixed_rates": "--dtl-rates-opt NONE sets userDTLRates; rates confirmed against 96 final stats records",
+    "default_transfer_constraint": "PARENTS",
+    "assertions": "Moves.cpp line 103 SPR apply and Rollbacks.cpp line 11 rollback have side-effecting calls inside assert; official install.sh defaults to Debug with -O3 forced upstream"
+  }
+}

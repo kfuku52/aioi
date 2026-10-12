@@ -1,0 +1,31 @@
+[ 15%] Built target aioi_beagle
+[ 23%] Built target aioi_beagle_cpu
+[ 30%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 30%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+/opt/benchmark/user/benchmark/import/src/reconciliation/undated.cpp:30:111: error: use of undeclared identifier 'solve_residual'
+   30 |         for(std::size_t i=0;i<n;++i) {double value=0;for(std::size_t j=0;j<n;++j) value+=original[i*n+j]*b[j];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
+      |                                                                                                               ^~~~~~~~~~~~~~
+/opt/benchmark/user/benchmark/import/src/reconciliation/undated.cpp:30:135: error: use of undeclared identifier 'solve_residual'
+   30 |         for(std::size_t i=0;i<n;++i) {double value=0;for(std::size_t j=0;j<n;++j) value+=original[i*n+j]*b[j];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
+      |                                                                                                                                       ^~~~~~~~~~~~~~
+/opt/benchmark/user/benchmark/import/src/reconciliation/undated.cpp:31:12: error: use of undeclared identifier 'solve_residual'
+   31 |         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");
+      |            ^~~~~~~~~~~~~~
+/opt/benchmark/user/benchmark/import/src/reconciliation/undated.cpp:217:45: warning: declaration shadows a local variable [-Wshadow]
+  217 |         else {auto a=keys[node.children[0]],b=keys[node.children[1]];if(a>b) std::swap(a,b);keys[id]="("+a+","+b+")";}
+      |                                             ^
+/opt/benchmark/user/benchmark/import/src/reconciliation/undated.cpp:213:10: note: previous declaration is here
+  213 |     auto b=[&](const Inside& u,const Inside& v) {++score.bilinear_operations;return join(u,v);};
+      |          ^
+/opt/benchmark/user/benchmark/import/src/sequence/likelihood.cpp:312:26: warning: declaration shadows a local variable [-Wshadow]
+  312 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/benchmark/import/src/sequence/likelihood.cpp:295:24: note: previous declaration is here
+  295 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+1 warning and 3 errors generated.
+make[2]: *** [CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+1 warning generated.
+make[1]: *** [CMakeFiles/aioi_core.dir/all] Error 2
+make: *** [all] Error 2

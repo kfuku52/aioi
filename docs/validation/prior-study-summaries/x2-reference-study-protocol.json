@@ -1,0 +1,14 @@
+{
+  "posthoc": true,
+  "new_heldout_claim": false,
+  "kernel": "K2_eta(G|H)=sum_J K1_eta(J|H) K1_eta(G|J); shared eta in both layers.",
+  "model_scope": "Exact enumeration, 3..5 leaves only; no installed CLI model; no production-scale inverse recurrence.",
+  "likelihood": "Actual native DTL summed histories followed by two normalized channels; ascertainment exactly once.",
+  "fit": "Free D/T/L [0,20], eta [0,1], multistart bounded local fit. DTL boundary retained; X1 is not nested.",
+  "diagnostic_cohort": "All 48 prior MSC genealogies; three U/all roots; known prior outcomes, no new superiority claim.",
+  "source_sha256": {
+    "/opt/benchmark/user/benchmark/import/benchmarks/generax/x2_reference_study.py": "cca919dcf985131033d7ae24fbdb31ff6d9400dcc564370b943612f7fddc539a",
+    "/opt/benchmark/user/benchmark/import/benchmarks/x2_reference.cpp": "b54e93779fdbb9595bc64890742d6712917f6a9b39d36d6c661518186f2386f4"
+  },
+  "executable_sha256": "bf00cdad48dc576f0d62b8eb00ef88c846a8258627cb9b09edb55d76f7f68829"
+}

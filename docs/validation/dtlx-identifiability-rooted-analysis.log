@@ -1,0 +1,38 @@
+{
+  "MSC:etaNone": {
+    "families": 8,
+    "DTL_positive_T": 5,
+    "X_positive_T": 5,
+    "X_positive_eta": 4,
+    "T_gain_over_DL": 5,
+    "X_gain_over_DTL": 4,
+    "T_gain_given_X": 5
+  },
+  "MLMSC-II:etaNone": {
+    "families": 8,
+    "DTL_positive_T": 7,
+    "X_positive_T": 7,
+    "X_positive_eta": 7,
+    "T_gain_over_DL": 7,
+    "X_gain_over_DTL": 7,
+    "T_gain_given_X": 7
+  },
+  "X1:eta0": {
+    "families": 12,
+    "DTL_positive_T": 10,
+    "X_positive_T": 9,
+    "X_positive_eta": 2,
+    "T_gain_over_DL": 10,
+    "X_gain_over_DTL": 2,
+    "T_gain_given_X": 9
+  },
+  "X1:eta0.5": {
+    "families": 12,
+    "DTL_positive_T": 11,
+    "X_positive_T": 8,
+    "X_positive_eta": 11,
+    "T_gain_over_DL": 11,
+    "X_gain_over_DTL": 11,
+    "T_gain_given_X": 8
+  }
+}

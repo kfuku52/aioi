@@ -1,0 +1,8 @@
+{"dataset": "dl-00-100", "method": "aioi_DL", "status": "success", "wall_seconds": 0.49026804202003404}
+{"dataset": "dl-00-100", "method": "aioi_DTL", "status": "success", "wall_seconds": 0.4221379579976201}
+{"dataset": "dl-00-100", "method": "aioi_DTLX_eta01", "status": "success", "wall_seconds": 0.49360124999657273}
+{"dataset": "dl-00-100", "method": "GeneRax_DL_fixed", "status": "success", "wall_seconds": 0.4649584590224549}
+{"dataset": "dl-00-100", "method": "GeneRax_DTL_fixed", "status": "success", "wall_seconds": 0.5114160000230186}
+{"dataset": "dl-00-100", "method": "GeneRax_DL_ml", "status": "success", "wall_seconds": 0.4734590830048546}
+{"dataset": "dl-00-100", "method": "GeneRax_DTL_ml", "status": "success", "wall_seconds": 0.4643177909892984}
+{"completed": 7, "partial": 0}

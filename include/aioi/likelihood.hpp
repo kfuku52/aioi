@@ -1,0 +1,55 @@
+#pragma once
+#include "aioi/input.hpp"
+#include <memory>
+#include <array>
+
+namespace aioi {
+struct SubstitutionParameters {
+    std::vector<double> frequencies{.25,.25,.25,.25};
+    std::vector<double> exchangeabilities{1,1,1,1,1,1}; // AC, AG, AT, CG, CT, GT
+    double kappa = 2;
+    double gamma_shape = 1;
+    double invariant_fraction = .1;
+};
+struct Substitution {
+    std::size_t states = 4;
+    std::vector<double> frequencies, q, rates, weights;
+    std::vector<double> eigenvalues, eigenvectors;
+    std::vector<double> transition(double length) const;
+};
+Substitution make_substitution(const Model&, Datatype, const SubstitutionParameters& = {});
+struct Patterns {
+    std::vector<std::string> taxa;
+    std::vector<std::vector<std::uint64_t>> masks;
+    std::vector<double> weights;
+};
+Patterns compress_patterns(const Alignment&);
+// Independent, scaled native pruning used to check the CPU BEAGLE adapter.
+double reference_sequence_log_likelihood(const Tree&, const Patterns&, const Substitution&);
+struct EdgeLikelihood {
+    Substitution substitution;
+    std::vector<double> pattern_weights,coefficients,log_scales,inside,outside;
+    std::vector<double> mixture_centers,category_scales;
+    void prepare_mixture();
+    double evaluate(double length) const;
+    std::array<double,3> derivatives(double length) const;
+};
+class SequenceLikelihood {
+public:
+    SequenceLikelihood(const Alignment&, Substitution, bool incremental = true);
+    ~SequenceLikelihood();
+    SequenceLikelihood(const SequenceLikelihood&) = delete;
+    SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
+    double evaluate(const Tree&);
+    void set_substitution(Substitution);
+    EdgeLikelihood edge_likelihood(const Tree&,NodeId) const;
+    std::size_t pattern_count() const;
+    std::string backend() const;
+private:
+    struct Impl;
+    std::unique_ptr<Impl> impl_;
+};
+std::string beagle_resources_json();
+std::vector<NodeId> postorder(const Tree&);
+std::string canonical_newick(const Tree&, bool lengths = true);
+}

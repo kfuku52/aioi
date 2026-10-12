@@ -1,0 +1,58 @@
+{
+  "seed": 20261117,
+  "calibration_null_families": 60,
+  "validation_null_families": 60,
+  "positive_X_validation": "eta=.5 paired with the 60 validation-null latent H; no selection on realized X",
+  "phi_strata": [
+    [
+      0.03,
+      0,
+      0.1
+    ],
+    [
+      0.12,
+      0.06,
+      0.2
+    ],
+    [
+      0.05,
+      0.2,
+      0.15
+    ]
+  ],
+  "families_per_stratum_per_split": 20,
+  "species": 4,
+  "gene_count_selection": [
+    4,
+    8
+  ],
+  "sites": [
+    100,
+    500
+  ],
+  "starts": [
+    "NJ"
+  ],
+  "rho": 1,
+  "origin": "uniform",
+  "ascertainment": "native N>=1",
+  "calibration_kind": "Complete native undated DTL history + JC sequences; D/T/L, eta, branches and topology reestimated.",
+  "statistic": "max(0, fitted_J_DTLX-fitted_J_DTL); heuristic optimization, not a certified likelihood-ratio statistic.",
+  "support_rule": "Within known generating-phi stratum and site count, p=(1+number of calibration statistics >= observed)/(20+1); supported iff p<=.05.",
+  "assumptions": "Matched known-phi stratum, species-tree generation distribution, copy-count selector and analysis algorithm. Not a per-family fitted-parametric bootstrap or a general real-data p-value.",
+  "no_RF_based_tuning": true,
+  "no_product_fallback": true,
+  "no_default_change": true,
+  "native_caps": {
+    "evaluations": 500000,
+    "seconds": 60,
+    "threads": 1
+  },
+  "planned_runs": 720,
+  "source_sha256": {
+    "/opt/benchmark/user/benchmark/import/benchmarks/generax/dtlx_process_calibration.py": "17beb0fad613f0d573ec96655959cbc5fd92f9b3d40e9ce7f06eb491ed895ced",
+    "/opt/benchmark/user/benchmark/import/benchmarks/generax/dtlx_improved_run.py": "96cecada89af611451bf3d0487edab04001e47a794e9f9d8036ed43f1778c789",
+    "/opt/benchmark/user/benchmark/import/benchmarks/generax/dtlx_generate.py": "3658c063103adcffe27a86e35d6512df003cac3fffac8726a17287549d36d819"
+  },
+  "executable_sha256": "9b8f36f005ae4b5b1155f29bbd728bba1c49678402e5a42066ca703abfa1ba4a"
+}

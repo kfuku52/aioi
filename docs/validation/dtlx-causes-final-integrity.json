@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "native_files_checked": 38,
+  "frozen_binary_files_checked": 9,
+  "old_result_cohorts": {
+    "dtlx-heldout": {
+      "files_checked": 5140,
+      "unchanged": true,
+      "result_manifest_sha256": "7e82c7658582feeba90dc5a9cd7ce4ef3e824d6b14bd0e44524f50267d85c563"
+    },
+    "dtlx-mlmsc2-heldout": {
+      "files_checked": 730,
+      "unchanged": true,
+      "result_manifest_sha256": "74a7a0b66e573236810213560723a5f34cfb634c4b361cb61507cd7e4317e0b8"
+    }
+  },
+  "specification_manifest_files": 21,
+  "specification_zip_files": 22,
+  "diagnostic_result_files": 5045,
+  "diagnostic_manifest_sha256": "abda3058b4f10c8f37299131f26679bea31c7e42880e8207b56f5061260558a0",
+  "figure_visual_inspection": "passed; final PNG read with view_image",
+  "numerical_verification": "passed",
+  "selection_verification": "passed"
+}

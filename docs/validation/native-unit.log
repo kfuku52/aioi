@@ -1,0 +1,187 @@
+Start testing: Oct 11 13:40 JST
+----------------------------------------------------------
+1/5 Testing: input_contract
+1/5 Test: input_contract
+Command: "/opt/benchmark/user/benchmark/import/build/aioi_input_tests"
+Directory: /opt/benchmark/user/benchmark/import/build
+"input_contract" start time: Oct 11 13:40 JST
+Output:
+----------------------------------------------------------
+83 input-contract checks passed; 0 failed
+<end of output>
+Test time =   0.25 sec
+----------------------------------------------------------
+Test Passed.
+"input_contract" end time: Oct 11 13:40 JST
+"input_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/5 Testing: validate_dna
+2/5 Test: validate_dna
+Command: "/opt/benchmark/user/benchmark/import/build/aioi" "validate" "--species-tree" "/opt/benchmark/user/benchmark/import/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/benchmark/import/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/benchmark/import/examples/family.dna.fasta" "--mapping" "/opt/benchmark/user/benchmark/import/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/benchmark/import/examples/species_quality.tsv" "--datatype" "dna" "--model" "GTR+G4" "--species-units" "time"
+Directory: /opt/benchmark/user/benchmark/import/build
+"validate_dna" start time: Oct 11 13:40 JST
+Output:
+----------------------------------------------------------
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:GTR+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "dna",
+  "model": "GTR+G4",
+  "resolved_frequency_mode": "",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 36,
+  "sites": 36,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"validate_dna" end time: Oct 11 13:40 JST
+"validate_dna" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/5 Testing: validate_aa
+3/5 Test: validate_aa
+Command: "/opt/benchmark/user/benchmark/import/build/aioi" "validate" "--species-tree" "/opt/benchmark/user/benchmark/import/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/benchmark/import/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/benchmark/import/examples/family.aa.fasta" "--mapping" "/opt/benchmark/user/benchmark/import/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/benchmark/import/examples/species_quality.tsv" "--datatype" "aa" "--model" "LG+G4" "--species-units" "time"
+Directory: /opt/benchmark/user/benchmark/import/build
+"validate_aa" start time: Oct 11 13:40 JST
+Output:
+----------------------------------------------------------
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:LG+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "aa",
+  "model": "LG+G4",
+  "resolved_frequency_mode": "",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 12,
+  "sites": 12,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"validate_aa" end time: Oct 11 13:40 JST
+"validate_aa" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/5 Testing: validate_codon
+4/5 Test: validate_codon
+Command: "/opt/benchmark/user/benchmark/import/build/aioi" "validate" "--species-tree" "/opt/benchmark/user/benchmark/import/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/benchmark/import/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/benchmark/import/examples/family.codon.fasta" "--mapping" "/opt/benchmark/user/benchmark/import/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/benchmark/import/examples/species_quality.tsv" "--datatype" "codon" "--model" "GY94+F3X4+G4" "--species-units" "time"
+Directory: /opt/benchmark/user/benchmark/import/build
+"validate_codon" start time: Oct 11 13:40 JST
+Output:
+----------------------------------------------------------
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:GY94+F3X4+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "codon",
+  "model": "GY94+F3X4+G4",
+  "resolved_frequency_mode": "F3X4",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 36,
+  "sites": 12,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"validate_codon" end time: Oct 11 13:40 JST
+"validate_codon" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/5 Testing: cli_contract
+5/5 Test: cli_contract
+Command: "/opt/benchmark/user/benchmark/import/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake" "-DAIOI_EXECUTABLE=/opt/benchmark/user/benchmark/import/build/aioi" "-DAIOI_SOURCE_DIR=/opt/benchmark/user/benchmark/import" "-P" "/opt/benchmark/user/benchmark/import/tests/integration/cli_contract.cmake"
+Directory: /opt/benchmark/user/benchmark/import/build
+"cli_contract" start time: Oct 11 13:40 JST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"cli_contract" end time: Oct 11 13:40 JST
+"cli_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Oct 11 13:40 JST

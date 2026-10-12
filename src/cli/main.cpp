@@ -1,0 +1,162 @@
+#include "aioi/input.hpp"
+#include "aioi/error.hpp"
+#include "aioi/analysis.hpp"
+#include <cmath>
+#include <iostream>
+#include <new>
+#include <set>
+#include <string>
+
+namespace {
+void help() {
+    std::cout << R"(aioi 0.1.0-dev — native scientific baseline
+
+Usage:
+  aioi validate --species-tree S.nwk --gene-tree G.nwk
+                --alignment A.fasta --mapping M.tsv --datatype dna|aa|codon
+                [--model MODEL] [--species-quality Q.tsv]
+                [--species-units topology|coalescent|time]
+                [--species-metadata T.tsv] [--dtl-mode auto|undated|dated]
+                [--default-detection FRACTION] [--fragmented-weight FRACTION]
+                [--reconciliation none|DL|DTL|DTLX] [--discordance-model X1]
+                [--x-rate auto|fixed:FRACTION] [--origin uniform|crown]
+                [--ascertainment at-least-one|none] [--stem-length LENGTH]
+  aioi models
+  aioi resources
+  aioi --version
+
+  aioi evaluate [input options above] [--parameter-mode ml|fixed]
+                --dtl-parameters rates.json --x-rate fixed:0.1
+  aioi infer [evaluate options] [--root-search adaptive|all|fixed]
+             [--max-evaluations 10000] [--max-rounds 10]
+             [--branch-optimization on|off] [--topology-moves nni|spr]
+             [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
+             [--root-eta-profile on|off] [--root-support conditional|off]
+             [--x-penalty NONNEGATIVE]
+             [--prefix PATH] [--force]
+
+Numerical baseline: DNA JC/HKY/GTR, +Gk conditional means and +I;
+CPU BEAGLE double, undated DL/DTL/DTLX with sampling and ascertainment.
+Default ml estimates DNA/ASRV and shared DTL parameters; fixed preserves supplied values.
+DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
+Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
+weights hold fitted parameters fixed and do not integrate their uncertainty.
+An explicit x-penalty adds -lambda*eta to a labelled penalized objective;
+default lambda=0 preserves ML. It never silently switches DTLX to DTL.
+rates.json: {"duplication":0.1,"transfer":0.1,"loss":0.1}.
+Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
+--kappa 2; --gamma-shape 1; --invariant-fraction 0.1. Values are recorded.
+infer performs NNI/SPR, bounded continuous branch optimization and root search.
+Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
+Candidate refinement combines joint, sequence, reconciliation and exploratory shortlists.
+ML inference also tests a short sequence-only internal seed (on by default).
+Input-seed result is retained; both joint starts share the evaluation cap.
+evaluate preserves the tree and requires all gene substitution branch lengths.
+Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
+AA/codon likelihoods, +R, dated likelihood, MAP priors,
+traceback and resume are pending (exit 3). Output contract is baseline-partial:
+run/diagnostics/gene tree/quality/search, without a full-run completed marker.
+
+Validation checks inputs and model syntax. It does not compute a likelihood.
+FASTA IDs are the first whitespace-delimited header token; TSV IDs must match.
+Species branch lengths default to topology (not time). Coalescent lengths are
+not converted to time and do not parameterize X1. Standard genetic code only.
+Auto datatype refuses nucleotide-like sequences because DNA/AA/codon overlap.
+Model defaults: GTR+G4 (dna), LG+G4 (aa), GY94+F3X4+G4 (codon).
+Output: validation JSON on stdout; errors on stderr. No result files are written.
+Exit codes: 0 valid input, 2 inconsistent input, 3 unsupported, 4 internal failure,
+5 resource limit, 6 search budget exhausted. Validation is not inference.
+)";
+}
+aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* analysis=nullptr) {
+    aioi::ValidationOptions options;
+    std::set<std::string> seen;
+    for (int i = 2; i < argc; ++i) {
+        const std::string name = argv[i];
+        if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+        const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
+        const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty"};
+        if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
+        if(analysis&&name=="--force") {analysis->force=true;continue;}
+        if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
+        const std::string value = argv[i];
+        if (name == "--species-tree") options.species_tree = value;
+        else if (name == "--gene-tree") options.gene_tree = value;
+        else if (name == "--alignment") options.alignment = value;
+        else if (name == "--mapping") options.mapping = value;
+        else if (name == "--datatype") options.datatype = value;
+        else if (name == "--model") options.model = value;
+        else if (name == "--species-quality") options.species_quality = value;
+        else if (name == "--species-metadata") options.species_metadata = value;
+        else if (name == "--species-units") options.species_units = value;
+        else if (name == "--dtl-mode") options.dtl_mode = value;
+        else if (name == "--reconciliation") options.reconciliation = value;
+        else if (name == "--discordance-model") options.discordance_model = value;
+        else if (name == "--x-rate") options.x_rate = value;
+        else if (name == "--origin") options.origin = value;
+        else if (name == "--ascertainment") options.ascertainment = value;
+        else if (name == "--default-detection") options.default_detection = aioi::parse_number(value,name);
+        else if (name == "--fragmented-weight") options.fragmented_weight = aioi::parse_number(value,name);
+        else if (name == "--stem-length") options.stem_length = aioi::parse_number(value,name);
+        else if(analysis) {
+            if(name=="--parameter-mode") analysis->parameter_mode=value;
+            else if(name=="--dtl-parameters") analysis->dtl_parameters=value;
+            else if(name=="--root-search") analysis->root_search=value;
+            else if(name=="--topology-moves") analysis->search.topology_moves=value;
+            else if(name=="--spr-radius"||name=="--candidate-refinements") {
+                const double n=aioi::parse_number(value,name);if(n<0||n>1000000||std::floor(n)!=n) aioi::invalid("Search control must be an integer in [0,1000000]");
+                if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
+            }
+            else if(name=="--prefix") analysis->prefix=value;
+            else if(name=="--threads") {if(value!="1") aioi::unsupported("Baseline supports --threads 1 only");}
+            else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
+            else if(name=="--branch-optimization") {if(value!="on"&&value!="off") aioi::invalid("branch-optimization must be on or off");analysis->search.optimize_branches=value=="on";}
+            else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}
+            else if(name=="--root-eta-profile") {if(value!="on"&&value!="off") aioi::invalid("root-eta-profile must be on or off");analysis->root_eta_profile=value=="on";}
+            else if(name=="--root-support") {if(value!="conditional"&&value!="off") aioi::unsupported("root-support must be conditional or off");analysis->root_support=value=="conditional";}
+            else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
+            else if(name=="--max-evaluations"||name=="--max-rounds") {
+                const double n=aioi::parse_number(value,name);if(n<1||n>100000000||std::floor(n)!=n) aioi::invalid("Search budget must be an integer in [1,100000000]");
+                if(name=="--max-evaluations") analysis->search.max_evaluations=static_cast<std::size_t>(n);else analysis->search.max_rounds=static_cast<std::size_t>(n);
+            } else if(name=="--frequencies"||name=="--exchangeabilities") {
+                std::vector<double> values;std::size_t begin=0;
+                while(true) {const auto end=value.find(',',begin);values.push_back(aioi::parse_number(value.substr(begin,end==std::string::npos?end:end-begin),name));if(end==std::string::npos) break;begin=end+1;}
+                if(name=="--frequencies") analysis->substitution.frequencies=values;else analysis->substitution.exchangeabilities=values;
+            } else if(name=="--kappa") analysis->substitution.kappa=aioi::parse_number(value,name);
+            else if(name=="--gamma-shape") analysis->substitution.gamma_shape=aioi::parse_number(value,name);
+            else if(name=="--invariant-fraction") analysis->substitution.invariant_fraction=aioi::parse_number(value,name);
+        }
+    }
+    if (options.species_tree.empty() || options.gene_tree.empty() || options.alignment.empty() || options.mapping.empty())
+        aioi::invalid("Requires --species-tree, --gene-tree, --alignment and --mapping");
+    return options;
+}
+int run(int argc, char** argv) {
+    if (argc == 1 || (argc == 2 && (std::string_view(argv[1]) == "--help" || std::string_view(argv[1]) == "-h"))) { help(); return 0; }
+    const std::string command = argv[1];
+    if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer")) { help(); return 0; }
+    if (command == "--version") {
+        if (argc != 2) aioi::invalid("--version takes no arguments");
+        std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-undated-baseline\n";
+    } else if (command == "validate") {
+        std::cout << aioi::validation_json(aioi::validate_inputs(arguments(argc,argv)));
+    } else if(command=="evaluate"||command=="infer") {
+        aioi::AnalysisOptions options;options.search.topology_moves="spr";options.input=arguments(argc,argv,&options);
+        for(int i=0;i<argc;++i) options.arguments.emplace_back(argv[i]);
+        return aioi::run_analysis(options,command=="infer");
+    } else if (command == "models") {
+        if (argc != 2) aioi::unsupported("models takes no options in M0");
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.0-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+    } else if (command == "resources") {
+        if (argc != 2) aioi::unsupported("resources takes no options in M0");
+        std::cout << aioi::beagle_resources_json();
+    } else aioi::unsupported(command + " is not implemented; no analysis was executed");
+    return 0;
+}
+}
+int main(int argc, char** argv) {
+    try { return run(argc,argv); }
+    catch (const aioi::Error& error) { std::cerr << "aioi: " << error.what() << '\n'; return static_cast<int>(error.code()); }
+    catch (const std::bad_alloc&) { std::cerr << "aioi: insufficient memory\n"; return 5; }
+    catch (const std::exception& error) { std::cerr << "aioi: internal failure: " << error.what() << '\n'; return 4; }
+}

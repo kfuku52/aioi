@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "argv": [
+    "/tmp/aioi-dtlx-relocated/bin/aioi",
+    "infer",
+    "--species-tree",
+    "/opt/benchmark/user/benchmark/import/benchmarks/results/dtlx-development/data/x1-00-s8/species.nwk",
+    "--gene-tree",
+    "/opt/benchmark/user/benchmark/import/benchmarks/results/dtlx-development/data/x1-00-s8/eta-0.5.n500.NJ.nwk",
+    "--alignment",
+    "/opt/benchmark/user/benchmark/import/benchmarks/results/dtlx-development/data/x1-00-s8/eta-0.5.n500.fasta",
+    "--mapping",
+    "/opt/benchmark/user/benchmark/import/benchmarks/results/dtlx-development/data/x1-00-s8/mapping.tsv",
+    "--datatype",
+    "dna",
+    "--model",
+    "JC",
+    "--dtl-mode",
+    "undated",
+    "--species-units",
+    "topology",
+    "--reconciliation",
+    "DTLX",
+    "--x-rate",
+    "auto",
+    "--parameter-mode",
+    "ml",
+    "--max-evaluations",
+    "100000",
+    "--max-rounds",
+    "100",
+    "--root-search",
+    "all",
+    "--sequence-seed",
+    "off"
+  ],
+  "environment": {
+    "PATH": "/nonexistent"
+  },
+  "exit_code": 0
+}

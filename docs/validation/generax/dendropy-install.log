@@ -1,0 +1,10 @@
+Collecting dendropy==5.0.8
+  Downloading DendroPy-5.0.8-py3-none-any.whl.metadata (6.1 kB)
+Collecting setuptools (from dendropy==5.0.8)
+  Using cached setuptools-84.0.0-py3-none-any.whl.metadata (6.6 kB)
+Downloading DendroPy-5.0.8-py3-none-any.whl (465 kB)
+Using cached setuptools-84.0.0-py3-none-any.whl (818 kB)
+Installing collected packages: setuptools, dendropy
+
+Successfully installed dendropy-5.0.8 setuptools-84.0.0
+WARNING: Target directory /opt/benchmark/user/benchmark/import/.bench-deps/python/bin already exists. Specify --upgrade to force replacement.

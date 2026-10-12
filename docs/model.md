@@ -1,0 +1,181 @@
+# Scientific contract
+
+The canonical definition is AIOI_SPEC.md §§3–7 and Appendix A. The native
+baseline computes DNA sequence and undated DTL/DTLX likelihoods. Dated and
+other sequence state spaces remain pending; syntax validation is broader.
+
+The objective is log_sequence + log_summed_reconciliation. DTL histories R and
+observed latent copy trees H are summed; a maximum derivation is not the marginal
+likelihood. X1 maps the detected, suppressed copy tree H to G by the normalized
+nonoverlapping NNI channel. X1 is cause-unspecified discordance, not proof of ILS.
+Raw bilinear DTL join B and channel-applied inside F must remain separate.
+Inverse coefficients use latent eligible internal-child counts. A consumed block
+must not receive X again at its inner B.
+
+Sampling rho is the probability that an extant copy is included. BUSCO C=S+D is
+an uncalibrated detection proxy, not a loss penalty. Direct detection probability
+has priority; all values stay in [0,1], including exact zero and one. Species
+without sequences remain in the species tree.
+
+The default ascertainment condition is at least one detected copy. Its correction
+Z_C averages 1-E over the same origin distribution used by the numerator, and is
+independent of eta. Ordered offspring label assignments require the specification's
+copy factorial conversion, preferably at each raw join; never apply it twice.
+
+Undated D/T/L are event propensities, not rates per time. The finite-process region
+requires spectral radius of the mean progeny matrix below one. Empty observations
+and inside equations must use minimal nonnegative/residual-checked solutions.
+Dated rates use the declared time scale and finite stem; contemporaneous recipient
+constraints and integration convergence require separate verification in M5.
+
+DNA: JC/HKY/GTR. AA: LG/WAG/JTT, +F/+FO. CODON: GY94/MG94, standard genetic code,
+specified codon-frequency combinations. ASRV: conditional-mean Gamma, FreeRate,
+and invariant component with overall weighted rate one. DNA and Gamma/+I are
+computed; AA/codon and FreeRate likelihoods remain pending.
+Sequence branches have expected-substitution units, separate from species time.
+
+References: Morel et al. (2020), DOI 10.1093/molbev/msaa141;
+BEAGLE official repository https://github.com/beagle-dev/beagle-lib;
+BUSCO user guide https://busco.ezlab.org/busco_userguide.html.
+X1 is the proposal in this specification, not an algorithm attributed to those
+sources. The bundled Fraction oracle verifies abstract channel algebra only.
+Native tests additionally compare real undated DTLX inside scores against all
+latent labelled trees for 1–6 leaves, with paralogs and species sampling.
+
+
+Undated implementation: minimal E by monotone iteration from zero, residual-checked
+pivoted LU for (I-A_E), and a positive weighted-norm certificate for spectral
+radius(M)<1. The certificate is an upper bound, not an eigenvalue estimate. Every
+raw join applies the inverse copy-count binomial factor, including virtual X1
+clades. Vectors carry log scales. Production does not enumerate latent trees or
+truncate hidden histories. Dense species matrices and explicit recipient lists
+remain an independent reference; the exact accelerations below provide the current
+search path.
+
+## Exact numerical accelerations (2026-10-11)
+
+The probability model is unchanged. At zero transfer, the hidden linear system
+is triangular in species postorder: each value is its source plus the two child
+contributions, divided by its positive diagonal. The mean-progeny certificate
+is obtained by the same postorder recurrence. The uncached dense LU path remains
+available to native tests and to the fresh final command verification.
+
+For nonzero transfer, recipient means are the total species-node mass minus the
+inclusive descendant-subtree mass and the exclusive ancestor mass, divided by
+the eligible-recipient count. If subtraction would leave less than 1e-10 of the
+total, an explicit positive recipient sum avoids cancellation. Recipient rules,
+probability normalization and the subcritical parameter domain are unchanged.
+
+For at least 31 species nodes, the hidden system `(I-H)x=b` may use positive
+Neumann iteration. The positive mean-progeny certificate h also bounds H:
+`c=max_i (Hh)_i/h_i`. Iteration is used only with `c<0.95`. If delta is the last
+update in the h-weighted infinity norm, the remaining tail is bounded by
+`c*delta/(1-c)`. Each component must satisfy relative tolerance 1e-12, and the
+returned residual must be at most 1e-12 times the source infinity norm. Failure
+to meet these checks within 128 iterations invokes pivoted dense LU for the
+same matrix and the same probability model. Final verification always uses
+uncached dense LU. This is a numerical-solver fallback, not a model fallback.
+
+Sequence partial dependencies contain labels, topology and the exact bits of
+child substitution lengths. Q/ASRV updates invalidate all model-dependent data.
+BEAGLE buffers have stable node assignments; a changed assignment invalidates the
+entire partial cache. Per-node logarithmic scalers are accumulated explicitly on
+every root calculation, including reused partials. Native edge partials use the
+same dependency keys. Analytic first/second edge derivatives are checked by
+finite differences. Safeguarded Newton checks exact branch endpoints and uses
+Brent when it fails to converge; neither solver certifies a global mixture peak.
+
+Reconciliation cache entries are X-applied F values keyed by mapped-species
+subtree topology and the exact eta bits, owned by a single fixed DTL/rho/origin
+model instance. Equal-species gene permutations have identical inside values,
+including copy-label factors. Substitution lengths do not enter these keys.
+Virtual joins always use raw B and never apply X again. The table is cleared at
+the next evaluation after it exceeds 4096 entries; it is not a byte-level memory
+limit or an on-disk checkpoint. Parameter-model replacement discards the table.
+
+DNA frequencies, exchangeabilities, Gamma shape and invariant fraction are fitted
+jointly with projected inverse BFGS and central finite differences, followed by a
+Brent coordinate pass. An initial DNA fit precedes fixed-DTL topology warmup.
+Broader candidate refinement follows convergence on the current tree. A short
+fixed-parameter NNI probe tests the extra sequence start; if it returns to the
+primary unrooted topology, a duplicate full ML start is skipped. This is a
+heuristic allocation rule, not a certification that every parameter basin was
+explored. Every evaluated improving incumbent is retained; trial caps are shared.
+
+
+Single-edge profiles precompute left/right eigen bases and the category scaling
+center/factors for each compressed pattern. Most branch trials therefore need
+one logarithm per pattern rather than a category log-sum-exp. If the scaled
+mixture is at most 1e-200, evaluation uses the full category log-sum-exp; the
+analytic derivative path explicitly requests derivative-free Brent. This retains
+finite probabilities when a zero-probability invariant category has a much
+larger scale than the variable categories. Full BEAGLE and unprepared edge
+profiles remain independent checks.
+
+Before launching an optional full joint start, its remaining shared trial
+budget is compared with min(10,000, the measured primary trial count).
+If it is below this minimum pilot and the fixed-parameter probe found no gain,
+the optional start is skipped and reported as
+`optional_joint_start_skipped_for_budget_estimate`. Primary convergence and
+all actual started full-search exhaustion keep their original success/partial
+semantics. This is a heuristic budget estimate: skipping a start cannot certify
+that its parameter basin contains no better solution.
+
+DTLX ML now fits D/T/L/eta in one bounded simplex, encoding rates as log1p
+and eta linearly on the same numerical interval. The first fit uses the current
+eta plus .2/.5 starts; subsequent Brent passes test exact eta=0/1 boundaries.
+Consecutive eta-only trials reuse a DTL backend because extinction, hidden
+propagation, origin and ascertainment are independent of eta. The backend's
+X-applied subtree keys still contain exact eta bits. Parameter diagnostics report
+actual backend construction/reuse counts; no extinction system or raw B is
+silently substituted with an X-applied value.
+
+Auto-DTLX inference first optimizes its eta=0 boundary (all D/T/L free), including
+the internal sequence start, using at most 3/4 of the total trial cap. Unused
+budget passes to coupled DTLX from that state. The arbitrary 100,000 ceiling
+has been removed.
+When sufficient shared budget remains, a separate eta=.2 search starts from the
+supplied tree and original D/T/L starts, retaining the best actual joint
+objective and matching parameter state. That optional start is skipped when the
+remaining cap is smaller than the completed boundary+X work, or a positive eta
+basin has already been found. Boundary, positive
+and existing sequence-start work are all charged to one evaluation cap. The
+boundary incumbent is a feasible DTLX state, not an implicit model fallback;
+returned model identifiers remain DTLX when eta=0. This guarantees retention of
+the achieved boundary objective, not RF/root accuracy, a completed full-budget
+standalone DTL search, or global optimality. Incomplete boundary work is recorded;
+any started positive/X full search that exhausts its cap remains partial.
+
+For auto-DTLX inference, `--root-eta-profile on` (default) evaluates current-tree
+root candidates with fixed D/T/L and locally profiles eta. Exact eta=0/1 and
+.2/.5 grid points precede Brent refinement. The best candidate carries its eta
+alongside its tree and score, including on budget interruption; every actual
+trial counts against the shared cap. Branch-shortlisted topology candidates
+still use fixed-eta root scans. Thus all edges are considered, but continuous
+eta/global tree optimality is not certified. `--root-eta-profile off` provides
+an explicit search ablation; fixed eta is never silently changed.
+
+`--x-penalty LAMBDA` explicitly adds `-LAMBDA*eta` to the summed log likelihood.
+Default lambda=0 preserves the ML criterion. Positive lambda is a labelled
+penalized criterion (`penalized_joint_tree`), with the contribution exposed as
+`scores.log_parameter_prior`; its prior normalization constant is omitted.
+This is not a complete MAP interface or an implicit switch to DTL. It is applied
+consistently to rate/eta, root, branch and DNA trials and fresh final verification.
+Experimental calibration on conditional eta-zero sequence draws is separate
+from production fitting and is not a universal false-positive guarantee.
+
+`--root-support conditional` (default when reconciliation is available) reports
+all root positions on the returned unrooted topology at fixed fitted D/T/L/eta.
+Normalized weights use equal root weights, with entropy and returned-root weight.
+They do not integrate parameter or topology uncertainty and are not bootstrap
+support. These full diagnostic evaluations occur after final score verification,
+are counted separately in the root-support object and are included in end-to-end
+runtime. `--root-support off` disables their cost explicitly.
+
+The optional AIOI_BUILD_BENCHMARKS target aioi_dtlx_profile evaluates a fixed-tree
+T/eta grid while locally optimizing D and L with three simplex starts and Brent
+passes, using the same bounds, rho=1, uniform origin and ascertainment. These are
+local reoptimized grid values, not globally certified profile maxima or
+confidence intervals. Normal CLI conditional slices keep other parameters
+fixed; they remain explicitly labelled as such. X1 is still a nonoverlapping
+local NNI channel, not a full multispecies coalescent or an ILS rate estimator.

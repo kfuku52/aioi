@@ -1,0 +1,28 @@
+{
+  "posthoc": true,
+  "new_accuracy_claim": false,
+  "results": {
+    "100": {
+      "families": 48,
+      "mean_X2_RF": 0.1875,
+      "mean_X1_RF": 0.20833333333333334,
+      "mean_sequence_RF": 0.041666666666666664,
+      "X2_vs_X1": {
+        "wins": 1,
+        "ties": 47,
+        "losses": 0
+      }
+    },
+    "500": {
+      "families": 48,
+      "mean_X2_RF": 0.041666666666666664,
+      "mean_X1_RF": 0.041666666666666664,
+      "mean_sequence_RF": 0.0,
+      "X2_vs_X1": {
+        "wins": 0,
+        "ties": 48,
+        "losses": 0
+      }
+    }
+  }
+}

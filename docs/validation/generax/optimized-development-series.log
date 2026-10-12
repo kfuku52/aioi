@@ -1,0 +1,11 @@
+{"dataset": "size-32-dl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 1.861130042001605}
+{"dataset": "size-32-dl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 2.0858191670267843}
+{"dataset": "size-32-dl-02-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 2.4879337499733083}
+{"dataset": "size-32-dtl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 5.08065204200102}
+{"dataset": "size-32-dtl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 12.774253167037386}
+{"dataset": "size-32-dtl-02-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 29.44778220797889}
+{"dataset": "size-50-dl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 20.367561124963686}
+{"dataset": "size-50-dl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "success", "wall_seconds": 20.967135917046107}
+{"dataset": "size-50-dtl-00-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 45.44533762498759}
+{"dataset": "size-50-dtl-01-s0.3-n250-NJ", "method": "aioi", "repetition": 0, "status": "partial", "wall_seconds": 40.86648420803249}
+{"runs": 10, "statuses": {"partial": 3, "success": 7}}

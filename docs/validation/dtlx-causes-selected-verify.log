@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "maximum_selected_reconciliation_delta": 3.552713678800501e-15,
+  "scope": "Independent truncated full-PGF iteration and native unconditional score replay. High-loss boundary estimates remain a diagnostic limitation; this does not certify global continuous optima or rate recovery."
+}

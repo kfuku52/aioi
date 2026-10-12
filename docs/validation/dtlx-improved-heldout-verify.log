@@ -1,0 +1,18 @@
+verified 0
+verified 50
+verified 100
+verified 150
+verified 200
+verified 250
+verified 300
+verified 350
+verified 400
+verified 450
+verified 500
+verified 550
+verified 600
+verified 650
+verified 700
+verified 750
+verified 800
+{"status": "passed", "replays": 832, "dense_maximum_delta": 1.8189894035458565e-12, "SciPy_maximum_delta": 9.094947017729282e-12}

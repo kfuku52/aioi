@@ -1,0 +1,76 @@
+verified profiles new-x1-00-s8-eta0-n100-NJ
+verified profiles new-x1-00-s8-eta0.5-n100-NJ
+verified profiles new-x1-01-s16-eta0-n100-NJ
+verified profiles new-x1-01-s16-eta0.5-n100-NJ
+verified profiles new-x1-02-s8-eta0-n100-NJ
+verified profiles new-x1-02-s8-eta0.5-n100-NJ
+verified profiles new-x1-03-s16-eta0-n100-NJ
+verified profiles new-x1-03-s16-eta0.5-n100-NJ
+verified profiles new-x1-04-s8-eta0-n100-NJ
+verified profiles new-x1-04-s8-eta0.5-n100-NJ
+verified profiles new-x1-05-s16-eta0-n100-NJ
+verified profiles new-x1-05-s16-eta0.5-n100-NJ
+verified profiles new-x1-06-s8-eta0-n100-NJ
+verified profiles new-x1-06-s8-eta0.5-n100-NJ
+verified profiles new-x1-07-s16-eta0-n100-NJ
+verified profiles new-x1-07-s16-eta0.5-n100-NJ
+verified profiles new-x1-08-s8-eta0-n100-NJ
+verified profiles new-x1-08-s8-eta0.5-n100-NJ
+verified profiles new-x1-09-s16-eta0-n100-NJ
+verified profiles new-x1-09-s16-eta0.5-n100-NJ
+verified profiles new-x1-10-s8-eta0-n100-NJ
+verified profiles new-x1-10-s8-eta0.5-n100-NJ
+verified profiles new-x1-11-s16-eta0-n100-NJ
+verified profiles new-x1-11-s16-eta0.5-n100-NJ
+verified profiles new-msc-N0.05-00-etaNone-n100-NJ
+verified profiles new-msc-N0.05-01-etaNone-n100-NJ
+verified profiles new-msc-N0.05-02-etaNone-n100-NJ
+verified profiles new-msc-N0.5-00-etaNone-n100-NJ
+verified profiles new-msc-N0.5-01-etaNone-n100-NJ
+verified profiles new-msc-N0.5-02-etaNone-n100-NJ
+verified profiles new-msc-N2-00-etaNone-n100-NJ
+verified profiles new-msc-N2-01-etaNone-n100-NJ
+verified profiles new-joint-c1-00-etaNone-n100-NJ
+verified profiles new-joint-c1-01-etaNone-n100-NJ
+verified profiles new-joint-c1-02-etaNone-n100-NJ
+verified profiles new-joint-c1-03-etaNone-n100-NJ
+verified profiles new-joint-c10-00-etaNone-n100-NJ
+verified profiles new-joint-c10-01-etaNone-n100-NJ
+verified profiles new-joint-c10-02-etaNone-n100-NJ
+verified profiles new-joint-c10-03-etaNone-n100-NJ
+verified native inference 100
+verified native inference 200
+verified native inference 300
+verified native inference 400
+verified native inference 500
+verified native inference 600
+verified native inference 700
+verified native inference 800
+verified native inference 900
+verified native inference 1000
+verified native inference 1100
+{
+  "status": "passed",
+  "native_inference_dense_replays": 1104,
+  "native_profile_dense_replays": 312,
+  "independent_sequence_checks": 1548,
+  "independent_RF_checks": 2592,
+  "known_MSC_dense_checks": 90,
+  "maximum_profile_dense_delta": 8.526512829121202e-14,
+  "maximum_inference_dense_delta": 9.094947017729282e-13,
+  "maximum_SciPy_sequence_delta": 8.185452315956354e-12,
+  "preservation": {
+    "frozen_files": 32,
+    "input_sha256": 536,
+    "diagnostic_source_sha256": 2,
+    "msc-mechanism-study_inputs": 602,
+    "dtlx-process-calibration_inputs": 1563,
+    "original_spec_files": 21,
+    "original_zip_files": 22,
+    "dtlx-heldout_files": 5140,
+    "dtlx-mlmsc2-heldout_files": 730,
+    "dtlx-cause-diagnostics_files": 5045,
+    "dtlx-improved-heldout_files": 11885
+  },
+  "continuous_global_optimum_certified": false
+}

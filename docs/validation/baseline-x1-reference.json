@@ -1,0 +1,210 @@
+{
+  "test": "aioi X1 channel algebra",
+  "reference_version": "1.0",
+  "status": "passed",
+  "arithmetic": "fractions.Fraction (exact rational)",
+  "max_leaves": 6,
+  "parameter_cases": 24,
+  "topology_parameter_checks": 4280,
+  "limitations": [
+    "The bilinear test operator is not a DTL process.",
+    "This does not validate biological calibration or production-scale speed.",
+    "This does not validate the dated or undated DTL equations or their solvers.",
+    "Multi-layer X and species-branch-dependent X are not tested."
+  ],
+  "records": [
+    {
+      "leaves": 1,
+      "rooted_topologies": 1,
+      "eta": "0",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 1,
+      "rooted_topologies": 1,
+      "eta": "1/4",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 1,
+      "rooted_topologies": 1,
+      "eta": "2/3",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 1,
+      "rooted_topologies": 1,
+      "eta": "1",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 2,
+      "rooted_topologies": 1,
+      "eta": "0",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 2,
+      "rooted_topologies": 1,
+      "eta": "1/4",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 2,
+      "rooted_topologies": 1,
+      "eta": "2/3",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 2,
+      "rooted_topologies": 1,
+      "eta": "1",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 3,
+      "rooted_topologies": 3,
+      "eta": "0",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 3,
+      "rooted_topologies": 3,
+      "eta": "1/4",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 3,
+      "rooted_topologies": 3,
+      "eta": "2/3",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 3,
+      "rooted_topologies": 3,
+      "eta": "1",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 4,
+      "rooted_topologies": 15,
+      "eta": "0",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 4,
+      "rooted_topologies": 15,
+      "eta": "1/4",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 4,
+      "rooted_topologies": 15,
+      "eta": "2/3",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 4,
+      "rooted_topologies": 15,
+      "eta": "1",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 5,
+      "rooted_topologies": 105,
+      "eta": "0",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 5,
+      "rooted_topologies": 105,
+      "eta": "1/4",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 5,
+      "rooted_topologies": 105,
+      "eta": "2/3",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 5,
+      "rooted_topologies": 105,
+      "eta": "1",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 6,
+      "rooted_topologies": 945,
+      "eta": "0",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 6,
+      "rooted_topologies": 945,
+      "eta": "1/4",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 6,
+      "rooted_topologies": 945,
+      "eta": "2/3",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    },
+    {
+      "leaves": 6,
+      "rooted_topologies": 945,
+      "eta": "1",
+      "row_normalization": "exact_pass",
+      "inverse_inside_unscaled": "exact_pass",
+      "inverse_inside_factorial_scaled": "exact_pass"
+    }
+  ],
+  "elapsed_seconds": 2.007
+}

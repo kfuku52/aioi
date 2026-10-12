@@ -1,0 +1,12 @@
+{"dataset": "dl-00-100", "method": "aioi_DL", "status": "success", "wall_seconds": 0.50268395798048}
+{"dataset": "dl-00-100", "method": "aioi_DTL", "status": "success", "wall_seconds": 0.3679791670292616}
+{"dataset": "dl-00-100", "method": "aioi_DTLX_eta01", "status": "success", "wall_seconds": 0.48408091702731326}
+{"dataset": "dl-00-100", "method": "GeneRax_DL_fixed", "status": "failed", "wall_seconds": 0.09042208304163069}
+Traceback (most recent call last):
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/run.py", line 95, in <module>
+    if __name__=='__main__': main()
+                             ^^^^^^
+  File "/opt/benchmark/user/benchmark/import/benchmarks/generax/run.py", line 91, in main
+    if row['status']=='failed': raise RuntimeError(f'Failed run: {d["id"]} {method}')
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Failed run: dl-00-100 GeneRax_DL_fixed

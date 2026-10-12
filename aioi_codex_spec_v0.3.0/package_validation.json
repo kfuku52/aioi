@@ -1,0 +1,116 @@
+{
+  "artifact": "aioi specification package",
+  "spec_version": "0.3.0",
+  "date": "2026-10-09",
+  "status": "passed",
+  "validation_scope": "specification_and_fixtures_only",
+  "checks": [
+    {
+      "check": "reference_python_syntax",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "executed_x1_reference_tests",
+      "status": "passed",
+      "detail": "24 cases; 4,280 topology-eta checks; exact rational arithmetic"
+    },
+    {
+      "check": "fixture_aa_alignment",
+      "status": "passed",
+      "detail": {
+        "sequences": 5,
+        "length": 12
+      }
+    },
+    {
+      "check": "fixture_dna_alignment",
+      "status": "passed",
+      "detail": {
+        "sequences": 5,
+        "length": 36
+      }
+    },
+    {
+      "check": "fixture_codon_alignment",
+      "status": "passed",
+      "detail": {
+        "sequences": 5,
+        "length": 36
+      }
+    },
+    {
+      "check": "dna_codon_same_underlying_sequences",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "codon_aa_translation_consistency",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "fixture_tree_leaf_mapping_consistency",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "fixture_quality_values",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "run_json_schema_draft_2020_12",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "markdown_code_fences_and_utf8",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "exact_chosen_name",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "standalone_cpp_policy_documents",
+      "status": "passed",
+      "detail": "Document consistency only; no native build/runtime isolation is tested here."
+    },
+    {
+      "check": "requirement_and_milestone_ids",
+      "status": "passed",
+      "detail": {
+        "requirements": 21,
+        "milestones": 8
+      }
+    },
+    {
+      "check": "aioi_schema_name_and_unchanged_structure_version",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "aioi_internal_identifiers_and_unprefixed_cli",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "no_obsolete_name_or_naming_search_in_active_files",
+      "status": "passed",
+      "detail": null
+    },
+    {
+      "check": "renamed_document_references_exist",
+      "status": "passed",
+      "detail": null
+    }
+  ],
+  "not_validated": [
+    "No aioi C++ executable is present or tested.",
+    "T-B01 through T-B08 native build, installation, runtime isolation and sanitizer tests are acceptance criteria, not executed results.",
+    "No DTL engine, real biological data, optimization or production-scale benchmarks were tested."
+  ]
+}

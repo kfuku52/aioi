@@ -1,0 +1,46 @@
+function(expect_exit expected)
+    execute_process(COMMAND "${AIOI_EXECUTABLE}" ${ARGN} RESULT_VARIABLE code OUTPUT_VARIABLE output ERROR_VARIABLE error)
+    if(NOT "${code}" STREQUAL "${expected}")
+        message(FATAL_ERROR "Expected exit ${expected}, got ${code}: ${ARGN}\n${output}\n${error}")
+    endif()
+    if(expected GREATER 0 AND output)
+        message(FATAL_ERROR "Failure must not print a successful JSON report: ${output}")
+    endif()
+endfunction()
+
+expect_exit(0 --version)
+expect_exit(0 --help)
+expect_exit(0 validate --help)
+expect_exit(2 validate)
+expect_exit(2 --version garbage)
+expect_exit(2 evaluate)
+expect_exit(2 infer)
+expect_exit(3 resume)
+expect_exit(3 quality from-busco)
+expect_exit(3 validate --discordance-model X2 --unknown)
+expect_exit(2 validate --alignment)
+expect_exit(2 validate --alignment a --alignment b)
+
+execute_process(COMMAND "${AIOI_EXECUTABLE}" validate
+    --species-tree "${AIOI_SOURCE_DIR}/examples/species.nwk"
+    --gene-tree "${AIOI_SOURCE_DIR}/examples/initial_gene.nwk"
+    --alignment "${AIOI_SOURCE_DIR}/examples/family.codon.fasta"
+    --mapping "${AIOI_SOURCE_DIR}/examples/gene_to_species.tsv"
+    --datatype codon --model GY94+F3X4+G4
+    RESULT_VARIABLE code OUTPUT_VARIABLE output ERROR_VARIABLE error)
+if(NOT code EQUAL 0)
+    message(FATAL_ERROR "Valid codon fixture failed: ${error}")
+endif()
+string(JSON kind GET "${output}" report_kind)
+string(JSON supported GET "${output}" analysis_supported)
+string(JSON species GET "${output}" species_count)
+string(JSON sites GET "${output}" sites)
+string(JSON name GET "${output}" software_name)
+if(NOT kind STREQUAL "validation" OR supported OR NOT species EQUAL 4 OR NOT sites EQUAL 12 OR NOT name STREQUAL "aioi")
+    message(FATAL_ERROR "Wrong validation semantics: ${output}")
+endif()
+execute_process(COMMAND "${AIOI_EXECUTABLE}" models OUTPUT_VARIABLE catalog RESULT_VARIABLE code)
+string(JSON models LENGTH "${catalog}" likelihood_models)
+if(NOT code EQUAL 0 OR NOT models EQUAL 3)
+    message(FATAL_ERROR "Numerical catalogue must contain exactly JC/HKY/GTR")
+endif()

@@ -1,0 +1,38 @@
+{
+  "100": {
+    "0": {
+      "independent_H": 60,
+      "supported_X": 4,
+      "positive_eta": 7,
+      "realized_X_families": 0,
+      "mean_DTL_RF": 0.03111111111111111,
+      "mean_X_RF": 0.03111111111111111
+    },
+    "0.5": {
+      "independent_H": 60,
+      "supported_X": 7,
+      "positive_eta": 10,
+      "realized_X_families": 39,
+      "mean_DTL_RF": 0.06722222222222222,
+      "mean_X_RF": 0.050555555555555555
+    }
+  },
+  "500": {
+    "0": {
+      "independent_H": 60,
+      "supported_X": 6,
+      "positive_eta": 9,
+      "realized_X_families": 0,
+      "mean_DTL_RF": 0.0,
+      "mean_X_RF": 0.0
+    },
+    "0.5": {
+      "independent_H": 60,
+      "supported_X": 11,
+      "positive_eta": 14,
+      "realized_X_families": 39,
+      "mean_DTL_RF": 0.004166666666666667,
+      "mean_X_RF": 0.0
+    }
+  }
+}

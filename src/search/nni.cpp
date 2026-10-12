@@ -1,0 +1,325 @@
+#include "aioi/search.hpp"
+#include "aioi/error.hpp"
+#include "aioi/optimize.hpp"
+#include <algorithm>
+#include <cmath>
+#include <set>
+#include <sstream>
+#include <iomanip>
+#include <queue>
+#include <numeric>
+
+namespace aioi {
+JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const UndatedDtl* dtl,double eta,double penalty) {
+    JointScore score;score.sequence=sequence.evaluate(tree);
+    if(dtl) {const auto r=dtl->evaluate(tree,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
+    score.parameter_prior=-penalty*eta;
+    score.objective=score.sequence+score.reconciliation+score.parameter_prior;return score;
+}
+RootEtaProfile profile_root_eta(const Tree& tree,const UndatedDtl& dtl,const JointScore& baseline,
+    double eta,double penalty,std::size_t& evaluations,std::size_t budget) {
+    RootEtaProfile best;best.eta=eta;best.score=baseline;
+    best.score.reconciliation=best.score.objective=-std::numeric_limits<double>::infinity();
+    auto trial=[&](double value,double& objective) {
+        if(evaluations>=budget) {best.complete=false;return false;}
+        ++evaluations;++best.evaluations;
+        const auto r=dtl.evaluate(tree,value);auto s=baseline;
+        s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
+        s.parameter_prior=-penalty*value;s.objective=s.sequence+s.reconciliation+s.parameter_prior;
+        objective=s.objective;
+        if(s.objective>best.score.objective) {best.score=s;best.eta=value;}
+        return true;
+    };
+    double value=0;if(!trial(eta,value)) return best;
+    for(double start:{0.,.2,.5,1.}) if(start!=eta&&!trial(start,value)) return best;
+    if(std::isfinite(best.score.objective)) {
+        const auto fit=maximize_bounded(0,1,best.eta,best.score.objective,trial,2e-5,24);
+        best.complete=fit.complete;
+    }
+    return best;
+}
+std::vector<Tree> nni_neighbors(const Tree& tree) {
+    std::vector<Tree> result;std::set<std::string> keys;
+    for(auto child:postorder(tree)) {
+        const auto& node=tree.nodes[child];if(node.leaf()||!node.parent) continue;
+        const auto parent=*node.parent;
+        if(node.children.size()!=2||tree.nodes[parent].children.size()!=2) unsupported("NNI requires a rooted binary tree");
+        const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
+        for(unsigned which=0;which<2;++which) {
+            Tree candidate=tree;const auto exchanged=node.children[which];
+            candidate.nodes[child].children[which]=sibling;
+            for(auto& pchild:candidate.nodes[parent].children) if(pchild==sibling) pchild=exchanged;
+            candidate.nodes[sibling].parent=child;candidate.nodes[exchanged].parent=parent;
+            const auto key=canonical_newick(candidate,false);
+            if(keys.insert(key).second) result.push_back(std::move(candidate));
+        }
+    }
+    return result;
+}
+std::vector<Tree> spr_neighbors(const Tree& tree,std::size_t radius) {
+    std::vector<Tree> result;std::set<std::string> keys{canonical_newick(tree,false)};
+    const auto order=postorder(tree);
+    for(auto u:order) {
+        if(u==tree.root) continue;
+        const auto p=*tree.nodes[u].parent;
+        // The root is preserved by SPR. Relocating it is a separate operation.
+        if(p==tree.root) continue;
+        const auto g=*tree.nodes[p].parent;
+        const auto v=tree.nodes[p].children[tree.nodes[p].children[0]==u?1:0];
+        std::set<NodeId> pruned;std::vector<NodeId> stack{u};
+        while(!stack.empty()) {auto id=stack.back();stack.pop_back();pruned.insert(id);for(auto c:tree.nodes[id].children) stack.push_back(c);}
+        std::vector<std::size_t> distance(tree.nodes.size(),tree.nodes.size());distance[p]=0;std::queue<NodeId> pending;pending.push(p);
+        while(!pending.empty()) {const auto id=pending.front();pending.pop();auto adjacent=tree.nodes[id].children;if(tree.nodes[id].parent) adjacent.push_back(*tree.nodes[id].parent);for(auto j:adjacent) if(distance[j]==tree.nodes.size()) {distance[j]=distance[id]+1;pending.push(j);}}
+        for(auto w:order) {
+            if(w==tree.root||w==p||pruned.contains(w)||(radius&&distance[w]>radius)) continue;
+            Tree t=tree;
+            for(auto& c:t.nodes[g].children) if(c==p) c=v;
+            t.nodes[v].parent=g;t.nodes[v].length=t.nodes[v].length.value_or(.1)+t.nodes[p].length.value_or(.1);
+            const auto parent=*t.nodes[w].parent;
+            for(auto& c:t.nodes[parent].children) if(c==w) c=p;
+            const double length=t.nodes[w].length.value_or(.1);
+            t.nodes[p].parent=parent;t.nodes[p].length=length*.5;t.nodes[p].children={u,w};
+            t.nodes[u].parent=p;t.nodes[w].parent=p;t.nodes[w].length=length*.5;
+            const auto key=canonical_newick(t,false);
+            if(keys.insert(key).second) result.push_back(std::move(t));
+        }
+    }
+    return result;
+}
+std::vector<Tree> root_candidates(const Tree& tree) {
+    if(tree.nodes[tree.root].leaf()) return {tree};
+    using Edge=std::pair<NodeId,double>;
+    std::vector<std::vector<Edge>> adjacent(tree.nodes.size());
+    for(auto id:postorder(tree)) if(tree.nodes[id].parent) {
+        const auto p=*tree.nodes[id].parent;const double length=tree.nodes[id].length.value_or(.1);
+        adjacent[id].emplace_back(p,length);adjacent[p].emplace_back(id,length);
+    }
+    Tree source=tree;NodeId root=tree.root;
+    if(tree.nodes[root].children.size()==2) {
+        const auto a=tree.nodes[root].children[0],b=tree.nodes[root].children[1];
+        const double length=tree.nodes[a].length.value_or(.1)+tree.nodes[b].length.value_or(.1);
+        auto remove=[&](NodeId x) {auto& edges=adjacent[x];edges.erase(std::remove_if(edges.begin(),edges.end(),[&](const auto& e) {return e.first==root;}),edges.end());};
+        remove(a);remove(b);adjacent[root].clear();adjacent[a].emplace_back(b,length);adjacent[b].emplace_back(a,length);
+    } else if(tree.unrooted&&tree.nodes[root].children.size()==3) {root=source.nodes.size();source.nodes.emplace_back();adjacent.emplace_back();}
+    else unsupported("Root search requires a binary rooted or unrooted tree");
+    std::vector<Tree> result;std::set<std::string> keys;
+    for(NodeId a=0;a<adjacent.size();++a) for(const auto& [b,length]:adjacent[a]) if(a<b) {
+        Tree t=source;t.root=root;t.unrooted=false;
+        for(auto& node:t.nodes) {node.children.clear();node.parent.reset();node.length.reset();}
+        t.nodes[root].label.clear();t.nodes[root].children={a,b};
+        auto orient=[&](auto&& self,NodeId id,NodeId previous,NodeId parent,double edge_length)->void {
+            t.nodes[id].parent=parent;t.nodes[id].length=edge_length;
+            for(const auto& [next,d]:adjacent[id]) if(next!=previous) {t.nodes[id].children.push_back(next);self(self,next,id,id,d);}
+        };
+        orient(orient,a,b,root,length*.5);orient(orient,b,a,root,length*.5);
+        const auto key=canonical_newick(t,false);if(keys.insert(key).second) result.push_back(std::move(t));
+    }
+    return result;
+}
+SearchResult search_nni(Tree tree,SequenceLikelihood& seq,const UndatedDtl* dtl,double eta,SearchOptions options) {
+    SearchModel model{seq,dtl,eta,{},{}};
+    return search_joint(std::move(tree),model,options);
+}
+SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+    auto& seq=model.sequence;
+    if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");
+    if(options.topology_moves!="nni"&&options.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
+    if(options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
+    if(tree.unrooted) {
+        if(options.root_search=="fixed") unsupported("A fixed root requires a rooted input tree");
+        tree=root_candidates(tree).front();
+    }
+    SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty);result.evaluations=1;
+    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());};
+    trace("initial");
+    auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr) {
+        if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+        // Undated reconciliation does not depend on substitution branch lengths.
+        if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);score.objective=score.sequence+score.reconciliation+score.parameter_prior;}
+        else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty);
+        ++result.evaluations;return true;
+    };
+    auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
+        for(unsigned pass=0;pass<passes;++pass) {
+            const double before=current_score.objective;
+            for(auto id:ids) {
+                if(id==current.root) continue;
+                const double original=current.nodes[id].length.value_or(.1);
+                const auto profile=seq.edge_likelihood(current,id);
+                double best_length=original,best_objective=current_score.objective;
+                auto trial=[&](double length,double& objective) {
+                    if(length==original) {objective=current_score.objective;return true;}
+                    // Reserve one full BEAGLE verification for the best proposal.
+                    if(result.evaluations+1>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+                    objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;++result.evaluations;
+                    if(objective>best_objective+1e-8) {best_length=length;best_objective=objective;}
+                    return true;
+                };
+                bool complete=true,stationary=false;double lower=0,upper=10,x=original;
+                // Analytic spectral derivatives accelerate branch trials. A
+                // bracketed step and the original Brent path guard zero mass,
+                // nonconcave mixtures and failed Newton proposals.
+                for(unsigned iteration=0;iteration<12;++iteration) {
+                    if(result.evaluations+1>=options.max_evaluations) {complete=false;result.budget_exhausted=true;result.stop_reason="max-evaluations";break;}
+                    const auto d=profile.derivatives(x);++result.evaluations;
+                    const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
+                    if(objective>best_objective+1e-8) {best_length=x;best_objective=objective;}
+                    if(!std::isfinite(d[1])||!std::isfinite(d[2])) {if(x==0) {x=1e-5;continue;}break;}
+                    if(std::abs(d[1])<1e-5&&d[2]<0) {stationary=true;break;}
+                    if(d[1]>0) lower=x;else upper=x;
+                    if((x==0&&d[1]<0)||(x==10&&d[1]>0)) {stationary=true;break;}
+                    double next=d[2]<0?x-d[1]/d[2]:(lower+upper)*.5;
+                    if(!(next>lower&&next<upper)) next=(lower+upper)*.5;
+                    if(std::abs(next-x)<1e-7*(1+x)) break;x=next;
+                }
+                // Check both exact boundaries even after local convergence.
+                // Neither Newton nor Brent certifies a global mixture maximum.
+                double endpoint=0;if(complete&&(!trial(0,endpoint)||!trial(10,endpoint))) complete=false;
+                const auto maximum=complete&&!stationary?maximize_bounded(0,10,best_length,best_objective,trial,1e-7,options.branch_iterations):ScalarMaximum{best_length,best_objective,complete};
+                if(best_length!=original) {
+                    Tree candidate=current;candidate.nodes[id].length=best_length;JointScore verified;
+                    if(!evaluate(candidate,verified,&current_score)) return false;
+                    if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
+                    if(verified.objective>current_score.objective+1e-8) {current=std::move(candidate);current_score=verified;++result.branch_updates;}
+                }
+                if(!maximum.complete) return false;
+            }
+            if(!(current_score.objective>before+1e-7)) break;
+        }
+        return true;
+    };
+    auto all_branches=[&](unsigned passes) {
+        if(!options.optimize_branches) return true;
+        const bool complete=optimize(result.tree,result.score,postorder(result.tree),passes);trace("branches");return complete;
+    };
+    auto fit=[&]() {
+        if(!model.fit_parameters) return true;
+        if(!model.fit_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {
+            result.budget_exhausted=true;result.stop_reason="max-evaluations";trace("parameters-budget");return false;
+        }
+        trace("parameters");return true;
+    };
+    if(!all_branches(2)) return result;
+    if(model.fit_sequence_parameters) {
+        if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return result;}
+        trace("initial-DNA-parameters");if(!all_branches(2)) return result;
+    }
+    // On a poor starting tree, estimating a rate as exactly zero can lock out
+    // useful topology changes. First optimize the supplied positive-rate model,
+    // then alternate ML parameter and tree updates under the same likelihood.
+    bool parameters_active=!model.fit_parameters;
+    struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;};
+    auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile) {
+        if(model.reconciliation&&profile&&model.profile_root_eta) {
+            const auto fitted=profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations);
+            score=fitted.score;eta=fitted.eta;result.root_eta_evaluations+=fitted.evaluations;
+            if(!fitted.complete) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+        } else {
+            if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
+            if(model.reconciliation) {
+                const auto r=model.reconciliation->evaluate(t,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;
+                score.parameter_prior=-model.eta_penalty*eta;score.objective=score.sequence+score.reconciliation+score.parameter_prior;
+            }
+            ++result.evaluations;
+        }
+        return true;
+    };
+    for(std::size_t round=0;round<options.max_rounds;++round) {
+        if(!parameters_active&&round>=5) {
+            parameters_active=true;if(!fit()||!all_branches(2)) return result;
+        }
+        result.rounds=round+1;const Tree current=result.tree;const double original_score=result.score.objective;
+        Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
+        auto retain=[&](const Candidate& candidate) {if(candidate.score.objective>best.score.objective+1e-8) best=candidate;};
+        auto commit=[&]() {
+            if(best.score.objective>result.score.objective+1e-8) {result.tree=std::move(best.tree);result.score=best.score;model.eta=best.eta;++result.accepted_moves;if(best.action=="root") ++result.root_moves;if(best.action=="spr") ++result.spr_moves;trace(best.action);}
+        };
+        if(options.root_search!="fixed") {
+            // adaptive currently performs the full edge scan, too. It never
+            // silently drops roots or calls a sampled scan exhaustive.
+            for(auto& t:root_candidates(current)) {
+                JointScore s=result.score;double eta=model.eta;++result.root_candidates;
+                const bool complete=root_score(t,s,eta,parameters_active);
+                retain({std::move(t),s,"root",eta});
+                if(!complete) {commit();return result;}
+            }
+        }
+        auto scan=[&](std::vector<Tree> candidates,const std::string& action) {
+            for(auto& t:candidates) {
+                JointScore s;++result.topology_candidates;
+                if(!evaluate(t,s)) return false;
+                Candidate c{std::move(t),s,action,model.eta};retain(c);ranked.push_back(std::move(c));
+            }
+            return true;
+        };
+        if(!scan(nni_neighbors(current),"nni")||(options.topology_moves=="spr"&&!scan(spr_neighbors(current,options.spr_radius),"spr"))) {commit();return result;}
+        if(options.optimize_branches) {
+            // Union of joint, sequence, reconciliation and evenly spaced
+            // exploratory candidates; no single score discards every candidate.
+            std::vector<std::size_t> selected,indices(ranked.size());
+            std::iota(indices.begin(),indices.end(),0);
+            auto add=[&](std::size_t id) {if(std::find(selected.begin(),selected.end(),id)==selected.end()) selected.push_back(id);};
+            for(unsigned criterion=0;criterion<3;++criterion) {
+                std::stable_sort(indices.begin(),indices.end(),[&](auto a,auto b) {const auto& x=ranked[a].score;const auto& y=ranked[b].score;return criterion==0?x.objective>y.objective:criterion==1?x.sequence>y.sequence:x.reconciliation>y.reconciliation;});
+                const auto count=criterion==0?options.candidate_refinements:std::min<std::size_t>(4,options.candidate_refinements);
+                for(std::size_t i=0;i<std::min(count,indices.size());++i) add(indices[i]);
+            }
+            if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
+            for(auto i:selected) {
+                auto& candidate=ranked[i];
+                if(model.reconciliation&&options.root_search!="fixed") {
+                    const auto roots=root_candidates(candidate.tree);
+                    for(const auto& t:roots) {
+                        auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
+                        const bool complete=root_score(t,s,eta,false);
+                        if(s.objective>candidate.score.objective+1e-8) {candidate.tree=t;candidate.score=s;candidate.eta=eta;}
+                        if(!complete) {retain(candidate);commit();return result;}
+                    }
+                }
+                std::vector<NodeId> changed;
+                for(auto id:postorder(candidate.tree)) if(id!=candidate.tree.root&&(candidate.tree.nodes[id].parent!=current.nodes[id].parent||candidate.tree.nodes[id].children!=current.nodes[id].children||candidate.tree.nodes[id].length!=current.nodes[id].length)) changed.push_back(id);
+                const bool complete=optimize(candidate.tree,candidate.score,changed,2);retain(candidate);
+                if(!complete) {commit();return result;}
+            }
+        }
+        if(best.score.objective<=original_score+1e-8) {
+            // Finish the current tree's alternating optimization before
+            // spending work on broader branch-refined topology proposals.
+            const double before=result.score.objective;parameters_active=true;
+            if(!fit()||!all_branches(8)) return result;
+            if(result.score.objective>before+1e-7) continue;
+            // Even a flat parameter update can change another tree's score.
+            // Never retain proposals scored under the previous Q or DTL rates.
+            best={result.tree,result.score,"none",model.eta};
+            for(auto& c:ranked) {if(!evaluate(c.tree,c.score)) {commit();return result;}c.eta=model.eta;retain(c);}
+            if(model.reconciliation&&options.root_search!="fixed") for(auto& t:root_candidates(result.tree)) {
+                auto score=result.score;double eta=model.eta;++result.root_candidates;
+                const bool complete=root_score(t,score,eta,true);retain({std::move(t),score,"root",eta});
+                if(!complete) {commit();return result;}
+            }
+        }
+        if(options.optimize_branches&&best.score.objective<=result.score.objective+1e-8&&!ranked.empty()) {
+            // Inherited branch lengths can hide a favorable SPR. Before a
+            // stall, fully refine a broader deterministic score union. This
+            // is still a bounded neighborhood check, not a global certificate.
+            std::vector<std::size_t> ids(ranked.size()),rescue;std::iota(ids.begin(),ids.end(),0);
+            for(unsigned criterion=0;criterion<3;++criterion) {
+                std::stable_sort(ids.begin(),ids.end(),[&](auto a,auto b) {const auto& x=ranked[a].score;const auto& y=ranked[b].score;return criterion==0?x.objective>y.objective:criterion==1?x.sequence>y.sequence:x.reconciliation>y.reconciliation;});
+                const auto count=criterion==0?std::size_t{32}:std::size_t{8};
+                for(std::size_t j=0;j<std::min(count,ids.size());++j) if(std::find(rescue.begin(),rescue.end(),ids[j])==rescue.end()) rescue.push_back(ids[j]);
+            }
+            for(auto i:rescue) {
+                auto& candidate=ranked[i];++result.rescue_candidates;
+                const bool complete=optimize(candidate.tree,candidate.score,postorder(candidate.tree),1);retain(candidate);
+                if(!complete) {commit();return result;}
+            }
+        }
+        commit();
+        if(!(result.score.objective>original_score+1e-8)) {
+            result.stop_reason="no-improving-tested-move";trace("stop");return result;
+        }
+        if((parameters_active&&!fit())||!all_branches(4)) return result;
+    }
+    result.budget_exhausted=true;result.stop_reason="max-rounds";trace("budget");return result;
+}
+}
