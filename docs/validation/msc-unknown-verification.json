@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "outputs": 960,
+  "objective_budget_traces_verified": true,
+  "dense_prior_root_checks": 108,
+  "maximum_dense_log_error": 2.3092638912203256e-13,
+  "true_length_removal_invariance": true,
+  "scope": "Finite 16-point prior; not demographic inference."
+}

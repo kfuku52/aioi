@@ -1,0 +1,50 @@
+{
+  "seed": 2026101501,
+  "families": 48,
+  "families_per_size": 24,
+  "cells": 6,
+  "replicates_per_cell": 4,
+  "methods": [
+    "sequence",
+    "known",
+    "unknown0.1",
+    "unknown1",
+    "unknown10"
+  ],
+  "inputs": 192,
+  "runs": 960,
+  "sites": [
+    100,
+    500
+  ],
+  "starts": [
+    "NJ",
+    "random"
+  ],
+  "prior": "16 equal-weight Halton exponential internal-edge vectors; independent edge dimensions; means 0.1/1/10 fixed before drawing data",
+  "true_lengths_used_by_unknown": false,
+  "unknown_demography_estimated": false,
+  "sequence_integrates_gene_times": false,
+  "limits": {
+    "evaluations": 200000,
+    "seconds": 30,
+    "threads": 1
+  },
+  "statistics": "paired independent genealogy bootstrap, average starts; stratified and pooled; no best prior selection",
+  "source_sha256": {
+    "benchmarks/generax/msc_unknown_study.py": "bdceed4fb43838cc167473e4b62bd6ff70f198a808c1f0248a65f5f6521058ff",
+    "CMakeLists.txt": "6304980f7e2f5e60fde07aa0cd3151b716eba3c7386036197d683ae606b8a697",
+    "benchmarks/msc_unknown_search.cpp": "cc916bf2b8685e791e62b500ff7424c68d0a28a4f1a4a5555067d98d2d17568f",
+    "src/research/coalescent.cpp": "d48db4d6847a81342cc18f343a59f60dadaa5bb9f1591682266f14a782060160",
+    "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+    "benchmarks/generax/msc_search_study.py": "e3c313080badf0099c33ad2e7804e2a182a9262c632225a6c7b2206c7c635c7f",
+    "benchmarks/generax/msc_comparison_expanded.py": "05bc1fce8b12767b5d72d9ff194b444c991d19421221a1ea81801575e3b1e59f",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943"
+  },
+  "binary_sha256": {
+    "build-coalescent/aioi_msc_unknown_search": "63413731e465ebcdbfb140514ed40fb0a7c505e1b59c1c6c1dd73f4a92b12eef",
+    ".validation/prior-builds/aioi_msc_search-2a0f4e0": "05ced31003aafd11a229a326eb2b22cd3f78ac9a01c2162aefa3f2bf7b6bc822",
+    "build-coalescent/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4",
+    "build/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+  }
+}

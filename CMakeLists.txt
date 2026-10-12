@@ -45,6 +45,12 @@ if(AIOI_BUILD_BENCHMARKS)
     target_link_libraries(aioi_msc_reference PRIVATE aioi_core)
     add_executable(aioi_msc_search benchmarks/msc_search.cpp)
     target_link_libraries(aioi_msc_search PRIVATE aioi_msc_model)
+    add_library(aioi_coalescent_model STATIC src/research/coalescent.cpp)
+    target_link_libraries(aioi_coalescent_model PUBLIC aioi_core)
+    add_executable(aioi_coalescent_reference benchmarks/coalescent_reference.cpp)
+    target_link_libraries(aioi_coalescent_reference PRIVATE aioi_coalescent_model)
+    add_executable(aioi_msc_unknown_search benchmarks/msc_unknown_search.cpp)
+    target_link_libraries(aioi_msc_unknown_search PRIVATE aioi_coalescent_model)
     if(BUILD_TESTING)
         add_test(NAME msc_search_contract COMMAND "${CMAKE_COMMAND}"
             "-DAIOI_MSC_EXECUTABLE=$<TARGET_FILE:aioi_msc_search>"

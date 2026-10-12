@@ -1,0 +1,28 @@
+[  5%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  5%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  7%] Linking CXX shared library lib/libhmsbeagle.dylib
+[ 10%] Built target aioi_beagle
+[ 12%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 15%] Built target aioi_beagle_cpu
+[ 45%] Built target aioi_core
+[ 52%] Linking CXX executable aioi
+[ 55%] Linking CXX executable aioi_dtlx_profile
+[ 55%] Built target aioi_msc_model
+[ 57%] Linking CXX executable aioi_benchmark
+[ 60%] Built target aioi_benchmark
+[ 62%] Built target aioi_dtlx_profile
+[ 65%] Built target aioi
+[ 67%] Linking CXX executable aioi_msc_reference
+[ 70%] Built target aioi_msc_reference
+[ 75%] Built target aioi_coalescent_model
+[ 80%] Linking CXX executable aioi_model_tests
+[ 80%] Linking CXX executable aioi_msc_search
+[ 82%] Linking CXX executable aioi_input_tests
+[ 85%] Built target aioi_msc_search
+[ 87%] Built target aioi_model_tests
+[ 90%] Linking CXX executable aioi_coalescent_reference
+[ 92%] Building CXX object CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o
+[ 95%] Built target aioi_input_tests
+[ 97%] Built target aioi_coalescent_reference
+[100%] Linking CXX executable aioi_msc_unknown_search
+[100%] Built target aioi_msc_unknown_search
