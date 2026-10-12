@@ -1,0 +1,8 @@
+4-species:n100 {'sequence': 0.125, 'MSC_max': 0.1333, 'MSC_sum': 0.1333, 'aioi_DTL': 0.2167, 'aioi_DTLX': 0.2, 'GeneRax_DTL': 0.25}
+sum-GeneRax {'independent_families': 60, 'missing_families': 0, 'delta': -0.11666666666666667, 'CI95_stratified': [-0.2, -0.041666666666666664], 'CI95_pooled': [-0.20833333333333334, -0.03333333333333333], 'wins': 13, 'ties': 45, 'losses': 2}
+4-species:n500 {'sequence': 0.0667, 'MSC_max': 0.0667, 'MSC_sum': 0.0667, 'aioi_DTL': 0.1333, 'aioi_DTLX': 0.0833, 'GeneRax_DTL': 0.1833}
+sum-GeneRax {'independent_families': 60, 'missing_families': 0, 'delta': -0.11666666666666667, 'CI95_stratified': [-0.2, -0.041666666666666664], 'CI95_pooled': [-0.2, -0.03333333333333333], 'wins': 12, 'ties': 47, 'losses': 1}
+8-species:n100 {'sequence': 0.2817, 'MSC_max': 0.185, 'MSC_sum': 0.1817, 'aioi_DTL': 0.2433, 'aioi_DTLX': 0.2517, 'GeneRax_DTL': 0.255}
+sum-GeneRax {'independent_families': 60, 'missing_families': 0, 'delta': -0.07333333333333332, 'CI95_stratified': [-0.10500000000000001, -0.041666666666666664], 'CI95_pooled': [-0.10833333333333335, -0.04], 'wins': 24, 'ties': 31, 'losses': 5}
+8-species:n500 {'sequence': 0.1517, 'MSC_max': 0.0933, 'MSC_sum': 0.0967, 'aioi_DTL': 0.1333, 'aioi_DTLX': 0.12, 'GeneRax_DTL': 0.1333}
+sum-GeneRax {'independent_families': 60, 'missing_families': 0, 'delta': -0.03666666666666667, 'CI95_stratified': [-0.065, -0.010000000000000002], 'CI95_pooled': [-0.065, -0.008333333333333335], 'wins': 16, 'ties': 40, 'losses': 4}

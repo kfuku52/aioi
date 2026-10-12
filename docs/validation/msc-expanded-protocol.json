@@ -1,0 +1,141 @@
+{
+  "study": "msc-comparison-expanded",
+  "seed": 2026101301,
+  "species": [
+    4,
+    8
+  ],
+  "shapes": [
+    "balanced",
+    "ladder"
+  ],
+  "intervals": [
+    0.05,
+    0.5,
+    2.0
+  ],
+  "independent_genealogies_per_cell": 10,
+  "independent_genealogies": 120,
+  "sites": [
+    100,
+    500
+  ],
+  "starts": [
+    "NJ",
+    "random"
+  ],
+  "methods": [
+    "sequence",
+    "MSC_max",
+    "MSC_sum",
+    "aioi_DTL",
+    "aioi_DTLX",
+    "GeneRax_DTL"
+  ],
+  "inputs": 480,
+  "executions": 2880,
+  "threads": 1,
+  "wall_cap_seconds": 15,
+  "native_evaluation_cap": 200000,
+  "rounds": 100,
+  "SPR_radius": 5,
+  "MSC_search": "Previous branch passes and top-8 joint/top-4 sequence shortlist unchanged.",
+  "aioi_search": "Existing ML CLI, sequence seed on, root eta profile on, 24 candidate refinements; no penalty.",
+  "GeneRax_search": "Pinned 2.1.3, UndatedDTL, SPR radius 5, seed 0, rates estimated; no evaluation-count option.",
+  "order": "Serial, rotate method order by input index; one common external wall deadline.",
+  "asymmetry": "Only MSC receives known coalescent branches; DTL/DTLX/GeneRax receive the same rooted species topology and ignore branch lengths.",
+  "model_limits": "MSC is a single-copy topology prior, not gene-time/sequence joint integration or DTL+MSC.",
+  "sequence_model": "JC; true gene branches = coalescent times * 0.1; fixed JC in every method.",
+  "MSC_population_size": 1,
+  "MSC_ploidy": 1,
+  "true_D": 0,
+  "true_T": 0,
+  "true_L": 0,
+  "genealogy_selection": "none; independent draws irrespective of realized discordance",
+  "primary": "Unrooted normalized RF: paired family means over the two starts, separately by size and site count.",
+  "primary_pairs": [
+    [
+      "MSC_sum",
+      "sequence"
+    ],
+    [
+      "MSC_sum",
+      "aioi_DTL"
+    ],
+    [
+      "MSC_sum",
+      "aioi_DTLX"
+    ],
+    [
+      "MSC_sum",
+      "GeneRax_DTL"
+    ]
+  ],
+  "uncertainty": "10000 paired bootstrap draws; both fixed-cell stratified and pooled family CIs prespecified; no starts/sites pseudoreplication.",
+  "missing": "All failures/partial/timeouts retained. Paired estimates require both starts for both methods; report missing counts.",
+  "secondary": [
+    "root accuracy excluding sequence",
+    "quartet error",
+    "wall time and peak RSS",
+    "initial-start sensitivity",
+    "positive fitted transfer propensity (not transfer-event detection)"
+  ],
+  "transfer_rate_thresholds": [
+    1e-06,
+    0.001,
+    0.01
+  ],
+  "no_general_superiority_claim": true,
+  "no_product_MSC_implemented": true,
+  "versions": {
+    "msprime": "1.4.4",
+    "numpy": "2.5.4",
+    "python": "3.12.14",
+    "GeneRax": "2.1.3",
+    "GeneRax_commit": "56f3ed0fb55a6e57397d2816348b70e4c31a3890"
+  },
+  "machine": "arm64",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "source_sha256": {
+    "CMakeLists.txt": "4aa20eb66f9d511af3c79fd2e121b24910bd8843520b0611963e78d0d58fb9f6",
+    "benchmarks/generax/msc_comparison_expanded.py": "05bc1fce8b12767b5d72d9ff194b444c991d19421221a1ea81801575e3b1e59f",
+    "benchmarks/generax/msc_reference_verify.py": "5bf64b985aeabf9d324948bc9e130155020683dc79ae6c2717d1fb8697de6bd6",
+    "benchmarks/generax/msc_search_study.py": "e3c313080badf0099c33ad2e7804e2a182a9262c632225a6c7b2206c7c635c7f",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "benchmarks/msc_reference.cpp": "ab16e8a18b143b9ed6608d919e4544e9d359140278d1aead124fb35ddda576ac",
+    "benchmarks/msc_search.cpp": "0c771f427cf9a9207775019ffb718ba7ad6aab2877bbf2b4b89ab339ed20146c",
+    "cmake/Beagle.cmake": "d33ce4f4aabbf18f46b279ca05a3928fee8f26a4c5334b495c7f5922c2a560f9",
+    "dependencies.lock.json": "06430c3933caff395de758d0d362b6523eb2bcf7dccd5b3ed23458011b9a22bc",
+    "include/aioi/analysis.hpp": "6455562e887687b31f4bc955ab9dd3550fe08b38c882b4313f0185647418964a",
+    "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+    "include/aioi/input.hpp": "40b5f329acd391129ae4bce06cd8853258fdee98a82920f1c6ccff30f03c4052",
+    "include/aioi/likelihood.hpp": "360fb729887f03afab7c98b14b86d72631f386b16dbc3c9ffa9ab1947cf5fa84",
+    "include/aioi/optimize.hpp": "306cf0e5fd3f6165c7a1500db70ddfaf7944bc6e6a3414146cc1845a256b835b",
+    "include/aioi/parameters.hpp": "cfa7455063c5781788316ca072f41dc2a338ff90a39a08311c73a28ef819f241",
+    "include/aioi/reconciliation.hpp": "60e31e99831e79f29fc7323150ccbce1eefd1b4f449ead8dbce8841d13c4f3b3",
+    "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+    "include/aioi/search.hpp": "d2a01648640caa7eec73761ff682de4d00bb3e2431e3332c6dc8bc787c11dd81",
+    "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+    "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+    "src/cli/analysis.cpp": "052b541e623a2316f7f8db17d61f4e19edae8b518c20a7dfb8a0c11aa1c54d98",
+    "src/cli/main.cpp": "a2fc668766f27ded2f1bfb4bbe8bfd9cb88b4a86847c46a109bfed97f5129f2a",
+    "src/io/input.cpp": "1799932e07061dae58ef3ca397cfc268e45e467b495d8ac02a0920a7c995f403",
+    "src/io/sha256.cpp": "4ac21965cf041dc6340b83fc80d2947629d8c85ef4bd9f788178bf24321370a4",
+    "src/io/validation.cpp": "be781d8868d656471b6508bbce79fe3613d170f890238b0e1b01d6c3b40e1445",
+    "src/observation/quality.cpp": "08f8ef693732ef592dc21ceb9f2a8fdcce08fd71355225dd357871857fa8acea",
+    "src/reconciliation/undated.cpp": "0d079acb62f65142168449ed2ea3df05918a1145fb637eec8e6c2eaa7b3c781f",
+    "src/search/nni.cpp": "5f9482ba360784fef8f315d6af918c1e4d81195b3ea3e2c3dc9e2923f7ca3de8",
+    "src/search/optimize.cpp": "9b24b31ddb35748e0ef0293ddc93f15b6a1fd9b3162b1f864c3fcc4b5694e835",
+    "src/search/parameters.cpp": "b0f3bd60f53a3d0d845e2fac0883e7d4d9404464e29b3493f97715fb376916bb",
+    "src/sequence/likelihood.cpp": "038b6dc32e2b2d8ca4bcd6c73eaaa4c65fa689f02c41e9cdcaa1d123e408d4f7",
+    "src/tree/newick.cpp": "9384e62ab8e1c816a66fc64a77012c3a6ddad8c25a141a6767fbbd6ff9dc4287"
+  },
+  "binary_sha256": {
+    "build/aioi_msc_search": "05ced31003aafd11a229a326eb2b22cd3f78ac9a01c2162aefa3f2bf7b6bc822",
+    "build/aioi": "72acec72b649bcbd6e1649270c2c4b81ed3eb0c81550c9bc19e970d21b48960a",
+    ".bench-deps/GeneRax-2.1.3/bin/generax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "build/aioi_msc_reference": "b51a03935112917e3155ff25e34ef610f70f6845c813c88156494a472faf27c1",
+    "build/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4",
+    "build/lib/libhmsbeagle-cpu.41.so": "487c0e88ae1e680856a88a7f52c4d9cd6532d6ccd33d8777ef3760b3e02ac3f2"
+  }
+}

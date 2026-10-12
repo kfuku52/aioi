@@ -1,0 +1,104 @@
+{
+  "post_study_diagnostic": true,
+  "frozen_inference_changed": false,
+  "comparisons": 2880,
+  "semantics": "Lower bound on local-search misses: other returned roots/branches evaluated at own fitted parameters. No refitting/root scanning; absence of a higher score does not establish global optimality.",
+  "results": {
+    "4-species:n100:aioi_DTL": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 123,
+      "inputs_with_better_fixed_parameter_candidate": 0,
+      "better_candidate_after_success": 0,
+      "better_candidate_after_partial": 0,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 0,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0
+    },
+    "4-species:n100:aioi_DTLX": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 139,
+      "inputs_with_better_fixed_parameter_candidate": 0,
+      "better_candidate_after_success": 0,
+      "better_candidate_after_partial": 0,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 0,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0
+    },
+    "4-species:n500:aioi_DTL": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 113,
+      "inputs_with_better_fixed_parameter_candidate": 0,
+      "better_candidate_after_success": 0,
+      "better_candidate_after_partial": 0,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 0,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0
+    },
+    "4-species:n500:aioi_DTLX": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 141,
+      "inputs_with_better_fixed_parameter_candidate": 0,
+      "better_candidate_after_success": 0,
+      "better_candidate_after_partial": 0,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 0,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0
+    },
+    "8-species:n100:aioi_DTL": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 79,
+      "inputs_with_better_fixed_parameter_candidate": 2,
+      "better_candidate_after_success": 1,
+      "better_candidate_after_partial": 1,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 2,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0.11118835366096391
+    },
+    "8-species:n100:aioi_DTLX": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 109,
+      "inputs_with_better_fixed_parameter_candidate": 2,
+      "better_candidate_after_success": 1,
+      "better_candidate_after_partial": 1,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 2,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0.11118835366096391
+    },
+    "8-species:n500:aioi_DTL": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 55,
+      "inputs_with_better_fixed_parameter_candidate": 1,
+      "better_candidate_after_success": 1,
+      "better_candidate_after_partial": 0,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 1,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0.7830255217077138
+    },
+    "8-species:n500:aioi_DTLX": {
+      "inputs": 120,
+      "candidate_evaluations": 360,
+      "infeasible_candidates": 93,
+      "inputs_with_better_fixed_parameter_candidate": 0,
+      "better_candidate_after_success": 0,
+      "better_candidate_after_partial": 0,
+      "better_objective_and_lower_RF": 0,
+      "better_objective_and_equal_RF": 0,
+      "better_objective_and_higher_RF": 0,
+      "maximum_objective_gain": 0
+    }
+  }
+}

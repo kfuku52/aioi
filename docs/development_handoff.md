@@ -31,3 +31,8 @@ CMake research targets, a matched sequence-only control, 288 fresh successful
 executions, independent probability checks, and Release/sanitizer tests.
 See [MSC search evaluation](msc_search_evaluation.md) for evidence and limits.
 The import is preserved in the first commit; development is recorded separately.
+
+The follow-up expanded comparison is also complete: 120 fresh independent
+genealogies, 480 inputs, six methods and 2,880 verified outputs (17 partials).
+[Expanded results](msc_expanded_comparison.md) include paired uncertainty,
+transfer-propensity diagnostics, root accuracy and a fixed-parameter search audit.

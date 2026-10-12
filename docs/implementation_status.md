@@ -1,5 +1,39 @@
 # Implementation status
 
+## Expanded comparison completed (2026-10-12)
+
+The next research task is complete: a prespecified fresh cohort increases each
+shape/interval cell from 2 to 10 independent genealogies. On **120 genealogies,
+480 inputs, six methods**, all **2,880 executions** produced verified outputs:
+2,863 success and 17 evaluation-capped partial results, with no failure/timeout.
+Partials remain in the main estimates; completion-only sensitivity is separate.
+The production likelihood and search code were unchanged.
+
+MSC sum lowers eight-tip normalized unrooted RF versus the matched sequence
+control: **0.2817 → 0.1817** at 100 sites and **0.1517 → 0.0967** at 500 sites.
+Pooled paired genealogy CIs exclude zero for those differences. Four-tip
+improvement versus sequence-only is not reproduced. The eight-tip 500-site
+DTLX comparison includes zero, and root maximization/summation have small
+differences; uniform superiority is not established. Only MSC knows the true
+coalescent branches, so this is not an unknown-demography benchmark.
+
+Independent validation checks **5,760** rooted/unrooted RF distances, **960**
+fixed-final-parameter aioi reevaluations (maximum error 9.10e-13), **480** GeneRax
+JC scores, and **120** dense MSC probabilities (maximum log error 4.32e-13).
+All input/source/binary hashes, traces, roots, and budgets are verified.
+The external GeneRax 2.1.3 source remains isolated, rebuilt with optimized C/C++
+kernels and assertions; no external code is linked or shipped in aioi.
+
+A post-study fixed-parameter audit tests 2,880 alternative returned trees. Five
+input/model fits miss higher-scoring candidates, all with the same unrooted RF;
+this does not establish global optimality or completely separate search from
+model preference. Positive fitted transfer propensities remain common under
+true T=0 and are not called transfer-event detection.
+
+[Full results, figures, evidence and limits](msc_expanded_comparison.md).
+Next: refit parameters/roots on alternative candidates, and test dependence on
+known coalescent lengths before considering DL+MSC or product integration.
+
 ## Resumed work at the repository root (2026-10-12)
 
 The implementation now lives in `/opt/benchmark/user/repos/aioi` under local Git management.

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "all_inputs_sources_binaries_unchanged": true,
+  "executions": 2880,
+  "execution_statuses": {
+    "success": 2863,
+    "partial": 17
+  },
+  "independent_RF_checks": 5760,
+  "fixed_final_parameter_reevaluations": 960,
+  "maximum_fixed_score_error": 9.094947017729282e-13,
+  "GeneRax_JC_sequence_checks": 480,
+  "maximum_rounded_GeneRax_JC_difference": 0.0049076668140060065,
+  "independent_dense_MSC_checks": 120,
+  "maximum_dense_log_error": 4.3165471197426086e-13,
+  "DendroPy_version": "5.0.8"
+}

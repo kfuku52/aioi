@@ -71,6 +71,7 @@ Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
 50-species/100-sequence workload and separates sequence/DTL/DTLX timings.
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
 [resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
+[expanded fresh MSC/DTL/DTLX/GeneRax comparison](docs/msc_expanded_comparison.md),
 [DTLX failure causes and diagnostic evidence](docs/dtlx_failure_causes.md),
 [implemented DTLX improvements and fresh evaluation](docs/dtlx_improvements.md),
 [optimized implementation and fresh comparison](docs/accuracy_generax_optimized.md),

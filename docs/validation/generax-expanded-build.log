@@ -1,0 +1,1357 @@
+[  0%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/main.cpp.o
+[  1%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/Checkpoint.cpp.o
+[  2%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/core/common.c.o
+[  2%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/branchlengths/ReconciliationBLEstimator.cpp.o
+[  3%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/core/parsimony.c.o
+[  3%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/core/partition.c.o
+[  4%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/core/repeats.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/branchlengths/ReconciliationBLEstimator.cpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[  4%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/bfgs.c.o
+[  4%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/ccp/ConditionalClades.cpp.o
+[  6%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/brent.c.o
+[  6%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/Command.cpp.o
+[  6%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/callback.c.o
+1 warning generated.
+[  7%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/em.c.o
+[  8%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/CommandsRunner.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.hpp:8:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[  9%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/newton.c.o
+[  9%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/nni_round.c.o
+[ 10%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/ccp/RootedSpeciesSplitScore.cpp.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/optimize/nni_round.c:127:16: warning: variable 'updated' set but not used [-Wunused-but-set-variable]
+  127 |   unsigned int updated       = 0;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.cpp:624:12: warning: variable 'sumFrequencies' set but not used [-Wunused-but-set-variable]
+  624 |     double sumFrequencies = 0.0;
+      |            ^
+1 warning generated.
+[ 12%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/opt_branches.c.o
+[ 12%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/opt_generic.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/RootedSpeciesSplitScore.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/RootedSpeciesSplitScore.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/SpeciesSplits.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.hpp:8:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 13%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/opt_model.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/RootedSpeciesSplitScore.cpp:7:27: warning: unused variable 'INVALID_NODE_INDEX' [-Wunused-const-variable]
+    7 | static const unsigned int INVALID_NODE_INDEX = static_cast<unsigned int>(-1);
+      |                           ^~~~~~~~~~~~~~~~~~
+[ 13%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/opt_treeinfo.c.o
+2 warnings generated.
+[ 13%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/ccp/SpeciesSplits.cpp.o
+[ 14%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/Common.cpp.o
+[ 15%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/spr_round.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/optimize/spr_round.c:457:16: warning: variable 'updated' set but not used [-Wunused-but-set-variable]
+  457 |   unsigned int updated       = 0;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/optimize/spr_round.c:604:19: warning: variable 'regraft_edges' set but not used [-Wunused-but-set-variable]
+  604 |   int             regraft_edges;
+      |                   ^
+2 warnings generated.
+[ 15%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/lbfgsb/lbfgsb.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/SpeciesSplits.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/SpeciesSplits.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.hpp:8:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 17%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/lbfgsb/linesearch.c.o
+[ 17%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/DynamicLibrary.cpp.o
+[ 17%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/lbfgsb/linpack.c.o
+[ 18%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/lbfgsb/miniCBLAS.c.o
+[ 19%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/optimize/lbfgsb/subalgorithms.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/optimize/lbfgsb/subalgorithms.c:41:10: warning: variable 'nbdd' set but not used [-Wunused-but-set-variable]
+   41 |   int i, nbdd;
+      |          ^
+[ 20%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/Instance.cpp.o
+1 warning generated.
+1 warning generated.
+[ 20%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/hashtable.c.o
+[ 20%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/ParallelImplementation.cpp.o
+[ 21%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/treeinfo.c.o
+2 warnings generated.
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/tree/treeinfo.c:843:16: warning: variable 'updated' set but not used [-Wunused-but-set-variable]
+  843 |   unsigned int updated       = 0;
+      |                ^
+[ 23%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/ccp/UnrootedSpeciesSplitScore.cpp.o
+[ 23%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_compare.c.o
+1 warning generated.
+[ 24%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/RunStatistics.cpp.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/MPIScheduler/src/ParallelImplementation.cpp:100:5: warning: cast to 'void *' from smaller integer type 'int' [-Wint-to-void-pointer-cast]
+  100 |     (void*)argc;
+      |     ^~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/MPIScheduler/src/ParallelImplementation.cpp:100:5: warning: expression result unused; should this cast be to 'void'? [-Wunused-value]
+  100 |     (void*)argc;
+      |     ^    ~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/MPIScheduler/src/ParallelImplementation.cpp:101:5: warning: expression result unused; should this cast be to 'void'? [-Wunused-value]
+  101 |     (void*)argv;
+      |     ^    ~
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/MPIScheduler/src/ParallelImplementation.cpp:1:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/MPIScheduler/src/ParallelImplementation.hpp:39:8: warning: private field '_ownMPIContext' is not used [-Wunused-private-field]
+   39 |   bool _ownMPIContext;
+      |        ^
+4 warnings generated.
+[ 25%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_moves.c.o
+[ 25%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/NewickParserCommon.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/UnrootedSpeciesSplitScore.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/UnrootedSpeciesSplitScore.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/SpeciesSplits.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.hpp:8:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 25%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_ops.c.o
+[ 26%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_parsimony.c.o
+[ 26%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_random.c.o
+[ 26%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/SVGDrawer.cpp.o
+[ 28%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_split.c.o
+1 warning generated.
+[ 29%] Building CXX object ext/GeneRaxCore/ext/MPIScheduler/src/CMakeFiles/mpi-scheduler.dir/fork_implem/ForkImplem.cpp.o
+[ 30%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/RootedNewickParser.cpp.o
+[ 30%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_tbe.c.o
+[ 31%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree_traverse.c.o
+[ 31%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/Families.cpp.o
+[ 32%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/tree/utree.c.o
+[ 32%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/binary_io_operations.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/RootedNewickParser.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/RootedNewickParser.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 34%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/binary.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/io/binary.c:1068:56: warning: unused parameter 'attributes' [-Wunused-parameter]
+ 1068 | static unsigned int get_current_alignment(unsigned int attributes)
+      |                                                        ^
+1 warning generated.
+1 warning generated.
+[ 34%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/fasta.c.o
+[ 35%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/maps.c.o
+[ 35%] Building CXX object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/newick.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Families.cpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 36%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/output.c.o
+[ 36%] Linking CXX static library /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/bin/libmpi-scheduler.a
+[ 37%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/HighwayCandidateParser.cpp.o
+[ 37%] Built target mpi-scheduler
+[ 37%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/phylip.c.o
+[ 37%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/IO.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/HighwayCandidateParser.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/HighwayCandidateParser.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 39%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/utree_ascii.c.o
+[ 40%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/Logger.cpp.o
+[ 40%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/utree_newick.c.o
+[ 41%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/io/utree_svg.c.o
+[ 42%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/clv.c.o
+[ 42%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/derivatives.c.o
+1 warning generated.
+[ 43%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/likelihood.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.cpp:1:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 43%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/pmatrix.c.o
+[ 45%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/GeneSpeciesMapping.cpp.o
+[ 45%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/FamiliesFileParser.cpp.o
+1 warning generated.
+[ 46%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/generic/core_clv.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_clv.c:363:65: warning: unused parameter 'tipmap_size' [-Wunused-parameter]
+  363 |                                            unsigned int         tipmap_size,
+      |                                                                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_clv.c:1095:65: warning: unused parameter 'attrib' [-Wunused-parameter]
+ 1095 |                                            unsigned int         attrib)
+      |                                                                 ^
+[ 47%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/LibpllParsers.cpp.o
+2 warnings generated.
+[ 47%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/generic/core_derivatives.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_derivatives.c:61:16: warning: unused variable 'use_bclv' [-Wunused-variable]
+   61 |   unsigned int use_bclv = (bclv_buffer && (parent_sites < (sites * 2) / 3));
+      |                ^~~~~~~~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_derivatives.c:490:52: warning: unused parameter 'tipmap_size' [-Wunused-parameter]
+  490 |                               unsigned int         tipmap_size,
+      |                                                    ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/FamiliesFileParser.cpp:4:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/GeneSpeciesMapping.cpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+2 warnings generated.
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/LibpllParsers.cpp:10:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 48%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/generic/core_likelihood.c.o
+1 warning generated.
+[ 48%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/generic/core_pmatrix.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_likelihood.c:38:52: warning: unused parameter 'attrib' [-Wunused-parameter]
+   38 |                               unsigned int         attrib)
+      |                                                    ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_likelihood.c:291:60: warning: unused parameter 'attrib' [-Wunused-parameter]
+  291 |                                       unsigned int         attrib)
+      |                                                            ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_likelihood.c:578:62: warning: unused parameter 'tipmap_size' [-Wunused-parameter]
+  578 |                                         unsigned int         tipmap_size,
+      |                                                              ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_likelihood.c:956:16: warning: unused variable 'use_bclv' [-Wunused-variable]
+  956 |   unsigned int use_bclv   = bclv && (child_sites < (sites * 2) / 3);
+      |                ^~~~~~~~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/kernel/generic/core_pmatrix.c:200:64: warning: unused parameter 'attrib' [-Wunused-parameter]
+  200 |                                            unsigned int        attrib)
+      |                                                                ^
+1 warning generated.
+[ 48%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/ParallelOfstream.cpp.o
+1 warning generated.
+[ 50%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/generic/fast_parsimony.c.o
+4 warnings generated.
+[ 51%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/IO/ReconciliationWriter.cpp.o
+[ 51%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/kernel/generic/weighted_parsimony.c.o
+[ 52%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/aa_rates.c.o
+1 warning generated.
+[ 52%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/likelihoods/LibpllEvaluation.cpp.o
+[ 53%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/likelihoods/ReconciliationEvaluation.cpp.o
+[ 53%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/eigen.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/ReconciliationWriter.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/ReconciliationWriter.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/Scenario.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 54%] Building CXX object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/evolmodel.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/LibpllEvaluation.cpp:10:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 56%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/gamma.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/LibpllEvaluation.cpp:15:14: warning: unused variable 'DEFAULT_BL' [-Wunused-const-variable]
+   15 | const double DEFAULT_BL = 0.1;
+      |              ^~~~~~~~~~
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/ParsimonyDModel.hpp:47:18: warning: 'ParsimonyDModel::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   47 |   virtual double getLikelihoodFactor() const {return 1.0;}
+      |                  ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<double>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:5:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/UndatedDLModel.hpp:52:16: warning: 'UndatedDLModel<ScaledValue>::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   52 |   virtual REAL getLikelihoodFactor() const;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:98:17: note: in instantiation of template class 'UndatedDLModel<ScaledValue>' requested here
+   98 |       res = new UndatedDLModel<ScaledValue>(_speciesTree, _geneSpeciesMapping, _recModelInfo);
+      |                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<ScaledValue>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:5:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/UndatedDLModel.hpp:52:16: warning: 'UndatedDLModel<double>::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   52 |   virtual REAL getLikelihoodFactor() const;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:100:17: note: in instantiation of template class 'UndatedDLModel<double>' requested here
+  100 |       res = new UndatedDLModel<double>(_speciesTree, _geneSpeciesMapping, _recModelInfo);
+      |                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<double>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:6:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/UndatedDTLModel.hpp:50:16: warning: 'UndatedDTLModel<ScaledValue>::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   50 |   virtual REAL getLikelihoodFactor() const;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:105:17: note: in instantiation of template class 'UndatedDTLModel<ScaledValue>' requested here
+  105 |       res = new UndatedDTLModel<ScaledValue>(_speciesTree, _geneSpeciesMapping, _recModelInfo);
+      |                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<ScaledValue>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:6:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/UndatedDTLModel.hpp:50:16: warning: 'UndatedDTLModel<double>::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   50 |   virtual REAL getLikelihoodFactor() const;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:107:17: note: in instantiation of template class 'UndatedDTLModel<double>' requested here
+  107 |       res = new UndatedDTLModel<double>(_speciesTree, _geneSpeciesMapping, _recModelInfo);
+      |                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<double>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+[ 56%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/likelihoods/reconciliation_models/BaseReconciliationModel.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:4:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/SimpleDSModel.hpp:48:16: warning: 'SimpleDSModel<ScaledValue>::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   48 |   virtual REAL getLikelihoodFactor() const {return REAL(1.0);}
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:116:17: note: in instantiation of template class 'SimpleDSModel<ScaledValue>' requested here
+  116 |       res = new SimpleDSModel<ScaledValue>(_speciesTree, _geneSpeciesMapping, _recModelInfo);
+      |                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<ScaledValue>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:4:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/SimpleDSModel.hpp:48:16: warning: 'SimpleDSModel<double>::getLikelihoodFactor' hides overloaded virtual function [-Woverloaded-virtual]
+   48 |   virtual REAL getLikelihoodFactor() const {return REAL(1.0);}
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp:118:17: note: in instantiation of template class 'SimpleDSModel<double>' requested here
+  118 |       res = new SimpleDSModel<double>(_speciesTree, _geneSpeciesMapping, _recModelInfo);
+      |                 ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:91:16: note: hidden overloaded virtual function 'GTBaseReconciliationModel<double>::getLikelihoodFactor' declared here: different qualifiers (unqualified vs 'const')
+   91 |   virtual REAL getLikelihoodFactor() {return REAL(1.0);}
+      |                ^
+2 warnings generated.
+[ 57%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/maths/bitvector.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/BaseReconciliationModel.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/BaseReconciliationModel.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/Scenario.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 57%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/invariant.c.o
+[ 57%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/maths/Random.cpp.o
+1 warning generated.
+[ 58%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/DistanceMethods/Astrid.cpp.o
+[ 59%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/modutil.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/model/modutil.c:387:39: warning: comparison of integers of different signs: 'int' and 'unsigned int' [-Wsign-compare]
+  387 |   assert(CORAX_STATE_POPCNT(gapstate) == states);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/assert.h:72:25: note: expanded from macro 'assert'
+   72 |     (__builtin_expect(!(e), 0) ? __assert_rtn(__func__, __ASSERT_FILE_NAME, __LINE__, #e) : (void)0)
+      |                         ^
+1 warning generated.
+[ 59%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/modutil_aa.c.o
+[ 60%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/modutil_dna.c.o
+[ 60%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/DistanceMethods/Asteroid.cpp.o
+[ 60%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/modutil_gt.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/Astrid.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/MiniNJ.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 62%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/model/modutil_mult.c.o
+[ 62%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/compress.c.o
+[ 63%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/hardware.c.o
+[ 63%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/list.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/Asteroid.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/Asteroid.hpp:10:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+8 warnings generated.
+[ 64%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/msa.c.o
+[ 65%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/random.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/util/msa.c:565:7: warning: variable 'coll' set but not used [-Wunused-but-set-variable]
+  565 |   int coll = 0;
+      |       ^
+[ 67%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/DistanceMethods/MiniNJ.cpp.o
+1 warning generated.
+[ 67%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/stepwise.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/util/stepwise.c:324:16: warning: variable 'total_ops' set but not used [-Wunused-but-set-variable]
+  324 |   size_t       total_ops = 0;
+      |                ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/util/stepwise.c:551:10: warning: variable 'total_ops' set but not used [-Wunused-but-set-variable]
+  551 |   size_t total_ops = 0;
+      |          ^
+1 warning generated.
+[ 68%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/absdiff.c.o
+[ 69%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/DistanceMethods/Cherry.cpp.o
+2 warnings generated.
+[ 69%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/util/nni_parsimony.c.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/src/corax/util/nni_parsimony.c:375:17: warning: variable 'total_interchanges' set but not used [-Wunused-but-set-variable]
+  375 |                 total_interchanges = 0,
+      |                 ^
+1 warning generated.
+[ 70%] Building C object ext/GeneRaxCore/ext/coraxlib/src/corax/CMakeFiles/corax.dir/topology/kh_test.c.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/MiniNJ.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/MiniNJ.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 70%] Linking CXX static library /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/bin/libcorax.a
+[ 70%] Built target corax
+[ 70%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/DistanceMethods/CherryPro.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/Cherry.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/Cherry.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/CherryPro.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/CherryPro.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 71%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/DistanceMethods/NeighborJoining.cpp.o
+1 warning generated.
+[ 71%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/optimizers/DTLOptimizer.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/DTLOptimizer.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/DTLOptimizer.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/NeighborJoining.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/DistanceMethods/NeighborJoining.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/DTLOptimizer.cpp:161:16: warning: variable 'llComputationsGrad' set but not used [-Wunused-but-set-variable]
+  161 |   unsigned int llComputationsGrad = 0;
+      |                ^
+1 warning generated.
+[ 73%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/optimizers/PerFamilyDTLOptimizer.cpp.o
+1 warning generated.
+[ 73%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/optimizers/SpeciesTreeOptimizer.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/PerFamilyDTLOptimizer.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/PerFamilyDTLOptimizer.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/SpeciesTree.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 74%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/parallelization/ParallelContext.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.hpp:13:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: warning: class 'SpeciesSearchState' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    5 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: note: did you mean struct here?
+    5 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.cpp:14:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSPRSearch.hpp:6:1: warning: class 'SpeciesSearchState' was previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    6 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSPRSearch.hpp:6:1: note: did you mean struct here?
+    6 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.cpp:15:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: warning: class 'SpeciesSearchState' was previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   11 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: note: did you mean struct here?
+   11 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:54:1: warning: 'PerCorePotentialTransfers' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   54 | struct PerCorePotentialTransfers {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.hpp:16:1: note: did you mean struct here?
+   16 | class PerCorePotentialTransfers;
+      | ^~~~~
+      | struct
+2 warnings generated.
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:12:1: note: did you mean struct here?
+   12 | class PerCorePotentialTransfers;
+      | ^~~~~
+      | struct
+[ 74%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/parallelization/PerCoreGeneTrees.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.cpp:8:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/UndatedDTLModel.hpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/reconciliation_models/GTBaseReconciliationModel.hpp:120:23: warning: unused function 'getOther' [-Wunused-function]
+  120 | static corax_unode_t *getOther(corax_unode_t *ref, corax_unode_t *n1, corax_unode_t *n2)
+      |                       ^~~~~~~~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.cpp:320:20: warning: function 'getSubtreeID' is not needed and will not be emitted [-Wunneeded-internal-declaration]
+  320 | static std::string getSubtreeID(corax_rnode_t *subtree)
+      |                    ^~~~~~~~~~~~
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/parallelization/ParallelContext.cpp:5:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 75%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/parallelization/Scheduler.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/parallelization/PerCoreGeneTrees.cpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/ccp/ConditionalClades.hpp:8:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 75%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/routines/scheduled_routines/GeneRaxSlave.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/parallelization/Scheduler.cpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/FileSystem.hpp:9:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 76%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/routines/scheduled_routines/GeneRaxMaster.cpp.o
+7 warnings generated.
+[ 78%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/routines/scheduled_routines/RaxmlMaster.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/scheduled_routines/GeneRaxSlave.cpp:4:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 78%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/routines/scheduled_routines/RaxmlSlave.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/scheduled_routines/GeneRaxMaster.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/scheduled_routines/GeneRaxMaster.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/scheduled_routines/RaxmlMaster.cpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/scheduled_routines/RaxmlSlave.cpp:8:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 79%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/routines/Routines.cpp.o
+1 warning generated.
+[ 79%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/routines/SlavesMain.cpp.o
+1 warning generated.
+[ 80%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/Moves.cpp.o
+1 warning generated.
+[ 80%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/Rollbacks.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/SlavesMain.cpp:2:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 81%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/SearchUtils.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.cpp:9:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.hpp:13:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: warning: class 'SpeciesSearchState' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    5 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: note: did you mean struct here?
+    5 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.cpp:22:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: warning: class 'SpeciesSearchState' was previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   11 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: note: did you mean struct here?
+   11 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/Moves.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:54:1: warning: 'PerCorePotentialTransfers' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   54 | struct PerCorePotentialTransfers {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:12:1: note: did you mean struct here?
+   12 | class PerCorePotentialTransfers;
+      | ^~~~~
+      | struct
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/routines/Routines.hpp:16:1: note: did you mean struct here?
+   16 | class PerCorePotentialTransfers;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/Rollbacks.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SearchUtils.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 81%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/SpeciesSearchCommon.cpp.o
+1 warning generated.
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SearchUtils.cpp:27:14: warning: variable 'computed' set but not used [-Wunused-but-set-variable]
+   27 |   static int computed = 0;
+      |              ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SearchUtils.cpp:28:14: warning: variable 'saved' set but not used [-Wunused-but-set-variable]
+   28 |   static int saved = 0;
+      |              ^
+[ 82%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/SpeciesRootSearch.cpp.o
+3 warnings generated.
+[ 82%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/SpeciesSPRSearch.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.cpp:1:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: warning: class 'SpeciesSearchState' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    5 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: note: did you mean struct here?
+    5 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.cpp:4:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.hpp:7:1: warning: class 'SpeciesSearchState' was previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    7 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.hpp:7:1: note: did you mean struct here?
+    7 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSPRSearch.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+4 warnings generated.
+[ 84%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/SpeciesTransferSearch.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSPRSearch.cpp:2:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:1: warning: 'SpeciesSearchState' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+  161 | struct SpeciesSearchState {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSPRSearch.hpp:6:1: note: did you mean struct here?
+    6 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSPRSearch.cpp:57:18: warning: variable 'ok' set but not used [-Wunused-but-set-variable]
+   57 |     unsigned int ok = 0;
+      |                  ^
+3 warnings generated.
+[ 85%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/SPRSearch.cpp.o
+1 warning generated.
+[ 85%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/UFBoot.cpp.o
+3 warnings generated.
+[ 86%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/UNNISearch.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.cpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.cpp:5:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:12:1: warning: class 'PerCorePotentialTransfers' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   12 | class PerCorePotentialTransfers;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:54:8: note: previous use is here
+   54 | struct PerCorePotentialTransfers {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:12:1: note: did you mean struct here?
+   12 | class PerCorePotentialTransfers;
+      | ^~~~~
+      | struct
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:1: warning: 'SpeciesSearchState' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+  161 | struct SpeciesSearchState {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: note: did you mean struct here?
+   11 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SPRSearch.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/UFBoot.cpp:6:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/UNNISearch.cpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SPRSearch.cpp:19:13: warning: function 'queryPruneIndicesRec' is not needed and will not be emitted [-Wunneeded-internal-declaration]
+   19 | static void queryPruneIndicesRec(corax_unode_t * node,
+      |             ^~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+1 warning generated.
+[ 86%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/search/DatedSpeciesTreeSearch.cpp.o
+[ 87%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/support/ICCalculator.cpp.o
+3 warnings generated.
+[ 87%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/Clade.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/DatedTree.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+2 warnings generated.
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/support/ICCalculator.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/support/ICCalculator.hpp:6:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+[ 89%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/DSTagger.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.cpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.hpp:13:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:1: warning: 'SpeciesSearchState' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+  161 | struct SpeciesSearchState {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.hpp:7:1: note: did you mean struct here?
+    7 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.cpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.hpp:13:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: warning: class 'SpeciesSearchState' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    5 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: note: did you mean struct here?
+    5 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/DatedSpeciesTreeSearch.cpp:5:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: warning: class 'SpeciesSearchState' was previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   11 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:11:1: note: did you mean struct here?
+   11 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesTransferSearch.hpp:54:1: warning: 'PerCorePotentialTransfers' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   54 | struct PerCorePotentialTransfers {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:12:1: note: did you mean struct here?
+   12 | class PerCorePotentialTransfers;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/support/ICCalculator.cpp:2:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/support/ICCalculator.hpp:66:16: warning: private field '_maxBranchIndex' is not used [-Wunused-private-field]
+   66 |   unsigned int _maxBranchIndex;
+      |                ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/Clade.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/Clade.hpp:7:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/DSTagger.cpp:2:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 89%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/DatedTree.cpp.o
+5 warnings generated.
+[ 90%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/PLLUnrootedTree.cpp.o
+1 warning generated.
+[ 90%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/PLLRootedTree.cpp.o
+2 warnings generated.
+[ 91%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/PLLTreeInfo.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/DatedTree.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/DatedTree.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLUnrootedTree.cpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 92%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/PolytomySolver.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLTreeInfo.cpp:5:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.cpp:59:13: warning: function 'fill_nodes_recursive' is not needed and will not be emitted [-Wunneeded-internal-declaration]
+   59 | static void fill_nodes_recursive(corax_unode_t * node,
+      |             ^~~~~~~~~~~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.cpp:93:21: warning: function 'utree_count_nodes_recursive' is not needed and will not be emitted [-Wunneeded-internal-declaration]
+   93 | static unsigned int utree_count_nodes_recursive(corax_unode_t * node, 
+      |                     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.cpp:127:20: warning: function 'orderChildren' is not needed and will not be emitted [-Wunneeded-internal-declaration]
+  127 | static const char *orderChildren(corax_rnode_t *node,
+      |                    ^~~~~~~~~~~~~
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PolytomySolver.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PLLRootedTree.hpp:11:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+1 warning generated.
+[ 92%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/PolyTree.cpp.o
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/PolytomySolver.cpp:6:14: warning: unused variable 'BL_THRESHOLD' [-Wunused-const-variable]
+    6 | const double BL_THRESHOLD = 0.000001;
+      |              ^~~~~~~~~~~~
+2 warnings generated.
+[ 93%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/JointTree.cpp.o
+[ 93%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/trees/SpeciesTree.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+4 warnings generated.
+1 warning generated.
+[ 95%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/util/Scenario.cpp.o
+[ 95%] Building CXX object ext/GeneRaxCore/src/CMakeFiles/generaxcore.dir/util/GeneRaxCheckpoint.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/SpeciesTree.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/SpeciesTree.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.cpp:1:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/trees/JointTree.hpp:103:10: warning: private field '_madRooting' is not used [-Wunused-private-field]
+  103 |     bool _madRooting;
+      |          ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/Scenario.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/Scenario.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/GeneRaxCheckpoint.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/GeneRaxCheckpoint.hpp:5:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/maths/Parameters.hpp:6:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/Scenario.cpp:517:16: warning: variable 'parentTransfers' set but not used [-Wunused-but-set-variable]
+  517 |   unsigned int parentTransfers = 0;
+      |                ^
+2 warnings generated.
+1 warning generated.
+1 warning generated.
+2 warnings generated.
+[ 96%] Linking CXX static library /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/ext/coraxlib/bin/libgeneraxcore.a
+[ 96%] Built target generaxcore
+[ 97%] Building CXX object src/GeneRax/CMakeFiles/generax.dir/generax.cpp.o
+[ 97%] Building CXX object src/GeneRax/CMakeFiles/generax.dir/GeneRaxCore.cpp.o
+[ 97%] Building CXX object src/GeneRax/CMakeFiles/generax.dir/GeneRaxArguments.cpp.o
+[ 98%] Building CXX object src/GeneRax/CMakeFiles/generax.dir/GeneRaxInstance.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxInstance.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxInstance.hpp:4:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxArguments.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxArguments.cpp:2:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxArguments.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+) instead.")
+      | ^
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note:   227'sprintf' has been explicitly marked deprecated here
+ |         #define __deprecated_msg(_msg) __attribute__((__dIn file included from ep  recated__(_msg))/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxCore.cpp)
+278 | __deprecated_msg:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxInstance.hpp:4      |                                                       ^
+:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxArguments.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+("This function is provided for compatibility reason   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes only.  Duse to security concerns inherent in the d, seconds);
+      |         ^
+esign of sprintf(3/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+)  278 | __deprecated_msg("This, it is highly recommended that you use snpri function is pntf(3) instead.")
+      | ^
+ro/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+v  227 |         #define __deprecaided for compatibility reasons only.  Due to security concerns inherent in ted_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^the desi
+gn of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/generax.cpp:1:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxArguments.hpp:3:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/util/enums.hpp:7:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/IO/Logger.hpp:80:9: warning: 'sprintf' is deprecated: This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead. [-Wdeprecated-declarations]
+   80 |         sprintf(s, "%02ld:%02ld:%02ld", hours, minutes, seconds);
+      |         ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/_stdio.h:278:1: note: 'sprintf' has been explicitly marked deprecated here
+  278 | __deprecated_msg("This function is provided for compatibility reasons only.  Due to security concerns inherent in the design of sprintf(3), it is highly recommended that you use snprintf(3) instead.")
+      | ^
+/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk/usr/include/sys/cdefs.h:227:48: note: expanded from macro '__deprecated_msg'
+  227 |         #define __deprecated_msg(_msg) __attribute__((__deprecated__(_msg)))
+      |                                                       ^
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/generax.cpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxInstance.hpp:11:1: warning: 'GeneRaxInstance' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   11 | struct GeneRaxInstance {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxCore.hpp:2:1: note: did you mean struct here?
+    2 | class GeneRaxInstance;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxCore.cpp:3:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxInstance.hpp:11:1: warning: 'GeneRaxInstance' defined as a struct here but previously declared as a class; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+   11 | struct GeneRaxInstance {
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxCore.hpp:2:1: note: did you mean struct here?
+    2 | class GeneRaxInstance;
+      | ^~~~~
+      | struct
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/src/GeneRax/GeneRaxCore.cpp:23:
+In file included from /opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/optimizers/SpeciesTreeOptimizer.hpp:13:
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: warning: class 'SpeciesSearchState' was previously declared as a struct; this is valid, but may result in linker errors under the Microsoft C++ ABI [-Wmismatched-tags]
+    5 | class SpeciesSearchState;
+      | ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesSearchCommon.hpp:161:8: note: previous use is here
+  161 | struct SpeciesSearchState {
+      |        ^
+/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/source/ext/GeneRaxCore/src/search/SpeciesRootSearch.hpp:5:1: note: did you mean struct here?
+    5 | class SpeciesSearchState;
+      | ^~~~~
+      | struct
+1 warning generated.
+2 warnings generated.
+1 warning generated.
+3 warnings generated.
+[100%] Linking CXX executable ../../bin/generax
+[100%] Built target generax

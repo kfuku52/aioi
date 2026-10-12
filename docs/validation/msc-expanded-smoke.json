@@ -1,0 +1,210 @@
+{
+  "status": "passed",
+  "runs": 12,
+  "results": [
+    {
+      "id": "msc4-ladder-t0.05-0-n100-NJ",
+      "method": "sequence",
+      "status": "success",
+      "wall_seconds": 0.011070790933445096,
+      "metrics": {
+        "rooted_rf": null,
+        "rooted_rf_normalized": null,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 1.0,
+        "quartet_error": 1.0,
+        "quartets": 1,
+        "root_correct": null,
+        "topology_exact": false,
+        "rooted_tree_exact": null
+      }
+    },
+    {
+      "id": "msc4-ladder-t0.05-0-n100-NJ",
+      "method": "MSC_max",
+      "status": "success",
+      "wall_seconds": 0.012043165974318981,
+      "metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 1.0,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 1.0,
+        "quartet_error": 1.0,
+        "quartets": 1,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc4-ladder-t0.05-0-n100-NJ",
+      "method": "MSC_sum",
+      "status": "success",
+      "wall_seconds": 0.010845457902178168,
+      "metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 1.0,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 1.0,
+        "quartet_error": 1.0,
+        "quartets": 1,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc4-ladder-t0.05-0-n100-NJ",
+      "method": "aioi_DTL",
+      "status": "success",
+      "wall_seconds": 0.02407804096583277,
+      "metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 1.0,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 1.0,
+        "quartet_error": 1.0,
+        "quartets": 1,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc4-ladder-t0.05-0-n100-NJ",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "wall_seconds": 0.08281141694169492,
+      "metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 1.0,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 1.0,
+        "quartet_error": 1.0,
+        "quartets": 1,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc4-ladder-t0.05-0-n100-NJ",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "wall_seconds": 0.07906691601965576,
+      "metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 1.0,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 1.0,
+        "quartet_error": 1.0,
+        "quartets": 1,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc8-ladder-t0.05-0-n100-random",
+      "method": "sequence",
+      "status": "success",
+      "wall_seconds": 0.09019362507387996,
+      "metrics": {
+        "rooted_rf": null,
+        "rooted_rf_normalized": null,
+        "unrooted_rf": 0,
+        "unrooted_rf_normalized": 0.0,
+        "quartet_error": 0.0,
+        "quartets": 70,
+        "root_correct": null,
+        "topology_exact": true,
+        "rooted_tree_exact": null
+      }
+    },
+    {
+      "id": "msc8-ladder-t0.05-0-n100-random",
+      "method": "MSC_max",
+      "status": "success",
+      "wall_seconds": 0.14598512498196214,
+      "metrics": {
+        "rooted_rf": 6,
+        "rooted_rf_normalized": 0.5,
+        "unrooted_rf": 4,
+        "unrooted_rf_normalized": 0.4,
+        "quartet_error": 0.2,
+        "quartets": 70,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc8-ladder-t0.05-0-n100-random",
+      "method": "MSC_sum",
+      "status": "success",
+      "wall_seconds": 0.14791912492364645,
+      "metrics": {
+        "rooted_rf": 6,
+        "rooted_rf_normalized": 0.5,
+        "unrooted_rf": 4,
+        "unrooted_rf_normalized": 0.4,
+        "quartet_error": 0.2,
+        "quartets": 70,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc8-ladder-t0.05-0-n100-random",
+      "method": "aioi_DTL",
+      "status": "success",
+      "wall_seconds": 0.14718887500930578,
+      "metrics": {
+        "rooted_rf": 8,
+        "rooted_rf_normalized": 0.6666666666666666,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 0.2,
+        "quartet_error": 0.07142857142857142,
+        "quartets": 70,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc8-ladder-t0.05-0-n100-random",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "wall_seconds": 0.43197895900812,
+      "metrics": {
+        "rooted_rf": 8,
+        "rooted_rf_normalized": 0.6666666666666666,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 0.2,
+        "quartet_error": 0.07142857142857142,
+        "quartets": 70,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    },
+    {
+      "id": "msc8-ladder-t0.05-0-n100-random",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "wall_seconds": 0.130224582972005,
+      "metrics": {
+        "rooted_rf": 8,
+        "rooted_rf_normalized": 0.6666666666666666,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 0.2,
+        "quartet_error": 0.07142857142857142,
+        "quartets": 70,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      }
+    }
+  ]
+}
