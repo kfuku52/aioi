@@ -117,6 +117,7 @@ MscTopologyScore msc_topology_probability(const Tree& s,const Tree& g,
 }
 }
 
+#ifndef AIOI_MSC_REFERENCE_NO_MAIN
 int main(int argc,char** argv) {try {
     if(argc!=6||std::string(argv[1])!="probabilities"||std::string(argv[5])!="coalescent") return 3;
     const auto s=aioi::parse_newick(aioi::read_text(argv[2]),true);
@@ -132,3 +133,4 @@ int main(int argc,char** argv) {try {
     }return 0;
 } catch(const aioi::Error& e) {std::cerr<<e.what()<<'\n';return static_cast<int>(e.code());}
   catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;} }
+#endif

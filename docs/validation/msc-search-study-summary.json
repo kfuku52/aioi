@@ -1,0 +1,371 @@
+{
+  "experimental": true,
+  "known_MSC_parameters": true,
+  "no_general_superiority_claim": true,
+  "total_executions": 288,
+  "statuses": {
+    "success": 288
+  },
+  "results": {
+    "4-species:n100": {
+      "methods": {
+        "sequence": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.20833333333333334,
+          "mean_seconds": 0.014774770713605298,
+          "median_seconds": 0.01077304151840508,
+          "maximum_rss_bytes": 2981888,
+          "exact": 19,
+          "root_correct": null,
+          "RF_by_start": {
+            "NJ": 0.25,
+            "random": 0.16666666666666666
+          }
+        },
+        "max": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.08333333333333333,
+          "mean_seconds": 0.013912305711225295,
+          "median_seconds": 0.010665792040526867,
+          "maximum_rss_bytes": 3063808,
+          "exact": 22,
+          "root_correct": 8,
+          "RF_by_start": {
+            "NJ": 0.08333333333333333,
+            "random": 0.08333333333333333
+          }
+        },
+        "sum": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.08333333333333333,
+          "mean_seconds": 0.014573451238296306,
+          "median_seconds": 0.010728812485467643,
+          "maximum_rss_bytes": 3080192,
+          "exact": 22,
+          "root_correct": 8,
+          "RF_by_start": {
+            "NJ": 0.08333333333333333,
+            "random": 0.08333333333333333
+          }
+        }
+      },
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 12,
+          "losses": 0
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": -0.125,
+          "CI95": [
+            -0.2916666666666667,
+            0.041666666666666664
+          ],
+          "wins": 2,
+          "ties": 9,
+          "losses": 1
+        },
+        "max-sequence": {
+          "independent_families": 12,
+          "delta": -0.125,
+          "CI95": [
+            -0.2916666666666667,
+            0.041666666666666664
+          ],
+          "wins": 2,
+          "ties": 9,
+          "losses": 1
+        }
+      }
+    },
+    "4-species:n500": {
+      "methods": {
+        "sequence": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.0,
+          "mean_seconds": 0.017584406208091725,
+          "median_seconds": 0.02039466646965593,
+          "maximum_rss_bytes": 3047424,
+          "exact": 24,
+          "root_correct": null,
+          "RF_by_start": {
+            "NJ": 0.0,
+            "random": 0.0
+          }
+        },
+        "max": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.0,
+          "mean_seconds": 0.016808340170731146,
+          "median_seconds": 0.018967708572745323,
+          "maximum_rss_bytes": 3129344,
+          "exact": 24,
+          "root_correct": 8,
+          "RF_by_start": {
+            "NJ": 0.0,
+            "random": 0.0
+          }
+        },
+        "sum": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.0,
+          "mean_seconds": 0.017082529486894298,
+          "median_seconds": 0.020101312024053186,
+          "maximum_rss_bytes": 3162112,
+          "exact": 24,
+          "root_correct": 8,
+          "RF_by_start": {
+            "NJ": 0.0,
+            "random": 0.0
+          }
+        }
+      },
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 12,
+          "losses": 0
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 12,
+          "losses": 0
+        },
+        "max-sequence": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 12,
+          "losses": 0
+        }
+      }
+    },
+    "8-species:n100": {
+      "methods": {
+        "sequence": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.2833333333333334,
+          "mean_seconds": 0.1222473802093494,
+          "median_seconds": 0.1256497090216726,
+          "maximum_rss_bytes": 3801088,
+          "exact": 10,
+          "root_correct": null,
+          "RF_by_start": {
+            "NJ": 0.2833333333333333,
+            "random": 0.2833333333333334
+          }
+        },
+        "max": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.13333333333333333,
+          "mean_seconds": 0.2192426598582339,
+          "median_seconds": 0.13806733302772045,
+          "maximum_rss_bytes": 4374528,
+          "exact": 12,
+          "root_correct": 14,
+          "RF_by_start": {
+            "NJ": 0.13333333333333333,
+            "random": 0.13333333333333333
+          }
+        },
+        "sum": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.13333333333333333,
+          "mean_seconds": 0.21844037671689875,
+          "median_seconds": 0.15393916697939858,
+          "maximum_rss_bytes": 4358144,
+          "exact": 12,
+          "root_correct": 14,
+          "RF_by_start": {
+            "NJ": 0.13333333333333333,
+            "random": 0.13333333333333333
+          }
+        }
+      },
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 12,
+          "losses": 0
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": -0.15,
+          "CI95": [
+            -0.23333333333333336,
+            -0.06666666666666665
+          ],
+          "wins": 5,
+          "ties": 3,
+          "losses": 4
+        },
+        "max-sequence": {
+          "independent_families": 12,
+          "delta": -0.15,
+          "CI95": [
+            -0.23333333333333336,
+            -0.06666666666666665
+          ],
+          "wins": 5,
+          "ties": 3,
+          "losses": 4
+        }
+      }
+    },
+    "8-species:n500": {
+      "methods": {
+        "sequence": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.09999999999999999,
+          "mean_seconds": 0.25011412680032663,
+          "median_seconds": 0.18512170849135146,
+          "maximum_rss_bytes": 4521984,
+          "exact": 18,
+          "root_correct": null,
+          "RF_by_start": {
+            "NJ": 0.06666666666666667,
+            "random": 0.13333333333333333
+          }
+        },
+        "max": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.016666666666666666,
+          "mean_seconds": 0.3669720816251356,
+          "median_seconds": 0.21090433350764215,
+          "maximum_rss_bytes": 5029888,
+          "exact": 22,
+          "root_correct": 14,
+          "RF_by_start": {
+            "NJ": 0.016666666666666666,
+            "random": 0.016666666666666666
+          }
+        },
+        "sum": {
+          "inputs": 24,
+          "valid": 24,
+          "status": {
+            "success": 24
+          },
+          "RF": 0.016666666666666666,
+          "mean_seconds": 0.3599910953683623,
+          "median_seconds": 0.2102176874759607,
+          "maximum_rss_bytes": 5111808,
+          "exact": 22,
+          "root_correct": 14,
+          "RF_by_start": {
+            "NJ": 0.016666666666666666,
+            "random": 0.016666666666666666
+          }
+        }
+      },
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "CI95": [
+            0.0,
+            0.0
+          ],
+          "wins": 0,
+          "ties": 12,
+          "losses": 0
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": -0.08333333333333333,
+          "CI95": [
+            -0.09999999999999999,
+            -0.06666666666666667
+          ],
+          "wins": 2,
+          "ties": 10,
+          "losses": 0
+        },
+        "max-sequence": {
+          "independent_families": 12,
+          "delta": -0.08333333333333333,
+          "CI95": [
+            -0.09999999999999999,
+            -0.06666666666666667
+          ],
+          "wins": 2,
+          "ties": 10,
+          "losses": 0
+        }
+      }
+    }
+  }
+}

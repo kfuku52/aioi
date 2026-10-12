@@ -7,6 +7,7 @@
 #include <chrono>
 #include <cmath>
 #include <fstream>
+#include <filesystem>
 #include <iomanip>
 #include <iostream>
 #include <map>
@@ -20,15 +21,18 @@ struct RootProfile {double sum=0,maximum=0;std::map<std::string,double> roots;};
 struct Score {double sequence=0,reconciliation=0;double joint() const {return sequence+reconciliation;}};
 class Search {
     const Tree& species_;const std::map<std::string,std::string>& mapping_;SequenceLikelihood& sequence_;
-    bool marginal_;std::chrono::steady_clock::time_point started_=std::chrono::steady_clock::now();
+    bool marginal_,sequence_only_;std::size_t max_evaluations_;double max_seconds_;
+    std::chrono::steady_clock::time_point started_=std::chrono::steady_clock::now();
     std::map<std::string,RootProfile> cache_;
 public:
     std::size_t evaluations=0,coalescent_roots=0,cache_hits=0,rounds=0,branch_updates=0,accepted=0;
     bool stopped=false;
     std::vector<double> trace;
-    Search(const Tree& s,const std::map<std::string,std::string>& m,SequenceLikelihood& seq,bool marginal):species_(s),mapping_(m),sequence_(seq),marginal_(marginal) {}
+    Search(const Tree& s,const std::map<std::string,std::string>& m,SequenceLikelihood& seq,const std::string& criterion,
+           std::size_t max_evaluations,double max_seconds):species_(s),mapping_(m),sequence_(seq),
+           marginal_(criterion=="sum"),sequence_only_(criterion=="sequence"),max_evaluations_(max_evaluations),max_seconds_(max_seconds) {}
     bool available() {
-        if(evaluations>=500000||std::chrono::duration<double>(std::chrono::steady_clock::now()-started_).count()>=55) {stopped=true;return false;}return true;
+        if(evaluations>=max_evaluations_||elapsed()>=max_seconds_) {stopped=true;return false;}return true;
     }
     double elapsed() const {return std::chrono::duration<double>(std::chrono::steady_clock::now()-started_).count();}
     RootProfile roots(const Tree& tree,bool fresh=false) {
@@ -45,7 +49,9 @@ public:
         if(!fresh) cache_[key]=result;return result;
     }
     Score score(const Tree& tree) {
-        ++evaluations;const auto r=roots(tree);return {sequence_.evaluate(tree),marginal_?r.sum:r.maximum};
+        ++evaluations;const auto ll=sequence_.evaluate(tree);
+        if(sequence_only_) return {ll,0};
+        const auto r=roots(tree);return {ll,marginal_?r.sum:r.maximum};
     }
     void branches(Tree& tree,Score& score,unsigned passes) {
         for(unsigned pass=0;pass<passes&&available();++pass) {
@@ -97,7 +103,20 @@ public:
 }
 
 int main(int argc,char** argv) {try {
-    if(argc!=9||std::string(argv[1])!="infer"||std::string(argv[6])!="coalescent"||(std::string(argv[7])!="sum"&&std::string(argv[7])!="max")) return 3;
+    if((argc!=9&&argc!=11)||std::string(argv[1])!="infer"||std::string(argv[6])!="coalescent"||
+       (std::string(argv[7])!="sum"&&std::string(argv[7])!="max"&&std::string(argv[7])!="sequence")) return 3;
+    std::size_t max_evaluations=500000;double max_seconds=55;
+    if(argc==11) {
+        const std::string count=argv[9],seconds=argv[10];std::size_t used=0;
+        if(count.empty()||count.find_first_not_of("0123456789")!=std::string::npos) invalid("invalid MSC evaluation cap");
+        max_evaluations=std::stoull(count,&used);
+        if(used!=count.size()||max_evaluations==0) invalid("invalid MSC evaluation cap");
+        max_seconds=std::stod(seconds,&used);
+        if(used!=seconds.size()||!std::isfinite(max_seconds)||max_seconds<=0) invalid("invalid MSC time cap");
+    }
+    const bool sequence_only=std::string(argv[7])=="sequence";
+    if(std::filesystem::exists(std::string(argv[8])+".gene_tree.nwk")||std::filesystem::exists(std::string(argv[8])+".run.json"))
+        invalid("MSC output already exists; choose a fresh prefix");
     const auto species=parse_newick(read_text(argv[2]),true);const auto mapping=parse_mapping(read_text(argv[3]));
     const auto alignment=parse_fasta(read_text(argv[4]),"dna");auto initial=parse_newick(read_text(argv[5]),false);
     if(initial.leaf_labels()!=species.leaf_labels()) {
@@ -109,15 +128,22 @@ int main(int argc,char** argv) {try {
     if(alignment.masks.size()!=mapping.size()) invalid("MSC alignment and mapping differ");
     for(const auto& [label,masks]:alignment.masks) {(void)masks;if(!mapping.contains(label)) invalid("MSC alignment gene missing from mapping");}
     SequenceLikelihood sequence(alignment,make_substitution(parse_model("JC",Datatype::dna),Datatype::dna));
-    Search search(species,mapping,sequence,std::string(argv[7])=="sum");auto [tree,value]=search.run(initial);
-    const auto fresh=search.roots(tree,true);
-    const auto rooted=root_candidates(tree);tree=*std::max_element(rooted.begin(),rooted.end(),[&](const Tree& a,const Tree& b) {return fresh.roots.at(canonical_newick(a,false))<fresh.roots.at(canonical_newick(b,false));});
-    const auto seq=sequence.evaluate(tree);const auto rec=std::string(argv[7])=="sum"?fresh.sum:fresh.maximum;
+    // Validate the MSC domain for every criterion, including the matched sequence control.
+    (void)research::msc_topology_probability(species,initial,mapping);
+    Search search(species,mapping,sequence,argv[7],max_evaluations,max_seconds);auto [tree,value]=search.run(initial);
+    RootProfile fresh;
+    if(!sequence_only) {
+        fresh=search.roots(tree,true);
+        const auto rooted=root_candidates(tree);tree=*std::max_element(rooted.begin(),rooted.end(),[&](const Tree& a,const Tree& b) {return fresh.roots.at(canonical_newick(a,false))<fresh.roots.at(canonical_newick(b,false));});
+    }
+    const auto seq=sequence.evaluate(tree);const auto rec=sequence_only?0:(std::string(argv[7])=="sum"?fresh.sum:fresh.maximum);
     if(std::abs(seq-value.sequence)>1e-7||std::abs(rec-value.reconciliation)>1e-8) throw std::runtime_error("MSC final uncached verification failed");
     std::ofstream gene(std::string(argv[8])+".gene_tree.nwk"),run(std::string(argv[8])+".run.json");
     if(!gene||!run) throw std::runtime_error("MSC output path is not writable");
     gene<<canonical_newick(tree)<<'\n';run<<std::setprecision(17);
-    run<<"{\"model\":\"experimental_single_copy_MSC_topology_prior\",\"substitution\":\"JC\",\"species_units\":\"coalescent\",\"known_coalescent_parameters\":true,\"root_criterion\":"<<json_string(argv[7])
+    run<<"{\"model\":"<<json_string(sequence_only?"experimental_matched_sequence_search":"experimental_single_copy_MSC_topology_prior")
+       <<",\"substitution\":\"JC\",\"species_units\":\"coalescent\",\"known_coalescent_parameters\":"<<(sequence_only?"false":"true")<<",\"root_criterion\":"<<json_string(argv[7])
+       <<",\"root_inferred\":"<<(sequence_only?"false":"true")<<",\"max_evaluations\":"<<max_evaluations<<",\"max_seconds\":"<<max_seconds
        <<",\"gene_times_integrated_with_sequence\":false,\"DTL_implemented\":false,\"log_sequence\":"<<seq<<",\"log_reconciliation\":"<<rec<<",\"objective\":"<<seq+rec
        <<",\"evaluations\":"<<search.evaluations<<",\"coalescent_root_evaluations\":"<<search.coalescent_roots<<",\"cache_hits\":"<<search.cache_hits<<",\"branch_updates\":"<<search.branch_updates
        <<",\"accepted_moves\":"<<search.accepted<<",\"rounds\":"<<search.rounds<<",\"partial\":"<<(search.stopped?"true":"false")<<",\"elapsed_seconds\":"<<search.elapsed()<<",\"conditional_root_weights\":[";

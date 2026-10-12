@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "repository_root": "/opt/benchmark/user/repos/aioi",
+  "specification_files_verified": 21,
+  "original_zip_sha256": "f4903f2e94f05966dc0dc809a974a9290d10ffe7347541ffc9686d85d01581da",
+  "production_sources_and_existing_tests_unchanged": true,
+  "frozen_study_sources_binaries_inputs_verified": true,
+  "release_ctest": "8/8",
+  "sanitizer_ctest": "8/8",
+  "study_executions": 288,
+  "study_failed": 0,
+  "study_partial": 0,
+  "installed_cli_resources_confirmed": true
+}

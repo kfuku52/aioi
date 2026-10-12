@@ -38,6 +38,18 @@ if(AIOI_BUILD_BENCHMARKS)
     target_link_libraries(aioi_benchmark PRIVATE aioi_core)
     add_executable(aioi_dtlx_profile benchmarks/dtlx_profile.cpp)
     target_link_libraries(aioi_dtlx_profile PRIVATE aioi_core)
+    add_library(aioi_msc_model STATIC benchmarks/msc_reference.cpp)
+    target_compile_definitions(aioi_msc_model PRIVATE AIOI_MSC_REFERENCE_NO_MAIN)
+    target_link_libraries(aioi_msc_model PUBLIC aioi_core)
+    add_executable(aioi_msc_reference benchmarks/msc_reference.cpp)
+    target_link_libraries(aioi_msc_reference PRIVATE aioi_core)
+    add_executable(aioi_msc_search benchmarks/msc_search.cpp)
+    target_link_libraries(aioi_msc_search PRIVATE aioi_msc_model)
+    if(BUILD_TESTING)
+        add_test(NAME msc_search_contract COMMAND "${CMAKE_COMMAND}"
+            "-DAIOI_MSC_EXECUTABLE=$<TARGET_FILE:aioi_msc_search>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/msc_search_contract.cmake")
+    endif()
 endif()
 
 if(AIOI_ENABLE_SANITIZERS)

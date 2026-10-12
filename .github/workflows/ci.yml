@@ -8,7 +8,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure
       - run: cmake --install build --prefix "$PWD/install"
@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure
   reference:

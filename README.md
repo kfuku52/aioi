@@ -70,6 +70,7 @@ Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
 `build/aioi_benchmark new-output-directory`. It generates a deterministic
 50-species/100-sequence workload and separates sequence/DTL/DTLX timings.
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
+[resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
 [DTLX failure causes and diagnostic evidence](docs/dtlx_failure_causes.md),
 [implemented DTLX improvements and fresh evaluation](docs/dtlx_improvements.md),
 [optimized implementation and fresh comparison](docs/accuracy_generax_optimized.md),
@@ -83,3 +84,8 @@ See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_ev
 
 The original ZIP, extracted bundle and 21-file SHA-256 manifest are unchanged.
 MIT project; no publication, remote repository or push has been performed.
+
+The active repository root is `/opt/benchmark/user/repos/aioi` with a local `main` branch.
+[Development handoff](docs/development_handoff.md) records the recovered chat
+checkpoint and migration checks. Bulk results and dependency/tool caches are
+local ignored artifacts; sources, protocols, summaries, and evidence are versioned.

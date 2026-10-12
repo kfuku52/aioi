@@ -1,0 +1,4 @@
+4-species:n100 {'sequence': 0.2083, 'max': 0.0833, 'sum': 0.0833} sum-sequence {'independent_families': 12, 'delta': -0.125, 'CI95': [-0.2916666666666667, 0.041666666666666664], 'wins': 2, 'ties': 9, 'losses': 1}
+4-species:n500 {'sequence': 0.0, 'max': 0.0, 'sum': 0.0} sum-sequence {'independent_families': 12, 'delta': 0.0, 'CI95': [0.0, 0.0], 'wins': 0, 'ties': 12, 'losses': 0}
+8-species:n100 {'sequence': 0.2833, 'max': 0.1333, 'sum': 0.1333} sum-sequence {'independent_families': 12, 'delta': -0.15, 'CI95': [-0.23333333333333336, -0.06666666666666665], 'wins': 5, 'ties': 3, 'losses': 4}
+8-species:n500 {'sequence': 0.1, 'max': 0.0167, 'sum': 0.0167} sum-sequence {'independent_families': 12, 'delta': -0.08333333333333333, 'CI95': [-0.09999999999999999, -0.06666666666666667], 'wins': 2, 'ties': 10, 'losses': 0}

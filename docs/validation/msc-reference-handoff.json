@@ -1,0 +1,82 @@
+{
+  "status": "passed",
+  "executable": "/opt/benchmark/user/repos/aioi/build/aioi_msc_reference",
+  "analytic_and_dense_log_max_delta": 7.105427357601002e-15,
+  "normalization_max_delta": 1.6653345369377348e-15,
+  "checks": [
+    {
+      "case": "triplet-0",
+      "analytic_log_max_delta": 2.220446049250313e-16
+    },
+    {
+      "case": "triplet-0.01",
+      "analytic_log_max_delta": 2.220446049250313e-16
+    },
+    {
+      "case": "triplet-0.2",
+      "analytic_log_max_delta": 9.992007221626409e-16
+    },
+    {
+      "case": "triplet-2",
+      "analytic_log_max_delta": 6.800116025829084e-16
+    },
+    {
+      "case": "triplet-20",
+      "analytic_log_max_delta": 1.2212453270876722e-15
+    },
+    {
+      "case": "triplet-100",
+      "analytic_log_max_delta": 2.220446049250313e-16
+    },
+    {
+      "case": "four-star",
+      "rooted_topologies": 15,
+      "normalization_mass": 0.9999999999999998,
+      "dense_log_max_delta": 0.0
+    },
+    {
+      "case": "four-balanced",
+      "rooted_topologies": 15,
+      "normalization_mass": 0.9999999999999991,
+      "dense_log_max_delta": 1.3322676295501878e-15
+    },
+    {
+      "case": "four-ladder",
+      "rooted_topologies": 15,
+      "normalization_mass": 0.9999999999999983,
+      "dense_log_max_delta": 3.1086244689504383e-15
+    },
+    {
+      "case": "five-ladder",
+      "rooted_topologies": 105,
+      "normalization_mass": 0.9999999999999983,
+      "dense_log_max_delta": 7.105427357601002e-15
+    }
+  ],
+  "unsupported": {
+    "time_units_exit_code": 3,
+    "paralog_exit_code": 3
+  },
+  "independent_sampling": {
+    "msprime_version": "1.4.4",
+    "draws": 20000,
+    "counts": {
+      "G0": 5656,
+      "G1": 2042,
+      "G2": 2380,
+      "G3": 1074,
+      "G4": 136,
+      "G5": 143,
+      "G6": 2388,
+      "G7": 1066,
+      "G8": 135,
+      "G9": 134,
+      "G10": 145,
+      "G11": 140,
+      "G12": 2137,
+      "G13": 1191,
+      "G14": 1233
+    },
+    "maximum_standardized_deviation": 0.8325392385311755
+  }
+}

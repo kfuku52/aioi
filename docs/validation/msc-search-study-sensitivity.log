@@ -1,0 +1,86 @@
+{
+  "4-species:n100": {
+    "CI": [
+      -0.375,
+      0.08333333333333333
+    ],
+    "same_topology": 24,
+    "starts": {
+      "sequence": {
+        "disagreeing_topologies": 1,
+        "maximum_start_objective_gap": 1.0710584774642484e-07
+      },
+      "max": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 7.432083481262453e-05
+      },
+      "sum": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 7.432083481262453e-05
+      }
+    }
+  },
+  "4-species:n500": {
+    "CI": [
+      0.0,
+      0.0
+    ],
+    "same_topology": 24,
+    "starts": {
+      "sequence": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 1.8600089788378682e-06
+      },
+      "max": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 1.8600089788378682e-06
+      },
+      "sum": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 1.8600089788378682e-06
+      }
+    }
+  },
+  "8-species:n100": {
+    "CI": [
+      -0.40833333333333327,
+      0.075
+    ],
+    "same_topology": 24,
+    "starts": {
+      "sequence": {
+        "disagreeing_topologies": 3,
+        "maximum_start_objective_gap": 0.09857847300554567
+      },
+      "max": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 0.23739393259984354
+      },
+      "sum": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 0.23739393259984354
+      }
+    }
+  },
+  "8-species:n500": {
+    "CI": [
+      -0.19999999999999998,
+      0.0
+    ],
+    "same_topology": 24,
+    "starts": {
+      "sequence": {
+        "disagreeing_topologies": 1,
+        "maximum_start_objective_gap": 0.6704426421165408
+      },
+      "max": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 0.010243955418445694
+      },
+      "sum": {
+        "disagreeing_topologies": 0,
+        "maximum_start_objective_gap": 0.010243955418445694
+      }
+    }
+  }
+}

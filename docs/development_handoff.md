@@ -23,3 +23,11 @@ coalescent branches. It does not integrate gene times with the sequence model,
 estimate demography, or implement D/T/L plus MSC. It is not an installed CLI
 feature. Public repositories, pushes, and releases remain outside the authorized
 scope.
+
+## Continued work completed here
+
+The interrupted four/eight-species comparison is complete, with reproducible
+CMake research targets, a matched sequence-only control, 288 fresh successful
+executions, independent probability checks, and Release/sanitizer tests.
+See [MSC search evaluation](msc_search_evaluation.md) for evidence and limits.
+The import is preserved in the first commit; development is recorded separately.

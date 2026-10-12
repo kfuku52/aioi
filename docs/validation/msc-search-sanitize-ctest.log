@@ -1,0 +1,22 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-sanitize
+Test project /opt/benchmark/user/repos/aioi/build-sanitize
+    Start 1: msc_search_contract
+1/8 Test #1: msc_search_contract ..............   Passed    1.04 sec
+    Start 2: model_correctness
+2/8 Test #2: model_correctness ................   Passed   77.98 sec
+    Start 3: input_contract
+3/8 Test #3: input_contract ...................   Passed    0.41 sec
+    Start 4: validate_dna
+4/8 Test #4: validate_dna .....................   Passed    0.30 sec
+    Start 5: validate_aa
+5/8 Test #5: validate_aa ......................   Passed    0.02 sec
+    Start 6: validate_codon
+6/8 Test #6: validate_codon ...................   Passed    0.02 sec
+    Start 7: cli_contract
+7/8 Test #7: cli_contract .....................   Passed    0.21 sec
+    Start 8: analysis_contract
+8/8 Test #8: analysis_contract ................   Passed    2.68 sec
+
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =  82.66 sec

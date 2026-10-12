@@ -1,5 +1,36 @@
 # Implementation status
 
+## Resumed work at the repository root (2026-10-12)
+
+The implementation now lives in `/opt/benchmark/user/repos/aioi` under local Git management.
+The source import and unchanged 21-file specification bundle were verified; the
+original workspace remains intact. See [handoff](development_handoff.md) and
+[migration record](validation/repository-handoff.json).
+
+Development-only CMake targets build the independent MSC probability and search
+tools with `AIOI_BUILD_BENCHMARKS=ON`. A matched sequence-only control, explicit
+evaluation/time caps, and output preservation were added. The targets are neither
+installed nor invoked by the production CLI. Native builds still need no Python,
+Rust, or nwkit. Release and ASan/UBSan CTest each pass **8/8**; the new native
+contract checks analytic triplet root probabilities, the control, partial results,
+overwrite rejection, and unsupported copies.
+
+The interrupted four/eight-species comparison is complete: 24 independent
+genealogies, 96 inputs, **288 successful executions**, no partial results.
+Source/binary/input hashes and objective/root/budget invariants were checked.
+Independent dense MSC calculations agree on all 24 fresh genealogies within
+1.96e-14 in log probability; analytic/normalization and 20,000-draw sampling
+checks also pass. [Full comparison and limits](msc_search_evaluation.md).
+
+Known-coalescent MSC reduces mean unrooted RF in the sampled eight-tip conditions;
+root maximization and summation return identical unrooted topologies here. Pooled
+family-bootstrap sensitivity intervals include zero; general superiority is not
+established. This is a single-copy topology prior with known demography, not a
+gene-time-integrated sequence likelihood or a DTL+MSC product. Additional families
+and matched DTL/DTLX/GeneRax comparisons remain required for adoption.
+
+## Previously verified implementation
+
 As of 2026-10-12. Specification v0.3.0, software 0.1.0-dev. The first **DNA,
 undated, 50-species/100-sequence CPU baseline** is implemented and measured.
 The follow-up adds continuous branch optimization, SPR/all-edge root search,

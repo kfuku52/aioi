@@ -1,0 +1,555 @@
+{
+  "post_study_diagnostic": true,
+  "changes_to_frozen_inference": false,
+  "primary_CI": "Prespecified stratified bootstrap; only two genealogies per shape/interval cell.",
+  "sensitivity_CI": "Pooled genealogy bootstrap also allows the condition mixture to vary; avoids treating starts/sites as independent.",
+  "timing_caveat": "Workstation observations, including process startup and final root diagnostics. Initial mathematical verification overlapped early four-tip runs; do not claim speed superiority from millisecond differences.",
+  "verification_helper_sha256": "5bf64b985aeabf9d324948bc9e130155020683dc79ae6c2717d1fb8697de6bd6",
+  "audit_source_sha256": "b0d895070497ed0f8a2c6e82c17d004a1d89e0a99d5187ac692ab00cf0f2e84a",
+  "results": {
+    "4-species:n100": {
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "pooled_family_CI95": [
+            0.0,
+            0.0
+          ],
+          "per_family": [
+            {
+              "family": "msc4-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-1",
+              "delta": 0.0
+            }
+          ]
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": -0.125,
+          "pooled_family_CI95": [
+            -0.375,
+            0.08333333333333333
+          ],
+          "per_family": [
+            {
+              "family": "msc4-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-0",
+              "delta": 0.5
+            },
+            {
+              "family": "msc4-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-1",
+              "delta": -1.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-0",
+              "delta": -1.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-1",
+              "delta": 0.0
+            }
+          ]
+        }
+      },
+      "sum_max_same_unrooted_topology": 24,
+      "total_inputs": 24,
+      "initial_start_sensitivity": {
+        "sequence": {
+          "disagreeing_topologies": 1,
+          "maximum_start_objective_gap": 1.0710584774642484e-07
+        },
+        "max": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 7.432083481262453e-05
+        },
+        "sum": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 7.432083481262453e-05
+        }
+      }
+    },
+    "4-species:n500": {
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "pooled_family_CI95": [
+            0.0,
+            0.0
+          ],
+          "per_family": [
+            {
+              "family": "msc4-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-1",
+              "delta": 0.0
+            }
+          ]
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "pooled_family_CI95": [
+            0.0,
+            0.0
+          ],
+          "per_family": [
+            {
+              "family": "msc4-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc4-ladder-t2.0-1",
+              "delta": 0.0
+            }
+          ]
+        }
+      },
+      "sum_max_same_unrooted_topology": 24,
+      "total_inputs": 24,
+      "initial_start_sensitivity": {
+        "sequence": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 1.8600089788378682e-06
+        },
+        "max": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 1.8600089788378682e-06
+        },
+        "sum": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 1.8600089788378682e-06
+        }
+      }
+    },
+    "8-species:n100": {
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "pooled_family_CI95": [
+            0.0,
+            0.0
+          ],
+          "per_family": [
+            {
+              "family": "msc8-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t2.0-1",
+              "delta": 0.0
+            }
+          ]
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": -0.15,
+          "pooled_family_CI95": [
+            -0.40833333333333327,
+            0.075
+          ],
+          "per_family": [
+            {
+              "family": "msc8-balanced-t0.05-0",
+              "delta": -0.2
+            },
+            {
+              "family": "msc8-balanced-t0.05-1",
+              "delta": -0.1
+            },
+            {
+              "family": "msc8-balanced-t0.5-0",
+              "delta": -0.6
+            },
+            {
+              "family": "msc8-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-0",
+              "delta": 0.2
+            },
+            {
+              "family": "msc8-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-0",
+              "delta": 0.4
+            },
+            {
+              "family": "msc8-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-0",
+              "delta": 0.2
+            },
+            {
+              "family": "msc8-ladder-t0.5-1",
+              "delta": 0.2
+            },
+            {
+              "family": "msc8-ladder-t2.0-0",
+              "delta": -0.9
+            },
+            {
+              "family": "msc8-ladder-t2.0-1",
+              "delta": -1.0
+            }
+          ]
+        }
+      },
+      "sum_max_same_unrooted_topology": 24,
+      "total_inputs": 24,
+      "initial_start_sensitivity": {
+        "sequence": {
+          "disagreeing_topologies": 3,
+          "maximum_start_objective_gap": 0.09857847300554567
+        },
+        "max": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 0.23739393259984354
+        },
+        "sum": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 0.23739393259984354
+        }
+      }
+    },
+    "8-species:n500": {
+      "pairs": {
+        "sum-max": {
+          "independent_families": 12,
+          "delta": 0.0,
+          "pooled_family_CI95": [
+            0.0,
+            0.0
+          ],
+          "per_family": [
+            {
+              "family": "msc8-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t2.0-1",
+              "delta": 0.0
+            }
+          ]
+        },
+        "sum-sequence": {
+          "independent_families": 12,
+          "delta": -0.08333333333333333,
+          "pooled_family_CI95": [
+            -0.19999999999999998,
+            0.0
+          ],
+          "per_family": [
+            {
+              "family": "msc8-balanced-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-balanced-t2.0-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.05-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-0",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t0.5-1",
+              "delta": 0.0
+            },
+            {
+              "family": "msc8-ladder-t2.0-0",
+              "delta": -0.6
+            },
+            {
+              "family": "msc8-ladder-t2.0-1",
+              "delta": -0.4
+            }
+          ]
+        }
+      },
+      "sum_max_same_unrooted_topology": 24,
+      "total_inputs": 24,
+      "initial_start_sensitivity": {
+        "sequence": {
+          "disagreeing_topologies": 1,
+          "maximum_start_objective_gap": 0.6704426421165408
+        },
+        "max": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 0.010243955418445694
+        },
+        "sum": {
+          "disagreeing_topologies": 0,
+          "maximum_start_objective_gap": 0.010243955418445694
+        }
+      }
+    }
+  }
+}

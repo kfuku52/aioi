@@ -1,0 +1,1 @@
+{"software_name":"aioi","software_version":"0.1.0-dev","schema_version":"0.1.0","model_id":"resources","backend":"BEAGLE","backend_version":"4.1.0 (PRE-RELEASE)","cpu_likelihood_available":true,"effective_threads":1,"resources":[{"name":"CPU (arm64)","flags":3392198647}]}

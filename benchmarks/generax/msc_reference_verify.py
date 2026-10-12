@@ -80,7 +80,7 @@ def native(exe, folder, species, mapping, candidates, tag):
     folder.mkdir(parents=True, exist_ok=True)
     sp = folder / (tag + '.species.nwk'); mp = folder / (tag + '.mapping.tsv'); gp = folder / (tag + '.trees.tsv')
     sp.write_text(species + '\n'); mp.write_text('gene\tspecies\n' + ''.join(f'{g}\t{s}\n' for g, s in mapping.items()))
-    gp.write_text(''.join(f'{name}\t{text}\n' for name, text in candidates.items()))
+    gp.write_text(''.join(f'{name}\t{text.strip()}\n' for name, text in candidates.items()))
     command = [str(exe), 'probabilities', str(sp), str(mp), str(gp), 'coalescent']
     result = subprocess.run(command, capture_output=True, text=True, timeout=60)
     if result.returncode: raise RuntimeError((command, result.stderr))

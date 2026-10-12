@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "executions_verified": 288,
+  "independent_dense_cases": 24,
+  "maximum_dense_log_delta": 1.9539925233402755e-14,
+  "frozen_source_binary_inputs_verified": true,
+  "objective_trace_root_weights_and_budget_verified": true
+}
