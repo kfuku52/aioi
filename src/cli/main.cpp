@@ -32,6 +32,8 @@ Usage:
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
              [--root-eta-profile on|off] [--root-support conditional|off]
+             [--local-msc off|diagnostic|select] [--local-msc-mean 1]
+             [--local-msc-windows 16]
              [--x-penalty NONNEGATIVE]
              [--prefix PATH] [--force]
 
@@ -75,7 +77,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
-        const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty"};
+        const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -114,6 +116,9 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}
             else if(name=="--root-eta-profile") {if(value!="on"&&value!="off") aioi::invalid("root-eta-profile must be on or off");analysis->root_eta_profile=value=="on";}
             else if(name=="--root-support") {if(value!="conditional"&&value!="off") aioi::unsupported("root-support must be conditional or off");analysis->root_support=value=="conditional";}
+            else if(name=="--local-msc") {if(value!="off"&&value!="diagnostic"&&value!="select") aioi::unsupported("local-msc must be off, diagnostic or select");analysis->local_msc=value;}
+            else if(name=="--local-msc-mean") {const double n=aioi::parse_number(value,name);if(n<.01||n>10) aioi::invalid("local-msc-mean must be in [0.01,10]");analysis->local_msc_mean=n;}
+            else if(name=="--local-msc-windows") {const double n=aioi::parse_number(value,name);if(n<1||n>64||std::floor(n)!=n) aioi::invalid("local-msc-windows must be an integer in [1,64]");analysis->local_msc_windows=static_cast<std::size_t>(n);}
             else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
             else if(name=="--max-evaluations"||name=="--max-rounds") {
                 const double n=aioi::parse_number(value,name);if(n<1||n>100000000||std::floor(n)!=n) aioi::invalid("Search budget must be an integer in [1,100000000]");

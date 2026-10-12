@@ -1,0 +1,199 @@
+{
+  "statuses": {
+    "success": 229,
+    "partial": 43
+  },
+  "runs": 272,
+  "primary_prior_mean": 1,
+  "results": {
+    "X1": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 64
+          },
+          "emitted": 64,
+          "mean_RF": 0.042708333333333334,
+          "mean_RF_equal_family": 0.042708333333333334,
+          "median_wall_seconds": 0.6026941869640723,
+          "mean_wall_seconds": 0.8705423137962498,
+          "median_native_seconds": 0.5737582290000001,
+          "mean_peak_rss_bytes": 5777920.0,
+          "eta_MAE_X1": 0.22330399789030253,
+          "positive_transfer_propensity_fraction": 0.5625
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "success": 64
+          },
+          "emitted": 64,
+          "mean_RF": 0.042708333333333334,
+          "mean_RF_equal_family": 0.042708333333333334,
+          "median_wall_seconds": 0.6012038750341162,
+          "mean_wall_seconds": 0.856520850873494,
+          "median_native_seconds": 0.556167125,
+          "mean_peak_rss_bytes": 6014976.0,
+          "eta_MAE_X1": 0.22330399789030253,
+          "positive_transfer_propensity_fraction": 0.5625
+        }
+      },
+      "independent_paired_families": 8,
+      "paired_family_mean_delta_RF": 0.0,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 64,
+      "losses": 0,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 0.9933817113136401,
+      "objective_improved": 0,
+      "objective_tied": 64,
+      "objective_worse": 0
+    },
+    "MSC": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 26,
+            "partial": 22
+          },
+          "emitted": 48,
+          "mean_RF": 0.20600132625994694,
+          "mean_RF_equal_family": 0.20600132625994694,
+          "median_wall_seconds": 2.8034615000360645,
+          "mean_wall_seconds": 5.1694481058851425,
+          "median_native_seconds": 2.76066975,
+          "mean_peak_rss_bytes": 11850410.666666666,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.6041666666666666
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "success": 27,
+            "partial": 21
+          },
+          "emitted": 48,
+          "mean_RF": 0.20743810786914238,
+          "mean_RF_equal_family": 0.20743810786914238,
+          "median_wall_seconds": 3.2237523749354295,
+          "mean_wall_seconds": 5.3007723714690655,
+          "median_native_seconds": 3.182777563,
+          "mean_peak_rss_bytes": 12152490.666666666,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.6041666666666666
+        }
+      },
+      "independent_paired_families": 12,
+      "paired_family_mean_delta_RF": 0.0014367816091954016,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0035919540229885035
+      ],
+      "wins": 0,
+      "ties": 46,
+      "losses": 2,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 1.018137775425236,
+      "objective_improved": 3,
+      "objective_tied": 42,
+      "objective_worse": 3
+    },
+    "MLMSC-II": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "mean_RF": 0.1753968253968254,
+          "mean_RF_equal_family": 0.1753968253968254,
+          "median_wall_seconds": 0.49776168703101575,
+          "mean_wall_seconds": 0.5408339305528594,
+          "median_native_seconds": 0.4643141245,
+          "mean_peak_rss_bytes": 5487274.666666667,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.6666666666666666
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "mean_RF": 0.1753968253968254,
+          "mean_RF_equal_family": 0.1753968253968254,
+          "median_wall_seconds": 0.5060681040049531,
+          "mean_wall_seconds": 0.5395871406314351,
+          "median_native_seconds": 0.470692,
+          "mean_peak_rss_bytes": 5738496.0,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.6666666666666666
+        }
+      },
+      "independent_paired_families": 6,
+      "paired_family_mean_delta_RF": 0.0,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 24,
+      "losses": 0,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 1.001848722838669,
+      "objective_improved": 0,
+      "objective_tied": 24,
+      "objective_worse": 0
+    },
+    "all": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 114,
+            "partial": 22
+          },
+          "emitted": 136,
+          "mean_RF": 0.12375677061275438,
+          "mean_RF_equal_family": 0.1486947513141147,
+          "median_wall_seconds": 0.6760940204840153,
+          "mean_wall_seconds": 2.329619349255261,
+          "median_native_seconds": 0.628765104,
+          "mean_peak_rss_bytes": 7869861.647058823,
+          "eta_MAE_X1": 0.22330399789030253,
+          "positive_transfer_propensity_fraction": 0.5955882352941176
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "success": 115,
+            "partial": 21
+          },
+          "emitted": 136,
+          "mean_RF": 0.12426387000423512,
+          "mean_RF_equal_family": 0.1493578812875895,
+          "median_wall_seconds": 0.6637643749709241,
+          "mean_wall_seconds": 2.3691507328056853,
+          "median_native_seconds": 0.611445271,
+          "mean_peak_rss_bytes": 8132367.05882353,
+          "eta_MAE_X1": 0.22330399789030253,
+          "positive_transfer_propensity_fraction": 0.5955882352941176
+        }
+      },
+      "independent_paired_families": 26,
+      "paired_family_mean_delta_RF": 0.0006631299734748008,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0016578249336870023
+      ],
+      "wins": 0,
+      "ties": 134,
+      "losses": 2,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 1.0059386555382197,
+      "objective_improved": 3,
+      "objective_tied": 130,
+      "objective_worse": 3
+    }
+  },
+  "limitations": "One-family correlated quartets, fixed Exp prior, single representative per species, JC only; same DTLX criterion, heuristic candidate selection; no superiority/1000-leaf end-to-end guarantee."
+}

@@ -1,0 +1,34 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-local-msc-sanitize
+Test project /opt/benchmark/user/repos/aioi/build-local-msc-sanitize
+      Start  1: coalescent_correctness
+ 1/14 Test  #1: coalescent_correctness ...........   Passed    0.71 sec
+      Start  2: locus_coalescent_correctness
+ 2/14 Test  #2: locus_coalescent_correctness .....   Passed    0.29 sec
+      Start  3: msc_search_contract
+ 3/14 Test  #3: msc_search_contract ..............   Passed    0.78 sec
+      Start  4: locus_msc_contract
+ 4/14 Test  #4: locus_msc_contract ...............   Passed    5.07 sec
+      Start  5: msc_unknown_contract
+ 5/14 Test  #5: msc_unknown_contract .............   Passed    0.76 sec
+      Start  6: local_msc_correctness
+ 6/14 Test  #6: local_msc_correctness ............   Passed    0.27 sec
+      Start  7: local_msc_contract
+ 7/14 Test  #7: local_msc_contract ...............   Passed    0.96 sec
+      Start  8: model_correctness
+ 8/14 Test  #8: model_correctness ................   Passed   77.38 sec
+      Start  9: input_contract
+ 9/14 Test  #9: input_contract ...................   Passed    0.34 sec
+      Start 10: validate_dna
+10/14 Test #10: validate_dna .....................   Passed    0.02 sec
+      Start 11: validate_aa
+11/14 Test #11: validate_aa ......................   Passed    0.02 sec
+      Start 12: validate_codon
+12/14 Test #12: validate_codon ...................   Passed    0.02 sec
+      Start 13: cli_contract
+13/14 Test #13: cli_contract .....................   Passed    0.20 sec
+      Start 14: analysis_contract
+14/14 Test #14: analysis_contract ................   Passed    2.67 sec
+
+100% tests passed, 0 tests failed out of 14
+
+Total Test time (real) =  89.48 sec

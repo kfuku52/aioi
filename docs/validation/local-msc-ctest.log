@@ -1,0 +1,44 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-local-msc
+Test project /opt/benchmark/user/repos/aioi/build-local-msc
+      Start  1: coalescent_correctness
+ 1/14 Test  #1: coalescent_correctness ...........   Passed    0.46 sec
+      Start  2: locus_coalescent_correctness
+ 2/14 Test  #2: locus_coalescent_correctness .....   Passed    0.19 sec
+      Start  3: msc_search_contract
+ 3/14 Test  #3: msc_search_contract ..............   Passed    0.43 sec
+      Start  4: locus_msc_contract
+ 4/14 Test  #4: locus_msc_contract ...............   Passed    0.36 sec
+      Start  5: msc_unknown_contract
+ 5/14 Test  #5: msc_unknown_contract .............   Passed    0.27 sec
+      Start  6: local_msc_correctness
+ 6/14 Test  #6: local_msc_correctness ............   Passed    0.19 sec
+      Start  7: local_msc_contract
+ 7/14 Test  #7: local_msc_contract ...............***Failed    0.21 sec
+{"schema_version":"0.1.0","software_version":"0.1.0-dev","software_name":"aioi","git_commit":null,"model_id":"baseline:DNA:JC:DTLX:undated:X1","status":"budget_exhausted","exit_code":6,"output_contract":"baseline-partial","inputs":{"species_tree":{"path":"/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/species.nwk","sha256":"b143385862db7f87575fd09a7f81773f269917ee775579334703793aa9d6d817"},"gene_tree":{"path":"/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/gene.nwk","sha256":"550a6aded8035af6e487abe967b3fc155971b7e044ad7fabf4185ec16ac3ee0d"},"alignment":{"path":"/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/alignment.fasta","sha256":"08de36a0df8833e4de0caae1363b0622669d5d2b2b2f0ac79cbccb90bb7978a3"},"mapping":{"path":"/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/mapping.tsv","sha256":"f523a701222e08ee005ef8cad09949d0bfc1a9ab95eb0676974d0ac52678d1d4"},"species_quality":null,"dtl_parameters":{"path":"/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/rates.json","sha256":"46240aa8750352000235583ebff725bc8040bb5fd865e0f63c80b0c1a083eb5d"}},"model":{"datatype":"dna","substitution":"JC","parameter_mode":"fixed","criterion":"ml","x_penalty":0,"eta_penalty_formula":"-lambda*eta_unnormalized","frequencies":[0.25,0.25,0.25,0.25],"exchangeabilities":[1,1,1,1,1,1],"kappa":2,"gamma_shape":1,"invariant_fraction":0,"category_rates":[1],"category_weights":[1],"reconciliation":"DTLX","dtl_mode":"undated","discordance_model":"X1","eta":0.20000000000000001,"observation_mode":"complete-assumption","ascertainment":"at-least-one","species_units":"topology","coalescent_lengths_used":false,"origin":{"mode":"uniform","includes_root_ancestor_branch":true},"dtl_parameters":{"semantics":"undated_dimensionless_propensities","duplication":0.10000000000000001,"transfer":0.050000000000000003,"loss":0.20000000000000001}},"scores":{"feasible":true,"log_sequence":-71.381445097477936,"log_reconciliation":-3.7919316262126248,"log_ascertainment_correction":0.17381881641189723,"log_parameter_prior":-0,"objective_value":-75.173376723690566,"objective_kind":"joint_tree_ml"},"search":{"seed":0,"exhaustive":false,"stop_reason":"max-rounds","evaluations":7743,"accepted_moves":10,"branch_updates":125,"rounds":10,"root_search_mode":"all","root_scan":"all_edges_when_enabled","topology_moves":"spr","spr_radius":5,"candidate_refinements":4,"root_moves":0,"spr_moves":10,"root_candidates":505,"root_eta_profile_enabled":false,"root_eta_evaluations":0,"topology_candidates":160,"stall_rescue_candidates":0,"branch_optimizer":"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE","local_msc_selected_extra":0,"local_msc_selection_rounds":0,"local_msc_profile_evaluations_charged":0,"candidate_shortlist":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8","parameter_schedule":"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml","parameter_warmup_round_cap":5,"final_verification_evaluations":1,"cache":"dependency_keyed_BEAGLE_and_native_partials_bounded_reconciliation_subtrees","branch_trial_bounds":[0,10],"initialized_branches":0},"runtime":{"seconds":0.0059577919999999999,"peak_rss_bytes":3293184,"system":"Darwin","machine":"arm64","threads":1,"backend":"4.1.0 (PRE-RELEASE):CPU (arm64):CPU-4State-Double","sites":16,"patterns":5,"species":4,"sequences":4},"solver":{"extinction_residual":8.3266726846886741e-17,"mean_progeny_spectral_radius_upper_bound":0.87393813672026621,"linear_solver_policy":"certified_tree_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder","current_parameter_generation_solves":{"iterative":0,"dense":157,"triangular":0,"max_iterations":0},"ascertainment_probability":0.84044915945867393},"arguments":["/opt/benchmark/user/repos/aioi/build-local-msc/aioi","infer","--species-tree","/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/species.nwk","--gene-tree","/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/gene.nwk","--mapping","/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/mapping.tsv","--alignment","/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/alignment.fasta","--datatype","dna","--model","JC","--reconciliation","DTLX","--parameter-mode","fixed","--dtl-parameters","/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/rates.json","--x-rate","fixed:0.2","--root-support","off","--local-msc","off","--max-evaluations","20000","--max-rounds","10","--root-search","all","--topology-moves","spr","--spr-radius","5","--candidate-refinements","4","--prefix","/opt/benchmark/user/repos/aioi/build-local-msc/local-msc-contract/off"],"seed_diagnostics":null,"dtlx_initialization":null,"parameter_diagnostics":null,"root_support":null,"local_msc":null,"local_msc_profile_seconds":0,"warnings":["Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.","Representative traceback, checkpoint/resume and the full output contract are pending; no completed marker is emitted.","Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.","No quality file: complete detection rho=1 is assumed for every species","A: rho=1 strictly excludes undetected extant copies","B: rho=1 strictly excludes undetected extant copies","C: rho=1 strictly excludes undetected extant copies","D: rho=1 strictly excludes undetected extant copies","unused_species_branch_lengths: species lengths are not calendar time and do not enter the common-eta X1 kernel"],"substitution_Q":[-1,0.33333333333333331,0.33333333333333331,0.33333333333333331,0.33333333333333331,-1,0.33333333333333331,0.33333333333333331,0.33333333333333331,0.33333333333333331,-1,0.33333333333333331,0.33333333333333331,0.33333333333333331,0.33333333333333331,-1],"outputs":{"gene_tree_newick":"(('a':10.032703749358156,'b':0):0.052206833032879311,('c':10.353684555524987,'d':0):0.013051692884964937);","latent_tree":null,"representative_reconciliation":null}}
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/local_msc_contract.cmake:19 (message):
+  off failed (6):
+
+
+
+      Start  8: model_correctness
+ 8/14 Test  #8: model_correctness ................   Passed    2.47 sec
+      Start  9: input_contract
+ 9/14 Test  #9: input_contract ...................   Passed    0.26 sec
+      Start 10: validate_dna
+10/14 Test #10: validate_dna .....................   Passed    0.00 sec
+      Start 11: validate_aa
+11/14 Test #11: validate_aa ......................   Passed    0.00 sec
+      Start 12: validate_codon
+12/14 Test #12: validate_codon ...................   Passed    0.00 sec
+      Start 13: cli_contract
+13/14 Test #13: cli_contract .....................   Passed    0.04 sec
+      Start 14: analysis_contract
+14/14 Test #14: analysis_contract ................   Passed    0.17 sec
+
+93% tests passed, 1 tests failed out of 14
+
+Total Test time (real) =   5.08 sec
+
+The following tests FAILED:
+	  7 - local_msc_contract (Failed)
+Errors while running CTest

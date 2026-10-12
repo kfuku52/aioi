@@ -1,0 +1,147 @@
+{
+  "design": {
+    "seed": 2026101701,
+    "development": false,
+    "x1_families": 8,
+    "MSC_sizes": [
+      8,
+      16,
+      32
+    ],
+    "MSC_populations": [
+      0.05,
+      0.5
+    ],
+    "MSC_shapes": [
+      "balanced",
+      "ladder"
+    ],
+    "joint_families_per_coalescent_rate": 3,
+    "joint_coalescent_rates": [
+      1,
+      10
+    ],
+    "sites": [
+      100,
+      500
+    ],
+    "starts": [
+      "NJ",
+      "random"
+    ],
+    "eta": [
+      0,
+      0.3
+    ],
+    "time_cap": 60,
+    "evaluation_cap": 200000,
+    "round_cap": 100,
+    "local_prior_mean": 1,
+    "local_windows": 16,
+    "threads": 1
+  },
+  "methods": [
+    "DTLX",
+    "DTLX_localMSC"
+  ],
+  "baseline_source_version": "9793b0f",
+  "criterion": "Unchanged log_sequence + log_summed_DTLX; no MSC score added; lambda=0.",
+  "selection": "Replace exploratory4 by top4 normalized quartet-profile guide; jointK/sequence4/reconciliation4 and stall rescue retained.",
+  "profile_cost": "Selection profiles charged to common cap, <=min(8192,cap/10); fixed profile cap96 per topology; all wall costs included.",
+  "truth": "Observed genealogy G; latent H/X events are separate.",
+  "unknown_branches": "Only species topology used. Effective quartet coalescent edge Exp(mean1), independent of generating lengths.",
+  "copy_selection": "X/joint: binary6..24 genes, >=4 observed species; all attempts recorded. MSC unselected draws. No realized-discordance selection.",
+  "primary": "Paired unrooted RF by suite; family means across starts/sites/eta, 10000 paired family bootstrap draws; partial outputs retained.",
+  "secondary": [
+    "end-to-end wall ratios and RSS",
+    "objective differences",
+    "root/quartet accuracy",
+    "eta MAE only in X1",
+    "positive transfer propensity under trueT0, not event detection",
+    "completion and evaluation counts"
+  ],
+  "timing": "Serial rotated method order, same host/CPU, one thread. Timeouts/missing outputs retained without imputed RF.",
+  "source_sha256": {
+    "CMakeLists.txt": "9596515ad787560bcded5fd71e9b2a199762aedc10a222caf3cf9f23a813fa79",
+    "benchmarks/generax/conditions_metrics.py": "e0ac88e8ff49637cea69646852cabac8f7907603e6823278d6dec20ce6015ef3",
+    "benchmarks/generax/dtlx_generate.py": "3658c063103adcffe27a86e35d6512df003cac3fffac8726a17287549d36d819",
+    "benchmarks/generax/local_msc_study.py": "634885de430271b7989f8c6ac9695a39e181711c584a307f967bb67f4cf1d065",
+    "benchmarks/generax/local_msc_verify.py": "0c5ecffb2f1a79da6d7175f0f0222c3829f935e62af21e07b71c85989e8166b0",
+    "benchmarks/generax/mlmsc_compat.py": "8114a9c26b35207a87a23742bcff9d1a310f2e8c3c72579a526cdc3ab8f64fbb",
+    "benchmarks/generax/msc_search_study.py": "e3c313080badf0099c33ad2e7804e2a182a9262c632225a6c7b2206c7c635c7f",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "cmake/Beagle.cmake": "d33ce4f4aabbf18f46b279ca05a3928fee8f26a4c5334b495c7f5922c2a560f9",
+    "dependencies.lock.json": "06430c3933caff395de758d0d362b6523eb2bcf7dccd5b3ed23458011b9a22bc",
+    "include/aioi/analysis.hpp": "bc126f6d64a54b29722b09babf794eaa91abc90204b54d74a32f156479ada916",
+    "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+    "include/aioi/input.hpp": "40b5f329acd391129ae4bce06cd8853258fdee98a82920f1c6ccff30f03c4052",
+    "include/aioi/likelihood.hpp": "360fb729887f03afab7c98b14b86d72631f386b16dbc3c9ffa9ab1947cf5fa84",
+    "include/aioi/local_msc.hpp": "1aa0884effeb4a1372b7664c048c0da5e6b4d320b19cf2730b2a9964b0a727e5",
+    "include/aioi/optimize.hpp": "306cf0e5fd3f6165c7a1500db70ddfaf7944bc6e6a3414146cc1845a256b835b",
+    "include/aioi/parameters.hpp": "cfa7455063c5781788316ca072f41dc2a338ff90a39a08311c73a28ef819f241",
+    "include/aioi/reconciliation.hpp": "60e31e99831e79f29fc7323150ccbce1eefd1b4f449ead8dbce8841d13c4f3b3",
+    "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+    "include/aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+    "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+    "include/aioi/search.hpp": "280aa8cd04dc78a377d73a057aba86fb20e08f1b46ca090138c70d2fdb6f6b0d",
+    "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+    "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+    "src/cli/analysis.cpp": "a8540295aa179760dabb431396e3fef7d00f5ea454d1c4730f770152fe2ca8e9",
+    "src/cli/main.cpp": "69323cc8fdd1eb02194f5c11b6ca28cc90c12ebeab8fc8dd671010ba228827c0",
+    "src/io/input.cpp": "1799932e07061dae58ef3ca397cfc268e45e467b495d8ac02a0920a7c995f403",
+    "src/io/sha256.cpp": "4ac21965cf041dc6340b83fc80d2947629d8c85ef4bd9f788178bf24321370a4",
+    "src/io/validation.cpp": "be781d8868d656471b6508bbce79fe3613d170f890238b0e1b01d6c3b40e1445",
+    "src/observation/quality.cpp": "08f8ef693732ef592dc21ceb9f2a8fdcce08fd71355225dd357871857fa8acea",
+    "src/reconciliation/undated.cpp": "0d079acb62f65142168449ed2ea3df05918a1145fb637eec8e6c2eaa7b3c781f",
+    "src/research/coalescent.cpp": "d48db4d6847a81342cc18f343a59f60dadaa5bb9f1591682266f14a782060160",
+    "src/research/local_msc.cpp": "5e66b8c661db18b3369bca16a42497a9aa9427699415c7e88d7ac3fb4f860352",
+    "src/research/locus_coalescent.cpp": "fe9ea2c8e55466f88a9301376f136a28db43427c862052375574b381c1de7490",
+    "src/search/nni.cpp": "98f572013665830d527a740056738848b279e154ae985498352de13f24b93c38",
+    "src/search/optimize.cpp": "9b24b31ddb35748e0ef0293ddc93f15b6a1fd9b3162b1f864c3fcc4b5694e835",
+    "src/search/parameters.cpp": "b0f3bd60f53a3d0d845e2fac0883e7d4d9404464e29b3493f97715fb376916bb",
+    "src/sequence/likelihood.cpp": "038b6dc32e2b2d8ca4bcd6c73eaaa4c65fa689f02c41e9cdcaa1d123e408d4f7",
+    "src/tree/newick.cpp": "9384e62ab8e1c816a66fc64a77012c3a6ddad8c25a141a6767fbbd6ff9dc4287",
+    "tests/integration/analysis_contract.cmake": "ddd02f994dbf4c51cff013d92ee61efb7cb61d8eb1ee6728ddb53646c8fa7b4c",
+    "tests/integration/cli_contract.cmake": "818930fc3f711f8271b6073ed3ffb0357ba6b858a03b7d44ed02c33d43a1ab79",
+    "tests/integration/local_msc_contract.cmake": "b352198f21d778487ef108f032f417a67dc3813cca907cd37d0b96fb601c492f",
+    "tests/integration/locus_msc_contract.cmake": "f88f8d5dad05de3ffd572347957f761bcabb1142da758d63a74a3537c3d1633e",
+    "tests/integration/msc_search_contract.cmake": "b534c133b0baa7b17fc9bf479a1feb48016eda4e4e7ceeb7a3b706331b7b5ae3",
+    "tests/integration/msc_unknown_contract.cmake": "a84155b890e1951c2361d22c84e89554708702cd1ad072295760a0d0f313c810",
+    "tests/unit/coalescent_tests.cpp": "7134e58d78d40f8f8731187d532b4597426d242a7c19c997629fb082addd782e",
+    "tests/unit/input_tests.cpp": "ea4853e9a36b73571182f2d0fd25717432ab166c47772b6c5b9bb9c370b79ea9",
+    "tests/unit/local_msc_tests.cpp": "46a0e2c42edca6bbdfb82faa6f218463eadc7409dfe5af50dd310ebed5c635de",
+    "tests/unit/locus_coalescent_tests.cpp": "8ec8c0da1ea2b016880236fdaf401010ebd6a593e51be4a03ab5edd8b816f529",
+    "tests/unit/model_tests.cpp": "396ab1806a496d9ed7bf682a278b6c891c433fba1b7ed77538111a59d3b319d2"
+  },
+  "binary_sha256": {
+    "build-coalescent/aioi": "bae427b65d244c048db659eb62ccfa2f2dbcd8d935838af2580af3858304b167",
+    "build-local-msc/aioi": "056c38549193562577d9a7d086c7e7e1df84acb39be2ea00fff19c95b9ff8507",
+    "build-coalescent/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4",
+    "build-coalescent/lib/libhmsbeagle.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4",
+    "build-coalescent/lib/libhmsbeagle-cpu.41.so": "c1f93008ebe1f2e70128152f5335f21b927551d6cb733b73a62fa5fab9e113db",
+    "build-local-msc/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4",
+    "build-local-msc/lib/libhmsbeagle.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4",
+    "build-local-msc/lib/libhmsbeagle-cpu.41.so": "6997ce4c047694d403483c363684f129fe1e2091834465f2b9e60f5d151b485b"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "msprime": "1.4.4",
+    "asymmetree": "2.3.2"
+  },
+  "MLMSC_II": {
+    "path": "/opt/benchmark/user/benchmark/import/.bench-deps/MLMSC-II",
+    "commit": "d4b364521f1a3a67d02edda68a6209912afe6c9e",
+    "license": "GPL3 external only",
+    "source_sha256": {
+      "MLMSC.py": "70eb6dd37eeddec2150cf907ff47148a8a68ef972f4587423b43f8f50f172da0",
+      "src/locus_tree.py": "ac4bb8f8eb640e7e825a362eccf4438aba7c50aba1edd68513c0f11742166c1d",
+      "src/exception.py": "bd65b21c0dfddea5bbde59240a1b0122740eab0f8f58d62514317c1d5b2ad0cb",
+      "src/species_tree.py": "4a029526497ec516c557083eebc155a18ad24aa53f58ad385b2078ce923fd2eb",
+      "src/utility.py": "2fa85f1a1d26b0ad5dad5c65705d33767091936e3e7ddef431f1bd92694a68a1",
+      "src/haplotype_tree.py": "1084d00807da99d3135aa0d3bfa7bf51055baa6aeea1af88d85c808af7cbb458",
+      "src/MLMSC_model.py": "5a6f05d174be23a5ef4dc6b37e6e495cc41629d1d26728be49e4b9c169fb1f64",
+      "src/tree_table.py": "335756a030630d8777161d4695fa4766b5e1a13be994eb7d15b3b3fd7a57b583"
+    }
+  }
+}

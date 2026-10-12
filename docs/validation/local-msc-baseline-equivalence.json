@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "new-x1-00-s8-eta0-n100-NJ",
+    "suite": "X1",
+    "scores_models_trees_and_evaluations_identical": true
+  },
+  {
+    "dataset": "new-msc-N0.05-00-etaNone-n100-NJ",
+    "suite": "MSC",
+    "scores_models_trees_and_evaluations_identical": true
+  },
+  {
+    "dataset": "new-joint-c1-00-etaNone-n100-NJ",
+    "suite": "MLMSC-II",
+    "scores_models_trees_and_evaluations_identical": true
+  }
+]

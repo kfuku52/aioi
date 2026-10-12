@@ -12,6 +12,15 @@ Raw bilinear DTL join B and channel-applied inside F must remain separate.
 Inverse coefficients use latent eligible internal-child counts. A consumed block
 must not receive X again at its inner B.
 
+The optional local-MSC guide is separate from that likelihood. It marginalizes
+an explicit exponential prior on effective quartet coalescent length, then
+normalizes the product with locally profiled JC sequence likelihoods across
+three quartet topologies. These are diagnostic/search weights, with correlated
+windows and one representative gene per species, not integrated topology or
+ILS/T/X event posteriors. Candidate acceptance always uses the original DTLX
+objective. See [local diagnostic and candidate selection](local_msc_guidance.md)
+for the initial negative comparison and scope.
+
 Sampling rho is the probability that an extant copy is included. BUSCO C=S+D is
 an uncalibrated detection proxy, not a loss penalty. Direct detection probability
 has priority; all values stay in [0,1], including exact zero and one. Species

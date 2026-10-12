@@ -1,0 +1,185 @@
+{
+  "statuses": {
+    "success": 8,
+    "partial": 56
+  },
+  "runs": 64,
+  "primary_prior_mean": 1,
+  "results": {
+    "X1": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 3,
+            "partial": 13
+          },
+          "emitted": 16,
+          "mean_RF": 0.03125,
+          "median_wall_seconds": 0.3200702920439653,
+          "mean_wall_seconds": 0.35467115107167047,
+          "mean_peak_rss_bytes": 5875712.0,
+          "eta_MAE_X1": 0.088540868252723,
+          "positive_transfer_propensity_fraction": 0.5
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "success": 3,
+            "partial": 13
+          },
+          "emitted": 16,
+          "mean_RF": 0.03125,
+          "median_wall_seconds": 0.3420694789965637,
+          "mean_wall_seconds": 0.3543209636336542,
+          "mean_peak_rss_bytes": 6130688.0,
+          "eta_MAE_X1": 0.088540868252723,
+          "positive_transfer_propensity_fraction": 0.5
+        }
+      },
+      "independent_paired_families": 2,
+      "paired_family_mean_delta_RF": 0.0,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 16,
+      "losses": 0,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 0.9943428846940436,
+      "objective_improved": 0,
+      "objective_tied": 16,
+      "objective_worse": 0
+    },
+    "MSC": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "partial": 7,
+            "success": 1
+          },
+          "emitted": 8,
+          "mean_RF": 0.05,
+          "median_wall_seconds": 0.144298437575344,
+          "mean_wall_seconds": 0.14830140651611146,
+          "mean_peak_rss_bytes": 4935680.0,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.5
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "partial": 7,
+            "success": 1
+          },
+          "emitted": 8,
+          "mean_RF": 0.05,
+          "median_wall_seconds": 0.1398292290396057,
+          "mean_wall_seconds": 0.12885635964630637,
+          "mean_peak_rss_bytes": 5128192.0,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.5
+        }
+      },
+      "independent_paired_families": 2,
+      "paired_family_mean_delta_RF": 0.0,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 8,
+      "losses": 0,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 0.9303812722462039,
+      "objective_improved": 0,
+      "objective_tied": 8,
+      "objective_worse": 0
+    },
+    "MLMSC-II": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "partial": 8
+          },
+          "emitted": 8,
+          "mean_RF": 0.1875,
+          "median_wall_seconds": 0.20268562505953014,
+          "mean_wall_seconds": 0.2094226041372167,
+          "mean_peak_rss_bytes": 5890048.0,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.375
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "partial": 8
+          },
+          "emitted": 8,
+          "mean_RF": 0.1875,
+          "median_wall_seconds": 0.17493791703600436,
+          "mean_wall_seconds": 0.20424218264815863,
+          "mean_peak_rss_bytes": 6193152.0,
+          "eta_MAE_X1": null,
+          "positive_transfer_propensity_fraction": 0.375
+        }
+      },
+      "independent_paired_families": 2,
+      "paired_family_mean_delta_RF": 0.0,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 8,
+      "losses": 0,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 1.0032778989193765,
+      "objective_improved": 1,
+      "objective_tied": 7,
+      "objective_worse": 0
+    },
+    "all": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 4,
+            "partial": 28
+          },
+          "emitted": 32,
+          "mean_RF": 0.075,
+          "median_wall_seconds": 0.1923112710355781,
+          "mean_wall_seconds": 0.26676657819916727,
+          "mean_peak_rss_bytes": 5644288.0,
+          "eta_MAE_X1": 0.088540868252723,
+          "positive_transfer_propensity_fraction": 0.46875
+        },
+        "DTLX_localMSC": {
+          "statuses": {
+            "success": 4,
+            "partial": 28
+          },
+          "emitted": 32,
+          "mean_RF": 0.075,
+          "median_wall_seconds": 0.14962833403842524,
+          "mean_wall_seconds": 0.26043511739044334,
+          "mean_peak_rss_bytes": 5895680.0,
+          "eta_MAE_X1": 0.088540868252723,
+          "positive_transfer_propensity_fraction": 0.46875
+        }
+      },
+      "independent_paired_families": 6,
+      "paired_family_mean_delta_RF": 0.0,
+      "CI95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "wins": 0,
+      "ties": 32,
+      "losses": 0,
+      "missing_pairs": [],
+      "median_paired_wall_ratio": 0.9894627351565857,
+      "objective_improved": 1,
+      "objective_tied": 31,
+      "objective_worse": 0
+    }
+  },
+  "limitations": "One-family correlated quartets, fixed Exp prior, single representative per species, JC only; same DTLX criterion, heuristic candidate selection; no superiority/1000-leaf end-to-end guarantee."
+}

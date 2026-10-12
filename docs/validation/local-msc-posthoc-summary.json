@@ -1,0 +1,119 @@
+{
+  "kind": "Post-hoc explanatory audit; no tuning, no replacement of primary estimates.",
+  "source_sha256": "c9510218fb75ff342569bba2e08e1ce5c245825e641f3928e59b7f64e673eb85",
+  "study_protocol_sha256": "0ac8b09075dfec79d9da8761bbb7cc83e4a99cffeb804ab982c288669f73d008",
+  "selection": {
+    "X1": {
+      "extra_candidates": 263,
+      "selection_rounds": 832,
+      "profile_evaluations": 66124,
+      "median_profile_fraction_of_native_runtime": 0.0031888282517934918,
+      "total_profile_seconds": 0.150064251
+    },
+    "MSC": {
+      "extra_candidates": 1942,
+      "selection_rounds": 1018,
+      "profile_evaluations": 155054,
+      "median_profile_fraction_of_native_runtime": 0.002138828494701264,
+      "total_profile_seconds": 0.272836379
+    },
+    "MLMSC-II": {
+      "extra_candidates": 226,
+      "selection_rounds": 390,
+      "profile_evaluations": 31922,
+      "median_profile_fraction_of_native_runtime": 0.005034873024141944,
+      "total_profile_seconds": 0.063918166
+    },
+    "all": {
+      "extra_candidates": 2431,
+      "selection_rounds": 2240,
+      "profile_evaluations": 253100,
+      "median_profile_fraction_of_native_runtime": 0.003486773696913687,
+      "total_profile_seconds": 0.486818796
+    }
+  },
+  "RF_regressions": [
+    {
+      "dataset": "msc-s32-N0.05-balanced-etaNone-n500-random",
+      "primary_RF": [
+        0.4827586206896552,
+        0.5172413793103449
+      ],
+      "primary_statuses": [
+        "partial",
+        "partial"
+      ],
+      "delta_objective": -18.68922664968477,
+      "profile_cost": 4560,
+      "cross_parameter_objectives": {
+        "DTLX": {
+          "DTLX": -3274.2715915055505,
+          "DTLX_localMSC": -3293.647631208918
+        },
+        "DTLX_localMSC": {
+          "DTLX": -3272.6815739168737,
+          "DTLX_localMSC": -3292.960818155235
+        }
+      },
+      "budget_ablations": {
+        "DTLX": {
+          "cap": 195440,
+          "status": "partial",
+          "RF": 0.5172413793103449,
+          "objective": -3325.857036869615,
+          "evaluations": 195440,
+          "wall_seconds": 9.762909833923914
+        },
+        "DTLX_localMSC": {
+          "cap": 204560,
+          "status": "partial",
+          "RF": 0.4827586206896552,
+          "objective": -3274.27159150555,
+          "evaluations": 204560,
+          "wall_seconds": 10.455123499967158
+        }
+      }
+    },
+    {
+      "dataset": "msc-s32-N0.05-ladder-etaNone-n500-random",
+      "primary_RF": [
+        0.9655172413793104,
+        1.0
+      ],
+      "primary_statuses": [
+        "partial",
+        "partial"
+      ],
+      "delta_objective": -24.775351495107316,
+      "profile_cost": 4560,
+      "cross_parameter_objectives": {
+        "DTLX": {
+          "DTLX": -10271.265853968485,
+          "DTLX_localMSC": -10295.720878932452
+        },
+        "DTLX_localMSC": {
+          "DTLX": -10271.737364645527,
+          "DTLX_localMSC": -10296.041205463589
+        }
+      },
+      "budget_ablations": {
+        "DTLX": {
+          "cap": 195440,
+          "status": "partial",
+          "RF": 0.9655172413793104,
+          "objective": -10291.566522372877,
+          "evaluations": 195440,
+          "wall_seconds": 13.713827374973334
+        },
+        "DTLX_localMSC": {
+          "cap": 204560,
+          "status": "partial",
+          "RF": 0.9655172413793104,
+          "objective": -10271.265853968483,
+          "evaluations": 204560,
+          "wall_seconds": 14.112944041960873
+        }
+      }
+    }
+  ]
+}

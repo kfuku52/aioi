@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "statuses": {
+    "success": 229,
+    "partial": 43
+  },
+  "dense_archived_DTLX_replays": 272,
+  "maximum_replay_error": 1.8189894035458565e-12,
+  "independent_SciPy_sequence_checks": 272,
+  "maximum_sequence_log_error": 1.4551915228366852e-11,
+  "independent_DendroPy_RF_checks": 544,
+  "independent_quartet_profile_checks": 2664,
+  "maximum_quartet_sequence_error": 3.637978807091713e-12,
+  "guide_prior_normalization_and_induced_topologies": true,
+  "MSC_absent_from_objective": true,
+  "shared_caps_and_monotone_traces": true,
+  "source_binary_library_input_hashes_verified": true
+}

@@ -15,6 +15,7 @@ add_library(aioi_core
     src/io/validation.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/undated.cpp
+    src/research/local_msc.cpp
     src/search/nni.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
@@ -34,6 +35,8 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_local_msc_diagnostic benchmarks/local_msc_diagnostic.cpp)
+    target_link_libraries(aioi_local_msc_diagnostic PRIVATE aioi_core)
     add_executable(aioi_benchmark benchmarks/first_baseline.cpp)
     target_link_libraries(aioi_benchmark PRIVATE aioi_core)
     add_executable(aioi_dtlx_profile benchmarks/dtlx_profile.cpp)
@@ -89,6 +92,12 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_local_msc_tests tests/unit/local_msc_tests.cpp)
+    target_link_libraries(aioi_local_msc_tests PRIVATE aioi_core)
+    add_test(NAME local_msc_correctness COMMAND aioi_local_msc_tests)
+    add_test(NAME local_msc_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/local_msc_contract.cmake")
     add_executable(aioi_model_tests tests/unit/model_tests.cpp)
     target_link_libraries(aioi_model_tests PRIVATE aioi_core)
     add_test(NAME model_correctness COMMAND aioi_model_tests)
@@ -130,6 +139,9 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
+    add_test(NAME local_msc_independent_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/local_msc_verify.py"
+        --executable "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/local-msc-oracle")
     if(AIOI_BUILD_BENCHMARKS)
         add_test(NAME coalescent_dense_reference COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/coalescent_verify.py"

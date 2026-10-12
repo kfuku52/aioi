@@ -1,5 +1,67 @@
 # Implementation status
 
+## Local MSC diagnostics and candidate selection (2026-10-13)
+
+The requested first stage is implemented: optional native **DNA JC DTLX** local
+diagnostics (`--local-msc diagnostic`) and candidate selection (`select`), with
+default `off`. Effective quartet coalescent lengths are unknown and integrated
+under an explicit Exp(mean1) prior; numerical input species lengths are unused.
+Sequence likelihoods are locally profiled on each of three unrooted quartets.
+Normalized guide weights are not event or topology posteriors. Multi-copy
+species use a recorded single representative; pure MSC is only a proxy there.
+
+The global M3 likelihood/X1 kernel is unchanged. The M4 heuristic replaces the
+exploratory four branch-refinement proposals with guide-ranked four, retaining
+joint/sequence/reconciliation proposals and stall rescue. All acceptance and
+final verification use the existing DTLX objective. Profiles count inside the
+shared cap; no accuracy-preserving shortcut or MSC objective is claimed.
+Main changes: `include/aioi/local_msc.hpp`, `src/research/local_msc.cpp`,
+`src/search/nni.cpp`, and the CLI, plus native/oracle tests and study scripts.
+
+Release/reference CTest passes **21/21**; ASan/UBSan native CTest **14/14**.
+Independent exponential quadrature and 27 JC profile checks pass (max5.12e-13).
+Off-mode scores, trees, model parameters and evaluation counts exactly match
+archived DTLX on X1/MSC/MLMSC-II examples. Diagnostic mode preserves its search
+result and objective. Unsupported combinations explicitly return3; small shared
+caps preserve partial outputs. A cleared environment with unavailable PATH
+runs native diagnostics; links contain only native BEAGLE/C++/system libraries.
+Reference-off configure does not find Python. This tests current native
+build/runtime independence, not a new full install/container/T-B01–08 audit.
+
+Frozen source/binary/library records precede fresh seed2026101701 generation.
+**26 independent families, 136 paired inputs, 272 runs** produce 229 success and
+43 evaluation-capped partials, no failures/timeouts/missing trees. Main analysis
+retains partials. Mean normalized unrooted RF, DTLX -> local selection:
+X1 .042708 -> .042708; MSC .206001 -> .207438; MLMSC-II .175397 -> .175397.
+Across inputs: **0 improvements / 134 ties / 2 losses**. The MSC paired family
+delta .001437 has a 95% bootstrap interval [0,.003592]. Paired wall ratio median
+1.006 overall (MSC1.018); **no accuracy or speed advantage is established**.
+X1 eta MAE is unchanged at .223304. Guide selection is active: 2,431 additional
+proposals over 2,240 rounds. It remains opt-in; diagnostic values do not calibrate
+eta or separate biological ILS and transfer.
+
+All272 returned scores pass fresh dense archived-DTLX replay (max1.82e-12),
+272 independent SciPy sequence checks (1.46e-11), 544 DendroPy RF checks, and
+2,664 local JC profile checks (3.64e-12). Priors, guide normalization, shared
+caps, monotone traces, and frozen source/binary/input hashes pass. Post-hoc
+audits retain the primary comparison: both32-leaf RF losses are capped; granting
+the 4,560 profile evaluations in addition restores baseline RF and objective in
+those two cases. It does not establish a selection benefit at equal cost.
+
+M6 diagnostic-only scaling at32/128/1000 leaves and100/500 sites completes18
+runs. At1000 leaves,16 windows/500 sites take median .0721s, maximum RSS13.5MB;
+288 additional independent local profiles pass. Global1000-leaf DTLX inference,
+all-window scaling, population inference, multiple-copy coalescent likelihood,
+HKY/GTR/ASRV guidance and calibrated eta estimation remain unverified/unimplemented.
+M5 and other previously unsupported production commands remain unmet.
+
+Builds use new `build-local-msc`/`build-local-msc-sanitize` prefixes. Original
+bundle21/21, ZIP22/22 and prior frozen studies/binaries remain preserved;
+Python and external GPL MLMSC-II are isolated development tools. No Python,
+Rust, nwkit or GPL code is added to native runtime; no remote creation or push.
+See [scope, commands, comparison and reproduction](local_msc_guidance.md),
+`validation/local-msc-*.log` and corresponding versioned JSON summaries.
+
 ## Unknown branches and joint coalescent research extension (2026-10-12)
 
 The authorized sequence of research stages is implemented and validated:

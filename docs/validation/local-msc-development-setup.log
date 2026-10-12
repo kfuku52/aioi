@@ -1,0 +1,14 @@
+fatal: cannot change to '/opt/benchmark/user/repos/aioi/.bench-deps/MLMSC-II': No such file or directory
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/local_msc_study.py", line 190, in <module>
+    if o.phase=='setup':setup(base,o.development)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/local_msc_study.py", line 60, in setup
+    MLMSC_II=dict(commit=subprocess.check_output(['git','-C',str(external),'rev-parse','HEAD'],text=True).strip(),license='GPL3 external only',source_sha256={str(p.relative_to(external)):sha(p) for p in external.rglob('*.py')}))
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/python/lib/python3.12/subprocess.py", line 466, in check_output
+    return run(*popenargs, stdout=PIPE, timeout=timeout, check=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/opt/benchmark/user/repos/aioi/.bench-deps/MLMSC-II', 'rev-parse', 'HEAD']' returned non-zero exit status 128.

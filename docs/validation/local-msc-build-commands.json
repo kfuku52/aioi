@@ -1,0 +1,94 @@
+{
+  "cmake": "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+  "python_reference_only": "/opt/benchmark/python/bin/python3",
+  "development_environment": {
+    "PYTHONPATH": "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python:/opt/benchmark/user/repos/aioi/.bench-deps/python",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "configure_commands": [
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-local-msc",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+      "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+    ],
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-local-msc-sanitize",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+      "-DAIOI_ENABLE_SANITIZERS=ON"
+    ]
+  ],
+  "build_commands": [
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "build-local-msc",
+      "--parallel",
+      "4"
+    ],
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "build-local-msc-sanitize",
+      "--parallel",
+      "4"
+    ]
+  ],
+  "test_commands": [
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "build-local-msc",
+      "--output-on-failure"
+    ],
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "build-local-msc-sanitize",
+      "--output-on-failure"
+    ]
+  ],
+  "test_results": {
+    "Release_reference": {
+      "passed": 21,
+      "failed": 0,
+      "log": "local-msc-reference-ctest.log"
+    },
+    "ASAN_UBSAN_native": {
+      "passed": 14,
+      "failed": 0,
+      "log": "local-msc-sanitize-ctest.log"
+    }
+  },
+  "cache_sha256": {
+    "build-local-msc": "d160596e1cf89f4572820ee60dcf08b73c53db4c4201c9565f4cbe20bc862194",
+    "build-local-msc-sanitize": "b0ac3e5abf6bede96d4933b22ab8cfe5b09635689381a206830b7deb6d98ed59"
+  },
+  "native_runtime_environment": {
+    "command_prefix": [
+      "/usr/bin/env",
+      "-i",
+      "PATH=/unavailable",
+      "/opt/benchmark/user/repos/aioi/build-local-msc/aioi",
+      "evaluate"
+    ],
+    "mode": "--local-msc diagnostic",
+    "exit_code": 0,
+    "output": "local-msc-native-environment.json",
+    "linkage": "local-msc-native-linkage.log"
+  },
+  "scope": "No new install/container/full distribution audit; old frozen binaries were not rebuilt."
+}

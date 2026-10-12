@@ -1,0 +1,245 @@
+{
+  "scope": "Only local diagnostic creation/output; no global likelihood or gene-tree search.",
+  "runs": 18,
+  "rows": [
+    {
+      "species": 32,
+      "sites": 100,
+      "repeat": 0,
+      "wall_seconds": 0.3158755420008674,
+      "peak_rss_bytes": 3915776,
+      "profile_evaluations": 4560,
+      "potential_windows": 29,
+      "windows": 16
+    },
+    {
+      "species": 32,
+      "sites": 100,
+      "repeat": 1,
+      "wall_seconds": 0.017419334035366774,
+      "peak_rss_bytes": 3932160,
+      "profile_evaluations": 4560,
+      "potential_windows": 29,
+      "windows": 16
+    },
+    {
+      "species": 32,
+      "sites": 100,
+      "repeat": 2,
+      "wall_seconds": 0.01549991697538644,
+      "peak_rss_bytes": 3948544,
+      "profile_evaluations": 4560,
+      "potential_windows": 29,
+      "windows": 16
+    },
+    {
+      "species": 32,
+      "sites": 500,
+      "repeat": 0,
+      "wall_seconds": 0.02555841696448624,
+      "peak_rss_bytes": 4374528,
+      "profile_evaluations": 4560,
+      "potential_windows": 29,
+      "windows": 16
+    },
+    {
+      "species": 32,
+      "sites": 500,
+      "repeat": 1,
+      "wall_seconds": 0.026143958093598485,
+      "peak_rss_bytes": 4407296,
+      "profile_evaluations": 4560,
+      "potential_windows": 29,
+      "windows": 16
+    },
+    {
+      "species": 32,
+      "sites": 500,
+      "repeat": 2,
+      "wall_seconds": 0.026132124941796064,
+      "peak_rss_bytes": 4390912,
+      "profile_evaluations": 4560,
+      "potential_windows": 29,
+      "windows": 16
+    },
+    {
+      "species": 128,
+      "sites": 100,
+      "repeat": 0,
+      "wall_seconds": 0.016872292035259306,
+      "peak_rss_bytes": 4259840,
+      "profile_evaluations": 4560,
+      "potential_windows": 125,
+      "windows": 16
+    },
+    {
+      "species": 128,
+      "sites": 100,
+      "repeat": 1,
+      "wall_seconds": 0.017318916972726583,
+      "peak_rss_bytes": 4259840,
+      "profile_evaluations": 4560,
+      "potential_windows": 125,
+      "windows": 16
+    },
+    {
+      "species": 128,
+      "sites": 100,
+      "repeat": 2,
+      "wall_seconds": 0.01609004195779562,
+      "peak_rss_bytes": 4276224,
+      "profile_evaluations": 4560,
+      "potential_windows": 125,
+      "windows": 16
+    },
+    {
+      "species": 128,
+      "sites": 500,
+      "repeat": 0,
+      "wall_seconds": 0.030173165956512094,
+      "peak_rss_bytes": 5111808,
+      "profile_evaluations": 4560,
+      "potential_windows": 125,
+      "windows": 16
+    },
+    {
+      "species": 128,
+      "sites": 500,
+      "repeat": 1,
+      "wall_seconds": 0.029502541990950704,
+      "peak_rss_bytes": 5013504,
+      "profile_evaluations": 4560,
+      "potential_windows": 125,
+      "windows": 16
+    },
+    {
+      "species": 128,
+      "sites": 500,
+      "repeat": 2,
+      "wall_seconds": 0.03132124990224838,
+      "peak_rss_bytes": 5226496,
+      "profile_evaluations": 4560,
+      "potential_windows": 125,
+      "windows": 16
+    },
+    {
+      "species": 1000,
+      "sites": 100,
+      "repeat": 0,
+      "wall_seconds": 0.040292957914061844,
+      "peak_rss_bytes": 7684096,
+      "profile_evaluations": 4561,
+      "potential_windows": 997,
+      "windows": 16
+    },
+    {
+      "species": 1000,
+      "sites": 100,
+      "repeat": 1,
+      "wall_seconds": 0.03972675011027604,
+      "peak_rss_bytes": 7602176,
+      "profile_evaluations": 4561,
+      "potential_windows": 997,
+      "windows": 16
+    },
+    {
+      "species": 1000,
+      "sites": 100,
+      "repeat": 2,
+      "wall_seconds": 0.0386517500737682,
+      "peak_rss_bytes": 7864320,
+      "profile_evaluations": 4561,
+      "potential_windows": 997,
+      "windows": 16
+    },
+    {
+      "species": 1000,
+      "sites": 500,
+      "repeat": 0,
+      "wall_seconds": 0.07145795796532184,
+      "peak_rss_bytes": 12992512,
+      "profile_evaluations": 4560,
+      "potential_windows": 997,
+      "windows": 16
+    },
+    {
+      "species": 1000,
+      "sites": 500,
+      "repeat": 1,
+      "wall_seconds": 0.07212954107671976,
+      "peak_rss_bytes": 13500416,
+      "profile_evaluations": 4560,
+      "potential_windows": 997,
+      "windows": 16
+    },
+    {
+      "species": 1000,
+      "sites": 500,
+      "repeat": 2,
+      "wall_seconds": 0.07248533400706947,
+      "peak_rss_bytes": 12910592,
+      "profile_evaluations": 4560,
+      "potential_windows": 997,
+      "windows": 16
+    }
+  ],
+  "summary": [
+    {
+      "species": 32,
+      "sites": 100,
+      "median_wall_seconds": 0.017419334035366774,
+      "maximum_rss_bytes": 3948544,
+      "profile_evaluations": 4560,
+      "windows": 16,
+      "potential_windows": 29
+    },
+    {
+      "species": 32,
+      "sites": 500,
+      "median_wall_seconds": 0.026132124941796064,
+      "maximum_rss_bytes": 4407296,
+      "profile_evaluations": 4560,
+      "windows": 16,
+      "potential_windows": 29
+    },
+    {
+      "species": 128,
+      "sites": 100,
+      "median_wall_seconds": 0.016872292035259306,
+      "maximum_rss_bytes": 4276224,
+      "profile_evaluations": 4560,
+      "windows": 16,
+      "potential_windows": 125
+    },
+    {
+      "species": 128,
+      "sites": 500,
+      "median_wall_seconds": 0.030173165956512094,
+      "maximum_rss_bytes": 5226496,
+      "profile_evaluations": 4560,
+      "windows": 16,
+      "potential_windows": 125
+    },
+    {
+      "species": 1000,
+      "sites": 100,
+      "median_wall_seconds": 0.03972675011027604,
+      "maximum_rss_bytes": 7864320,
+      "profile_evaluations": 4561,
+      "windows": 16,
+      "potential_windows": 997
+    },
+    {
+      "species": 1000,
+      "sites": 500,
+      "median_wall_seconds": 0.07212954107671976,
+      "maximum_rss_bytes": 13500416,
+      "profile_evaluations": 4560,
+      "windows": 16,
+      "potential_windows": 997
+    }
+  ],
+  "independent_quartet_profile_checks": 288,
+  "maximum_sequence_log_error": 3.637978807091713e-12,
+  "source_binary_library_hashes_verified": true
+}

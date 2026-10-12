@@ -61,6 +61,15 @@ guarantee better tree accuracy. `--root-support conditional` reports root weight
 at fitted parameters; they are not bootstrap support or integrated posteriors.
 Use `--root-support off` to avoid that diagnostic cost.
 
+Optional `--local-msc diagnostic|select` adds local quartet MSC diagnostics or
+candidate selection for **DNA JC DTLX**; default `off` preserves the baseline.
+Unknown coalescent lengths use an explicit exponential prior, controlled by
+`--local-msc-mean` (default 1) and `--local-msc-windows` (default 16).
+The global DTLX objective and eta semantics stay unchanged. On 136 fresh paired
+inputs, selection yields 0 RF improvements, 134 ties and 2 capped-search losses;
+no accuracy or speed gain is established. See
+[implementation, limitations and comparison](docs/local_msc_guidance.md).
+
 Analysis JSON meets the minimum run schema, but its **file contract is
 baseline-partial**: gene tree, run/diagnostics, quality and search trace only.
 Latent tree/reconciliation are unavailable; no completed marker is emitted.

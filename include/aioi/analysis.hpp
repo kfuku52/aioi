@@ -12,6 +12,9 @@ struct AnalysisOptions {
     bool root_eta_profile=true;
     bool root_support=true;
     double x_penalty=0;
+    std::string local_msc="off";
+    double local_msc_mean=1;
+    std::size_t local_msc_windows=16;
     std::vector<std::string> arguments;
 };
 int run_analysis(const AnalysisOptions&,bool infer);

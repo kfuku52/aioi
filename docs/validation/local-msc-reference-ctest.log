@@ -1,0 +1,48 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-local-msc
+Test project /opt/benchmark/user/repos/aioi/build-local-msc
+      Start  1: coalescent_correctness
+ 1/21 Test  #1: coalescent_correctness ............   Passed    0.11 sec
+      Start  2: locus_coalescent_correctness
+ 2/21 Test  #2: locus_coalescent_correctness ......   Passed    0.04 sec
+      Start  3: msc_search_contract
+ 3/21 Test  #3: msc_search_contract ...............   Passed    0.11 sec
+      Start  4: locus_msc_contract
+ 4/21 Test  #4: locus_msc_contract ................   Passed    0.19 sec
+      Start  5: msc_unknown_contract
+ 5/21 Test  #5: msc_unknown_contract ..............   Passed    0.11 sec
+      Start  6: local_msc_correctness
+ 6/21 Test  #6: local_msc_correctness .............   Passed    0.04 sec
+      Start  7: local_msc_contract
+ 7/21 Test  #7: local_msc_contract ................   Passed    0.10 sec
+      Start  8: model_correctness
+ 8/21 Test  #8: model_correctness .................   Passed    2.20 sec
+      Start  9: input_contract
+ 9/21 Test  #9: input_contract ....................   Passed    0.05 sec
+      Start 10: validate_dna
+10/21 Test #10: validate_dna ......................   Passed    0.00 sec
+      Start 11: validate_aa
+11/21 Test #11: validate_aa .......................   Passed    0.00 sec
+      Start 12: validate_codon
+12/21 Test #12: validate_codon ....................   Passed    0.00 sec
+      Start 13: cli_contract
+13/21 Test #13: cli_contract ......................   Passed    0.03 sec
+      Start 14: analysis_contract
+14/21 Test #14: analysis_contract .................   Passed    0.15 sec
+      Start 15: x1_exact_reference
+15/21 Test #15: x1_exact_reference ................   Passed    1.99 sec
+      Start 16: local_msc_independent_reference
+16/21 Test #16: local_msc_independent_reference ...   Passed    2.62 sec
+      Start 17: coalescent_dense_reference
+17/21 Test #17: coalescent_dense_reference ........   Passed    0.38 sec
+      Start 18: DLMSC_lattice_reference
+18/21 Test #18: DLMSC_lattice_reference ...........   Passed    0.10 sec
+      Start 19: DLMSC_continuous_reference
+19/21 Test #19: DLMSC_continuous_reference ........   Passed    0.11 sec
+      Start 20: DTLMSC_lattice_reference
+20/21 Test #20: DTLMSC_lattice_reference ..........   Passed    0.14 sec
+      Start 21: DTLMSC_continuous_reference
+21/21 Test #21: DTLMSC_continuous_reference .......   Passed    0.13 sec
+
+100% tests passed, 0 tests failed out of 21
+
+Total Test time (real) =   8.61 sec

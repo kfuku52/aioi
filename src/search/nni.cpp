@@ -1,4 +1,5 @@
 #include "aioi/search.hpp"
+#include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
 #include "aioi/optimize.hpp"
 #include <algorithm>
@@ -264,7 +265,17 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const auto count=criterion==0?options.candidate_refinements:std::min<std::size_t>(4,options.candidate_refinements);
                 for(std::size_t i=0;i<std::min(count,indices.size());++i) add(indices[i]);
             }
-            if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
+            if(options.candidate_refinements&&model.local_msc&&!ranked.empty()) {
+                std::vector<double> guide;guide.reserve(ranked.size());
+                for(const auto& c:ranked) guide.push_back(model.local_msc->rank(c.tree));
+                std::iota(indices.begin(),indices.end(),0);
+                std::stable_sort(indices.begin(),indices.end(),[&](auto a,auto b) {
+                    if(guide[a]!=guide[b]) return guide[a]>guide[b];
+                    return ranked[a].score.objective>ranked[b].score.objective;
+                });
+                ++result.local_msc_selection_rounds;
+                for(std::size_t i=0;i<std::min<std::size_t>(4,indices.size());++i) {const auto before=selected.size();add(indices[i]);result.local_msc_selected+=selected.size()>before;}
+            }else if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
             for(auto i:selected) {
                 auto& candidate=ranked[i];
                 if(model.reconciliation&&options.root_search!="fixed") {

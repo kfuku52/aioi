@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "original_bundle_files": 21,
+  "original_zip_entries": 22,
+  "original_zip_sha256": "f4903f2e94f05966dc0dc809a974a9290d10ffe7347541ffc9686d85d01581da",
+  "archived_studies": [
+    {
+      "study": "msc-comparison-expanded",
+      "frozen_source_version": "2a0f4e0",
+      "sources": 32,
+      "binaries": 6,
+      "files": 51370
+    },
+    {
+      "study": "msc-unknown-branches",
+      "frozen_source_version": "2ebec1f",
+      "sources": 8,
+      "binaries": 4,
+      "files": 530
+    },
+    {
+      "study": "locus-joint-verified",
+      "frozen_source_version": "9793b0f",
+      "sources": 35,
+      "binaries": 4,
+      "files": 154
+    }
+  ],
+  "current_study": {
+    "sources": 50,
+    "binaries_and_libraries": 8,
+    "input_files": 434,
+    "result_files": 3430
+  },
+  "additional_studies": [
+    {
+      "study": "local-msc-diagnostic-scaling",
+      "files": 74
+    },
+    {
+      "study": "local-msc-posthoc",
+      "files": 53
+    }
+  ],
+  "verification_and_reporting_source_sha256": {
+    "benchmarks/generax/local_msc_results_verify.py": "18206a524085df1e10640b3dce0755ce2f65561a8af61a124c6f6ebe79def4d5",
+    "benchmarks/generax/local_msc_posthoc.py": "c9510218fb75ff342569bba2e08e1ce5c245825e641f3928e59b7f64e673eb85",
+    "benchmarks/generax/local_msc_scaling.py": "e3a9a9066a5fe1c03c99033e5960251553cbc735a77a9e9cc9bcf5a032d679c1",
+    "benchmarks/generax/local_msc_figures.py": "0026681d47955df39e63675871dcc15d3d676f224de870c8c8d5e93db3521e3f",
+    "benchmarks/generax/local_msc_preservation.py": "e29953ac59129a84d1a3edb26bd1fe9258ee2f90ab15f671b0de2cf01450733f",
+    "benchmarks/generax/conditions_verify.py": "de02db292cc9b624c026d12dc76ac7af3d383660de2e0e533b6e690a495ed653",
+    "benchmarks/generax/locus_joint_study.py": "42e8a20eb3ef709e140bebd3fbdf9392ba6911f416d244f3d55a61dfeeb895c6"
+  },
+  "schema_sha256": "59242b5713c622fac96e2313b019bc097dfc065609d10e0fada8ebc2b810782e",
+  "git_remotes": [],
+  "note": "Old protocols verified against their archived Git versions; no old results, original bundle, or baseline binaries overwritten."
+}

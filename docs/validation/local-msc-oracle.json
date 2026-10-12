@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "independent_profile_checks": 27,
+  "maximum_JC_log_error": 5.115907697472721e-13,
+  "exponential_prior_quadrature_verified": true,
+  "unknown_input_lengths_invariant": true,
+  "DTLX_objective_unchanged": true
+}

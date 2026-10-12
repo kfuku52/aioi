@@ -4,6 +4,7 @@
 #include <functional>
 
 namespace aioi {
+class LocalMscGuide;
 struct JointScore {
     double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
     double parameter_prior=0;
@@ -20,6 +21,7 @@ struct SearchResult {
     std::size_t rescue_candidates=0;
     std::size_t root_moves=0,spr_moves=0,root_candidates=0,topology_candidates=0;
     std::size_t root_eta_evaluations=0;
+    std::size_t local_msc_selected=0,local_msc_selection_rounds=0;
     std::vector<std::string> trace;
 };
 struct SearchModel {
@@ -30,6 +32,7 @@ struct SearchModel {
     std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_sequence_parameters={};
     double eta_penalty=0;
     bool profile_root_eta=false;
+    const LocalMscGuide* local_msc=nullptr;
 };
 JointScore score_tree(const Tree&,SequenceLikelihood&,const UndatedDtl*,double eta,double eta_penalty=0);
 struct RootEtaProfile {JointScore score;double eta=0;bool complete=true;std::size_t evaluations=0;};
