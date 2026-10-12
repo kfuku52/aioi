@@ -1,4 +1,4 @@
-# Experimental coalescent integration — version 1
+# Experimental coalescent integration — version 2
 
 This is an explicitly authorized research extension beyond AIOI_SPEC.md v0.3.0.
 The original specification and bundle remain unchanged. These models are native
@@ -12,6 +12,8 @@ For each internal edge, specify an exponential length prior with mean 0.1, 1 or
 1..16) transformed through the exponential quantile define a **finite equal-mass
 joint prior**. This finite prior is exactly normalized; it is an approximation to
 continuous independent exponential priors, not an inferred demographic model.
+Dimensions follow canonical species postorder, ordering children by their
+smallest descendant label; equivalent Newick child order gives the same prior.
 Average rooted topology probabilities over that prior and sum over gene roots.
 One sample per species makes terminal coalescent lengths irrelevant.
 
@@ -21,7 +23,7 @@ Search retains the existing JC branch fitting and SPR shortlist. No true
 species lengths or true genealogies enter the unknown-branch score. Prior means
 are separate sensitivity conditions; never choose a mean using evaluation truth.
 
-## Stages 2 and 3: finite locus-history DL/DTL plus founder-conditioned MSC
+## Stages 2 and 3: locus-history DL/DTL plus founder-conditioned MSC
 
 Start with one ancestral locus at the species crown. Above it is an infinite
 ancestral coalescent population without D/T/L. A fixed, dated, rooted species
@@ -29,6 +31,11 @@ tree supplies contemporary recipient populations and speciation times. Successfu
 duplication or nonreplacement transfer creates a daughter locus with one founder;
 the donor/mother locus remains. Loss terminates a locus lineage. Each surviving
 present species/locus contributes one sampled gene. Complete detection initially.
+The single population-size scale defines each coalescent edge as elapsed time
+divided by that scale. Species times, population size and D/T/L rates are fixed
+inputs. A nonzero Newick root stem is explicitly unsupported.
+
+### Exact finite reference
 
 Enumerate histories on a stated finite time lattice, with at most one competing
 locus event per step. No-event mass is exp(-total_hazard * step); event choice
@@ -38,6 +45,29 @@ locus into both child populations. An explicit finite event limit stops further
 D/T/L after that count; this is a defined **event-stopped model**, not an exact
 unbounded continuous-time birth/death/transfer likelihood. Finer lattices and
 larger event limits require separate convergence checks.
+
+### Continuous-time Monte Carlo backend
+
+An independent native backend samples the unbounded continuous-time locus
+process with exact exponential waiting times and exact speciation boundaries.
+Per-copy D/T/L hazards compete; transfer chooses uniformly among all other
+contemporary species populations, including populations with no surviving loci.
+There is no event-count truncation. Each complete sampled history has weight 1/N.
+Conditional coalescent probabilities and anonymous-label assignments are
+integrated exactly within that history, giving a Rao–Blackwell Monte Carlo
+likelihood approximation. All candidate genealogies share those same histories.
+
+For at-least-one ascertainment the estimate is a ratio of sample means. Report
+its delta-method standard error and the number of matching histories. These are
+Monte Carlo errors at fixed parameters, not demographic/topology uncertainty.
+An empty numerator estimate fails with exit 5 rather than asserting a true zero
+likelihood. Any history exceeding resource limits aborts the entire calculation;
+there is no sample censoring, rejection of large histories or selective
+renormalization. Default maximum resources are 200,000 retained histories,
+8,192 nodes or 1,024 active copies in any draw, and one million label assignments
+per score. These limits are computational failures, not parts of the model.
+
+### Shared coalescent and labelling rule
 
 For each dated locus history, construct its population tree. Daughter edges are
 marked to require no more than one ancestral sampled lineage at their birth.
@@ -55,11 +85,17 @@ at-least-one ascertainment divides by nonextinction probability. DL is the T=0
 restriction of the same model; D=T=L=0 recovers ordinary MSC. It is not a product
 of a DTL score and an unrelated MSC score.
 
-Initial limits: 2..3 species, <=4 sampled genes, <=2 locus events and finite
-histories. Unsupported scales/configurations return exit 3. A resource limit
+The finite backend supports 2..3 species, <=4 sampled genes, 1..32 steps/epoch
+and <=2 locus events. The continuous backend supports 2..8 species, <=8 genes
+for scoring, and 128..200,000 histories. Inference enumerates all rooted
+topologies for <=4 genes; JC branches are fitted locally on [0,10], for at most
+30 coordinate passes. All roots are maximized, not summed. Unsupported
+scales/configurations return exit 3. A resource limit
 must fail explicitly; never silently drop histories or renormalize a selected
 subset. Likelihood scoring/search and simulation must expose lattice/event
-limits and fixed demography. Generic DTL+MSC, parameter identifiability,
+limits and fixed demography. Research output is a separate partial JSON record,
+not the production run schema or checkpoint/resume contract. Generic DTL+MSC,
+parameter identifiability,
 unknown demographic estimation, time-integrated sequence likelihoods and
 large-scale product integration remain separate unmet requirements.
 

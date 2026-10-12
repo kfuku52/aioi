@@ -1,0 +1,38 @@
+-- Configuring done (0.2s)
+-- Generating done (0.1s)
+-- Build files have been written to: /opt/benchmark/user/repos/aioi/build-coalescent
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  6%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  8%] Built target aioi_beagle
+[ 10%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 12%] Built target aioi_beagle_cpu
+[ 37%] Built target aioi_core
+[ 47%] Linking CXX executable aioi_dtlx_profile
+[ 47%] Linking CXX executable aioi_benchmark
+[ 47%] Built target aioi_msc_model
+[ 47%] Linking CXX executable aioi
+[ 54%] Built target aioi_benchmark
+[ 54%] Built target aioi_dtlx_profile
+[ 54%] Linking CXX executable aioi_msc_reference
+[ 56%] Built target aioi
+[ 58%] Built target aioi_msc_reference
+[ 62%] Built target aioi_coalescent_model
+[ 66%] Linking CXX executable aioi_msc_search
+[ 66%] Linking CXX executable aioi_model_tests
+[ 68%] Linking CXX executable aioi_input_tests
+[ 70%] Linking CXX executable aioi_coalescent_reference
+[ 72%] Built target aioi_msc_search
+[ 75%] Built target aioi_model_tests
+[ 77%] Built target aioi_input_tests
+[ 79%] Built target aioi_coalescent_reference
+[ 85%] Building CXX object CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o
+[ 85%] Built target aioi_locus_coalescent_model
+[ 87%] Linking CXX executable aioi_coalescent_tests
+[ 91%] Linking CXX executable aioi_locus_coalescent_tests
+[ 91%] Linking CXX executable aioi_locus_msc
+[ 93%] Built target aioi_coalescent_tests
+[ 97%] Built target aioi_locus_coalescent_tests
+[ 97%] Built target aioi_locus_msc
+[100%] Linking CXX executable aioi_msc_unknown_search
+[100%] Built target aioi_msc_unknown_search

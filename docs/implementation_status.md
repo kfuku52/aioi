@@ -1,5 +1,69 @@
 # Implementation status
 
+## Unknown branches and joint coalescent research extension (2026-10-12)
+
+The authorized sequence of research stages is implemented and validated:
+unknown-coalescent-edge MSC, then DL+MSC, then DTL+MSC. These are separate,
+development-only C++20 targets, not a completed production milestone or a
+replacement of the original DTLX specification. Original bundle/ZIP preserved.
+
+Unknown-edge MSC discards input lengths and integrates a normalized finite
+16-point branch prior, with prespecified exponential means .1/1/10. A fresh
+48-genealogy/192-input cohort completes **960/960 runs**. At eight species/100
+sites, mean1 reduces RF .3000 -> .2333, but its paired pooled interval includes
+zero; mean.1 gives .2417 with an interval below zero in that condition. At 500
+sites the unknown-prior differences all include zero. Effects depend on prior;
+no demographic inference or general superiority is established. Independent
+dense prior calculations pass108 rooted scores (maximum log error2.31e-13).
+True-length removal invariance passes. Canonical child ordering adds Newick
+serialization invariance without changing any of the 48 archived prior vectors.
+
+`aioi_coalescent_model` evaluates rooted genealogies in population trees,
+including multiple/empty samples and joint nested founder conditioning.
+`aioi_locus_coalescent_model` couples it to founded-locus D/L/T histories. DL is
+the exact T=0 restriction; D=T=L=0 recovers MSC. Complete detection, fixed dated
+species times, fixed population-size scale and fixed locus rates are explicit.
+No copy-number hemiplasy or gene-time/sequence integration is claimed.
+
+An exact finite event-stopped lattice provides a reference. The continuous
+backend samples exponential histories without an event-count cap, integrates
+gene topologies/labels per history, and reports Monte Carlo error. Resource
+overflow aborts the whole calculation; no history/sample is censored. An
+unrepresented numerator fails exit5 rather than asserting true zero likelihood.
+Continuous scoring permits 2..8 species/<=8 genes, subject to resource limits;
+inference enumerates all rooted topologies for <=4 genes and fits JC branches
+locally. Unsupported configurations return3. Nonzero root stems are unsupported.
+Research output records fixed parameters, input hashes, count mass and event
+expectations, with existing-output protection. It is not the production run
+schema or checkpoint/resume contract. Main `aioi` dated inference remains
+unsupported; M5 and general large-scale product integration are still unmet.
+
+Independent dense founder checks pass51 gene topologies (maximum probability
+error4.44e-16). Finite DL and DTL each normalize56 gene topologies to independent
+count Markov calculations (errors2.78e-17/6.94e-17); T=0, no-event MSC, transfer
+recipient/repopulation, labels and extinction/lattice convergence pass.
+Continuous analytic birth/death tests include32,768 draws. A separately written
+simulator verifies **80,000 histories** across DL/DTL × two/three species;
+maximum combined count/topology deviations are3.36/1.43 standard errors.
+Twelve generated inference inputs pass independent sequence/reconciliation
+replays (sequence error2.27e-13); four-gene examples enumerate all15 rooted
+topologies. These are model/CLI validations, not superiority studies.
+
+Release/reference CTest passes **18/18**, final ASan/UBSan native CTest **12/12**.
+Native builds/reference-off configure do not search for Python. New DTL+MSC
+scoring runs with cleared environment/unavailable PATH and native-only links.
+Python NumPy/SciPy/msprime remain optional development oracles/study tools,
+behind `AIOI_ENABLE_REFERENCE_TESTS` for CTest. No Python/Rust/nwkit native
+dependency, external GPL/AGPL code integration, remote creation or push.
+
+Archived source/binary/input/result records are verified against their frozen
+Git versions, with 51,370 expanded-study and530 unknown-study hash entries.
+Original bundle21/21 and ZIP22/22 byte checks pass. Current joint-validation
+full source/binary/library/input hashes pass. Unknown-demography joint DL/DTL,
+rate estimation, incomplete detection, larger searches and fair DTLX accuracy
+comparison remain pending. See [results and reproduction](coalescent_integration_evaluation.md),
+[model](coalescent_integration_spec.md), and `validation/locus-msc-*.log`.
+
 ## Expanded comparison completed (2026-10-12)
 
 The next research task is complete: a prespecified fresh cohort increases each
@@ -31,8 +95,9 @@ model preference. Positive fitted transfer propensities remain common under
 true T=0 and are not called transfer-event detection.
 
 [Full results, figures, evidence and limits](msc_expanded_comparison.md).
-Next: refit parameters/roots on alternative candidates, and test dependence on
-known coalescent lengths before considering DL+MSC or product integration.
+At this checkpoint, alternative-candidate parameter profiles and dependence on
+known coalescent lengths were open. The newer section above records the
+unknown-edge study and initial joint coalescent research implementation.
 
 ## Resumed work at the repository root (2026-10-12)
 

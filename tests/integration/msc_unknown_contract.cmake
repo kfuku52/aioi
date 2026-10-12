@@ -1,0 +1,38 @@
+set(work "${CMAKE_CURRENT_BINARY_DIR}/msc-unknown-contract")
+file(REMOVE_RECURSE "${work}")
+file(MAKE_DIRECTORY "${work}")
+file(WRITE "${work}/species.nwk" "((A:.1,B:.1):.4,(C:.1,D:.1):.4);\n")
+file(WRITE "${work}/reordered.nwk" "((D:8,C:2):7,(B:4,A:1):9);\n")
+file(WRITE "${work}/mapping.tsv" "gene\tspecies\na\tA\nb\tB\nc\tC\nd\tD\n")
+file(WRITE "${work}/alignment.fasta" ">a\nAAAACCCC\n>b\nAAACCCCC\n>c\nGGGGTTTT\n>d\nGGGGTTTC\n")
+file(WRITE "${work}/gene.nwk" "((a:.1,b:.1):.1,(c:.1,d:.1):.1);\n")
+foreach(species IN ITEMS species reordered)
+    execute_process(COMMAND "${AIOI_UNKNOWN_EXECUTABLE}" infer "${work}/${species}.nwk"
+        "${work}/mapping.tsv" "${work}/alignment.fasta" "${work}/gene.nwk"
+        topology-prior 1 "${work}/${species}" RESULT_VARIABLE code ERROR_VARIABLE error)
+    if(NOT code EQUAL 0)
+        message(FATAL_ERROR "Unknown-branch inference failed (${code}): ${error}")
+    endif()
+    file(READ "${work}/${species}.run.json" record)
+    string(JSON uses_lengths GET "${record}" input_species_lengths_used)
+    string(JSON edge_order GET "${record}" prior_edge_order)
+    string(JSON rec GET "${record}" log_reconciliation)
+    if(uses_lengths OR NOT edge_order STREQUAL "canonical_species_postorder")
+        message(FATAL_ERROR "Prior/input metadata incorrect")
+    endif()
+    # Seven decimal places suffice for an independent native command contract;
+    # the dense oracle separately checks numerical probability accuracy.
+    string(REGEX MATCH "^-?[0-9]+[.][0-9][0-9][0-9][0-9][0-9][0-9][0-9]" rounded "${rec}")
+    if(species STREQUAL "species")
+        set(expected "${rounded}")
+    elseif(NOT rounded STREQUAL expected)
+        message(FATAL_ERROR "Reordering/discarded lengths change probability: ${rec}")
+    endif()
+endforeach()
+execute_process(COMMAND "${AIOI_UNKNOWN_EXECUTABLE}" infer "${work}/species.nwk"
+    "${work}/mapping.tsv" "${work}/alignment.fasta" "${work}/gene.nwk"
+    topology-prior 1junk "${work}/bad" RESULT_VARIABLE code ERROR_VARIABLE error)
+if(NOT code EQUAL 2)
+    message(FATAL_ERROR "Invalid prior mean must be rejected (${code}): ${error}")
+endif()
+message(STATUS "Topology-only prior, equivalent serialization and numeric input checks passed")

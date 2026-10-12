@@ -1,0 +1,8 @@
+DLMSC_MC 2 species: independent simulation, counts, topologies and 3 inference replays passed
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/locus_joint_study.py", line 267, in <module>
+    main()
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/locus_joint_study.py", line 216, in main
+    assert z < 6, (cell, key, a, b, z)
+           ^^^^^
+AssertionError: (1, 'A:3,B:2,C:2', 0.0, 0.001495361328125, 7.005239641749494)

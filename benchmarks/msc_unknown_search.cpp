@@ -8,6 +8,7 @@
 #include <chrono>
 #include <cmath>
 #include <fstream>
+#include <functional>
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
@@ -33,11 +34,31 @@ public:
     Search(const Tree& s,const std::map<std::string,std::string>& m,SequenceLikelihood& seq,const std::string& criterion,
            std::size_t max_evaluations,double max_seconds):species_(s),mapping_(m),sequence_(seq),
            marginal_(true),sequence_only_(false),max_evaluations_(max_evaluations),max_seconds_(max_seconds) {
-        const double mean=std::stod(criterion);if(!std::isfinite(mean)||mean<=0||mean>10) invalid("prior mean must be in (0,10]");
+        const double mean=parse_number(criterion,"prior mean");if(mean<=0||mean>10) invalid("prior mean must be in (0,10]");
+        // Fix Halton dimensions to canonical clades, independent of Newick
+        // child order. Existing study inputs already use this ordering.
+        std::vector<std::string> first_label(s.nodes.size());
+        std::vector<NodeId> order;
+        std::function<void(NodeId)> canonical_visit=[&](NodeId i) {
+            if(s.nodes[i].leaf()) first_label[i]=s.nodes[i].label;
+            else {
+                auto children=s.nodes[i].children;
+                for(auto c:children) canonical_visit(c);
+                std::sort(children.begin(),children.end(),[&](auto a,auto b){return first_label[a]<first_label[b];});
+                first_label[i]=first_label[children.front()];
+            }
+        };
+        canonical_visit(s.root);
+        std::function<void(NodeId)> ordered_visit=[&](NodeId i) {
+            auto children=s.nodes[i].children;
+            std::sort(children.begin(),children.end(),[&](auto a,auto b){return first_label[a]<first_label[b];});
+            for(auto c:children) ordered_visit(c);order.push_back(i);
+        };
+        ordered_visit(s.root);
         const unsigned primes[]={2,3,5,7,11,13};
         for(unsigned sample=1;sample<=16;++sample) {
             auto population=research::species_populations(s,m);unsigned dimension=0;
-            for(auto i:postorder(s)) {
+            for(auto i:order) {
                 population.nodes[i].length=0;
                 if(i!=s.root&&!s.nodes[i].leaf()) {
                     unsigned index=sample;double weight=1,value=0;
@@ -168,6 +189,7 @@ int main(int argc,char** argv) {try {
     run<<"{\"model\":\"experimental_MSC_unknown_branches_discrete_prior\""
        <<",\"substitution\":\"JC\",\"species_units\":\"topology\",\"known_coalescent_parameters\":false,\"root_criterion\":\"sum\",\"prior_mean\":"<<std::stod(argv[7])
        <<",\"prior_nodes\":16,\"prior_semantics\":\"equal_mass_Halton_exponential_internal_edges\",\"input_species_lengths_used\":false"
+       <<",\"prior_edge_order\":\"canonical_species_postorder\""
        <<",\"root_inferred\":"<<(sequence_only?"false":"true")<<",\"max_evaluations\":"<<max_evaluations<<",\"max_seconds\":"<<max_seconds
        <<",\"gene_times_integrated_with_sequence\":false,\"DTL_implemented\":false,\"log_sequence\":"<<seq<<",\"log_reconciliation\":"<<rec<<",\"objective\":"<<seq+rec
        <<",\"evaluations\":"<<search.evaluations<<",\"coalescent_root_evaluations\":"<<search.coalescent_roots<<",\"cache_hits\":"<<search.cache_hits<<",\"branch_updates\":"<<search.branch_updates

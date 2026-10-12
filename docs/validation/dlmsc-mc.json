@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "mode": "DLMSC_MC",
+  "checks": [
+    {
+      "test": "zero_rates_MSC_two_species_limit",
+      "passed": true
+    },
+    {
+      "test": "unbounded_continuous_pure_birth_counts",
+      "samples": 32768,
+      "maximum_z": 2.3632538404824457
+    },
+    {
+      "test": "continuous_pure_loss",
+      "probability": 0.44952392578125,
+      "analytic": 0.44932896411722156,
+      "reported_standard_error": 0.002748066824303112
+    },
+    {
+      "test": "joint_topology_sum_equals_sampled_count_mass",
+      "probability": 0.0865478515625,
+      "samples": 8192
+    }
+  ],
+  "queries": 4,
+  "semantics": "Monte Carlo likelihood approximation with exact conditional coalescent per history; fixed population size and locus rates."
+}

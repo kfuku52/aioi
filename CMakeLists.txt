@@ -51,10 +51,28 @@ if(AIOI_BUILD_BENCHMARKS)
     target_link_libraries(aioi_coalescent_reference PRIVATE aioi_coalescent_model)
     add_executable(aioi_msc_unknown_search benchmarks/msc_unknown_search.cpp)
     target_link_libraries(aioi_msc_unknown_search PRIVATE aioi_coalescent_model)
+    add_library(aioi_locus_coalescent_model STATIC src/research/locus_coalescent.cpp)
+    target_link_libraries(aioi_locus_coalescent_model PUBLIC aioi_coalescent_model)
+    add_executable(aioi_locus_msc benchmarks/locus_msc.cpp)
+    target_link_libraries(aioi_locus_msc PRIVATE aioi_locus_coalescent_model)
+    if(BUILD_TESTING)
+        add_executable(aioi_coalescent_tests tests/unit/coalescent_tests.cpp)
+        target_link_libraries(aioi_coalescent_tests PRIVATE aioi_coalescent_model)
+        add_test(NAME coalescent_correctness COMMAND aioi_coalescent_tests)
+        add_executable(aioi_locus_coalescent_tests tests/unit/locus_coalescent_tests.cpp)
+        target_link_libraries(aioi_locus_coalescent_tests PRIVATE aioi_locus_coalescent_model)
+        add_test(NAME locus_coalescent_correctness COMMAND aioi_locus_coalescent_tests)
+    endif()
     if(BUILD_TESTING)
         add_test(NAME msc_search_contract COMMAND "${CMAKE_COMMAND}"
             "-DAIOI_MSC_EXECUTABLE=$<TARGET_FILE:aioi_msc_search>"
             -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/msc_search_contract.cmake")
+        add_test(NAME locus_msc_contract COMMAND "${CMAKE_COMMAND}"
+            "-DAIOI_LOCUS_EXECUTABLE=$<TARGET_FILE:aioi_locus_msc>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/locus_msc_contract.cmake")
+        add_test(NAME msc_unknown_contract COMMAND "${CMAKE_COMMAND}"
+            "-DAIOI_UNKNOWN_EXECUTABLE=$<TARGET_FILE:aioi_msc_unknown_search>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/msc_unknown_contract.cmake")
     endif()
 endif()
 
@@ -112,6 +130,19 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
+    if(AIOI_BUILD_BENCHMARKS)
+        add_test(NAME coalescent_dense_reference COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/coalescent_verify.py"
+            --executable "$<TARGET_FILE:aioi_coalescent_reference>" --output "${CMAKE_CURRENT_BINARY_DIR}/coalescent-oracle")
+        foreach(mode IN ITEMS DLMSC DTLMSC)
+            add_test(NAME ${mode}_lattice_reference COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/locus_msc_verify.py"
+                --executable "$<TARGET_FILE:aioi_locus_msc>" --mode ${mode} --output "${CMAKE_CURRENT_BINARY_DIR}/${mode}-oracle")
+            add_test(NAME ${mode}_continuous_reference COMMAND "${Python3_EXECUTABLE}"
+                "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/locus_mc_verify.py"
+                --executable "$<TARGET_FILE:aioi_locus_msc>" --mode ${mode}_MC --output "${CMAKE_CURRENT_BINARY_DIR}/${mode}-mc-oracle")
+        endforeach()
+    endif()
 endif()
 
 install(TARGETS aioi RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")

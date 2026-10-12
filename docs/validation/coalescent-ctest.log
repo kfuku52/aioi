@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-coalescent
+Test project /opt/benchmark/user/repos/aioi/build-coalescent
+    Start 1: coalescent_correctness
+1/9 Test #1: coalescent_correctness ...........   Passed    0.24 sec
+    Start 2: msc_search_contract
+2/9 Test #2: msc_search_contract ..............   Passed    0.54 sec
+    Start 3: model_correctness
+3/9 Test #3: model_correctness ................   Passed    2.57 sec
+    Start 4: input_contract
+4/9 Test #4: input_contract ...................   Passed    0.23 sec
+    Start 5: validate_dna
+5/9 Test #5: validate_dna .....................   Passed    0.21 sec
+    Start 6: validate_aa
+6/9 Test #6: validate_aa ......................   Passed    0.01 sec
+    Start 7: validate_codon
+7/9 Test #7: validate_codon ...................   Passed    0.00 sec
+    Start 8: cli_contract
+8/9 Test #8: cli_contract .....................   Passed    0.05 sec
+    Start 9: analysis_contract
+9/9 Test #9: analysis_contract ................   Passed    0.15 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   4.01 sec

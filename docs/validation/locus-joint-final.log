@@ -1,0 +1,272 @@
+DLMSC_MC 2 species: independent simulation, counts, topologies and 3 inference replays passed
+DLMSC_MC 3 species: independent simulation, counts, topologies and 3 inference replays passed
+DTLMSC_MC 2 species: independent simulation, counts, topologies and 3 inference replays passed
+DTLMSC_MC 3 species: independent simulation, counts, topologies and 3 inference replays passed
+{
+  "status": "passed",
+  "cells": [
+    {
+      "mode": "DLMSC_MC",
+      "species": 2,
+      "independent_draws": 20000,
+      "maximum_count_z": 1.9404399222602906,
+      "selected_count_draws": 1807,
+      "mean_events_D_T_L": [
+        0.51115,
+        0.0,
+        0.41155
+      ],
+      "probabilities": [
+        {
+          "topology": "((a0,a1),b0);",
+          "native_probability": 0.06824489169929206,
+          "independent_probability": 0.06535,
+          "native_standard_error": 0.001210040043456718,
+          "combined_z": 1.3619188783335827
+        },
+        {
+          "topology": "((a0,b0),a1);",
+          "native_probability": 0.01208116743160393,
+          "independent_probability": 0.01235,
+          "native_standard_error": 0.00024656720958809617,
+          "combined_z": 0.3282673426500629
+        },
+        {
+          "topology": "((a1,b0),a0);",
+          "native_probability": 0.01208116743160393,
+          "independent_probability": 0.01265,
+          "native_standard_error": 0.00024656720958809617,
+          "combined_z": 0.687141067990494
+        }
+      ]
+    },
+    {
+      "mode": "DLMSC_MC",
+      "species": 3,
+      "independent_draws": 20000,
+      "maximum_count_z": 3.0261983881990138,
+      "selected_count_draws": 7281,
+      "mean_events_D_T_L": [
+        0.61715,
+        0.0,
+        0.4974
+      ],
+      "probabilities": [
+        {
+          "topology": "((a0,b0),c0);",
+          "native_probability": 0.29562204608670145,
+          "independent_probability": 0.29295,
+          "native_standard_error": 0.002135554250555122,
+          "combined_z": 0.6918335905180829
+        },
+        {
+          "topology": "((a0,c0),b0);",
+          "native_probability": 0.03680506582386173,
+          "independent_probability": 0.0361,
+          "native_standard_error": 0.0002677880636169581,
+          "combined_z": 0.5238470561048248
+        },
+        {
+          "topology": "((b0,c0),a0);",
+          "native_probability": 0.03680506582386173,
+          "independent_probability": 0.035,
+          "native_standard_error": 0.0002677880636169581,
+          "combined_z": 1.3604416128972863
+        }
+      ]
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 2,
+      "independent_draws": 20000,
+      "maximum_count_z": 2.585259425220541,
+      "selected_count_draws": 2256,
+      "mean_events_D_T_L": [
+        0.5774,
+        0.44925,
+        0.45235
+      ],
+      "probabilities": [
+        {
+          "topology": "((a0,a1),b0);",
+          "native_probability": 0.05097560397415334,
+          "independent_probability": 0.05235,
+          "native_standard_error": 0.0010068774460510685,
+          "combined_z": 0.7352470385401102
+        },
+        {
+          "topology": "((a0,b0),a1);",
+          "native_probability": 0.02952013258323582,
+          "independent_probability": 0.03115,
+          "native_standard_error": 0.0005551680750811034,
+          "combined_z": 1.209070027768432
+        },
+        {
+          "topology": "((a1,b0),a0);",
+          "native_probability": 0.02952013258323582,
+          "independent_probability": 0.0293,
+          "native_standard_error": 0.0005551680750811034,
+          "combined_z": 0.1673498186641715
+        }
+      ]
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 3,
+      "independent_draws": 20000,
+      "maximum_count_z": 3.359739801610678,
+      "selected_count_draws": 4892,
+      "mean_events_D_T_L": [
+        0.70415,
+        0.5611,
+        0.55605
+      ],
+      "probabilities": [
+        {
+          "topology": "((a0,b0),c0);",
+          "native_probability": 0.194833367638742,
+          "independent_probability": 0.19195,
+          "native_standard_error": 0.0018941506657622058,
+          "combined_z": 0.8561202674595129
+        },
+        {
+          "topology": "((a0,c0),b0);",
+          "native_probability": 0.026812029571589607,
+          "independent_probability": 0.02705,
+          "native_standard_error": 0.0003126906394150091,
+          "combined_z": 0.200145509992162
+        },
+        {
+          "topology": "((b0,c0),a0);",
+          "native_probability": 0.027255969977201505,
+          "independent_probability": 0.0256,
+          "native_standard_error": 0.0003298360523239443,
+          "combined_z": 1.4220628769967838
+        }
+      ]
+    }
+  ],
+  "inference": [
+    {
+      "mode": "DLMSC_MC",
+      "species": 2,
+      "replicate": 0,
+      "independent_sequence_error": 5.684341886080802e-14,
+      "reconciliation": -2.682420739217737,
+      "objective": -290.4607973803784,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.0024533118019665076
+    },
+    {
+      "mode": "DLMSC_MC",
+      "species": 2,
+      "replicate": 1,
+      "independent_sequence_error": 0.0,
+      "reconciliation": -2.682420739217737,
+      "objective": -300.50957962303187,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.0024533118019665076
+    },
+    {
+      "mode": "DLMSC_MC",
+      "species": 2,
+      "replicate": 2,
+      "independent_sequence_error": 1.1368683772161603e-13,
+      "reconciliation": -2.682420739217737,
+      "objective": -284.9344875211963,
+      "truth_root_recovered": false,
+      "Monte_Carlo_standard_error": 0.0024533118019665076
+    },
+    {
+      "mode": "DLMSC_MC",
+      "species": 3,
+      "replicate": 0,
+      "independent_sequence_error": 0.0,
+      "reconciliation": -1.2230177502239257,
+      "objective": -301.9477956880423,
+      "truth_root_recovered": false,
+      "Monte_Carlo_standard_error": 0.004308583129713191
+    },
+    {
+      "mode": "DLMSC_MC",
+      "species": 3,
+      "replicate": 1,
+      "independent_sequence_error": 1.1368683772161603e-13,
+      "reconciliation": -1.2230177502239257,
+      "objective": -256.09488564237273,
+      "truth_root_recovered": false,
+      "Monte_Carlo_standard_error": 0.004308583129713191
+    },
+    {
+      "mode": "DLMSC_MC",
+      "species": 3,
+      "replicate": 2,
+      "independent_sequence_error": 1.1368683772161603e-13,
+      "reconciliation": -1.2230177502239257,
+      "objective": -288.5286319685982,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.004308583129713191
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 2,
+      "replicate": 0,
+      "independent_sequence_error": 0.0,
+      "reconciliation": -2.9690572210990216,
+      "objective": -316.8289662061495,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.0020350202486529123
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 2,
+      "replicate": 1,
+      "independent_sequence_error": 5.684341886080802e-14,
+      "reconciliation": -2.9690572210990216,
+      "objective": -307.06373232293527,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.0020350202486529123
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 2,
+      "replicate": 2,
+      "independent_sequence_error": 5.684341886080802e-14,
+      "reconciliation": -2.9690572210990216,
+      "objective": -311.52433722991094,
+      "truth_root_recovered": false,
+      "Monte_Carlo_standard_error": 0.0020350202486529123
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 3,
+      "replicate": 0,
+      "independent_sequence_error": 5.684341886080802e-14,
+      "reconciliation": -1.6426927290118045,
+      "objective": -324.5248702418404,
+      "truth_root_recovered": false,
+      "Monte_Carlo_standard_error": 0.0038168850610485537
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 3,
+      "replicate": 1,
+      "independent_sequence_error": 1.1368683772161603e-13,
+      "reconciliation": -1.6426927290118045,
+      "objective": -321.15517278739185,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.0038168850610485537
+    },
+    {
+      "mode": "DTLMSC_MC",
+      "species": 3,
+      "replicate": 2,
+      "independent_sequence_error": 2.2737367544323206e-13,
+      "reconciliation": -1.6426927290118045,
+      "objective": -294.45321498198535,
+      "truth_root_recovered": true,
+      "Monte_Carlo_standard_error": 0.0038168850610485537
+    }
+  ],
+  "protocol_verified": true
+}

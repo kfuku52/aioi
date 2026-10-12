@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "original_bundle_files": 21,
+  "original_zip_entries": 22,
+  "original_zip_sha256": "f4903f2e94f05966dc0dc809a974a9290d10ffe7347541ffc9686d85d01581da",
+  "archived_studies": [
+    {
+      "study": "msc-comparison-expanded",
+      "frozen_source_version": "2a0f4e0",
+      "sources": 32,
+      "binaries": 6,
+      "files": 51370
+    },
+    {
+      "study": "msc-unknown-branches",
+      "frozen_source_version": "2ebec1f",
+      "sources": 8,
+      "binaries": 4,
+      "files": 530
+    }
+  ],
+  "archived_unknown_prior_vectors_unchanged_families": 48,
+  "note": "Archived source hashes are checked against their frozen Git version. Current source is allowed to evolve; original protocols remain untouched."
+}

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "case": "two-alleles",
+      "topologies": 3,
+      "maximum_error": 4.440892098500626e-16,
+      "founder_condition": 1.0
+    },
+    {
+      "case": "non-ultrametric",
+      "topologies": 15,
+      "maximum_error": 2.220446049250313e-16,
+      "founder_condition": 1.0000000000000004
+    },
+    {
+      "case": "founder",
+      "topologies": 15,
+      "maximum_error": 3.3306690738754696e-16,
+      "founder_condition": 0.259181779318282
+    },
+    {
+      "case": "nested-founder",
+      "topologies": 15,
+      "maximum_error": 0.0,
+      "founder_condition": 0.05976083698040528
+    },
+    {
+      "case": "empty-mother",
+      "topologies": 3,
+      "maximum_error": 5.551115123125783e-17,
+      "founder_condition": 0.20176909050526481
+    }
+  ]
+}

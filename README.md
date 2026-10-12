@@ -72,6 +72,7 @@ Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
 [resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
 [expanded fresh MSC/DTL/DTLX/GeneRax comparison](docs/msc_expanded_comparison.md),
+[unknown-branch MSC and initial DL+MSC/DTL+MSC implementation](docs/coalescent_integration_evaluation.md),
 [DTLX failure causes and diagnostic evidence](docs/dtlx_failure_causes.md),
 [implemented DTLX improvements and fresh evaluation](docs/dtlx_improvements.md),
 [optimized implementation and fresh comparison](docs/accuracy_generax_optimized.md),
@@ -82,6 +83,14 @@ See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_ev
 [implementation status](docs/implementation_status.md),
 [numeric models](docs/substitution_models.md), [model](docs/model.md), and
 [file formats](docs/file_formats.md).
+
+The optional `aioi_locus_msc` research target scores founded-locus DL/DTL histories
+with conditional coalescence. Its continuous backend reports Monte Carlo error;
+the finite backend is an exact event-stopped reference. Demography and D/T/L
+rates are fixed. Scoring is limited to eight genes, exhaustive inference to
+four; these models are not installed production commands. See the
+[research example](examples/coalescent/README.md) and
+[model scope](docs/coalescent_integration_spec.md).
 
 The original ZIP, extracted bundle and 21-file SHA-256 manifest are unchanged.
 MIT project; no publication, remote repository or push has been performed.

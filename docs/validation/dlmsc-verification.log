@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "mode": "DLMSC",
+  "queries": 14,
+  "checks": [
+    {
+      "test": "ordinary_MSC_limit",
+      "passed": true
+    },
+    {
+      "test": "independent_count_Markov_and_topology_normalization",
+      "gene_topologies": 56,
+      "maximum_error": 2.7755575615628914e-17
+    },
+    {
+      "test": "pure_loss_time_lattice_convergence",
+      "errors": [
+        0.02324183497189064,
+        0.011330455059281042,
+        0.005594415873588651
+      ]
+    }
+  ],
+  "limits": "Finite event-stopped time lattice; fixed demography, 2..3 species, <=4 genes."
+}
