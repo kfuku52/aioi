@@ -1,0 +1,8 @@
+{
+  "status": "verified",
+  "exit_code": 6,
+  "environment": {
+    "PATH": "/nonexistent"
+  },
+  "no_python_reference_benchmarks_tests": true
+}

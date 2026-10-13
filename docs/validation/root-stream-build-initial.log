@@ -1,0 +1,89 @@
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/build-inside-reuse/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/build-inside-reuse/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/Plugin.cpp.o
+[  5%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  5%] Built target aioi_beagle
+[  7%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/build-inside-reuse/_deps/aioi_beagle_source-src/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[  8%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[  8%] Built target aioi_beagle_cpu
+[ 13%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 15%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:241:280: warning: field 'reuse_inside' will be initialized after field 'ascertainment' [-Wreorder-ctor]
+  241 |     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),reuse_inside(reuse&&optimize),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order) {
+      |                                                                                                                                                                                                                                                                                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ~~~~~~~~~~~~~~~~~~~~~
+      |                                                                                                                                                                                                                                                                                        ascertainment(condition)      n(species.nodes.size())  optimized(optimize)     triangular(optimize&&p.transfer==0) order(context->order) reuse_inside(reuse&&optimize)
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:407:26: warning: declaration shadows a local variable [-Wshadow]
+  407 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:387:24: note: previous declaration is here
+  387 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+[ 18%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+[ 20%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+[ 21%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+[ 23%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+1 warning generated.
+[ 24%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+1 warning generated.
+[ 26%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 27%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:149:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  149 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:198:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  198 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+1 warning generated.
+2 warnings generated.
+[ 30%] Linking CXX static library libaioi_core.a
+[ 30%] Built target aioi_core
+[ 36%] Building CXX object CMakeFiles/aioi_benchmark.dir/benchmarks/first_baseline.cpp.o
+[ 36%] Building CXX object CMakeFiles/aioi_dtlx_profile.dir/benchmarks/dtlx_profile.cpp.o
+[ 36%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[ 36%] Building CXX object CMakeFiles/aioi_local_msc_diagnostic.dir/benchmarks/local_msc_diagnostic.cpp.o
+[ 39%] Building CXX object CMakeFiles/aioi_dtlx_reuse_benchmark.dir/benchmarks/dtlx_reuse.cpp.o
+[ 39%] Building CXX object CMakeFiles/aioi_timing_benchmark.dir/benchmarks/timing_scaling.cpp.o
+[ 40%] Linking CXX executable aioi_local_msc_diagnostic
+[ 40%] Built target aioi_local_msc_diagnostic
+[ 42%] Building CXX object CMakeFiles/aioi_msc_model.dir/benchmarks/msc_reference.cpp.o
+[ 43%] Linking CXX executable aioi_dtlx_profile
+[ 44%] Linking CXX executable aioi_dtlx_reuse_benchmark
+[ 44%] Built target aioi_dtlx_profile
+[ 44%] Built target aioi_dtlx_reuse_benchmark
+[ 46%] Linking CXX executable aioi
+[ 49%] Building CXX object CMakeFiles/aioi_msc_reference.dir/benchmarks/msc_reference.cpp.o
+[ 49%] Building CXX object CMakeFiles/aioi_coalescent_model.dir/src/research/coalescent.cpp.o
+[ 49%] Built target aioi
+[ 50%] Building CXX object CMakeFiles/aioi_root_stream_tests.dir/tests/unit/root_stream_tests.cpp.o
+[ 52%] Linking CXX executable aioi_benchmark
+[ 52%] Built target aioi_benchmark
+[ 53%] Building CXX object CMakeFiles/aioi_inside_reuse_tests.dir/tests/unit/inside_reuse_tests.cpp.o
+[ 55%] Linking CXX executable aioi_timing_benchmark
+[ 55%] Built target aioi_timing_benchmark
+[ 56%] Building CXX object CMakeFiles/aioi_rate_reuse_tests.dir/tests/unit/rate_reuse_tests.cpp.o
+/opt/benchmark/user/repos/aioi/tests/unit/root_stream_tests.cpp:18:11: error: 'auto' deduced as 'aioi::Tree' in declaration of 'before' and deduced as 'std::vector<Tree>' in declaration of 'legacy'
+   18 |     const auto before=input,legacy=aioi::root_candidates(input);
+      |           ^           ~~~~~        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 error generated.
+make[2]: *** [CMakeFiles/aioi_root_stream_tests.dir/tests/unit/root_stream_tests.cpp.o] Error 1
+make[1]: *** [CMakeFiles/aioi_root_stream_tests.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+[ 57%] Linking CXX static library libaioi_msc_model.a
+[ 57%] Built target aioi_msc_model
+[ 59%] Linking CXX executable aioi_msc_reference
+[ 59%] Built target aioi_msc_reference
+[ 60%] Linking CXX static library libaioi_coalescent_model.a
+[ 60%] Built target aioi_coalescent_model
+[ 62%] Linking CXX executable aioi_inside_reuse_tests
+[ 62%] Built target aioi_inside_reuse_tests
+[ 63%] Linking CXX executable aioi_rate_reuse_tests
+[ 63%] Built target aioi_rate_reuse_tests
+make: *** [all] Error 2

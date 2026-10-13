@@ -1,0 +1,7 @@
+{
+  "status": "verified",
+  "checks": {
+    "GeneRax_cache_key_identical": 224,
+    "native_exact_500000_pairs": 336
+  }
+}

@@ -1,5 +1,83 @@
 # Implementation status
 
+## Sequential root candidates and1000-tip memory (2026-10-13)
+
+M3/M4/M6 native `RootCandidates` snapshots the undirected edges and reuses one
+oriented tree/stack. Legacy edge/child order, NodeIds and branch addition/split
+arithmetic stay unchanged. Only improved incumbents are copied. Unique CLI gene
+labels imply unique root bipartitions, removing canonical-string dedup storage;
+duplicate-label native development cases retain exact legacy string dedup and
+do not have a linear-storage guarantee. Materialized API remains an independent
+reference. Search/refinement/stall scans,unrooted starts,optional-start topology
+keys and conditional support stream roots. Support re-generates output roots
+without repeating likelihoods; its all-Newick JSON and NNI/SPR candidate storage
+can still be quadratic. No probability/optimizer/budget/model fallback change.
+
+Release/reference **29/29**,ASan/UBSan native(test/reference/benchmark-off
+configuration) **16/16** pass. New **706119checks/18471ordered roots/2000
+NNI-SPR-root-reparse sequences** compare node layout/length/order/dedup and
+source snapshot ownership with legacy;1000-tip prefix generates only visited
+roots. Initial mixed-auto declaration build error repaired,logs retained.
+**12 extra exact pairs/24 CLI runs** cover DL/DTL/DTLX,JC/GTR+G4,rooted/
+unrooted,conditional-root JSON. Native test/reference/benchmark-off build finds
+no Python; cleared environment/PATH unavailable80trial DTLX smoke returns
+expected exit6. Original21manifest files/22ZIP entries unchanged.
+
+Frozen native source/binary/dependencies before fresh seed2026121601;
+16independent families/104inputs,pure-X1/DTLX/MSC controls,knownη0/.15/.3/.6,
+100/500sites,same NJ,MSC guidance off,CPU1 worker,serial alternating order.
+**208 same60000-counted-allowance runs** (156success/52partial) give **104
+exact model/fit/score/search/diagnostic/tree/trace pairs**. Wall median ratio
+**.984627**,family geometric **.994065**,95%CI **[.976163,1.020304]**;
+uniform small-input speed superiority is not established.
+
+**416 same2s portfolios/2120 children**,all return completed verified states,
+recorded overrun0. Identical ascending counted-cap restarts charge startup,
+all fits/search,verification,diagnostics/output,restarts and killed work.
+Eta family MAE **.258330→.254438**,delta95%CI **[-.013814,.002137]**;
+RF **.090845→.090101**,CI **[-.002232,0]**. No confirmed accuracy superiority.
+Whole-portfolio peak family means **8.145→7.925MiB**,deltaCI
+**[-.340759,-.100464]MiB**. This is development portfolio comparison,not native
+deadline/resume or extraction of incomplete incumbents.
+
+100/500/1000-tip roots:12common-core generation pairs,balanced/ladder,
+first32/all roots,1warmup/3repeats;all exact Node checksums/visited counts.
+Allocator retention affects whole-process peak,not just theoretical storage.
+Actual50species root-only fixed32 prefix(+1 independent dense final):
+balanced100 **11.594→8.109MiB**,500 **111.219→20.422MiB**,1000
+**398.594→34.375MiB** (~91.4% lower);1000wall **.560→.240s**.
+8species/1000tips **394.547→30.047MiB**, **.369→.052s**.
+All6returned scale pairs/12outputs are exact and partial with32root candidates.
+1000deep ladder retains512input-depth failures in both versions; native-only
+generation tests bypass that parser,not product acceptance.
+
+1000species/1000tips balanced root-only:both60s timeout,peak **502.750→
+196.484MiB**. Separate actual stack probes(old/new fixed-root-only,new normal
+ML),9samples at1/20/50s,all3 timeout. Fixed20/50s stacks show root scoring→
+optimized reconciliation→linear solve/recipient aggregation. NormalML20/50s
+shows run_analysis→score_tree→evaluate_legacy→dense LU solve,matching the
+independent final_dtl(optimized=false) verification. Root-tree storage is no
+longer the whole explanation; sampled windows are not complete phase accounting
+or primary timing. No1000species full output/convergence/10000gene acceptance.
+Root-specific reconciliation,recipient aggregation and independent verification
+cost remain targets; no shortcut weakened numerical checks.
+
+Standing five-method table updated:112regression inputs,**560success**,
+**224 unchanged GeneRax cache hits**,336 newly measured native runs at500000
+cap;all **336 native states/tree/trace agree exactly with prior implementation**.
+RF stays .1300/.0981/.1336/.1046/.0866 (GeneRaxDL/DTL,aioiDL/DTL/DTLX),
+family wall means .1847/.1917/.3004/.3166/1.0500s. Historical cached timings
+and fixed regression cohort do not establish held-out/all-condition superiority.
+Previous reports/cohorts/builds retained; explicit new binary required.
+
+Post-timing independent audit:2260schema/budget/monotonic traces,1248DendroPy
+RF,2368exact process RSS including interrupted children,416portfolio maxima,
+12large prefix contracts;164source/10binary/428input/23original hashes.
+Five-method audit separately checks1120RF/336native/224GeneRax/560inventories.
+See [implementation/results/reproduction](dtlx_root_stream.md),
+[five-method readout](five_method_comparison.md) and root-stream validation JSON.
+No publication,remote creation or push.
+
 ## Reusable five-method benchmark (2026-10-13)
 
 Development-only `benchmarks/generax/fair_compare.py`/`fair_suite.json` now

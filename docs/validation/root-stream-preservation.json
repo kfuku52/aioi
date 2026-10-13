@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "source_snapshot_members": 164,
+  "study_report_files": 19627,
+  "five_cache_files": 14000,
+  "study_manifest_sha256": "d0569417744e8d276aac34ba880c28a1683798a1a18ed960a49ba0da3937a859",
+  "five_cache_manifest_sha256": "0cd052f9134a6f26f26505d5de2353acda26cda6d9f7c7b80720da51227e42c6",
+  "source_binary_input_original_checks": "all pass"
+}

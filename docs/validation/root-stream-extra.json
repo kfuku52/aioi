@@ -1,0 +1,128 @@
+{
+  "status": "verified",
+  "exact_pairs": 12,
+  "runs": 24,
+  "conditional_root_json_equal": true,
+  "rows": [
+    {
+      "case": "DL-JC-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-JC-rooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DL-JC-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-JC-unrooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-rooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-unrooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-rooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-unrooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-rooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-unrooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-rooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-unrooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-rooted",
+      "method": "stream",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-unrooted",
+      "method": "stream",
+      "status": "partial"
+    }
+  ]
+}

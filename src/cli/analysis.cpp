@@ -22,9 +22,9 @@ std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringst
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
 std::string conditional_roots(const Tree& tree,const UndatedDtl& dtl,double eta) {
     TimingScope timing(TimingPhase::root_diagnostics);
-    const auto roots=root_candidates(tree);std::vector<double> likelihoods;
+    RootCandidates roots(tree);std::vector<double> likelihoods;
     double peak=-std::numeric_limits<double>::infinity();
-    for(const auto& t:roots) {const double ll=dtl.evaluate(t,eta).log_likelihood;likelihoods.push_back(ll);peak=std::max(peak,ll);}
+    while(roots.next()) {const double ll=dtl.evaluate(roots.tree(),eta).log_likelihood;likelihoods.push_back(ll);peak=std::max(peak,ll);}
     if(!std::isfinite(peak)) return "null";
     auto partition=[](const Tree& t) {
         auto tips=[&](auto&& self,NodeId id)->std::vector<std::string> {
@@ -36,12 +36,13 @@ std::string conditional_roots(const Tree& tree,const UndatedDtl& dtl,double eta)
     };
     const auto chosen=partition(tree);double total=0;for(double ll:likelihoods) total+=std::exp(ll-peak);
     double entropy=0,chosen_weight=0;std::ostringstream items;items<<std::setprecision(17);
-    for(std::size_t i=0;i<roots.size();++i) {
-        const double weight=std::exp(likelihoods[i]-peak)/total;const bool returned=partition(roots[i])==chosen;
+    RootCandidates emitted(tree);std::size_t i=0;
+    while(emitted.next()) {
+        const double weight=std::exp(likelihoods[i]-peak)/total;const bool returned=partition(emitted.tree())==chosen;
         if(weight>0) entropy-=weight*std::log(weight);if(returned) chosen_weight+=weight;
-        if(i) items<<",";items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(roots[i],false))<<",\"log_reconciliation\":"<<number(likelihoods[i])<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";
+        if(i) items<<",";items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(emitted.tree(),false))<<",\"log_reconciliation\":"<<number(likelihoods[i])<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";++i;
     }
-    return "{\"kind\":\"conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(roots.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(roots.size()>1?entropy/std::log(roots.size()):0)+",\"roots\":["+items.str()+"]}";
+    return "{\"kind\":\"conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":["+items.str()+"]}";
 }
 DtlParameters read_parameters(const std::filesystem::path& path) {
     // This deliberately narrow flat JSON contract cannot silently ignore keys.
@@ -184,9 +185,10 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
             restore(first_substitution,initial_rates,seed_initial_eta);
             auto seed_options=stage_search;seed_options.root_search="fixed";seed_options.max_rounds=3;
             seed_options.candidate_refinements=4;seed_options.max_evaluations=std::min<std::size_t>(10000,remaining/3);
-            auto rooted_initial=initial_tree.unrooted?root_candidates(initial_tree).front():initial_tree;
+            auto rooted_initial=initial_tree;
+            if(initial_tree.unrooted) {RootCandidates roots(initial_tree);if(!roots.next()) invalid("No root candidates");rooted_initial=roots.tree();}
             const auto seed=search_nni(rooted_initial,sequence,nullptr,0,seed_options);seed_evaluations=seed.evaluations;
-            auto key=[](const Tree& t) {std::string best;for(const auto& r:root_candidates(t)) {auto s=canonical_newick(r,false);if(best.empty()||s<best) best=std::move(s);}return best;};
+            auto key=[](const Tree& t) {std::string best;RootCandidates roots(t);while(roots.next()) {auto s=canonical_newick(roots.tree(),false);if(best.empty()||s<best) best=std::move(s);}return best;};
             distinct=key(seed.tree)!=key(result.tree);
             if(distinct&&remaining>seed_evaluations+100) {
                 restore(first_substitution,first_rates,first_eta);

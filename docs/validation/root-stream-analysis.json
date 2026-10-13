@@ -1,0 +1,1003 @@
+{
+  "checks": {
+    "exact_work_pairs": 104,
+    "wall_portfolios": 416,
+    "portfolio_selections": 416,
+    "kernel_exact_pairs": 12,
+    "scale_exact_pairs": 6
+  },
+  "work_statuses": {
+    "success": 156,
+    "partial": 52
+  },
+  "work_median_ratio": 0.9846268017316189,
+  "work_family_ratio": {
+    "mean": 0.9940647119973963,
+    "ci95": [
+      0.9761628549422936,
+      1.0203035133294729
+    ]
+  },
+  "wall_family_means": {
+    "baseline": {
+      "rf": 0.09084456182523618,
+      "eta": 0.2583303170997004,
+      "rss": 8.1451416015625,
+      "seconds": 0.8217007649614061
+    },
+    "stream": {
+      "rf": 0.09010051420618855,
+      "eta": 0.25443812984191744,
+      "rss": 7.9254150390625,
+      "seconds": 0.812123778613568
+    }
+  },
+  "wall_family_deltas": {
+    "rf": {
+      "mean": -0.000744047619047619,
+      "ci95": [
+        -0.002232142857142857,
+        0.0
+      ]
+    },
+    "eta": {
+      "mean": -0.00389218725778296,
+      "ci95": [
+        -0.013813929891966092,
+        0.002137368118617212
+      ]
+    },
+    "rss": {
+      "mean": -0.2197265625,
+      "ci95": [
+        -0.34075927734375,
+        -0.1004638671875
+      ]
+    },
+    "seconds": {
+      "mean": -0.009576986347838101,
+      "ci95": [
+        -0.014197375724961603,
+        -0.00518368087023191
+      ]
+    }
+  },
+  "kernels": [
+    {
+      "case": "g100-balanced-prefix",
+      "legacy_seconds": 0.003009125,
+      "stream_seconds": 0.000123,
+      "legacy_rss": 6127616,
+      "stream_rss": 2097152,
+      "visited": 32
+    },
+    {
+      "case": "g100-balanced-all",
+      "legacy_seconds": 0.003237458,
+      "stream_seconds": 0.000596542,
+      "legacy_rss": 6127616,
+      "stream_rss": 2064384,
+      "visited": 197
+    },
+    {
+      "case": "g100-ladder-prefix",
+      "legacy_seconds": 0.003198166,
+      "stream_seconds": 0.00011425,
+      "legacy_rss": 6275072,
+      "stream_rss": 2080768,
+      "visited": 32
+    },
+    {
+      "case": "g100-ladder-all",
+      "legacy_seconds": 0.00375625,
+      "stream_seconds": 0.000624709,
+      "legacy_rss": 6291456,
+      "stream_rss": 2097152,
+      "visited": 197
+    },
+    {
+      "case": "g500-balanced-prefix",
+      "legacy_seconds": 0.076830417,
+      "stream_seconds": 0.00067275,
+      "legacy_rss": 132792320,
+      "stream_rss": 2375680,
+      "visited": 32
+    },
+    {
+      "case": "g500-balanced-all",
+      "legacy_seconds": 0.082216208,
+      "stream_seconds": 0.017132083,
+      "legacy_rss": 109674496,
+      "stream_rss": 2506752,
+      "visited": 997
+    },
+    {
+      "case": "g500-ladder-prefix",
+      "legacy_seconds": 0.098999625,
+      "stream_seconds": 0.000688375,
+      "legacy_rss": 131923968,
+      "stream_rss": 2424832,
+      "visited": 32
+    },
+    {
+      "case": "g500-ladder-all",
+      "legacy_seconds": 0.103188833,
+      "stream_seconds": 0.016060625,
+      "legacy_rss": 108412928,
+      "stream_rss": 2441216,
+      "visited": 997
+    },
+    {
+      "case": "g1000-balanced-prefix",
+      "legacy_seconds": 0.316032667,
+      "stream_seconds": 0.00141325,
+      "legacy_rss": 668729344,
+      "stream_rss": 2932736,
+      "visited": 32
+    },
+    {
+      "case": "g1000-balanced-all",
+      "legacy_seconds": 0.351347917,
+      "stream_seconds": 0.069161125,
+      "legacy_rss": 413155328,
+      "stream_rss": 2949120,
+      "visited": 1997
+    },
+    {
+      "case": "g1000-ladder-prefix",
+      "legacy_seconds": 0.458423916,
+      "stream_seconds": 0.001227542,
+      "legacy_rss": 415744000,
+      "stream_rss": 2818048,
+      "visited": 32
+    },
+    {
+      "case": "g1000-ladder-all",
+      "legacy_seconds": 0.490994459,
+      "stream_seconds": 0.0624075,
+      "legacy_rss": 622837760,
+      "stream_rss": 2818048,
+      "visited": 1997
+    }
+  ],
+  "scales": [
+    {
+      "case": "s50-g100-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g100-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.038863749941810966,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.03,
+          "process_peak_rss_bytes": 12156928,
+          "case": "s50-g100-balanced",
+          "species": 50,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4741.617474311211,
+            "log_reconciliation": -134.99994525015845,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -4876.617419561369,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g100-balanced/stream",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.03531837498303503,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 8503296,
+          "case": "s50-g100-balanced",
+          "species": 50,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "stream",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4741.617474311211,
+            "log_reconciliation": -134.99994525015845,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -4876.617419561369,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g100-ladder",
+      "rows": {
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g100-ladder/stream",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.04169108299538493,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.03,
+          "process_peak_rss_bytes": 8617984,
+          "case": "s50-g100-ladder",
+          "species": 50,
+          "genes": 100,
+          "shape": "ladder",
+          "method": "stream",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4644.100090553031,
+            "log_reconciliation": -161.47218250844682,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -4805.572273061478,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g100-ladder/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.04456912504974753,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.03,
+          "process_peak_rss_bytes": 12713984,
+          "case": "s50-g100-ladder",
+          "species": 50,
+          "genes": 100,
+          "shape": "ladder",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4644.100090553031,
+            "log_reconciliation": -161.47218250844682,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -4805.572273061478,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g500-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g500-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.2348357909359038,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.21,
+          "process_peak_rss_bytes": 116621312,
+          "case": "s50-g500-balanced",
+          "species": 50,
+          "genes": 500,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -24125.60463860013,
+            "log_reconciliation": -2220.900556573393,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -26346.505195173522,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g500-balanced/stream",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.15580895799212158,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.14,
+          "process_peak_rss_bytes": 21413888,
+          "case": "s50-g500-balanced",
+          "species": 50,
+          "genes": 500,
+          "shape": "balanced",
+          "method": "stream",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -24125.60463860013,
+            "log_reconciliation": -2220.900556573393,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -26346.505195173522,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g500-ladder",
+      "rows": {
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g500-ladder/stream",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.13410016696434468,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.12,
+          "process_peak_rss_bytes": 24739840,
+          "case": "s50-g500-ladder",
+          "species": 50,
+          "genes": 500,
+          "shape": "ladder",
+          "method": "stream",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -23855.43909212665,
+            "log_reconciliation": -1445.497149212653,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -25300.936241339303,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g500-ladder/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.22661845898255706,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.21,
+          "process_peak_rss_bytes": 119832576,
+          "case": "s50-g500-ladder",
+          "species": 50,
+          "genes": 500,
+          "shape": "ladder",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -23855.43909212665,
+            "log_reconciliation": -1445.497149212653,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -25300.936241339303,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g1000-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g1000-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.5602514579659328,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.54,
+          "process_peak_rss_bytes": 417955840,
+          "case": "s50-g1000-balanced",
+          "species": 50,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47669.46414071624,
+            "log_reconciliation": -5047.432938192053,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -52716.897078908296,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g1000-balanced/stream",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.23965524998493493,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.22,
+          "process_peak_rss_bytes": 36044800,
+          "case": "s50-g1000-balanced",
+          "species": 50,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "stream",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47669.46414071624,
+            "log_reconciliation": -5047.432938192053,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -52716.897078908296,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g1000-ladder",
+      "rows": {
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g1000-ladder/stream",
+          "exit_code": 5,
+          "status": "failed",
+          "wall_seconds": 0.007174624945037067,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2785280,
+          "case": "s50-g1000-ladder",
+          "species": 50,
+          "genes": 1000,
+          "shape": "ladder",
+          "method": "stream"
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s50-g1000-ladder/baseline",
+          "exit_code": 5,
+          "status": "failed",
+          "wall_seconds": 0.00626608298625797,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2801664,
+          "case": "s50-g1000-ladder",
+          "species": 50,
+          "genes": 1000,
+          "shape": "ladder",
+          "method": "baseline"
+        }
+      }
+    },
+    {
+      "case": "s8-g1000-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s8-g1000-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.36919895897153765,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.35000000000000003,
+          "process_peak_rss_bytes": 413712384,
+          "case": "s8-g1000-balanced",
+          "species": 8,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47669.46414071624,
+            "log_reconciliation": -6547.694100654868,
+            "log_ascertainment_correction": 0.3916921774950807,
+            "log_parameter_prior": 0,
+            "objective_value": -54217.15824137111,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s8-g1000-balanced/stream",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.05200462497305125,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.04,
+          "process_peak_rss_bytes": 31506432,
+          "case": "s8-g1000-balanced",
+          "species": 8,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "stream",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47669.46414071624,
+            "log_reconciliation": -6547.694100654868,
+            "log_ascertainment_correction": 0.3916921774950807,
+            "log_parameter_prior": 0,
+            "objective_value": -54217.15824137111,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s1000-g1000-balanced",
+      "rows": {
+        "stream": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s1000-g1000-balanced/stream",
+          "exit_code": 1,
+          "status": "timeout",
+          "wall_seconds": 60.00411045795772,
+          "finished_before_deadline": false,
+          "resource_fallback": false,
+          "cpu_seconds": 59.99,
+          "process_peak_rss_bytes": 206028800,
+          "case": "s1000-g1000-balanced",
+          "species": 1000,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "stream"
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/scales/s1000-g1000-balanced/baseline",
+          "exit_code": 1,
+          "status": "timeout",
+          "wall_seconds": 60.008491207961924,
+          "finished_before_deadline": false,
+          "resource_fallback": false,
+          "cpu_seconds": 59.9,
+          "process_peak_rss_bytes": 527171584,
+          "case": "s1000-g1000-balanced",
+          "species": 1000,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "baseline"
+        }
+      }
+    }
+  ]
+}

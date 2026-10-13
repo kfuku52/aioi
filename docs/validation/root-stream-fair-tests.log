@@ -1,0 +1,20 @@
+test_all_inference_inputs_invalidate (__main__.FairComparisonTests.test_all_inference_inputs_invalidate) ... ok
+test_common_denominator_and_family_weighting (__main__.FairComparisonTests.test_common_denominator_and_family_weighting) ... ok
+test_content_preserving_relocation (__main__.FairComparisonTests.test_content_preserving_relocation) ... ok
+test_generated_family_configuration_is_in_key (__main__.FairComparisonTests.test_generated_family_configuration_is_in_key) ... ok
+test_late_and_timeout_results_never_scored (__main__.FairComparisonTests.test_late_and_timeout_results_never_scored) ... ok
+test_legacy_reuse_refuses_unknown_epoch (__main__.FairComparisonTests.test_legacy_reuse_refuses_unknown_epoch) ... ok
+test_loader_environment_changes_measurement_identity (__main__.FairComparisonTests.test_loader_environment_changes_measurement_identity) ... ok
+test_lock_refuses_concurrent_writer (__main__.FairComparisonTests.test_lock_refuses_concurrent_writer) ... ok
+test_method_adapters_and_extra_outputs (__main__.FairComparisonTests.test_method_adapters_and_extra_outputs) ... ok
+test_missing_all_methods_still_has_five_rows (__main__.FairComparisonTests.test_missing_all_methods_still_has_five_rows) ... ok
+test_native_cap_does_not_invalidate_generax (__main__.FairComparisonTests.test_native_cap_does_not_invalidate_generax) ... ok
+test_output_inventory_fail_closed (__main__.FairComparisonTests.test_output_inventory_fail_closed) ... ok
+test_prior_config_cache_upgrade_verifies_all_bytes (__main__.FairComparisonTests.test_prior_config_cache_upgrade_verifies_all_bytes) ... ok
+test_settings_engine_library_host_and_repeat_invalidate (__main__.FairComparisonTests.test_settings_engine_library_host_and_repeat_invalidate) ... ok
+test_truth_and_aliases_do_not_invalidate_inference (__main__.FairComparisonTests.test_truth_and_aliases_do_not_invalidate_inference) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.085s
+
+OK

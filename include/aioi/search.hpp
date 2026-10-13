@@ -2,6 +2,7 @@
 #include "aioi/likelihood.hpp"
 #include "aioi/reconciliation.hpp"
 #include <functional>
+#include <set>
 
 namespace aioi {
 class LocalMscGuide;
@@ -47,6 +48,25 @@ RootEtaProfile profile_root_eta(const Tree&,const UndatedDtl&,const JointScore&,
 std::vector<Tree> nni_neighbors(const Tree&);
 std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
 std::vector<Tree> root_candidates(const Tree&);
+// One reusable candidate and an immutable undirected edge layout. next() keeps
+// the legacy edge/child order, branch arithmetic and NodeIds. tree() is borrowed
+// until the next call; callers copy only an incumbent they need to retain.
+class RootCandidates {
+public:
+    explicit RootCandidates(const Tree&);
+    bool next();
+    const Tree& tree() const {return candidate_;}
+private:
+    using Edge=std::pair<NodeId,double>;
+    Tree candidate_;
+    std::vector<std::vector<Edge>> adjacent_;
+    struct Pending {NodeId id,previous,parent;double length;};
+    std::vector<Pending> pending_;
+    std::set<std::string> keys_;
+    NodeId root_=0,a_=0;
+    std::size_t edge_=0;
+    bool singleton_=false,deduplicate_=false;
+};
 SearchResult search_nni(Tree,SequenceLikelihood&,const UndatedDtl*,double eta,SearchOptions={});
 SearchResult search_joint(Tree,SearchModel&,SearchOptions={});
 }

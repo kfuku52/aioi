@@ -139,7 +139,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     if(options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
     if(tree.unrooted) {
         if(options.root_search=="fixed") unsupported("A fixed root requires a rooted input tree");
-        tree=root_candidates(tree).front();
+        RootCandidates roots(tree);if(!roots.next()) invalid("No root candidates");tree=roots.tree();
     }
     SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);result.evaluations=1;
     auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());};
@@ -245,16 +245,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         result.rounds=round+1;const Tree current=result.tree;const double original_score=result.score.objective;
         Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
         auto retain=[&](const Candidate& candidate) {if(candidate.score.objective>best.score.objective+1e-8) best=candidate;};
+        auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta};};
         auto commit=[&]() {
             if(best.score.objective>result.score.objective+1e-8) {result.tree=std::move(best.tree);result.score=best.score;model.eta=best.eta;++result.accepted_moves;if(best.action=="root") ++result.root_moves;if(best.action=="spr") ++result.spr_moves;trace(best.action);}
         };
         if(options.root_search!="fixed") {
             // adaptive currently performs the full edge scan, too. It never
             // silently drops roots or calls a sampled scan exhaustive.
-            for(auto& t:root_candidates(current)) {
+            RootCandidates roots(current);while(roots.next()) {
+                const auto& t=roots.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;
                 const bool complete=root_score(t,s,eta,parameters_active);
-                retain({std::move(t),s,"root",eta});
+                retain_root(t,s,eta);
                 if(!complete) {commit();return result;}
             }
         }
@@ -292,8 +294,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             for(auto i:selected) {
                 auto& candidate=ranked[i];
                 if(model.reconciliation&&options.root_search!="fixed") {
-                    const auto roots=root_candidates(candidate.tree);
-                    for(const auto& t:roots) {
+                    RootCandidates roots(candidate.tree);while(roots.next()) {
+                        const auto& t=roots.tree();
                         auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
                         const bool complete=root_score(t,s,eta,false);
                         if(s.objective>candidate.score.objective+1e-8) {candidate.tree=t;candidate.score=s;candidate.eta=eta;}
@@ -316,10 +318,12 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // Never retain proposals scored under the previous Q or DTL rates.
             best={result.tree,result.score,"none",model.eta};
             for(auto& c:ranked) {if(!evaluate(c.tree,c.score)) {commit();return result;}c.eta=model.eta;retain(c);}
-            if(model.reconciliation&&options.root_search!="fixed") for(auto& t:root_candidates(result.tree)) {
-                auto score=result.score;double eta=model.eta;++result.root_candidates;
-                const bool complete=root_score(t,score,eta,true);retain({std::move(t),score,"root",eta});
-                if(!complete) {commit();return result;}
+            if(model.reconciliation&&options.root_search!="fixed") {
+                RootCandidates roots(result.tree);while(roots.next()) {
+                    auto score=result.score;double eta=model.eta;++result.root_candidates;
+                    const bool complete=root_score(roots.tree(),score,eta,true);retain_root(roots.tree(),score,eta);
+                    if(!complete) {commit();return result;}
+                }
             }
         }
         if(options.optimize_branches&&best.score.objective<=result.score.objective+1e-8&&!ranked.empty()) {

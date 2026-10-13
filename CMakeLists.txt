@@ -17,6 +17,7 @@ add_library(aioi_core
     src/reconciliation/undated.cpp
     src/research/local_msc.cpp
     src/search/nni.cpp
+    src/search/root_candidates.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
     src/io/sha256.cpp
@@ -36,6 +37,8 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_root_stream_benchmark benchmarks/root_stream.cpp)
+    target_link_libraries(aioi_root_stream_benchmark PRIVATE aioi_core)
     add_executable(aioi_timing_benchmark benchmarks/timing_scaling.cpp)
     target_link_libraries(aioi_timing_benchmark PRIVATE aioi_core)
     add_executable(aioi_dtlx_reuse_benchmark benchmarks/dtlx_reuse.cpp)
@@ -98,6 +101,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_root_stream_tests tests/unit/root_stream_tests.cpp)
+    target_link_libraries(aioi_root_stream_tests PRIVATE aioi_core)
+    add_test(NAME root_stream_correctness COMMAND aioi_root_stream_tests)
     add_executable(aioi_inside_reuse_tests tests/unit/inside_reuse_tests.cpp)
     target_link_libraries(aioi_inside_reuse_tests PRIVATE aioi_core)
     add_test(NAME inside_reuse_correctness COMMAND aioi_inside_reuse_tests)

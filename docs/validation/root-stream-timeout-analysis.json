@@ -1,0 +1,241 @@
+{
+  "status": "sampled",
+  "protocol": {
+    "source_sha256": "9c89fd5a29964f85543f29a35124f731e855dc38972b7c181934666efaeca8e2",
+    "primary_protocol_sha256": "dfdf65ed122e5fde0c6940a5ec80efe5d44bc1604881e3c3ccc328a4d9665dd4",
+    "cases": [
+      "baseline-fixed-root-only",
+      "stream-fixed-root-only",
+      "stream-ML-normal"
+    ],
+    "watchdog": 60,
+    "sample_at_seconds": [
+      1,
+      20,
+      50
+    ],
+    "sampling_duration_seconds": 2,
+    "sampling_interval_ms": 5,
+    "purpose": "Actual stacks at selected times, not complete phase accounting or primary performance. Fixed-root-only uses the same32-trial case; ML normal restores branch optimization/free rates/auto eta. No fabricated incumbent."
+  },
+  "all_three_probes_timeout": true,
+  "samples": [
+    {
+      "method": "baseline",
+      "mode": "fixed-root-only",
+      "at_seconds": 1,
+      "phase": "initial-or-search-score",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": true,
+      "stack_sha256": "c88c8b1308ce4a5a536ff83ee770a0693ef603eebd3d5410fb180f1aa0de7fe5",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/baseline-fixed-root-only/stack-1.txt",
+      "selected_frames": [
+        "312 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18388  [0x104ac6414]",
+        "+ 312 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 1080  [0x104aac308]",
+        "+   !   : | 28 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x104a97564,0x104a97488,...]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104a97440]",
+        "+   !   : | 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,396  [0x104a97564,0x104a9756c]",
+        "+   !   : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,504  [0x104a97564,0x104a975d8]",
+        "+   !   : | 23 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,140,...  [0x104a97564,0x104a9746c,...]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104a97414]",
+        "+   !   : | 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 168,396  [0x104a97488,0x104a9756c]",
+        "+   !   : 3 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 168,388,...  [0x104a97488,0x104a97564,...]",
+        "+   !   : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 504,556  [0x104a975d8,0x104a9760c]",
+        "+   !   : | 30 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,192,...  [0x104a97564,0x104a974a0,...]"
+      ]
+    },
+    {
+      "method": "baseline",
+      "mode": "fixed-root-only",
+      "at_seconds": 20,
+      "phase": "root-scoring",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": false,
+      "stack_sha256": "9d706e168080517a3b2d6f97c0290b0b001c8d67e452ec9eed48e640f9341819",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/baseline-fixed-root-only/stack-20.txt",
+      "selected_frames": [
+        "321 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18388  [0x104ac6414]",
+        "321 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 2040  [0x104aac6c8]",
+        "321 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)::$_5::operator()(aioi::Tree const&, aioi::JointScore&, double&, bool) const  (in aioi) + 228  [0x104aaf91c]",
+        "+ ! : 31 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,140,...  [0x104a97564,0x104a9746c,...]",
+        "+ ! : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104a97440]",
+        "+ ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104a97414]",
+        "+ !   1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104a97564]",
+        "+   ! : 30 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x104a97564,0x104a97488,...]",
+        "+   ! : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104a97440]",
+        "+   ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104a97414]",
+        "+   ! 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104a97564]",
+        "+   ! 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104a97440]"
+      ]
+    },
+    {
+      "method": "baseline",
+      "mode": "fixed-root-only",
+      "at_seconds": 50,
+      "phase": "root-scoring",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": false,
+      "stack_sha256": "ee949c4145e8e9fd97491b8e717dc6a3e774fe6f8d8cb534bb585e2f3869f586",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/baseline-fixed-root-only/stack-50.txt",
+      "selected_frames": [
+        "321 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18388  [0x104ac6414]",
+        "321 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 2040  [0x104aac6c8]",
+        "321 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)::$_5::operator()(aioi::Tree const&, aioi::JointScore&, double&, bool) const  (in aioi) + 228  [0x104aaf91c]",
+        "+   ! : 35 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,140,...  [0x104a97564,0x104a9746c,...]",
+        "+   ! : 3 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104a97414]",
+        "+     1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104a97564]",
+        "+   ! : 29 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x104a97564,0x104a97488,...]",
+        "+   ! : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104a97440]",
+        "+   ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104a97414]",
+        "+   ! : 3 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 140,388,...  [0x104a9746c,0x104a97564,...]",
+        "+   ! 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104a97564]",
+        "+     1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 140  [0x104a9746c]"
+      ]
+    },
+    {
+      "method": "stream",
+      "mode": "fixed-root-only",
+      "at_seconds": 1,
+      "phase": "initial-or-search-score",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": true,
+      "stack_sha256": "25e00358009834dc5da30cc4149f06d6fc3602cd7e0c1823961bfa1e347a969d",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/stream-fixed-root-only/stack-1.txt",
+      "selected_frames": [
+        "288 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18812  [0x1046532d8]",
+        "+ 288 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 888  [0x104638248]",
+        "+   !   : | 30 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,396,...  [0x104623564,0x10462356c,...]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104623414]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104623440]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104623414]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104623564]",
+        "+   !   : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 548  [0x104623604]",
+        "+   !     1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 532  [0x1046235f4]",
+        "+   !   : | 24 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,140,...  [0x104623564,0x10462346c,...]",
+        "+   !   : | 4 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104623440]",
+        "+   !   : 3 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 168,180,...  [0x104623488,0x104623494,...]"
+      ]
+    },
+    {
+      "method": "stream",
+      "mode": "fixed-root-only",
+      "at_seconds": 20,
+      "phase": "root-scoring",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": false,
+      "stack_sha256": "30cda357e1061fc4602fdb957c370644b839f16ff18a651ac24f724122ca59fa",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/stream-fixed-root-only/stack-20.txt",
+      "selected_frames": [
+        "321 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18812  [0x1046532d8]",
+        "321 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 1788  [0x1046385cc]",
+        "321 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)::$_5::operator()(aioi::Tree const&, aioi::JointScore&, double&, bool) const  (in aioi) + 228  [0x10463b2dc]",
+        "+   ! : 35 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,348,...  [0x104623564,0x10462353c,...]",
+        "+   ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104623440]",
+        "+   ! : 3 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,524  [0x104623564,0x1046235ec]",
+        "+   ! 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104623564]",
+        "+     1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104623564]",
+        "+ ! : 20 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,140,...  [0x104623564,0x10462346c,...]",
+        "+ ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104623414]",
+        "+ ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104623440]",
+        "+ ! : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104623564]"
+      ]
+    },
+    {
+      "method": "stream",
+      "mode": "fixed-root-only",
+      "at_seconds": 50,
+      "phase": "root-scoring",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": false,
+      "stack_sha256": "d328c690090f5f4ba929b989eb36e5b62d210c06cdac8094f7aaf901096a8dd7",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/stream-fixed-root-only/stack-50.txt",
+      "selected_frames": [
+        "320 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18812  [0x1046532d8]",
+        "320 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 1788  [0x1046385cc]",
+        "320 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)::$_5::operator()(aioi::Tree const&, aioi::JointScore&, double&, bool) const  (in aioi) + 228  [0x10463b2dc]",
+        "+   ! 33 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x104623564,0x104623488,...]",
+        "+   ! 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104623414]",
+        "+   ! 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x104623440]",
+        "+   ! 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x104623564]",
+        "+   ! : 31 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x104623564,0x104623488,...]",
+        "+   ! : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x104623414]",
+        "+   ! : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 140,524  [0x10462346c,0x1046235ec]",
+        "+     1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 140  [0x10462346c]",
+        "+   ! : 28 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x104623564,0x104623488,...]"
+      ]
+    },
+    {
+      "method": "stream",
+      "mode": "ML-normal",
+      "at_seconds": 1,
+      "phase": "initial-or-search-score",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": true,
+      "stack_sha256": "27badd6059765085af8a80c11d63693128f4dc0001ed572c8dc59c46d1d3caa7",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/stream-ML-normal/stack-1.txt",
+      "selected_frames": [
+        "290 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 18812  [0x102b0f2d8]",
+        "+ 290 aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)  (in aioi) + 888  [0x102af4248]",
+        "+   !   : | 35 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,168,...  [0x102adf564,0x102adf488,...]",
+        "+   !   : | 3 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,504,...  [0x102adf564,0x102adf5d8,...]",
+        "+   !   : 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 168,396  [0x102adf488,0x102adf56c]",
+        "+   !     1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388  [0x102adf564]",
+        "+   !   : | 28 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 388,548,...  [0x102adf564,0x102adf604,...]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x102adf414]",
+        "+   !   : | 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 96  [0x102adf440]",
+        "+   !   : | 2 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 168,396  [0x102adf488,0x102adf56c]",
+        "+   !   : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 52  [0x102adf414]",
+        "+   !   : 1 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 168  [0x102adf488]"
+      ]
+    },
+    {
+      "method": "stream",
+      "mode": "ML-normal",
+      "at_seconds": 20,
+      "phase": "independent-dense-final-verification",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": true,
+      "stack_sha256": "4b0aab188baeeb475b973b5dd3102f3a4b84a986e3fcb34f6139ca0d64fbeb15",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/stream-ML-normal/stack-20.txt",
+      "selected_frames": [
+        "319 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 20924  [0x102b0fb18]",
+        "319 aioi::score_tree(aioi::Tree const&, aioi::SequenceLikelihood&, aioi::UndatedDtl const*, double, double, double, double)  (in aioi) + 108  [0x102af0778]",
+        "62 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const  (in aioi) + 3972  [0x102add17c]",
+        "+ 62 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const::$_0::operator()(aioi::UndatedDtl::Impl::CachedInside const&, aioi::UndatedDtl::Impl::CachedInside const&) const  (in aioi) + 308  [0x102adf140]",
+        "+   !   34 aioi::(anonymous namespace)::Lu::solve(std::vector<double>) const  (in aioi) + 1000,736,...  [0x102adfd68,0x102adfc60,...]",
+        "+   ! 19 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312,320  [0x102adf518,0x102adf520]",
+        "+     9 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312,320  [0x102adf518,0x102adf520]",
+        "59 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const  (in aioi) + 3736  [0x102add090]",
+        "+ 59 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const::$_0::operator()(aioi::UndatedDtl::Impl::CachedInside const&, aioi::UndatedDtl::Impl::CachedInside const&) const  (in aioi) + 308  [0x102adf140]",
+        "+   !   29 aioi::(anonymous namespace)::Lu::solve(std::vector<double>) const  (in aioi) + 1000,1380,...  [0x102adfd68,0x102adfee4,...]",
+        "+   ! 17 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312,316,...  [0x102adf518,0x102adf51c,...]",
+        "+   ! 12 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312  [0x102adf518]"
+      ]
+    },
+    {
+      "method": "stream",
+      "mode": "ML-normal",
+      "at_seconds": 50,
+      "phase": "independent-dense-final-verification",
+      "has_recipient_means": true,
+      "has_dense_LU_solve": true,
+      "stack_sha256": "d6e1ae4c87ccf27056c09eddd691280d6329194d8f722c3877aa50c1369a63de",
+      "stack_path": "/opt/benchmark/user/repos/aioi/benchmarks/results/root-stream-heldout/timeout-probe/stream-ML-normal/stack-50.txt",
+      "selected_frames": [
+        "318 aioi::run_analysis(aioi::AnalysisOptions const&, bool)  (in aioi) + 20924  [0x102b0fb18]",
+        "318 aioi::score_tree(aioi::Tree const&, aioi::SequenceLikelihood&, aioi::UndatedDtl const*, double, double, double, double)  (in aioi) + 108  [0x102af0778]",
+        "59 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const  (in aioi) + 3736  [0x102add090]",
+        "+ 59 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const::$_0::operator()(aioi::UndatedDtl::Impl::CachedInside const&, aioi::UndatedDtl::Impl::CachedInside const&) const  (in aioi) + 308  [0x102adf140]",
+        "+   !   30 aioi::(anonymous namespace)::Lu::solve(std::vector<double>) const  (in aioi) + 1000,1380,...  [0x102adfd68,0x102adfee4,...]",
+        "+   ! 16 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312,316,...  [0x102adf518,0x102adf51c,...]",
+        "+   ! 12 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312,320  [0x102adf518,0x102adf520]",
+        "58 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const  (in aioi) + 3476  [0x102adcf8c]",
+        "+ 58 aioi::UndatedDtl::evaluate_legacy(aioi::Tree const&, double) const::$_0::operator()(aioi::UndatedDtl::Impl::CachedInside const&, aioi::UndatedDtl::Impl::CachedInside const&) const  (in aioi) + 308  [0x102adf140]",
+        "+   !   31 aioi::(anonymous namespace)::Lu::solve(std::vector<double>) const  (in aioi) + 1000,736,...  [0x102adfd68,0x102adfc60,...]",
+        "+   ! 14 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312  [0x102adf518]",
+        "+     13 aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi) + 312,316,...  [0x102adf518,0x102adf51c,...]"
+      ]
+    }
+  ],
+  "limitation": "Three sampled2s windows per case, not whole-run time fractions. Fixed-root-only stalls in optimized root reconciliation; ML-normal reaches the independent dense final check. No returned tree from killed work."
+}
