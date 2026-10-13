@@ -1,0 +1,10 @@
+{
+  "result_files_verified": 20162,
+  "all_result_hashes_match": true,
+  "ignored_raw_directory": "benchmarks/results/sequence-reuse-heldout-v2",
+  "serial_profile_selected": true,
+  "contended_profile_preserved": true,
+  "prototype_setup_preserved": true,
+  "figure_visually_checked": true,
+  "report_files_untracked_checked_before_stage": true
+}

@@ -5,6 +5,7 @@
 #include "aioi/sha256.hpp"
 #include "aioi/parameters.hpp"
 #include "aioi/optimize.hpp"
+#include "aioi/timing.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iostream>
@@ -353,7 +354,9 @@ void incremental_tests() {
         const auto edges=aioi::postorder(tree);auto id=edges[random()%(edges.size()-1)];tree.nodes[id].length=i%7?.03*(1+i%20):0;
         const double value=cached.evaluate(tree);likelihood_close(value,full.evaluate(tree),1e-8,"10k SPR/root/length cache vs complete BEAGLE");
         if(i%100==0) likelihood_close(value,aioi::reference_sequence_log_likelihood(tree,aioi::compress_patterns(alignment),substitution),1e-8,"Move cache independent native pruning");
-        const auto profile=cached.edge_likelihood(tree,id);auto trial=tree;trial.nodes[id].length=.07;
+        const auto profile=cached.edge_likelihood(tree,id);auto complete=full.edge_likelihood(tree,id);complete.prepare_mixture();
+        expect(profile.inside==complete.inside&&profile.outside==complete.outside&&profile.log_scales==complete.log_scales&&profile.coefficients==complete.coefficients,"10k root-side messages bit-exact against original full path");
+        auto trial=tree;trial.nodes[id].length=.07;
         likelihood_close(profile.evaluate(.07),full.evaluate(trial),1e-8,"Cached edge partials vs complete BEAGLE after moves");
         const double eta=(i%4)*.25;
         likelihood_close(dtl->evaluate(tree,eta).log_likelihood,reference->evaluate(tree,eta).log_likelihood,1e-9,"10k X1 cached F vs raw dense recurrence");
@@ -396,4 +399,36 @@ void incremental_tests() {
     const auto boundary=aioi::maximize_quasi_newton({0.,0.},-5,std::vector<double>{-1,-1},std::vector<double>{1,1},[](const auto& x,double& f) {f=-std::pow(x[0]-2,2)-std::pow(x[1]+1,2);return true;});
     likelihood_close(boundary.x[0],1,1e-6,"Projected BFGS exact upper boundary");likelihood_close(boundary.x[1],-1,1e-6,"Projected BFGS exact lower boundary");
 }
-int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}
+void outside_dependency_tests() {
+    const auto a=aioi::parse_fasta(">a\nACGTNNNN\n>b\nTCGTNNNN\n>c\nGGGTRR??\n>d\nACGT--NN\n","dna");
+    auto tree=aioi::parse_newick("(((a:0,b:0.2):0.1,c:0.3):0.2,d:10);",false);
+    const auto spec=aioi::parse_model("GTR+G4+I",aioi::Datatype::dna);
+    aioi::SubstitutionParameters p;p.gamma_shape=.15;p.invariant_fraction=.6;p.frequencies={.1,.2,.3,.4};
+    auto sub=aioi::make_substitution(spec,aioi::Datatype::dna,p);
+    aioi::SequenceLikelihood cached(a,sub),full(a,sub,false);
+    aioi::TimingSession timing(true);
+    auto messages=[&] {return timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::outside_messages)];};
+    auto check=[&](const aioi::Tree& t,aioi::NodeId id) {
+        const auto x=cached.edge_likelihood(t,id);auto y=full.edge_likelihood(t,id);y.prepare_mixture();
+        expect(x.inside==y.inside&&x.outside==y.outside&&x.log_scales==y.log_scales&&x.coefficients==y.coefficients,"All exact dependency messages survive reassignment/rollback/Q changes");
+        for(double length:{0.,1e-12,.1,10.}) likelihood_close(x.evaluate(length),y.evaluate(length),0,"Reused profile endpoints exact");
+    };
+    const auto edge=aioi::postorder(tree).front();check(tree,edge);const auto count=messages();
+    // Neither the profiled edge length nor an ignored root length belongs to
+    // its root-side dependency. A sibling's length does belong to it.
+    tree.nodes[edge].length=10;tree.nodes[tree.root].length=7;check(tree,edge);
+    expect(messages()==count,"Own edge/root length reuses every root-side message");
+    const auto sibling=tree.nodes[*tree.nodes[edge].parent].children[1];tree.nodes[sibling].length=0;check(tree,edge);
+    expect(messages()>count,"Sibling update invalidates root-side dependency");
+    for(auto id:aioi::postorder(tree)) if(id!=tree.root) check(tree,id);
+    const auto old=tree;
+    for(const auto& t:aioi::root_candidates(tree)) for(auto id:aioi::postorder(t)) if(id!=t.root) check(t,id);
+    tree=aioi::parse_newick("(b:0,a:0.3);",false);check(tree,aioi::postorder(tree).front());
+    tree=aioi::parse_newick(aioi::canonical_newick(old),false);for(auto id:aioi::postorder(tree)) if(id!=tree.root) check(tree,id);
+    aioi::NodeId a_id=0,b_id=0;for(auto id:aioi::postorder(tree)) {if(tree.nodes[id].label=="a") a_id=id;if(tree.nodes[id].label=="b") b_id=id;}
+    std::swap(tree.nodes[a_id].label,tree.nodes[b_id].label);check(tree,a_id);
+    p.frequencies={.4,.3,.2,.1};p.gamma_shape=.7;sub=aioi::make_substitution(spec,aioi::Datatype::dna,p);cached.set_substitution(sub);full.set_substitution(sub);
+    for(auto id:aioi::postorder(tree)) if(id!=tree.root) check(tree,id);
+    expect(timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::outside_reused)]>0,"Root-side cache has observable reuse");
+}
+int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}

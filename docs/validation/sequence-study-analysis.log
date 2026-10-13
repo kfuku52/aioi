@@ -1,0 +1,262 @@
+{
+  "inputs": 104,
+  "families": 16,
+  "equal_work_runs": 208,
+  "equal_work_statuses": {
+    "success": 160,
+    "partial": 48
+  },
+  "exact_state_pairs": 104,
+  "family_geometric_wall_ratio": 0.742364459383112,
+  "CI95_family_wall_ratio": [
+    0.6686109062124724,
+    0.7915979231303999
+  ],
+  "median_pair_wall_ratio": 0.7829887141763797,
+  "equal_time_portfolios": 416,
+  "equal_time_child_processes": 2120,
+  "equal_time_statuses": {
+    "returned": 416
+  },
+  "equal_time_paired_metrics": {
+    "all": {
+      "pairs": 208,
+      "metrics": {
+        "eta_MAE": {
+          "families": 12,
+          "baseline": 0.2601416683367917,
+          "reuse": 0.24897720072161475,
+          "delta": -0.011164467615176943,
+          "CI95_delta": [
+            -0.02574750868393964,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 16,
+          "baseline": 0.09407766712454213,
+          "reuse": 0.09303313873626375,
+          "delta": -0.0010445283882783883,
+          "CI95_delta": [
+            -0.0028331043956043955,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 16,
+          "baseline": 0.040512182563813,
+          "reuse": 0.040265115885020776,
+          "delta": -0.0002470666787922223,
+          "CI95_delta": [
+            -0.0006360317671458976,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 16,
+          "baseline": -2243.5021082376074,
+          "reuse": -2242.754358520925,
+          "delta": 0.7477497166823355,
+          "CI95_delta": [
+            0.1129948181539362,
+            1.5490484273094012
+          ]
+        }
+      }
+    },
+    "known-eta": {
+      "pairs": 192,
+      "metrics": {
+        "eta_MAE": {
+          "families": 12,
+          "baseline": 0.2601416683367917,
+          "reuse": 0.24897720072161475,
+          "delta": -0.011164467615176943,
+          "CI95_delta": [
+            -0.02574750868393964,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 12,
+          "baseline": 0.044026633089133085,
+          "reuse": 0.04263392857142857,
+          "delta": -0.0013927045177045177,
+          "CI95_delta": [
+            -0.0037774725274725275,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 12,
+          "baseline": 0.021919173821347733,
+          "reuse": 0.021589751582958106,
+          "delta": -0.0003294222383896297,
+          "CI95_delta": [
+            -0.0007990688357536183,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 12,
+          "baseline": -2412.0114939828222,
+          "reuse": -2411.0769819712004,
+          "delta": 0.9345120116217913,
+          "CI95_delta": [
+            0.06593982672795089,
+            2.0007670662943915
+          ]
+        }
+      }
+    },
+    "pure-X1": {
+      "pairs": 64,
+      "metrics": {
+        "eta_MAE": {
+          "families": 4,
+          "baseline": 0.22933930133353203,
+          "reuse": 0.1989708984880012,
+          "delta": -0.03036840284553083,
+          "CI95_delta": [
+            -0.06073680569106166,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 4,
+          "baseline": 0.023076923076923078,
+          "reuse": 0.021875000000000002,
+          "delta": -0.001201923076923077,
+          "CI95_delta": [
+            -0.003605769230769231,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 4,
+          "baseline": 0.008516483516483517,
+          "reuse": 0.00809581043956044,
+          "delta": -0.00042067307692307695,
+          "CI95_delta": [
+            -0.0012620192307692308,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 4,
+          "baseline": -2193.2760750613074,
+          "reuse": -2191.0234280391496,
+          "delta": 2.252647022157703,
+          "CI95_delta": [
+            0.0,
+            4.505294044315406
+          ]
+        }
+      }
+    },
+    "DTLX": {
+      "pairs": 128,
+      "metrics": {
+        "eta_MAE": {
+          "families": 8,
+          "baseline": 0.27554285183842153,
+          "reuse": 0.2739803518384215,
+          "delta": -0.0015625000000000014,
+          "CI95_delta": [
+            -0.004687500000000004,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 8,
+          "baseline": 0.054501488095238096,
+          "reuse": 0.053013392857142856,
+          "delta": -0.001488095238095238,
+          "CI95_delta": [
+            -0.004464285714285714,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 8,
+          "baseline": 0.028620518973779843,
+          "reuse": 0.028336722154656938,
+          "delta": -0.00028379681912290606,
+          "CI95_delta": [
+            -0.0008513904573687182,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 8,
+          "baseline": -2521.379203443579,
+          "reuse": -2521.1037589372254,
+          "delta": 0.27544450635383555,
+          "CI95_delta": [
+            0.0,
+            0.7274237789695803
+          ]
+        }
+      }
+    },
+    "MSC": {
+      "pairs": 16,
+      "metrics": {
+        "unrooted_RF": {
+          "families": 4,
+          "baseline": 0.24423076923076925,
+          "reuse": 0.24423076923076925,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 4,
+          "baseline": 0.0962912087912088,
+          "reuse": 0.0962912087912088,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 4,
+          "baseline": -1737.973951001964,
+          "reuse": -1737.7864881701,
+          "delta": 0.18746283186396795,
+          "CI95_delta": [
+            0.0,
+            0.5623884955919038
+          ]
+        }
+      }
+    }
+  },
+  "equal_time_paired_counts": {
+    "paired_returned": 208,
+    "objective_same": 193,
+    "eta_error_same": 182,
+    "RF_same": 205,
+    "selected_cap_same": 193,
+    "objective_up": 15,
+    "eta_error_down": 10,
+    "selected_cap_up": 15,
+    "RF_down": 3
+  },
+  "equal_time_completed_trial_gain_mean": 5326.4807692307695,
+  "maximum_wall_overrun": 0,
+  "wall_elapsed_by_method": {
+    "baseline": {
+      "mean": 0.9821864955889535,
+      "maximum": 1.9842530420282856
+    },
+    "reuse": {
+      "mean": 0.8491727485810631,
+      "maximum": 1.983758541988209
+    }
+  },
+  "limitations": "Single host,1thread;12 truth-known+4 MSC families, two stochastic timing replicates, correlated eta/site prefixes. Prespecified restart portfolio, not native graceful time-limit/resume. Killed work charged but its in-progress incumbent unavailable. Fixed-work large trees do not certify complete1000-leaf inference or1000species/10000gene acceptance."
+}

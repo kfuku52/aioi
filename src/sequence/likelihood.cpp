@@ -209,37 +209,65 @@ struct SequenceLikelihood::Impl {
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     bool incremental;
     std::vector<double> matrix_lengths,native_lengths;
-    std::vector<std::string> beagle_keys,native_keys;
+    // A per-node exact signature, not a hash of a serialized subtree. Tokens
+    // are never recycled, including across rollback, resizing or model updates.
+    // This keeps storage linear and avoids O(depth) strings at every node.
+    using Key=std::array<std::uint64_t,5>;
+    std::uint64_t next_token=0,model_token=0;
+    std::vector<Key> dependencies;
+    std::vector<std::uint64_t> node_tokens,beagle_keys,native_keys;
+    std::vector<std::string> leaf_labels;
+    std::map<std::string,std::size_t> taxa;
     std::vector<int> buffer_layout;
     std::vector<std::vector<double>> native_partials,native_scales,native_matrices;
-    std::vector<std::string> keys(const Tree& tree) const {
-        std::vector<std::string> result(tree.nodes.size());
-        for(auto id:postorder(tree)) {
-            const auto& node=tree.nodes[id];
-            if(node.leaf()) result[id]=json_string(node.label);
-            else for(auto c:node.children) result[id]+="("+result[c]+":"+std::to_string(std::bit_cast<std::uint64_t>(tree.nodes[c].length.value_or(.1)))+")";
+    struct Message {
+        Key key{};std::uint64_t token=0;
+        std::vector<double> values,scales;
+    };
+    std::vector<Message> incoming,outgoing;
+    std::uint64_t fresh_token() {
+        if(next_token==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::resource,"Sequence dependency token space exhausted");
+        return ++next_token;
+    }
+    void keys(const Tree& tree,const std::vector<NodeId>& order) {
+        const auto n=tree.nodes.size();
+        if(node_tokens.size()!=n) {
+            dependencies.assign(n,{});node_tokens.assign(n,0);leaf_labels.assign(n,"");
+            incoming.assign(n,{});outgoing.assign(n,{});
         }
-        return result;
+        for(auto id:order) {
+            const auto& node=tree.nodes[id];
+            Key key{};
+            if(node.leaf()) {
+                if(node_tokens[id]&&dependencies[id][0]==0&&leaf_labels[id]==node.label) key=dependencies[id];
+                else {key={0,taxa.at(node.label),0,0,0};leaf_labels[id]=node.label;}
+            }
+            else {
+                if(node.children.size()!=2) unsupported("Sequence likelihood requires a binary tree");
+                const auto a=node.children[0],b=node.children[1];
+                key={1,node_tokens[a],std::bit_cast<std::uint64_t>(tree.nodes[a].length.value_or(.1)),node_tokens[b],std::bit_cast<std::uint64_t>(tree.nodes[b].length.value_or(.1))};
+            }
+            if(!node_tokens[id]||dependencies[id]!=key) {dependencies[id]=key;node_tokens[id]=fresh_token();}
+        }
     }
     void prepare_native(const Tree& tree) {
         TimingScope timing(TimingPhase::native_prepare);
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
-        if(native_keys.size()!=n) {native_keys.assign(n,"");native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);}
-        const auto current=keys(tree);std::map<std::string,std::size_t> taxa;
-        for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
-        for(auto id:postorder(tree)) {
+        if(native_keys.size()!=n) {native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);}
+        const auto order=postorder(tree);keys(tree,order);
+        for(auto id:order) {
             const auto& node=tree.nodes[id];
             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
                 timing_count(TimingCounter::native_matrices);
                 native_matrices[id].clear();for(double rate:substitution.rates) {auto m=substitution.transition(node.length.value_or(.1)*rate);native_matrices[id].insert(native_matrices[id].end(),m.begin(),m.end());}
                 native_lengths[id]=node.length.value_or(.1);
             }
-            if(incremental&&native_keys[id]==current[id]) continue;
+            if(incremental&&native_keys[id]==node_tokens[id]) continue;
             timing_count(TimingCounter::native_partials);
             auto& values=native_partials[id];auto& scales=native_scales[id];values.assign(sites*cats*4,0);scales.assign(sites*cats,0);
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*4;
-                if(node.leaf()) {auto mask=patterns.masks[site][taxa.at(node.label)];for(unsigned i=0;i<4;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
+                if(node.leaf()) {auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<4;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
                 else {
                     if(node.children.size()!=2) unsupported("Edge likelihood requires binary DNA tree");
                     const auto a=node.children[0],b=node.children[1];scales[k]=native_scales[a][k]+native_scales[b][k];
@@ -248,10 +276,58 @@ struct SequenceLikelihood::Impl {
                     if(maximum>0) {for(unsigned i=0;i<4;++i) values[offset+i]/=maximum;scales[k]+=std::log(maximum);}else scales[k]=-std::numeric_limits<double>::infinity();
                 }
             }
-            native_keys[id]=current[id];
+            native_keys[id]=node_tokens[id];
         }
     }
+    static double normalize(double* values) {
+        const double maximum=*std::max_element(values,values+4);
+        if(maximum==0) return -std::numeric_limits<double>::infinity();
+        for(unsigned i=0;i<4;++i) values[i]/=maximum;
+        return std::log(maximum);
+    }
+    void root_message(NodeId root) {
+        auto& m=incoming[root];const Key key{model_token,0,0,0,1};
+        if(m.token&&m.key==key) return;
+        const auto size=patterns.masks.size()*substitution.rates.size();
+        m.values.resize(size*4);m.scales.assign(size,0);
+        for(std::size_t k=0;k<size;++k) std::copy_n(substitution.frequencies.data(),4,m.values.data()+k*4);
+        m.key=key;m.token=fresh_token();
+    }
+    void sibling_message(const Tree& tree,NodeId child) {
+        const auto parent=*tree.nodes[child].parent;
+        const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
+        const auto& source=incoming[parent];auto& m=outgoing[child];
+        const Key key{source.token,node_tokens[sibling],std::bit_cast<std::uint64_t>(tree.nodes[sibling].length.value_or(.1)),0,2};
+        if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+        const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+        m.values.resize(sites*cats*4);m.scales.resize(sites*cats);
+        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+            const auto k=site*cats+cat,offset=k*4;
+            for(unsigned i=0;i<4;++i) {
+                double value=0;for(unsigned j=0;j<4;++j) value+=native_matrices[sibling][cat*16+i*4+j]*native_partials[sibling][offset+j];
+                m.values[offset+i]=source.values[offset+i]*value;
+            }
+            // Preserve the original two additions and normalization order.
+            m.scales[k]=source.scales[k];m.scales[k]+=native_scales[sibling][k]+normalize(m.values.data()+offset);
+        }
+        m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
+    }
+    void propagated_message(const Tree& tree,NodeId child) {
+        const auto& source=outgoing[child];auto& m=incoming[child];
+        const Key key{source.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
+        if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+        const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+        m.values.assign(sites*cats*4,0);m.scales.resize(sites*cats);
+        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+            const auto k=site*cats+cat,offset=k*4;
+            for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*16+i*4+j];
+            m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
+        }
+        m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
+    }
     Impl(const Alignment& a,Substitution s,bool cache):patterns(compress_patterns(a)),substitution(std::move(s)),incremental(cache) {
+        model_token=fresh_token();
+        for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
         const int tips=static_cast<int>(patterns.taxa.size());
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
@@ -283,6 +359,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
     checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
     impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();impl_->native_keys.clear();
+    impl_->model_token=impl_->fresh_token();impl_->incoming.clear();impl_->outgoing.clear();impl_->node_tokens.clear();
 }
 EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge) const {
     TimingScope timing(TimingPhase::edge_prepare);
@@ -300,23 +377,31 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
     for(unsigned i=0;i<4;++i) for(unsigned k=0;k<4;++k) {const double root=std::sqrt(s.frequencies[i]);left_basis[i*4+k]=s.eigenvectors[i*4+k]/root;right_basis[i*4+k]=s.eigenvectors[i*4+k]*root;}
     auto normalize=[](double* values) {const double maximum=*std::max_element(values,values+4);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<4;++i) values[i]/=maximum;return std::log(maximum);};
     TimingScope outside_timing(TimingPhase::edge_outside);
+    if(impl_->incremental) {
+        impl_->root_message(tree.root);
+        for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
+        impl_->sibling_message(tree,edge);
+    }
     for(std::size_t cat=0;cat<categories;++cat) {
         for(std::size_t site=0;site<count;++site) {
             const auto k=site*categories+cat,offset=k*4;
             const auto& matrices=impl_->native_matrices;
             const auto& partial=impl_->native_partials;
             const auto& scales=impl_->native_scales;
-            std::vector<double> outside=s.frequencies;double log_scale=0;NodeId parent=tree.root;
+            std::vector<double> outside;double log_scale=0;NodeId parent=tree.root;
+            if(impl_->incremental) {
+                const auto& message=impl_->outgoing[edge];outside.assign(message.values.begin()+static_cast<std::ptrdiff_t>(offset),message.values.begin()+static_cast<std::ptrdiff_t>(offset+4));log_scale=message.scales[k];
+            } else outside=s.frequencies;
             auto through_sibling=[&](NodeId child) {
                 const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
                 for(unsigned i=0;i<4;++i) {double value=0;for(unsigned j=0;j<4;++j) value+=matrices[sibling][cat*16+i*4+j]*partial[sibling][offset+j];outside[i]*=value;}
                 log_scale+=scales[sibling][k]+normalize(outside.data());
             };
-            for(auto child:path) {
+            if(!impl_->incremental) for(auto child:path) {
                 through_sibling(child);std::vector<double> next(4,0);for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) next[j]+=outside[i]*matrices[child][cat*16+i*4+j];
                 outside=std::move(next);log_scale+=normalize(outside.data());parent=child;
             }
-            through_sibling(edge);
+            if(!impl_->incremental) through_sibling(edge);
             profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
             for(unsigned i=0;i<4;++i) {profile.inside[offset+i]=partial[edge][offset+i];profile.outside[offset+i]=outside[i];}
             for(unsigned k=0;k<4;++k) {
@@ -409,10 +494,10 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     std::vector<int> buffer(tree.nodes.size(),-1);std::map<std::string,int> tip_index;
     for(int i=0;i<tips;++i) tip_index[patterns.taxa[static_cast<std::size_t>(i)]]=i;
     std::vector<BeagleOperation> operations;std::vector<int> scale_indices;
-    const auto keys=impl_->keys(tree);
-    if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),"");
+    impl_->keys(tree,order);
+    if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),0);
     int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?tip_index.at(tree.nodes[id].label):tips+internal++;
-    if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),"");
+    if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
     impl_->buffer_layout=buffer;
 
     for(auto id:order) {
@@ -421,9 +506,9 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
         else {
             if(node.children.size()!=2) unsupported("Baseline sequence backend requires binary gene tree");
             const int scale=buffer[id]-tips;scale_indices.push_back(scale);
-            if(!impl_->incremental||impl_->beagle_keys[id]!=keys[id]+":"+std::to_string(buffer[id]))
+            if(!impl_->incremental||impl_->beagle_keys[id]!=impl_->node_tokens[id])
                 operations.push_back({buffer[id],scale,BEAGLE_OP_NONE,buffer[node.children[0]],static_cast<int>(node.children[0]),buffer[node.children[1]],static_cast<int>(node.children[1])});
-            impl_->beagle_keys[id]=keys[id]+":"+std::to_string(buffer[id]);
+            impl_->beagle_keys[id]=impl_->node_tokens[id];
         }
         if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
             std::vector<double> matrices;

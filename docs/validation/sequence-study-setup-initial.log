@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/sequence_reuse_study.py", line 279, in <module>
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['setup','run','analyze']);p.add_argument('--directory',type=Path,required=True);a=p.parse_args();globals()[a.phase](a.directory.resolve())
+                                                                                                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/sequence_reuse_study.py", line 54, in setup
+    binary_sha256={str(p.relative_to(ROOT)):sha(p) for p in binaries},original_sha256={str(p.relative_to(ROOT)):sha(p) for p in originals})
+                                                                                                                ^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/sequence_reuse_study.py", line 25, in sha
+    def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+                                     ^^^^^^^^^^^^^^
+  File "/opt/benchmark/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/opt/benchmark/user/repos/aioi/docs/original_bundle.sha256'

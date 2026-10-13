@@ -1,0 +1,13 @@
+{
+  "metadata_selection": "First two pure/DTLX/MSC families; generating eta.3 or unknown;500sites. Chosen without outcomes; post-hoc verification/profiling cost excluded from primary budgets.",
+  "measurement": "profiles-serial",
+  "runs": 12,
+  "states_equal_to_unprofiled": true,
+  "median_ratios": {
+    "native_prepare": 0.7074525884784042,
+    "edge_outside": 0.2578708305212705,
+    "edge_prepare": 0.3328118992737371,
+    "branch_optimization": 0.5037514978653311,
+    "run": 0.6386796838571195
+  }
+}

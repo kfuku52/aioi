@@ -1,5 +1,60 @@
 # Implementation status
 
+## Sequence root-side and dependency reuse (2026-10-13)
+
+M6 replaces serialized subtree keys with exact ordered child-token/branch-bit
+tuples and non-recycled generations, and lazily retains root-side incoming/
+sibling messages. Model changes invalidate numerical state; BEAGLE buffer-layout
+changes invalidate its partials. Original complete root-path calculation remains
+behind incremental=false. Normalization/operation order, M2 sequence math,
+M3 DTL/X1 model and M4 optimizer/shortlists/evaluation charges are unchanged.
+Metadata is linear in nodes; lazy numerical messages are O(nodes*patterns*cats).
+Per-call linear dependency and depth path checks remain; no total-RSS limit.
+
+Release/reference CTest **26/26**, ASan/UBSan native **18/18** pass; model suite
+**77,874 checks**, including10,000 bit-exact root-side profile comparisons across
+SPR/root/length/Q/ASRV/rollback, and targeted size/ID/label/sibling/endpoint
+invalidation and observed reuse. Additional test's initial stale NodeId after
+reparse was repaired; initial/final logs retained. Reference-off/benchmark-off/
+test-off native build finds no Python; cleared environment/unavailable PATH
+80-search-trial auto-DTLX returns expected exit6. Original21-file manifest and
+22ZIP entries match. No new full deployment/T-B01..08 audit is claimed.
+
+Frozen6b0ce77 baseline versus new build, new seed2026121301:16 independent
+families/104 inputs (12 known-X1-eta families,4 MSC controls; NJ,100/500 sites).
+**208 equal-counted-allowance runs (60000 total, incl final+diagnostics)** return
+160success/48partial. **All104 tree/model/score/search/diagnostic/trace pairs
+exactly agree**. Wall median ratio **.782989** (~21.7% shorter), family geometric
+ratio **.742364**,95%CI **[.668611,.791598]**, single host/1thread/serial order.
+
+**416 equal2s portfolios/2120 children**,2 timing replicates, all return verified
+incumbents within allowance; recorded overrun0. Same predefined ascending trial
+caps, initialization/final verification/diagnostics/output/restarts/killed work
+charged to wall time. Known-eta family MAE **.260142→.248977**; all-family RF
+**.094078→.093033**. Difference95%CIs **[-.025748,0] / [-.002833,0]** include0;
+accuracy superiority is not established. Joint objective improves15/208 pairs,
+eta error10/192,RF3/208; remainder tied. This is a common development CLI
+portfolio retaining emitted results, not native graceful --time-limit/resume;
+unemitted progress from killed children is unavailable. MSC has no eta truth.
+
+36 fixed-work cases×2engines:68success/4baseline30s timeouts. All36 reuse cases
+finish;32 common completed checksums/edge errors exactly match, tolerance1e-7.
+1000balanced JC coordinate work **2.745→.632s**;1000ladder baseline times out,
+reuse sample2.931s. Direct native trees bypass existing512 input-depth limit only
+in the development generator. These are sequence kernels, not full1000-leaf
+inference. Message storage can increase peak RSS (50/100balanced GTR+G4 fixed
+work36.9→64.3MiB), while512ladder JC coordinate removes long strings and drops
+73.8→22.1MiB. Streaming/memory limits/root-DTL/large dense setup remain pending.
+
+Independent audit checks2251record contracts,416portfolio selections,1248
+DendroPy RF comparisons and126unique-state SciPy/dense-archived replays;
+max errors9.09e-12(sequence)/9.09e-13(dense score), plus139source/12binary-library/
+380input/23original hashes. Serial metadata-selected additional12profiles match
+unprofiled state/trace; outside ratio.258,native prepare.707. Initial contended
+additional profiling is preserved and excluded. All raw outputs/failed setup/
+timeouts remain. See [results/design/reproduction](dtlx_sequence_reuse.md).
+MSC regularization stays off; no publication, remote creation or push.
+
 ## Opt-in timing and scale benchmarks (2026-10-13)
 
 `infer`/`evaluate --profile-timing JSON_PATH` adds a separate opt-in steady-clock

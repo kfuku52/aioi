@@ -22,7 +22,8 @@ constexpr std::array counter_names{
     "dtl_backends_completed","dtl_iterative_solves","dtl_dense_solves","dtl_triangular_solves",
     "dtl_max_iterations","dtl_subtree_hits","dtl_raw_hits","dtl_joins","dtl_cache_clears",
     "dtl_extinction_iterations","edge_path_hops","edge_path_pattern_categories",
-    "beagle_matrices","beagle_partials","native_matrices","native_partials","nni_candidates","spr_candidates","root_candidates"};
+    "beagle_matrices","beagle_partials","native_matrices","native_partials","nni_candidates","spr_candidates","root_candidates",
+    "outside_messages","outside_reused"};
 static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
 static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
 }

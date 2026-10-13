@@ -71,18 +71,23 @@ int main(int argc,char** argv) {try {
     if(ns<2||ng<ns||ng>10000||sites>10000||repeats>100||(tree_shape!="balanced"&&tree_shape!="ladder")||(enabled!="on"&&enabled!="off")||(model!="JC"&&model!="GTR+G4")) throw std::runtime_error("Unsupported benchmark design");
     const auto data=generate(ns,ng,sites,tree_shape=="ladder",model,seed);
     if(mode=="generate") {if(argc!=11) throw std::runtime_error("generate requires new directory");export_data(data,argv[10]);std::cout<<"{\"generated\":true}\n";return 0;}
-    if(mode!="branches"&&mode!="rates"&&mode!="evaluate") throw std::runtime_error("Unknown fixed-work mode");
+    if(mode!="branches"&&mode!="coordinate"&&mode!="rates"&&mode!="evaluate") throw std::runtime_error("Unknown fixed-work mode");
     aioi::TimingSession session(enabled=="on");aioi::TimingScope run(aioi::TimingPhase::run);
     std::vector<double> samples;double checksum=0,max_edge_error=0;std::size_t patterns=0;
     // Repeat0 is an explicit warmup; timings/counters include every repetition.
     for(std::size_t repeat=0;repeat<=repeats;++repeat) {
         const auto begun=std::chrono::steady_clock::now();
-        if(mode=="branches") {
-            aioi::SequenceLikelihood sequence(data.alignment,data.substitution);patterns=sequence.pattern_count();const auto ll=sequence.evaluate(data.gene);
-            for(auto id:aioi::postorder(data.gene)) if(id!=data.gene.root) {
-                auto edge=sequence.edge_likelihood(data.gene,id);const auto d=edge.derivatives(.05);
+        if(mode=="branches"||mode=="coordinate") {
+            auto tree=data.gene;
+            aioi::SequenceLikelihood sequence(data.alignment,data.substitution);patterns=sequence.pattern_count();auto ll=sequence.evaluate(tree);
+            for(auto id:aioi::postorder(tree)) if(id!=tree.root) {
+                auto edge=sequence.edge_likelihood(tree,id);const auto d=edge.derivatives(.05);
                 max_edge_error=std::max(max_edge_error,std::abs(d[0]-ll));
                 checksum+=d[0]+d[1]+d[2]+edge.evaluate(.12);
+                // A sequential accepted-coordinate workload, as opposed to
+                // preparing every edge on a single unchanged tree. Same
+                // analytic trials and whole-tree verification in both engines.
+                if(mode=="coordinate") {tree.nodes[id].length=.051;ll=sequence.evaluate(tree);checksum+=ll;}
             }
             if(max_edge_error>1e-7) throw std::runtime_error("Fixed-edge derivatives fail whole-tree likelihood check");
         }else {
