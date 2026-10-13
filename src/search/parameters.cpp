@@ -47,7 +47,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
                 else if(cached&&same(p,cached_rates)) {backend=cached.get();++backend_reuses_;}
                 else {cached=make_dtl(p);cached_rates=p;backend=cached.get();++backend_builds_;}
                 const auto r=backend->evaluate(tree,eta);
-                out.reconciliation=r.log_likelihood;out.ascertainment_correction=r.log_ascertainment_correction;out.parameter_prior=-model_.eta_penalty*eta;out.objective=out.sequence+r.log_likelihood+out.parameter_prior;
+                out.reconciliation=r.log_likelihood;out.ascertainment_correction=r.log_ascertainment_correction;out.parameter_prior=eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);out.objective=out.sequence+r.log_likelihood+out.parameter_prior;
                 if(out.objective>global_score.objective+1e-8) {global=p;global_eta=eta;global_score=out;++updates_;}
             } catch(const Error& e) {
                 if(e.code()!=ExitCode::input) throw;
@@ -57,10 +57,17 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
         };
         bool complete=true;std::vector<DtlParameters> starts{rates_};
         if(first_) {starts.push_back({.01,report_.reconciliation=="DL"?0:.01,.1});starts.push_back({.3,report_.reconciliation=="DL"?0:.1,1});}
+        std::vector<double> eta_starts{model_.eta,.2,.5};
+        if(first_&&estimate_eta_&&model_.eta_hint) {
+            bool duplicate=false;
+            for(std::size_t i=0;i<starts.size();++i) if(same(starts[i],rates_)&&eta_starts[i]==*model_.eta_hint) duplicate=true;
+            if(!duplicate) {starts.push_back(rates_);eta_starts.push_back(*model_.eta_hint);}
+        }
         for(std::size_t start_index=0;start_index<starts.size();++start_index) {
             auto p=starts[start_index];
-            double eta=estimate_eta_&&first_?std::vector<double>{model_.eta,.2,.5}[start_index]:model_.eta;JointScore local=score;
+            double eta=estimate_eta_&&first_?eta_starts[start_index]:model_.eta;JointScore local=score;
             if(!evaluate(p,eta,local)) {complete=false;break;}
+            if(start_index==3) ++eta_hint_starts_;
             std::vector<unsigned> dimensions{0,2};if(report_.reconciliation!="DL") dimensions.insert(dimensions.begin()+1,1);
             std::vector<double> simplex_start;for(auto axis:dimensions) simplex_start.push_back(std::log1p(rate(p,axis)));
             const double eta_scale=std::log1p(rate_upper);
@@ -154,7 +161,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 }
 std::string ParameterEstimator::diagnostics(const Tree& tree) {
     std::ostringstream out;out<<std::setprecision(17);
-    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":\"explicit_linear_eta_penalty\",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
+    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
     bool comma=false;
     if(dtl_) for(unsigned axis=0;axis<4;++axis) {
         if((axis==1&&report_.reconciliation=="DL")||(axis==3&&!estimate_eta_)) continue;

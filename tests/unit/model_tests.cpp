@@ -290,20 +290,39 @@ void parameter_tests() {
     close(profile.score.objective-baseline.objective,std::log(27./8),1e-9,"Root/eta barrier gain matches exact channel");
     consumed=0;const auto regularized=aioi::profile_root_eta(b6,d6,baseline,1./3,4,consumed,100);
     close(regularized.eta,.5,3e-5,"Explicit eta penalty has the analytic interior optimum");
+    consumed=0;const double precision=16,center=.25;
+    const auto ridge=aioi::profile_root_eta(b6,d6,baseline,1./3,0,consumed,100,precision,center,.9);
+    close(ridge.eta,(center+std::sqrt(center*center+4/precision))/2,3e-5,"MSC eta quadratic penalty has analytic optimum on exact X1 kernel");
     for(std::size_t cap:{1,2,4,8,16,30}) {
         consumed=0;const auto partial=aioi::profile_root_eta(b6,d6,baseline,1./3,4,consumed,cap);
         expect(consumed<=cap&&consumed==partial.evaluations,"Root/eta trials share the strict cap");
         close(partial.score.objective,d6.evaluate(b6,partial.eta).log_likelihood-4*partial.eta,1e-9,"Interrupted root profile retains matching eta and true score");
+        consumed=0;const auto hinted=aioi::profile_root_eta(b6,d6,baseline,1./3,0,consumed,cap,precision,center,.9);
+        expect(consumed<=cap,"Guided root profile shares cap");
+        close(hinted.score.objective,d6.evaluate(b6,hinted.eta).log_likelihood-precision*std::pow(hinted.eta-center,2),1e-9,"Interrupted guided profile keeps matching quadratic score");
     }
     // Penalized coupled parameter fits must restore the same criterion at every
     // budget interruption, rather than comparing ML trials to penalized states.
     for(std::size_t cap:{1,5,50,500,3000}) {
         aioi::SubstitutionParameters sp;auto p=aioi::DtlParameters{.1,.1,.2};auto d=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,p);
         aioi::SearchModel model{seq,d.get(),.2,{}};model.eta_penalty=4;
-        auto score=aioi::score_tree(tx,seq,d.get(),.2,4);std::size_t used=1;const double before=score.objective;
+        model.eta_precision=precision;model.eta_center=center;model.eta_hint=.9;
+        auto score=aioi::score_tree(tx,seq,d.get(),.2,4,precision,center);std::size_t used=1;const double before=score.objective;
         aioi::ParameterEstimator fit(rx,mx,"uniform",true,true,sp,p,d,model);fit.fit(tx,score,used,cap);
         expect(used<=cap&&score.objective>=before-1e-8,"Penalized fit preserves budget and criterion incumbent");
-        close(score.objective,aioi::score_tree(tx,seq,d.get(),model.eta,4).objective,1e-8,"Interrupted penalized fit state is independently replayable");
+        close(score.objective,aioi::score_tree(tx,seq,d.get(),model.eta,4,precision,center).objective,1e-8,"Interrupted penalized fit state is independently replayable");
+    }
+    // An identical eta/rate starting state is not an additional proposal.
+    std::array<std::size_t,2> counts{};std::array<double,2> objectives{},etas{};
+    for(unsigned scenario=0;scenario<2;++scenario) {
+      for(unsigned hinted=0;hinted<2;++hinted) {
+        aioi::SubstitutionParameters sp;auto p=scenario?aioi::DtlParameters{.01,.01,.1}:aioi::DtlParameters{.1,.1,.2};auto d=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,p);
+        const double initial_eta=scenario?.25:.2; aioi::SearchModel model{seq,d.get(),initial_eta,{}};if(hinted) model.eta_hint=.2;
+        auto score=aioi::score_tree(tx,seq,d.get(),initial_eta);counts[hinted]=1;
+        aioi::ParameterEstimator fit(rx,mx,"uniform",true,true,sp,p,d,model);fit.fit(tx,score,counts[hinted],10000);objectives[hinted]=score.objective;etas[hinted]=model.eta;
+      }
+      expect(counts[0]==counts[1],"Duplicate eta hint must spend no additional evaluations");
+      close(objectives[0],objectives[1],1e-12,"Duplicate eta hint preserves optimizer score");close(etas[0],etas[1],1e-12,"Duplicate eta hint preserves optimizer eta");
     }
 
 }

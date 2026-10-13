@@ -1,0 +1,110 @@
+{
+  "kind": "Post-hoc descriptive parameter-compensation/root audit, not event detection or a new primary criterion.",
+  "source_sha256": "a46dfffff718067bf1411314f3b4152a38fd1af1252246a23089203012e30795",
+  "results": {
+    "pure-X1": {
+      "DTLX": {
+        "emitted": 64,
+        "family_mean_transfer_propensity": 0.0,
+        "positive_transfer_propensity_fraction": 0.0,
+        "family_root_accuracy": 0.625,
+        "family_mean_raw_joint_log_likelihood": -2199.3890090321192,
+        "family_mean_penalty": 0.0
+      },
+      "proposal": {
+        "emitted": 64,
+        "family_mean_transfer_propensity": 0.0,
+        "positive_transfer_propensity_fraction": 0.0,
+        "family_root_accuracy": 0.625,
+        "family_mean_raw_joint_log_likelihood": -2199.3890090321192,
+        "family_mean_penalty": 0.0
+      },
+      "regularized": {
+        "emitted": 64,
+        "family_mean_transfer_propensity": 0.0,
+        "positive_transfer_propensity_fraction": 0.0,
+        "family_root_accuracy": 0.8125,
+        "family_mean_raw_joint_log_likelihood": -2199.627965053048,
+        "family_mean_penalty": -0.2055569660515365
+      }
+    },
+    "DTLX": {
+      "DTLX": {
+        "emitted": 128,
+        "family_mean_transfer_propensity": 0.1242854441836682,
+        "positive_transfer_propensity_fraction": 0.625,
+        "family_root_accuracy": 0.3515625,
+        "family_mean_raw_joint_log_likelihood": -2320.0888253058165,
+        "family_mean_penalty": 0.0
+      },
+      "proposal": {
+        "emitted": 128,
+        "family_mean_transfer_propensity": 0.12428616473110968,
+        "positive_transfer_propensity_fraction": 0.625,
+        "family_root_accuracy": 0.3515625,
+        "family_mean_raw_joint_log_likelihood": -2320.088825305106,
+        "family_mean_penalty": 0.0
+      },
+      "regularized": {
+        "emitted": 128,
+        "family_mean_transfer_propensity": 0.13441538312919554,
+        "positive_transfer_propensity_fraction": 0.625,
+        "family_root_accuracy": 0.3125,
+        "family_mean_raw_joint_log_likelihood": -2320.368380971576,
+        "family_mean_penalty": -0.10148609811717882
+      }
+    },
+    "MSC": {
+      "DTLX": {
+        "emitted": 48,
+        "family_mean_transfer_propensity": 0.1089560543203763,
+        "positive_transfer_propensity_fraction": 0.5833333333333334,
+        "family_root_accuracy": 0.3958333333333333,
+        "family_mean_raw_joint_log_likelihood": -2446.3490449013157,
+        "family_mean_penalty": 0.0
+      },
+      "proposal": {
+        "emitted": 48,
+        "family_mean_transfer_propensity": 0.11832250711066854,
+        "positive_transfer_propensity_fraction": 0.5833333333333334,
+        "family_root_accuracy": 0.3958333333333333,
+        "family_mean_raw_joint_log_likelihood": -2451.9665552487,
+        "family_mean_penalty": 0.0
+      },
+      "regularized": {
+        "emitted": 48,
+        "family_mean_transfer_propensity": 0.13188619647045152,
+        "positive_transfer_propensity_fraction": 0.5833333333333334,
+        "family_root_accuracy": 0.4791666666666667,
+        "family_mean_raw_joint_log_likelihood": -2452.3089696279562,
+        "family_mean_penalty": -0.40968329169182405
+      }
+    },
+    "MLMSC-II": {
+      "DTLX": {
+        "emitted": 24,
+        "family_mean_transfer_propensity": 0.029638432314857615,
+        "positive_transfer_propensity_fraction": 0.25,
+        "family_root_accuracy": 0.5833333333333334,
+        "family_mean_raw_joint_log_likelihood": -1370.1366849994001,
+        "family_mean_penalty": 0.0
+      },
+      "proposal": {
+        "emitted": 24,
+        "family_mean_transfer_propensity": 0.029638432314857615,
+        "positive_transfer_propensity_fraction": 0.25,
+        "family_root_accuracy": 0.5833333333333334,
+        "family_mean_raw_joint_log_likelihood": -1370.1366849984995,
+        "family_mean_penalty": 0.0
+      },
+      "regularized": {
+        "emitted": 24,
+        "family_mean_transfer_propensity": 0.045573579503755825,
+        "positive_transfer_propensity_fraction": 0.3333333333333333,
+        "family_root_accuracy": 0.6666666666666666,
+        "family_mean_raw_joint_log_likelihood": -1370.367961719249,
+        "family_mean_penalty": -0.15374496472198548
+      }
+    }
+  }
+}

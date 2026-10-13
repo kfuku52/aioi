@@ -70,6 +70,16 @@ inputs, selection yields 0 RF improvements, 134 ties and 2 capped-search losses;
 no accuracy or speed gain is established. See
 [implementation, limitations and comparison](docs/local_msc_guidance.md).
 
+`--msc-eta proposal|regularized` uses a local-MSC residual as an eta search seed
+or as an explicit data-dependent quadratic penalty. DNA JC auto-DTLX inference
+only; default off. `--msc-eta-strength` controls the penalty, with its actual
+contribution reported separately. The residual is a single-edge approximation,
+not an exact projection of the family-rooted X1 channel or an ILS rate. See
+[eta assistance, calibration and equal-budget comparison](docs/msc_eta_assistance.md).
+In 264 fresh inputs, regularization leaves combined known-eta MAE nearly equal
+(.252718 -> .252994), has mixed tree effects, and no speed gain. It remains
+experimental; large-eta underestimation and zero-eta errors can worsen.
+
 Analysis JSON meets the minimum run schema, but its **file contract is
 baseline-partial**: gene tree, run/diagnostics, quality and search trace only.
 Latent tree/reconciliation are unavailable; no completed marker is emitted.

@@ -11,14 +11,18 @@
 #include <numeric>
 
 namespace aioi {
-JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const UndatedDtl* dtl,double eta,double penalty) {
+double eta_regularization(double eta,double linear,double precision,double center) {
+    return -linear*eta-precision*(eta-center)*(eta-center);
+}
+JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const UndatedDtl* dtl,double eta,double penalty,double precision,double center) {
     JointScore score;score.sequence=sequence.evaluate(tree);
     if(dtl) {const auto r=dtl->evaluate(tree,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
-    score.parameter_prior=-penalty*eta;
+    score.parameter_prior=eta_regularization(eta,penalty,precision,center);
     score.objective=score.sequence+score.reconciliation+score.parameter_prior;return score;
 }
 RootEtaProfile profile_root_eta(const Tree& tree,const UndatedDtl& dtl,const JointScore& baseline,
-    double eta,double penalty,std::size_t& evaluations,std::size_t budget) {
+    double eta,double penalty,std::size_t& evaluations,std::size_t budget,
+    double precision,double center,std::optional<double> hint) {
     RootEtaProfile best;best.eta=eta;best.score=baseline;
     best.score.reconciliation=best.score.objective=-std::numeric_limits<double>::infinity();
     auto trial=[&](double value,double& objective) {
@@ -26,13 +30,14 @@ RootEtaProfile profile_root_eta(const Tree& tree,const UndatedDtl& dtl,const Joi
         ++evaluations;++best.evaluations;
         const auto r=dtl.evaluate(tree,value);auto s=baseline;
         s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
-        s.parameter_prior=-penalty*value;s.objective=s.sequence+s.reconciliation+s.parameter_prior;
+        s.parameter_prior=eta_regularization(value,penalty,precision,center);s.objective=s.sequence+s.reconciliation+s.parameter_prior;
         objective=s.objective;
         if(s.objective>best.score.objective) {best.score=s;best.eta=value;}
         return true;
     };
     double value=0;if(!trial(eta,value)) return best;
     for(double start:{0.,.2,.5,1.}) if(start!=eta&&!trial(start,value)) return best;
+    if(hint&&*hint!=eta&&*hint!=0&&*hint!=.2&&*hint!=.5&&*hint!=1&&!trial(*hint,value)) return best;
     if(std::isfinite(best.score.objective)) {
         const auto fit=maximize_bounded(0,1,best.eta,best.score.objective,trial,2e-5,24);
         best.complete=fit.complete;
@@ -130,14 +135,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(options.root_search=="fixed") unsupported("A fixed root requires a rooted input tree");
         tree=root_candidates(tree).front();
     }
-    SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty);result.evaluations=1;
+    SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);result.evaluations=1;
     auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());};
     trace("initial");
     auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr) {
         if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
         // Undated reconciliation does not depend on substitution branch lengths.
         if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);score.objective=score.sequence+score.reconciliation+score.parameter_prior;}
-        else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty);
+        else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
         ++result.evaluations;return true;
     };
     auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
@@ -212,14 +217,14 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;};
     auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile) {
         if(model.reconciliation&&profile&&model.profile_root_eta) {
-            const auto fitted=profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations);
+            const auto fitted=profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint);
             score=fitted.score;eta=fitted.eta;result.root_eta_evaluations+=fitted.evaluations;
             if(!fitted.complete) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
         } else {
             if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
             if(model.reconciliation) {
                 const auto r=model.reconciliation->evaluate(t,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;
-                score.parameter_prior=-model.eta_penalty*eta;score.objective=score.sequence+score.reconciliation+score.parameter_prior;
+                score.parameter_prior=eta_regularization(eta,model.eta_penalty,model.eta_precision,model.eta_center);score.objective=score.sequence+score.reconciliation+score.parameter_prior;
             }
             ++result.evaluations;
         }

@@ -1,5 +1,6 @@
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
@@ -22,6 +23,16 @@ int main() {try {
     }near(sum,1);
     const auto ac=parse_newick("((a,c),(b,d));",false);if(!(guide.rank(ac)>guide.rank(parse_newick("((a,b),(c,d));",false)))) throw std::runtime_error("sequence evidence must be able to outweigh MSC prior");
     near(guide.rank(ac),guide.rank(parse_newick("(c,(a,(b,d)));",false)));
+    const auto hint=guide.eta_hint();near(hint.MSC_discordance,1./3);near(hint.slope,.5);
+    double total=0,entropy=0;const auto peak=*std::max_element(w.log_sequence.begin(),w.log_sequence.end());
+    for(double x:w.log_sequence) total+=std::exp(x-peak);
+    for(double x:w.log_sequence) {const double q=std::exp(x-peak)/total;if(q>0) entropy-=q*std::log(q);}
+    near(hint.sequence_discordance,1-std::exp(w.log_sequence[w.species_split]-peak)/total);
+    near(hint.information,1-entropy/std::log(3.));near(hint.anchor,std::clamp(2*(hint.sequence_discordance-1./3),0.,1.));
+    near(hint.anchor,reordered.eta_hint().anchor);near(hint.precision_factor(),hint.information*.25);
+    const auto ambiguous=parse_fasta(">a\nANNN\n>b\nANNN\n>c\nANNN\n>d\nANNN\n","dna");
+    LocalMscGuide uninformative(parse_newick("((A,B),(C,D));",true),mapping,ambiguous);
+    near(uninformative.eta_hint().precision_factor(),0); // Never invent precision from window count.
     LocalMscOptions small;small.evaluation_budget=9;LocalMscGuide limited(parse_newick("((A,B),(C,D));",true),mapping,alignment,small);
     if(limited.evaluations()>9||!limited.windows()[0].profile_budget_limited) throw std::runtime_error("profile budget not enforced");
     LocalMscGuide absent(parse_newick("((((A,X),(B,Y)),C),D);",true),mapping,alignment);

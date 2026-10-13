@@ -1,0 +1,100 @@
+{
+  "configure": [
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-msc-eta-v2",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+      "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+    ],
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      ".",
+      "-B",
+      "build-msc-eta-v2-sanitize",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+      "-DAIOI_ENABLE_SANITIZERS=ON"
+    ]
+  ],
+  "build": [
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "build-msc-eta-v2",
+      "--parallel",
+      "4"
+    ],
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "build-msc-eta-v2-sanitize",
+      "--parallel",
+      "4"
+    ]
+  ],
+  "test": [
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "build-msc-eta-v2",
+      "--output-on-failure"
+    ],
+    [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "build-msc-eta-v2-sanitize",
+      "--output-on-failure"
+    ]
+  ],
+  "test_environment": {
+    "PYTHONPATH": "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python:/opt/benchmark/user/repos/aioi/.bench-deps/python",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "results": {
+    "Release_reference": {
+      "passed": 23,
+      "failed": 0,
+      "log": "msc-eta-v2-ctest.log"
+    },
+    "ASAN_UBSAN_native": {
+      "passed": 15,
+      "failed": 0,
+      "log": "msc-eta-v2-sanitize-ctest.log"
+    }
+  },
+  "cache_sha256": {
+    "build-msc-eta-v2": "c91aba57672a57c2d1a876f8325ce7edab9e4a04840e9b4f50f78f3fc839ee7c",
+    "build-msc-eta-v2-sanitize": "68be7d826253ccb644e61e9186b0c3c763132d35c2fba27e270879a3e69195eb"
+  },
+  "limits": "Reference/oracle study needs the archived baseline binary; ordinary native build/runtime does not. No new install/container/full T-B01..08 distribution audit.",
+  "native_environment": {
+    "environment": [
+      "env",
+      "-i",
+      "PATH=/unavailable"
+    ],
+    "command": [
+      "build-msc-eta-v2/aioi",
+      "infer",
+      "--msc-eta",
+      "regularized",
+      "--msc-eta-strength",
+      "64",
+      "--max-evaluations",
+      "80"
+    ],
+    "exit_code": 6,
+    "scope": "Budget-exhausted but valid native inference/profile/final replay with unavailable external-program PATH",
+    "output": "msc-eta-native-environment.json",
+    "linkage": "msc-eta-native-linkage.log"
+  }
+}

@@ -15,6 +15,8 @@ struct AnalysisOptions {
     std::string local_msc="off";
     double local_msc_mean=1;
     std::size_t local_msc_windows=16;
+    std::string msc_eta="off";
+    double msc_eta_strength=16;
     std::vector<std::string> arguments;
 };
 int run_analysis(const AnalysisOptions&,bool infer);

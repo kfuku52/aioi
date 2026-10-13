@@ -19,6 +19,7 @@ private:
     std::unique_ptr<UndatedDtl>& dtl_;SearchModel& model_;
     std::size_t trials_=0,infeasible_=0,updates_=0,profiles_=0;
     std::size_t backend_builds_=0,backend_reuses_=0;
+    std::size_t eta_hint_starts_=0;
     std::unique_ptr<UndatedDtl> make_dtl(DtlParameters) const;
 };
 }

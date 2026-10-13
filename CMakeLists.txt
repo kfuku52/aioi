@@ -92,6 +92,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_test(NAME msc_eta_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/msc_eta_contract.cmake")
     add_executable(aioi_local_msc_tests tests/unit/local_msc_tests.cpp)
     target_link_libraries(aioi_local_msc_tests PRIVATE aioi_core)
     add_test(NAME local_msc_correctness COMMAND aioi_local_msc_tests)
@@ -142,6 +145,9 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME local_msc_independent_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/local_msc_verify.py"
         --executable "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/local-msc-oracle")
+    add_test(NAME msc_eta_independent_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/msc_eta_verify.py"
+        --executable "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/msc-eta-oracle")
     if(AIOI_BUILD_BENCHMARKS)
         add_test(NAME coalescent_dense_reference COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/coalescent_verify.py"

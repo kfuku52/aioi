@@ -130,6 +130,25 @@ double LocalMscGuide::rank(const Tree& tree) const {
     double value=0;for(std::size_t i=0;i<windows_.size();++i) value+=windows_[i].log_weight[static_cast<unsigned>(key[i]-'0')];
     value/=static_cast<double>(windows_.size());if(cache_.size()>=4096) cache_.clear();cache_[key]=value;return value;
 }
+LocalMscEtaHint LocalMscGuide::eta_hint() const {
+    if(windows_.empty()) unsupported("local MSC eta guidance requires observed four-species windows");
+    LocalMscEtaHint h;h.MSC_discordance=2/(3*(1+options_.prior_mean));h.slope=1-1.5*h.MSC_discordance;
+    for(const auto& w:windows_) {
+        const double peak=*std::max_element(w.log_sequence.begin(),w.log_sequence.end());
+        std::array<double,3> q;double total=0;for(unsigned i=0;i<3;++i) {q[i]=std::exp(w.log_sequence[i]-peak);total+=q[i];}
+        double entropy=0;for(auto& x:q) {x/=total;if(x>0) entropy-=x*std::log(x);}
+        h.sequence_discordance+=1-q[w.species_split];h.information+=std::clamp(1-entropy/std::log(3.),0.,1.);
+    }
+    h.sequence_discordance/=static_cast<double>(windows_.size());h.information/=static_cast<double>(windows_.size());
+    h.anchor=std::clamp((h.sequence_discordance-h.MSC_discordance)/h.slope,0.,1.);return h;
+}
+std::string LocalMscEtaHint::json(std::string_view mode,double strength) const {
+    std::ostringstream out;out<<std::setprecision(17)<<"{\"mode\":"<<json_string(std::string(mode))
+       <<",\"kind\":\"MSC_residual_single_edge_symmetric_NNI_heuristic\",\"exact_X1_projection\":false,\"is_ILS_estimate\":false,\"data_dependent\":true,\"sequence_discordance\":"<<sequence_discordance
+       <<",\"MSC_prior_discordance\":"<<MSC_discordance<<",\"surrogate_slope\":"<<slope<<",\"sequence_information\":"<<information<<",\"anchor\":"<<anchor<<",\"strength\":"<<strength
+       <<",\"effective_precision\":"<<(mode=="regularized"?strength*precision_factor():0)
+       <<",\"formula\":\"-strength*mean_sequence_information*surrogate_slope^2*(eta-anchor)^2\",\"window_count_multiplies_precision\":false,\"is_prior_or_event_posterior\":false}";return out.str();
+}
 std::string LocalMscGuide::diagnostics(const Tree& tree,std::string_view mode) const {
     std::ostringstream out;out<<std::setprecision(17);
     out<<"{\"mode\":"<<json_string(std::string(mode))<<",\"kind\":\"local_MSC_prior_times_profile_sequence_guide\",\"in_objective\":false,\"is_event_posterior\":false,\"is_topology_posterior\":false,\"substitution\":\"JC\",\"input_species_lengths_used\":false,\"prior_mean\":"<<options_.prior_mean

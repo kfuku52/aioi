@@ -21,6 +21,16 @@ ILS/T/X event posteriors. Candidate acceptance always uses the original DTLX
 objective. See [local diagnostic and candidate selection](local_msc_guidance.md)
 for the initial negative comparison and scope.
 
+Local MSC may also supply an eta proposal from excess sequence-profile quartet
+discordance over an unknown-edge MSC prior. A single-edge symmetric NNI
+approximation supplies the anchor; it is not sampling-consistent with family
+rooted X1. Proposal mode preserves ML. Explicit regularized mode adds a fixed,
+data-dependent quadratic eta penalty, with precision scaled by mean sequence
+information and the surrogate slope squared. Correlated window count does not
+multiply precision. All score/fit/root/branch/verification paths use the same
+criterion. This is an empirical penalized estimator, not a Bayesian posterior,
+MSC likelihood addition, or event classifier. See [eta assistance](msc_eta_assistance.md).
+
 Sampling rho is the probability that an extant copy is included. BUSCO C=S+D is
 an uncalibrated detection proxy, not a loss penalty. Direct detection probability
 has priority; all values stay in [0,1], including exact zero and one. Species

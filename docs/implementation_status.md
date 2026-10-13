@@ -1,5 +1,79 @@
 # Implementation status
 
+## Local MSC assistance for eta estimation (2026-10-13)
+
+The requested next stage is implemented and compared under equal per-input
+budgets. Native `--msc-eta proposal|regularized` is opt-in, DNA JC auto-DTLX ML
+infer only. Unknown quartet coalescent lengths use the existing Exp(mean1)
+prior; no numerical species length or ground truth enters inference. A
+sequence-profile residual over the MSC discordance prior supplies an eta
+anchor through a single-edge symmetric NNI approximation. It is explicitly
+not an exact projection of family-rooted X1, an ILS rate, or an event posterior.
+
+M3's probability kernel is unchanged. M4 adds an eta/rate optimizer start and
+root/eta profile point, deduplicating identical D/T/L/eta states. Proposal mode
+preserves ML. Regularized mode adds an explicit data-dependent quadratic term
+`-strength*mean_sequence_information*surrogate_slope^2*(eta-anchor)^2` to all
+tree/branch/root/parameter/seed/verification paths. Correlated window count does
+not multiply precision. It reports a penalized criterion and separates the
+term; it is not a complete Bayesian MAP or MSC likelihood integration.
+Candidate shortlists retain the existing DTLX rules. Unsupported combinations
+return3; partial results remain exit6. Default off keeps prior behavior.
+
+Release/reference CTest passes **23/23**, ASan/UBSan native **15/15** on final
+`build-msc-eta-v2`/`build-msc-eta-v2-sanitize`. Tests include an analytic exact-X1
+quadratic-penalty optimum, interrupted fit/profile state restoration, duplicate
+start evaluation-count equivalence, input invariance and zero precision with
+uninformative data. Independent oracle checks36 JC profiles and6 raw archived
+DTLX replays (max2.27e-13), hint/precision/penalty formulas, and the exact rooted
+X1 versus unrooted NNI projection counterexample. Off mode exactly matches
+archived d758f49 scores/model/tree/counts in X1/MSC/joint cases. Native eta
+inference/profile/final replay works with cleared environment/unavailable PATH
+and yields its expected80-evaluation partial. Links are native only; ordinary
+reference-off configure does not find Python. No new install/container/full
+T-B01..08 distribution audit; development references require archived baseline.
+
+Development calibration has4 families/32 inputs/160 runs, strengths0/4/16/64,
+and a prespecified eta-MAE/RF guard. Strength64 is frozen before new generation.
+Offline calibration costs201.73s and is reported separately from per-family
+inference. An initial prototype's identical optimizer start was found in code
+review before heldout accuracy analysis. Its source/binary/interrupted cohort
+are retained; the duplicate was fixed without changing prior/selection rules,
+then calibration repeated and a new independent primary seed2026102301 used.
+
+M6's comparison gives both methods200,000 total counted evaluations including
+guide/search/final verification/parameter diagnostics, plus the same60s/1thread
+allowance. **30 independent families,264 inputs,792 runs** all emit trees:
+664 success/128 evaluation-capped partial, no failures/timeouts/missing pairs.
+Partials are retained. All observed totals<=199,998. Baseline/proposal/regularized
+success counts are219/221/224. Serial method order rotates across inputs.
+
+Known-X1 truth in12 pure-X1/DTLX families gives family eta MAE
+**.252718 -> .252994**, paired delta+.000277 with95% interval
+[-.034515,+.036870], and virtually equal RMSE. Pure-X1 MAE improves
+.203889 -> .164028, while DTLX worsens .277132 -> .297478. At true eta0,
+MAE .083333 -> .142171; at eta.6 bias -.064441 -> -.331471.
+**No general eta accuracy advantage is established**. Across264 inputs,
+regularized RF improves5/ties253/worsens6; family mean RF .159351 -> .155241,
+delta interval[-.014713,+.003391] includes0. Proposal has equal known-eta errors
+and0 RF wins/261 ties/3 losses. Paired wall ratio medians1.025/1.027 for
+regularized/proposal: no speed gain. MSC/joint eta is descriptive, not scored
+against an invented ILS/X truth. Descriptive transfer/root changes show that
+regularizing eta may move other parameters; they are not event-detection rates.
+
+Fresh independent validation passes **792** dense archived raw-DTLX replays
+(max1.82e-12),792 SciPy sequence checks(6.37e-12),1,584 DendroPy RF checks,
+10,128 local JC profiles(4.10e-12), hint/precision/penalty/truth checks, schema,
+monotone traces and all source/binary/library/input hashes. Original bundle21/21,
+ZIP22/22 and four earlier frozen studies are preserved; prototype source
+snapshots and binaries remain intact. External GPL MLMSC-II and Python are
+development-only; no Python/Rust/nwkit/GPL native integration, publication,
+remote repository or push. Full DTL+MSC inference, demographic estimation,
+calibrated biological ILS/X separation, event traceback, other substitution
+guidance, dated/AA/codon/FreeRate/resume and1000-leaf inference remain unmet.
+See [implementation/results/reproduction](msc_eta_assistance.md),
+`validation/msc-eta-*.log` and corresponding versioned JSON records.
+
 ## Local MSC diagnostics and candidate selection (2026-10-13)
 
 The requested first stage is implemented: optional native **DNA JC DTLX** local

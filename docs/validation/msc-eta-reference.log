@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "profile_checks": 36,
+  "maximum_sequence_error": 2.2737367544323206e-13,
+  "eta_anchor_information_precision_and_penalties": true,
+  "dense_archived_score_replays": 6,
+  "projection_counterexample": {
+    "rooted_H": "((a,b),(c,d))",
+    "eta": [
+      "0",
+      "1/3",
+      "1"
+    ],
+    "exact_X1_unrooted_discordance": [
+      "0",
+      "0",
+      "0"
+    ],
+    "single_edge_NNI_discordance": [
+      "0",
+      "1/3",
+      "1"
+    ],
+    "note": "Local unrooted NNI probability cannot be identified with family-rooted X1 eta."
+  }
+}

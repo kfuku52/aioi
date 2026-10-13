@@ -1,0 +1,6 @@
+{
+  "status": "interrupted prototype preserved",
+  "reason": "Code review found an eta hint identical to the existing first optimizer start was repeated. Fix is independent of heldout accuracy results; no heldout metric analysis or strength tuning was performed. New primary cohort will use seed2026102301.",
+  "prototype_binary": "build-msc-eta/aioi",
+  "prototype_source": "source-snapshot.tar.gz"
+}

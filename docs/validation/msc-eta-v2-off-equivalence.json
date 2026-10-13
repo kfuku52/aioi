@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "baseline_version": "d758f49",
+  "cases": [
+    {
+      "suite": "X1",
+      "matched_scores_model_tree_evaluations": true,
+      "evaluations": 67822
+    },
+    {
+      "suite": "MSC",
+      "matched_scores_model_tree_evaluations": true,
+      "evaluations": 88475
+    },
+    {
+      "suite": "MLMSC-II",
+      "matched_scores_model_tree_evaluations": true,
+      "evaluations": 110123
+    }
+  ],
+  "binary_sha256": {
+    "build-local-msc/aioi": "056c38549193562577d9a7d086c7e7e1df84acb39be2ea00fff19c95b9ff8507",
+    "build-msc-eta-v2/aioi": "3654f439b912490f30eb40365b5c519f2894986f51dda79f30cf51911670391b"
+  }
+}

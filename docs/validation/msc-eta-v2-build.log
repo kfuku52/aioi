@@ -1,0 +1,91 @@
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/Plugin.cpp.o
+[  5%] Building CXX object CMakeFiles/aioi_beagle.dir/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  7%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  7%] Built target aioi_beagle
+[  9%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/_deps/aioi_beagle_source-src/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[ 11%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 11%] Built target aioi_beagle_cpu
+[ 16%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 16%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 16%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 18%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 20%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 22%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 24%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+[ 26%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:314:26: warning: declaration shadows a local variable [-Wshadow]
+  314 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:297:24: note: previous declaration is here
+  297 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:126:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  126 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+1 warning generated.
+[ 30%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 32%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+1 warning generated.
+[ 33%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:135:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  135 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:182:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  182 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+2 warnings generated.
+[ 35%] Linking CXX static library libaioi_core.a
+[ 35%] Built target aioi_core
+[ 41%] Building CXX object CMakeFiles/aioi_local_msc_diagnostic.dir/benchmarks/local_msc_diagnostic.cpp.o
+[ 41%] Building CXX object CMakeFiles/aioi_benchmark.dir/benchmarks/first_baseline.cpp.o
+[ 41%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[ 43%] Building CXX object CMakeFiles/aioi_dtlx_profile.dir/benchmarks/dtlx_profile.cpp.o
+[ 45%] Linking CXX executable aioi_local_msc_diagnostic
+[ 45%] Built target aioi_local_msc_diagnostic
+[ 47%] Building CXX object CMakeFiles/aioi_msc_model.dir/benchmarks/msc_reference.cpp.o
+[ 49%] Linking CXX executable aioi_dtlx_profile
+[ 50%] Linking CXX executable aioi
+[ 50%] Built target aioi_dtlx_profile
+[ 52%] Building CXX object CMakeFiles/aioi_msc_reference.dir/benchmarks/msc_reference.cpp.o
+[ 52%] Built target aioi
+[ 54%] Building CXX object CMakeFiles/aioi_coalescent_model.dir/src/research/coalescent.cpp.o
+[ 56%] Linking CXX executable aioi_benchmark
+[ 56%] Built target aioi_benchmark
+[ 58%] Building CXX object CMakeFiles/aioi_local_msc_tests.dir/tests/unit/local_msc_tests.cpp.o
+[ 60%] Linking CXX static library libaioi_msc_model.a
+[ 60%] Built target aioi_msc_model
+[ 62%] Building CXX object CMakeFiles/aioi_model_tests.dir/tests/unit/model_tests.cpp.o
+[ 64%] Linking CXX executable aioi_msc_reference
+[ 64%] Built target aioi_msc_reference
+[ 66%] Linking CXX executable aioi_local_msc_tests
+[ 67%] Building CXX object CMakeFiles/aioi_input_tests.dir/tests/unit/input_tests.cpp.o
+[ 67%] Built target aioi_local_msc_tests
+[ 69%] Building CXX object CMakeFiles/aioi_msc_search.dir/benchmarks/msc_search.cpp.o
+[ 71%] Linking CXX static library libaioi_coalescent_model.a
+[ 71%] Built target aioi_coalescent_model
+[ 73%] Building CXX object CMakeFiles/aioi_coalescent_reference.dir/benchmarks/coalescent_reference.cpp.o
+[ 75%] Linking CXX executable aioi_coalescent_reference
+[ 75%] Built target aioi_coalescent_reference
+[ 77%] Building CXX object CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o
+[ 79%] Linking CXX executable aioi_msc_search
+[ 81%] Linking CXX executable aioi_input_tests
+[ 81%] Built target aioi_msc_search
+[ 81%] Built target aioi_input_tests
+[ 83%] Building CXX object CMakeFiles/aioi_locus_coalescent_model.dir/src/research/locus_coalescent.cpp.o
+[ 84%] Building CXX object CMakeFiles/aioi_coalescent_tests.dir/tests/unit/coalescent_tests.cpp.o
+[ 86%] Linking CXX executable aioi_model_tests
+[ 86%] Built target aioi_model_tests
+[ 88%] Linking CXX executable aioi_coalescent_tests
+[ 88%] Built target aioi_coalescent_tests
+[ 90%] Linking CXX executable aioi_msc_unknown_search
+[ 90%] Built target aioi_msc_unknown_search
+[ 92%] Linking CXX static library libaioi_locus_coalescent_model.a
+[ 92%] Built target aioi_locus_coalescent_model
+[ 96%] Building CXX object CMakeFiles/aioi_locus_coalescent_tests.dir/tests/unit/locus_coalescent_tests.cpp.o
+[ 96%] Building CXX object CMakeFiles/aioi_locus_msc.dir/benchmarks/locus_msc.cpp.o
+[ 98%] Linking CXX executable aioi_locus_coalescent_tests
+[ 98%] Built target aioi_locus_coalescent_tests
+[100%] Linking CXX executable aioi_locus_msc
+[100%] Built target aioi_locus_msc

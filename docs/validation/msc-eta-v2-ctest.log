@@ -1,0 +1,52 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-msc-eta-v2
+Test project /opt/benchmark/user/repos/aioi/build-msc-eta-v2
+      Start  1: coalescent_correctness
+ 1/23 Test  #1: coalescent_correctness ............   Passed    0.75 sec
+      Start  2: locus_coalescent_correctness
+ 2/23 Test  #2: locus_coalescent_correctness ......   Passed    0.23 sec
+      Start  3: msc_search_contract
+ 3/23 Test  #3: msc_search_contract ...............   Passed    0.52 sec
+      Start  4: locus_msc_contract
+ 4/23 Test  #4: locus_msc_contract ................   Passed    0.44 sec
+      Start  5: msc_unknown_contract
+ 5/23 Test  #5: msc_unknown_contract ..............   Passed    0.25 sec
+      Start  6: msc_eta_contract
+ 6/23 Test  #6: msc_eta_contract ..................   Passed    0.24 sec
+      Start  7: local_msc_correctness
+ 7/23 Test  #7: local_msc_correctness .............   Passed    0.24 sec
+      Start  8: local_msc_contract
+ 8/23 Test  #8: local_msc_contract ................   Passed    0.05 sec
+      Start  9: model_correctness
+ 9/23 Test  #9: model_correctness .................   Passed    2.49 sec
+      Start 10: input_contract
+10/23 Test #10: input_contract ....................   Passed    0.27 sec
+      Start 11: validate_dna
+11/23 Test #11: validate_dna ......................   Passed    0.00 sec
+      Start 12: validate_aa
+12/23 Test #12: validate_aa .......................   Passed    0.00 sec
+      Start 13: validate_codon
+13/23 Test #13: validate_codon ....................   Passed    0.00 sec
+      Start 14: cli_contract
+14/23 Test #14: cli_contract ......................   Passed    0.04 sec
+      Start 15: analysis_contract
+15/23 Test #15: analysis_contract .................   Passed    0.17 sec
+      Start 16: x1_exact_reference
+16/23 Test #16: x1_exact_reference ................   Passed    2.17 sec
+      Start 17: local_msc_independent_reference
+17/23 Test #17: local_msc_independent_reference ...   Passed    0.47 sec
+      Start 18: msc_eta_independent_reference
+18/23 Test #18: msc_eta_independent_reference .....   Passed    0.81 sec
+      Start 19: coalescent_dense_reference
+19/23 Test #19: coalescent_dense_reference ........   Passed    0.39 sec
+      Start 20: DLMSC_lattice_reference
+20/23 Test #20: DLMSC_lattice_reference ...........   Passed    0.11 sec
+      Start 21: DLMSC_continuous_reference
+21/23 Test #21: DLMSC_continuous_reference ........   Passed    0.12 sec
+      Start 22: DTLMSC_lattice_reference
+22/23 Test #22: DTLMSC_lattice_reference ..........   Passed    0.15 sec
+      Start 23: DTLMSC_continuous_reference
+23/23 Test #23: DTLMSC_continuous_reference .......   Passed    0.14 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Total Test time (real) =  10.05 sec

@@ -1,0 +1,37 @@
+{
+  "selected_strength": 64,
+  "rule": "Family eta MAE minimum with RF <= baseline +.01; lower strength on exact tie.",
+  "scores": [
+    {
+      "strength": 0,
+      "eta_MAE": 0.18569239966628104,
+      "mean_RF": 0.04535256410256411,
+      "passes_RF_guard": true
+    },
+    {
+      "strength": 4,
+      "eta_MAE": 0.184591879631115,
+      "mean_RF": 0.05316506410256411,
+      "passes_RF_guard": true
+    },
+    {
+      "strength": 16,
+      "eta_MAE": 0.1801051839548142,
+      "mean_RF": 0.05056089743589744,
+      "passes_RF_guard": true
+    },
+    {
+      "strength": 64,
+      "eta_MAE": 0.16363979177412044,
+      "mean_RF": 0.05056089743589744,
+      "passes_RF_guard": true
+    }
+  ],
+  "baseline_eta_MAE": 0.18569239966628104,
+  "baseline_RF": 0.04535256410256411,
+  "total_offline_runs": 160,
+  "total_offline_wall_seconds": 197.80007191479672,
+  "development_seed": 2026102001,
+  "protocol_sha256": "3769cb59cf3bdbd9dd2e4a73b70f1723ccdc3a5a8005b575563a3733be667685",
+  "source_binary_hashes_verified": true
+}

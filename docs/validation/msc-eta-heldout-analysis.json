@@ -1,0 +1,741 @@
+{
+  "runs": 792,
+  "statuses": {
+    "success": 664,
+    "partial": 128
+  },
+  "selected_strength": 64,
+  "total_counted_cap": 200000,
+  "results": {
+    "pure-X1": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 51,
+            "partial": 13
+          },
+          "emitted": 64,
+          "family_mean_RF": 0.019471153846153846,
+          "family_mean_rooted_RF": 0.07105654761904762,
+          "family_mean_quartet_error": 0.006919642857142857,
+          "family_mean_eta_MAE": 0.2038891270013277,
+          "family_eta_RMSE": 0.2861858477993077,
+          "family_eta_bias": 0.012780262425962013,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.8426681669661775,
+          "mean_wall_seconds": 1.629043914077556,
+          "mean_cpu_seconds": 1.5903125,
+          "mean_total_counted_evaluations": 118466.75,
+          "mean_rss_bytes": 7752704.0
+        },
+        "proposal": {
+          "statuses": {
+            "success": 51,
+            "partial": 13
+          },
+          "emitted": 64,
+          "family_mean_RF": 0.019471153846153846,
+          "family_mean_rooted_RF": 0.07105654761904762,
+          "family_mean_quartet_error": 0.006919642857142857,
+          "family_mean_eta_MAE": 0.2038891270013277,
+          "family_eta_RMSE": 0.2861858477993077,
+          "family_eta_bias": 0.012780262425962013,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.8627835829975083,
+          "mean_wall_seconds": 1.5974114550917875,
+          "mean_cpu_seconds": 1.5690625,
+          "mean_total_counted_evaluations": 119808.78125,
+          "mean_rss_bytes": 8061184.0
+        },
+        "regularized": {
+          "statuses": {
+            "success": 51,
+            "partial": 13
+          },
+          "emitted": 64,
+          "family_mean_RF": 0.02572115384615385,
+          "family_mean_rooted_RF": 0.047991071428571425,
+          "family_mean_quartet_error": 0.010491071428571428,
+          "family_mean_eta_MAE": 0.16402755154828816,
+          "family_eta_RMSE": 0.24004605955325864,
+          "family_eta_bias": -0.15781895947352803,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.87180368747795,
+          "mean_wall_seconds": 1.6311112714520277,
+          "mean_cpu_seconds": 1.5993749999999998,
+          "mean_total_counted_evaluations": 119392.171875,
+          "mean_rss_bytes": 8059392.0
+        }
+      },
+      "comparisons": {
+        "proposal": {
+          "RF_improved": 0,
+          "RF_tied": 64,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 64,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 4,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 4,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 1.0137975891923539,
+          "missing_pairs": []
+        },
+        "regularized": {
+          "RF_improved": 0,
+          "RF_tied": 62,
+          "RF_worse": 2,
+          "eta_improved": 12,
+          "eta_tied": 35,
+          "eta_worse": 17,
+          "paired_family_delta_RF": {
+            "families": 4,
+            "mean_delta": 0.00625,
+            "CI95": [
+              0.0,
+              0.018750000000000003
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 4,
+            "mean_delta": -0.039861575453039526,
+            "CI95": [
+              -0.08999542389292274,
+              -0.0024576595700191457
+            ]
+          },
+          "median_paired_wall_ratio": 1.0381614937285815,
+          "missing_pairs": []
+        }
+      }
+    },
+    "DTLX": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 114,
+            "partial": 14
+          },
+          "emitted": 128,
+          "family_mean_RF": 0.02642609126984127,
+          "family_mean_rooted_RF": 0.17150787124060152,
+          "family_mean_quartet_error": 0.013784461152882205,
+          "family_mean_eta_MAE": 0.2771317274385564,
+          "family_eta_RMSE": 0.3807784868149024,
+          "family_eta_bias": -0.030836544286731923,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6219286870327778,
+          "mean_wall_seconds": 1.137252750296284,
+          "mean_cpu_seconds": 1.10546875,
+          "mean_total_counted_evaluations": 90605.9453125,
+          "mean_rss_bytes": 6817408.0
+        },
+        "proposal": {
+          "statuses": {
+            "success": 114,
+            "partial": 14
+          },
+          "emitted": 128,
+          "family_mean_RF": 0.02642609126984127,
+          "family_mean_rooted_RF": 0.17150787124060152,
+          "family_mean_quartet_error": 0.013784461152882205,
+          "family_mean_eta_MAE": 0.2771317274385564,
+          "family_eta_RMSE": 0.3807784868149024,
+          "family_eta_bias": -0.030836544286731923,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6302629790152423,
+          "mean_wall_seconds": 1.1523067369753335,
+          "mean_cpu_seconds": 1.1243750000000001,
+          "mean_total_counted_evaluations": 91249.7109375,
+          "mean_rss_bytes": 7134208.0
+        },
+        "regularized": {
+          "statuses": {
+            "success": 116,
+            "partial": 12
+          },
+          "emitted": 128,
+          "family_mean_RF": 0.02330109126984127,
+          "family_mean_rooted_RF": 0.17932037124060152,
+          "family_mean_quartet_error": 0.012668389724310777,
+          "family_mean_eta_MAE": 0.2974775035280372,
+          "family_eta_RMSE": 0.3963231304606575,
+          "family_eta_bias": -0.0353583657873794,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6043553334893659,
+          "mean_wall_seconds": 1.1393692259007366,
+          "mean_cpu_seconds": 1.11203125,
+          "mean_total_counted_evaluations": 88868.421875,
+          "mean_rss_bytes": 7136384.0
+        }
+      },
+      "comparisons": {
+        "proposal": {
+          "RF_improved": 0,
+          "RF_tied": 128,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 128,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 8,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 8,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 1.0285551978883936,
+          "missing_pairs": []
+        },
+        "regularized": {
+          "RF_improved": 2,
+          "RF_tied": 126,
+          "RF_worse": 0,
+          "eta_improved": 24,
+          "eta_tied": 78,
+          "eta_worse": 26,
+          "paired_family_delta_RF": {
+            "families": 8,
+            "mean_delta": -0.003125,
+            "CI95": [
+              -0.009375000000000001,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 8,
+            "mean_delta": 0.02034577608948082,
+            "CI95": [
+              -0.018054243357826318,
+              0.06546309139954869
+            ]
+          },
+          "median_paired_wall_ratio": 1.0204514582044877,
+          "missing_pairs": []
+        }
+      }
+    },
+    "X1-combined": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 165,
+            "partial": 27
+          },
+          "emitted": 192,
+          "family_mean_RF": 0.024107778795278794,
+          "family_mean_rooted_RF": 0.13802409670008353,
+          "family_mean_quartet_error": 0.011496188387635754,
+          "family_mean_eta_MAE": 0.2527175272928135,
+          "family_eta_RMSE": 0.35208277981307284,
+          "family_eta_bias": -0.016297608715833935,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6238523744978011,
+          "mean_wall_seconds": 1.3011831382233747,
+          "mean_cpu_seconds": 1.2670833333333333,
+          "mean_total_counted_evaluations": 99892.88020833333,
+          "mean_rss_bytes": 7129173.333333333
+        },
+        "proposal": {
+          "statuses": {
+            "success": 165,
+            "partial": 27
+          },
+          "emitted": 192,
+          "family_mean_RF": 0.024107778795278794,
+          "family_mean_rooted_RF": 0.13802409670008353,
+          "family_mean_quartet_error": 0.011496188387635754,
+          "family_mean_eta_MAE": 0.2527175272928135,
+          "family_eta_RMSE": 0.35208277981307284,
+          "family_eta_bias": -0.016297608715833935,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.635721062484663,
+          "mean_wall_seconds": 1.3006749763474847,
+          "mean_cpu_seconds": 1.2726041666666668,
+          "mean_total_counted_evaluations": 100769.40104166667,
+          "mean_rss_bytes": 7443200.0
+        },
+        "regularized": {
+          "statuses": {
+            "success": 167,
+            "partial": 25
+          },
+          "emitted": 192,
+          "family_mean_RF": 0.024107778795278798,
+          "family_mean_rooted_RF": 0.1355439379699248,
+          "family_mean_quartet_error": 0.011942616959064326,
+          "family_mean_eta_MAE": 0.2529941862014542,
+          "family_eta_RMSE": 0.35202564214524545,
+          "family_eta_bias": -0.07617856368276228,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6167559789610095,
+          "mean_wall_seconds": 1.3032832410845003,
+          "mean_cpu_seconds": 1.2744791666666666,
+          "mean_total_counted_evaluations": 99043.00520833333,
+          "mean_rss_bytes": 7444053.333333333
+        }
+      },
+      "comparisons": {
+        "proposal": {
+          "RF_improved": 0,
+          "RF_tied": 192,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 192,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 1.0255666656069902,
+          "missing_pairs": []
+        },
+        "regularized": {
+          "RF_improved": 2,
+          "RF_tied": 188,
+          "RF_worse": 2,
+          "eta_improved": 36,
+          "eta_tied": 113,
+          "eta_worse": 43,
+          "paired_family_delta_RF": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              -0.006250000000000001,
+              0.006250000000000001
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 12,
+            "mean_delta": 0.00027665890864070575,
+            "CI95": [
+              -0.03451458719836841,
+              0.036869820400843314
+            ]
+          },
+          "median_paired_wall_ratio": 1.026520552783335,
+          "missing_pairs": []
+        }
+      }
+    },
+    "MSC": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 30,
+            "partial": 18
+          },
+          "emitted": 48,
+          "family_mean_RF": 0.26524093722369585,
+          "family_mean_rooted_RF": 0.3345238095238095,
+          "family_mean_quartet_error": 0.11985631801920736,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0,
+          "median_wall_seconds": 2.7891849789884873,
+          "mean_wall_seconds": 4.899327137146126,
+          "mean_cpu_seconds": 4.813541666666667,
+          "mean_total_counted_evaluations": 155121.97916666666,
+          "mean_rss_bytes": 11940522.666666666
+        },
+        "proposal": {
+          "statuses": {
+            "success": 32,
+            "partial": 16
+          },
+          "emitted": 48,
+          "family_mean_RF": 0.2681145004420867,
+          "family_mean_rooted_RF": 0.33730158730158727,
+          "family_mean_quartet_error": 0.12242977927245169,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0,
+          "median_wall_seconds": 2.6983163545373827,
+          "mean_wall_seconds": 4.8181084479753435,
+          "mean_cpu_seconds": 4.7250000000000005,
+          "mean_total_counted_evaluations": 155539.9375,
+          "mean_rss_bytes": 12125184.0
+        },
+        "regularized": {
+          "statuses": {
+            "success": 33,
+            "partial": 15
+          },
+          "emitted": 48,
+          "family_mean_RF": 0.2653846153846154,
+          "family_mean_rooted_RF": 0.3282738095238095,
+          "family_mean_quartet_error": 0.12075107873216884,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.18220150918895023,
+          "median_wall_seconds": 2.837517166917678,
+          "mean_wall_seconds": 4.821502835909389,
+          "mean_cpu_seconds": 4.730416666666667,
+          "mean_total_counted_evaluations": 152486.6875,
+          "mean_rss_bytes": 12146346.666666666
+        }
+      },
+      "comparisons": {
+        "proposal": {
+          "RF_improved": 0,
+          "RF_tied": 45,
+          "RF_worse": 3,
+          "eta_improved": 0,
+          "eta_tied": 0,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 12,
+            "mean_delta": 0.002873563218390806,
+            "CI95": [
+              0.0,
+              0.006465517241379309
+            ]
+          },
+          "paired_family_delta_eta_MAE": null,
+          "median_paired_wall_ratio": 1.0272700328758226,
+          "missing_pairs": []
+        },
+        "regularized": {
+          "RF_improved": 1,
+          "RF_tied": 43,
+          "RF_worse": 4,
+          "eta_improved": 0,
+          "eta_tied": 0,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 12,
+            "mean_delta": 0.00014367816091954283,
+            "CI95": [
+              -0.011063218390804591,
+              0.008620689655172412
+            ]
+          },
+          "paired_family_delta_eta_MAE": null,
+          "median_paired_wall_ratio": 1.0174286142204463,
+          "missing_pairs": []
+        }
+      }
+    },
+    "MLMSC-II": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "family_mean_RF": 0.21805555555555556,
+          "family_mean_rooted_RF": 0.25,
+          "family_mean_quartet_error": 0.14801587301587302,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.33914493751944974,
+          "mean_wall_seconds": 0.3518490712206888,
+          "mean_cpu_seconds": 0.3258333333333333,
+          "mean_total_counted_evaluations": 80543.375,
+          "mean_rss_bytes": 5100202.666666667
+        },
+        "proposal": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "family_mean_RF": 0.21805555555555556,
+          "family_mean_rooted_RF": 0.25,
+          "family_mean_quartet_error": 0.14801587301587302,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.3490665209828876,
+          "mean_wall_seconds": 0.36116425182747963,
+          "mean_cpu_seconds": 0.3429166666666667,
+          "mean_total_counted_evaluations": 82218.625,
+          "mean_rss_bytes": 5435392.0
+        },
+        "regularized": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "family_mean_RF": 0.19722222222222222,
+          "family_mean_rooted_RF": 0.21944444444444444,
+          "family_mean_quartet_error": 0.13373015873015873,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.02247340511122408,
+          "median_wall_seconds": 0.3380912080174312,
+          "mean_wall_seconds": 0.33853851737997803,
+          "mean_cpu_seconds": 0.31875000000000003,
+          "mean_total_counted_evaluations": 74925.375,
+          "mean_rss_bytes": 5474986.666666667
+        }
+      },
+      "comparisons": {
+        "proposal": {
+          "RF_improved": 0,
+          "RF_tied": 24,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 0,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 6,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": null,
+          "median_paired_wall_ratio": 1.043520355416725,
+          "missing_pairs": []
+        },
+        "regularized": {
+          "RF_improved": 2,
+          "RF_tied": 22,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 0,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 6,
+            "mean_delta": -0.020833333333333332,
+            "CI95": [
+              -0.0625,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": null,
+          "median_paired_wall_ratio": 1.0170592450450144,
+          "missing_pairs": []
+        }
+      }
+    },
+    "all": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 219,
+            "partial": 45
+          },
+          "emitted": 264,
+          "family_mean_RF": 0.15935059751870093,
+          "family_mean_rooted_RF": 0.2390191624895572,
+          "family_mean_quartet_error": 0.08214417716591181,
+          "family_mean_eta_MAE": 0.2527175272928135,
+          "family_eta_RMSE": 0.35208277981307284,
+          "family_eta_bias": -0.016297608715833935,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6205176244839095,
+          "mean_wall_seconds": 1.869088041027267,
+          "mean_cpu_seconds": 1.8263257575757574,
+          "mean_total_counted_evaluations": 108175.48863636363,
+          "mean_rss_bytes": 7819512.242424242
+        },
+        "proposal": {
+          "statuses": {
+            "success": 221,
+            "partial": 43
+          },
+          "emitted": 264,
+          "family_mean_RF": 0.16050002280605727,
+          "family_mean_rooted_RF": 0.24013027360066833,
+          "family_mean_quartet_error": 0.08317356166720957,
+          "family_mean_eta_MAE": 0.2527175272928135,
+          "family_eta_RMSE": 0.35208277981307284,
+          "family_eta_bias": -0.016297608715833935,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6346184579888359,
+          "mean_wall_seconds": 1.8547982689598221,
+          "mean_cpu_seconds": 1.8157954545454547,
+          "mean_total_counted_evaluations": 109041.24621212122,
+          "mean_rss_bytes": 8111941.818181818
+        },
+        "regularized": {
+          "statuses": {
+            "success": 224,
+            "partial": 40
+          },
+          "emitted": 264,
+          "family_mean_RF": 0.15524140211640208,
+          "family_mean_rooted_RF": 0.2294159878863826,
+          "family_mean_quartet_error": 0.079823510022525,
+          "family_mean_eta_MAE": 0.2529941862014542,
+          "family_eta_RMSE": 0.35202564214524545,
+          "family_eta_bias": -0.07617856368276228,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6006953960168175,
+          "mean_wall_seconds": 1.8552554652613418,
+          "mean_cpu_seconds": 1.8159469696969697,
+          "mean_total_counted_evaluations": 106567.52651515152,
+          "mean_rss_bytes": 8120009.696969697
+        }
+      },
+      "comparisons": {
+        "proposal": {
+          "RF_improved": 0,
+          "RF_tied": 261,
+          "RF_worse": 3,
+          "eta_improved": 0,
+          "eta_tied": 192,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 30,
+            "mean_delta": 0.0011494252873563223,
+            "CI95": [
+              0.0,
+              0.0025862068965517254
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 1.0273840094816704,
+          "missing_pairs": []
+        },
+        "regularized": {
+          "RF_improved": 5,
+          "RF_tied": 253,
+          "RF_worse": 6,
+          "eta_improved": 36,
+          "eta_tied": 113,
+          "eta_worse": 43,
+          "paired_family_delta_RF": {
+            "families": 30,
+            "mean_delta": -0.004109195402298849,
+            "CI95": [
+              -0.014712643678160919,
+              0.00339080459770115
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 12,
+            "mean_delta": 0.00027665890864070575,
+            "CI95": [
+              -0.03367834483798277,
+              0.03769027526707045
+            ]
+          },
+          "median_paired_wall_ratio": 1.025150230191933,
+          "missing_pairs": []
+        }
+      }
+    }
+  },
+  "eta_strata": {
+    "0": {
+      "DTLX": {
+        "eta_MAE": 0.08333333333333333,
+        "eta_bias": 0.08333333333333333,
+        "RF": 0.02099867724867725
+      },
+      "proposal": {
+        "eta_MAE": 0.08333333333333333,
+        "eta_bias": 0.08333333333333333,
+        "RF": 0.02099867724867725
+      },
+      "regularized": {
+        "eta_MAE": 0.14217078833884664,
+        "eta_bias": 0.14217078833884664,
+        "RF": 0.02099867724867725
+      }
+    },
+    "0.15": {
+      "DTLX": {
+        "eta_MAE": 0.18521266439723835,
+        "eta_bias": -0.021163909896184746,
+        "RF": 0.017058404558404558
+      },
+      "proposal": {
+        "eta_MAE": 0.18521266439723835,
+        "eta_bias": -0.021163909896184746,
+        "RF": 0.017058404558404558
+      },
+      "regularized": {
+        "eta_MAE": 0.19224302101630583,
+        "eta_bias": 0.0033791596556264716,
+        "RF": 0.008725071225071225
+      }
+    },
+    "0.3": {
+      "DTLX": {
+        "eta_MAE": 0.34486297785767595,
+        "eta_bias": -0.0629187781503087,
+        "RF": 0.030168905168905167
+      },
+      "proposal": {
+        "eta_MAE": 0.34486297785767595,
+        "eta_bias": -0.0629187781503087,
+        "RF": 0.030168905168905167
+      },
+      "regularized": {
+        "eta_MAE": 0.27732301489584427,
+        "eta_bias": -0.11879336248247029,
+        "RF": 0.030168905168905167
+      }
+    },
+    "0.6": {
+      "DTLX": {
+        "eta_MAE": 0.3974611335830062,
+        "eta_bias": -0.06444108015017566,
+        "RF": 0.028205128205128206
+      },
+      "proposal": {
+        "eta_MAE": 0.3974611335830062,
+        "eta_bias": -0.06444108015017566,
+        "RF": 0.028205128205128206
+      },
+      "regularized": {
+        "eta_MAE": 0.40023992055482,
+        "eta_bias": -0.3314708402430519,
+        "RF": 0.03653846153846154
+      }
+    }
+  },
+  "limitations": "Fixed mean1 MSC prior, representative single-copy proxies, data-dependent penalty, rooted-X1 projection mismatch, single host, small family counts. Partial outputs retained; no ILS/X event posterior or 1000-leaf inference claim."
+}

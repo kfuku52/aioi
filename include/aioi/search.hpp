@@ -33,13 +33,17 @@ struct SearchModel {
     double eta_penalty=0;
     bool profile_root_eta=false;
     const LocalMscGuide* local_msc=nullptr;
+    std::optional<double> eta_hint;
+    double eta_precision=0,eta_center=0;
 };
-JointScore score_tree(const Tree&,SequenceLikelihood&,const UndatedDtl*,double eta,double eta_penalty=0);
+double eta_regularization(double eta,double linear,double precision=0,double center=0);
+JointScore score_tree(const Tree&,SequenceLikelihood&,const UndatedDtl*,double eta,double eta_penalty=0,double precision=0,double center=0);
 struct RootEtaProfile {JointScore score;double eta=0;bool complete=true;std::size_t evaluations=0;};
 // Fixed D/T/L and sequence term; endpoint/grid/Brent trials use the true X1
 // likelihood. Partial profiles preserve the best evaluated eta within the cap.
 RootEtaProfile profile_root_eta(const Tree&,const UndatedDtl&,const JointScore&,
-    double eta,double penalty,std::size_t& evaluations,std::size_t budget);
+    double eta,double penalty,std::size_t& evaluations,std::size_t budget,
+    double precision=0,double center=0,std::optional<double> hint={});
 std::vector<Tree> nni_neighbors(const Tree&);
 std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
 std::vector<Tree> root_candidates(const Tree&);

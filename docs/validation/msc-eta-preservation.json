@@ -1,0 +1,81 @@
+{
+  "status": "passed",
+  "original_bundle_files": 21,
+  "original_zip_entries": 22,
+  "original_zip_sha256": "f4903f2e94f05966dc0dc809a974a9290d10ffe7347541ffc9686d85d01581da",
+  "archived_studies": [
+    {
+      "study": "msc-comparison-expanded",
+      "version": "2a0f4e0",
+      "sources": 32,
+      "binaries": 6,
+      "files": 51370
+    },
+    {
+      "study": "msc-unknown-branches",
+      "version": "2ebec1f",
+      "sources": 8,
+      "binaries": 4,
+      "files": 530
+    },
+    {
+      "study": "locus-joint-verified",
+      "version": "9793b0f",
+      "sources": 35,
+      "binaries": 4,
+      "files": 154
+    },
+    {
+      "study": "local-msc-heldout",
+      "version": "d758f49",
+      "sources": 50,
+      "binaries": 8,
+      "files": 3864
+    }
+  ],
+  "eta_studies": [
+    {
+      "study": "msc-eta-development",
+      "source_snapshot_verified": true,
+      "binaries_and_libraries": 8,
+      "files": 2156,
+      "interrupted_prototype": false
+    },
+    {
+      "study": "msc-eta-heldout",
+      "source_snapshot_verified": true,
+      "binaries_and_libraries": 8,
+      "files": 706,
+      "interrupted_prototype": true
+    },
+    {
+      "study": "msc-eta-development-v2",
+      "source_snapshot_verified": true,
+      "binaries_and_libraries": 8,
+      "files": 2156,
+      "interrupted_prototype": false
+    },
+    {
+      "study": "msc-eta-heldout-v2",
+      "source_snapshot_verified": true,
+      "binaries_and_libraries": 8,
+      "files": 10932,
+      "interrupted_prototype": false
+    }
+  ],
+  "verification_reporting_source_sha256": {
+    "benchmarks/generax/msc_eta_preservation.py": "b94aad25a125c41a5f80d3ce04038136a7dc52926b35ec6ea3094b7aa4f5545f",
+    "benchmarks/generax/msc_eta_figures.py": "7d422c40b1cecc605b03b7ab196e2a0caea819e5ab1ad59cefcaa03d0bd644f3",
+    "benchmarks/generax/msc_eta_posthoc.py": "a46dfffff718067bf1411314f3b4152a38fd1af1252246a23089203012e30795",
+    "benchmarks/generax/msc_eta_results.py": "03dc1f5d4698dc20e4440a56ef9e0a5c8a70a7bf57b8ba81d727ff5526275f47",
+    "benchmarks/generax/msc_eta_verify.py": "e86f4effbc41aa4cc6431e6e84e03347db5dd065c8c1ceaad5fe3447f868dd30",
+    "benchmarks/generax/msc_eta_study.py": "61fa749368c12dfd9444e93304aa345841c835f2019e69b74f7c408c05054fb2",
+    "benchmarks/generax/conditions_verify.py": "de02db292cc9b624c026d12dc76ac7af3d383660de2e0e533b6e690a495ed653",
+    "benchmarks/generax/conditions_metrics.py": "e0ac88e8ff49637cea69646852cabac8f7907603e6823278d6dec20ce6015ef3",
+    "benchmarks/generax/local_msc_verify.py": "0c5ecffb2f1a79da6d7175f0f0222c3829f935e62af21e07b71c85989e8166b0",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "benchmarks/generax/locus_joint_study.py": "42e8a20eb3ef709e140bebd3fbdf9392ba6911f416d244f3d55a61dfeeb895c6"
+  },
+  "git_remotes": [],
+  "note": "Original/prior artifacts unchanged. Superseded eta prototype validated against its immutable source snapshot and preserved binary, without rewriting its protocol."
+}
