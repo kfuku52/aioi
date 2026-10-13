@@ -93,4 +93,6 @@ axes[2].text(.98,.04,'1000-species ladder: 60 s process cap',transform=axes[2].t
 fig.suptitle('DTLX profiling and scaling: one CPU thread; fixed workloads are not complete inference',fontsize=11)
 destination=ROOT/'docs/figures';destination.mkdir(exist_ok=True)
 fig.savefig(destination/'dtlx_timing_scaling.png',dpi=180);fig.savefig(destination/'dtlx_timing_scaling.svg')
+svg=destination/'dtlx_timing_scaling.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines())+'\n')
 print(json.dumps(result,indent=2))
