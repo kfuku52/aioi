@@ -88,6 +88,11 @@ Latent tree/reconciliation are unavailable; no completed marker is emitted.
 Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
 `build/aioi_benchmark new-output-directory`. It generates a deterministic
 50-species/100-sequence workload and separates sequence/DTL/DTLX timings.
+Optional `--profile-timing JSON_PATH` on `infer`/`evaluate` records all-generation
+process wall times and counters in a separate sidecar; it is disabled by default.
+Inclusive phase times overlap, while exclusive times partition the measured
+window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretation,
+overhead controls and the separate fixed-work `aioi_timing_benchmark`.
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
 [resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
 [expanded fresh MSC/DTL/DTLX/GeneRax comparison](docs/msc_expanded_comparison.md),

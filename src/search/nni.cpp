@@ -1,4 +1,5 @@
 #include "aioi/search.hpp"
+#include "aioi/timing.hpp"
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
 #include "aioi/optimize.hpp"
@@ -23,6 +24,7 @@ JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const Undate
 RootEtaProfile profile_root_eta(const Tree& tree,const UndatedDtl& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision,double center,std::optional<double> hint) {
+    TimingScope timing(TimingPhase::root_eta_profile);
     RootEtaProfile best;best.eta=eta;best.score=baseline;
     best.score.reconciliation=best.score.objective=-std::numeric_limits<double>::infinity();
     auto trial=[&](double value,double& objective) {
@@ -45,6 +47,7 @@ RootEtaProfile profile_root_eta(const Tree& tree,const UndatedDtl& dtl,const Joi
     return best;
 }
 std::vector<Tree> nni_neighbors(const Tree& tree) {
+    TimingScope timing(TimingPhase::nni_generation);
     std::vector<Tree> result;std::set<std::string> keys;
     for(auto child:postorder(tree)) {
         const auto& node=tree.nodes[child];if(node.leaf()||!node.parent) continue;
@@ -60,9 +63,10 @@ std::vector<Tree> nni_neighbors(const Tree& tree) {
             if(keys.insert(key).second) result.push_back(std::move(candidate));
         }
     }
-    return result;
+    timing_count(TimingCounter::nni_candidates,result.size());return result;
 }
 std::vector<Tree> spr_neighbors(const Tree& tree,std::size_t radius) {
+    TimingScope timing(TimingPhase::spr_generation);
     std::vector<Tree> result;std::set<std::string> keys{canonical_newick(tree,false)};
     const auto order=postorder(tree);
     for(auto u:order) {
@@ -90,9 +94,10 @@ std::vector<Tree> spr_neighbors(const Tree& tree,std::size_t radius) {
             if(keys.insert(key).second) result.push_back(std::move(t));
         }
     }
-    return result;
+    timing_count(TimingCounter::spr_candidates,result.size());return result;
 }
 std::vector<Tree> root_candidates(const Tree& tree) {
+    TimingScope timing(TimingPhase::root_generation);
     if(tree.nodes[tree.root].leaf()) return {tree};
     using Edge=std::pair<NodeId,double>;
     std::vector<std::vector<Edge>> adjacent(tree.nodes.size());
@@ -120,13 +125,14 @@ std::vector<Tree> root_candidates(const Tree& tree) {
         orient(orient,a,b,root,length*.5);orient(orient,b,a,root,length*.5);
         const auto key=canonical_newick(t,false);if(keys.insert(key).second) result.push_back(std::move(t));
     }
-    return result;
+    timing_count(TimingCounter::root_candidates,result.size());return result;
 }
 SearchResult search_nni(Tree tree,SequenceLikelihood& seq,const UndatedDtl* dtl,double eta,SearchOptions options) {
     SearchModel model{seq,dtl,eta,{},{}};
     return search_joint(std::move(tree),model,options);
 }
 SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+    TimingScope timing(TimingPhase::search);
     auto& seq=model.sequence;
     if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");
     if(options.topology_moves!="nni"&&options.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
@@ -146,6 +152,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         ++result.evaluations;return true;
     };
     auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
+        TimingScope timing(TimingPhase::branch_optimization);
         for(unsigned pass=0;pass<passes;++pass) {
             const double before=current_score.objective;
             for(auto id:ids) {
@@ -216,6 +223,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     bool parameters_active=!model.fit_parameters;
     struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;};
     auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile) {
+        TimingScope timing(TimingPhase::root_scoring);
         if(model.reconciliation&&profile&&model.profile_root_eta) {
             const auto fitted=profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint);
             score=fitted.score;eta=fitted.eta;result.root_eta_evaluations+=fitted.evaluations;

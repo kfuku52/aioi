@@ -1,0 +1,64 @@
+#pragma once
+#include <array>
+#include <chrono>
+#include <cstdint>
+#include <string>
+
+namespace aioi {
+// Opt-in wall-time instrumentation. Timings never enter likelihoods, trial
+// accounting, ordering, convergence or model selection. One collector per thread.
+enum class TimingPhase : std::size_t {
+    run,input_validation,sequence_setup,dtl_context,dtl_backend,dtl_certificate,
+    extinction_observed,extinction_biological,dtl_hidden_setup,dtl_hidden_factorization,
+    sequence_evaluate,edge_prepare,native_prepare,edge_outside,edge_evaluate,edge_derivatives,
+    branch_optimization,dtl_parameter_fit,sequence_parameter_fit,
+    reconciliation_evaluate,root_eta_profile,root_scoring,nni_generation,
+    spr_generation,root_generation,search,final_verification,
+    parameter_diagnostics,root_diagnostics,local_msc,output,count
+};
+enum class TimingCounter : std::size_t {
+    dtl_backends_completed,dtl_iterative_solves,dtl_dense_solves,dtl_triangular_solves,
+    dtl_max_iterations,dtl_subtree_hits,dtl_raw_hits,dtl_joins,dtl_cache_clears,
+    dtl_extinction_iterations,edge_path_hops,edge_path_pattern_categories,
+    sequence_matrices,sequence_partials,native_matrices,native_partials,nni_candidates,spr_candidates,root_candidates,count
+};
+struct TimingMetric {
+    std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;
+};
+class TimingScope;
+class TimingSession {
+public:
+    explicit TimingSession(bool enabled);
+    ~TimingSession();
+    TimingSession(const TimingSession&)=delete;
+    TimingSession& operator=(const TimingSession&)=delete;
+    std::string json() const;
+    bool enabled() const {return enabled_;}
+    const auto& phases() const {return phases_;}
+    const auto& counters() const {return counters_;}
+private:
+    friend class TimingScope;
+    friend void timing_count(TimingCounter,std::uint64_t) noexcept;
+    friend void timing_max(TimingCounter,std::uint64_t) noexcept;
+    bool enabled_;
+    std::array<TimingMetric,static_cast<std::size_t>(TimingPhase::count)> phases_{};
+    std::array<std::uint64_t,static_cast<std::size_t>(TimingCounter::count)> counters_{};
+};
+class TimingScope {
+public:
+    explicit TimingScope(TimingPhase) noexcept;
+    ~TimingScope() {finish();}
+    TimingScope(const TimingScope&)=delete;
+    TimingScope& operator=(const TimingScope&)=delete;
+    void finish() noexcept;
+private:
+    TimingSession* session_=nullptr;
+    TimingScope* parent_=nullptr;
+    TimingPhase phase_;
+    std::chrono::steady_clock::time_point start_{};
+    std::uint64_t child_ns_=0;
+    int exceptions_=0;
+};
+void timing_count(TimingCounter,std::uint64_t amount=1) noexcept;
+void timing_max(TimingCounter,std::uint64_t value) noexcept;
+}

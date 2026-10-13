@@ -20,6 +20,7 @@ add_library(aioi_core
     src/search/optimize.cpp
     src/search/parameters.cpp
     src/io/sha256.cpp
+    src/numerics/timing.cpp
     src/cli/analysis.cpp
 )
 target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS})
@@ -35,6 +36,8 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_timing_benchmark benchmarks/timing_scaling.cpp)
+    target_link_libraries(aioi_timing_benchmark PRIVATE aioi_core)
     add_executable(aioi_dtlx_reuse_benchmark benchmarks/dtlx_reuse.cpp)
     target_compile_definitions(aioi_dtlx_reuse_benchmark PRIVATE AIOI_REUSE_CONTEXT)
     target_link_libraries(aioi_dtlx_reuse_benchmark PRIVATE aioi_core)
@@ -95,6 +98,12 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_timing_tests tests/unit/timing_tests.cpp)
+    target_link_libraries(aioi_timing_tests PRIVATE aioi_core)
+    add_test(NAME timing_correctness COMMAND aioi_timing_tests)
+    add_test(NAME timing_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/timing_contract.cmake")
     add_executable(aioi_reconciliation_reuse_tests tests/unit/reconciliation_reuse_tests.cpp)
     target_link_libraries(aioi_reconciliation_reuse_tests PRIVATE aioi_core)
     add_test(NAME reconciliation_reuse_correctness COMMAND aioi_reconciliation_reuse_tests)

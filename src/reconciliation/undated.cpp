@@ -1,4 +1,5 @@
 #include "aioi/reconciliation.hpp"
+#include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
@@ -60,6 +61,7 @@ struct UndatedDtl::Impl {
         std::vector<NodeId> order;
         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin):
             species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s.nodes.size()),order(postorder(s)) {
+            TimingScope timing(TimingPhase::dtl_context);
             if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
             log_factorial.resize(m.size()+1);
             for(std::size_t i=0;i<log_factorial.size();++i) log_factorial[i]=std::lgamma(static_cast<double>(i)+1);
@@ -95,7 +97,7 @@ struct UndatedDtl::Impl {
     void reserve_cache(std::size_t bytes) const {
         constexpr std::size_t byte_limit=64*1024*1024,entry_limit=4096;
         if(cache.size()+raw_cache.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit) {
-            cache.clear();raw_cache.clear();cache_stats.bytes=0;++cache_stats.clears;
+            cache.clear();raw_cache.clear();cache_stats.bytes=0;++cache_stats.clears;timing_count(TimingCounter::dtl_cache_clears);
         }
     }
     static std::size_t inside_bytes(const Inside& value) {
@@ -139,17 +141,17 @@ struct UndatedDtl::Impl {
                     if(relative) {
                         const auto means_x=recipient_means(x);double residual_x=0;
                         for(std::size_t i=0;i<n;++i) {double value=diagonal[i]*x[i]-pt[i]*e[i]*means_x[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*x[c[0]]+right[i]*x[c[1]];residual_x=std::max(residual_x,std::abs(value-source[i]));}
-                        if(residual_x<=1e-12*norm) {++statistics.iterative;statistics.max_iterations=std::max(statistics.max_iterations,std::size_t(iteration+1));return x;}
+                        if(residual_x<=1e-12*norm) {++statistics.iterative;statistics.max_iterations=std::max(statistics.max_iterations,std::size_t(iteration+1));timing_count(TimingCounter::dtl_iterative_solves);timing_max(TimingCounter::dtl_max_iterations,iteration+1);return x;}
                         break;
                     }
                 }
             }
             // Same exact model/equation, numerical fallback only. The dense
             // factorization is created lazily and then reused for this model.
-            if(!solver) solver=std::make_unique<Lu>(dense_system);
-            ++statistics.dense;return solver->solve(std::move(source));
+            if(!solver) {TimingScope timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system);}
+            ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
         }
-        ++statistics.triangular;auto result=source;
+        ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
         for(auto i:order) {
             const auto& children=species.nodes[i].children;
             if(!children.empty()) result[i]+=left[i]*result[children[0]]+right[i]*result[children[1]];
@@ -161,6 +163,7 @@ struct UndatedDtl::Impl {
         return result;
     }
     Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order) {
+        TimingScope timing(TimingPhase::dtl_backend);
         const auto& s=species;
         for(double x:{p.duplication,p.transfer,p.loss}) if(!(x>=0&&std::isfinite(x))) invalid("Undated DTL propensities must be finite and nonnegative");
         ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);
@@ -171,6 +174,7 @@ struct UndatedDtl::Impl {
         }
         // A positive h with M h < h certifies spectral radius(M)<1 even when
         // row sums exceed one (e.g. deterministic finite species speciations).
+        {TimingScope certificate_timing(TimingPhase::dtl_certificate);
         if(triangular) {
             certificate.assign(n,0);
             for(auto i:order) {double value=1;for(auto c:s.nodes[i].children) value+=ps[i]*certificate[c];certificate[i]=value/(1-2*pd[i]);}
@@ -192,9 +196,12 @@ struct UndatedDtl::Impl {
             finite_bound=std::max(finite_bound,mh/certificate[i]);
         }
         if(!(finite_bound<1-1e-12)) invalid("Undated DTL process cannot be certified subcritical within numerical precision");
+        }
         auto solve_extinction=[&](bool biological) {
+            TimingScope extinction_timing(biological?TimingPhase::extinction_biological:TimingPhase::extinction_observed);
             std::vector<double> current(n,0),next(n,0);bool converged=false;
             for(std::size_t iteration=0;iteration<100000;++iteration) {
+                timing_count(TimingCounter::dtl_extinction_iterations);
                 double difference=0;const auto means=recipient_means(current);
                 for(std::size_t i=0;i<n;++i) {
                     const double w=means[i];
@@ -223,6 +230,7 @@ struct UndatedDtl::Impl {
             return current;
         };
         e=solve_extinction(false);e_ext=solve_extinction(true);
+        TimingScope hidden_timing(TimingPhase::dtl_hidden_setup);
         std::vector<double> hidden(triangular?0:n*n,0);diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=recipient_means(e);
         for(std::size_t i=0;i<n;++i) {
             const double w=means[i];diagonal[i]=1-2*pd[i]*e[i]-pt[i]*w;
@@ -240,6 +248,7 @@ struct UndatedDtl::Impl {
         }
         z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);
         if(ascertainment&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
+        timing_count(TimingCounter::dtl_backends_completed);
     }
 };
 UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize)) {}
@@ -290,6 +299,7 @@ double UndatedDtl::log_probability(const Inside& inside) const {
     return result>0?std::log(result)+inside.log_scale:negative_infinity;
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
     ReconciliationScore score;std::vector<Impl::CachedInside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
@@ -298,8 +308,8 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         // Ordered operands preserve the original floating-point evaluation
         // order. Sharing symmetric but reversed calls could perturb optimizers.
         const auto key=std::make_pair(u.token,v.token);
-        if(impl_->optimized&&eta>0) {const auto found=impl_->raw_cache.find(key);if(found!=impl_->raw_cache.end()) {++impl_->cache_stats.raw_join_hits;return found->second;}}
-        ++score.bilinear_operations;++impl_->cache_stats.joins;
+        if(impl_->optimized&&eta>0) {const auto found=impl_->raw_cache.find(key);if(found!=impl_->raw_cache.end()) {++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
+        ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
         Impl::CachedInside value{join(u.inside,v.inside),impl_->next_token++};
         // At eta=0 there are no virtual joins: the F cache already stores the
         // one raw join per clade. Avoid a redundant map allocation/lookup.
@@ -317,7 +327,7 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         // joins across successive eta profiles within this rate generation.
         const auto cache_key=(node.leaf()?std::string{}:eta_key)+keys[id];
         auto store=[&]() {if(impl_->optimized) {const auto bytes=Impl::inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes);if(bytes<=64*1024*1024) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
-        if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;++impl_->cache_stats.subtree_hits;continue;}}
+        if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);continue;}}
         if(node.leaf()) {f[id]={leaf(node.label),impl_->next_token++};store();continue;}
         if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
         const auto l=node.children[0],r=node.children[1];

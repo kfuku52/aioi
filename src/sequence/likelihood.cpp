@@ -1,4 +1,5 @@
 #include "aioi/likelihood.hpp"
+#include "aioi/timing.hpp"
 #include "aioi/error.hpp"
 #include <libhmsbeagle/beagle.h>
 #include <algorithm>
@@ -221,6 +222,7 @@ struct SequenceLikelihood::Impl {
         return result;
     }
     void prepare_native(const Tree& tree) {
+        TimingScope timing(TimingPhase::native_prepare);
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
         if(native_keys.size()!=n) {native_keys.assign(n,"");native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);}
         const auto current=keys(tree);std::map<std::string,std::size_t> taxa;
@@ -228,10 +230,12 @@ struct SequenceLikelihood::Impl {
         for(auto id:postorder(tree)) {
             const auto& node=tree.nodes[id];
             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
+                timing_count(TimingCounter::native_matrices);
                 native_matrices[id].clear();for(double rate:substitution.rates) {auto m=substitution.transition(node.length.value_or(.1)*rate);native_matrices[id].insert(native_matrices[id].end(),m.begin(),m.end());}
                 native_lengths[id]=node.length.value_or(.1);
             }
             if(incremental&&native_keys[id]==current[id]) continue;
+            timing_count(TimingCounter::native_partials);
             auto& values=native_partials[id];auto& scales=native_scales[id];values.assign(sites*cats*4,0);scales.assign(sites*cats,0);
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*4;
@@ -269,7 +273,7 @@ struct SequenceLikelihood::Impl {
     }
     ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
 };
-SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):impl_(std::make_unique<Impl>(a,std::move(s),cache)) {}
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):impl_([&] {TimingScope timing(TimingPhase::sequence_setup);return std::make_unique<Impl>(a,std::move(s),cache);}()) {}
 SequenceLikelihood::~SequenceLikelihood()=default;
 std::size_t SequenceLikelihood::pattern_count() const {return impl_->patterns.masks.size();}
 std::string SequenceLikelihood::backend() const {return impl_->backend;}
@@ -281,6 +285,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();impl_->native_keys.clear();
 }
 EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge) const {
+    TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     EdgeLikelihood profile;profile.substitution=s;profile.pattern_weights=patterns.weights;
@@ -289,9 +294,12 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
     profile.inside.resize(count*categories*4);profile.outside.resize(count*categories*4);
     impl_->prepare_native(tree);
     std::vector<NodeId> path;for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
+    timing_count(TimingCounter::edge_path_hops,path.size()+1);
+    timing_count(TimingCounter::edge_path_pattern_categories,(path.size()+1)*count*categories);
     std::array<double,16> left_basis{},right_basis{};
     for(unsigned i=0;i<4;++i) for(unsigned k=0;k<4;++k) {const double root=std::sqrt(s.frequencies[i]);left_basis[i*4+k]=s.eigenvectors[i*4+k]/root;right_basis[i*4+k]=s.eigenvectors[i*4+k]*root;}
     auto normalize=[](double* values) {const double maximum=*std::max_element(values,values+4);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<4;++i) values[i]/=maximum;return std::log(maximum);};
+    TimingScope outside_timing(TimingPhase::edge_outside);
     for(std::size_t cat=0;cat<categories;++cat) {
         for(std::size_t site=0;site<count;++site) {
             const auto k=site*categories+cat,offset=k*4;
@@ -317,6 +325,7 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
             }
         }
     }
+    outside_timing.finish();
     if(impl_->incremental) profile.prepare_mixture();
     return profile;
 }
@@ -328,6 +337,7 @@ void EdgeLikelihood::prepare_mixture() {
     }
 }
 double EdgeLikelihood::evaluate(double length) const {
+    TimingScope timing(TimingPhase::edge_evaluate);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
     const auto& s=substitution;const auto categories=s.rates.size();std::vector<double> decay(categories*4);
     for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<4;++k) decay[cat*4+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
@@ -359,6 +369,7 @@ double EdgeLikelihood::evaluate(double length) const {
 }
 
 std::array<double,3> EdgeLikelihood::derivatives(double length) const {
+    TimingScope timing(TimingPhase::edge_derivatives);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
     const auto& s=substitution;const auto cats=s.rates.size();std::vector<double> decay(cats*4);
     for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<4;++k) decay[cat*4+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
@@ -390,6 +401,7 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     return result;
 }
 double SequenceLikelihood::evaluate(const Tree& tree) {
+    TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;const auto order=postorder(tree);
     const int tips=static_cast<int>(patterns.taxa.size());
@@ -416,10 +428,12 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
         if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
             std::vector<double> matrices;
             for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
+            timing_count(TimingCounter::sequence_matrices);
             checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");
             impl_->matrix_lengths[id]=node.length.value_or(.1);
         }
     }
+    timing_count(TimingCounter::sequence_partials,operations.size());
     const int cumulative=tips-1;
     checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
     if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");

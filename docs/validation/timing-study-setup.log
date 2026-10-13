@@ -1,0 +1,9 @@
+Newick nesting exceeds the M0 parser limit of 512
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/timing_study.py", line 161, in <module>
+    parser=argparse.ArgumentParser();parser.add_argument('phase',choices=['setup','run','analyze']);parser.add_argument('--directory',type=Path,required=True);args=parser.parse_args();globals()[args.phase](args.directory.resolve())
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/timing_study.py", line 46, in setup
+    subprocess.run([str(KERNEL),'generate',str(ns),str(ng),str(sites),shape,model,'1','off',str(seed),str(folder)],check=True,stdout=subprocess.DEVNULL,env=ENV)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/benchmark/user/repos/aioi/build-timing/aioi_timing_benchmark', 'generate', '128', '1000', '100', 'ladder', 'JC', '1', 'off', '2026101301', '/opt/benchmark/user/repos/aioi/benchmarks/results/timing-scaling-v1/data/scale-s128-g1000-n100-ladder-JC']' returned non-zero exit status 1.

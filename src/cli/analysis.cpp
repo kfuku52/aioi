@@ -1,4 +1,5 @@
 #include "aioi/analysis.hpp"
+#include "aioi/timing.hpp"
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
 #include "aioi/sha256.hpp"
@@ -20,6 +21,7 @@ namespace {
 std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
 std::string conditional_roots(const Tree& tree,const UndatedDtl& dtl,double eta) {
+    TimingScope timing(TimingPhase::root_diagnostics);
     const auto roots=root_candidates(tree);std::vector<double> likelihoods;
     double peak=-std::numeric_limits<double>::infinity();
     for(const auto& t:roots) {const double ll=dtl.evaluate(t,eta).log_likelihood;likelihoods.push_back(ll);peak=std::max(peak,ll);}
@@ -71,11 +73,22 @@ void atomic_write(const std::filesystem::path& path,const std::string& content) 
 }
 }
 int run_analysis(const AnalysisOptions& options,bool infer) {
+    TimingSession timing_session(options.profile_timing.has_value());
+    TimingScope run_timing(TimingPhase::run);
+    if(options.profile_timing) {
+        const auto target=std::filesystem::weakly_canonical(*options.profile_timing);
+        std::vector<std::filesystem::path> protected_paths{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
+        for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters}) if(p) protected_paths.push_back(*p);
+        if(options.prefix) for(const std::string suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl",".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv"}) protected_paths.emplace_back(options.prefix->string()+suffix);
+        for(const auto& p:protected_paths) if(target==std::filesystem::weakly_canonical(p)) invalid("Timing sidecar cannot overwrite an input or normal output");
+        if(std::filesystem::exists(*options.profile_timing)&&!options.force) invalid("Timing output exists (use --force): "+options.profile_timing->string());
+        if(!options.profile_timing->parent_path().empty()) std::filesystem::create_directories(options.profile_timing->parent_path());
+    }
     const auto start=std::chrono::steady_clock::now();
     if(options.parameter_mode!="fixed"&&options.parameter_mode!="ml") unsupported("Parameter mode must be fixed or ml; MAP priors are not implemented");
     const bool ml=options.parameter_mode=="ml";
     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
-    const auto report=validate_inputs(options.input);
+    const auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input);}();
     auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
     if(!infer) {
         for(const std::string name:{"--max-evaluations","--max-rounds","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed"}) if(supplied(name)) unsupported(name+" is an infer option");
@@ -144,6 +157,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     std::unique_ptr<LocalMscGuide> local_guide;double local_profile_seconds=0;
     const LocalMscOptions guide_options{options.local_msc_mean,options.local_msc_windows,std::min<std::size_t>(8192,options.search.max_evaluations/10),96};
     auto prepare_guide=[&]() {
+        TimingScope timing(TimingPhase::local_msc);
         const auto begun=std::chrono::steady_clock::now();
         local_guide=std::make_unique<LocalMscGuide>(report.species_tree,parse_mapping(read_text(options.input.mapping)),report.alignment,guide_options);
         local_profile_seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-begun).count();
@@ -271,6 +285,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     eta=search_model.eta;substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
     // A fresh final pruning pass validates the best state after all trial model
     // changes. This is a verification evaluation, separate from the search cap.
+    TimingScope verification_timing(TimingPhase::final_verification);
     SequenceLikelihood final_sequence(report.alignment,substitution,false);
     std::unique_ptr<UndatedDtl> final_dtl;
     if(dtl) final_dtl=std::make_unique<UndatedDtl>(report.species_tree,report.quality,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",false);
@@ -278,6 +293,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     if(std::isfinite(verified.objective)!=std::isfinite(result.score.objective)) throw Error(ExitCode::numerical,"Cached and full final score disagree on feasibility");
     if(std::isfinite(verified.objective)&&std::isfinite(result.score.objective)&&std::abs(verified.objective-result.score.objective)>1e-7) throw Error(ExitCode::numerical,"Returned search state failed final score verification");
     result.score=verified;
+    verification_timing.finish();
     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
     const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
@@ -288,6 +304,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
     const auto eta_diagnostics=eta_guided?eta_hint.json(options.msc_eta,options.msc_eta_strength):"null";
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+    TimingScope output_timing(TimingPhase::output);
     struct rusage usage{};getrusage(RUSAGE_SELF,&usage);
     const auto rss=static_cast<unsigned long long>(usage.ru_maxrss)
 #ifndef __APPLE__
@@ -311,6 +328,10 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
         std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";
         atomic_write(base+".species_quality.used.tsv",quality_text);std::string trace;for(const auto& entry:result.trace) trace+=entry+"\n";atomic_write(base+".search.jsonl",trace);atomic_write(base+".run.json",record);
     }
-    std::cout<<record;return code;
+    std::cout<<record;
+    if(options.profile_timing) std::cout.flush();
+    output_timing.finish();run_timing.finish();
+    if(options.profile_timing) atomic_write(*options.profile_timing,timing_session.json());
+    return code;
 }
 }

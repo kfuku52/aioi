@@ -1,0 +1,1 @@
+{"archived_inputs": 84, "archived_families": 30, "scaling_inputs": 20, "kernel_cases": 68, "kernel_warmups": 1, "serial": true, "method_order": "rotated per input/case", "threads": 1}

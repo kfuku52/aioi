@@ -1,0 +1,15 @@
+{
+  "checks": {
+    "run_contracts": 300,
+    "profile_windows_and_all_generation_counters": 100,
+    "three_method_exact_states": 100,
+    "kernel_checksums_counts_and_edge_likelihood": 62,
+    "source_sha256": 58,
+    "binary_sha256": 9,
+    "input_sha256": 328,
+    "original_bundle_sha256": 23
+  },
+  "maximum_profile_minus_external_wall_seconds": 0.0,
+  "original_manifest_files": 21,
+  "limitations": "Returned outputs checked; failures/timeouts retained, no inferred state or timing profile fabricated for missing outputs."
+}

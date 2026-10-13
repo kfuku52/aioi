@@ -1,0 +1,29 @@
+{
+  "inference_runs": 312,
+  "statuses": {
+    "success": 240,
+    "partial": 60,
+    "failed": 6,
+    "timeout": 6
+  },
+  "inference_state_pair_checks": 200,
+  "completed_profiles": 100,
+  "kernel_pair_checks": 62,
+  "kernel_max_edge_log_error": 1.076841726899147e-09,
+  "archived_family_mean_branch_fraction": 0.4726567460795685,
+  "archived_family_mean_rate_fraction": 0.21806755796761113,
+  "CI95_branch_minus_rate_fraction": [
+    0.1895785287590982,
+    0.31754678783549917
+  ],
+  "overhead": {
+    "baseline_off": {
+      "median_ratio": 1.0025946095474447,
+      "pairs": 84
+    },
+    "off_on": {
+      "median_ratio": 1.008141671866878,
+      "pairs": 84
+    }
+  }
+}

@@ -1,0 +1,29 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-timing
+Test project /opt/benchmark/user/repos/aioi/build-timing
+    Start 7: timing_contract
+1/1 Test #7: timing_contract ..................***Failed    0.06 sec
+CMake Warning (dev) at /opt/benchmark/user/repos/aioi/tests/integration/timing_contract.cmake:72 (if):
+  Policy CMP0054 is not set: Only interpret if() arguments as variables or
+  keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+  details.  Use the cmake_policy command to set the policy and suppress this
+  warning.
+
+  Quoted variables like "on" will no longer be dereferenced when the policy
+  is set to NEW.  Since the policy is not set the OLD behavior will be used.
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/timing_contract.cmake:88 (file):
+  file failed to open for reading (No such file or directory):
+
+    /opt/benchmark/user/repos/aioi/build-timing/timing-contract/evaluate-timing.json
+
+
+
+
+0% tests passed, 1 tests failed out of 1
+
+Total Test time (real) =   0.07 sec
+
+The following tests FAILED:
+	  7 - timing_contract (Failed)
+Errors while running CTest

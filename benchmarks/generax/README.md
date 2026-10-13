@@ -387,3 +387,16 @@ runs from its own attempt directory. Both inference methods receive200000
 counted evaluations including final/diagnostic work,60s,1thread; all partials
 remain in family paired analyses. The fixed-work kernel benchmark is separate
 from inference accuracy and is built only with AIOI_BUILD_BENCHMARKS.
+
+### Process timing and scaling (2026-10-13)
+
+See `docs/dtlx_timing_scaling.md`. `timing_study.py setup/run/analyze --directory`
+uses a new directory, freezes source/binaries/libraries/inputs, and compares
+the archived087d5fd executable with current timing off/on. It requires the
+preserved `dtlx-reuse-heldout-final` input cohort. The helper uses only Python's
+standard library and is development-only. `aioi_timing_benchmark` is native C++
+and is built only with AIOI_BUILD_BENCHMARKS. Study methods run serially in rotated
+order; all partials, failures and timeouts are kept. Deep ladders are constructed
+directly for kernel measurements, while CLI input nesting limitations are
+reported separately. Never interpret inclusive phase sums or fixed-work1000-leaf
+completion as complete large-tree inference acceptance.

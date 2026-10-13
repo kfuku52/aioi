@@ -5,6 +5,7 @@ struct AnalysisOptions {
     ValidationOptions input;
     std::string parameter_mode="ml",root_search="adaptive";
     std::optional<std::filesystem::path> dtl_parameters,prefix;
+    std::optional<std::filesystem::path> profile_timing;
     SubstitutionParameters substitution;
     SearchOptions search;
     bool force=false;

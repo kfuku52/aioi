@@ -1,0 +1,151 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-timing-sanitize
+Test project /opt/benchmark/user/repos/aioi/build-timing-sanitize
+      Start  1: coalescent_correctness
+      Start  2: locus_coalescent_correctness
+      Start  3: msc_search_contract
+      Start  4: locus_msc_contract
+ 1/18 Test  #1: coalescent_correctness .............Subprocess aborted***Exception:   0.67 sec
+==33315==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start  5: msc_unknown_contract
+ 2/18 Test  #3: msc_search_contract ................***Failed    0.72 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/msc_search_contract.cmake:14 (message):
+  sum failed (Subprocess aborted): ==33319==AddressSanitizer: detect_leaks is
+  not supported on this platform.
+
+
+
+
+      Start  6: timing_correctness
+ 3/18 Test  #2: locus_coalescent_correctness .......Subprocess aborted***Exception:   0.74 sec
+==33316==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start  7: timing_contract
+ 4/18 Test  #4: locus_msc_contract .................***Failed    0.77 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/locus_msc_contract.cmake:23 (message):
+  DLMSC infer failed (Subprocess aborted): ==33320==AddressSanitizer:
+  detect_leaks is not supported on this platform.
+
+
+
+
+      Start  8: reconciliation_reuse_correctness
+ 5/18 Test  #6: timing_correctness .................Subprocess aborted***Exception:   0.38 sec
+==33330==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start  9: msc_eta_contract
+ 6/18 Test  #8: reconciliation_reuse_correctness ...Subprocess aborted***Exception:   0.39 sec
+==33334==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start 10: local_msc_correctness
+ 7/18 Test  #5: msc_unknown_contract ...............***Failed    0.54 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/msc_unknown_contract.cmake:14 (message):
+  Unknown-branch inference failed (Subprocess aborted):
+  ==33328==AddressSanitizer: detect_leaks is not supported on this platform.
+
+
+
+
+      Start 11: local_msc_contract
+ 8/18 Test  #7: timing_contract ....................***Failed    0.51 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/timing_contract.cmake:20 (message):
+  Profile contract failed (Subprocess aborted): ==33333==AddressSanitizer:
+  detect_leaks is not supported on this platform.
+
+
+
+
+      Start 12: model_correctness
+ 9/18 Test  #9: msc_eta_contract ...................***Failed    0.21 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/msc_eta_contract.cmake:17 (message):
+  Eta guide failed (Subprocess aborted): ==33346==AddressSanitizer:
+  detect_leaks is not supported on this platform.
+
+
+
+
+      Start 13: input_contract
+10/18 Test #11: local_msc_contract .................***Failed    0.13 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/local_msc_contract.cmake:19 (message):
+  off failed (Subprocess aborted): ==33350==AddressSanitizer: detect_leaks is
+  not supported on this platform.
+
+
+
+
+      Start 14: validate_dna
+11/18 Test #14: validate_dna .......................Subprocess aborted***Exception:   0.04 sec
+==33353==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start 15: validate_aa
+12/18 Test #15: validate_aa ........................Subprocess aborted***Exception:   0.07 sec
+==33354==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start 16: validate_codon
+13/18 Test #10: local_msc_correctness ..............Subprocess aborted***Exception:   0.35 sec
+==33348==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start 17: cli_contract
+14/18 Test #16: validate_codon .....................Subprocess aborted***Exception:   0.13 sec
+==33355==AddressSanitizer: detect_leaks is not supported on this platform.
+
+      Start 18: analysis_contract
+15/18 Test #17: cli_contract .......................***Failed    0.18 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/cli_contract.cmake:4 (message):
+  Expected exit 0, got Subprocess aborted: --version
+
+
+
+  ==33357==AddressSanitizer: detect_leaks is not supported on this platform.
+
+Call Stack (most recent call first):
+  /opt/benchmark/user/repos/aioi/tests/integration/cli_contract.cmake:11 (expect_exit)
+
+
+
+16/18 Test #13: input_contract .....................Subprocess aborted***Exception:   0.48 sec
+==33352==AddressSanitizer: detect_leaks is not supported on this platform.
+
+17/18 Test #18: analysis_contract ..................***Failed    0.29 sec
+CMake Error at /opt/benchmark/user/repos/aioi/tests/integration/analysis_contract.cmake:14 (message):
+  Expected 0, got Subprocess aborted:
+  evaluate;--species-tree;/opt/benchmark/user/repos/aioi/build-timing-sanitize/analysis-contract/species.nwk;--gene-tree;/opt/benchmark/user/repos/aioi/build-timing-sanitize/analysis-contract/gene.nwk;--alignment;/opt/benchmark/user/repos/aioi/build-timing-sanitize/analysis-contract/alignment.fasta;--mapping;/opt/benchmark/user/repos/aioi/build-timing-sanitize/analysis-contract/mapping.tsv;--datatype;dna;--model;JC+G4;--parameter-mode;fixed;--reconciliation;none
+
+
+
+
+  ==33359==AddressSanitizer: detect_leaks is not supported on this platform.
+
+Call Stack (most recent call first):
+  /opt/benchmark/user/repos/aioi/tests/integration/analysis_contract.cmake:18 (expect_exit)
+
+
+
+18/18 Test #12: model_correctness ..................Subprocess aborted***Exception:   0.73 sec
+==33351==AddressSanitizer: detect_leaks is not supported on this platform.
+
+
+0% tests passed, 18 tests failed out of 18
+
+Total Test time (real) =   1.99 sec
+
+The following tests FAILED:
+	  1 - coalescent_correctness (Subprocess aborted)
+	  2 - locus_coalescent_correctness (Subprocess aborted)
+	  3 - msc_search_contract (Failed)
+	  4 - locus_msc_contract (Failed)
+	  5 - msc_unknown_contract (Failed)
+	  6 - timing_correctness (Subprocess aborted)
+	  7 - timing_contract (Failed)
+	  8 - reconciliation_reuse_correctness (Subprocess aborted)
+	  9 - msc_eta_contract (Failed)
+	 10 - local_msc_correctness (Subprocess aborted)
+	 11 - local_msc_contract (Failed)
+	 12 - model_correctness (Subprocess aborted)
+	 13 - input_contract (Subprocess aborted)
+	 14 - validate_dna (Subprocess aborted)
+	 15 - validate_aa (Subprocess aborted)
+	 16 - validate_codon (Subprocess aborted)
+	 17 - cli_contract (Failed)
+	 18 - analysis_contract (Failed)
+Errors while running CTest

@@ -1,5 +1,60 @@
 # Implementation status
 
+## Opt-in timing and scale benchmarks (2026-10-13)
+
+`infer`/`evaluate --profile-timing JSON_PATH` adds a separate opt-in steady-clock
+wall profile. Nested inclusive/exclusive times, unwind counts and all-generation
+backend/solve/cache/edge-path/matrix/partial/candidate counters never affect
+likelihoods, ordering, convergence or trial charges. Default off. Protected
+input/output collisions are rejected; existing sidecars require --force.
+The CLI window includes normal output but excludes startup/exit, final teardown
+and sidecar IO; external process wall includes them. No change to M2/M3 math,
+M4 optimizer/search or MSC defaults. Native runtime remains C++20/BEAGLE/system.
+
+Final Release/reference CTest **26/26**, ASan/UBSan native **18/18** pass.
+Tests check disabled instrumentation, nested exclusive partition, exception
+unwind, destroyed generation counters, unchanged likelihood, infer/evaluate
+state/trace equality and path collisions. The first sanitizer attempt used
+unsupported macOS leak detection; its log is retained, and supported
+halt-on-error ASan/UBSan reruns pass after fixing a CMake string-policy issue in
+the expanded evaluate contract. Reference-off/benchmark-off/test-off build
+finds no Python; empty-environment/unavailable-PATH80-trial auto-DTLX returns
+expected exit6 and a profile. Original21-file manifest and ZIP still match.
+
+Frozen087d5fd versus current timing off/on completes **448 serial processes**:
+84 archived metadata-selected inputs/30 families and20 scale inputs,3 methods
+(312 CLI), plus68 fixed-work kernel cases,on/off(136). Source/binary/library/
+input/original hashes and source snapshot are fixed before inference. CLI primary
+has240 success/12 partial. Scale CLI has48 partial/6 depth-limit failures/6
+30s timeouts, all retained. Deep1000-leaf ladders hit the existing512 nesting
+limit; native kernels construct trees directly, without changing the parser.
+The interrupted setup is preserved and65 common regenerated files byte-match.
+
+**All100 returned input triplets have exactly equal trees/models/scores/search/
+parameter diagnostics/traces**:300 returned outputs,200 directed pair checks.
+Normal-family mean branch optimization time is **47.27%**, DTL/eta fit **21.81%**;
+branch-minus-rate95% family bootstrap is **18.96..31.75 percentage points**.
+Edge preparation occupies27.95%(outside18.28%,native preparation7.71%); global
+finite-process certification is1.25% in this primary subset. Prioritize branch
+outside/dependency reuse for usual workloads. Descriptive median disabled/old
+wall ratio1.002595 and enabled/disabled1.008142 show small profiling costs.
+
+Kernel124 success/12 timeout yields **62/68 exact checksum pairs** and full-edge
+likelihood checks(max1.08e-9 versus BEAGLE,tolerance unchanged1e-7). At1000/1000
+balanced, fixed branch work takes~.978s and initial+3backend rebuilds/3scores
+~14.737s; the latter's certification share38.56% makes dense setup important
+for large species trees. Workloads differ, and this is not complete inference.
+Deep1000-leaf branch/rate/evaluate workloads can exceed the60s process cap;
+the1000/1000 balanced CLI exceeds30s. Capped512 results may stop earlier than
+256 results, so CLI timing is not a convergence/scaling-complexity proof.
+Independent audits verify300 run contracts,100 windows/all-generation counters,
+62 kernel counts and58 source/9 binary-library/328input/23original hashes.
+No new SciPy full-score campaign or large-size acceptance is claimed. Memory
+limits, deep parser support, root/DTL scaling, calibrated uncertainty, other
+datatypes, checkpoint/resume and1000species/10000gene acceptance remain pending.
+See [measurement/results/reproduction](dtlx_timing_scaling.md). No publication,
+remote creation or push.
+
 ## DTLX computation reuse and speed (2026-10-13)
 
 MSC regularization is on hold; local-MSC selection/guidance and eta penalties

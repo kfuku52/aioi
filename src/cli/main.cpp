@@ -36,7 +36,7 @@ Usage:
              [--local-msc-windows 16]
              [--msc-eta off|proposal|regularized] [--msc-eta-strength 16]
              [--x-penalty NONNEGATIVE]
-             [--prefix PATH] [--force]
+             [--profile-timing JSON_PATH] [--prefix PATH] [--force]
 
 Numerical baseline: DNA JC/HKY/GTR, +Gk conditional means and +I;
 CPU BEAGLE double, undated DL/DTL/DTLX with sampling and ascertainment.
@@ -55,6 +55,8 @@ Candidate refinement combines joint, sequence, reconciliation and exploratory sh
 ML inference also tests a short sequence-only internal seed (on by default).
 Input-seed result is retained; both joint starts share the evaluation cap.
 evaluate preserves the tree and requires all gene substitution branch lengths.
+Optional --profile-timing writes all-generation wall times/counters to a separate JSON.
+Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
 AA/codon likelihoods, +R, dated likelihood, MAP priors,
 traceback and resume are pending (exit 3). Output contract is baseline-partial:
@@ -78,7 +80,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
-        const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength"};
+        const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -111,6 +113,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
             }
             else if(name=="--prefix") analysis->prefix=value;
+            else if(name=="--profile-timing") analysis->profile_timing=value;
             else if(name=="--threads") {if(value!="1") aioi::unsupported("Baseline supports --threads 1 only");}
             else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
             else if(name=="--branch-optimization") {if(value!="on"&&value!="off") aioi::invalid("branch-optimization must be on or off");analysis->search.optimize_branches=value=="on";}

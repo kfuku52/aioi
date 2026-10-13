@@ -1,4 +1,5 @@
 #include "aioi/parameters.hpp"
+#include "aioi/timing.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
@@ -34,6 +35,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
     // Every parameter trial uses the actual likelihood; infeasible processes are
     // rejected. Numerical failures propagate, rather than becoming dummy scores.
     if(dtl_) {
+        TimingScope timing(TimingPhase::dtl_parameter_fit);
         DtlParameters global=rates_;double global_eta=model_.eta;auto global_score=score;
         auto same=[](const DtlParameters& a,const DtlParameters& b) {return a.duplication==b.duplication&&a.transfer==b.transfer&&a.loss==b.loss;};
         // Extinction, hidden propagation and ascertainment do not depend on eta.
@@ -114,6 +116,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
     const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    TimingScope timing(TimingPhase::sequence_parameter_fit);
     auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
@@ -161,6 +164,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     return true;
 }
 std::string ParameterEstimator::diagnostics(const Tree& tree) {
+    TimingScope timing(TimingPhase::parameter_diagnostics);
     std::ostringstream out;out<<std::setprecision(17);
     out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
     bool comma=false;

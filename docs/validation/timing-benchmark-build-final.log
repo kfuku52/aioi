@@ -1,0 +1,6 @@
+[ 18%] Built target aioi_beagle
+[ 27%] Built target aioi_beagle_cpu
+[ 90%] Built target aioi_core
+[ 95%] Building CXX object CMakeFiles/aioi_timing_benchmark.dir/benchmarks/timing_scaling.cpp.o
+[100%] Linking CXX executable aioi_timing_benchmark
+[100%] Built target aioi_timing_benchmark
