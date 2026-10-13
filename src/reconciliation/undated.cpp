@@ -23,6 +23,7 @@ struct Lu {
         }
     }
     std::vector<double> solve(std::vector<double> b) const {
+        TimingScope timing(TimingPhase::dtl_dense_solve);
         const auto source=b;
         for(std::size_t k=0;k<n;++k) if(pivots[k]!=k) std::swap(b[k],b[pivots[k]]);
         for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<i;++j) b[i]-=a[i*n+j]*b[j];
@@ -72,9 +73,23 @@ struct UndatedDtl::Impl {
         std::map<std::string,std::size_t> leaf_index;
         std::vector<double> rho,q,log_factorial;std::vector<std::vector<std::size_t>> recipients;
         std::vector<NodeId> order;
+        // Immutable layout shared by rate generations. Internal forks retain
+        // postorder and the original child order; no floating-point operands
+        // are reordered. Native inference accepts binary species trees.
+        struct Fork {NodeId id,left,right;};
+        std::vector<Fork> forks;
+        std::vector<NodeId> left_child,right_child;
+        std::vector<std::size_t> recipient_count;
         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin):
             species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s.nodes.size()),order(postorder(s)) {
             TimingScope timing(TimingPhase::dtl_context);
+            left_child.assign(s.nodes.size(),s.nodes.size());right_child=left_child;
+            recipient_count.resize(s.nodes.size());
+            for(auto id:order) if(!s.nodes[id].leaf()) {
+                if(s.nodes[id].children.size()!=2) unsupported("Undated DTL requires binary species tree");
+                left_child[id]=s.nodes[id].children[0];right_child[id]=s.nodes[id].children[1];
+                forks.push_back({id,left_child[id],right_child[id]});
+            }
             if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
             log_factorial.resize(m.size()+1);
             for(std::size_t i=0;i<log_factorial.size();++i) log_factorial[i]=std::lgamma(static_cast<double>(i)+1);
@@ -86,6 +101,7 @@ struct UndatedDtl::Impl {
             for(std::size_t i=0;i<s.nodes.size();++i) {
                 if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
                 for(std::size_t j=0;j<s.nodes.size();++j) if(i!=j&&!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
+                recipient_count[i]=recipients[i].size();
             }
         }
     };
@@ -168,20 +184,28 @@ struct UndatedDtl::Impl {
     // Per-backend scratch. No shared globals or warm starts; every invocation
     // overwrites it in the original order, including zeroing ancestor sums.
     mutable std::vector<long double> subtree,ancestors;
+    mutable std::vector<double> solve_next,solve_means,join_means_left,join_means_right;
     void recipient_means(const std::vector<double>& values,std::vector<double>& means) const {
+        TimingScope timing(TimingPhase::dtl_recipient_aggregation);
+        timing_count(TimingCounter::dtl_recipient_calls);
         means.assign(n,0);
         if(!optimized) {for(std::size_t i=0;i<n;++i) {for(auto j:recipients[i]) means[i]+=values[j];if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return;}
-        subtree.resize(n);ancestors.assign(n,0);
-        for(auto i:order) {subtree[i]=values[i];for(auto c:species.nodes[i].children) subtree[i]+=subtree[c];}
-        for(auto it=order.rbegin();it!=order.rend();++it) for(auto c:species.nodes[*it].children) ancestors[c]=ancestors[*it]+values[*it];
+        subtree.assign(values.begin(),values.end());ancestors.assign(n,0);
+        for(const auto& fork:context->forks) {subtree[fork.id]+=subtree[fork.left];subtree[fork.id]+=subtree[fork.right];}
+        for(auto it=context->forks.rbegin();it!=context->forks.rend();++it) {
+            const auto value=ancestors[it->id]+values[it->id];ancestors[it->left]=value;ancestors[it->right]=value;
+        }
         const auto total=subtree[species.root];
-        for(std::size_t i=0;i<n;++i) if(!recipients[i].empty()) {
+        std::size_t explicit_rows=0,explicit_terms=0;
+        for(std::size_t i=0;i<n;++i) if(context->recipient_count[i]) {
             auto sum=total-subtree[i]-ancestors[i];
             // Subtracting nearly all mass can lose relative precision. Keep a
             // positive explicit sum on this exceptional path, including zeros.
-            if(sum<1e-10L*total) {sum=0;for(auto j:recipients[i]) sum+=values[j];}
-            means[i]=static_cast<double>(sum/static_cast<long double>(recipients[i].size()));
+            if(sum<1e-10L*total) {sum=0;for(auto j:recipients[i]) sum+=values[j];++explicit_rows;explicit_terms+=context->recipient_count[i];}
+            means[i]=static_cast<double>(sum/static_cast<long double>(context->recipient_count[i]));
         }
+        timing_count(TimingCounter::dtl_recipient_explicit_rows,explicit_rows);
+        timing_count(TimingCounter::dtl_recipient_explicit_terms,explicit_terms);
     }
     std::vector<double> recipient_means(const std::vector<double>& values) const {std::vector<double> means;recipient_means(values,means);return means;}
     void prepare_dense_system() const {
@@ -197,16 +221,22 @@ struct UndatedDtl::Impl {
         dense_system=identity_minus(std::move(hidden),n);timing_count(TimingCounter::dtl_dense_systems);
     }
     std::vector<double> solve(std::vector<double> source) const {
+        TimingScope timing(TimingPhase::dtl_linear_solve);
         if(!triangular) {
             if(optimized&&n>=31&&hidden_bound<.95) {
+                TimingScope iterative_timing(TimingPhase::dtl_iterative_solve);
                 double norm=0;for(double v:source) norm=std::max(norm,std::abs(v));
                 if(norm==0) return source;
-                auto x=source;std::vector<double> next(n),means;
+                // Keep ownership of the returned vector local. Swap with a
+                // backend-owned next iterate, overwritten fully before use.
+                // No warm start or numeric state crosses parameter generations.
+                auto x=source;auto& next=solve_next;auto& means=solve_means;next.resize(n);
                 for(unsigned iteration=0;iteration<128;++iteration) {
+                    timing_count(TimingCounter::dtl_iterative_iterations);
                     recipient_means(x,means);double delta=0;
                     for(std::size_t i=0;i<n;++i) {
                         next[i]=source[i]+(1-diagonal[i])*x[i]+pt[i]*e[i]*means[i];
-                        const auto& c=species.nodes[i].children;if(!c.empty()) next[i]+=left[i]*x[c[0]]+right[i]*x[c[1]];
+                        if(context->left_child[i]!=n) next[i]+=left[i]*x[context->left_child[i]]+right[i]*x[context->right_child[i]];
                         delta=std::max(delta,std::abs(next[i]-x[i])/certificate[i]);
                     }
                     x.swap(next);
@@ -215,16 +245,18 @@ struct UndatedDtl::Impl {
                     const double tail=delta*hidden_bound/(1-hidden_bound);bool relative=true;
                     for(std::size_t i=0;i<n;++i) if(tail*certificate[i]>1e-12*std::abs(x[i])) {relative=false;break;}
                     if(relative) {
+                        TimingScope residual_timing(TimingPhase::dtl_solve_residual);
                         recipient_means(x,means);double residual_x=0;
-                        for(std::size_t i=0;i<n;++i) {double value=diagonal[i]*x[i]-pt[i]*e[i]*means[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*x[c[0]]+right[i]*x[c[1]];residual_x=std::max(residual_x,std::abs(value-source[i]));}
+                        for(std::size_t i=0;i<n;++i) {double value=diagonal[i]*x[i]-pt[i]*e[i]*means[i];if(context->left_child[i]!=n) value-=left[i]*x[context->left_child[i]]+right[i]*x[context->right_child[i]];residual_x=std::max(residual_x,std::abs(value-source[i]));}
                         if(residual_x<=1e-12*norm) {++statistics.iterative;statistics.max_iterations=std::max(statistics.max_iterations,std::size_t(iteration+1));timing_count(TimingCounter::dtl_iterative_solves);timing_max(TimingCounter::dtl_max_iterations,iteration+1);return x;}
-                        break;
+                        timing_count(TimingCounter::dtl_residual_rejections);break;
                     }
                 }
+                timing_count(TimingCounter::dtl_iterative_fallbacks);
             }
             // Same exact model/equation, numerical fallback only. The dense
             // factorization is created lazily and then reused for this model.
-            if(!solver) {prepare_dense_system();TimingScope timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system);}
+            if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system);}
             ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
         }
         ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
@@ -338,7 +370,7 @@ std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 std::size_t UndatedDtl::working_memory_bytes() const {
     const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes;
-    for(const auto* v:std::array<const std::vector<double>*,11>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right}) bytes+=v->capacity()*sizeof(double);
+    for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
     bytes+=(p.subtree.capacity()+p.ancestors.capacity())*sizeof(long double);
     if(p.solver) bytes+=sizeof(Lu)+(p.solver->original.capacity()+p.solver->a.capacity())*sizeof(double)+p.solver->pivots.capacity()*sizeof(std::size_t);
     bytes+=p.dependencies.capacity()*sizeof(Impl::Dependency)+p.plan.capacity()*sizeof(Impl::ShapePtr)+p.plan_order.capacity()*sizeof(NodeId)+p.leaf_shapes.capacity()*sizeof(Impl::ShapePtr);
@@ -372,7 +404,9 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
         } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
     }
     result.log_scale=u.log_scale+v.log_scale+label_scale;
-    std::vector<double> source(p.n,0);const auto um=p.recipient_means(u.values),vm=p.recipient_means(v.values);
+    std::vector<double> source(p.n,0),um_storage,vm_storage;
+    auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
+    p.recipient_means(u.values,um);p.recipient_means(v.values,vm);
     for(std::size_t i=0;i<p.n;++i) {
         const double wu=um[i],wv=vm[i];
         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);

@@ -1,0 +1,56 @@
+{
+  "status": "verified",
+  "source_sha256": "6060924edf3d1692acf3c99578cd37662711fef33ae0d0c7059e2ed4af2446ae",
+  "rows": {
+    "baseline": {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/c++",
+        "-std=c++20",
+        "-O3",
+        "-DNDEBUG",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-I/opt/benchmark/user/repos/aioi/build-solver-layout/baseline-kernel/include",
+        "/opt/benchmark/user/repos/aioi/docs/validation/solver_layout_extreme.cpp",
+        "/opt/benchmark/user/repos/aioi/build-root-stream/libaioi_core.a",
+        "/opt/benchmark/user/repos/aioi/build-root-stream/lib/libhmsbeagle.1.dylib",
+        "-Wl,-rpath,/opt/benchmark/user/repos/aioi/build-root-stream/lib",
+        "-o",
+        "/opt/benchmark/user/repos/aioi/.validation/solver-layout/extreme/baseline"
+      ],
+      "result": {
+        "joins": 288,
+        "fast_inside_bit_checksum": 3017690245079578402,
+        "maximum_fast_dense_inside_difference": 6.122583551260163e-10,
+        "maximum_fast_dense_log_scale_difference": 6.974119060032535e-10
+      }
+    },
+    "layout": {
+      "command": [
+        "/Library/Developer/CommandLineTools/usr/bin/c++",
+        "-std=c++20",
+        "-O3",
+        "-DNDEBUG",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-I/opt/benchmark/user/repos/aioi/include",
+        "/opt/benchmark/user/repos/aioi/docs/validation/solver_layout_extreme.cpp",
+        "/opt/benchmark/user/repos/aioi/build-solver-layout/libaioi_core.a",
+        "/opt/benchmark/user/repos/aioi/build-solver-layout/lib/libhmsbeagle.1.dylib",
+        "-Wl,-rpath,/opt/benchmark/user/repos/aioi/build-solver-layout/lib",
+        "-o",
+        "/opt/benchmark/user/repos/aioi/.validation/solver-layout/extreme/layout"
+      ],
+      "result": {
+        "joins": 288,
+        "fast_inside_bit_checksum": 3017690245079578402,
+        "maximum_fast_dense_inside_difference": 6.122583551260163e-10,
+        "maximum_fast_dense_log_scale_difference": 6.974119060032535e-10
+      }
+    }
+  }
+}

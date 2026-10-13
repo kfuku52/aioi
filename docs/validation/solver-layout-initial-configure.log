@@ -1,0 +1,37 @@
+-- The CXX compiler identification is AppleClang 21.0.0.21000334
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /Library/Developer/CommandLineTools/usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+CMake Error at cmake/Beagle.cmake:19 (file):
+  file SHA256 failed to read file
+  "/opt/benchmark/user/repos/aioi/build-root-stream/_deps/aioi_beagle_source-src/libhmsbeagle/beagle.h":
+  No such file or directory
+Call Stack (most recent call first):
+  CMakeLists.txt:9 (include)
+
+
+CMake Error at cmake/Beagle.cmake:20 (file):
+  file SHA256 failed to read file
+  "/opt/benchmark/user/repos/aioi/build-root-stream/_deps/aioi_beagle_source-src/libhmsbeagle/beagle.cpp":
+  No such file or directory
+Call Stack (most recent call first):
+  CMakeLists.txt:9 (include)
+
+
+CMake Error at cmake/Beagle.cmake:21 (file):
+  file SHA256 failed to read file
+  "/opt/benchmark/user/repos/aioi/build-root-stream/_deps/aioi_beagle_source-src/LICENSE":
+  No such file or directory
+Call Stack (most recent call first):
+  CMakeLists.txt:9 (include)
+
+
+CMake Error at cmake/Beagle.cmake:25 (message):
+  BEAGLE API/core/license differs from audited commit
+Call Stack (most recent call first):
+  CMakeLists.txt:9 (include)
+
+
+-- Configuring incomplete, errors occurred!

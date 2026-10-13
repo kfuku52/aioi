@@ -8,7 +8,7 @@ Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
 
 ```sh
-python3 benchmarks/generax/fair_compare.py --aioi build-root-stream/aioi
+python3 benchmarks/generax/fair_compare.py --aioi build-solver-layout/aioi
 ```
 
 Replace that binary path with the actual new build when changing inference.
@@ -58,7 +58,7 @@ their frozen source manifest.
 
 ```sh
 # Rebuild tables from valid cached results; missing methods remain explicit rows.
-python3 benchmarks/generax/fair_compare.py --aioi build-root-stream/aioi --report-only
+python3 benchmarks/generax/fair_compare.py --aioi build-solver-layout/aioi --report-only
 
 # A new timing group ignores historical timings and measures all methods again.
 # Five repetitions rotate every method through every position for each input.

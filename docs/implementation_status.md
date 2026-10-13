@@ -1,5 +1,69 @@
 # Implementation status
 
+## Iterative solver and recipient layout reuse (2026-10-13)
+
+The native optimized backend now shares immutable contiguous species forks,
+child arrays and recipient counts across rate generations, and reuses per-backend
+next/means/join buffers. Original child and arithmetic order, cancellation fallback,
+weighted Neumann certificates, iteration/residual tolerances, LU fallback and the
+independent dense final verifier remain intact. Owned scratch capacity is included
+in rate-cache accounting; this adds O(S) retained storage, not a memory reduction.
+Opt-in profiles distinguish aggregation, linear/iterative/dense solve and residual
+checks and count all iterations/explicit recipient sums/fallbacks across generations.
+
+Release/reference **30/30**, ASan/UBSan native **17/17**, additional **22085**
+native checks pass. Native reference/benchmark/test-off build finds no Python;
+empty-environment/unavailable-PATH80-trial auto-DTLX returns expected partial6.
+Extra12 exact pairs/24 CLI runs cover DL/DTL/DTLX,JC/GTR+G4,rooted/unrooted,
+conditional-root JSON. The original extreme synthetic oracle discrepancy was also
+reproduced identically in frozen old/new cores (288 bit-identical joins; maximum
+inside difference from dense6.12e-10); no production tolerance was weakened.
+Original21manifest/22ZIP members and previous19627 study/report files plus14000
+five-cache files retain their hashes. Initial configure/test/input-generation
+failures and interrupted preliminary results are preserved separately.
+
+Fresh16 independent families/104 inputs (seed2026121701) under60000 total counted
+trials give208 runs:176success/32partial. All104 scientific states, fitted parameters,
+scores, tree/trace bytes agree; only resource diagnostic
+DTL_rate_cache_peak_accounted_bytes changes and is explicitly excluded from the
+scientific comparator while raw bytes/RSS remain reported. Same-work median new/old
+wall ratio **.951724**; family geometric ratio **.926656**,95%CI[.901310,.952021].
+Same2s portfolios416/416 return without recorded overrun: family etaMAE
+**.232010→.230762**,RF **.063417→.061056**; both difference CIs include0, so no
+accuracy superiority established. Peak portfolio RSS **7.495911→7.807312MiB**
+(+.311401MiB,95%CI[.169617,.472168]); speed has a small memory cost.
+
+All6 fixed-work old/new kernel pairs have identical score-bit checksums, logical
+work and solve counters. Scale CLI11cases×2:18partial/2parser failures/2timeouts;
+all9 returned pairs match. Fixed32-search-trial plus1 dense verification balanced
+50species/100,500,1000gene peaks new8.125/20.641/34.250MiB; old8.016/20.312/33.891.
+1000species/100genes returns verified partial in12.009s(old12.063),189.766MiB.
+1000species/1000genes remains60s timeout in both,196.844MiB new/196.688old.
+Deep1000ladder still exceeds512parser depth. These are fixed-rate prefixes, not
+eta estimation, converged1000-tip search or maximum1000species/10000gene acceptance.
+
+Complete separate CLI profile of1000species/100genes attributes10.220/11.865s
+(**86.1%**) to independent final verification;500species/100genes gives88.3%.
+These are observed fixed-rate32-trial cases, not percentages of incomplete ML or
+1000gene timeout runs. Next priority is accelerating independent final verification
+while retaining numerical independence/residual checks, then directional root reuse.
+Dense certificate setup/explicit reference sums and native time/memory limits/resume
+remain unresolved. No model substitution, MSC regularization, publication or push.
+
+Standing five-method112input/20family report refreshed with the actual new binary:
+560success,224exact GeneRax reuse,336new native runs. All336 native scientific
+states/tree/trace equal previous results except resource bytes. RF unchanged
+.1300/.0981/.1336/.1046/.0866; walls .1847/.1917/.2941/.2949/.9069s. Historical
+GeneRax timing is retained with its date/conditions; this is shared60s ceilings,
+not equal consumed time/work or a fresh all-method superiority claim. Independent
+RF1120/schema336/GeneRax224/inventory560 audit passes. Cache rerun560/560reused,
+zero new inference and identical keys/metrics/timing/RSS. Raw old/new sessions remain.
+
+See [implementation, evidence and reproduction](dtlx_solver_layout.md),
+[five-method comparison](five_method_comparison.md) and solver-layout validation
+JSON/logs. Native product dependency and original specification constraints remain.
+
+
 ## Sequential root candidates and1000-tip memory (2026-10-13)
 
 M3/M4/M6 native `RootCandidates` snapshots the undirected edges and reuses one

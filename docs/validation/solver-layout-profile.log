@@ -1,0 +1,4 @@
+{"stage": "profile", "species": 50, "status": "success", "seconds": 0.009762499947100878}
+{"stage": "profile", "species": 100, "status": "success", "seconds": 0.013059457996860147}
+{"stage": "profile", "species": 500, "status": "success", "seconds": 0.3688346669077873}
+{"stage": "profile", "species": 1000, "status": "success", "seconds": 2.529976124991663}

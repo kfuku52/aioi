@@ -1,0 +1,72 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-solver-layout
+Test project /opt/benchmark/user/repos/aioi/build-solver-layout
+      Start  1: coalescent_correctness
+ 1/30 Test  #1: coalescent_correctness .............   Passed    0.28 sec
+      Start  2: locus_coalescent_correctness
+ 2/30 Test  #2: locus_coalescent_correctness .......   Passed    0.29 sec
+      Start  3: msc_search_contract
+ 3/30 Test  #3: msc_search_contract ................   Passed    0.43 sec
+      Start  4: locus_msc_contract
+ 4/30 Test  #4: locus_msc_contract .................   Passed    0.43 sec
+      Start  5: msc_unknown_contract
+ 5/30 Test  #5: msc_unknown_contract ...............   Passed    0.23 sec
+      Start  6: solver_layout_correctness
+ 6/30 Test  #6: solver_layout_correctness ..........***Failed    0.22 sec
+Inside differs from dense oracle
+
+      Start  7: root_stream_correctness
+ 7/30 Test  #7: root_stream_correctness ............   Passed    0.36 sec
+      Start  8: inside_reuse_correctness
+ 8/30 Test  #8: inside_reuse_correctness ...........   Passed    0.82 sec
+      Start  9: rate_reuse_correctness
+ 9/30 Test  #9: rate_reuse_correctness .............   Passed    0.93 sec
+      Start 10: timing_correctness
+10/30 Test #10: timing_correctness .................   Passed    0.26 sec
+      Start 11: timing_contract
+11/30 Test #11: timing_contract ....................   Passed    0.26 sec
+      Start 12: reconciliation_reuse_correctness
+12/30 Test #12: reconciliation_reuse_correctness ...   Passed    0.99 sec
+      Start 13: msc_eta_contract
+13/30 Test #13: msc_eta_contract ...................   Passed    0.04 sec
+      Start 14: local_msc_correctness
+14/30 Test #14: local_msc_correctness ..............   Passed    0.29 sec
+      Start 15: local_msc_contract
+15/30 Test #15: local_msc_contract .................   Passed    0.05 sec
+      Start 16: model_correctness
+16/30 Test #16: model_correctness ..................   Passed    2.33 sec
+      Start 17: input_contract
+17/30 Test #17: input_contract .....................   Passed    0.25 sec
+      Start 18: validate_dna
+18/30 Test #18: validate_dna .......................   Passed    0.03 sec
+      Start 19: validate_aa
+19/30 Test #19: validate_aa ........................   Passed    0.00 sec
+      Start 20: validate_codon
+20/30 Test #20: validate_codon .....................   Passed    0.00 sec
+      Start 21: cli_contract
+21/30 Test #21: cli_contract .......................   Passed    0.04 sec
+      Start 22: analysis_contract
+22/30 Test #22: analysis_contract ..................   Passed    0.16 sec
+      Start 23: x1_exact_reference
+23/30 Test #23: x1_exact_reference .................   Passed    2.31 sec
+      Start 24: local_msc_independent_reference
+24/30 Test #24: local_msc_independent_reference ....   Passed    0.68 sec
+      Start 25: msc_eta_independent_reference
+25/30 Test #25: msc_eta_independent_reference ......   Passed    0.97 sec
+      Start 26: coalescent_dense_reference
+26/30 Test #26: coalescent_dense_reference .........   Passed    0.38 sec
+      Start 27: DLMSC_lattice_reference
+27/30 Test #27: DLMSC_lattice_reference ............   Passed    0.10 sec
+      Start 28: DLMSC_continuous_reference
+28/30 Test #28: DLMSC_continuous_reference .........   Passed    0.12 sec
+      Start 29: DTLMSC_lattice_reference
+29/30 Test #29: DTLMSC_lattice_reference ...........   Passed    0.15 sec
+      Start 30: DTLMSC_continuous_reference
+30/30 Test #30: DTLMSC_continuous_reference ........   Passed    0.14 sec
+
+97% tests passed, 1 tests failed out of 30
+
+Total Test time (real) =  13.56 sec
+
+The following tests FAILED:
+	  6 - solver_layout_correctness (Failed)
+Errors while running CTest

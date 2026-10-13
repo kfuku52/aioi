@@ -14,9 +14,9 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0.1300 | 0.0628 | 0.1847 | 11.2642 | — |
 | GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0.0981 | 0.0466 | 0.1917 | 11.3111 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3004 | 6.8123 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3166 | 6.8146 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 1.0500 | 8.1273 | 0.1716 |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.2941 | 6.8458 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.2949 | 6.8563 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9069 | 8.4002 | 0.1716 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -43,10 +43,10 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-root-stream/sessions/20261013T181704-bbc3882f`
+保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-solver-layout/sessions/20261013T195914-abcb9437`
 
-逐次生成版への更新: aioi336件は500000上限で新規測定し、旧版と科学的状態・木・traceが完全一致。GeneRax224件は完全一致条件で再利用。原測定の日時・コマンド・hashはresults.jsonに保持する。
+反復ソルバ版への更新: aioi336件を500000上限で新規測定し、旧版と科学的状態・木・traceが一致。保持する作業配列のresource計上値1項目は別比較。GeneRax224件は完全一致条件で再利用し、原測定の日時・コマンド・hashをresults.jsonに保持する。全560件success。
 
-[根候補の逐次生成・同時間予算・大規模メモリ・timeout原因](dtlx_root_stream.md)。旧5手法表は `benchmarks/results/fair-before-root-stream/` と保存sessionsに保持。独立監査RF1120/native schema336/GeneRaxモデル224/全保存結果560を確認。
+[反復ソルバの実装・同時間比較・大規模計測](dtlx_solver_layout.md)。旧表は `benchmarks/results/fair-before-solver-layout/`、新表は `benchmarks/results/fair-solver-layout/` に保持。独立監査RF1120/native schema336/GeneRax契約224/保存結果560を確認。cache再実行560件も全再利用で、追加inference0。
 
-使用方法: `python3 benchmarks/generax/fair_compare.py --aioi build-root-stream/aioi`。条件変更のない結果を再利用して全5手法表を更新する。
+使用方法: `python3 benchmarks/generax/fair_compare.py --aioi build-solver-layout/aioi`。変更のない結果を再利用して全5手法表を更新する。

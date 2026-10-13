@@ -1,0 +1,48 @@
+[
+  {
+    "species": 500,
+    "command": [
+      "/opt/benchmark/user/repos/aioi/build-solver-layout/aioi",
+      "validate",
+      "--species-tree",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s500-g100-balanced/species.nwk",
+      "--gene-tree",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s500-g100-balanced/gene.nwk",
+      "--alignment",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s500-g100-balanced/alignment.fasta",
+      "--mapping",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s500-g100-balanced/mapping.tsv",
+      "--species-quality",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s500-g100-balanced/quality.tsv",
+      "--datatype",
+      "dna",
+      "--model",
+      "JC"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  },
+  {
+    "species": 1000,
+    "command": [
+      "/opt/benchmark/user/repos/aioi/build-solver-layout/aioi",
+      "validate",
+      "--species-tree",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s1000-g100-balanced/species.nwk",
+      "--gene-tree",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s1000-g100-balanced/gene.nwk",
+      "--alignment",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s1000-g100-balanced/alignment.fasta",
+      "--mapping",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s1000-g100-balanced/mapping.tsv",
+      "--species-quality",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/data/scale-s1000-g100-balanced/quality.tsv",
+      "--datatype",
+      "dna",
+      "--model",
+      "JC"
+    ],
+    "exit_code": 0,
+    "stderr": ""
+  }
+]

@@ -14,14 +14,16 @@ enum class TimingPhase : std::size_t {
     branch_optimization,dtl_parameter_fit,sequence_parameter_fit,
     reconciliation_evaluate,root_eta_profile,root_scoring,nni_generation,
     spr_generation,root_generation,search,final_verification,
-    parameter_diagnostics,root_diagnostics,local_msc,output,dtl_dense_setup,dtl_inside_prepare,dtl_inside_recur,count
+    parameter_diagnostics,root_diagnostics,local_msc,output,dtl_dense_setup,dtl_inside_prepare,dtl_inside_recur,
+    dtl_recipient_aggregation,dtl_linear_solve,dtl_iterative_solve,dtl_solve_residual,dtl_dense_solve,count
 };
 enum class TimingCounter : std::size_t {
     dtl_backends_completed,dtl_iterative_solves,dtl_dense_solves,dtl_triangular_solves,
     dtl_max_iterations,dtl_subtree_hits,dtl_raw_hits,dtl_joins,dtl_cache_clears,
     dtl_extinction_iterations,edge_path_hops,edge_path_pattern_categories,
     sequence_matrices,sequence_partials,native_matrices,native_partials,nni_candidates,spr_candidates,root_candidates,
-    outside_messages,outside_reused,dtl_dense_systems,dtl_rate_backend_hits,dtl_rate_score_hits,dtl_rate_cache_evictions,dtl_inside_plan_builds,dtl_inside_plan_reuses,count
+    outside_messages,outside_reused,dtl_dense_systems,dtl_rate_backend_hits,dtl_rate_score_hits,dtl_rate_cache_evictions,dtl_inside_plan_builds,dtl_inside_plan_reuses,
+    dtl_iterative_iterations,dtl_iterative_fallbacks,dtl_residual_rejections,dtl_recipient_calls,dtl_recipient_explicit_rows,dtl_recipient_explicit_terms,count
 };
 struct TimingMetric {
     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;

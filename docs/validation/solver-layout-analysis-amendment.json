@@ -1,0 +1,7 @@
+{
+  "helper_sha256": "6f76d72425770c3efce7e5641613324d4d42b2640a1108b2ba092e52912c79b1",
+  "excluded_resource_fields": [
+    "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes"
+  ],
+  "reason": "Persistent backend scratch is included in working_memory_bytes; source/input/binary/score/trial/order/trace checks remain unchanged."
+}

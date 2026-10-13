@@ -1,0 +1,1109 @@
+[
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/profiles/cli-s50-g1000-balanced",
+    "exit_code": 6,
+    "status": "partial",
+    "wall_seconds": 0.24669083300977945,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 0.23,
+    "process_peak_rss_bytes": 36077568,
+    "case": "s50-g1000-balanced",
+    "helper_sha256": "7c036f19cd0a6bced4256ce3e5018ccfd36701431efa0a7fe01b4d1011dfd039",
+    "profile": {
+      "schema_version": "0.1.0",
+      "kind": "opt_in_process_wall_profile",
+      "enabled": true,
+      "clock": "steady_clock",
+      "threads": 1,
+      "scope": "all_generations_in_this_session",
+      "units": "seconds",
+      "inclusive_times_overlap": true,
+      "exclusive_sum_seconds": 0.23665775000000003,
+      "phases": {
+        "run": {
+          "calls": 1,
+          "inclusive_seconds": 0.23665775000000003,
+          "exclusive_seconds": 0.0007875,
+          "max_seconds": 0.23665775000000003,
+          "unwound_calls": 0
+        },
+        "input_validation": {
+          "calls": 1,
+          "inclusive_seconds": 0.007453083,
+          "exclusive_seconds": 0.007453083,
+          "max_seconds": 0.007453083,
+          "unwound_calls": 0
+        },
+        "sequence_setup": {
+          "calls": 2,
+          "inclusive_seconds": 0.014549042000000002,
+          "exclusive_seconds": 0.014549042000000002,
+          "max_seconds": 0.007639625000000001,
+          "unwound_calls": 0
+        },
+        "dtl_context": {
+          "calls": 2,
+          "inclusive_seconds": 0.000165083,
+          "exclusive_seconds": 0.000165083,
+          "max_seconds": 9.362500000000001e-05,
+          "unwound_calls": 0
+        },
+        "dtl_backend": {
+          "calls": 2,
+          "inclusive_seconds": 0.000792708,
+          "exclusive_seconds": 5.541e-06,
+          "max_seconds": 0.0005731660000000001,
+          "unwound_calls": 0
+        },
+        "dtl_certificate": {
+          "calls": 2,
+          "inclusive_seconds": 0.00037600000000000003,
+          "exclusive_seconds": 0.000342708,
+          "max_seconds": 0.000191375,
+          "unwound_calls": 0
+        },
+        "extinction_observed": {
+          "calls": 2,
+          "inclusive_seconds": 0.00012204200000000001,
+          "exclusive_seconds": 8.127e-06,
+          "max_seconds": 0.000110792,
+          "unwound_calls": 0
+        },
+        "extinction_biological": {
+          "calls": 2,
+          "inclusive_seconds": 0.00010829200000000001,
+          "exclusive_seconds": 6.666e-06,
+          "max_seconds": 9.866700000000001e-05,
+          "unwound_calls": 0
+        },
+        "dtl_hidden_setup": {
+          "calls": 2,
+          "inclusive_seconds": 0.000180833,
+          "exclusive_seconds": 0.00016299900000000002,
+          "max_seconds": 0.000177541,
+          "unwound_calls": 0
+        },
+        "dtl_hidden_factorization": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "sequence_evaluate": {
+          "calls": 2,
+          "inclusive_seconds": 0.003562417,
+          "exclusive_seconds": 0.003562417,
+          "max_seconds": 0.001814917,
+          "unwound_calls": 0
+        },
+        "edge_prepare": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "native_prepare": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_outside": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_evaluate": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_derivatives": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "branch_optimization": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "dtl_parameter_fit": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "sequence_parameter_fit": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "reconciliation_evaluate": {
+          "calls": 33,
+          "inclusive_seconds": 0.203160956,
+          "exclusive_seconds": 0.008090940000000001,
+          "max_seconds": 0.13914525,
+          "unwound_calls": 0
+        },
+        "root_eta_profile": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_scoring": {
+          "calls": 32,
+          "inclusive_seconds": 0.048247876,
+          "exclusive_seconds": 1.7950000000000002e-06,
+          "max_seconds": 0.002102917,
+          "unwound_calls": 0
+        },
+        "nni_generation": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "spr_generation": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_generation": {
+          "calls": 33,
+          "inclusive_seconds": 0.0007441650000000001,
+          "exclusive_seconds": 0.0007441650000000001,
+          "max_seconds": 0.000231083,
+          "unwound_calls": 0
+        },
+        "search": {
+          "calls": 1,
+          "inclusive_seconds": 0.06682625,
+          "exclusive_seconds": 0.000249667,
+          "max_seconds": 0.06682625,
+          "unwound_calls": 0
+        },
+        "final_verification": {
+          "calls": 1,
+          "inclusive_seconds": 0.148842792,
+          "exclusive_seconds": 0.00039600100000000005,
+          "max_seconds": 0.148842792,
+          "unwound_calls": 0
+        },
+        "parameter_diagnostics": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_diagnostics": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "local_msc": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "output": {
+          "calls": 1,
+          "inclusive_seconds": 0.004795333000000001,
+          "exclusive_seconds": 0.004795333000000001,
+          "max_seconds": 0.004795333000000001,
+          "unwound_calls": 0
+        },
+        "dtl_dense_setup": {
+          "calls": 1,
+          "inclusive_seconds": 6.292e-06,
+          "exclusive_seconds": 6.292e-06,
+          "max_seconds": 6.292e-06,
+          "unwound_calls": 0
+        },
+        "dtl_inside_prepare": {
+          "calls": 32,
+          "inclusive_seconds": 0.004280873,
+          "exclusive_seconds": 0.004280873,
+          "max_seconds": 0.000167333,
+          "unwound_calls": 0
+        },
+        "dtl_inside_recur": {
+          "calls": 32,
+          "inclusive_seconds": 0.059732332000000006,
+          "exclusive_seconds": 0.002471791,
+          "max_seconds": 0.015602208000000001,
+          "unwound_calls": 0
+        },
+        "dtl_recipient_aggregation": {
+          "calls": 41215,
+          "inclusive_seconds": 0.10628293800000001,
+          "exclusive_seconds": 0.10628293800000001,
+          "max_seconds": 2.3875e-05,
+          "unwound_calls": 0
+        },
+        "dtl_linear_solve": {
+          "calls": 7472,
+          "inclusive_seconds": 0.130474573,
+          "exclusive_seconds": 0.000310377,
+          "max_seconds": 0.000125875,
+          "unwound_calls": 0
+        },
+        "dtl_iterative_solve": {
+          "calls": 1481,
+          "inclusive_seconds": 0.053961239,
+          "exclusive_seconds": 0.0055060510000000005,
+          "max_seconds": 0.000125792,
+          "unwound_calls": 0
+        },
+        "dtl_solve_residual": {
+          "calls": 1481,
+          "inclusive_seconds": 0.0028307640000000004,
+          "exclusive_seconds": 0.000248779,
+          "max_seconds": 1.0459000000000001e-05,
+          "unwound_calls": 0
+        },
+        "dtl_dense_solve": {
+          "calls": 5993,
+          "inclusive_seconds": 0.076229582,
+          "exclusive_seconds": 0.076229582,
+          "max_seconds": 2.5750000000000002e-05,
+          "unwound_calls": 0
+        }
+      },
+      "counters": {
+        "dtl_backends_completed": 2,
+        "dtl_iterative_solves": 1481,
+        "dtl_dense_solves": 5991,
+        "dtl_triangular_solves": 0,
+        "dtl_max_iterations": 21,
+        "dtl_subtree_hits": 63697,
+        "dtl_raw_hits": 62,
+        "dtl_joins": 6422,
+        "dtl_cache_clears": 0,
+        "dtl_extinction_iterations": 72,
+        "edge_path_hops": 0,
+        "edge_path_pattern_categories": 0,
+        "beagle_matrices": 3996,
+        "beagle_partials": 1998,
+        "native_matrices": 0,
+        "native_partials": 0,
+        "nni_candidates": 0,
+        "spr_candidates": 0,
+        "root_candidates": 32,
+        "outside_messages": 0,
+        "outside_reused": 0,
+        "dtl_dense_systems": 1,
+        "dtl_rate_backend_hits": 0,
+        "dtl_rate_score_hits": 0,
+        "dtl_rate_cache_evictions": 0,
+        "dtl_inside_plan_builds": 32,
+        "dtl_inside_plan_reuses": 0,
+        "dtl_iterative_iterations": 26808,
+        "dtl_iterative_fallbacks": 0,
+        "dtl_residual_rejections": 0,
+        "dtl_recipient_calls": 41215,
+        "dtl_recipient_explicit_rows": 744596,
+        "dtl_recipient_explicit_terms": 66509324
+      },
+      "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+    },
+    "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "max-evaluations",
+      "evaluations": 32,
+      "accepted_moves": 1,
+      "branch_updates": 0,
+      "rounds": 1,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "nni",
+      "spr_radius": 0,
+      "candidate_refinements": 1,
+      "root_moves": 1,
+      "spr_moves": 0,
+      "root_candidates": 32,
+      "root_eta_profile_enabled": false,
+      "root_eta_evaluations": 0,
+      "topology_candidates": 0,
+      "stall_rescue_candidates": 0,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+        0,
+        10
+      ],
+      "initialized_branches": 0
+    }
+  },
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/profiles/cli-s500-g100-balanced",
+    "exit_code": 6,
+    "status": "partial",
+    "wall_seconds": 2.5659681250108406,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 2.55,
+    "process_peak_rss_bytes": 62423040,
+    "case": "s500-g100-balanced",
+    "helper_sha256": "7c036f19cd0a6bced4256ce3e5018ccfd36701431efa0a7fe01b4d1011dfd039",
+    "profile": {
+      "schema_version": "0.1.0",
+      "kind": "opt_in_process_wall_profile",
+      "enabled": true,
+      "clock": "steady_clock",
+      "threads": 1,
+      "scope": "all_generations_in_this_session",
+      "units": "seconds",
+      "inclusive_times_overlap": true,
+      "exclusive_sum_seconds": 2.558480292,
+      "phases": {
+        "run": {
+          "calls": 1,
+          "inclusive_seconds": 2.558480292,
+          "exclusive_seconds": 0.00044525,
+          "max_seconds": 2.558480292,
+          "unwound_calls": 0
+        },
+        "input_validation": {
+          "calls": 1,
+          "inclusive_seconds": 0.001498917,
+          "exclusive_seconds": 0.001498917,
+          "max_seconds": 0.001498917,
+          "unwound_calls": 0
+        },
+        "sequence_setup": {
+          "calls": 2,
+          "inclusive_seconds": 0.001611917,
+          "exclusive_seconds": 0.001611917,
+          "max_seconds": 0.0012183340000000002,
+          "unwound_calls": 0
+        },
+        "dtl_context": {
+          "calls": 2,
+          "inclusive_seconds": 0.005850333,
+          "exclusive_seconds": 0.005850333,
+          "max_seconds": 0.003037333,
+          "unwound_calls": 0
+        },
+        "dtl_backend": {
+          "calls": 2,
+          "inclusive_seconds": 0.519474542,
+          "exclusive_seconds": 3.2792e-05,
+          "max_seconds": 0.35629875,
+          "unwound_calls": 0
+        },
+        "dtl_certificate": {
+          "calls": 2,
+          "inclusive_seconds": 0.320467292,
+          "exclusive_seconds": 0.31618354200000004,
+          "max_seconds": 0.16289604200000002,
+          "unwound_calls": 0
+        },
+        "extinction_observed": {
+          "calls": 2,
+          "inclusive_seconds": 0.019232916000000003,
+          "exclusive_seconds": 0.000105704,
+          "max_seconds": 0.01910525,
+          "unwound_calls": 0
+        },
+        "extinction_biological": {
+          "calls": 2,
+          "inclusive_seconds": 0.019246167,
+          "exclusive_seconds": 9.637500000000001e-05,
+          "max_seconds": 0.019135167,
+          "unwound_calls": 0
+        },
+        "dtl_hidden_setup": {
+          "calls": 2,
+          "inclusive_seconds": 0.16049537500000002,
+          "exclusive_seconds": 0.15807375,
+          "max_seconds": 0.160479791,
+          "unwound_calls": 0
+        },
+        "dtl_hidden_factorization": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "sequence_evaluate": {
+          "calls": 2,
+          "inclusive_seconds": 0.00039254100000000005,
+          "exclusive_seconds": 0.00039254100000000005,
+          "max_seconds": 0.00020366600000000002,
+          "unwound_calls": 0
+        },
+        "edge_prepare": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "native_prepare": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_outside": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_evaluate": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_derivatives": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "branch_optimization": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "dtl_parameter_fit": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "sequence_parameter_fit": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "reconciliation_evaluate": {
+          "calls": 33,
+          "inclusive_seconds": 2.026622086,
+          "exclusive_seconds": 0.006795647,
+          "max_seconds": 1.8981937910000002,
+          "unwound_calls": 0
+        },
+        "root_eta_profile": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_scoring": {
+          "calls": 32,
+          "inclusive_seconds": 0.055742795000000005,
+          "exclusive_seconds": 1.7920000000000002e-06,
+          "max_seconds": 0.003046917,
+          "unwound_calls": 0
+        },
+        "nni_generation": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "spr_generation": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_generation": {
+          "calls": 33,
+          "inclusive_seconds": 6.9793e-05,
+          "exclusive_seconds": 6.9793e-05,
+          "max_seconds": 2.1916e-05,
+          "unwound_calls": 0
+        },
+        "search": {
+          "calls": 1,
+          "inclusive_seconds": 0.128714291,
+          "exclusive_seconds": 2.5536e-05,
+          "max_seconds": 0.128714291,
+          "unwound_calls": 0
+        },
+        "final_verification": {
+          "calls": 1,
+          "inclusive_seconds": 2.258029667,
+          "exclusive_seconds": 0.000126877,
+          "max_seconds": 2.258029667,
+          "unwound_calls": 0
+        },
+        "parameter_diagnostics": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_diagnostics": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "local_msc": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "output": {
+          "calls": 1,
+          "inclusive_seconds": 0.002360708,
+          "exclusive_seconds": 0.002360708,
+          "max_seconds": 0.002360708,
+          "unwound_calls": 0
+        },
+        "dtl_dense_setup": {
+          "calls": 1,
+          "inclusive_seconds": 0.0006800830000000001,
+          "exclusive_seconds": 0.0006800830000000001,
+          "max_seconds": 0.0006800830000000001,
+          "unwound_calls": 0
+        },
+        "dtl_inside_prepare": {
+          "calls": 32,
+          "inclusive_seconds": 0.00032599800000000003,
+          "exclusive_seconds": 0.00032599800000000003,
+          "max_seconds": 2.2625e-05,
+          "unwound_calls": 0
+        },
+        "dtl_inside_recur": {
+          "calls": 32,
+          "inclusive_seconds": 0.12810037400000002,
+          "exclusive_seconds": 0.005253647,
+          "max_seconds": 0.072664583,
+          "unwound_calls": 0
+        },
+        "dtl_recipient_aggregation": {
+          "calls": 25147,
+          "inclusive_seconds": 0.9578652080000001,
+          "exclusive_seconds": 0.9578652080000001,
+          "max_seconds": 0.0009417080000000001,
+          "unwound_calls": 0
+        },
+        "dtl_linear_solve": {
+          "calls": 1581,
+          "inclusive_seconds": 1.172752846,
+          "exclusive_seconds": 9.093600000000001e-05,
+          "max_seconds": 0.00204375,
+          "unwound_calls": 0
+        },
+        "dtl_iterative_solve": {
+          "calls": 990,
+          "inclusive_seconds": 0.11727496200000001,
+          "exclusive_seconds": 0.040315912,
+          "max_seconds": 0.0005526670000000001,
+          "unwound_calls": 0
+        },
+        "dtl_solve_residual": {
+          "calls": 990,
+          "inclusive_seconds": 0.004484384,
+          "exclusive_seconds": 0.0014301280000000001,
+          "max_seconds": 1.2e-05,
+          "unwound_calls": 0
+        },
+        "dtl_dense_solve": {
+          "calls": 593,
+          "inclusive_seconds": 1.058846906,
+          "exclusive_seconds": 1.058846906,
+          "max_seconds": 0.00204375,
+          "unwound_calls": 0
+        }
+      },
+      "counters": {
+        "dtl_backends_completed": 2,
+        "dtl_iterative_solves": 990,
+        "dtl_dense_solves": 591,
+        "dtl_triangular_solves": 0,
+        "dtl_max_iterations": 24,
+        "dtl_subtree_hits": 6109,
+        "dtl_raw_hits": 45,
+        "dtl_joins": 1381,
+        "dtl_cache_clears": 0,
+        "dtl_extinction_iterations": 86,
+        "edge_path_hops": 0,
+        "edge_path_pattern_categories": 0,
+        "beagle_matrices": 396,
+        "beagle_partials": 198,
+        "native_matrices": 0,
+        "native_partials": 0,
+        "nni_candidates": 0,
+        "spr_candidates": 0,
+        "root_candidates": 32,
+        "outside_messages": 0,
+        "outside_reused": 0,
+        "dtl_dense_systems": 1,
+        "dtl_rate_backend_hits": 0,
+        "dtl_rate_score_hits": 0,
+        "dtl_rate_cache_evictions": 0,
+        "dtl_inside_plan_builds": 32,
+        "dtl_inside_plan_reuses": 0,
+        "dtl_iterative_iterations": 21299,
+        "dtl_iterative_fallbacks": 0,
+        "dtl_residual_rejections": 0,
+        "dtl_recipient_calls": 25147,
+        "dtl_recipient_explicit_rows": 9138,
+        "dtl_recipient_explicit_terms": 8886992
+      },
+      "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+    },
+    "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "max-evaluations",
+      "evaluations": 32,
+      "accepted_moves": 0,
+      "branch_updates": 0,
+      "rounds": 1,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "nni",
+      "spr_radius": 0,
+      "candidate_refinements": 1,
+      "root_moves": 0,
+      "spr_moves": 0,
+      "root_candidates": 32,
+      "root_eta_profile_enabled": false,
+      "root_eta_evaluations": 0,
+      "topology_candidates": 0,
+      "stall_rescue_candidates": 0,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+        0,
+        10
+      ],
+      "initialized_branches": 0
+    }
+  },
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/profiles/cli-s1000-g100-balanced",
+    "exit_code": 6,
+    "status": "partial",
+    "wall_seconds": 11.875083500053734,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 11.85,
+    "process_peak_rss_bytes": 199016448,
+    "case": "s1000-g100-balanced",
+    "helper_sha256": "7c036f19cd0a6bced4256ce3e5018ccfd36701431efa0a7fe01b4d1011dfd039",
+    "profile": {
+      "schema_version": "0.1.0",
+      "kind": "opt_in_process_wall_profile",
+      "enabled": true,
+      "clock": "steady_clock",
+      "threads": 1,
+      "scope": "all_generations_in_this_session",
+      "units": "seconds",
+      "inclusive_times_overlap": true,
+      "exclusive_sum_seconds": 11.865381291,
+      "phases": {
+        "run": {
+          "calls": 1,
+          "inclusive_seconds": 11.865381291,
+          "exclusive_seconds": 0.000455999,
+          "max_seconds": 11.865381291,
+          "unwound_calls": 0
+        },
+        "input_validation": {
+          "calls": 1,
+          "inclusive_seconds": 0.0021182080000000003,
+          "exclusive_seconds": 0.0021182080000000003,
+          "max_seconds": 0.0021182080000000003,
+          "unwound_calls": 0
+        },
+        "sequence_setup": {
+          "calls": 2,
+          "inclusive_seconds": 0.001634,
+          "exclusive_seconds": 0.001634,
+          "max_seconds": 0.001246125,
+          "unwound_calls": 0
+        },
+        "dtl_context": {
+          "calls": 2,
+          "inclusive_seconds": 0.021909458,
+          "exclusive_seconds": 0.021909458,
+          "max_seconds": 0.011127625,
+          "unwound_calls": 0
+        },
+        "dtl_backend": {
+          "calls": 2,
+          "inclusive_seconds": 3.8260912910000004,
+          "exclusive_seconds": 4.7040000000000004e-05,
+          "max_seconds": 2.5853184160000002,
+          "unwound_calls": 0
+        },
+        "dtl_certificate": {
+          "calls": 2,
+          "inclusive_seconds": 2.4547625,
+          "exclusive_seconds": 2.4367724170000002,
+          "max_seconds": 1.240201417,
+          "unwound_calls": 0
+        },
+        "extinction_observed": {
+          "calls": 2,
+          "inclusive_seconds": 0.080958292,
+          "exclusive_seconds": 0.000244835,
+          "max_seconds": 0.080695917,
+          "unwound_calls": 0
+        },
+        "extinction_biological": {
+          "calls": 2,
+          "inclusive_seconds": 0.07775950000000001,
+          "exclusive_seconds": 0.00020587400000000001,
+          "max_seconds": 0.077521667,
+          "unwound_calls": 0
+        },
+        "dtl_hidden_setup": {
+          "calls": 2,
+          "inclusive_seconds": 1.2125639590000001,
+          "exclusive_seconds": 1.2033316680000001,
+          "max_seconds": 1.2125335000000002,
+          "unwound_calls": 0
+        },
+        "dtl_hidden_factorization": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "sequence_evaluate": {
+          "calls": 2,
+          "inclusive_seconds": 0.000395917,
+          "exclusive_seconds": 0.000395917,
+          "max_seconds": 0.00020787500000000002,
+          "unwound_calls": 0
+        },
+        "edge_prepare": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "native_prepare": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_outside": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_evaluate": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "edge_derivatives": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "branch_optimization": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "dtl_parameter_fit": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "sequence_parameter_fit": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "reconciliation_evaluate": {
+          "calls": 33,
+          "inclusive_seconds": 8.009186167000001,
+          "exclusive_seconds": 0.013746632000000002,
+          "max_seconds": 7.622603042000001,
+          "unwound_calls": 0
+        },
+        "root_eta_profile": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_scoring": {
+          "calls": 32,
+          "inclusive_seconds": 0.15594653900000002,
+          "exclusive_seconds": 1.5800000000000001e-06,
+          "max_seconds": 0.007768917,
+          "unwound_calls": 0
+        },
+        "nni_generation": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "spr_generation": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_generation": {
+          "calls": 33,
+          "inclusive_seconds": 7.1877e-05,
+          "exclusive_seconds": 7.1877e-05,
+          "max_seconds": 2.3584e-05,
+          "unwound_calls": 0
+        },
+        "search": {
+          "calls": 1,
+          "inclusive_seconds": 0.386892917,
+          "exclusive_seconds": 4.8293e-05,
+          "max_seconds": 0.386892917,
+          "unwound_calls": 0
+        },
+        "final_verification": {
+          "calls": 1,
+          "inclusive_seconds": 10.219792584,
+          "exclusive_seconds": 0.000147751,
+          "max_seconds": 10.219792584,
+          "unwound_calls": 0
+        },
+        "parameter_diagnostics": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "root_diagnostics": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "local_msc": {
+          "calls": 0,
+          "inclusive_seconds": 0,
+          "exclusive_seconds": 0,
+          "max_seconds": 0,
+          "unwound_calls": 0
+        },
+        "output": {
+          "calls": 1,
+          "inclusive_seconds": 0.0033207500000000004,
+          "exclusive_seconds": 0.0033207500000000004,
+          "max_seconds": 0.0033207500000000004,
+          "unwound_calls": 0
+        },
+        "dtl_dense_setup": {
+          "calls": 1,
+          "inclusive_seconds": 0.0025045410000000003,
+          "exclusive_seconds": 0.0025045410000000003,
+          "max_seconds": 0.0025045410000000003,
+          "unwound_calls": 0
+        },
+        "dtl_inside_prepare": {
+          "calls": 32,
+          "inclusive_seconds": 0.000349625,
+          "exclusive_seconds": 0.000349625,
+          "max_seconds": 2.8917e-05,
+          "unwound_calls": 0
+        },
+        "dtl_inside_recur": {
+          "calls": 32,
+          "inclusive_seconds": 0.386231252,
+          "exclusive_seconds": 0.01075797,
+          "max_seconds": 0.23060904200000001,
+          "unwound_calls": 0
+        },
+        "dtl_recipient_aggregation": {
+          "calls": 26278,
+          "inclusive_seconds": 3.667966572,
+          "exclusive_seconds": 3.667966572,
+          "max_seconds": 0.003723333,
+          "unwound_calls": 0
+        },
+        "dtl_linear_solve": {
+          "calls": 1581,
+          "inclusive_seconds": 4.636306738,
+          "exclusive_seconds": 8.6389e-05,
+          "max_seconds": 0.007882875000000001,
+          "unwound_calls": 0
+        },
+        "dtl_iterative_solve": {
+          "calls": 990,
+          "inclusive_seconds": 0.364342007,
+          "exclusive_seconds": 0.20743892300000003,
+          "max_seconds": 0.0007390420000000001,
+          "unwound_calls": 0
+        },
+        "dtl_solve_residual": {
+          "calls": 990,
+          "inclusive_seconds": 0.011674831,
+          "exclusive_seconds": 0.005327297,
+          "max_seconds": 2.1667e-05,
+          "unwound_calls": 0
+        },
+        "dtl_dense_solve": {
+          "calls": 593,
+          "inclusive_seconds": 4.286497675000001,
+          "exclusive_seconds": 4.286497675000001,
+          "max_seconds": 0.007882666,
+          "unwound_calls": 0
+        }
+      },
+      "counters": {
+        "dtl_backends_completed": 2,
+        "dtl_iterative_solves": 990,
+        "dtl_dense_solves": 591,
+        "dtl_triangular_solves": 0,
+        "dtl_max_iterations": 25,
+        "dtl_subtree_hits": 6109,
+        "dtl_raw_hits": 45,
+        "dtl_joins": 1381,
+        "dtl_cache_clears": 0,
+        "dtl_extinction_iterations": 90,
+        "edge_path_hops": 0,
+        "edge_path_pattern_categories": 0,
+        "beagle_matrices": 396,
+        "beagle_partials": 198,
+        "native_matrices": 0,
+        "native_partials": 0,
+        "nni_candidates": 0,
+        "spr_candidates": 0,
+        "root_candidates": 32,
+        "outside_messages": 0,
+        "outside_reused": 0,
+        "dtl_dense_systems": 1,
+        "dtl_rate_backend_hits": 0,
+        "dtl_rate_score_hits": 0,
+        "dtl_rate_cache_evictions": 0,
+        "dtl_inside_plan_builds": 32,
+        "dtl_inside_plan_reuses": 0,
+        "dtl_iterative_iterations": 22426,
+        "dtl_iterative_fallbacks": 0,
+        "dtl_residual_rejections": 0,
+        "dtl_recipient_calls": 26278,
+        "dtl_recipient_explicit_rows": 998,
+        "dtl_recipient_explicit_terms": 1790716
+      },
+      "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+    },
+    "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "max-evaluations",
+      "evaluations": 32,
+      "accepted_moves": 1,
+      "branch_updates": 0,
+      "rounds": 1,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "nni",
+      "spr_radius": 0,
+      "candidate_refinements": 1,
+      "root_moves": 1,
+      "spr_moves": 0,
+      "root_candidates": 32,
+      "root_eta_profile_enabled": false,
+      "root_eta_evaluations": 0,
+      "topology_candidates": 0,
+      "stall_rescue_candidates": 0,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+        0,
+        10
+      ],
+      "initialized_branches": 0
+    }
+  }
+]

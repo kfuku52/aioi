@@ -1,0 +1,16 @@
+{
+  "status": "verified",
+  "checks": {
+    "preservation-sha256.json": 19627,
+    "five-cache-sha256.json": 14000,
+    "source_sha256": 170,
+    "binary_sha256": 11,
+    "original_sha256": 23,
+    "source_snapshot_members": 170,
+    "manifest_files": 21,
+    "zip_members": 22,
+    "unchanged_scientific_cohort_files_after_input_header_fix": 376,
+    "new_study_files": 19878
+  },
+  "new_study_manifest_sha256": "10a9e167b25a77e64daec8259eda8ad7dd0ebf03ea5c39cbe6385c38fa461e6b"
+}

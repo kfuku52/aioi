@@ -1,0 +1,3693 @@
+{
+  "checks": {
+    "exact_work_pairs": 104,
+    "wall_portfolios": 416,
+    "portfolio_selections": 416,
+    "kernel_exact_pairs": 6,
+    "scale_exact_pairs": 9
+  },
+  "work_statuses": {
+    "success": 176,
+    "partial": 32
+  },
+  "work_median_ratio": 0.9517237978631042,
+  "work_family_ratio": {
+    "mean": 0.9266564049842573,
+    "ci95": [
+      0.9013099521330847,
+      0.952021244408076
+    ]
+  },
+  "wall_family_means": {
+    "baseline": {
+      "rf": 0.06341731185481186,
+      "eta": 0.23201042585536086,
+      "rss": 7.49591064453125,
+      "seconds": 0.7622351028253433
+    },
+    "layout": {
+      "rf": 0.06105639152514153,
+      "eta": 0.2307624143385511,
+      "rss": 7.80731201171875,
+      "seconds": 0.7231539868330401
+    }
+  },
+  "wall_family_deltas": {
+    "rf": {
+      "mean": -0.00236092032967033,
+      "ci95": [
+        -0.006524725274725275,
+        0.0
+      ]
+    },
+    "eta": {
+      "mean": -0.0012480115168097368,
+      "ci95": [
+        -0.008522881840489568,
+        0.004778847290060358
+      ]
+    },
+    "rss": {
+      "mean": 0.3114013671875,
+      "ci95": [
+        0.16961669921875,
+        0.47216796875
+      ]
+    },
+    "seconds": {
+      "mean": -0.03908111599230324,
+      "ci95": [
+        -0.05908148854859974,
+        -0.020930690846853395
+      ]
+    }
+  },
+  "kernels": [
+    {
+      "case": "s50-g100",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s50-g100/baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.15589499997440726,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.14,
+          "process_peak_rss_bytes": 4341760,
+          "case": "s50-g100",
+          "method": "baseline",
+          "species": 50,
+          "genes": 100,
+          "kernel": {
+            "species": 50,
+            "genes": 100,
+            "evaluations": 128,
+            "joins": 2840,
+            "checksum": 3199589945425241795,
+            "samples_seconds": [
+              0.035960167,
+              0.035833916,
+              0.03661
+            ],
+            "last_generation_solves": {
+              "iterative": 760,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 19
+            },
+            "working_bytes": 1084920,
+            "peak_rss_bytes": 4341760,
+            "profile": null
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s50-g100/layout",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.45583133411128074,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.14,
+          "process_peak_rss_bytes": 4620288,
+          "case": "s50-g100",
+          "method": "layout",
+          "species": 50,
+          "genes": 100,
+          "kernel": {
+            "species": 50,
+            "genes": 100,
+            "evaluations": 128,
+            "joins": 2840,
+            "checksum": 3199589945425241795,
+            "samples_seconds": [
+              0.039670375,
+              0.03505,
+              0.032195708
+            ],
+            "last_generation_solves": {
+              "iterative": 760,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 19
+            },
+            "working_bytes": 1088184,
+            "peak_rss_bytes": 4587520,
+            "profile": {
+              "schema_version": "0.1.0",
+              "kind": "opt_in_process_wall_profile",
+              "enabled": false,
+              "clock": "steady_clock",
+              "threads": 1,
+              "scope": "all_generations_in_this_session",
+              "units": "seconds",
+              "inclusive_times_overlap": true,
+              "exclusive_sum_seconds": 0,
+              "phases": {
+                "run": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "input_validation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_context": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_backend": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_certificate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_observed": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_biological": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_factorization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "native_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_outside": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_derivatives": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "branch_optimization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "reconciliation_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_eta_profile": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_scoring": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "nni_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "spr_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "search": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "final_verification": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "parameter_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "local_msc": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "output": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_recur": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_recipient_aggregation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_linear_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_iterative_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_solve_residual": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                }
+              },
+              "counters": {
+                "dtl_backends_completed": 0,
+                "dtl_iterative_solves": 0,
+                "dtl_dense_solves": 0,
+                "dtl_triangular_solves": 0,
+                "dtl_max_iterations": 0,
+                "dtl_subtree_hits": 0,
+                "dtl_raw_hits": 0,
+                "dtl_joins": 0,
+                "dtl_cache_clears": 0,
+                "dtl_extinction_iterations": 0,
+                "edge_path_hops": 0,
+                "edge_path_pattern_categories": 0,
+                "beagle_matrices": 0,
+                "beagle_partials": 0,
+                "native_matrices": 0,
+                "native_partials": 0,
+                "nni_candidates": 0,
+                "spr_candidates": 0,
+                "root_candidates": 0,
+                "outside_messages": 0,
+                "outside_reused": 0,
+                "dtl_dense_systems": 0,
+                "dtl_rate_backend_hits": 0,
+                "dtl_rate_score_hits": 0,
+                "dtl_rate_cache_evictions": 0,
+                "dtl_inside_plan_builds": 0,
+                "dtl_inside_plan_reuses": 0,
+                "dtl_iterative_iterations": 0,
+                "dtl_iterative_fallbacks": 0,
+                "dtl_residual_rejections": 0,
+                "dtl_recipient_calls": 0,
+                "dtl_recipient_explicit_rows": 0,
+                "dtl_recipient_explicit_terms": 0
+              },
+              "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+            }
+          }
+        }
+      },
+      "exact": true,
+      "baseline_seconds": 0.035960167,
+      "layout_seconds": 0.03505,
+      "baseline_rss": 4341760,
+      "layout_rss": 4620288
+    },
+    {
+      "case": "s100-g100",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s100-g100/layout",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.640761416987516,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.63,
+          "process_peak_rss_bytes": 8175616,
+          "case": "s100-g100",
+          "method": "layout",
+          "species": 100,
+          "genes": 100,
+          "kernel": {
+            "species": 100,
+            "genes": 100,
+            "evaluations": 128,
+            "joins": 4716,
+            "checksum": 7765923629547848339,
+            "samples_seconds": [
+              0.157337584,
+              0.158597417,
+              0.16189025
+            ],
+            "last_generation_solves": {
+              "iterative": 1279,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 21
+            },
+            "working_bytes": 3326328,
+            "peak_rss_bytes": 8159232,
+            "profile": {
+              "schema_version": "0.1.0",
+              "kind": "opt_in_process_wall_profile",
+              "enabled": false,
+              "clock": "steady_clock",
+              "threads": 1,
+              "scope": "all_generations_in_this_session",
+              "units": "seconds",
+              "inclusive_times_overlap": true,
+              "exclusive_sum_seconds": 0,
+              "phases": {
+                "run": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "input_validation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_context": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_backend": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_certificate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_observed": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_biological": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_factorization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "native_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_outside": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_derivatives": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "branch_optimization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "reconciliation_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_eta_profile": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_scoring": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "nni_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "spr_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "search": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "final_verification": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "parameter_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "local_msc": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "output": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_recur": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_recipient_aggregation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_linear_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_iterative_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_solve_residual": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                }
+              },
+              "counters": {
+                "dtl_backends_completed": 0,
+                "dtl_iterative_solves": 0,
+                "dtl_dense_solves": 0,
+                "dtl_triangular_solves": 0,
+                "dtl_max_iterations": 0,
+                "dtl_subtree_hits": 0,
+                "dtl_raw_hits": 0,
+                "dtl_joins": 0,
+                "dtl_cache_clears": 0,
+                "dtl_extinction_iterations": 0,
+                "edge_path_hops": 0,
+                "edge_path_pattern_categories": 0,
+                "beagle_matrices": 0,
+                "beagle_partials": 0,
+                "native_matrices": 0,
+                "native_partials": 0,
+                "nni_candidates": 0,
+                "spr_candidates": 0,
+                "root_candidates": 0,
+                "outside_messages": 0,
+                "outside_reused": 0,
+                "dtl_dense_systems": 0,
+                "dtl_rate_backend_hits": 0,
+                "dtl_rate_score_hits": 0,
+                "dtl_rate_cache_evictions": 0,
+                "dtl_inside_plan_builds": 0,
+                "dtl_inside_plan_reuses": 0,
+                "dtl_iterative_iterations": 0,
+                "dtl_iterative_fallbacks": 0,
+                "dtl_residual_rejections": 0,
+                "dtl_recipient_calls": 0,
+                "dtl_recipient_explicit_rows": 0,
+                "dtl_recipient_explicit_terms": 0
+              },
+              "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+            }
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s100-g100/baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.6435305419145152,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.63,
+          "process_peak_rss_bytes": 7700480,
+          "case": "s100-g100",
+          "method": "baseline",
+          "species": 100,
+          "genes": 100,
+          "kernel": {
+            "species": 100,
+            "genes": 100,
+            "evaluations": 128,
+            "joins": 4716,
+            "checksum": 7765923629547848339,
+            "samples_seconds": [
+              0.159717166,
+              0.1561495,
+              0.154060458
+            ],
+            "last_generation_solves": {
+              "iterative": 1279,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 21
+            },
+            "working_bytes": 3319864,
+            "peak_rss_bytes": 7684096,
+            "profile": null
+          }
+        }
+      },
+      "exact": true,
+      "baseline_seconds": 0.1561495,
+      "layout_seconds": 0.158597417,
+      "baseline_rss": 7700480,
+      "layout_rss": 8175616
+    },
+    {
+      "case": "s500-g100",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s500-g100/baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 1.8133290000259876,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 1.8,
+          "process_peak_rss_bytes": 43565056,
+          "case": "s500-g100",
+          "method": "baseline",
+          "species": 500,
+          "genes": 100,
+          "kernel": {
+            "species": 500,
+            "genes": 100,
+            "evaluations": 128,
+            "joins": 4716,
+            "checksum": 2747180561402165123,
+            "samples_seconds": [
+              0.3979215,
+              0.420989209,
+              0.401583292
+            ],
+            "last_generation_solves": {
+              "iterative": 1279,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 25
+            },
+            "working_bytes": 15479840,
+            "peak_rss_bytes": 43565056,
+            "profile": null
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s500-g100/layout",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 1.5249674579827115,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 1.51,
+          "process_peak_rss_bytes": 43581440,
+          "case": "s500-g100",
+          "method": "layout",
+          "species": 500,
+          "genes": 100,
+          "kernel": {
+            "species": 500,
+            "genes": 100,
+            "evaluations": 128,
+            "joins": 4716,
+            "checksum": 2747180561402165123,
+            "samples_seconds": [
+              0.335618334,
+              0.33740525,
+              0.345056417
+            ],
+            "last_generation_solves": {
+              "iterative": 1279,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 25
+            },
+            "working_bytes": 15511904,
+            "peak_rss_bytes": 43548672,
+            "profile": {
+              "schema_version": "0.1.0",
+              "kind": "opt_in_process_wall_profile",
+              "enabled": false,
+              "clock": "steady_clock",
+              "threads": 1,
+              "scope": "all_generations_in_this_session",
+              "units": "seconds",
+              "inclusive_times_overlap": true,
+              "exclusive_sum_seconds": 0,
+              "phases": {
+                "run": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "input_validation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_context": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_backend": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_certificate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_observed": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_biological": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_factorization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "native_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_outside": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_derivatives": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "branch_optimization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "reconciliation_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_eta_profile": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_scoring": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "nni_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "spr_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "search": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "final_verification": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "parameter_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "local_msc": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "output": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_recur": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_recipient_aggregation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_linear_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_iterative_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_solve_residual": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                }
+              },
+              "counters": {
+                "dtl_backends_completed": 0,
+                "dtl_iterative_solves": 0,
+                "dtl_dense_solves": 0,
+                "dtl_triangular_solves": 0,
+                "dtl_max_iterations": 0,
+                "dtl_subtree_hits": 0,
+                "dtl_raw_hits": 0,
+                "dtl_joins": 0,
+                "dtl_cache_clears": 0,
+                "dtl_extinction_iterations": 0,
+                "edge_path_hops": 0,
+                "edge_path_pattern_categories": 0,
+                "beagle_matrices": 0,
+                "beagle_partials": 0,
+                "native_matrices": 0,
+                "native_partials": 0,
+                "nni_candidates": 0,
+                "spr_candidates": 0,
+                "root_candidates": 0,
+                "outside_messages": 0,
+                "outside_reused": 0,
+                "dtl_dense_systems": 0,
+                "dtl_rate_backend_hits": 0,
+                "dtl_rate_score_hits": 0,
+                "dtl_rate_cache_evictions": 0,
+                "dtl_inside_plan_builds": 0,
+                "dtl_inside_plan_reuses": 0,
+                "dtl_iterative_iterations": 0,
+                "dtl_iterative_fallbacks": 0,
+                "dtl_residual_rejections": 0,
+                "dtl_recipient_calls": 0,
+                "dtl_recipient_explicit_rows": 0,
+                "dtl_recipient_explicit_terms": 0
+              },
+              "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+            }
+          }
+        }
+      },
+      "exact": true,
+      "baseline_seconds": 0.401583292,
+      "layout_seconds": 0.33740525,
+      "baseline_rss": 43565056,
+      "layout_rss": 43581440
+    },
+    {
+      "case": "s1000-g100",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s1000-g100/layout",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 4.584775708033703,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 4.57,
+          "process_peak_rss_bytes": 127713280,
+          "case": "s1000-g100",
+          "method": "layout",
+          "species": 1000,
+          "genes": 100,
+          "kernel": {
+            "species": 1000,
+            "genes": 100,
+            "evaluations": 16,
+            "joins": 1942,
+            "checksum": 12030277924022657339,
+            "samples_seconds": [
+              1.643579167
+            ],
+            "last_generation_solves": {
+              "iterative": 1071,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 26
+            },
+            "working_bytes": 26035902,
+            "peak_rss_bytes": 127696896,
+            "profile": {
+              "schema_version": "0.1.0",
+              "kind": "opt_in_process_wall_profile",
+              "enabled": false,
+              "clock": "steady_clock",
+              "threads": 1,
+              "scope": "all_generations_in_this_session",
+              "units": "seconds",
+              "inclusive_times_overlap": true,
+              "exclusive_sum_seconds": 0,
+              "phases": {
+                "run": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "input_validation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_context": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_backend": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_certificate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_observed": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_biological": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_factorization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "native_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_outside": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_derivatives": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "branch_optimization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "reconciliation_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_eta_profile": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_scoring": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "nni_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "spr_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "search": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "final_verification": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "parameter_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "local_msc": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "output": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_recur": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_recipient_aggregation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_linear_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_iterative_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_solve_residual": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                }
+              },
+              "counters": {
+                "dtl_backends_completed": 0,
+                "dtl_iterative_solves": 0,
+                "dtl_dense_solves": 0,
+                "dtl_triangular_solves": 0,
+                "dtl_max_iterations": 0,
+                "dtl_subtree_hits": 0,
+                "dtl_raw_hits": 0,
+                "dtl_joins": 0,
+                "dtl_cache_clears": 0,
+                "dtl_extinction_iterations": 0,
+                "edge_path_hops": 0,
+                "edge_path_pattern_categories": 0,
+                "beagle_matrices": 0,
+                "beagle_partials": 0,
+                "native_matrices": 0,
+                "native_partials": 0,
+                "nni_candidates": 0,
+                "spr_candidates": 0,
+                "root_candidates": 0,
+                "outside_messages": 0,
+                "outside_reused": 0,
+                "dtl_dense_systems": 0,
+                "dtl_rate_backend_hits": 0,
+                "dtl_rate_score_hits": 0,
+                "dtl_rate_cache_evictions": 0,
+                "dtl_inside_plan_builds": 0,
+                "dtl_inside_plan_reuses": 0,
+                "dtl_iterative_iterations": 0,
+                "dtl_iterative_fallbacks": 0,
+                "dtl_residual_rejections": 0,
+                "dtl_recipient_calls": 0,
+                "dtl_recipient_explicit_rows": 0,
+                "dtl_recipient_explicit_terms": 0
+              },
+              "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+            }
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s1000-g100/baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 4.608676583971828,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 4.59,
+          "process_peak_rss_bytes": 127598592,
+          "case": "s1000-g100",
+          "method": "baseline",
+          "species": 1000,
+          "genes": 100,
+          "kernel": {
+            "species": 1000,
+            "genes": 100,
+            "evaluations": 16,
+            "joins": 1942,
+            "checksum": 12030277924022657339,
+            "samples_seconds": [
+              1.685076333
+            ],
+            "last_generation_solves": {
+              "iterative": 1071,
+              "dense": 0,
+              "triangular": 0,
+              "max_iterations": 26
+            },
+            "working_bytes": 25971838,
+            "peak_rss_bytes": 127598592,
+            "profile": null
+          }
+        }
+      },
+      "exact": true,
+      "baseline_seconds": 1.685076333,
+      "layout_seconds": 1.643579167,
+      "baseline_rss": 127598592,
+      "layout_rss": 127713280
+    },
+    {
+      "case": "s50-g500",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s50-g500/baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.30261324997991323,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.29,
+          "process_peak_rss_bytes": 7733248,
+          "case": "s50-g500",
+          "method": "baseline",
+          "species": 50,
+          "genes": 500,
+          "kernel": {
+            "species": 50,
+            "genes": 500,
+            "evaluations": 128,
+            "joins": 9528,
+            "checksum": 5499255411580431747,
+            "samples_seconds": [
+              0.074244208,
+              0.074222458,
+              0.071319959
+            ],
+            "last_generation_solves": {
+              "iterative": 2429,
+              "dense": 3,
+              "triangular": 0,
+              "max_iterations": 20
+            },
+            "working_bytes": 3704470,
+            "peak_rss_bytes": 7733248,
+            "profile": null
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s50-g500/layout",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.28776866605039686,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.28,
+          "process_peak_rss_bytes": 7618560,
+          "case": "s50-g500",
+          "method": "layout",
+          "species": 50,
+          "genes": 500,
+          "kernel": {
+            "species": 50,
+            "genes": 500,
+            "evaluations": 128,
+            "joins": 9528,
+            "checksum": 5499255411580431747,
+            "samples_seconds": [
+              0.071520625,
+              0.069931417,
+              0.0700505
+            ],
+            "last_generation_solves": {
+              "iterative": 2429,
+              "dense": 3,
+              "triangular": 0,
+              "max_iterations": 20
+            },
+            "working_bytes": 3707734,
+            "peak_rss_bytes": 7602176,
+            "profile": {
+              "schema_version": "0.1.0",
+              "kind": "opt_in_process_wall_profile",
+              "enabled": false,
+              "clock": "steady_clock",
+              "threads": 1,
+              "scope": "all_generations_in_this_session",
+              "units": "seconds",
+              "inclusive_times_overlap": true,
+              "exclusive_sum_seconds": 0,
+              "phases": {
+                "run": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "input_validation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_context": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_backend": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_certificate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_observed": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_biological": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_factorization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "native_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_outside": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_derivatives": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "branch_optimization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "reconciliation_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_eta_profile": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_scoring": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "nni_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "spr_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "search": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "final_verification": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "parameter_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "local_msc": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "output": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_recur": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_recipient_aggregation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_linear_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_iterative_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_solve_residual": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                }
+              },
+              "counters": {
+                "dtl_backends_completed": 0,
+                "dtl_iterative_solves": 0,
+                "dtl_dense_solves": 0,
+                "dtl_triangular_solves": 0,
+                "dtl_max_iterations": 0,
+                "dtl_subtree_hits": 0,
+                "dtl_raw_hits": 0,
+                "dtl_joins": 0,
+                "dtl_cache_clears": 0,
+                "dtl_extinction_iterations": 0,
+                "edge_path_hops": 0,
+                "edge_path_pattern_categories": 0,
+                "beagle_matrices": 0,
+                "beagle_partials": 0,
+                "native_matrices": 0,
+                "native_partials": 0,
+                "nni_candidates": 0,
+                "spr_candidates": 0,
+                "root_candidates": 0,
+                "outside_messages": 0,
+                "outside_reused": 0,
+                "dtl_dense_systems": 0,
+                "dtl_rate_backend_hits": 0,
+                "dtl_rate_score_hits": 0,
+                "dtl_rate_cache_evictions": 0,
+                "dtl_inside_plan_builds": 0,
+                "dtl_inside_plan_reuses": 0,
+                "dtl_iterative_iterations": 0,
+                "dtl_iterative_fallbacks": 0,
+                "dtl_residual_rejections": 0,
+                "dtl_recipient_calls": 0,
+                "dtl_recipient_explicit_rows": 0,
+                "dtl_recipient_explicit_terms": 0
+              },
+              "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+            }
+          }
+        }
+      },
+      "exact": true,
+      "baseline_seconds": 0.074222458,
+      "layout_seconds": 0.0700505,
+      "baseline_rss": 7733248,
+      "layout_rss": 7618560
+    },
+    {
+      "case": "s50-g1000",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s50-g1000/layout",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.29582720808684826,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.28,
+          "process_peak_rss_bytes": 8339456,
+          "case": "s50-g1000",
+          "method": "layout",
+          "species": 50,
+          "genes": 1000,
+          "kernel": {
+            "species": 50,
+            "genes": 1000,
+            "evaluations": 128,
+            "joins": 9404,
+            "checksum": 15036088943668860755,
+            "samples_seconds": [
+              0.073266083,
+              0.073627584,
+              0.072694166
+            ],
+            "last_generation_solves": {
+              "iterative": 2398,
+              "dense": 3,
+              "triangular": 0,
+              "max_iterations": 20
+            },
+            "working_bytes": 3861901,
+            "peak_rss_bytes": 8306688,
+            "profile": {
+              "schema_version": "0.1.0",
+              "kind": "opt_in_process_wall_profile",
+              "enabled": false,
+              "clock": "steady_clock",
+              "threads": 1,
+              "scope": "all_generations_in_this_session",
+              "units": "seconds",
+              "inclusive_times_overlap": true,
+              "exclusive_sum_seconds": 0,
+              "phases": {
+                "run": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "input_validation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_context": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_backend": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_certificate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_observed": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "extinction_biological": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_hidden_factorization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "native_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_outside": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "edge_derivatives": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "branch_optimization": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "sequence_parameter_fit": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "reconciliation_evaluate": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_eta_profile": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_scoring": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "nni_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "spr_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_generation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "search": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "final_verification": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "parameter_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "root_diagnostics": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "local_msc": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "output": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_setup": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_prepare": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_inside_recur": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_recipient_aggregation": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_linear_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_iterative_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_solve_residual": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                },
+                "dtl_dense_solve": {
+                  "calls": 0,
+                  "inclusive_seconds": 0,
+                  "exclusive_seconds": 0,
+                  "max_seconds": 0,
+                  "unwound_calls": 0
+                }
+              },
+              "counters": {
+                "dtl_backends_completed": 0,
+                "dtl_iterative_solves": 0,
+                "dtl_dense_solves": 0,
+                "dtl_triangular_solves": 0,
+                "dtl_max_iterations": 0,
+                "dtl_subtree_hits": 0,
+                "dtl_raw_hits": 0,
+                "dtl_joins": 0,
+                "dtl_cache_clears": 0,
+                "dtl_extinction_iterations": 0,
+                "edge_path_hops": 0,
+                "edge_path_pattern_categories": 0,
+                "beagle_matrices": 0,
+                "beagle_partials": 0,
+                "native_matrices": 0,
+                "native_partials": 0,
+                "nni_candidates": 0,
+                "spr_candidates": 0,
+                "root_candidates": 0,
+                "outside_messages": 0,
+                "outside_reused": 0,
+                "dtl_dense_systems": 0,
+                "dtl_rate_backend_hits": 0,
+                "dtl_rate_score_hits": 0,
+                "dtl_rate_cache_evictions": 0,
+                "dtl_inside_plan_builds": 0,
+                "dtl_inside_plan_reuses": 0,
+                "dtl_iterative_iterations": 0,
+                "dtl_iterative_fallbacks": 0,
+                "dtl_residual_rejections": 0,
+                "dtl_recipient_calls": 0,
+                "dtl_recipient_explicit_rows": 0,
+                "dtl_recipient_explicit_terms": 0
+              },
+              "window": "explicit run scope; CLI entry through normal output includes input, initialization, search, verification and diagnostics; excludes process startup/exit, final object teardown and timing sidecar serialization/write; benchmark scopes are documented separately"
+            }
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/kernels/s50-g1000/baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.3119459170848131,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.3,
+          "process_peak_rss_bytes": 7733248,
+          "case": "s50-g1000",
+          "method": "baseline",
+          "species": 50,
+          "genes": 1000,
+          "kernel": {
+            "species": 50,
+            "genes": 1000,
+            "evaluations": 128,
+            "joins": 9404,
+            "checksum": 15036088943668860755,
+            "samples_seconds": [
+              0.076568083,
+              0.077504458,
+              0.073684125
+            ],
+            "last_generation_solves": {
+              "iterative": 2398,
+              "dense": 3,
+              "triangular": 0,
+              "max_iterations": 20
+            },
+            "working_bytes": 3858637,
+            "peak_rss_bytes": 7716864,
+            "profile": null
+          }
+        }
+      },
+      "exact": true,
+      "baseline_seconds": 0.076568083,
+      "layout_seconds": 0.073266083,
+      "baseline_rss": 7733248,
+      "layout_rss": 8339456
+    }
+  ],
+  "scales": [
+    {
+      "case": "s50-g100-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g100-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.03500758309382945,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 8404992,
+          "case": "s50-g100-balanced",
+          "species": 50,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4861.7512972471295,
+            "log_reconciliation": -134.99994525015845,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -4996.751242497288,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g100-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.032800584100186825,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 8519680,
+          "case": "s50-g100-balanced",
+          "species": 50,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4861.7512972471295,
+            "log_reconciliation": -134.99994525015845,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -4996.751242497288,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g100-ladder",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g100-ladder/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.03517462499439716,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 8634368,
+          "case": "s50-g100-ladder",
+          "species": 50,
+          "genes": 100,
+          "shape": "ladder",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4839.22902448831,
+            "log_reconciliation": -161.47218250844682,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -5000.701206996757,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g100-ladder/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.039185333997011185,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.03,
+          "process_peak_rss_bytes": 8650752,
+          "case": "s50-g100-ladder",
+          "species": 50,
+          "genes": 100,
+          "shape": "ladder",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4839.22902448831,
+            "log_reconciliation": -161.47218250844682,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -5000.701206996757,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g500-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g500-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.15141204209066927,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.14,
+          "process_peak_rss_bytes": 21299200,
+          "case": "s50-g500-balanced",
+          "species": 50,
+          "genes": 500,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -23785.34726253436,
+            "log_reconciliation": -2220.900556573393,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -26006.247819107753,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g500-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.1484652499202639,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.14,
+          "process_peak_rss_bytes": 21643264,
+          "case": "s50-g500-balanced",
+          "species": 50,
+          "genes": 500,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -23785.34726253436,
+            "log_reconciliation": -2220.900556573393,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -26006.247819107753,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g500-ladder",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g500-ladder/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.1267893749754876,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.11,
+          "process_peak_rss_bytes": 24674304,
+          "case": "s50-g500-ladder",
+          "species": 50,
+          "genes": 500,
+          "shape": "ladder",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -24038.3130297498,
+            "log_reconciliation": -1445.497149212653,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -25483.810178962452,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g500-ladder/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.1374745829962194,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.12,
+          "process_peak_rss_bytes": 24608768,
+          "case": "s50-g500-ladder",
+          "species": 50,
+          "genes": 500,
+          "shape": "ladder",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -24038.3130297498,
+            "log_reconciliation": -1445.497149212653,
+            "log_ascertainment_correction": 0.3906293436336201,
+            "log_parameter_prior": 0,
+            "objective_value": -25483.810178962452,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g1000-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g1000-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.24666237505152822,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.23,
+          "process_peak_rss_bytes": 35536896,
+          "case": "s50-g1000-balanced",
+          "species": 50,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47406.00748611345,
+            "log_reconciliation": -5047.432938192053,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -52453.4404243055,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g1000-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.2301817089319229,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.21,
+          "process_peak_rss_bytes": 35913728,
+          "case": "s50-g1000-balanced",
+          "species": 50,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47406.00748611345,
+            "log_reconciliation": -5047.432938192053,
+            "log_ascertainment_correction": 0.39109619650962346,
+            "log_parameter_prior": 0,
+            "objective_value": -52453.4404243055,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s50-g1000-ladder",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g1000-ladder/layout",
+          "exit_code": 5,
+          "status": "failed",
+          "wall_seconds": 0.007383582997135818,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2785280,
+          "case": "s50-g1000-ladder",
+          "species": 50,
+          "genes": 1000,
+          "shape": "ladder",
+          "method": "layout"
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s50-g1000-ladder/baseline",
+          "exit_code": 5,
+          "status": "failed",
+          "wall_seconds": 0.006324124988168478,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2785280,
+          "case": "s50-g1000-ladder",
+          "species": 50,
+          "genes": 1000,
+          "shape": "ladder",
+          "method": "baseline"
+        }
+      }
+    },
+    {
+      "case": "s8-g1000-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s8-g1000-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.04696333303581923,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.03,
+          "process_peak_rss_bytes": 31309824,
+          "case": "s8-g1000-balanced",
+          "species": 8,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47406.007486113434,
+            "log_reconciliation": -6547.694100654868,
+            "log_ascertainment_correction": 0.3916921774950807,
+            "log_parameter_prior": 0,
+            "objective_value": -53953.7015867683,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s8-g1000-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.04669745801948011,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.03,
+          "process_peak_rss_bytes": 31145984,
+          "case": "s8-g1000-balanced",
+          "species": 8,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -47406.007486113434,
+            "log_reconciliation": -6547.694100654868,
+            "log_ascertainment_correction": 0.3916921774950807,
+            "log_parameter_prior": 0,
+            "objective_value": -53953.7015867683,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s100-g100-balanced",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s100-g100-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.10091616702266037,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.09,
+          "process_peak_rss_bytes": 12877824,
+          "case": "s100-g100-balanced",
+          "species": 100,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4861.7512972471295,
+            "log_reconciliation": -97.69287976024471,
+            "log_ascertainment_correction": 0.38987072130258293,
+            "log_parameter_prior": 0,
+            "objective_value": -4959.4441770073745,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s100-g100-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 0.10758295806590468,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.1,
+          "process_peak_rss_bytes": 12566528,
+          "case": "s100-g100-balanced",
+          "species": 100,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -4861.7512972471295,
+            "log_reconciliation": -97.69287976024471,
+            "log_ascertainment_correction": 0.38987072130258293,
+            "log_parameter_prior": 0,
+            "objective_value": -4959.4441770073745,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s500-g100-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s500-g100-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 2.6335103329038247,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 2.62,
+          "process_peak_rss_bytes": 62308352,
+          "case": "s500-g100-balanced",
+          "species": 500,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -7852.806708894289,
+            "log_reconciliation": -702.8585140311824,
+            "log_ascertainment_correction": 0.38839518520289656,
+            "log_parameter_prior": 0,
+            "objective_value": -8555.66522292547,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s500-g100-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 2.587262707995251,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 2.57,
+          "process_peak_rss_bytes": 62373888,
+          "case": "s500-g100-balanced",
+          "species": 500,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -7852.806708894289,
+            "log_reconciliation": -702.8585140311824,
+            "log_ascertainment_correction": 0.38839518520289656,
+            "log_parameter_prior": 0,
+            "objective_value": -8555.66522292547,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 0,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 0,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s1000-g100-balanced",
+      "rows": {
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s1000-g100-balanced/layout",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 12.009270750102587,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 12.0,
+          "process_peak_rss_bytes": 198983680,
+          "case": "s1000-g100-balanced",
+          "species": 1000,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "layout",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -7971.521459864932,
+            "log_reconciliation": -718.3367635300943,
+            "log_ascertainment_correction": 0.38800031732447976,
+            "log_parameter_prior": 0,
+            "objective_value": -8689.858223395026,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        },
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s1000-g100-balanced/baseline",
+          "exit_code": 6,
+          "status": "partial",
+          "wall_seconds": 12.062756333965808,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 12.020000000000001,
+          "process_peak_rss_bytes": 198836224,
+          "case": "s1000-g100-balanced",
+          "species": 1000,
+          "genes": 100,
+          "shape": "balanced",
+          "method": "baseline",
+          "total_counted": 33,
+          "eta": 0.3,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -7971.521459864932,
+            "log_reconciliation": -718.3367635300943,
+            "log_ascertainment_correction": 0.38800031732447976,
+            "log_parameter_prior": 0,
+            "objective_value": -8689.858223395026,
+            "objective_kind": "joint_tree_ml"
+          },
+          "search": {
+            "seed": 0,
+            "exhaustive": false,
+            "stop_reason": "max-evaluations",
+            "evaluations": 32,
+            "accepted_moves": 1,
+            "branch_updates": 0,
+            "rounds": 1,
+            "root_search_mode": "all",
+            "root_scan": "all_edges_when_enabled",
+            "topology_moves": "nni",
+            "spr_radius": 0,
+            "candidate_refinements": 1,
+            "root_moves": 1,
+            "spr_moves": 0,
+            "root_candidates": 32,
+            "root_eta_profile_enabled": false,
+            "root_eta_evaluations": 0,
+            "topology_candidates": 0,
+            "stall_rescue_candidates": 0,
+            "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+            "local_msc_selected_extra": 0,
+            "local_msc_selection_rounds": 0,
+            "local_msc_profile_evaluations_charged": 0,
+            "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+            "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+            "parameter_warmup_round_cap": 5,
+            "final_verification_evaluations": 1,
+            "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+            "branch_trial_bounds": [
+              0,
+              10
+            ],
+            "initialized_branches": 0
+          }
+        }
+      },
+      "exact": true
+    },
+    {
+      "case": "s1000-g1000-balanced",
+      "rows": {
+        "baseline": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s1000-g1000-balanced/baseline",
+          "exit_code": 1,
+          "status": "timeout",
+          "wall_seconds": 60.00390529201832,
+          "finished_before_deadline": false,
+          "resource_fallback": false,
+          "cpu_seconds": 59.95,
+          "process_peak_rss_bytes": 206241792,
+          "case": "s1000-g1000-balanced",
+          "species": 1000,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "baseline"
+        },
+        "layout": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/solver-layout-heldout/scales/s1000-g1000-balanced/layout",
+          "exit_code": 1,
+          "status": "timeout",
+          "wall_seconds": 60.004415458999574,
+          "finished_before_deadline": false,
+          "resource_fallback": false,
+          "cpu_seconds": 59.98,
+          "process_peak_rss_bytes": 206405632,
+          "case": "s1000-g1000-balanced",
+          "species": 1000,
+          "genes": 1000,
+          "shape": "balanced",
+          "method": "layout"
+        }
+      }
+    }
+  ]
+}
