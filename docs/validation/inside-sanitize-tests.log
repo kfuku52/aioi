@@ -1,0 +1,46 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-inside-sanitize
+Test project /opt/benchmark/user/repos/aioi/build-inside-sanitize
+      Start  1: coalescent_correctness
+      Start  2: locus_coalescent_correctness
+      Start  3: msc_search_contract
+      Start  4: locus_msc_contract
+      Start  5: msc_unknown_contract
+      Start  6: inside_reuse_correctness
+      Start  7: rate_reuse_correctness
+      Start  8: timing_correctness
+ 1/20 Test  #1: coalescent_correctness .............   Passed    0.70 sec
+      Start  9: timing_contract
+ 2/20 Test  #8: timing_correctness .................   Passed    0.71 sec
+      Start 10: reconciliation_reuse_correctness
+ 3/20 Test  #2: locus_coalescent_correctness .......   Passed    0.74 sec
+      Start 11: msc_eta_contract
+ 4/20 Test  #3: msc_search_contract ................   Passed    1.36 sec
+      Start 12: local_msc_correctness
+ 5/20 Test #11: msc_eta_contract ...................   Passed    0.68 sec
+      Start 13: local_msc_contract
+ 6/20 Test #12: local_msc_correctness ..............   Passed    0.30 sec
+      Start 14: model_correctness
+ 7/20 Test  #5: msc_unknown_contract ...............   Passed    2.10 sec
+      Start 15: input_contract
+ 8/20 Test #15: input_contract .....................   Passed    0.38 sec
+      Start 16: validate_dna
+ 9/20 Test #16: validate_dna .......................   Passed    0.03 sec
+      Start 17: validate_aa
+10/20 Test #17: validate_aa ........................   Passed    0.03 sec
+      Start 18: validate_codon
+11/20 Test #13: local_msc_contract .................   Passed    1.14 sec
+      Start 19: cli_contract
+12/20 Test #18: validate_codon .....................   Passed    0.03 sec
+      Start 20: analysis_contract
+13/20 Test #19: cli_contract .......................   Passed    0.35 sec
+14/20 Test  #9: timing_contract ....................   Passed    2.55 sec
+15/20 Test #20: analysis_contract ..................   Passed    3.16 sec
+16/20 Test  #4: locus_msc_contract .................   Passed    8.42 sec
+17/20 Test  #6: inside_reuse_correctness ...........   Passed   29.37 sec
+18/20 Test #10: reconciliation_reuse_correctness ...   Passed   30.43 sec
+19/20 Test  #7: rate_reuse_correctness .............   Passed   37.85 sec
+20/20 Test #14: model_correctness ..................   Passed   83.12 sec
+
+100% tests passed, 0 tests failed out of 20
+
+Total Test time (real) =  84.79 sec

@@ -1,0 +1,13 @@
+{
+  "exit_code": 6,
+  "search_evaluations": 80,
+  "threads": 1,
+  "reconciliation": "DTLX",
+  "parameter_mode": "ml",
+  "cleared_environment": true,
+  "PATH": "/unavailable",
+  "configure_found_Python": false,
+  "linked_libraries": "/opt/benchmark/user/repos/aioi/build-inside-native/aioi:\n\t@rpath/libhmsbeagle.1.dylib (compatibility version 0.0.0, current version 1.0.0)\n\t/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)\n\t/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)\n",
+  "binary_sha256": "723685a040400537530b3c5dad921d9778a03a93a64c26e306b6612732fc8211",
+  "limit": "Native independence smoke only; not full deployment/T-B01..08 coverage."
+}

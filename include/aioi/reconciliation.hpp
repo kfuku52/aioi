@@ -13,6 +13,7 @@ struct Inside {
 struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_iterations=0;double contraction_bound=1;};
 struct ReconciliationCacheStatistics {
     std::size_t subtree_hits=0,raw_join_hits=0,joins=0,clears=0,entries=0,bytes=0;
+    std::size_t topology_builds=0,topology_reuses=0,metadata_entries=0;
 };
 struct ReconciliationScore {
     double log_unconditional = 0;
@@ -23,7 +24,8 @@ struct ReconciliationScore {
 class UndatedDtl {
 public:
     UndatedDtl(const Tree&, const QualityResult&, const std::map<std::string,std::string>&,
-               DtlParameters, std::string origin="uniform", bool ascertainment=true,bool optimized=true);
+               DtlParameters, std::string origin="uniform", bool ascertainment=true,bool optimized=true,
+               bool reuse_inside=true);
     ~UndatedDtl();
     UndatedDtl(const UndatedDtl&) = delete;
     UndatedDtl& operator=(const UndatedDtl&) = delete;
@@ -46,6 +48,7 @@ public:
     std::unique_ptr<UndatedDtl> with_parameters(DtlParameters) const;
 private:
     struct Impl;
+    ReconciliationScore evaluate_legacy(const Tree&,double) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;
 };

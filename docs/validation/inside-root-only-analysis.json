@@ -1,0 +1,137 @@
+[
+  {
+    "species": 8,
+    "status": {
+      "baseline": "partial",
+      "reuse": "partial"
+    },
+    "wall_seconds": {
+      "baseline": 0.436845334013924,
+      "reuse": 0.4179357090033591
+    },
+    "process_peak_RSS": {
+      "baseline": 415383552,
+      "reuse": 414400512
+    },
+    "exact_state": true,
+    "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "max-evaluations",
+      "evaluations": 32,
+      "accepted_moves": 1,
+      "branch_updates": 0,
+      "rounds": 1,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "nni",
+      "spr_radius": 0,
+      "candidate_refinements": 1,
+      "root_moves": 1,
+      "spr_moves": 0,
+      "root_candidates": 32,
+      "root_eta_profile_enabled": false,
+      "root_eta_evaluations": 0,
+      "topology_candidates": 0,
+      "stall_rescue_candidates": 0,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+        0,
+        10
+      ],
+      "initialized_branches": 0
+    },
+    "scores": {
+      "feasible": true,
+      "log_sequence": -46997.54270734124,
+      "log_reconciliation": -6547.694100654868,
+      "log_ascertainment_correction": 0.3916921774950807,
+      "log_parameter_prior": 0,
+      "objective_value": -53545.23680799611,
+      "objective_kind": "joint_tree_ml"
+    }
+  },
+  {
+    "species": 50,
+    "status": {
+      "reuse": "partial",
+      "baseline": "partial"
+    },
+    "wall_seconds": {
+      "reuse": 0.6012449580011889,
+      "baseline": 0.6971939170034602
+    },
+    "process_peak_RSS": {
+      "reuse": 418758656,
+      "baseline": 421888000
+    },
+    "exact_state": true,
+    "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "max-evaluations",
+      "evaluations": 32,
+      "accepted_moves": 1,
+      "branch_updates": 0,
+      "rounds": 1,
+      "root_search_mode": "all",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "nni",
+      "spr_radius": 0,
+      "candidate_refinements": 1,
+      "root_moves": 1,
+      "spr_moves": 0,
+      "root_candidates": 32,
+      "root_eta_profile_enabled": false,
+      "root_eta_evaluations": 0,
+      "topology_candidates": 0,
+      "stall_rescue_candidates": 0,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+        0,
+        10
+      ],
+      "initialized_branches": 0
+    },
+    "scores": {
+      "feasible": true,
+      "log_sequence": -46997.54270734123,
+      "log_reconciliation": -5047.432938192053,
+      "log_ascertainment_correction": 0.39109619650962346,
+      "log_parameter_prior": 0,
+      "objective_value": -52044.97564553328,
+      "objective_kind": "joint_tree_ml"
+    }
+  },
+  {
+    "species": 1000,
+    "status": {
+      "baseline": "timeout",
+      "reuse": "timeout"
+    },
+    "wall_seconds": {
+      "baseline": 60.018542999983765,
+      "reuse": 60.01900116703473
+    },
+    "process_peak_RSS": {
+      "baseline": 551944192,
+      "reuse": 525729792
+    }
+  }
+]

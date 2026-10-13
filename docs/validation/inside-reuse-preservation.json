@@ -1,0 +1,10 @@
+{
+  "result_files_verified": 20397,
+  "all_result_hashes_match": true,
+  "ignored_raw_directory": "benchmarks/results/inside-reuse-heldout",
+  "source_binary_original_hashes_match": true,
+  "original_and_null_safe_collector_snapshots_preserved": true,
+  "serial_primary_kernel_scale_root_only_profiles": true,
+  "whole_portfolio_RSS_includes_interrupted_children": true,
+  "figure_visually_checked": true
+}

@@ -1,5 +1,78 @@
 # Implementation status
 
+## Root/inside topology plans and immutable state reuse (2026-10-13)
+
+M3/M4/M6 replace repeated mapped-clade strings with exact interned structural
+IDs and reuse postorder/layout dependencies across eta/length changes. Ordered
+numerical operands remain unchanged; unordered clade identity matches the old
+canonical key. Immutable shared F/raw B values and borrowed NNI terms avoid
+vector copies, including across cache clear. Weak shape interning retains live
+child identity and sweeps expired metadata above8192entries; that is a cleanup
+threshold, not a live-metadata/RSS limit. Numeric4096entry/64MiB eviction uses
+the legacy serialized-key charge to preserve floating operand provenance.
+Plan/metadata accounting joins working_memory_bytes. Legacy optimized string/
+copy and independent dense/full paths remain native; no CLI/model fallback.
+
+Final Release/reference **28/28**, ASan/UBSan native **20/20** pass. Added
+**160,300 checks/10,000 move-root-SPR-rollback sequences** compare exact
+likelihood, operations/hits/clears/entries/bytes with legacy optimized path,
+plus dense replay, eta/rates/detection/origin, lengths/reparse/label dependencies,
+escaping/clones/lifetimes.29,313plan builds/10,787reuses/64clears observed.
+Native reference/benchmark/test-off build finds no Python; cleared environment/
+unavailable PATH80trial auto-DTLX returns expected exit6. Original21-file
+manifest/22ZIP entries unchanged. No complete deployment/T-B01..08 audit claim.
+
+Frozen47a3695, fresh seed2026121501,16independent families/104inputs. **208
+equal60000-counted-allowance runs** (154success/54partial); **104science state/
+tree/score/logical diagnostics/trace pairs exact**. Wall median ratio **.955933**
+(~4.41% shorter); family geometric ratio **.953700**,95%CI **[.944216,.962804]**.
+Same model/optimizer/shortlists/charges, MSC off, single Apple M2 Max/1thread/
+serial primary. Operational backend/cache counters excluded from state equality.
+
+**416equal2s portfolios/2138children** all return verified emitted states,
+overrun0. Common predefined restart caps; startup/fits/search/final verification/
+diagnostics/output/restarts/killed work charged, early convergence allowed.
+Eta MAE **.241021→.239601**,95%delta CI **[-.003965,0]**. All-family normalized
+RF **.116185→.116415**,CI **[0,.000689]**. Objective4/208improve,eta2/192improve,
+RF1/208worse; others tied. Accuracy superiority is not established. Development
+portfolio is not native graceful time-limit/resume; killed progress unavailable.
+Same-count peak medians **6.477→6.984MiB**, same-time **6.406→6.930MiB**;
+family mean increases.868/.833MiB with positive95%CIs. Metadata costs small-family
+RSS; additional retired4MiB accounting excludes incumbent/active/context/transient.
+
+38fixed kernels×2engines:68success/8timeout,all34common completed checksum/
+fit counts/scientific diagnostics/root-eta states exact. Inside8species/1000tips
+shortens~42%; root-profile50/1000balanced .912→.831s,peak521.328→420.797MiB.
+Inside1000/1000balanced **10.102→10.921s** (slower),peak207.906→186.734MiB.
+Root-profile512balanced grows193.188→221.766MiB. Root-profile512ladder,
+1000balanced/ladder and inside1000ladder both30s timeout. No uniform large-scale
+speed/memory advantage; larger cases have one measured sample after warmup.
+
+1000tip CLI24processes:8verified partials/4timeouts/12depth-input failures.
+Balanced8/50species fixed/ML return32search-trial states,all4pairs exact, but
+branch updates consume the allowance and root_candidates=0. After recording
+that limit, an up-front-frozen branch-off/fixed-rate root-only supplement6runs
+returns4partials/2timeouts.8/50species root-candidate count32/root move1,
+total33including dense final verification;both2pairs exact. Wall .437→.418s /
+.697→.601s,peak396.141→395.203MiB /402.344→399.359MiB. Full root candidate
+materialization still dominates memory.1000species/1000tips fixed/ML and
+root-only both60s timeout. All deep1000ladders hit existing512Newick depth limit;
+native kernels bypass it only as development input generation. Full inference
+convergence,1000species/10000gene acceptance and native resource limits remain
+unmet. Streaming root candidates,dependency updates,certification and independent
+dense final verification remain scalability targets; timeout phase not measured.
+
+Independent audit:2268contracts/budgets/monotonic traces,416selections,1248
+DendroPy RF comparisons,118unique-state SciPy/archived dense-raw replays;max
+errors1.18e-11(sequence)/1.82e-12(dense score).2452exact process RSS checks
+including timeouts,416portfolio maxima,no missing;12returned1000tip contracts /
+6exact large-state pairs.143source/12binary-library/416input/23original hashes
+and286source snapshot members verified. Pre-scale null-diagnostic collector
+fix preserves original protocol/snapshot and patch; engines/primary work unchanged.
+Serial12extra profiles match unprofiled states; median root-eta ratio.7627,
+root-scoring.6928,reconciliation.8798. See [results/reproduction](dtlx_inside_reuse.md).
+No publication, remote creation or push.
+
 ## Exact DTL rate-trial reuse and memory (2026-10-13)
 
 M4 retains the active trial backend and adds up to3 retired exact-rate backends

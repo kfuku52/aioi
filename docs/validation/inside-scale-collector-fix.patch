@@ -1,0 +1,5 @@
+--- before/inside_reuse_study.py
++++ after/inside_reuse_study.py
+@@ -251 +251 @@
+-                    a=read(folder/'aioi.run.json');r.update(total_counted=a['search']['evaluations']+1+a['parameter_diagnostics']['diagnostic_evaluations'],eta=a['model']['eta'],scores=a['scores'],search=a['search'])
++                    a=read(folder/'aioi.run.json');r.update(total_counted=a['search']['evaluations']+1+(a['parameter_diagnostics']['diagnostic_evaluations'] if a['parameter_diagnostics'] else 0),eta=a['model']['eta'],scores=a['scores'],search=a['search'])

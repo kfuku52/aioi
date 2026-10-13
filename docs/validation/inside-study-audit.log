@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checks": {
+    "source_sha256": 143,
+    "binary_sha256": 12,
+    "original_sha256": 23,
+    "archived_source_snapshot_files": 286,
+    "input_sha256": 416,
+    "original_manifest_files": 21,
+    "original_zip_files": 22,
+    "wall_attempts": 2138,
+    "wall_portfolios": 416,
+    "exact_scientific_state_pairs": 104,
+    "record_contract_budget_monotonicity": 2268,
+    "independent_RF": 1248,
+    "independent_SciPy_sequence": 118,
+    "archived_dense_raw_DTLX_replay": 118,
+    "kernel_work_profiles": 68,
+    "exact_process_RSS_including_timeouts": 2452,
+    "1000tip_returned_contracts_and_taxa": 8,
+    "exact_1000tip_state_pairs": 4,
+    "1000tip_root_prefix_contracts": 4,
+    "exact_1000tip_root_prefix_pairs": 2,
+    "whole_portfolio_RSS": 416,
+    "retained_rate_cache_accounting": 2268,
+    "independent_family_point_estimates": 4
+  },
+  "maximum_SciPy_sequence_error": 1.1823431123048067e-11,
+  "maximum_archived_dense_score_error": 1.8189894035458565e-12,
+  "dense_source": "d70679f frozen build-msc-eta-v2",
+  "audit_excluded_from_timed_budgets": true,
+  "limits": "Exact process peaks include timed-out work; retained byte limits are accounting, not total RSS. Unique state numerical checks deduplicated; all selected/equal-work records have independent RF and contracts. Held-out small families and fixed-work scales, no acceptance/full-inference claim."
+}

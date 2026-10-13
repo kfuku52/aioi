@@ -1,0 +1,286 @@
+{
+  "equal_work_memory": {
+    "pairs": 104,
+    "baseline_median_MiB": 6.4765625,
+    "reuse_median_MiB": 6.984375,
+    "median_ratio": 1.0893442021340036,
+    "family_mean_delta_MiB": 0.8675537109375,
+    "CI95_family_delta_MiB": [
+      0.5814208984375,
+      1.1593017578125
+    ]
+  },
+  "equal_time_portfolio_memory": {
+    "pairs": 208,
+    "baseline_median_MiB": 6.40625,
+    "reuse_median_MiB": 6.9296875,
+    "median_ratio": 1.081389292767084,
+    "family_mean_delta_MiB": 0.833251953125,
+    "CI95_family_delta_MiB": [
+      0.5574951171875,
+      1.1033935546875
+    ]
+  },
+  "memory_missing_children": 0,
+  "inputs": 104,
+  "families": 16,
+  "equal_work_runs": 208,
+  "equal_work_statuses": {
+    "success": 154,
+    "partial": 54
+  },
+  "exact_state_pairs": 104,
+  "family_geometric_wall_ratio": 0.9537000137869837,
+  "CI95_family_wall_ratio": [
+    0.9442164279508616,
+    0.9628038620077839
+  ],
+  "median_pair_wall_ratio": 0.9559331425822617,
+  "equal_time_portfolios": 416,
+  "equal_time_child_processes": 2138,
+  "equal_time_statuses": {
+    "returned": 416
+  },
+  "equal_time_paired_metrics": {
+    "all": {
+      "pairs": 208,
+      "metrics": {
+        "eta_MAE": {
+          "families": 12,
+          "baseline": 0.24102088039972205,
+          "reuse": 0.23960103741818056,
+          "delta": -0.0014198429815414821,
+          "CI95_delta": [
+            -0.003964597931320507,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 16,
+          "baseline": 0.11618530825791856,
+          "reuse": 0.11641508766968327,
+          "delta": 0.0002297794117647055,
+          "CI95_delta": [
+            0.0,
+            0.0006893382352941165
+          ]
+        },
+        "quartet_error": {
+          "families": 16,
+          "baseline": 0.05491330430620291,
+          "reuse": 0.05529143253117711,
+          "delta": 0.00037812822497420044,
+          "CI95_delta": [
+            0.0,
+            0.0011343846749226013
+          ]
+        },
+        "objective": {
+          "families": 16,
+          "baseline": -2438.316520544943,
+          "reuse": -2438.248719074292,
+          "delta": 0.06780147065137498,
+          "CI95_delta": [
+            0.0,
+            0.18438088453012824
+          ]
+        }
+      }
+    },
+    "known-eta": {
+      "pairs": 192,
+      "metrics": {
+        "eta_MAE": {
+          "families": 12,
+          "baseline": 0.24102088039972205,
+          "reuse": 0.23960103741818056,
+          "delta": -0.0014198429815414821,
+          "CI95_delta": [
+            -0.003964597931320507,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 12,
+          "baseline": 0.056836821266968325,
+          "reuse": 0.05714319381598793,
+          "delta": 0.00030637254901960735,
+          "CI95_delta": [
+            0.0,
+            0.000919117647058822
+          ]
+        },
+        "quartet_error": {
+          "families": 12,
+          "baseline": 0.024705834313032457,
+          "reuse": 0.025210005279664723,
+          "delta": 0.0005041709666322673,
+          "CI95_delta": [
+            0.0,
+            0.0015125128998968018
+          ]
+        },
+        "objective": {
+          "families": 12,
+          "baseline": -2692.864576164062,
+          "reuse": -2692.7741742031935,
+          "delta": 0.09040196086849998,
+          "CI95_delta": [
+            0.0,
+            0.24584117937350433
+          ]
+        }
+      }
+    },
+    "pure-X1": {
+      "pairs": 64,
+      "metrics": {
+        "eta_MAE": {
+          "families": 4,
+          "baseline": 0.2243344455819449,
+          "reuse": 0.2243344455819449,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 4,
+          "baseline": 0.04326923076923077,
+          "reuse": 0.04326923076923077,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 4,
+          "baseline": 0.01092032967032967,
+          "reuse": 0.01092032967032967,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 4,
+          "baseline": -2418.6388412048664,
+          "reuse": -2418.6388412048664,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "DTLX": {
+      "pairs": 128,
+      "metrics": {
+        "eta_MAE": {
+          "families": 8,
+          "baseline": 0.24936409780861063,
+          "reuse": 0.2472343333362984,
+          "delta": -0.0021297644723122233,
+          "CI95_delta": [
+            -0.005504500377024851,
+            0.0
+          ]
+        },
+        "unrooted_RF": {
+          "families": 8,
+          "baseline": 0.0636206165158371,
+          "reuse": 0.06408017533936651,
+          "delta": 0.000459558823529411,
+          "CI95_delta": [
+            0.0,
+            0.001378676470588233
+          ]
+        },
+        "quartet_error": {
+          "families": 8,
+          "baseline": 0.03159858663438385,
+          "reuse": 0.03235484308433225,
+          "delta": 0.0007562564499484009,
+          "CI95_delta": [
+            0.0,
+            0.0022687693498452026
+          ]
+        },
+        "objective": {
+          "families": 8,
+          "baseline": -2829.97744364366,
+          "reuse": -2829.8418407023573,
+          "delta": 0.13560294130274997,
+          "CI95_delta": [
+            0.0,
+            0.3474990133740903
+          ]
+        }
+      }
+    },
+    "MSC": {
+      "pairs": 16,
+      "metrics": {
+        "unrooted_RF": {
+          "families": 4,
+          "baseline": 0.29423076923076924,
+          "reuse": 0.29423076923076924,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "quartet_error": {
+          "families": 4,
+          "baseline": 0.14553571428571427,
+          "reuse": 0.14553571428571427,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        },
+        "objective": {
+          "families": 4,
+          "baseline": -1674.672353687587,
+          "reuse": -1674.672353687587,
+          "delta": 0.0,
+          "CI95_delta": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "equal_time_paired_counts": {
+    "paired_returned": 208,
+    "objective_same": 204,
+    "eta_error_same": 190,
+    "RF_same": 207,
+    "selected_cap_same": 204,
+    "objective_up": 4,
+    "selected_cap_up": 4,
+    "eta_error_down": 2,
+    "RF_up": 1
+  },
+  "equal_time_completed_trial_gain_mean": 1259.9326923076924,
+  "maximum_wall_overrun": 0,
+  "wall_elapsed_by_method": {
+    "baseline": {
+      "mean": 0.8759338306778003,
+      "maximum": 1.9888997500529513
+    },
+    "reuse": {
+      "mean": 0.8581545669070553,
+      "maximum": 1.9846946250181645
+    }
+  },
+  "scales": [],
+  "limitations": "Single host,1thread;12 truth-known+4 MSC families, two stochastic timing replicates, correlated eta/site prefixes. Prespecified restart portfolio, not native graceful time-limit/resume. Killed work charged but its in-progress incumbent unavailable. Operational cache counters differ by design; likelihood/parameters/logical evaluations unchanged. Fixed-work large trees do not certify complete1000-leaf inference or1000species/10000gene acceptance."
+}

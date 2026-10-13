@@ -11,6 +11,7 @@
 #include <iomanip>
 #include <iostream>
 #include <random>
+#include <sstream>
 #include <sys/resource.h>
 
 namespace {
@@ -72,9 +73,9 @@ int main(int argc,char** argv) {try {
     if(ns<2||ng<ns||ng>10000||sites>10000||repeats>100||(tree_shape!="balanced"&&tree_shape!="ladder")||(enabled!="on"&&enabled!="off")||(model!="JC"&&model!="GTR+G4")) throw std::runtime_error("Unsupported benchmark design");
     const auto data=generate(ns,ng,sites,tree_shape=="ladder",model,seed);
     if(mode=="generate") {if(argc!=11) throw std::runtime_error("generate requires new directory");export_data(data,argv[10]);std::cout<<"{\"generated\":true}\n";return 0;}
-    if(mode!="branches"&&mode!="coordinate"&&mode!="rates"&&mode!="rate-fit"&&mode!="evaluate") throw std::runtime_error("Unknown fixed-work mode");
+    if(mode!="branches"&&mode!="coordinate"&&mode!="rates"&&mode!="rate-fit"&&mode!="root-profile"&&mode!="evaluate") throw std::runtime_error("Unknown fixed-work mode");
     aioi::TimingSession session(enabled=="on");aioi::TimingScope run(aioi::TimingPhase::run);
-    std::vector<double> samples;double checksum=0,max_edge_error=0;std::size_t patterns=0,fit_total_evaluations=0;std::string fit_diagnostics="null";
+    std::vector<double> samples;double checksum=0,max_edge_error=0;std::size_t patterns=0,fit_total_evaluations=0,root_total_evaluations=0;std::string fit_diagnostics="null",root_states="null";
     // Repeat0 is an explicit warmup; timings/counters include every repetition.
     for(std::size_t repeat=0;repeat<=repeats;++repeat) {
         const auto begun=std::chrono::steady_clock::now();
@@ -91,6 +92,20 @@ int main(int argc,char** argv) {try {
                 if(mode=="coordinate") {tree.nodes[id].length=.051;ll=sequence.evaluate(tree);checksum+=ll;}
             }
             if(max_edge_error>1e-7) throw std::runtime_error("Fixed-edge derivatives fail whole-tree likelihood check");
+        }else if(mode=="root-profile") {
+            aioi::SequenceLikelihood sequence(data.alignment,data.substitution);
+            auto dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,aioi::DtlParameters{.02,.01,.3});
+            const auto baseline=aioi::score_tree(data.gene,sequence,dtl.get(),.3);++root_total_evaluations;
+            const auto roots=aioi::root_candidates(data.gene);const auto count=std::min<std::size_t>(roots.size(),ng<=32?8:4);
+            std::ostringstream states;states<<std::setprecision(17)<<'[';
+            for(std::size_t i=0;i<count;++i) {
+                const auto index=count==1?0:i*(roots.size()-1)/(count-1);std::size_t used=0;
+                const auto profile=aioi::profile_root_eta(roots[index],*dtl,baseline,.3,0,used,ng<=128?32:8);
+                root_total_evaluations+=used;checksum+=profile.score.objective+profile.eta;
+                if(i) states<<',';
+                states<<"{\"root_index\":"<<index<<",\"eta\":"<<profile.eta<<",\"objective\":"<<profile.score.objective<<",\"evaluations\":"<<used<<",\"complete\":"<<(profile.complete?"true":"false")<<'}';
+            }
+            states<<']';root_states=states.str();
         }else if(mode=="rate-fit") {
             aioi::ValidationReport report;report.species_tree=data.species;report.alignment=data.alignment;report.quality=data.quality;
             report.model=aioi::parse_model(model,aioi::Datatype::dna);report.reconciliation="DTLX";
@@ -118,7 +133,7 @@ int main(int argc,char** argv) {try {
     if(!std::isfinite(checksum)) throw std::runtime_error("Nonfinite workload checksum");
     std::cout<<std::setprecision(17)<<"{\"kind\":\"fixed_work_scaling_not_complete_inference\",\"mode\":"<<aioi::json_string(mode)<<",\"species\":"<<ns<<",\"genes\":"<<ng<<",\"sites\":"<<sites<<",\"shape\":"<<aioi::json_string(tree_shape)<<",\"model\":"<<aioi::json_string(model)<<",\"seed\":"<<seed<<",\"patterns\":"<<patterns<<",\"warmups\":1,\"measured_repeats\":"<<repeats<<",\"profile_includes_warmup\":true,\"samples_seconds\":[";
     for(std::size_t i=0;i<samples.size();++i) {if(i) std::cout<<',';std::cout<<samples[i];}
-    std::cout<<"],\"checksum\":"<<checksum<<",\"max_edge_log_error\":"<<max_edge_error<<",\"fit_total_evaluations\":"<<fit_total_evaluations<<",\"fit_diagnostics\":"<<fit_diagnostics<<",\"peak_rss_bytes\":"<<usage.ru_maxrss
+    std::cout<<"],\"checksum\":"<<checksum<<",\"max_edge_log_error\":"<<max_edge_error<<",\"fit_total_evaluations\":"<<fit_total_evaluations<<",\"root_total_evaluations\":"<<root_total_evaluations<<",\"root_profile_states\":"<<root_states<<",\"fit_diagnostics\":"<<fit_diagnostics<<",\"peak_rss_bytes\":"<<usage.ru_maxrss
 #ifndef __APPLE__
         *1024ULL
 #endif

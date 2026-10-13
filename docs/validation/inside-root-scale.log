@@ -1,0 +1,6 @@
+{"species": 8, "method": "baseline", "status": "partial", "seconds": 0.436845334013924, "RSS": 415383552}
+{"species": 8, "method": "reuse", "status": "partial", "seconds": 0.4179357090033591, "RSS": 414400512}
+{"species": 50, "method": "reuse", "status": "partial", "seconds": 0.6012449580011889, "RSS": 418758656}
+{"species": 50, "method": "baseline", "status": "partial", "seconds": 0.6971939170034602, "RSS": 421888000}
+{"species": 1000, "method": "baseline", "status": "timeout", "seconds": 60.018542999983765, "RSS": 551944192}
+{"species": 1000, "method": "reuse", "status": "timeout", "seconds": 60.01900116703473, "RSS": 525729792}

@@ -1,0 +1,28 @@
+{
+  "design": {
+    "reason": "All returned planned32-trial scale runs had root_candidates=0; assess root-only prefix with common branch-off setting, no outcome/truth-based selection.",
+    "species": [
+      8,
+      50,
+      1000
+    ],
+    "genes": 1000,
+    "shape": "balanced",
+    "parameter_mode": "fixed",
+    "eta": 0.3,
+    "rates": [
+      0.02,
+      0.01,
+      0.3
+    ],
+    "search_cap": 32,
+    "watchdog": 60,
+    "root_search": "all",
+    "root_support": "off",
+    "topology_moves": "nni",
+    "branch_optimization": "off",
+    "threads": 1
+  },
+  "helper_sha256": "a6ddbcfac15ad4c05df1fda8beb6496eb4a34fe0bc714af926ddefa1ea097881",
+  "base_protocol_sha256": "a629cedf398f94602fd437dad99b5636c5c594163aee6fecff5963cbff8a4cea"
+}

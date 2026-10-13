@@ -1,0 +1,700 @@
+{"stage": "equal-work", "dataset": "pure-00-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.0877058330224827}
+{"stage": "equal-work", "dataset": "pure-00-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.08251429197844118}
+{"stage": "equal-work", "dataset": "pure-00-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.16389154107309878}
+{"stage": "equal-work", "dataset": "pure-00-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.16519629198592156}
+{"stage": "equal-work", "dataset": "pure-00-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.11777229094877839}
+{"stage": "equal-work", "dataset": "pure-00-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.10698033298831433}
+{"stage": "equal-work", "dataset": "pure-00-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.16081041703000665}
+{"stage": "equal-work", "dataset": "pure-00-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.1656185839092359}
+{"stage": "equal-work", "dataset": "pure-00-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.11873699992429465}
+{"stage": "equal-work", "dataset": "pure-00-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.11132241599261761}
+{"stage": "equal-work", "dataset": "pure-00-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.1754049580777064}
+{"stage": "equal-work", "dataset": "pure-00-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.17826775007415563}
+{"stage": "equal-work", "dataset": "pure-00-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.09922629198990762}
+{"stage": "equal-work", "dataset": "pure-00-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.09331045800354332}
+{"stage": "equal-work", "dataset": "pure-00-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.16003858402837068}
+{"stage": "equal-work", "dataset": "pure-00-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.16788279102183878}
+{"stage": "equal-work", "dataset": "pure-01-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.38968304195441306}
+{"stage": "equal-work", "dataset": "pure-01-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.3604399160249159}
+{"stage": "equal-work", "dataset": "pure-01-eta0-n500", "method": "reuse", "status": "partial", "seconds": 0.6042642500251532}
+{"stage": "equal-work", "dataset": "pure-01-eta0-n500", "method": "baseline", "status": "partial", "seconds": 0.6356472918996587}
+{"stage": "equal-work", "dataset": "pure-01-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.4609029170824215}
+{"stage": "equal-work", "dataset": "pure-01-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.40860633400734514}
+{"stage": "equal-work", "dataset": "pure-01-eta0.15-n500", "method": "reuse", "status": "partial", "seconds": 0.9509166670031846}
+{"stage": "equal-work", "dataset": "pure-01-eta0.15-n500", "method": "baseline", "status": "partial", "seconds": 0.9873582499567419}
+{"stage": "equal-work", "dataset": "pure-01-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.4184323340887204}
+{"stage": "equal-work", "dataset": "pure-01-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.38215795799624175}
+{"stage": "equal-work", "dataset": "pure-01-eta0.3-n500", "method": "reuse", "status": "partial", "seconds": 0.872005374985747}
+{"stage": "equal-work", "dataset": "pure-01-eta0.3-n500", "method": "baseline", "status": "partial", "seconds": 0.9145533750997856}
+{"stage": "equal-work", "dataset": "pure-01-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 0.49386199994478375}
+{"stage": "equal-work", "dataset": "pure-01-eta0.6-n100", "method": "reuse", "status": "partial", "seconds": 0.4518806249834597}
+{"stage": "equal-work", "dataset": "pure-01-eta0.6-n500", "method": "reuse", "status": "partial", "seconds": 0.9071316670160741}
+{"stage": "equal-work", "dataset": "pure-01-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 0.9521629170048982}
+{"stage": "equal-work", "dataset": "pure-02-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.09997995803132653}
+{"stage": "equal-work", "dataset": "pure-02-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.0922860000282526}
+{"stage": "equal-work", "dataset": "pure-02-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.2513913339935243}
+{"stage": "equal-work", "dataset": "pure-02-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.26933879195712507}
+{"stage": "equal-work", "dataset": "pure-02-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.11084737500641495}
+{"stage": "equal-work", "dataset": "pure-02-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.10598729201592505}
+{"stage": "equal-work", "dataset": "pure-02-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.24005845794454217}
+{"stage": "equal-work", "dataset": "pure-02-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.3144127499544993}
+{"stage": "equal-work", "dataset": "pure-02-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.11553554201964289}
+{"stage": "equal-work", "dataset": "pure-02-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.10488620901014656}
+{"stage": "equal-work", "dataset": "pure-02-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.3383388329530135}
+{"stage": "equal-work", "dataset": "pure-02-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.26142183295451105}
+{"stage": "equal-work", "dataset": "pure-02-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.1023417500546202}
+{"stage": "equal-work", "dataset": "pure-02-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.09602499997708946}
+{"stage": "equal-work", "dataset": "pure-02-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.26167749997694045}
+{"stage": "equal-work", "dataset": "pure-02-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.26972166704945266}
+{"stage": "equal-work", "dataset": "pure-03-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.4941646249499172}
+{"stage": "equal-work", "dataset": "pure-03-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.4182795829838142}
+{"stage": "equal-work", "dataset": "pure-03-eta0-n500", "method": "reuse", "status": "partial", "seconds": 0.7382396250031888}
+{"stage": "equal-work", "dataset": "pure-03-eta0-n500", "method": "baseline", "status": "partial", "seconds": 0.7342018329072744}
+{"stage": "equal-work", "dataset": "pure-03-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.5530805840389803}
+{"stage": "equal-work", "dataset": "pure-03-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.4780042920028791}
+{"stage": "equal-work", "dataset": "pure-03-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 1.0307281248969957}
+{"stage": "equal-work", "dataset": "pure-03-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 1.0757345830788836}
+{"stage": "equal-work", "dataset": "pure-03-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.5497857090085745}
+{"stage": "equal-work", "dataset": "pure-03-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.5106954169459641}
+{"stage": "equal-work", "dataset": "pure-03-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.9928494580090046}
+{"stage": "equal-work", "dataset": "pure-03-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 1.0411898749880493}
+{"stage": "equal-work", "dataset": "pure-03-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 0.6851647909497842}
+{"stage": "equal-work", "dataset": "pure-03-eta0.6-n100", "method": "reuse", "status": "partial", "seconds": 0.61415754200425}
+{"stage": "equal-work", "dataset": "pure-03-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 1.0378199159167707}
+{"stage": "equal-work", "dataset": "pure-03-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 1.0891403750283644}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.14329758402891457}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.12725245801266283}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.16037779196631163}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.15887954202480614}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.14757099992129952}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.15860333398450166}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.20060437498614192}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.1943385829217732}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.3-n100", "method": "baseline", "status": "partial", "seconds": 0.15889841702301055}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.3-n100", "method": "reuse", "status": "partial", "seconds": 0.15234354103449732}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.19106249988544732}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.20068604103289545}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.12985462497454137}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.1196202919818461}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.15347783302422613}
+{"stage": "equal-work", "dataset": "dtlx-00-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.15399066603276879}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.6268735839985311}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.6000555420760065}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0-n500", "method": "reuse", "status": "success", "seconds": 1.0256484160199761}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0-n500", "method": "baseline", "status": "success", "seconds": 1.0448474159929901}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.6793537499615923}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.6311105829663575}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.15-n500", "method": "reuse", "status": "partial", "seconds": 1.2751451669028029}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.15-n500", "method": "baseline", "status": "partial", "seconds": 1.1821930829901248}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.7153206249931827}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.6855437919730321}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 1.4558500000275671}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 1.4847315420629457}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.7222606659634039}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.6862453329376876}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.6-n500", "method": "reuse", "status": "partial", "seconds": 1.44975854200311}
+{"stage": "equal-work", "dataset": "dtlx-01-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 1.455337458057329}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.14808445901144296}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.1382754580117762}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.2791386250173673}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.3193563340464607}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.1187585840234533}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.11355579202063382}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.3173396250931546}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.3324344999855384}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.13191954197827727}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.12689724995288998}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.32942716602701694}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.33637987496331334}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.12857866601552814}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.12451845791656524}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.28255825000815094}
+{"stage": "equal-work", "dataset": "dtlx-02-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.27988779195584357}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.8408471250440925}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.8034940840443596}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0-n500", "method": "reuse", "status": "partial", "seconds": 1.5349186250241473}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0-n500", "method": "baseline", "status": "partial", "seconds": 1.6057085419306532}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.15-n100", "method": "baseline", "status": "partial", "seconds": 0.9572457089088857}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.15-n100", "method": "reuse", "status": "partial", "seconds": 0.9237117909360677}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.15-n500", "method": "reuse", "status": "partial", "seconds": 1.295001499936916}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.15-n500", "method": "baseline", "status": "partial", "seconds": 1.331489749951288}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.3-n100", "method": "baseline", "status": "partial", "seconds": 1.2599918330088258}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.3-n100", "method": "reuse", "status": "partial", "seconds": 1.1760614169761539}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.3-n500", "method": "reuse", "status": "partial", "seconds": 2.5304370000958443}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.3-n500", "method": "baseline", "status": "partial", "seconds": 2.5621698340401053}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 1.3940246670972556}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.6-n100", "method": "reuse", "status": "partial", "seconds": 1.309371167095378}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.6-n500", "method": "reuse", "status": "partial", "seconds": 1.5158215840347111}
+{"stage": "equal-work", "dataset": "dtlx-03-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 1.5254732909379527}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.10412908298894763}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.0959887079661712}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.24035645904950798}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.2514313329011202}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.13501799991354346}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.12833533296361566}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.36387037509121}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.3686398749705404}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.14759383408818394}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.13842437497805804}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.3158514170208946}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.3212616660166532}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.16274904098827392}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.15778999996837229}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.402455750037916}
+{"stage": "equal-work", "dataset": "dtlx-04-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.36377554200589657}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.23826266697142273}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.23488150001503527}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.4839996669907123}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.4835628750734031}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.23953358398284763}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.2340354589978233}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.4338330840691924}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.45764387503731996}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.2509069589432329}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.24027837498579174}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.5288073751144111}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.5393135000485927}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.37678849999792874}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.36072712496388704}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.6476925410097465}
+{"stage": "equal-work", "dataset": "dtlx-05-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.66520154196769}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.14853679202497005}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0-n100", "method": "reuse", "status": "success", "seconds": 0.14018699992448092}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0-n500", "method": "reuse", "status": "success", "seconds": 0.31139349995646626}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.3105845000827685}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.15554933296516538}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.15-n100", "method": "reuse", "status": "success", "seconds": 0.14655387494713068}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.15-n500", "method": "reuse", "status": "success", "seconds": 0.3048400420229882}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.30679304199293256}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.1731925419298932}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.3-n100", "method": "reuse", "status": "success", "seconds": 0.15959062497131526}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.3-n500", "method": "reuse", "status": "success", "seconds": 0.34334525000303984}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.35609162505716085}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.14411716698668897}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.6-n100", "method": "reuse", "status": "success", "seconds": 0.13641399994958192}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.6-n500", "method": "reuse", "status": "success", "seconds": 0.30503395898267627}
+{"stage": "equal-work", "dataset": "dtlx-06-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.3004772079875693}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0-n100", "method": "baseline", "status": "partial", "seconds": 1.143347542034462}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0-n100", "method": "reuse", "status": "partial", "seconds": 0.9947090409696102}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0-n500", "method": "reuse", "status": "partial", "seconds": 1.5326053749304265}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0-n500", "method": "baseline", "status": "partial", "seconds": 1.642193958046846}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.15-n100", "method": "baseline", "status": "partial", "seconds": 1.4470750420587137}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.15-n100", "method": "reuse", "status": "partial", "seconds": 1.3608877500519156}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.15-n500", "method": "reuse", "status": "partial", "seconds": 1.9501760829007253}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.15-n500", "method": "baseline", "status": "partial", "seconds": 1.997650249977596}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.3-n100", "method": "baseline", "status": "partial", "seconds": 1.8315590410493314}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.3-n100", "method": "reuse", "status": "partial", "seconds": 1.7265243750298396}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.3-n500", "method": "reuse", "status": "partial", "seconds": 1.8300530419219285}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.3-n500", "method": "baseline", "status": "partial", "seconds": 1.9153097500093281}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 1.4129737500334159}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.6-n100", "method": "reuse", "status": "partial", "seconds": 1.3163291669916362}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.6-n500", "method": "reuse", "status": "partial", "seconds": 2.0247240000171587}
+{"stage": "equal-work", "dataset": "dtlx-07-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 2.101081750006415}
+{"stage": "equal-work", "dataset": "msc-00-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.11262054205872118}
+{"stage": "equal-work", "dataset": "msc-00-etaNone-n100", "method": "reuse", "status": "success", "seconds": 0.1009484160458669}
+{"stage": "equal-work", "dataset": "msc-00-etaNone-n500", "method": "reuse", "status": "success", "seconds": 0.09325333300512284}
+{"stage": "equal-work", "dataset": "msc-00-etaNone-n500", "method": "baseline", "status": "success", "seconds": 0.092688333010301}
+{"stage": "equal-work", "dataset": "msc-01-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.4241365420166403}
+{"stage": "equal-work", "dataset": "msc-01-etaNone-n100", "method": "reuse", "status": "success", "seconds": 0.3841487090103328}
+{"stage": "equal-work", "dataset": "msc-01-etaNone-n500", "method": "reuse", "status": "partial", "seconds": 0.5372730829985812}
+{"stage": "equal-work", "dataset": "msc-01-etaNone-n500", "method": "baseline", "status": "partial", "seconds": 0.5392008749768138}
+{"stage": "equal-work", "dataset": "msc-02-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.10856791597325355}
+{"stage": "equal-work", "dataset": "msc-02-etaNone-n100", "method": "reuse", "status": "success", "seconds": 0.09443862503394485}
+{"stage": "equal-work", "dataset": "msc-02-etaNone-n500", "method": "reuse", "status": "success", "seconds": 0.1774527500383556}
+{"stage": "equal-work", "dataset": "msc-02-etaNone-n500", "method": "baseline", "status": "success", "seconds": 0.1849134999793023}
+{"stage": "equal-work", "dataset": "msc-03-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.6285061249509454}
+{"stage": "equal-work", "dataset": "msc-03-etaNone-n100", "method": "reuse", "status": "success", "seconds": 0.6060803750297055}
+{"stage": "equal-work", "dataset": "msc-03-etaNone-n500", "method": "reuse", "status": "partial", "seconds": 1.2412849999964237}
+{"stage": "equal-work", "dataset": "msc-03-etaNone-n500", "method": "baseline", "status": "partial", "seconds": 1.2898704580729827}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.1897176670609042}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.17413483397103846}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2985802919138223}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.30885112495161593}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.24263720901217312}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.22064454201608896}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.35798545798752457}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.3212600409751758}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.250023000058718}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.22770475002471358}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.3195067079504952}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.3306466250214726}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.20962099998723716}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.19396958395373076}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.31159175001084805}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.32351695909164846}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6346145829884335}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5968748329905793}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.9731499160407111}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.991358625004068}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7125932080671191}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6602717920904979}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9846946250181645}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9835658749798313}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6615811249939725}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.615452375030145}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9833485829876736}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9833355420269072}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7769519579596817}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7121073340531439}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9831433339277282}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9830779999028891}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2757447089534253}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.24816845799796283}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.43918962497264147}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4569781249156222}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.22908158297650516}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.20953987503889948}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.40462883294094354}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4189548749709502}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.21846750006079674}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.20349762495607138}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4486087500117719}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.44468437507748604}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2211115419631824}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.20122908300254494}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4507562500657514}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4696922079892829}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.7634828749578446}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.6985981250181794}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.2007316669914871}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.240534459007904}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.768089291988872}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7107888750033453}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.5171484589809552}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.555198207963258}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.8248486670199782}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7627550839679316}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.4172954170498997}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.4705105829052627}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9382589579327032}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.7992884579580277}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.5043437500717118}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.5521457500290126}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.22670487500727177}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.22431879106443375}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2898241669172421}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.3017508329357952}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2392787910066545}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.23664254194591194}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.32365845900494605}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.3380658329697326}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 262144, "seconds": 0.44574620900675654}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 262144, "seconds": 0.43305845791473985}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.36055287497583777}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.3570072919828817}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.49188141606282443}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5279777080286294}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.29701820807531476}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.29845283401664346}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.9223687920020893}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.8811744579579681}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.600313917035237}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.6866520829498768}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.9546965829795226}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.8863718340871856}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.8784131250577047}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.7535354580031708}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.0775811669882387}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.0256892499746755}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.834907333017327}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.8967177910963073}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.995135165983811}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.954180832952261}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9835119580384344}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9829414580017328}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2622124169720337}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.26504362502601}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.452782665961422}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4635781670222059}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.28088058391585946}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2978050420060754}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4972361659165472}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.521095999982208}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.24996262497734278}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.23841162503231317}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5289593329653144}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5568727080244571}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2618724999483675}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.26294549996964633}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.45749974995851517}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4903829999966547}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.1524371249834076}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.0794982500374317}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9842137919040397}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9841689999448135}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9830052910838276}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9837603329215199}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.8544545830227435}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.831808833987452}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9828099579317495}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9834628750104457}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.984002957935445}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9835537909530103}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.983532250043936}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9828795000212267}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9755962089402601}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9834296250483021}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.21936354204081}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.19536675000563264}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.430672041955404}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4524889159947634}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.25010874995496124}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2361151670338586}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5755257080309093}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5808255829615518}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.28650104196276516}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.2719841250218451}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5263321250677109}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5358881250722334}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.3178004160290584}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.30467141699045897}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5451582920504734}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5749836670001969}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.7025230000726879}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.7146984579740092}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.8173270409461111}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.8318802500143647}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4587733750231564}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5094288330292329}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.7503319999668747}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.7492537499638274}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4879327090457082}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.47706487495452166}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.840574917034246}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.8236338329734281}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6265782079426572}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6030719160335138}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.9303720829775557}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.9338378750253469}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.29436770803295076}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.2618716669967398}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5082600420573726}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5209092079894617}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.2712083749938756}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.27146866696421057}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.4964232910424471}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.5093661659630015}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.3442429159767926}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.33820187498349696}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6874324580421671}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6408552499487996}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2842939159600064}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2961217089323327}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5380201250081882}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.5215307080652565}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9833331670379266}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9834292080486193}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.983439665986225}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9834849159233272}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9832828328944743}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9840204999782145}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.983196708955802}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.982962500071153}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9832983749220148}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9831495840335265}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.983168083941564}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.983934666030109}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9843841668916866}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9838256660150364}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9839062909595668}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 1.9845229160273448}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2230835419613868}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.20139558298978955}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.17544941697269678}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.18077983404509723}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7110915000084788}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.6301216250285506}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9832289579790086}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9830656660487875}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.21587345807347447}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.19903204205911607}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.2964483330724761}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 16384, "seconds": 0.3059631249634549}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.8916751249926165}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n100", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 0.7813450830290094}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n500", "method": "reuse", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9846246250672266}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "cap": 65536, "seconds": 1.9835486250231043}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.17582383390981704}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.19064879196230322}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.325857917079702}
+{"stage": "equal-time", "dataset": "pure-00-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.3070887910434976}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2147508750203997}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.23455641698092222}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.31447666697204113}
+{"stage": "equal-time", "dataset": "pure-00-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.29873512499034405}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.21825825003907084}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2331788750598207}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.34810941689647734}
+{"stage": "equal-time", "dataset": "pure-00-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.3219923749566078}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.1933635410387069}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.21246316691394895}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.31525341607630253}
+{"stage": "equal-time", "dataset": "pure-00-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.30913845798932016}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6037942080292851}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.628941582981497}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.9954479170264676}
+{"stage": "equal-time", "dataset": "pure-01-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.9863105419790372}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6632868750020862}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.7228926660027355}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9833372079301625}
+{"stage": "equal-time", "dataset": "pure-01-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834136250428855}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6321798339486122}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6888546249829233}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9836682500317693}
+{"stage": "equal-time", "dataset": "pure-01-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834658749168739}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6997709169518203}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.7660703749861568}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9838032909901813}
+{"stage": "equal-time", "dataset": "pure-01-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9833555419463664}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.25274129200261086}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.27618329192046076}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4460418749367818}
+{"stage": "equal-time", "dataset": "pure-02-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4767569999676198}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2173981670057401}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.23182495799846947}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4150571250356734}
+{"stage": "equal-time", "dataset": "pure-02-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.40998270898126066}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2033630000660196}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.21998916601296514}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.45487137499731034}
+{"stage": "equal-time", "dataset": "pure-02-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.43554204201791435}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.19483608403243124}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.21131066605448723}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4615336670540273}
+{"stage": "equal-time", "dataset": "pure-02-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4490165830357}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.6920409159502015}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.7432667090324685}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.2288585000205785}
+{"stage": "equal-time", "dataset": "pure-03-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.1869813749799505}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.7233562079491094}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.765284958994016}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.5037658750079572}
+{"stage": "equal-time", "dataset": "pure-03-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.4753265419276431}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.7618641670560464}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.8160202499711886}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.4674804160604253}
+{"stage": "equal-time", "dataset": "pure-03-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.4145679590292275}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.7763730409787968}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9211470839800313}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.5736672090133652}
+{"stage": "equal-time", "dataset": "pure-03-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.511426290962845}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.21976733300834894}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.23711179196834564}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2955121250124648}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2853527079569176}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.23544412502087653}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.24450354103464633}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.3369161250302568}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.3227123749675229}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 262144, "seconds": 0.4345302499132231}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 262144, "seconds": 0.43927904102019966}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.3566154999425635}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.3583981660194695}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4743822090094909}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5590960410190746}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.3064137080218643}
+{"stage": "equal-time", "dataset": "dtlx-00-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2953655420569703}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.869955874979496}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.9064107079757378}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.531656250008382}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.4787714169360697}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.8592101249378175}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.9473543339408934}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.6738022500649095}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.66923179209698}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.9908449159702286}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.0264837079448625}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.8814019999699667}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.838986499933526}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.0061102909967303}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.0008797909831628}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 4096, "seconds": 1.982901458046399}
+{"stage": "equal-time", "dataset": "dtlx-01-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834565420169383}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.24875200004316866}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2627429999411106}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.45740762492641807}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.43907020799815655}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2228438330348581}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.22906404198147357}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4974703330080956}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5095040421001613}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.22713558305986226}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.24631208390928805}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5361417090753093}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5084063339745626}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2519808750366792}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2563889160519466}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.46744083310477436}
+{"stage": "equal-time", "dataset": "dtlx-02-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.49593833298422396}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.063246792065911}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.1203085000161082}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9835569999413565}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9830295420251787}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834605829091743}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834608339006081}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.8479566669557244}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.7375852920813486}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9836110830074176}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9824709999375045}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9835362079320475}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9829630000749603}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9827902909601107}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.98368279193528}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9832801249576733}
+{"stage": "equal-time", "dataset": "dtlx-03-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9661656660027802}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.20825129188597202}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.21511187497526407}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.43322733300738037}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4360497499583289}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.23752970807254314}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2509157919557765}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5794513750588521}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5747931250371039}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.26993933389894664}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.28461041604168713}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5227125830715522}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.505494000040926}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.2867875410011038}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.29655154095962644}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5639877089997754}
+{"stage": "equal-time", "dataset": "dtlx-04-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5394384999526665}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.6860411670058966}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.7119699169415981}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.841168790939264}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.8217778330435976}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.46292374993208796}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4754682920174673}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.7522338329581544}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.7405114169232547}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5044430840061978}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.4993785419501364}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.830255958950147}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.8118892919737846}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6100769579643384}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.640309292008169}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.0074653330957517}
+{"stage": "equal-time", "dataset": "dtlx-05-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.0223672919673845}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.2977558750426397}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.31453812494874}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.6267994999652728}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.555398583994247}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.2800328750163317}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.28421495796646923}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5480755409225821}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.5516062920214608}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.3008542919997126}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.31919166701845825}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5947282079141587}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5910274579655379}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2623273329809308}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.28546520799864084}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5415822500362992}
+{"stage": "equal-time", "dataset": "dtlx-06-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.5277318330481648}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834349589655176}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.983440041076392}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9840862500714138}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9840410830220208}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9834026249591261}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 4096, "seconds": 1.9888997500529513}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9836108749732375}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.15-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9840234579751268}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9841061669867486}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9841102089267224}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9830191250657663}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.3-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9835305000888184}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9835313750663772}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9871302499668673}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.9838157499907538}
+{"stage": "equal-time", "dataset": "dtlx-07-eta0.6-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 1.984683624934405}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.20518629206344485}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.2216722919838503}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.17565099999774247}
+{"stage": "equal-time", "dataset": "msc-00-etaNone-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.17050466604996473}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6141906250268221}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.6651089580263942}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9824160410789773}
+{"stage": "equal-time", "dataset": "msc-01-etaNone-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9836660410510376}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.19842875003814697}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.21328316698782146}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.32636666705366224}
+{"stage": "equal-time", "dataset": "msc-02-etaNone-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 16384, "seconds": 0.3061623339308426}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n100", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.7705223750090227}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 0.8425259579671547}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.9835742500144988}
+{"stage": "equal-time", "dataset": "msc-03-etaNone-n500", "method": "reuse", "rep": 1, "status": "returned", "cap": 65536, "seconds": 1.984208666952327}
+{"stage": "kernel", "case": "evaluate-s8-g16-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.3588725000154227}
+{"stage": "kernel", "case": "evaluate-s8-g16-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.008965207962319255}
+{"stage": "kernel", "case": "root-profile-s8-g16-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.02537420904263854}
+{"stage": "kernel", "case": "root-profile-s8-g16-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.027151624904945493}
+{"stage": "kernel", "case": "rate-fit-s8-g16-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.13947087503038347}
+{"stage": "kernel", "case": "rate-fit-s8-g16-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.1286513339728117}
+{"stage": "kernel", "case": "evaluate-s8-g16-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.0071197079960256815}
+{"stage": "kernel", "case": "evaluate-s8-g16-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.006679625017568469}
+{"stage": "kernel", "case": "root-profile-s8-g16-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.03023720800410956}
+{"stage": "kernel", "case": "root-profile-s8-g16-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.02558820799458772}
+{"stage": "kernel", "case": "rate-fit-s8-g16-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.22001670894678682}
+{"stage": "kernel", "case": "rate-fit-s8-g16-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.20153083291370422}
+{"stage": "kernel", "case": "evaluate-s32-g32-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.018452625023201108}
+{"stage": "kernel", "case": "evaluate-s32-g32-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.017633332987315953}
+{"stage": "kernel", "case": "root-profile-s32-g32-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.4771815419662744}
+{"stage": "kernel", "case": "root-profile-s32-g32-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.4762600000249222}
+{"stage": "kernel", "case": "rate-fit-s32-g32-balanced-JC", "method": "baseline", "status": "success", "seconds": 2.4245734170544893}
+{"stage": "kernel", "case": "rate-fit-s32-g32-balanced-JC", "method": "reuse", "status": "success", "seconds": 2.458844583015889}
+{"stage": "kernel", "case": "evaluate-s32-g32-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.02746358304284513}
+{"stage": "kernel", "case": "evaluate-s32-g32-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.02741620794404298}
+{"stage": "kernel", "case": "root-profile-s32-g32-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.6161818339023739}
+{"stage": "kernel", "case": "root-profile-s32-g32-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.6015299999853596}
+{"stage": "kernel", "case": "rate-fit-s32-g32-ladder-JC", "method": "reuse", "status": "success", "seconds": 2.6778214579680935}
+{"stage": "kernel", "case": "rate-fit-s32-g32-ladder-JC", "method": "baseline", "status": "success", "seconds": 2.6933751669712365}
+{"stage": "kernel", "case": "evaluate-s50-g100-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.04124349995981902}
+{"stage": "kernel", "case": "evaluate-s50-g100-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.04027537489309907}
+{"stage": "kernel", "case": "root-profile-s50-g100-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.7810126660624519}
+{"stage": "kernel", "case": "root-profile-s50-g100-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.8045881249709055}
+{"stage": "kernel", "case": "rate-fit-s50-g100-balanced-JC", "method": "baseline", "status": "success", "seconds": 2.67538029095158}
+{"stage": "kernel", "case": "rate-fit-s50-g100-balanced-JC", "method": "reuse", "status": "success", "seconds": 2.623636542004533}
+{"stage": "kernel", "case": "evaluate-s50-g100-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.10675891605205834}
+{"stage": "kernel", "case": "evaluate-s50-g100-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.10761624993756413}
+{"stage": "kernel", "case": "root-profile-s50-g100-ladder-JC", "method": "baseline", "status": "success", "seconds": 2.514186750049703}
+{"stage": "kernel", "case": "root-profile-s50-g100-ladder-JC", "method": "reuse", "status": "success", "seconds": 2.3937113750725985}
+{"stage": "kernel", "case": "rate-fit-s50-g100-ladder-JC", "method": "reuse", "status": "success", "seconds": 7.935660916031338}
+{"stage": "kernel", "case": "rate-fit-s50-g100-ladder-JC", "method": "baseline", "status": "success", "seconds": 8.078652166994289}
+{"stage": "kernel", "case": "evaluate-s128-g128-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.11820429109502584}
+{"stage": "kernel", "case": "evaluate-s128-g128-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.12049575010314584}
+{"stage": "kernel", "case": "root-profile-s128-g128-balanced-JC", "method": "reuse", "status": "success", "seconds": 2.975018583005294}
+{"stage": "kernel", "case": "root-profile-s128-g128-balanced-JC", "method": "baseline", "status": "success", "seconds": 3.1485603749752045}
+{"stage": "kernel", "case": "evaluate-s128-g128-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.21006762504111975}
+{"stage": "kernel", "case": "evaluate-s128-g128-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.20971820806153119}
+{"stage": "kernel", "case": "root-profile-s128-g128-ladder-JC", "method": "reuse", "status": "success", "seconds": 4.402454082970507}
+{"stage": "kernel", "case": "root-profile-s128-g128-ladder-JC", "method": "baseline", "status": "success", "seconds": 4.457171082962304}
+{"stage": "kernel", "case": "evaluate-s8-g1000-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.02875566598959267}
+{"stage": "kernel", "case": "evaluate-s8-g1000-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.026011499925516546}
+{"stage": "kernel", "case": "root-profile-s8-g1000-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.7812359579838812}
+{"stage": "kernel", "case": "root-profile-s8-g1000-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.7861976251006126}
+{"stage": "kernel", "case": "evaluate-s8-g1000-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.06696058297529817}
+{"stage": "kernel", "case": "evaluate-s8-g1000-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.04725520790088922}
+{"stage": "kernel", "case": "root-profile-s8-g1000-ladder-JC", "method": "reuse", "status": "success", "seconds": 1.25519841699861}
+{"stage": "kernel", "case": "root-profile-s8-g1000-ladder-JC", "method": "baseline", "status": "success", "seconds": 1.35843629098963}
+{"stage": "kernel", "case": "evaluate-s50-g1000-balanced-JC", "method": "baseline", "status": "success", "seconds": 0.09590916696470231}
+{"stage": "kernel", "case": "evaluate-s50-g1000-balanced-JC", "method": "reuse", "status": "success", "seconds": 0.08962045807857066}
+{"stage": "kernel", "case": "root-profile-s50-g1000-balanced-JC", "method": "reuse", "status": "success", "seconds": 1.695289499941282}
+{"stage": "kernel", "case": "root-profile-s50-g1000-balanced-JC", "method": "baseline", "status": "success", "seconds": 1.8337610829621553}
+{"stage": "kernel", "case": "evaluate-s50-g1000-ladder-JC", "method": "baseline", "status": "success", "seconds": 0.7191214159829542}
+{"stage": "kernel", "case": "evaluate-s50-g1000-ladder-JC", "method": "reuse", "status": "success", "seconds": 0.7033884170232341}
+{"stage": "kernel", "case": "root-profile-s50-g1000-ladder-JC", "method": "reuse", "status": "success", "seconds": 6.637465042062104}
+{"stage": "kernel", "case": "root-profile-s50-g1000-ladder-JC", "method": "baseline", "status": "success", "seconds": 6.6554087499389425}
+{"stage": "kernel", "case": "evaluate-s512-g512-balanced-JC", "method": "baseline", "status": "success", "seconds": 4.227767167030834}
+{"stage": "kernel", "case": "evaluate-s512-g512-balanced-JC", "method": "reuse", "status": "success", "seconds": 4.164925083052367}
+{"stage": "kernel", "case": "root-profile-s512-g512-balanced-JC", "method": "reuse", "status": "success", "seconds": 29.175509250024334}
+{"stage": "kernel", "case": "root-profile-s512-g512-balanced-JC", "method": "baseline", "status": "success", "seconds": 28.34493170795031}
+{"stage": "kernel", "case": "evaluate-s512-g512-ladder-JC", "method": "baseline", "status": "success", "seconds": 7.459647790994495}
+{"stage": "kernel", "case": "evaluate-s512-g512-ladder-JC", "method": "reuse", "status": "success", "seconds": 7.324309875024483}
+{"stage": "kernel", "case": "root-profile-s512-g512-ladder-JC", "method": "reuse", "status": "timeout", "seconds": 30.007753459038213}
+{"stage": "kernel", "case": "root-profile-s512-g512-ladder-JC", "method": "baseline", "status": "timeout", "seconds": 30.005800958024338}
+{"stage": "kernel", "case": "evaluate-s1000-g1000-balanced-JC", "method": "baseline", "status": "success", "seconds": 20.212725084042177}
+{"stage": "kernel", "case": "evaluate-s1000-g1000-balanced-JC", "method": "reuse", "status": "success", "seconds": 21.332998624886386}
+{"stage": "kernel", "case": "root-profile-s1000-g1000-balanced-JC", "method": "reuse", "status": "timeout", "seconds": 30.020406375057064}
+{"stage": "kernel", "case": "root-profile-s1000-g1000-balanced-JC", "method": "baseline", "status": "timeout", "seconds": 30.032495375024155}
+{"stage": "kernel", "case": "evaluate-s1000-g1000-ladder-JC", "method": "baseline", "status": "timeout", "seconds": 30.009403834003024}
+{"stage": "kernel", "case": "evaluate-s1000-g1000-ladder-JC", "method": "reuse", "status": "timeout", "seconds": 30.008012333069928}
+{"stage": "kernel", "case": "root-profile-s1000-g1000-ladder-JC", "method": "reuse", "status": "timeout", "seconds": 30.03012208302971}
+{"stage": "kernel", "case": "root-profile-s1000-g1000-ladder-JC", "method": "baseline", "status": "timeout", "seconds": 30.031191416084766}
