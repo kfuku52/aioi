@@ -1,0 +1,57 @@
+#include "aioi/reconciliation.hpp"
+#include "aioi/search.hpp"
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <stdexcept>
+
+namespace {
+void expect(bool pass,const char* message) {if(!pass) throw std::runtime_error(message);}
+void close(double a,double b) {expect(a==b||(std::isfinite(a)&&std::isfinite(b)&&std::abs(a-b)<1e-9),"Reused reconciliation differs from independent dense rebuild");}
+aioi::QualityResult quality(const aioi::Tree& s,double rho) {
+    aioi::QualityResult q;for(const auto& label:s.leaf_labels()) q.species[label].detection=rho;return q;
+}
+}
+int main() {try {
+    const auto s=aioi::parse_newick("((A,B),(C,D));",true);
+    const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"}};
+    auto tree=aioi::parse_newick("(((a,b),c),(d,(e,f)));",false);
+    std::mt19937 rng(2026101307);std::size_t hits=0,clears=0;
+    for(const auto& origin:{"uniform","crown"}) for(double rho:{.01,.7,1.}) {
+        auto parent=std::make_unique<aioi::UndatedDtl>(s,quality(s,rho),mapping,aioi::DtlParameters{.1,.04,.2},origin,true);
+        auto reused=parent->with_parameters({.02,0,.3});parent.reset(); // Context outlives the creating backend.
+        for(unsigned generation=0;generation<9;++generation) {
+            const aioi::DtlParameters p{.02+.01*generation,generation%3?.04:0,.3};
+            reused=reused->with_parameters(p);
+            aioi::UndatedDtl rebuilt(s,quality(s,rho),mapping,p,origin,true,false);
+            close(reused->ascertainment_probability(),rebuilt.ascertainment_probability());
+            for(unsigned i=0;i<240;++i) {
+                const auto before=tree;const auto candidates=i%3?aioi::nni_neighbors(tree):aioi::root_candidates(tree);tree=candidates[rng()%candidates.size()];
+                if(i%11==0) tree=aioi::parse_newick(aioi::canonical_newick(tree),false);
+                const double eta=i%5==0?0:i%5==1?1:static_cast<double>(i)/240;
+                close(reused->evaluate(tree,eta).log_likelihood,rebuilt.evaluate(tree,eta).log_likelihood);
+                close(reused->evaluate(before,eta).log_likelihood,rebuilt.evaluate(before,eta).log_likelihood);
+                for(auto& node:tree.nodes) node.length=.123; // Lengths do not enter DTLX.
+                close(reused->evaluate(tree,eta).log_likelihood,rebuilt.evaluate(tree,eta).log_likelihood);
+                const auto stats=reused->cache_statistics();expect(stats.entries<=4096&&stats.bytes<=64*1024*1024,"Reconciliation cache bound exceeded");
+            }
+            const auto stats=reused->cache_statistics();hits+=stats.raw_join_hits;clears+=stats.clears;
+        }
+    }
+    expect(hits>0,"Raw virtual joins were never reused");expect(clears>0,"Cache eviction was not exercised");
+    const auto single=aioi::parse_newick("A;",true);
+    aioi::UndatedDtl cached_factorial(single,quality(single,.7),{{"a","A"}},{.2,0,.3},"crown",false);
+    aioi::UndatedDtl full_factorial(single,quality(single,.7),{{"a","A"}},{.2,0,.3},"crown",false,false);
+    auto u=cached_factorial.leaf("a"),w=full_factorial.leaf("a");
+    for(unsigned copies=2;copies<=20;++copies) {
+        u=cached_factorial.join(u,cached_factorial.leaf("a"));w=full_factorial.join(w,full_factorial.leaf("a"));
+        close(cached_factorial.log_probability(u),full_factorial.log_probability(w));
+    }
+    // Independent configurations must not share numeric leaf/F/raw states.
+    aioi::UndatedDtl first(s,quality(s,1),mapping,{.1,.1,.2});auto other=first.with_parameters({.2,.1,.3});
+    aioi::UndatedDtl different(s,quality(s,.2),{{"a","D"},{"b","B"},{"c","A"},{"d","C"},{"e","A"},{"f","B"}},{.2,.1,.3},"crown",false);
+    aioi::UndatedDtl dense(s,quality(s,.2),{{"a","D"},{"b","B"},{"c","A"},{"d","C"},{"e","A"},{"f","B"}},{.2,.1,.3},"crown",false,false);
+    close(different.evaluate(tree,.4).log_likelihood,dense.evaluate(tree,.4).log_likelihood);
+    expect(std::abs(other->evaluate(tree,.4).log_likelihood-different.evaluate(tree,.4).log_likelihood)>1e-3,"Configuration separation fixture is uninformative");
+    std::cout<<"Reconciliation reuse checked across rates, eta, roots, topology, rollback, copies, detection, origin, parent destruction and eviction; raw hits="<<hits<<", clears="<<clears<<"\n";
+}catch(const std::exception& error) {std::cerr<<error.what()<<"\n";return 1;}}

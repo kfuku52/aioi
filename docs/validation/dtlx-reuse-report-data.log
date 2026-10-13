@@ -1,0 +1,21 @@
+{
+  "status": "derived",
+  "precision": {
+    "pairs": 264,
+    "identical_tree": 264,
+    "identical_model": 264,
+    "identical_scores": 264,
+    "identical_evaluations": 264,
+    "maximum_eta_difference": 0,
+    "maximum_objective_difference": 0.0
+  },
+  "timing": {
+    "family_geometric_mean_wall_ratio": 0.9587160695660758,
+    "CI95_family_geometric_wall_ratio": [
+      0.9409107995224031,
+      0.9772751376738082
+    ],
+    "median_paired_cpu_ratio": 0.958260743321719,
+    "cpu_resolution_seconds": 0.01
+  }
+}

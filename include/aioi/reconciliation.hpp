@@ -1,5 +1,6 @@
 #pragma once
 #include "aioi/input.hpp"
+#include <cstdint>
 #include <memory>
 
 namespace aioi {
@@ -10,6 +11,9 @@ struct Inside {
     double log_scale = 0;
 };
 struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_iterations=0;double contraction_bound=1;};
+struct ReconciliationCacheStatistics {
+    std::size_t subtree_hits=0,raw_join_hits=0,joins=0,clears=0,entries=0,bytes=0;
+};
 struct ReconciliationScore {
     double log_unconditional = 0;
     double log_ascertainment_correction = 0;
@@ -33,8 +37,13 @@ public:
     double extinction_residual() const;
     double finite_process_bound() const;
     LinearSolverStatistics linear_solver_statistics() const;
+    ReconciliationCacheStatistics cache_statistics() const;
+    // Shares only immutable species/mapping/observation/origin configuration.
+    // Rate-dependent extinction, solvers and inside caches are always rebuilt.
+    std::unique_ptr<UndatedDtl> with_parameters(DtlParameters) const;
 private:
     struct Impl;
+    explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;
 };
 }

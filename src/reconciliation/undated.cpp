@@ -53,13 +53,54 @@ Inside add_terms(const std::vector<std::pair<double,Inside>>& terms) {
 }
 }
 struct UndatedDtl::Impl {
-    Tree species;std::map<std::string,std::string> mapping;std::map<std::string,std::size_t> leaf_index;
-    std::vector<double> ps,pd,pt,pl,rho,e,e_ext,q;std::vector<std::vector<std::size_t>> recipients;
+    struct Context {
+        Tree species;std::map<std::string,std::string> mapping;
+        std::map<std::string,std::size_t> leaf_index;
+        std::vector<double> rho,q,log_factorial;std::vector<std::vector<std::size_t>> recipients;
+        std::vector<NodeId> order;
+        Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin):
+            species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s.nodes.size()),order(postorder(s)) {
+            if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
+            log_factorial.resize(m.size()+1);
+            for(std::size_t i=0;i<log_factorial.size();++i) log_factorial[i]=std::lgamma(static_cast<double>(i)+1);
+            // DFS intervals replace repeated walks up parent chains. This
+            // configuration is fixed throughout all per-family rate trials.
+            std::vector<std::size_t> begin(s.nodes.size()),end(s.nodes.size());std::size_t tick=0;
+            std::function<void(NodeId)> visit=[&](NodeId id) {begin[id]=tick++;for(auto c:s.nodes[id].children) visit(c);end[id]=tick;};visit(s.root);
+            auto ancestor=[&](std::size_t a,std::size_t b) {return begin[a]<=begin[b]&&begin[b]<end[a];};
+            for(std::size_t i=0;i<s.nodes.size();++i) {
+                if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
+                for(std::size_t j=0;j<s.nodes.size();++j) if(i!=j&&!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
+            }
+        }
+    };
+    std::shared_ptr<const Context> context;
+    const Tree& species;const std::map<std::string,std::string>& mapping;
+    const std::map<std::string,std::size_t>& leaf_index;
+    const std::vector<double>& rho;const std::vector<double>& q;
+    const std::vector<std::vector<std::size_t>>& recipients;
+    std::vector<double> ps,pd,pt,pl,e,e_ext;
     mutable std::unique_ptr<Lu> solver;std::vector<double> dense_system,certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
     std::size_t n;bool optimized,triangular;
-    std::vector<NodeId> order;
+    const std::vector<NodeId>& order;
     std::vector<double> diagonal,left,right;
-    mutable std::map<std::string,Inside> cache;
+    // Unique tokens distinguish channel-applied F from raw B, even if the
+    // associated values or observed clades happen to be equal. No X is applied
+    // by a raw-cache lookup. Tokens never restart after eviction.
+    struct CachedInside {Inside inside;std::uint64_t token=0;};
+    mutable std::map<std::string,CachedInside> cache;
+    mutable std::map<std::pair<std::uint64_t,std::uint64_t>,CachedInside> raw_cache;
+    mutable std::uint64_t next_token=1;
+    mutable ReconciliationCacheStatistics cache_stats;
+    void reserve_cache(std::size_t bytes) const {
+        constexpr std::size_t byte_limit=64*1024*1024,entry_limit=4096;
+        if(cache.size()+raw_cache.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit) {
+            cache.clear();raw_cache.clear();cache_stats.bytes=0;++cache_stats.clears;
+        }
+    }
+    static std::size_t inside_bytes(const Inside& value) {
+        return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
+    }
     mutable LinearSolverStatistics statistics;
     std::vector<double> recipient_means(const std::vector<double>& values) const {
         std::vector<double> means(n,0);
@@ -119,14 +160,11 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
-    Impl(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,DtlParameters p,const std::string& origin,bool condition,bool optimize):species(s),mapping(m),ascertainment(condition),n(s.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(postorder(s)) {
+    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order) {
+        const auto& s=species;
         for(double x:{p.duplication,p.transfer,p.loss}) if(!(x>=0&&std::isfinite(x))) invalid("Undated DTL propensities must be finite and nonnegative");
-        ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);rho.assign(n,0);recipients.resize(n);q.assign(n,origin=="uniform"?1.0/static_cast<double>(n):0);
-        if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
-        auto ancestor=[&](std::size_t a,std::size_t b) {while(s.nodes[b].parent) {b=*s.nodes[b].parent;if(a==b) return true;}return false;};
+        ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);
         for(std::size_t i=0;i<n;++i) {
-            if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
-            for(std::size_t j=0;j<n;++j) if(i!=j&&!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
             const double transfer=recipients[i].empty()?0:p.transfer;
             const double denominator=1+p.duplication+transfer+p.loss;
             ps[i]=1/denominator;pd[i]=p.duplication/denominator;pt[i]=transfer/denominator;pl[i]=p.loss/denominator;
@@ -204,8 +242,13 @@ struct UndatedDtl::Impl {
         if(ascertainment&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
     }
 };
-UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize):impl_(std::make_unique<Impl>(s,q,m,p,origin,condition,optimize)) {}
+UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize)) {}
+UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
+std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
+    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized)));
+}
+ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size();return s;}
 const std::vector<double>& UndatedDtl::extinction() const {return impl_->e;}
 const std::vector<double>& UndatedDtl::biological_extinction() const {return impl_->e_ext;}
 double UndatedDtl::ascertainment_probability() const {return impl_->z;}
@@ -222,7 +265,15 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
     for(std::size_t i=0;i<u.counts.size();++i) {
         result.counts[i]=u.counts[i]+v.counts[i];
-        label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
+        if(p.optimized) {
+            // For disjoint species counts this coefficient is exactly log(1).
+            // Store libm's same values, rather than an approximate log-factorial
+            // recurrence. Public join() may exceed the observed mapping count.
+            if(u.counts[i]&&v.counts[i]) {
+                auto lg=[&](unsigned count) {return count<p.context->log_factorial.size()?p.context->log_factorial[count]:std::lgamma(count+1.0);};
+                label_scale+=lg(u.counts[i])+lg(v.counts[i])-lg(result.counts[i]);
+            }
+        } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
     }
     result.log_scale=u.log_scale+v.log_scale+label_scale;
     std::vector<double> source(p.n,0);const auto um=p.recipient_means(u.values),vm=p.recipient_means(v.values);
@@ -241,32 +292,48 @@ double UndatedDtl::log_probability(const Inside& inside) const {
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
-    ReconciliationScore score;std::vector<Inside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
+    ReconciliationScore score;std::vector<Impl::CachedInside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
     const auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
-    if(impl_->cache.size()>4096) impl_->cache.clear();
-    auto b=[&](const Inside& u,const Inside& v) {++score.bilinear_operations;return join(u,v);};
+    auto b=[&](const Impl::CachedInside& u,const Impl::CachedInside& v) {
+        // Ordered operands preserve the original floating-point evaluation
+        // order. Sharing symmetric but reversed calls could perturb optimizers.
+        const auto key=std::make_pair(u.token,v.token);
+        if(impl_->optimized&&eta>0) {const auto found=impl_->raw_cache.find(key);if(found!=impl_->raw_cache.end()) {++impl_->cache_stats.raw_join_hits;return found->second;}}
+        ++score.bilinear_operations;++impl_->cache_stats.joins;
+        Impl::CachedInside value{join(u.inside,v.inside),impl_->next_token++};
+        // At eta=0 there are no virtual joins: the F cache already stores the
+        // one raw join per clade. Avoid a redundant map allocation/lookup.
+        if(impl_->optimized&&eta>0) {
+            const auto bytes=Impl::inside_bytes(value.inside)+sizeof(key);impl_->reserve_cache(bytes);
+            if(bytes<=64*1024*1024) {impl_->raw_cache.emplace(key,value);impl_->cache_stats.bytes+=bytes;}
+        }
+        return value;
+    };
     for(auto id:postorder(tree)) {
         const auto& node=tree.nodes[id];
         if(node.leaf()) keys[id]=json_string(impl_->mapping.at(node.label));
         else {auto a=keys[node.children[0]],other=keys[node.children[1]];if(a>other) std::swap(a,other);keys[id]="("+a+","+other+")";}
-        const auto cache_key=eta_key+keys[id];
-        if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;continue;}}
-        if(node.leaf()) {f[id]=leaf(node.label);if(impl_->optimized) impl_->cache[cache_key]=f[id];continue;}
+        // Leaves do not depend on eta; their cached tokens can also serve raw
+        // joins across successive eta profiles within this rate generation.
+        const auto cache_key=(node.leaf()?std::string{}:eta_key)+keys[id];
+        auto store=[&]() {if(impl_->optimized) {const auto bytes=Impl::inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes);if(bytes<=64*1024*1024) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
+        if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;++impl_->cache_stats.subtree_hits;continue;}}
+        if(node.leaf()) {f[id]={leaf(node.label),impl_->next_token++};store();continue;}
         if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
         const auto l=node.children[0],r=node.children[1];
         const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
         std::vector<std::pair<double,Inside>> terms;
-        terms.emplace_back(internal?1-eta:1,b(f[l],f[r]));
+        terms.emplace_back(internal?1-eta:1,b(f[l],f[r]).inside);
         if(eta>0) for(unsigned side=0;side<2;++side) {
             const auto child=node.children[side],c=node.children[1-side];
             if(tree.nodes[child].leaf()) continue;
             const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
-            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
-            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]).inside);
+            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]).inside);
         }
-        f[id]=add_terms(terms);if(impl_->optimized) impl_->cache[cache_key]=f[id];
+        f[id]={add_terms(terms),impl_->next_token++};store();
     }
-    score.log_unconditional=log_probability(f[tree.root]);
+    score.log_unconditional=log_probability(f[tree.root].inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     return score;

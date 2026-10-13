@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dtlx_reuse_study.py", line 131, in <module>
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['setup','run']);p.add_argument('--directory',type=Path,required=True);o=p.parse_args();globals()[o.phase](o.directory.resolve())
+                                                                                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dtlx_reuse_study.py", line 88, in setup
+    trial=folder/f'attempt-{attempt}';trial.mkdir();command=[sys.executable,str(ROOT/'benchmarks/generax/mlmsc_compat.py'),str(external/'MLMSC.py'),'-i',str(sp),'-s',str(drawseed+attempt),'-c',str(rate),'-d',str(dtl),'-t',str(dtl),'-l',str(dtl),'-u','1','-r','0','-h','1'];dump(trial/'command.json',command);r=subprocess.run(command,cwd=trial,env=ENV,capture_output=True,text=True,timeout=60);(trial/'stdout.log').write_text(r.stdout);(trial/'stderr.log').write_text(r.stderr);assert r.returncode==0,r.stderr
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ^^^^^^^^^^^^^^^
+AssertionError: Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/mlmsc_compat.py", line 7, in <module>
+    from skbio import TreeNode
+ModuleNotFoundError: No module named 'skbio'

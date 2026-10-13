@@ -26,6 +26,7 @@ ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::s
     }
 }
 std::unique_ptr<UndatedDtl> ParameterEstimator::make_dtl(DtlParameters p) const {
+    if(dtl_) return dtl_->with_parameters(p);
     return std::make_unique<UndatedDtl>(report_.species_tree,report_.quality,mapping_,p,origin_,ascertainment_);
 }
 bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
@@ -174,7 +175,7 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
         for(double x:points) {
             if(pc) out<<",";pc=true;auto candidate=rates_;double eta=model_.eta;if(axis==3) eta=x;else rate(candidate,axis)=x;
             out<<"{\"value\":"<<x<<",\"log_reconciliation\":";
-            ++profiles_;try {auto d=make_dtl(candidate);const double ll=d->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
+            ++profiles_;try {std::unique_ptr<UndatedDtl> changed;const UndatedDtl* backend=dtl_.get();if(candidate.duplication!=rates_.duplication||candidate.transfer!=rates_.transfer||candidate.loss!=rates_.loss) {changed=make_dtl(candidate);backend=changed.get();}const double ll=backend->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
         }
         out<<"]}";
     }

@@ -1,0 +1,38 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final-sanitize
+Test project /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final-sanitize
+      Start  1: coalescent_correctness
+      Start  2: locus_coalescent_correctness
+      Start  3: msc_search_contract
+      Start  4: locus_msc_contract
+ 1/16 Test  #1: coalescent_correctness .............   Passed    0.54 sec
+      Start  5: msc_unknown_contract
+ 2/16 Test  #2: locus_coalescent_correctness .......   Passed    0.58 sec
+      Start  6: reconciliation_reuse_correctness
+ 3/16 Test  #3: msc_search_contract ................   Passed    1.28 sec
+      Start  7: msc_eta_contract
+ 4/16 Test  #5: msc_unknown_contract ...............   Passed    1.08 sec
+      Start  8: local_msc_correctness
+ 5/16 Test  #8: local_msc_correctness ..............   Passed    0.38 sec
+      Start  9: local_msc_contract
+ 6/16 Test  #7: msc_eta_contract ...................   Passed    1.21 sec
+      Start 10: model_correctness
+ 7/16 Test  #9: local_msc_contract .................   Passed    1.12 sec
+      Start 11: input_contract
+ 8/16 Test #11: input_contract .....................   Passed    0.33 sec
+      Start 12: validate_dna
+ 9/16 Test #12: validate_dna .......................   Passed    0.07 sec
+      Start 13: validate_aa
+10/16 Test #13: validate_aa ........................   Passed    0.03 sec
+      Start 14: validate_codon
+11/16 Test #14: validate_codon .....................   Passed    0.04 sec
+      Start 15: cli_contract
+12/16 Test #15: cli_contract .......................   Passed    0.47 sec
+      Start 16: analysis_contract
+13/16 Test #16: analysis_contract ..................   Passed    5.47 sec
+14/16 Test  #4: locus_msc_contract .................   Passed    9.91 sec
+15/16 Test  #6: reconciliation_reuse_correctness ...   Passed   40.05 sec
+16/16 Test #10: model_correctness ..................   Passed   98.28 sec
+
+100% tests passed, 0 tests failed out of 16
+
+Total Test time (real) = 100.77 sec

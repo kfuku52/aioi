@@ -374,3 +374,16 @@ The frozen analysis helper encountered DTL's undefined eta=null. A reporting-onl
 copy in `docs/validation/dtlx_improved_analysis_fixed.py` handles it explicitly;
 the frozen inference and original source snapshot were not changed. The budget
 supplement preserves all exit0/6 trees and plots a common input denominator.
+
+### DTLX computation reuse (2026-10-13)
+
+See `docs/dtlx_computation_reuse.md`. The archived d70679f executable in
+`build-msc-eta-v2` is compared with `build-dtlx-reuse-final`, both MSC options off.
+Use `dtlx_reuse_final_study.py setup/run` and `dtlx_reuse_final_results.py analyze/verify`
+with a fresh directory, preserving measured binaries and results. The setup
+freezes source/binary/library/protocol before independent seed2026110101.
+Use absolute development PYTHONPATH entries: the external MLMSC-II generator
+runs from its own attempt directory. Both inference methods receive200000
+counted evaluations including final/diagnostic work,60s,1thread; all partials
+remain in family paired analyses. The fixed-work kernel benchmark is separate
+from inference accuracy and is built only with AIOI_BUILD_BENCHMARKS.

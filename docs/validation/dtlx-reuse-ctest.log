@@ -1,0 +1,77 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse
+Test project /opt/benchmark/user/repos/aioi/build-dtlx-reuse
+      Start  1: coalescent_correctness
+      Start  2: locus_coalescent_correctness
+      Start  3: msc_search_contract
+      Start  4: locus_msc_contract
+ 1/24 Test  #1: coalescent_correctness .............   Passed    0.35 sec
+      Start  5: msc_unknown_contract
+ 2/24 Test  #2: locus_coalescent_correctness .......   Passed    0.35 sec
+      Start  6: reconciliation_reuse_correctness
+ 3/24 Test  #5: msc_unknown_contract ...............   Passed    0.23 sec
+      Start  7: msc_eta_contract
+ 4/24 Test  #3: msc_search_contract ................   Passed    0.57 sec
+      Start  8: local_msc_correctness
+ 5/24 Test  #4: locus_msc_contract .................   Passed    0.71 sec
+      Start  9: local_msc_contract
+ 6/24 Test  #8: local_msc_correctness ..............   Passed    0.25 sec
+      Start 10: model_correctness
+ 7/24 Test  #7: msc_eta_contract ...................   Passed    0.29 sec
+      Start 11: input_contract
+ 8/24 Test  #9: local_msc_contract .................   Passed    0.17 sec
+      Start 12: validate_dna
+ 9/24 Test #12: validate_dna .......................   Passed    0.00 sec
+      Start 13: validate_aa
+10/24 Test #13: validate_aa ........................   Passed    0.00 sec
+      Start 14: validate_codon
+11/24 Test #14: validate_codon .....................   Passed    0.00 sec
+      Start 15: cli_contract
+12/24 Test #15: cli_contract .......................   Passed    0.04 sec
+      Start 16: analysis_contract
+13/24 Test #11: input_contract .....................   Passed    0.22 sec
+      Start 17: x1_exact_reference
+14/24 Test #16: analysis_contract ..................   Passed    0.21 sec
+      Start 18: local_msc_independent_reference
+15/24 Test  #6: reconciliation_reuse_correctness ...   Passed    0.90 sec
+      Start 19: msc_eta_independent_reference
+16/24 Test #18: local_msc_independent_reference ....***Failed    0.13 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/local_msc_verify.py", line 5, in <module>
+    from scipy.integrate import quad
+ModuleNotFoundError: No module named 'scipy'
+
+      Start 20: coalescent_dense_reference
+17/24 Test #19: msc_eta_independent_reference ......***Failed    0.06 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/msc_eta_verify.py", line 6, in <module>
+    from local_msc_verify import check_regions
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/local_msc_verify.py", line 5, in <module>
+    from scipy.integrate import quad
+ModuleNotFoundError: No module named 'scipy'
+
+      Start 21: DLMSC_lattice_reference
+18/24 Test #20: coalescent_dense_reference .........***Failed    0.06 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/coalescent_verify.py", line 11, in <module>
+    from scipy.linalg import expm
+ModuleNotFoundError: No module named 'scipy'
+
+      Start 22: DLMSC_continuous_reference
+19/24 Test #21: DLMSC_lattice_reference ............   Passed    0.12 sec
+      Start 23: DTLMSC_lattice_reference
+20/24 Test #22: DLMSC_continuous_reference .........   Passed    0.13 sec
+      Start 24: DTLMSC_continuous_reference
+21/24 Test #23: DTLMSC_lattice_reference ...........   Passed    0.16 sec
+22/24 Test #24: DTLMSC_continuous_reference ........   Passed    0.15 sec
+23/24 Test #17: x1_exact_reference .................   Passed    2.22 sec
+24/24 Test #10: model_correctness ..................   Passed    2.52 sec
+
+88% tests passed, 3 tests failed out of 24
+
+Total Test time (real) =   3.37 sec
+
+The following tests FAILED:
+	 18 - local_msc_independent_reference (Failed)
+	 19 - msc_eta_independent_reference (Failed)
+	 20 - coalescent_dense_reference (Failed)
+Errors while running CTest

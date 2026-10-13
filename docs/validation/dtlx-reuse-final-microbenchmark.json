@@ -1,0 +1,50 @@
+{
+  "cases": [
+    {
+      "species": 8,
+      "genes": 16,
+      "before_median": 0.0018527085,
+      "reuse_median": 0.0016475,
+      "time_ratio": 0.8892386470942407,
+      "join_ratio": 0.9233449477351916,
+      "checksum_error": 0.0
+    },
+    {
+      "species": 32,
+      "genes": 32,
+      "before_median": 0.0320610415,
+      "reuse_median": 0.0225375625,
+      "time_ratio": 0.7029579029739256,
+      "join_ratio": 0.9596774193548387,
+      "checksum_error": 0.0
+    },
+    {
+      "species": 50,
+      "genes": 100,
+      "before_median": 0.074543042,
+      "reuse_median": 0.0624295625,
+      "time_ratio": 0.8374968451113116,
+      "join_ratio": 0.9011976047904192,
+      "checksum_error": 0.0
+    },
+    {
+      "species": 128,
+      "genes": 128,
+      "before_median": 0.9948243335,
+      "reuse_median": 0.855536583,
+      "time_ratio": 0.8599875919701757,
+      "join_ratio": 0.9599794766546947,
+      "checksum_error": 0.0
+    }
+  ],
+  "peak_rss": {
+    "before": 28229632,
+    "reuse": 32456704
+  },
+  "method_order": [
+    "before,reuse",
+    "reuse,before"
+  ],
+  "samples_per_method_case": 10,
+  "limits": "fixed-work reconciliation only, not inference or1000-leaf support"
+}

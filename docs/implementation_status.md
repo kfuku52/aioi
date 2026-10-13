@@ -1,5 +1,72 @@
 # Implementation status
 
+## DTLX computation reuse and speed (2026-10-13)
+
+MSC regularization is on hold; local-MSC selection/guidance and eta penalties
+are off in this comparison. M3's DTL/X1 probability kernel, copy factorial
+convention, observation/ascertainment model, objective and M4's optimizer,
+shortlists and trial accounting stay unchanged. M6 adds immutable shared species/
+mapping/detection/origin/recipient/postorder configuration across rate backends,
+DFS ancestry intervals, eta-independent leaf reuse and a separate dependency-
+token cache for raw B versus channel-applied F. Operand order is retained.
+Rate-dependent extinction/certificates/solvers/inside states are not shared.
+F/raw caches are limited to4096 entries and64MiB accounted storage, with unique
+tokens across eviction; this is not a total-RSS or --memory-limit guarantee.
+
+The first prototype was correct but gave no clear inference speed advantage:
+264 matched pairs had exactly equal trees/models/scores, paired wall median
+.989758 and family geometric ratio.989050,95%CI[.976200,1.002010]; one pair used
+one fewer evaluation. Its frozen source/binary/input/results and verification
+are retained. Then redundant raw-cache work at eta0 was removed; exact libm
+log-factorials are reused in the fixed context, and species-disjoint count
+coefficients are exactly zero. Counts exceeding the observed mapping retain
+original lgamma evaluation. This refinement changed neither model nor search.
+
+Final Release/reference CTest **24/24**, ASan/UBSan native **16/16** pass.
+The new test exercises38880 cache/dense score comparisons across54 rate
+contexts, eta endpoints, roots/topologies/lengths/rollback, multi-copy detection,
+origin, parent destruction and eviction, plus19 repeated one-species joins up
+to20 copies beyond the lookup table. It observes104405 raw hits and54 clears.
+Existing10k move tests and mathematical X1/DTL enumeration checks remain.
+A separate reference-off native build compiles without finding Python and runs
+80-evaluation auto-DTLX with cleared environment/unavailable PATH, returning
+expected exit6. Native links remain BEAGLE/C++/system, with no Python/Rust/nwkit.
+No new install/container or full T-B01..08 distribution audit is claimed.
+
+The final engine/protocol/analysis/binaries/libraries are frozen before new
+seed2026110101. **30 independent families,264 inputs,528 runs**, with archived
+**d70679f** baseline versus `build-dtlx-reuse-final`, use identical total200000
+counted evaluations including final dense verification and parameter diagnostics,
+60s/1thread,SPR5/K24/all roots/100 rounds per started search. All cache-hit trials
+are still charged. Serial method order rotates. **448 success/80 partial**, with
+224/40 per method, no failures/timeouts/missing pairs; all partials remain in the
+primary analysis. Max counted199999, max wall20.092s. A prior generation stopped
+on a relative development-dependency path error; its archive is retained and the
+same protocol/seed was regenerated before inference, using absolute paths.
+
+**All264 pairs have exactly identical returned tree text, model, scores and
+counted evaluations.** Known-X1 eta family MAE **.245258527 -> .245258527**,
+RMSE.350875214 unchanged; all-family unrooted RF **.133409348 -> .133409348**.
+MSC/joint has no defined native eta truth and is not assigned an artificial zero.
+**Inference wall paired median ratio.964588** (~3.5% shorter), family geometric
+ratio.958716 with95%CI[.940911,.977275] (~4.1%,CI2.3..5.9% shorter), CPU paired
+median ratio.958261. Total wall650.573 ->618.761s. Peak RSS median6.20 ->6.79MB;
+max23.95 ->24.76MB. This is a modest measured speed gain with preserved accuracy,
+not improved eta identifiability or a claim that further ML search improves RF.
+
+Fixed-work reconciliation-only8/32/50/128-species benchmarks use10 samples per
+method/case with reversed order: time ratios.889/.703/.837/.860, exact checksum
+match, peak RSS28.23 ->32.46MB. These are not128/1000-leaf complete inference.
+Final independent validation passes **528** archived dense raw-score replays
+(max3.64e-12),528 SciPy sequence checks(8.19e-12),1056 DendroPy RF checks,
+schema/traces/budgets/MSC-off and all frozen hashes. Original21-file bundle,
+22 ZIP entries, earlier studies and both optimization iterations are preserved.
+No publication, remote creation or push. Dense finite-process certification,
+whole-root scans, tree copies and sequence costs remain;1000-leaf inference,
+calibrated eta/T/root uncertainty, dated/AA/codon/FreeRate/resume/traceback remain
+unmet. See [implementation/results/reproduction](dtlx_computation_reuse.md),
+`validation/dtlx-reuse-*.log` and final/prototype JSON records.
+
 ## Local MSC assistance for eta estimation (2026-10-13)
 
 The requested next stage is implemented and compared under equal per-input

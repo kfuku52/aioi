@@ -1,0 +1,24 @@
+[  7%] Built target aioi_beagle
+[ 10%] Built target aioi_beagle_cpu
+[ 33%] Built target aioi_core
+[ 36%] Built target aioi_local_msc_diagnostic
+[ 38%] Building CXX object CMakeFiles/aioi_dtlx_reuse_benchmark.dir/benchmarks/dtlx_reuse.cpp.o
+[ 43%] Built target aioi_benchmark
+[ 45%] Built target aioi
+[ 49%] Built target aioi_dtlx_profile
+[ 56%] Built target aioi_msc_reference
+[ 56%] Built target aioi_msc_model
+[ 59%] Built target aioi_coalescent_model
+[ 63%] Built target aioi_local_msc_tests
+[ 66%] Built target aioi_reconciliation_reuse_tests
+[ 70%] Built target aioi_input_tests
+[ 73%] Built target aioi_model_tests
+[ 77%] Built target aioi_msc_search
+[ 80%] Built target aioi_coalescent_reference
+[ 84%] Built target aioi_msc_unknown_search
+[ 87%] Built target aioi_locus_coalescent_model
+[ 91%] Built target aioi_coalescent_tests
+[ 98%] Built target aioi_locus_msc
+[ 98%] Built target aioi_locus_coalescent_tests
+[100%] Linking CXX executable aioi_dtlx_reuse_benchmark
+[100%] Built target aioi_dtlx_reuse_benchmark

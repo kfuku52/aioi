@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "runs": 528,
+  "statuses": {
+    "success": 448,
+    "partial": 80
+  },
+  "dense_archived_raw_DTLX_replays": 528,
+  "maximum_dense_score_error": 3.637978807091713e-12,
+  "independent_SciPy_sequence_checks": 528,
+  "maximum_sequence_error": 8.185452315956354e-12,
+  "independent_DendroPy_RF_checks": 1056,
+  "independent_local_sequence_checks": 0,
+  "maximum_local_sequence_error": 0.0,
+  "no_MSC_or_eta_penalty_and_eta_truth_verified": true,
+  "total_budget_includes_profiles_and_post_search_diagnostics": true,
+  "monotone_criterion_traces": true,
+  "source_binary_library_input_hashes_verified": true
+}

@@ -1,0 +1,706 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+UpdateCTestConfiguration  from :/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DartConfiguration.tcl
+Parse Config file:/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DartConfiguration.tcl
+Parse Config file:/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DartConfiguration.tcl
+Test project /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: coalescent_correctness
+
+1: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_coalescent_tests
+1: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+1: Test timeout computed to be: 1500
+test 2
+      Start  2: locus_coalescent_correctness
+
+2: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_locus_coalescent_tests
+2: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+2: Test timeout computed to be: 1500
+test 3
+      Start  3: msc_search_contract
+
+3: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_MSC_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_msc_search" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/msc_search_contract.cmake"
+3: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+3: Test timeout computed to be: 1500
+test 4
+      Start  4: locus_msc_contract
+
+4: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_LOCUS_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_locus_msc" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/locus_msc_contract.cmake"
+4: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+4: Test timeout computed to be: 1500
+1: coalescent analytic, founder, zero-mass and input checks passed
+ 1/24 Test  #1: coalescent_correctness .............   Passed    0.45 sec
+test 5
+      Start  5: msc_unknown_contract
+
+5: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_UNKNOWN_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_msc_unknown_search" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/msc_unknown_contract.cmake"
+5: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+5: Test timeout computed to be: 1500
+2: locus probability, labels, transfer, continuous boundary and resource checks passed
+ 2/24 Test  #2: locus_coalescent_correctness .......   Passed    0.45 sec
+test 6
+      Start  6: reconciliation_reuse_correctness
+
+6: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_reconciliation_reuse_tests
+6: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+6: Test timeout computed to be: 1500
+5: CMake Warning (dev) at /opt/benchmark/user/repos/aioi/tests/integration/msc_unknown_contract.cmake:26 (if):
+5:   Policy CMP0054 is not set: Only interpret if() arguments as variables or
+5:   keywords when unquoted.  Run "cmake --help-policy CMP0054" for policy
+5:   details.  Use the cmake_policy command to set the policy and suppress this
+5:   warning.
+5:
+5:   Quoted variables like "species" will no longer be dereferenced when the
+5:   policy is set to NEW.  Since the policy is not set the OLD behavior will be
+5:   used.
+5: This warning is for project developers.  Use -Wno-dev to suppress it.
+5:
+ 3/24 Test  #3: msc_search_contract ................   Passed    0.69 sec
+test 7
+      Start  7: msc_eta_contract
+
+7: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/msc_eta_contract.cmake"
+7: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+7: Test timeout computed to be: 1500
+5: -- Topology-only prior, equivalent serialization and numeric input checks passed
+ 4/24 Test  #5: msc_unknown_contract ...............   Passed    0.26 sec
+test 8
+      Start  8: local_msc_correctness
+
+8: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_local_msc_tests
+8: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+8: Test timeout computed to be: 1500
+4: -- DL/DTL finite and continuous inference, score replays, metadata and output protection passed
+ 5/24 Test  #4: locus_msc_contract .................   Passed    0.91 sec
+test 9
+      Start  9: local_msc_contract
+
+9: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/local_msc_contract.cmake"
+9: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+9: Test timeout computed to be: 1500
+8: MSC prior, independent sequence pruning, input invariance, ranking and budget checks passed
+ 6/24 Test  #8: local_msc_correctness ..............   Passed    0.26 sec
+test 10
+      Start 10: model_correctness
+
+10: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_model_tests
+10: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+10: Test timeout computed to be: 1500
+ 7/24 Test  #7: msc_eta_contract ...................   Passed    0.34 sec
+test 11
+      Start 11: input_contract
+
+11: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_input_tests
+11: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+11: Test timeout computed to be: 1500
+9: -- Diagnostic invariance, true DTLX score, shared budget and unsupported-selection checks passed
+ 8/24 Test  #9: local_msc_contract .................   Passed    0.15 sec
+test 12
+      Start 12: validate_dna
+
+12: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi "validate" "--species-tree" "/opt/benchmark/user/repos/aioi/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/repos/aioi/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/repos/aioi/examples/family.dna.fasta" "--mapping" "/opt/benchmark/user/repos/aioi/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/repos/aioi/examples/species_quality.tsv" "--datatype" "dna" "--model" "GTR+G4" "--species-units" "time"
+12: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+12: Test timeout computed to be: 1500
+12: {
+12:   "software_name": "aioi",
+12:   "software_version": "0.1.0-dev",
+12:   "schema_version": "0.1.0",
+12:   "model_id": "validation:GTR+G4:DTLX:dated",
+12:   "report_kind": "validation",
+12:   "status": "valid",
+12:   "validation_scope": "input_and_model_syntax",
+12:   "analysis_supported": false,
+12:   "datatype": "dna",
+12:   "model": "GTR+G4",
+12:   "resolved_frequency_mode": "",
+12:   "species_count": 4,
+12:   "sequence_count": 5,
+12:   "alignment_columns": 36,
+12:   "sites": 36,
+12:   "gene_tree_rooting": "rooted",
+12:   "species_units": "time",
+12:   "dtl_mode": "dated",
+12:   "crown_height": 2,
+12:   "stem_length": 2,
+12:   "observation_mode": "species-bernoulli",
+12:   "species_quality": [
+12:     {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+12:     {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+12:     {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+12:     {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+12:   ],
+12:   "warnings": [
+12:     "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+12:     "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+12:     "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+12:     "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+12:     "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+12:   ]
+12: }
+ 9/24 Test #12: validate_dna .......................   Passed    0.01 sec
+test 13
+      Start 13: validate_aa
+
+13: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi "validate" "--species-tree" "/opt/benchmark/user/repos/aioi/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/repos/aioi/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/repos/aioi/examples/family.aa.fasta" "--mapping" "/opt/benchmark/user/repos/aioi/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/repos/aioi/examples/species_quality.tsv" "--datatype" "aa" "--model" "LG+G4" "--species-units" "time"
+13: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+13: Test timeout computed to be: 1500
+13: {
+13:   "software_name": "aioi",
+13:   "software_version": "0.1.0-dev",
+13:   "schema_version": "0.1.0",
+13:   "model_id": "validation:LG+G4:DTLX:dated",
+13:   "report_kind": "validation",
+13:   "status": "valid",
+13:   "validation_scope": "input_and_model_syntax",
+13:   "analysis_supported": false,
+13:   "datatype": "aa",
+13:   "model": "LG+G4",
+13:   "resolved_frequency_mode": "",
+13:   "species_count": 4,
+13:   "sequence_count": 5,
+13:   "alignment_columns": 12,
+13:   "sites": 12,
+13:   "gene_tree_rooting": "rooted",
+13:   "species_units": "time",
+13:   "dtl_mode": "dated",
+13:   "crown_height": 2,
+13:   "stem_length": 2,
+13:   "observation_mode": "species-bernoulli",
+13:   "species_quality": [
+13:     {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+13:     {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+13:     {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+13:     {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+13:   ],
+13:   "warnings": [
+13:     "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+13:     "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+13:     "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+13:     "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+13:     "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+13:   ]
+13: }
+10/24 Test #13: validate_aa ........................   Passed    0.00 sec
+test 14
+      Start 14: validate_codon
+
+14: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi "validate" "--species-tree" "/opt/benchmark/user/repos/aioi/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/repos/aioi/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/repos/aioi/examples/family.codon.fasta" "--mapping" "/opt/benchmark/user/repos/aioi/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/repos/aioi/examples/species_quality.tsv" "--datatype" "codon" "--model" "GY94+F3X4+G4" "--species-units" "time"
+14: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+14: Test timeout computed to be: 1500
+14: {
+14:   "software_name": "aioi",
+14:   "software_version": "0.1.0-dev",
+14:   "schema_version": "0.1.0",
+14:   "model_id": "validation:GY94+F3X4+G4:DTLX:dated",
+14:   "report_kind": "validation",
+14:   "status": "valid",
+14:   "validation_scope": "input_and_model_syntax",
+14:   "analysis_supported": false,
+14:   "datatype": "codon",
+14:   "model": "GY94+F3X4+G4",
+14:   "resolved_frequency_mode": "F3X4",
+14:   "species_count": 4,
+14:   "sequence_count": 5,
+14:   "alignment_columns": 36,
+14:   "sites": 12,
+14:   "gene_tree_rooting": "rooted",
+14:   "species_units": "time",
+14:   "dtl_mode": "dated",
+14:   "crown_height": 2,
+14:   "stem_length": 2,
+14:   "observation_mode": "species-bernoulli",
+14:   "species_quality": [
+14:     {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+14:     {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+14:     {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+14:     {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+14:   ],
+14:   "warnings": [
+14:     "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+14:     "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+14:     "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+14:     "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+14:     "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+14:   ]
+14: }
+11/24 Test #14: validate_codon .....................   Passed    0.01 sec
+test 15
+      Start 15: cli_contract
+
+15: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi" "-DAIOI_SOURCE_DIR=/opt/benchmark/user/repos/aioi" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/cli_contract.cmake"
+15: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+15: Test timeout computed to be: 1500
+12/24 Test #15: cli_contract .......................   Passed    0.09 sec
+test 16
+      Start 16: analysis_contract
+
+16: Test command: /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake "-DAIOI_EXECUTABLE=/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi" "-DAIOI_SOURCE_DIR=/opt/benchmark/user/repos/aioi" "-P" "/opt/benchmark/user/repos/aioi/tests/integration/analysis_contract.cmake"
+16: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+16: Test timeout computed to be: 1500
+11: 83 input-contract checks passed; 0 failed
+13/24 Test #11: input_contract .....................   Passed    0.26 sec
+test 17
+      Start 17: x1_exact_reference
+
+17: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/reference/verify_x1_channel.py" "--max-leaves" "6" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/x1_reference_result.json"
+17: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+17: Test timeout computed to be: 1500
+14/24 Test #16: analysis_contract ..................   Passed    0.44 sec
+test 18
+      Start 18: local_msc_independent_reference
+
+18: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/local_msc_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/local-msc-oracle"
+18: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+18: Test timeout computed to be: 1500
+6: Reconciliation reuse checked across rates, eta, roots, topology, rollback, copies, detection, origin, parent destruction and eviction; raw hits=104405, clears=54
+15/24 Test  #6: reconciliation_reuse_correctness ...   Passed    1.71 sec
+test 19
+      Start 19: msc_eta_independent_reference
+
+19: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/msc_eta_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/msc-eta-oracle"
+19: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+19: Test timeout computed to be: 1500
+18: {
+18:   "status": "passed",
+18:   "independent_profile_checks": 27,
+18:   "maximum_JC_log_error": 5.115907697472721e-13,
+18:   "exponential_prior_quadrature_verified": true,
+18:   "unknown_input_lengths_invariant": true,
+18:   "DTLX_objective_unchanged": true
+18: }
+16/24 Test #18: local_msc_independent_reference ....   Passed    3.16 sec
+test 20
+      Start 20: coalescent_dense_reference
+
+20: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/coalescent_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_coalescent_reference" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/coalescent-oracle"
+20: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+20: Test timeout computed to be: 1500
+20: {
+20:   "status": "passed",
+20:   "checks": [
+20:     {
+20:       "case": "two-alleles",
+20:       "topologies": 3,
+20:       "maximum_error": 4.440892098500626e-16,
+20:       "founder_condition": 1.0
+20:     },
+20:     {
+20:       "case": "non-ultrametric",
+20:       "topologies": 15,
+20:       "maximum_error": 2.220446049250313e-16,
+20:       "founder_condition": 1.0000000000000004
+20:     },
+20:     {
+20:       "case": "founder",
+20:       "topologies": 15,
+20:       "maximum_error": 3.3306690738754696e-16,
+20:       "founder_condition": 0.259181779318282
+20:     },
+20:     {
+20:       "case": "nested-founder",
+20:       "topologies": 15,
+20:       "maximum_error": 0.0,
+20:       "founder_condition": 0.05976083698040528
+20:     },
+20:     {
+20:       "case": "empty-mother",
+20:       "topologies": 3,
+20:       "maximum_error": 5.551115123125783e-17,
+20:       "founder_condition": 0.20176909050526481
+20:     }
+20:   ]
+20: }
+17/24 Test #20: coalescent_dense_reference .........   Passed    1.23 sec
+test 21
+      Start 21: DLMSC_lattice_reference
+
+21: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/locus_msc_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_locus_msc" "--mode" "DLMSC" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DLMSC-oracle"
+21: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+21: Test timeout computed to be: 1500
+19: {
+19:   "status": "passed",
+19:   "profile_checks": 36,
+19:   "maximum_sequence_error": 2.2737367544323206e-13,
+19:   "eta_anchor_information_precision_and_penalties": true,
+19:   "dense_archived_score_replays": 6,
+19:   "projection_counterexample": {
+19:     "rooted_H": "((a,b),(c,d))",
+19:     "eta": [
+19:       "0",
+19:       "1/3",
+19:       "1"
+19:     ],
+19:     "exact_X1_unrooted_discordance": [
+19:       "0",
+19:       "0",
+19:       "0"
+19:     ],
+19:     "single_edge_NNI_discordance": [
+19:       "0",
+19:       "1/3",
+19:       "1"
+19:     ],
+19:     "note": "Local unrooted NNI probability cannot be identified with family-rooted X1 eta."
+19:   }
+19: }
+21: {
+21:   "status": "passed",
+21:   "mode": "DLMSC",
+21:   "queries": 14,
+21:   "checks": [
+21:     {
+21:       "test": "ordinary_MSC_limit",
+21:       "passed": true
+21:     },
+21:     {
+21:       "test": "independent_count_Markov_and_topology_normalization",
+21:       "gene_topologies": 56,
+21:       "maximum_error": 2.7755575615628914e-17
+21:     },
+21:     {
+21:       "test": "pure_loss_time_lattice_convergence",
+21:       "errors": [
+21:         0.02324183497189064,
+21:         0.011330455059281042,
+21:         0.005594415873588651
+21:       ]
+21:     }
+21:   ],
+21:   "limits": "Finite event-stopped time lattice; fixed demography, 2..3 species, <=4 genes."
+21: }
+18/24 Test #21: DLMSC_lattice_reference ............   Passed    0.81 sec
+test 22
+      Start 22: DLMSC_continuous_reference
+
+22: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/locus_mc_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_locus_msc" "--mode" "DLMSC_MC" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DLMSC-mc-oracle"
+22: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+22: Test timeout computed to be: 1500
+22: {
+22:   "status": "passed",
+22:   "mode": "DLMSC_MC",
+22:   "checks": [
+22:     {
+22:       "test": "zero_rates_MSC_two_species_limit",
+22:       "passed": true
+22:     },
+22:     {
+22:       "test": "unbounded_continuous_pure_birth_counts",
+22:       "samples": 32768,
+22:       "maximum_z": 2.3632538404824457
+22:     },
+22:     {
+22:       "test": "continuous_pure_loss",
+22:       "probability": 0.44952392578125,
+22:       "analytic": 0.44932896411722156,
+22:       "reported_standard_error": 0.002748066824303112
+22:     },
+22:     {
+22:       "test": "joint_topology_sum_equals_sampled_count_mass",
+22:       "probability": 0.0865478515625,
+22:       "samples": 8192
+22:     }
+22:   ],
+22:   "queries": 4,
+22:   "semantics": "Monte Carlo likelihood approximation with exact conditional coalescent per history; fixed population size and locus rates."
+22: }
+19/24 Test #22: DLMSC_continuous_reference .........   Passed    0.22 sec
+test 23
+      Start 23: DTLMSC_lattice_reference
+
+23: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/locus_msc_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_locus_msc" "--mode" "DTLMSC" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DTLMSC-oracle"
+23: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+23: Test timeout computed to be: 1500
+20/24 Test #19: msc_eta_independent_reference ......   Passed    5.19 sec
+test 24
+      Start 24: DTLMSC_continuous_reference
+
+24: Test command: /opt/benchmark/python/bin/python3 "/opt/benchmark/user/repos/aioi/benchmarks/generax/locus_mc_verify.py" "--executable" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/aioi_locus_msc" "--mode" "DTLMSC_MC" "--output" "/opt/benchmark/user/repos/aioi/build-dtlx-reuse-final/DTLMSC-mc-oracle"
+24: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-reuse-final
+24: Test timeout computed to be: 1500
+23: {
+23:   "status": "passed",
+23:   "mode": "DTLMSC",
+23:   "queries": 17,
+23:   "checks": [
+23:     {
+23:       "test": "ordinary_MSC_limit",
+23:       "passed": true
+23:     },
+23:     {
+23:       "test": "independent_count_Markov_and_topology_normalization",
+23:       "gene_topologies": 56,
+23:       "maximum_error": 6.938893903907228e-17
+23:     },
+23:     {
+23:       "test": "pure_loss_time_lattice_convergence",
+23:       "errors": [
+23:         0.02324183497189064,
+23:         0.011330455059281042,
+23:         0.005594415873588651
+23:       ]
+23:     },
+23:     {
+23:       "test": "T_zero_equals_DL_and_transfer_only_posterior",
+23:       "passed": true
+23:     }
+23:   ],
+23:   "limits": "Finite event-stopped time lattice; fixed demography, 2..3 species, <=4 genes."
+23: }
+21/24 Test #23: DTLMSC_lattice_reference ...........   Passed    0.53 sec
+24: {
+24:   "status": "passed",
+24:   "mode": "DTLMSC_MC",
+24:   "checks": [
+24:     {
+24:       "test": "zero_rates_MSC_two_species_limit",
+24:       "passed": true
+24:     },
+24:     {
+24:       "test": "unbounded_continuous_pure_birth_counts",
+24:       "samples": 32768,
+24:       "maximum_z": 2.3632538404824457
+24:     },
+24:     {
+24:       "test": "continuous_pure_loss",
+24:       "probability": 0.44952392578125,
+24:       "analytic": 0.44932896411722156,
+24:       "reported_standard_error": 0.002748066824303112
+24:     },
+24:     {
+24:       "test": "joint_topology_sum_equals_sampled_count_mass",
+24:       "probability": 0.11096191406249997,
+24:       "samples": 8192
+24:     },
+24:     {
+24:       "test": "continuous_T_zero_equals_DL_same_seed",
+24:       "passed": true
+24:     }
+24:   ],
+24:   "queries": 6,
+24:   "semantics": "Monte Carlo likelihood approximation with exact conditional coalescent per history; fixed population size and locus rates."
+24: }
+22/24 Test #24: DTLMSC_continuous_reference ........   Passed    0.30 sec
+10: model checks: 67606 passed
+23/24 Test #10: model_correctness ..................   Passed   11.49 sec
+17: {
+17:   "test": "aioi X1 channel algebra",
+17:   "reference_version": "1.0",
+17:   "status": "passed",
+17:   "arithmetic": "fractions.Fraction (exact rational)",
+17:   "max_leaves": 6,
+17:   "parameter_cases": 24,
+17:   "topology_parameter_checks": 4280,
+17:   "limitations": [
+17:     "The bilinear test operator is not a DTL process.",
+17:     "This does not validate biological calibration or production-scale speed.",
+17:     "This does not validate the dated or undated DTL equations or their solvers.",
+17:     "Multi-layer X and species-branch-dependent X are not tested."
+17:   ],
+17:   "records": [
+17:     {
+17:       "leaves": 1,
+17:       "rooted_topologies": 1,
+17:       "eta": "0",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 1,
+17:       "rooted_topologies": 1,
+17:       "eta": "1/4",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 1,
+17:       "rooted_topologies": 1,
+17:       "eta": "2/3",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 1,
+17:       "rooted_topologies": 1,
+17:       "eta": "1",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 2,
+17:       "rooted_topologies": 1,
+17:       "eta": "0",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 2,
+17:       "rooted_topologies": 1,
+17:       "eta": "1/4",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 2,
+17:       "rooted_topologies": 1,
+17:       "eta": "2/3",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 2,
+17:       "rooted_topologies": 1,
+17:       "eta": "1",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 3,
+17:       "rooted_topologies": 3,
+17:       "eta": "0",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 3,
+17:       "rooted_topologies": 3,
+17:       "eta": "1/4",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 3,
+17:       "rooted_topologies": 3,
+17:       "eta": "2/3",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 3,
+17:       "rooted_topologies": 3,
+17:       "eta": "1",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 4,
+17:       "rooted_topologies": 15,
+17:       "eta": "0",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 4,
+17:       "rooted_topologies": 15,
+17:       "eta": "1/4",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 4,
+17:       "rooted_topologies": 15,
+17:       "eta": "2/3",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 4,
+17:       "rooted_topologies": 15,
+17:       "eta": "1",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 5,
+17:       "rooted_topologies": 105,
+17:       "eta": "0",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 5,
+17:       "rooted_topologies": 105,
+17:       "eta": "1/4",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 5,
+17:       "rooted_topologies": 105,
+17:       "eta": "2/3",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 5,
+17:       "rooted_topologies": 105,
+17:       "eta": "1",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 6,
+17:       "rooted_topologies": 945,
+17:       "eta": "0",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 6,
+17:       "rooted_topologies": 945,
+17:       "eta": "1/4",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 6,
+17:       "rooted_topologies": 945,
+17:       "eta": "2/3",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     },
+17:     {
+17:       "leaves": 6,
+17:       "rooted_topologies": 945,
+17:       "eta": "1",
+17:       "row_normalization": "exact_pass",
+17:       "inverse_inside_unscaled": "exact_pass",
+17:       "inverse_inside_factorial_scaled": "exact_pass"
+17:     }
+17:   ],
+17:   "elapsed_seconds": 11.074
+17: }
+17:
+24/24 Test #17: x1_exact_reference .................   Passed   11.33 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Total Test time (real) =  12.63 sec

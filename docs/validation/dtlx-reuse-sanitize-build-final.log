@@ -1,0 +1,40 @@
+[  7%] Built target aioi_beagle
+[ 10%] Built target aioi_beagle_cpu
+[ 12%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 14%] Linking CXX static library libaioi_core.a
+[ 33%] Built target aioi_core
+[ 35%] Linking CXX executable aioi
+[ 36%] Linking CXX executable aioi_local_msc_diagnostic
+[ 38%] Linking CXX executable aioi_dtlx_reuse_benchmark
+[ 40%] Linking CXX executable aioi_benchmark
+[ 42%] Built target aioi_local_msc_diagnostic
+[ 43%] Built target aioi_dtlx_reuse_benchmark
+[ 45%] Built target aioi_benchmark
+[ 47%] Built target aioi
+[ 49%] Linking CXX executable aioi_dtlx_profile
+[ 52%] Built target aioi_msc_model
+[ 54%] Linking CXX executable aioi_msc_reference
+[ 57%] Built target aioi_coalescent_model
+[ 59%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 61%] Linking CXX executable aioi_local_msc_tests
+[ 63%] Built target aioi_dtlx_profile
+[ 64%] Built target aioi_msc_reference
+[ 66%] Linking CXX executable aioi_model_tests
+[ 68%] Linking CXX executable aioi_input_tests
+[ 70%] Built target aioi_reconciliation_reuse_tests
+[ 71%] Built target aioi_local_msc_tests
+[ 73%] Linking CXX executable aioi_msc_search
+[ 75%] Linking CXX executable aioi_coalescent_reference
+[ 77%] Built target aioi_input_tests
+[ 78%] Built target aioi_model_tests
+[ 80%] Built target aioi_coalescent_reference
+[ 82%] Linking CXX executable aioi_msc_unknown_search
+[ 85%] Built target aioi_locus_coalescent_model
+[ 87%] Built target aioi_msc_search
+[ 89%] Linking CXX executable aioi_coalescent_tests
+[ 91%] Linking CXX executable aioi_locus_coalescent_tests
+[ 92%] Linking CXX executable aioi_locus_msc
+[ 94%] Built target aioi_msc_unknown_search
+[ 96%] Built target aioi_coalescent_tests
+[ 98%] Built target aioi_locus_coalescent_tests
+[100%] Built target aioi_locus_msc

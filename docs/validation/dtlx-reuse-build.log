@@ -1,0 +1,46 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /opt/benchmark/user/repos/aioi/build-dtlx-reuse
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  5%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  7%] Built target aioi_beagle
+[  8%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 10%] Built target aioi_beagle_cpu
+[ 33%] Built target aioi_core
+[ 35%] Building CXX object CMakeFiles/aioi_dtlx_reuse_benchmark.dir/benchmarks/dtlx_reuse.cpp.o
+[ 38%] Linking CXX executable aioi_benchmark
+[ 40%] Linking CXX executable aioi_local_msc_diagnostic
+[ 40%] Linking CXX executable aioi
+[ 45%] Built target aioi_local_msc_diagnostic
+[ 45%] Built target aioi_benchmark
+[ 45%] Built target aioi
+[ 52%] Linking CXX executable aioi_dtlx_profile
+[ 52%] Linking CXX executable aioi_msc_reference
+[ 52%] Built target aioi_msc_model
+[ 59%] Built target aioi_coalescent_model
+[ 59%] Built target aioi_dtlx_profile
+[ 59%] Built target aioi_msc_reference
+[ 61%] Linking CXX executable aioi_local_msc_tests
+[ 63%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 64%] Linking CXX executable aioi_model_tests
+[ 70%] Built target aioi_reconciliation_reuse_tests
+[ 70%] Built target aioi_model_tests
+[ 70%] Built target aioi_local_msc_tests
+[ 75%] Linking CXX executable aioi_input_tests
+[ 75%] Linking CXX executable aioi_msc_search
+[ 75%] Linking CXX executable aioi_coalescent_reference
+[ 78%] Built target aioi_coalescent_reference
+[ 78%] Built target aioi_msc_search
+[ 80%] Built target aioi_input_tests
+[ 84%] Linking CXX executable aioi_msc_unknown_search
+[ 84%] Linking CXX executable aioi_coalescent_tests
+[ 87%] Built target aioi_locus_coalescent_model
+[ 92%] Linking CXX executable aioi_locus_msc
+[ 92%] Built target aioi_msc_unknown_search
+[ 92%] Built target aioi_coalescent_tests
+[ 94%] Built target aioi_locus_msc
+[ 96%] Linking CXX executable aioi_locus_coalescent_tests
+[ 98%] Built target aioi_locus_coalescent_tests
+[100%] Linking CXX executable aioi_dtlx_reuse_benchmark
+[100%] Built target aioi_dtlx_reuse_benchmark

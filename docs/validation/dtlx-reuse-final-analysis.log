@@ -1,0 +1,483 @@
+{
+  "state_equivalence": {
+    "pairs": 264,
+    "identical_tree": 264,
+    "identical_model": 264,
+    "identical_scores": 264,
+    "identical_evaluations": 264,
+    "maximum_eta_difference": 0,
+    "maximum_objective_difference": 0.0
+  },
+  "timing": {
+    "family_geometric_mean_wall_ratio": 0.9587160695660758,
+    "CI95_family_geometric_wall_ratio": [
+      0.9409107995224031,
+      0.9772751376738082
+    ],
+    "median_paired_cpu_ratio": 0.958260743321719,
+    "cpu_resolution_seconds": 0.01
+  },
+  "runs": 528,
+  "statuses": {
+    "success": 448,
+    "partial": 80
+  },
+  "total_counted_cap": 200000,
+  "results": {
+    "pure-X1": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 54,
+            "partial": 10
+          },
+          "emitted": 64,
+          "family_mean_RF": 0.04375,
+          "family_mean_rooted_RF": 0.07514880952380952,
+          "family_mean_quartet_error": 0.016165865384615383,
+          "family_mean_eta_MAE": 0.20010448159121785,
+          "family_eta_RMSE": 0.27223625734761625,
+          "family_eta_bias": -0.0627454361773892,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.9868791250046343,
+          "mean_wall_seconds": 1.8793838612600666,
+          "mean_cpu_seconds": 1.7814062499999999,
+          "mean_total_counted_evaluations": 119223.015625,
+          "mean_rss_bytes": 7799040.0
+        },
+        "reuse": {
+          "statuses": {
+            "success": 54,
+            "partial": 10
+          },
+          "emitted": 64,
+          "family_mean_RF": 0.04375,
+          "family_mean_rooted_RF": 0.07514880952380952,
+          "family_mean_quartet_error": 0.016165865384615383,
+          "family_mean_eta_MAE": 0.20010448159121785,
+          "family_eta_RMSE": 0.27223625734761625,
+          "family_eta_bias": -0.0627454361773892,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.9608239789959043,
+          "mean_wall_seconds": 1.8022601425200264,
+          "mean_cpu_seconds": 1.7223437499999998,
+          "mean_total_counted_evaluations": 119223.015625,
+          "mean_rss_bytes": 8281856.0
+        }
+      },
+      "comparisons": {
+        "reuse": {
+          "RF_improved": 0,
+          "RF_tied": 64,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 64,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 4,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 4,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 0.9726814196985191,
+          "missing_pairs": []
+        }
+      }
+    },
+    "DTLX": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 116,
+            "partial": 12
+          },
+          "emitted": 128,
+          "family_mean_RF": 0.02162126068376068,
+          "family_mean_rooted_RF": 0.20316154970760233,
+          "family_mean_quartet_error": 0.009325748264893002,
+          "family_mean_eta_MAE": 0.26783554911934954,
+          "family_eta_RMSE": 0.3842054575802948,
+          "family_eta_bias": 0.0452174995586035,
+          "median_eta": 0.07073467085600181,
+          "median_wall_seconds": 0.7334984165499918,
+          "mean_wall_seconds": 1.8692021920669504,
+          "mean_cpu_seconds": 1.707109375,
+          "mean_total_counted_evaluations": 90165.953125,
+          "mean_rss_bytes": 7146880.0
+        },
+        "reuse": {
+          "statuses": {
+            "success": 116,
+            "partial": 12
+          },
+          "emitted": 128,
+          "family_mean_RF": 0.02162126068376068,
+          "family_mean_rooted_RF": 0.20316154970760233,
+          "family_mean_quartet_error": 0.009325748264893002,
+          "family_mean_eta_MAE": 0.26783554911934954,
+          "family_eta_RMSE": 0.3842054575802948,
+          "family_eta_bias": 0.0452174995586035,
+          "median_eta": 0.07073467085600181,
+          "median_wall_seconds": 0.6776262919884175,
+          "mean_wall_seconds": 1.8330640142839911,
+          "mean_cpu_seconds": 1.651796875,
+          "mean_total_counted_evaluations": 90165.953125,
+          "mean_rss_bytes": 7693184.0
+        }
+      },
+      "comparisons": {
+        "reuse": {
+          "RF_improved": 0,
+          "RF_tied": 128,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 128,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 8,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 8,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 0.9609741700697567,
+          "missing_pairs": []
+        }
+      }
+    },
+    "X1-combined": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 170,
+            "partial": 22
+          },
+          "emitted": 192,
+          "family_mean_RF": 0.02899750712250712,
+          "family_mean_rooted_RF": 0.16049063631300473,
+          "family_mean_quartet_error": 0.011605787304800462,
+          "family_mean_eta_MAE": 0.2452585266099723,
+          "family_eta_RMSE": 0.35087521385035875,
+          "family_eta_bias": 0.009229854313272588,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.7386115419794805,
+          "mean_wall_seconds": 1.8725960817979892,
+          "mean_cpu_seconds": 1.7318749999999998,
+          "mean_total_counted_evaluations": 99851.640625,
+          "mean_rss_bytes": 7364266.666666667
+        },
+        "reuse": {
+          "statuses": {
+            "success": 170,
+            "partial": 22
+          },
+          "emitted": 192,
+          "family_mean_RF": 0.02899750712250712,
+          "family_mean_rooted_RF": 0.16049063631300473,
+          "family_mean_quartet_error": 0.011605787304800462,
+          "family_mean_eta_MAE": 0.2452585266099723,
+          "family_eta_RMSE": 0.35087521385035875,
+          "family_eta_bias": 0.009229854313272588,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.6984529994660988,
+          "mean_wall_seconds": 1.8227960570293362,
+          "mean_cpu_seconds": 1.6753124999999998,
+          "mean_total_counted_evaluations": 99851.640625,
+          "mean_rss_bytes": 7889408.0
+        }
+      },
+      "comparisons": {
+        "reuse": {
+          "RF_improved": 0,
+          "RF_tied": 192,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 192,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 0.9649461610400825,
+          "missing_pairs": []
+        }
+      }
+    },
+    "MSC": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 30,
+            "partial": 18
+          },
+          "emitted": 48,
+          "family_mean_RF": 0.2107758620689655,
+          "family_mean_rooted_RF": 0.30704365079365076,
+          "family_mean_quartet_error": 0.08659952221027027,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0473275014803619,
+          "median_wall_seconds": 2.8803683954756707,
+          "mean_wall_seconds": 5.779482037372266,
+          "mean_cpu_seconds": 5.469583333333333,
+          "mean_total_counted_evaluations": 151352.35416666666,
+          "mean_rss_bytes": 12161024.0
+        },
+        "reuse": {
+          "statuses": {
+            "success": 30,
+            "partial": 18
+          },
+          "emitted": 48,
+          "family_mean_RF": 0.2107758620689655,
+          "family_mean_rooted_RF": 0.30704365079365076,
+          "family_mean_quartet_error": 0.08659952221027027,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0473275014803619,
+          "median_wall_seconds": 2.7348721249727532,
+          "mean_wall_seconds": 5.3119975148511,
+          "mean_cpu_seconds": 5.067708333333333,
+          "mean_total_counted_evaluations": 151352.35416666666,
+          "mean_rss_bytes": 12415317.333333334
+        }
+      },
+      "comparisons": {
+        "reuse": {
+          "RF_improved": 0,
+          "RF_tied": 48,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 0,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": null,
+          "median_paired_wall_ratio": 0.9612031325936343,
+          "missing_pairs": []
+        }
+      }
+    },
+    "MLMSC-II": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "family_mean_RF": 0.1875,
+          "family_mean_rooted_RF": 0.3103174603174603,
+          "family_mean_quartet_error": 0.09986772486772488,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.4443446875666268,
+          "mean_wall_seconds": 0.5674597846518736,
+          "mean_cpu_seconds": 0.5316666666666667,
+          "mean_total_counted_evaluations": 89056.875,
+          "mean_rss_bytes": 5747370.666666667
+        },
+        "reuse": {
+          "statuses": {
+            "success": 24
+          },
+          "emitted": 24,
+          "family_mean_RF": 0.1875,
+          "family_mean_rooted_RF": 0.3103174603174603,
+          "family_mean_quartet_error": 0.09986772486772488,
+          "family_mean_eta_MAE": null,
+          "family_eta_RMSE": null,
+          "family_eta_bias": null,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.4335839585401118,
+          "mean_wall_seconds": 0.5753620712008948,
+          "mean_cpu_seconds": 0.5254166666666668,
+          "mean_total_counted_evaluations": 89056.875,
+          "mean_rss_bytes": 6160384.0
+        }
+      },
+      "comparisons": {
+        "reuse": {
+          "RF_improved": 0,
+          "RF_tied": 24,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 0,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 6,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": null,
+          "median_paired_wall_ratio": 0.964542857545656,
+          "missing_pairs": []
+        }
+      }
+    },
+    "all": {
+      "methods": {
+        "DTLX": {
+          "statuses": {
+            "success": 224,
+            "partial": 40
+          },
+          "emitted": 264,
+          "family_mean_RF": 0.13340934767658907,
+          "family_mean_rooted_RF": 0.24907720690615426,
+          "family_mean_quartet_error": 0.059255668779573265,
+          "family_mean_eta_MAE": 0.2452585266099723,
+          "family_eta_RMSE": 0.35087521385035875,
+          "family_eta_bias": 0.009229854313272588,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.7431956249056384,
+          "mean_wall_seconds": 2.4642902285254835,
+          "mean_cpu_seconds": 2.3023484848484848,
+          "mean_total_counted_evaluations": 108234.06439393939,
+          "mean_rss_bytes": 8089413.818181818
+        },
+        "reuse": {
+          "statuses": {
+            "success": 224,
+            "partial": 40
+          },
+          "emitted": 264,
+          "family_mean_RF": 0.13340934767658907,
+          "family_mean_rooted_RF": 0.24907720690615426,
+          "family_mean_quartet_error": 0.059255668779573265,
+          "family_mean_eta_MAE": 0.2452585266099723,
+          "family_eta_RMSE": 0.35087521385035875,
+          "family_eta_bias": 0.009229854313272588,
+          "median_eta": 0.0,
+          "median_wall_seconds": 0.7245850005419925,
+          "mean_wall_seconds": 2.343793232467071,
+          "mean_cpu_seconds": 2.1875757575757575,
+          "mean_total_counted_evaluations": 108234.06439393939,
+          "mean_rss_bytes": 8555116.606060605
+        }
+      },
+      "comparisons": {
+        "reuse": {
+          "RF_improved": 0,
+          "RF_tied": 264,
+          "RF_worse": 0,
+          "eta_improved": 0,
+          "eta_tied": 192,
+          "eta_worse": 0,
+          "paired_family_delta_RF": {
+            "families": 30,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "paired_family_delta_eta_MAE": {
+            "families": 12,
+            "mean_delta": 0.0,
+            "CI95": [
+              0.0,
+              0.0
+            ]
+          },
+          "median_paired_wall_ratio": 0.9645882849078313,
+          "missing_pairs": []
+        }
+      }
+    }
+  },
+  "eta_strata": {
+    "0": {
+      "DTLX": {
+        "eta_MAE": 0.08750082629441408,
+        "eta_bias": 0.08750082629441408,
+        "RF": 0.02172364672364672
+      },
+      "reuse": {
+        "eta_MAE": 0.08750082629441408,
+        "eta_bias": 0.08750082629441408,
+        "RF": 0.02172364672364672
+      }
+    },
+    "0.15": {
+      "DTLX": {
+        "eta_MAE": 0.18955968613850596,
+        "eta_bias": 0.023465012328887046,
+        "RF": 0.02225783475783476
+      },
+      "reuse": {
+        "eta_MAE": 0.18955968613850596,
+        "eta_bias": 0.023465012328887046,
+        "RF": 0.02225783475783476
+      }
+    },
+    "0.3": {
+      "DTLX": {
+        "eta_MAE": 0.3058292768087901,
+        "eta_bias": -0.003495998230023107,
+        "RF": 0.035007122507122505
+      },
+      "reuse": {
+        "eta_MAE": 0.3058292768087901,
+        "eta_bias": -0.003495998230023107,
+        "RF": 0.035007122507122505
+      }
+    },
+    "0.6": {
+      "DTLX": {
+        "eta_MAE": 0.39814431719817917,
+        "eta_bias": -0.07055042314018764,
+        "RF": 0.0370014245014245
+      },
+      "reuse": {
+        "eta_MAE": 0.39814431719817917,
+        "eta_bias": -0.07055042314018764,
+        "RF": 0.0370014245014245
+      }
+    }
+  },
+  "limitations": "Computation reuse only, single host and small families. No MSC regularization, partial outputs retained, no ILS/X event posterior or 1000-leaf inference claim."
+}
