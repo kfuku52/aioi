@@ -1,0 +1,15 @@
+{
+  "metadata_selection": "First two pure/DTLX/MSC families; generating eta.3 or unknown;500sites. Chosen without outcomes; post-hoc verification/profiling cost excluded from primary budgets.",
+  "measurement": "profiles-serial",
+  "runs": 12,
+  "states_equal_to_unprofiled": true,
+  "median_ratios": {
+    "dtl_parameter_fit": 0.9120950748671224,
+    "dtl_backend": 0.8805602133591529,
+    "dtl_certificate": 0.9879558825377873,
+    "extinction_observed": 0.8203222227860791,
+    "extinction_biological": 0.7241037582406504,
+    "reconciliation_evaluate": 0.9317222836715233,
+    "run": 0.975716533075889
+  }
+}

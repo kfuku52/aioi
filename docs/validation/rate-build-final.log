@@ -1,0 +1,46 @@
+[  6%] Built target aioi_beagle
+[  9%] Built target aioi_beagle_cpu
+[ 10%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 12%] Linking CXX static library libaioi_core.a
+[ 31%] Built target aioi_core
+[ 32%] Linking CXX executable aioi_local_msc_diagnostic
+[ 34%] Linking CXX executable aioi_msc_reference
+[ 35%] Linking CXX executable aioi_timing_benchmark
+[ 37%] Linking CXX executable aioi_dtlx_profile
+[ 40%] Built target aioi_msc_model
+[ 43%] Linking CXX executable aioi
+[ 43%] Linking CXX executable aioi_dtlx_reuse_benchmark
+[ 45%] Linking CXX executable aioi_benchmark
+[ 46%] Built target aioi_msc_reference
+[ 50%] Built target aioi_coalescent_model
+[ 51%] Built target aioi_timing_benchmark
+[ 53%] Built target aioi_dtlx_profile
+[ 54%] Built target aioi_local_msc_diagnostic
+[ 56%] Built target aioi_dtlx_reuse_benchmark
+[ 57%] Built target aioi
+[ 59%] Built target aioi_benchmark
+[ 60%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 64%] Linking CXX executable aioi_local_msc_tests
+[ 64%] Linking CXX executable aioi_rate_reuse_tests
+[ 65%] Linking CXX executable aioi_msc_search
+[ 67%] Linking CXX executable aioi_input_tests
+[ 68%] Linking CXX executable aioi_timing_tests
+[ 70%] Linking CXX executable aioi_model_tests
+[ 71%] Linking CXX executable aioi_coalescent_reference
+[ 73%] Built target aioi_reconciliation_reuse_tests
+[ 76%] Built target aioi_model_tests
+[ 76%] Built target aioi_msc_search
+[ 79%] Built target aioi_input_tests
+[ 79%] Built target aioi_local_msc_tests
+[ 81%] Built target aioi_rate_reuse_tests
+[ 82%] Built target aioi_timing_tests
+[ 84%] Built target aioi_coalescent_reference
+[ 85%] Linking CXX executable aioi_msc_unknown_search
+[ 89%] Built target aioi_locus_coalescent_model
+[ 90%] Linking CXX executable aioi_coalescent_tests
+[ 92%] Linking CXX executable aioi_locus_msc
+[ 93%] Built target aioi_msc_unknown_search
+[ 95%] Linking CXX executable aioi_locus_coalescent_tests
+[ 96%] Built target aioi_coalescent_tests
+[ 98%] Built target aioi_locus_msc
+[100%] Built target aioi_locus_coalescent_tests

@@ -38,6 +38,9 @@ public:
     double finite_process_bound() const;
     LinearSolverStatistics linear_solver_statistics() const;
     ReconciliationCacheStatistics cache_statistics() const;
+    // Estimated owned working storage, excluding the shared immutable context.
+    // Includes vector capacities and bounded inside-cache accounting, not RSS.
+    std::size_t working_memory_bytes() const;
     // Shares only immutable species/mapping/observation/origin configuration.
     // Rate-dependent extinction, solvers and inside caches are always rebuilt.
     std::unique_ptr<UndatedDtl> with_parameters(DtlParameters) const;

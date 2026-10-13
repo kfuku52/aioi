@@ -1,0 +1,38 @@
+-- Configuring done (0.3s)
+-- Generating done (0.2s)
+-- Build files have been written to: /opt/benchmark/user/repos/aioi/build-rate-reuse
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/Plugin.cpp.o
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  6%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  6%] Built target aioi_beagle
+[  7%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/_deps/aioi_beagle_source-src/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[  9%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[  9%] Built target aioi_beagle_cpu
+[ 12%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 12%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 14%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+[ 18%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+[ 20%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 21%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:407:26: warning: declaration shadows a local variable [-Wshadow]
+  407 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:387:24: note: previous declaration is here
+  387 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:276:23: error: deduced conflicting types ('const std::vector<double> *' vs 'std::vector<double> *') for initializer list element type
+  276 |     for(const auto* v:{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right}) bytes+=v->capacity()*sizeof(double);
+      |                       ^~~~~~                                                ~~~~~~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+1 error generated.
+make[2]: *** [CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o] Error 1
+make[2]: *** Waiting for unfinished jobs....
+1 warning generated.
+1 warning generated.
+make[1]: *** [CMakeFiles/aioi_core.dir/all] Error 2
+make: *** [all] Error 2

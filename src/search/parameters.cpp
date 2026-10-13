@@ -3,7 +3,10 @@
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
+#include <bit>
 #include <cmath>
+#include <list>
+#include <map>
 #include <iomanip>
 #include <limits>
 #include <sstream>
@@ -15,9 +18,9 @@ double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.tran
 }
 ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::string,std::string> m,
     std::string origin,bool ascertainment,bool estimate_eta,SubstitutionParameters& s,
-    DtlParameters& p,std::unique_ptr<UndatedDtl>& d,SearchModel& model):
+    DtlParameters& p,std::unique_ptr<UndatedDtl>& d,SearchModel& model,bool reuse_rate_trials):
     report_(r),mapping_(std::move(m)),origin_(std::move(origin)),ascertainment_(ascertainment),
-    estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model) {
+    estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model),reuse_rate_trials_(reuse_rate_trials) {
     if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting propensities must be within [0,20]");
     if(s.kappa<.01||s.kappa>100||s.invariant_fraction>.99) invalid("ML starting DNA parameters exceed recorded optimization bounds");
     if(r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
@@ -41,20 +44,84 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
         // Extinction, hidden propagation and ascertainment do not depend on eta.
         // Keep one backend for consecutive eta trials; its subtree keys include eta.
         DtlParameters cached_rates=rates_;std::unique_ptr<UndatedDtl> cached;
+        using RateKey=std::array<std::uint64_t,3>;using ScoreKey=std::array<std::uint64_t,4>;
+        auto key=[](const DtlParameters& p) {return RateKey{std::bit_cast<std::uint64_t>(p.duplication),std::bit_cast<std::uint64_t>(p.transfer),std::bit_cast<std::uint64_t>(p.loss)};};
+        // Numeric backends live only in this fit. Scalar DTL scores may survive
+        // branch/Q updates, which do not enter DTL, for the exact same ordered
+        // mapped topology. No symmetric reordering or rounded rate/eta keys.
+        struct Backend {RateKey key;std::unique_ptr<UndatedDtl> value;};
+        std::list<Backend> backends;
+        if(reuse_rate_trials_) {
+            std::string shape;
+            auto visit=[&](auto&& self,NodeId id)->void {
+                const auto& node=tree.nodes[id];
+                if(node.leaf()) shape+=json_string(mapping_.at(node.label));
+                else {shape+='(';for(std::size_t i=0;i<node.children.size();++i) {if(i) shape+=',';self(self,node.children[i]);}shape+=')';}
+            };
+            visit(visit,tree.root);
+            if(shape!=rate_topology_) {rate_memo_.clear();rate_topology_=std::move(shape);}
+        }
+        auto& memo=rate_memo_;
+        constexpr std::size_t cache_bytes=4*1024*1024,cache_entries=4,memo_entries=512;
+        auto trim=[&]() {
+            std::size_t bytes=0;for(const auto& b:backends) bytes+=b.value->working_memory_bytes()+sizeof(Backend)+64;
+            while(!backends.empty()&&(bytes>cache_bytes||backends.size()>=cache_entries)) {
+                bytes-=backends.back().value->working_memory_bytes()+sizeof(Backend)+64;backends.pop_back();
+                ++rate_evictions_;timing_count(TimingCounter::dtl_rate_cache_evictions);
+            }
+            rate_peak_bytes_=std::max(rate_peak_bytes_,bytes);
+        };
         auto evaluate=[&](DtlParameters p,double eta,JointScore& out) {
             if(!consume()) return false;
             out=score;
+            const auto rk=key(p);const ScoreKey sk{rk[0],rk[1],rk[2],std::bit_cast<std::uint64_t>(eta)};
+            RateMemo value{};bool found=false;
+            // The incumbent backend may carry F entries from intervening root/
+            // topology scans. Keep its original evaluation path (and floating
+            // operand provenance); memoize only cold non-incumbent rate trials.
+            const bool memoize=reuse_rate_trials_&&!same(p,rates_);
+            if(memoize) {
+                const auto hit=memo.find(sk);
+                if(hit!=memo.end()) {value=hit->second;found=true;++rate_score_hits_;timing_count(TimingCounter::dtl_rate_score_hits);}
+            }
             try {
-                const UndatedDtl* backend=nullptr;
-                if(same(p,rates_)) {backend=dtl_.get();++backend_reuses_;}
-                else if(cached&&same(p,cached_rates)) {backend=cached.get();++backend_reuses_;}
-                else {cached=make_dtl(p);cached_rates=p;backend=cached.get();++backend_builds_;}
-                const auto r=backend->evaluate(tree,eta);
-                out.reconciliation=r.log_likelihood;out.ascertainment_correction=r.log_ascertainment_correction;out.parameter_prior=eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);out.objective=out.sequence+r.log_likelihood+out.parameter_prior;
-                if(out.objective>global_score.objective+1e-8) {global=p;global_eta=eta;global_score=out;++updates_;}
+                if(!found) {
+                    const UndatedDtl* backend=nullptr;
+                    if(same(p,rates_)) {backend=dtl_.get();++backend_reuses_;}
+                    else if(!reuse_rate_trials_) {
+                        if(cached&&same(p,cached_rates)) {backend=cached.get();++backend_reuses_;}
+                        else {cached=make_dtl(p);cached_rates=p;backend=cached.get();++backend_builds_;}
+                    } else {
+                        if(cached&&same(p,cached_rates)) {++backend_reuses_;}
+                        else {
+                            auto hit=std::find_if(backends.begin(),backends.end(),[&](const auto& b) {return b.key==rk;});
+                            std::unique_ptr<UndatedDtl> selected;
+                            if(hit!=backends.end()) {selected=std::move(hit->value);backends.erase(hit);++backend_reuses_;++rate_backend_hits_;timing_count(TimingCounter::dtl_rate_backend_hits);}
+                            // The active trial slot is the original one-backend
+                            // baseline cache, including large models. Only the
+                            // additional retired models have the4MiB/3slot cap.
+                            if(cached) backends.push_front({key(cached_rates),std::move(cached)});
+                            trim();
+                            if(selected) cached=std::move(selected);
+                            else {cached=make_dtl(p);++backend_builds_;}
+                            cached_rates=p;
+                        }
+                        backend=cached.get();
+                    }
+                    const auto r=backend->evaluate(tree,eta);value={r.log_likelihood,r.log_ascertainment_correction,false};
+                }
+                if(value.infeasible) {++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;}
+                else {
+                    out.reconciliation=value.likelihood;out.ascertainment_correction=value.correction;out.parameter_prior=eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);out.objective=out.sequence+value.likelihood+out.parameter_prior;
+                    if(out.objective>global_score.objective+1e-8) {global=p;global_eta=eta;global_score=out;++updates_;}
+                }
             } catch(const Error& e) {
                 if(e.code()!=ExitCode::input) throw;
-                ++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;
+                ++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;value={0,0,true};
+            }
+            if(reuse_rate_trials_) {
+                if(memoize&&!found) {if(memo.size()>=memo_entries) memo.clear();memo.emplace(sk,value);}
+                trim(); // Includes cache growth and a lazily allocated LU.
             }
             return true;
         };
@@ -107,8 +174,10 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             if(!complete) break;
         }
         if(!same(global,rates_)) {
-            if(cached&&same(global,cached_rates)) dtl_=std::move(cached);
-            else {dtl_=make_dtl(global);++backend_builds_;}
+            const auto selected=std::find_if(backends.begin(),backends.end(),[&](const auto& b) {return b.key==key(global);});
+            if(reuse_rate_trials_&&selected!=backends.end()) dtl_=std::move(selected->value);
+            else if(cached&&same(global,cached_rates)) dtl_=std::move(cached);
+            else {backends.clear();cached.reset();dtl_=make_dtl(global);++backend_builds_;}
         }
         rates_=global;model_.eta=global_eta;score=global_score;model_.reconciliation=dtl_.get();
         if(!complete) return false;
@@ -166,7 +235,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 std::string ParameterEstimator::diagnostics(const Tree& tree) {
     TimingScope timing(TimingPhase::parameter_diagnostics);
     std::ostringstream out;out<<std::setprecision(17);
-    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
+    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"DTL_rate_score_reuses\":"<<rate_score_hits_<<",\"DTL_rate_backend_hits\":"<<rate_backend_hits_<<",\"DTL_rate_cache_evictions\":"<<rate_evictions_<<",\"DTL_rate_cache_peak_accounted_bytes\":"<<rate_peak_bytes_<<",\"DTL_rate_cache_entry_limit\":4,\"DTL_rate_retired_entry_limit\":3,\"DTL_rate_active_backend_excluded_from_byte_cap\":true,\"DTL_rate_cache_accounting_limit_bytes\":4194304,\"DTL_rate_score_entry_limit\":512,\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
     bool comma=false;
     if(dtl_) for(unsigned axis=0;axis<4;++axis) {
         if((axis==1&&report_.reconciliation=="DL")||(axis==3&&!estimate_eta_)) continue;

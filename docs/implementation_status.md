@@ -1,5 +1,71 @@
 # Implementation status
 
+## Exact DTL rate-trial reuse and memory (2026-10-13)
+
+M4 retains the active trial backend and adds up to3 retired exact-rate backends
+under a4MiB accounting cap. Up to512 non-incumbent scalar scores survive only
+the same ordered mapped topology; branch/Q changes recompute sequence/prior.
+No rate rounding, warm starts, optimizer/likelihood changes, skipped logical
+trial charges or MSC regularization. M3 reuses recipient/extinction/Neumann
+scratch and lazily builds the original dense hidden system only when required;
+the same dense fallback remains. New rates still require dense certification.
+The4MiB bound excludes the existing active/incumbent, shared context, transient
+construction and allocator overhead, and is not a total-RSS bound.
+
+Final Release/reference CTest **27/27**, ASan/UBSan native **19/19** pass.
+New rate suite **1,026 checks/48 paired configurations** checks exact fitted
+rates/eta/scores/evaluations/partial states, DL/DTLX, detection/origin/prior,
+different-root replay, actual byte eviction, lazy dense and dense fallback.
+Observed109 scalar hits/24 retired hits/9,779 evictions. Initial compile error
+in a const/mutable pointer initializer list repaired; initial/final logs retained.
+Reference/benchmark/test-off native build finds no Python, cleared environment/
+unavailable-PATH80trial auto-DTLX returns expected exit6. Original21-file
+manifest and22ZIP entries unchanged. No deployment/T-B01..08 completion claim.
+
+Frozen de4797f baseline, fresh seed2026121401,16 independent families/104inputs:
+**208 equal60000-counted-allowance runs** (180success/28partial), all **104
+scientific state/tree/score/logical diagnostics/trace pairs exactly agree**.
+Operational backend/cache counters change by design. Wall median ratio
+**.949491** (~5.05% shorter); family geometric ratio **.951684**,95%CI
+**[.938802,.966264]**. Single host Apple M2 Max/1thread/serial primary.
+
+**416 equal2s portfolios/2119children** all return verified incumbents, overrun0.
+Startup/initialization/fits/search/final verification/diagnostics/output/restarts/
+killed work charged. Predefined common ascending checkpoint caps, early
+convergence allowed. Eta family MAE **.279365→.278671**,95%delta CI
+**[-.002083,0]**; all-family normalized RF **.054969→.054969**,CI[0,0].
+Only1/208objective pair and1/192eta-error pair improve; RF all tied. Accuracy
+superiority is not established. This remains a development emitted-result
+portfolio, not native graceful time-limit/resume; killed intermediate state lost.
+MSC controls have no eta truth and MSC regularization remains off.
+
+20fixed kernels×2engines:38success/2timeout; all19common completed checksum/
+fit-count/scientific diagnostic pairs exact. Actual rate-fit8cases shorten by
+3.5..12.2%; cold-new-rate kernels have mixed speed results.1000balanced
+rates13.748→14.091s;1000ladder both30s timeout. Native generator bypasses
+existing512parser-depth limit; these are fixed workloads, not full1000-leaf
+inference or1000species/10000gene acceptance. One supplemental native smoke
+overlapped a128ladder kernel; both members remeasured serially, originals
+preserved, extra2processes. Primary accuracy/speed runs unaffected.
+
+External wait4 peak RSS includes every timed-out child; portfolio maximum is
+over all attempts. Same-count medians **6.359→6.281MiB**, same-time medians
+**6.320→6.281MiB**, family difference CIs include0.32balanced rate-fit grows
+**5.813→7.750MiB** with saved backends;1000balanced cold rates falls
+**264.844→203.141MiB** from lazy dense storage/copy elimination. Cache storage
+can increase RSS despite its additional-byte cap. Memory missing0.
+
+Independent audit:2300contracts/budgets/monotonic traces,416selections,1248
+DendroPy RF comparisons,110unique-state SciPy/archived dense-raw replays;
+max errors5.46e-12(sequence)/9.09e-13(dense scores),2367process RSS checks,
+416portfolio maxima and1150retired-cap records.141source/12binary-library/
+380input/23original hashes verified. Serial metadata-selected12extra profiles
+match unprofiled states; median rate-fit ratio.9121,backend.8806,certificate.9880.
+1000balanced kernel still spends37.11% in certificate and62.75% in inside
+evaluation; small-family certificate1.30%,inside30.61%. Large certification
+and root/inside reuse remain next targets, with native interrupted-state saving.
+See [implementation/results/reproduction](dtlx_rate_reuse.md). No remote action.
+
 ## Sequence root-side and dependency reuse (2026-10-13)
 
 M6 replaces serialized subtree keys with exact ordered child-token/branch-bit

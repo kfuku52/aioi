@@ -1,0 +1,93 @@
+#include "aioi/parameters.hpp"
+#include "aioi/timing.hpp"
+#include "aioi/error.hpp"
+#include <cmath>
+#include <iostream>
+#include <regex>
+#include <stdexcept>
+
+namespace {
+std::size_t checks=0;
+void expect(bool ok,const char* message) {++checks;if(!ok) throw std::runtime_error(message);}
+void close(double a,double b) {expect(a==b||(std::isfinite(a)&&std::isfinite(b)&&std::abs(a-b)<1e-9),"Rate fit does not match independent dense likelihood");}
+aioi::QualityResult quality(const aioi::Tree& s,double rho) {aioi::QualityResult q;for(const auto& label:s.leaf_labels()) q.species[label].detection=rho;return q;}
+std::size_t field(const std::string& s,const std::string& key) {
+    std::smatch match;expect(std::regex_search(s,match,std::regex("\""+key+"\":([0-9]+)")),"Missing rate reuse accounting");return std::stoull(match[1]);
+}
+std::string balanced(const std::vector<std::string>& s,std::size_t a,std::size_t b) {if(b-a==1) return s[a];const auto m=(a+b)/2;return "("+balanced(s,a,m)+","+balanced(s,m,b)+")";}
+}
+int main() {try {
+    aioi::ValidationReport report;report.species_tree=aioi::parse_newick("((A,B),(C,D));",true);report.model=aioi::parse_model("JC",aioi::Datatype::dna);
+    report.alignment=aioi::parse_fasta(">a\nACGTACGT\n>b\nTCGTACGT\n>c\nGGGTATGT\n>d\nACGTATGC\n>e\nTCGTTCGC\n>f\nGGGTTCGC\n","dna");
+    const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"}};
+    auto tree=aioi::parse_newick("(((a:.1,c:.1):.1,b:.1):.1,(d:.1,(e:.1,f:.1):.1):.1);",false);
+    std::size_t memo_hits=0,backend_hits=0,evictions=0;
+    for(unsigned config=0;config<6;++config) for(std::size_t cap:{1,2,5,20,80,250,800,4000}) {
+        report.reconciliation=config==0?"DL":"DTLX";report.quality=quality(report.species_tree,config%2?1:.1);
+        const std::string origin=config%2?"crown":"uniform";
+        aioi::SubstitutionParameters sub;const auto subst=aioi::make_substitution(report.model,aioi::Datatype::dna,sub);
+        std::array<aioi::DtlParameters,2> rates;std::array<aioi::JointScore,2> scores;std::array<double,2> eta{};std::array<std::size_t,2> used{};std::array<bool,2> complete{};
+        for(unsigned mode=0;mode<2;++mode) {
+            rates[mode]={.1,config==0?0:.04,.2};aioi::SequenceLikelihood seq(report.alignment,subst);
+            auto dtl=std::make_unique<aioi::UndatedDtl>(report.species_tree,report.quality,mapping,rates[mode],origin);
+            const double initial_eta=config==0||config==1?0:config==2?1:.3;
+            aioi::SearchModel model{seq,dtl.get(),initial_eta,{}};
+            if(config>=4) {model.eta_penalty=4;model.eta_precision=16;model.eta_center=.25;model.eta_hint=.9;}
+            scores[mode]=aioi::score_tree(tree,seq,dtl.get(),model.eta,model.eta_penalty,model.eta_precision,model.eta_center);used[mode]=1;
+            aioi::ParameterEstimator fit(report,mapping,origin,true,config!=0,sub,rates[mode],dtl,model,mode==1);
+            complete[mode]=fit.fit(tree,scores[mode],used[mode],cap);eta[mode]=model.eta;expect(used[mode]<=cap,"Reused trial escaped evaluation cap");
+            aioi::UndatedDtl dense(report.species_tree,report.quality,mapping,rates[mode],origin,true,false);
+            close(scores[mode].reconciliation,dense.evaluate(tree,model.eta).log_likelihood);
+            close(scores[mode].objective,aioi::score_tree(tree,seq,&dense,model.eta,model.eta_penalty,model.eta_precision,model.eta_center).objective);
+            const auto diag=fit.diagnostics(tree);
+            expect(field(diag,"DTL_rate_cache_peak_accounted_bytes")<=4194304,"Retained backend accounting limit exceeded");
+            memo_hits+=field(diag,"DTL_rate_score_reuses");backend_hits+=field(diag,"DTL_rate_backend_hits");evictions+=field(diag,"DTL_rate_cache_evictions");
+            // A subsequent different topology/parameter fit must start with a
+            // fresh rate table, even after an interrupted first fit.
+            auto moved=aioi::root_candidates(tree).back();auto score=aioi::score_tree(moved,seq,dtl.get(),model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
+            std::size_t n=1;fit.fit(moved,score,n,80);
+            close(score.objective,aioi::score_tree(moved,seq,dtl.get(),model.eta,model.eta_penalty,model.eta_precision,model.eta_center).objective);
+        }
+        expect(used[0]==used[1]&&complete[0]==complete[1],"Rate reuse changed stopping or evaluation count");
+        expect(eta[0]==eta[1]&&rates[0].duplication==rates[1].duplication&&rates[0].transfer==rates[1].transfer&&rates[0].loss==rates[1].loss,"Rate reuse changed fitted parameters");
+        expect(scores[0].sequence==scores[1].sequence&&scores[0].reconciliation==scores[1].reconciliation&&scores[0].objective==scores[1].objective,"Rate reuse perturbed exact incumbent score");
+    }
+    expect(memo_hits>0&&backend_hits>0&&evictions>0,"Rate reuse/eviction fixtures exercised no cache");
+    {
+        // Three dense working backends already exceed the byte bound before
+        // the four-entry bound. Exercise accounting on actual rare-detection
+        // rate trials, not just small-model entry-count eviction.
+        std::vector<std::string> names;for(unsigned i=0;i<128;++i) names.push_back("S"+std::to_string(i));
+        auto r=report;r.species_tree=aioi::parse_newick(balanced(names,0,names.size())+";",true);r.quality=quality(r.species_tree,1e-6);r.reconciliation="DTLX";
+        const std::map<std::string,std::string> m{{"a","S0"},{"b","S8"},{"c","S16"},{"d","S24"},{"e","S31"},{"f","S0"}};
+        aioi::SubstitutionParameters sub;aioi::DtlParameters p{.1,.04,.2};aioi::SequenceLikelihood seq(r.alignment,aioi::make_substitution(r.model,aioi::Datatype::dna));
+        auto dtl=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,m,p);auto inside=dtl->evaluate(tree,.3);
+        expect(dtl->working_memory_bytes()>4194304/3,"Byte-eviction fixture does not allocate large dense state");
+        aioi::SearchModel model{seq,dtl.get(),.3,{}};auto score=aioi::score_tree(tree,seq,dtl.get(),model.eta);std::size_t used=1;
+        aioi::ParameterEstimator fit(r,m,"uniform",true,true,sub,p,dtl,model);fit.fit(tree,score,used,20);const auto diag=fit.diagnostics(tree);
+        expect(field(diag,"DTL_rate_cache_evictions")>0,"Large working backends did not exercise eviction");
+        expect(field(diag,"DTL_rate_cache_peak_accounted_bytes")<=4194304,"Growing dense working states escaped retained byte limit");
+        close(score.objective,aioi::score_tree(tree,seq,dtl.get(),model.eta).objective);(void)inside;
+    }
+    std::vector<std::string> labels;for(unsigned i=0;i<32;++i) labels.push_back("S"+std::to_string(i));
+    const auto species=aioi::parse_newick(balanced(labels,0,labels.size())+";",true);
+    const std::map<std::string,std::string> large_map{{"a","S0"},{"b","S8"},{"c","S16"},{"d","S24"},{"e","S31"},{"f","S0"}};
+    {
+        aioi::TimingSession timer(true);aioi::UndatedDtl fast(species,quality(species,.8),large_map,{.02,.01,.3});
+        const auto initial=fast.working_memory_bytes();
+        expect(timer.counters()[static_cast<std::size_t>(aioi::TimingCounter::dtl_dense_systems)]==0,"Iterative backend eagerly allocated dense hidden matrix");
+        aioi::UndatedDtl dense(species,quality(species,.8),large_map,{.02,.01,.3},"uniform",true,false);
+        expect(initial<dense.working_memory_bytes(),"Lazy dense backend did not reduce owned initial memory");
+        for(double eta:{0.,.3,1.,.3}) close(fast.evaluate(tree,eta).log_likelihood,dense.evaluate(tree,eta).log_likelihood);
+        expect(fast.linear_solver_statistics().iterative>0,"Lazy iterative path never solved actual inside");
+        expect(fast.working_memory_bytes()>=initial,"Memory accounting omitted numerical/cache growth");
+    }
+    {
+        aioi::TimingSession timer(true);aioi::UndatedDtl fallback(species,quality(species,1e-6),large_map,{.9,.001,1});
+        aioi::UndatedDtl dense(species,quality(species,1e-6),large_map,{.9,.001,1},"uniform",true,false);
+        close(fallback.evaluate(tree,.5).log_likelihood,dense.evaluate(tree,.5).log_likelihood);
+        expect(fallback.linear_solver_statistics().dense>0,"Dense numerical fallback was lost");
+        expect(timer.counters()[static_cast<std::size_t>(aioi::TimingCounter::dtl_dense_systems)]>0,"Fallback dense matrix allocation missing");
+    }
+    std::cout<<"Rate reuse checks="<<checks<<", score hits="<<memo_hits<<", backend hits="<<backend_hits<<", evictions="<<evictions<<"; exact fit/budget/incumbent and independent dense/lazy fallback verified\n";
+}catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

@@ -82,7 +82,7 @@ struct UndatedDtl::Impl {
     const std::vector<double>& rho;const std::vector<double>& q;
     const std::vector<std::vector<std::size_t>>& recipients;
     std::vector<double> ps,pd,pt,pl,e,e_ext;
-    mutable std::unique_ptr<Lu> solver;std::vector<double> dense_system,certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
+    mutable std::unique_ptr<Lu> solver;mutable std::vector<double> dense_system;std::vector<double> certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
     std::size_t n;bool optimized,triangular;
     const std::vector<NodeId>& order;
     std::vector<double> diagonal,left,right;
@@ -104,10 +104,13 @@ struct UndatedDtl::Impl {
         return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
     }
     mutable LinearSolverStatistics statistics;
-    std::vector<double> recipient_means(const std::vector<double>& values) const {
-        std::vector<double> means(n,0);
-        if(!optimized) {for(std::size_t i=0;i<n;++i) {for(auto j:recipients[i]) means[i]+=values[j];if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return means;}
-        std::vector<long double> subtree(n),ancestors(n,0);
+    // Per-backend scratch. No shared globals or warm starts; every invocation
+    // overwrites it in the original order, including zeroing ancestor sums.
+    mutable std::vector<long double> subtree,ancestors;
+    void recipient_means(const std::vector<double>& values,std::vector<double>& means) const {
+        means.assign(n,0);
+        if(!optimized) {for(std::size_t i=0;i<n;++i) {for(auto j:recipients[i]) means[i]+=values[j];if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return;}
+        subtree.resize(n);ancestors.assign(n,0);
         for(auto i:order) {subtree[i]=values[i];for(auto c:species.nodes[i].children) subtree[i]+=subtree[c];}
         for(auto it=order.rbegin();it!=order.rend();++it) for(auto c:species.nodes[*it].children) ancestors[c]=ancestors[*it]+values[*it];
         const auto total=subtree[species.root];
@@ -118,16 +121,28 @@ struct UndatedDtl::Impl {
             if(sum<1e-10L*total) {sum=0;for(auto j:recipients[i]) sum+=values[j];}
             means[i]=static_cast<double>(sum/static_cast<long double>(recipients[i].size()));
         }
-        return means;
+    }
+    std::vector<double> recipient_means(const std::vector<double>& values) const {std::vector<double> means;recipient_means(values,means);return means;}
+    void prepare_dense_system() const {
+        if(!dense_system.empty()) return;
+        TimingScope timing(TimingPhase::dtl_dense_setup);
+        std::vector<double> hidden(n*n,0);
+        for(std::size_t i=0;i<n;++i) {
+            hidden[i*n+i]=1-diagonal[i];
+            for(auto j:recipients[i]) hidden[i*n+j]+=pt[i]*e[i]/static_cast<double>(recipients[i].size());
+            const auto& c=species.nodes[i].children;
+            if(!c.empty()) {hidden[i*n+c[0]]+=left[i];hidden[i*n+c[1]]+=right[i];}
+        }
+        dense_system=identity_minus(std::move(hidden),n);timing_count(TimingCounter::dtl_dense_systems);
     }
     std::vector<double> solve(std::vector<double> source) const {
         if(!triangular) {
             if(optimized&&n>=31&&hidden_bound<.95) {
                 double norm=0;for(double v:source) norm=std::max(norm,std::abs(v));
                 if(norm==0) return source;
-                auto x=source;std::vector<double> next(n);
+                auto x=source;std::vector<double> next(n),means;
                 for(unsigned iteration=0;iteration<128;++iteration) {
-                    const auto means=recipient_means(x);double delta=0;
+                    recipient_means(x,means);double delta=0;
                     for(std::size_t i=0;i<n;++i) {
                         next[i]=source[i]+(1-diagonal[i])*x[i]+pt[i]*e[i]*means[i];
                         const auto& c=species.nodes[i].children;if(!c.empty()) next[i]+=left[i]*x[c[0]]+right[i]*x[c[1]];
@@ -139,8 +154,8 @@ struct UndatedDtl::Impl {
                     const double tail=delta*hidden_bound/(1-hidden_bound);bool relative=true;
                     for(std::size_t i=0;i<n;++i) if(tail*certificate[i]>1e-12*std::abs(x[i])) {relative=false;break;}
                     if(relative) {
-                        const auto means_x=recipient_means(x);double residual_x=0;
-                        for(std::size_t i=0;i<n;++i) {double value=diagonal[i]*x[i]-pt[i]*e[i]*means_x[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*x[c[0]]+right[i]*x[c[1]];residual_x=std::max(residual_x,std::abs(value-source[i]));}
+                        recipient_means(x,means);double residual_x=0;
+                        for(std::size_t i=0;i<n;++i) {double value=diagonal[i]*x[i]-pt[i]*e[i]*means[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*x[c[0]]+right[i]*x[c[1]];residual_x=std::max(residual_x,std::abs(value-source[i]));}
                         if(residual_x<=1e-12*norm) {++statistics.iterative;statistics.max_iterations=std::max(statistics.max_iterations,std::size_t(iteration+1));timing_count(TimingCounter::dtl_iterative_solves);timing_max(TimingCounter::dtl_max_iterations,iteration+1);return x;}
                         break;
                     }
@@ -148,7 +163,7 @@ struct UndatedDtl::Impl {
             }
             // Same exact model/equation, numerical fallback only. The dense
             // factorization is created lazily and then reused for this model.
-            if(!solver) {TimingScope timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system);}
+            if(!solver) {prepare_dense_system();TimingScope timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system);}
             ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
         }
         ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
@@ -185,7 +200,7 @@ struct UndatedDtl::Impl {
                 for(auto j:recipients[i]) mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());
                 for(auto j:s.nodes[i].children) mean[i*n+j]+=ps[i];
             }
-            try {certificate=Lu(identity_minus(mean,n)).solve(std::vector<double>(n,1));}
+            try {certificate=Lu(identity_minus(std::move(mean),n)).solve(std::vector<double>(n,1));}
             catch(const Error&) {invalid("Undated DTL process is not certified subcritical (singular mean-progeny system)");}
         }
         const auto recipient_certificate=recipient_means(certificate);
@@ -199,10 +214,10 @@ struct UndatedDtl::Impl {
         }
         auto solve_extinction=[&](bool biological) {
             TimingScope extinction_timing(biological?TimingPhase::extinction_biological:TimingPhase::extinction_observed);
-            std::vector<double> current(n,0),next(n,0);bool converged=false;
+            std::vector<double> current(n,0),next(n,0),means;bool converged=false;
             for(std::size_t iteration=0;iteration<100000;++iteration) {
                 timing_count(TimingCounter::dtl_extinction_iterations);
-                double difference=0;const auto means=recipient_means(current);
+                double difference=0;recipient_means(current,means);
                 for(std::size_t i=0;i<n;++i) {
                     const double w=means[i];
                     const auto& children=s.nodes[i].children;
@@ -218,7 +233,7 @@ struct UndatedDtl::Impl {
             if(!converged) throw Error(ExitCode::numerical,"Extinction minimal fixed point did not converge");
             // Report the residual of the returned iterate, rather than its
             // last update. Observed and biological extinction are both checked.
-            const auto means=recipient_means(current);
+            recipient_means(current,means);
             for(std::size_t i=0;i<n;++i) {
                 const double w=means[i];
                 const auto& children=s.nodes[i].children;
@@ -231,19 +246,17 @@ struct UndatedDtl::Impl {
         };
         e=solve_extinction(false);e_ext=solve_extinction(true);
         TimingScope hidden_timing(TimingPhase::dtl_hidden_setup);
-        std::vector<double> hidden(triangular?0:n*n,0);diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=recipient_means(e);
+        diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=recipient_means(e);
         for(std::size_t i=0;i<n;++i) {
             const double w=means[i];diagonal[i]=1-2*pd[i]*e[i]-pt[i]*w;
             const auto& children=s.nodes[i].children;
             if(!children.empty()) {left[i]=ps[i]*e[children[1]];right[i]=ps[i]*e[children[0]];}
             if(triangular) {if(!(diagonal[i]>1e-14)) throw Error(ExitCode::numerical,"Singular triangular reconciliation system");continue;}
-            hidden[i*n+i]=1-diagonal[i];
-            for(auto j:recipients[i]) hidden[i*n+j]+=pt[i]*e[i]/static_cast<double>(recipients[i].size());
-            if(!children.empty()) {hidden[i*n+children[0]]+=left[i];hidden[i*n+children[1]]+=right[i];}
         }
         if(!triangular) {
-            dense_system=identity_minus(hidden,n);hidden_bound=0;const auto means_h=recipient_means(certificate);
+            hidden_bound=0;const auto means_h=recipient_means(certificate);
             for(std::size_t i=0;i<n;++i) {double value=(1-diagonal[i])*certificate[i]+pt[i]*e[i]*means_h[i];const auto& c=species.nodes[i].children;if(!c.empty()) value+=left[i]*certificate[c[0]]+right[i]*certificate[c[1]];hidden_bound=std::max(hidden_bound,value/certificate[i]);}
+            if(!optimized||n<31||hidden_bound>=.95) prepare_dense_system();
             if(!optimized) solver=std::make_unique<Lu>(dense_system);
         }
         z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);
@@ -258,6 +271,13 @@ std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized)));
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size();return s;}
+std::size_t UndatedDtl::working_memory_bytes() const {
+    const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes;
+    for(const auto* v:std::array<const std::vector<double>*,11>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right}) bytes+=v->capacity()*sizeof(double);
+    bytes+=(p.subtree.capacity()+p.ancestors.capacity())*sizeof(long double);
+    if(p.solver) bytes+=sizeof(Lu)+(p.solver->original.capacity()+p.solver->a.capacity())*sizeof(double)+p.solver->pivots.capacity()*sizeof(std::size_t);
+    return bytes;
+}
 const std::vector<double>& UndatedDtl::extinction() const {return impl_->e;}
 const std::vector<double>& UndatedDtl::biological_extinction() const {return impl_->e_ext;}
 double UndatedDtl::ascertainment_probability() const {return impl_->z;}

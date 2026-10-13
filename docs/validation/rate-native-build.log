@@ -1,0 +1,7 @@
+[ 18%] Built target aioi_beagle
+[ 27%] Built target aioi_beagle_cpu
+[ 31%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 36%] Linking CXX static library libaioi_core.a
+[ 90%] Built target aioi_core
+[ 95%] Linking CXX executable aioi
+[100%] Built target aioi

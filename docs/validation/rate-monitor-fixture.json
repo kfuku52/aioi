@@ -1,0 +1,10 @@
+{
+  "folder": ".validation/rate-monitor-fixture",
+  "exit_code": 1,
+  "status": "timeout",
+  "wall_seconds": 0.20293058303650469,
+  "finished_before_deadline": false,
+  "resource_fallback": false,
+  "cpu_seconds": 0.0,
+  "process_peak_rss_bytes": 48889856
+}

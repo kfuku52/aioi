@@ -1,0 +1,11 @@
+{
+  "result_files_verified": 20117,
+  "all_result_hashes_match": true,
+  "ignored_raw_directory": "benchmarks/results/rate-reuse-heldout",
+  "source_binary_original_hashes_match": true,
+  "serial_kernel_recheck_selected": true,
+  "contended_kernel_original_preserved": true,
+  "serial_profiles_selected": true,
+  "whole_portfolio_RSS_includes_interrupted_children": true,
+  "figure_visually_checked": true
+}

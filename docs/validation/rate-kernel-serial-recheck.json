@@ -1,0 +1,57 @@
+{
+  "reason": "A separate0.12s native independence smoke overlapped the original reuse rate-fit128/128ladder process; both members of that pair remeasured serially after all timed work ended. Original records preserved, no outcome-based selection.",
+  "pairs": [
+    {
+      "original": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/rate-reuse-heldout/kernels/rate-fit-s128-g128-ladder-JC/baseline",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 12.897548916982487,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 12.78,
+        "process_peak_rss_bytes": 25985024,
+        "case": "rate-fit-s128-g128-ladder-JC",
+        "method": "baseline"
+      },
+      "recheck": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/rate-reuse-heldout/kernels-serial-recheck/rate-fit-s128-g128-ladder-JC/baseline",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 13.474039416993037,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 13.15,
+        "process_peak_rss_bytes": 25968640,
+        "case": "rate-fit-s128-g128-ladder-JC",
+        "method": "baseline"
+      }
+    },
+    {
+      "original": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/rate-reuse-heldout/kernels/rate-fit-s128-g128-ladder-JC/reuse",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 12.596205916954204,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 12.52,
+        "process_peak_rss_bytes": 26329088,
+        "case": "rate-fit-s128-g128-ladder-JC",
+        "method": "reuse"
+      },
+      "recheck": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/rate-reuse-heldout/kernels-serial-recheck/rate-fit-s128-g128-ladder-JC/reuse",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 13.042022624984384,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 12.78,
+        "process_peak_rss_bytes": 28016640,
+        "case": "rate-fit-s128-g128-ladder-JC",
+        "method": "reuse"
+      }
+    }
+  ]
+}
