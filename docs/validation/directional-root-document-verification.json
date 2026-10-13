@@ -1,0 +1,18 @@
+{
+  "status": "verified",
+  "checks": {
+    "wall_rows": 4,
+    "scale_rows": 11,
+    "return_rows": 4,
+    "kernel_rows": 6,
+    "test_logs": 2,
+    "native_smoke": 1,
+    "profile_sums": 4,
+    "document_hashes": 3
+  },
+  "documents_sha256": {
+    "dtlx_directional_root.md": "8478d1e8bf8c1e9802bdb6f8e06991ba88d10a11d7a6be8f833cc83e52e25763",
+    "implementation_status.md": "e5b2895399f7db3d1957106deddc852e4703a302940a8ee97def278c767e95ab",
+    "five_method_comparison.md": "8cb5c64e3ec2c55dcdf43db6b2489b9f3db37dd9c8cf9ec7f021404b5bde7b45"
+  }
+}

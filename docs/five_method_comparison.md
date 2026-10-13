@@ -12,11 +12,11 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 
 | 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0.1300 | 0.0628 | 0.1847 | 11.2642 | — |
-| GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0.0981 | 0.0466 | 0.1917 | 11.3111 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.2969 | 6.8659 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.2983 | 6.8890 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9142 | 8.3542 | 0.1716 |
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1782 | 11.2545 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1851 | 11.2992 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3161 | 6.9024 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3149 | 6.9144 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9464 | 8.4043 | 0.1716 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -43,13 +43,26 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-lu-batch/sessions/20261014T062322-d574cf1f`
+保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-directional-root-serial/sessions/20261014T081028-977171ac`
 
+## 方向別inside再利用版の測定
 
-独立最終検証のLUバッチ版への更新（2026-10-14）: 実際の `build-lu-batch/aioi` でaioi336件を500000上限で新規測定し、旧positive-scalar版と推定値・科学状態・score・木・traceが一致（score最大差0）。保持するresourceの計上値1項目は別比較。GeneRax224件は完全一致execution keyと出力inventoryを検証して再利用し、原測定の日時・コマンド・hashをresults.jsonに保持する。全560件success、partial／failed／timeout／missing／lateは各0。
+2026-10-14、実バイナリ `build-directional-root/aioi`。
+`benchmarks/results/fair-directional-root-serial/`、timing epoch
+`directional-root-serial-20261014-2026122001`。
+全5手法560/560は新規測定でsuccess。GeneRaxの過去測定は今回の表に再利用していない。
+最初の実行 `fair-directional-root/` は照合処理と一部重なったため、
+全560行とcacheを保存して主表の時間から除外した。新しいepochは全入力・全手法を
+再実行し、精度を見て入力・手法を選んでいない。
 
-GeneRax原測定: 2026-10-13 17:18:28～17:19:23 JST。新aioi測定: 2026-10-14 06:23:22～06:26:28 JST。記録されたmacOS27.0.1 arm64／Apple M2 Max／1 worker／collector／入力・設定は一致するが、負荷・熱状態の一致は保証できない。旧測定は新規同時期測定として扱わない。
+単一反復の固定regression suiteであり、同評価回数・同実消費時間の比較ではない。
+新しいnative-only104入力の同work／同2秒／1000葉全根試験とは母数が異なる。
+1000種／1000葉の全1997根は固定率・固定η・branch-offで3/3が約29～30秒で
+検証済みpartialを返した。automatic-η／枝／樹形ML収束を確認した結果ではない。
+メモリと小規模入力の時間増加を含む詳細は
+[方向別insideの検証](dtlx_directional_root.md)を参照。
 
-[LUバッチ実装・同評価回数・同時間予算・メモリ・大規模返却率](dtlx_lu_batch.md)。以前の表は `benchmarks/results/fair-final-aggregation/`、新表は `benchmarks/results/fair-lu-batch/` に保持。独立監査RF1120/native schema336/GeneRax契約224/保存結果560を確認。cache再実行560件も全再利用で、追加inference0、キー・status・精度・wall・RSSは同一。固定回帰コホートのRFとη誤差は変わらない。
-
-使用方法: `python3 benchmarks/generax/fair_compare.py --aioi build-lu-batch/aioi`。検証済みcacheから完全一致結果を再利用し、全5手法のstatusと母数を保持して更新する。
+全手法の記録日時: 2026-10-14 08:10:29～08:14:23 JST。
+cache確認では560/560再利用、新規推論0、key・status・metrics・wall・RSSが不変。
+独立検証はinventory560、GeneRax DL/DTL contract224、native schema336、RF1120。
+前回とnative336推定状態／木／traceが一致しscore最大差0、GeneRax224科学metricも一致した。

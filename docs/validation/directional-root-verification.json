@@ -1,0 +1,14 @@
+{
+  "status": "verified",
+  "checks": {
+    "portfolio_max_RSS": 416,
+    "native_schema_budget_trace": 2293,
+    "independent_RF": 1248,
+    "exact_process_peak_RSS": 2370,
+    "large_prefix_contracts": 19,
+    "source_sha256": 192,
+    "binary_sha256": 10,
+    "original_sha256": 23,
+    "input_sha256": 464
+  }
+}

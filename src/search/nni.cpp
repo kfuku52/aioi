@@ -252,6 +252,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(options.root_search!="fixed") {
             // adaptive currently performs the full edge scan, too. It never
             // silently drops roots or calls a sampled scan exhaustive.
+            RootInsideReuse reuse(model.reconciliation,current);
             RootCandidates roots(current);while(roots.next()) {
                 const auto& t=roots.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;
@@ -294,6 +295,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             for(auto i:selected) {
                 auto& candidate=ranked[i];
                 if(model.reconciliation&&options.root_search!="fixed") {
+                    RootInsideReuse reuse(model.reconciliation,candidate.tree);
                     RootCandidates roots(candidate.tree);while(roots.next()) {
                         const auto& t=roots.tree();
                         auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
@@ -319,6 +321,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             best={result.tree,result.score,"none",model.eta};
             for(auto& c:ranked) {if(!evaluate(c.tree,c.score)) {commit();return result;}c.eta=model.eta;retain(c);}
             if(model.reconciliation&&options.root_search!="fixed") {
+                RootInsideReuse reuse(model.reconciliation,result.tree);
                 RootCandidates roots(result.tree);while(roots.next()) {
                     auto score=result.score;double eta=model.eta;++result.root_candidates;
                     const bool complete=root_score(roots.tree(),score,eta,true);retain_root(roots.tree(),score,eta);

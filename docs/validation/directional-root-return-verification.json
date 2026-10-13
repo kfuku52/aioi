@@ -1,0 +1,13 @@
+{
+  "status": "verified",
+  "checks": {
+    "exact_declared_commands": 20,
+    "exact_RSS_including_timeouts": 20,
+    "complete_finite_schema_verified_outputs": 14
+  },
+  "primary_statuses": {
+    "timeout": 6,
+    "partial": 8,
+    "success": 6
+  }
+}

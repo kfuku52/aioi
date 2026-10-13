@@ -1,5 +1,59 @@
 # Implementation status
 
+## Directional inside reuse across root candidates (2026-10-14)
+
+M3/M4/M6 performance increment. `RootInsideReuse` retains only evaluated directed
+components of one suppressed-root gene graph, keyed by the excluded neighbor and
+exact eta bits (eta-independent tips). The existing canonical cache has precedence;
+scoped F values survive its whole-cache eviction. FIFO 128 MiB / 8192 entry accounting,
+graph/mapped-tip invalidation, rate-generation isolation and scope destruction bound
+and release retention. Ordered joins, X1 terms/denominators, solver tolerance,
+candidate order and evaluation charges remain unchanged. Fresh sequence plus
+uncached batched dense final verification is independent of these values.
+
+Release/reference **33/33**, ASan/UBSan native **20/20** pass. New 31,644 checks and
+1,366,972 retained hits compare full root streams against scalar dense recomputation
+at eta 0/.2/.3/.5/1, repeated species, zero/nonzero transfer, origins/detection,
+branch changes, rates/topology/mapped-tip changes and early scope destruction.
+Additional 12 CLI scientific pairs cover DL/DTL/DTLX,JC/GTR+G4,rooted/unrooted and
+conditional roots. Native test/reference/benchmark-off build finds no Python;
+cleared environment/PATH unavailable; 80 trials of auto-DTLX returns verified partial6.
+
+Fresh frozen seed 2026122001: 16 families / 104 inputs, pure-X1/DTLX/MSC metadata-only
+admission,100/500 sites. The same ceiling of 60,000 total trials gives 184 success / 24 partial in
+208 runs; all 104 actual evaluation counts, fit/search states, tree/trace bytes and
+final scores agree (maximum difference 0). Only the explicitly recorded resource
+peak-accounting field is excluded from scientific-state equality. Small-input
+family geometric wall ratio 1.028102, exploratory 95% CI[1.020317,1.036173]: about 2.8%
+slower. Same 2 s / 416 portfolios all return, recorded overrun 0; family eta MAE .276015
+and RF .075070 unchanged. Peak RSS 7.826355→7.894653 MiB; no memory reduction shown.
+
+1000 species / 1000 tips, balanced native-generator layout/mapping, JC 100 sites,
+fixed D=.02/T=.01/L=.3/eta=.3, branch/support off: all 1997 root candidates plus
+independent verification return **3/3 in 29.21–30.07 s**, versus old **0/3 timeout**
+at 60 s. Exit 6 follows the ceiling of 1998 search trials before a scored NNI; it does not
+certify automatic-eta/branch/topology convergence. The 32 trial prefix returns 3/3
+in 16.72–17.17 s versus 0/3; an 86.874945 s diagnostic-only old replay confirms the
+same 33 total counts, tree/trace/score (difference 0), without changing 60 s statuses.
+Fixed evaluate returns 3/3 in both; capped 1024 ML returns 1/1 partial in both, during
+initial branches, with no root/eta/topology trials. These panels are not pooled.
+
+Full-root CLI peak RSS is about 760–773 MiB, including materialized NNI candidates
+generated after the root scan before the budget check. Scoped retention is 3994
+entries / 81,126,128 bytes (~77.4MiB), evictions 0. A different modulo7 mapping root-only
+all 1997 diagnostic remains a 60 s timeout: large-tree return is not guaranteed across
+mappings. The 512 parser depth restriction still rejects 1000 tip ladders.
+
+Standing five-method regression: actual `build-directional-root/aioi`, fresh
+serial epoch `directional-root-serial-20261014-2026122001`,560/560 success with no
+historical timing reuse. GeneRax DL/DTL and aioi DL/DTL/DTLX RF remain
+.1300/.0981/.1336/.1046/.0866. The first epoch overlapped an audit; all its 560 rows
+are preserved and excluded from primary timings, and the complete five-method
+suite was rerun. Shared 60 s ceilings differ from matched consumed time/trial counts.
+See [directional root evidence](dtlx_directional_root.md) and
+[five-method comparison](five_method_comparison.md). No remote/push/publication
+was performed; the original bundle and all historical measurements are preserved.
+
 ## Batched independent dense verification (2026-10-14)
 
 M3/M4/M6 performance increment; RQ-12/17/18/20 contracts remain in effect.

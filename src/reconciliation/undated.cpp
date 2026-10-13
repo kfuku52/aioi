@@ -8,6 +8,8 @@
 #include <bit>
 #include <cmath>
 #include <functional>
+#include <deque>
+#include <tuple>
 #include <limits>
 #include <numeric>
 
@@ -124,6 +126,40 @@ struct UndatedDtl::Impl {
     bool reuse_inside;
     mutable std::uint64_t next_token=1;
     mutable ReconciliationCacheStatistics cache_stats;
+    using DirectionKey=std::tuple<std::uint64_t,NodeId,NodeId>;
+    struct DirectionEntry {ShapePtr shape;Value value;std::size_t bytes;};
+    mutable std::map<DirectionKey,DirectionEntry> directions;
+    mutable std::deque<DirectionKey> direction_fifo;
+    mutable std::vector<std::vector<NodeId>> root_layout;
+    mutable std::vector<std::size_t> root_species;
+    mutable std::size_t direction_bytes=0;
+    mutable bool root_reuse=false;
+    static constexpr std::size_t direction_limit=128*1024*1024,direction_entries=8192;
+    void clear_directions() const {directions.clear();direction_fifo.clear();direction_bytes=0;}
+    bool root_graph(const Tree& tree,std::vector<std::vector<NodeId>>& graph,std::vector<std::size_t>& tips) const {
+        graph.assign(tree.nodes.size(),{});tips.assign(tree.nodes.size(),leaf_index.size());
+        for(auto id:postorder(tree)) {
+            const auto& node=tree.nodes[id];if(node.leaf()) tips[id]=leaf_index.at(mapping.at(node.label));
+            for(auto c:node.children) {graph[id].push_back(c);graph[c].push_back(id);}
+        }
+        const auto& children=tree.nodes[tree.root].children;
+        if(children.size()!=2) return false;
+        const auto a=children[0],b=children[1];
+        for(auto id:{a,b}) {auto& edges=graph[id];edges.erase(std::find(edges.begin(),edges.end(),tree.root));}
+        graph[tree.root].clear();graph[a].push_back(b);graph[b].push_back(a);
+        for(auto& edges:graph) std::sort(edges.begin(),edges.end());
+        return true;
+    }
+    void store_direction(const DirectionKey& key,const ShapePtr& shape,const Value& value) const {
+        const auto bytes=inside_bytes(value->inside)+sizeof(DirectionEntry)+sizeof(DirectionKey)+128;
+        if(bytes>direction_limit) return;
+        while(!directions.empty()&&(direction_bytes+bytes>direction_limit||directions.size()>=direction_entries)) {
+            auto it=directions.find(direction_fifo.front());direction_fifo.pop_front();direction_bytes-=it->second.bytes;directions.erase(it);
+            ++cache_stats.directional_evictions;timing_count(TimingCounter::dtl_directional_evictions);
+        }
+        directions.emplace(key,DirectionEntry{shape,value,bytes});direction_fifo.push_back(key);direction_bytes+=bytes;
+        ++cache_stats.directional_stores;cache_stats.directional_peak_bytes=std::max(cache_stats.directional_peak_bytes,direction_bytes);
+    }
     void reserve_cache(std::size_t bytes) const {
         constexpr std::size_t byte_limit=64*1024*1024,entry_limit=4096;
         if(cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit) {
@@ -363,12 +399,20 @@ struct UndatedDtl::Impl {
 UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy)) {}
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
+void UndatedDtl::begin_root_reuse(const Tree& tree) const {
+    auto& p=*impl_;if(!p.optimized||!p.reuse_inside||tree.unrooted) return;
+    if(p.root_reuse) invalid("Nested directional inside root scans are unsupported");
+    p.clear_directions();p.root_reuse=p.root_graph(tree,p.root_layout,p.root_species);
+}
+void UndatedDtl::end_root_reuse() const {impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve)));
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 std::size_t UndatedDtl::working_memory_bytes() const {
-    const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes;
+    const auto& p=*impl_;std::size_t bytes=sizeof(Impl)+p.cache_stats.bytes+p.direction_bytes;
+    bytes+=p.root_species.capacity()*sizeof(std::size_t)+p.root_layout.capacity()*sizeof(std::vector<NodeId>);
+    for(const auto& edges:p.root_layout) bytes+=edges.capacity()*sizeof(NodeId);
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
     bytes+=(p.subtree.capacity()+p.ancestors.capacity())*sizeof(long double);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
@@ -517,6 +561,14 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
     impl_->prepare_inside(tree);TimingScope recur(TimingPhase::dtl_inside_recur);
+    if(impl_->root_reuse) {
+        std::vector<std::vector<NodeId>> graph;std::vector<std::size_t> tips;
+        if(!impl_->root_graph(tree,graph,tips)||graph!=impl_->root_layout||tips!=impl_->root_species) {
+            // A topology or mapped-tip edit is not another root of this layout.
+            // Continue normal scoring, with every borrowed direction discarded.
+            impl_->clear_directions();impl_->root_reuse=false;
+        }
+    }
     ReconciliationScore score;std::vector<Impl::Value> f(tree.nodes.size());
     const auto bits=std::bit_cast<std::uint64_t>(eta);
     const auto eta_text_bytes=std::to_string(bits).size()+1;
@@ -534,8 +586,22 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     for(auto id:impl_->plan_order) {
         const auto& node=tree.nodes[id];const auto shape=impl_->plan[id];
         const auto key=std::make_pair(node.leaf()?std::uint64_t{0}:bits,shape->token);
+        NodeId excluded=tree.root;
+        if(id!=tree.root) {excluded=*node.parent;if(excluded==tree.root) {const auto& c=tree.nodes[tree.root].children;excluded=c[c[0]==id?1:0];}}
+        const auto direction_key=Impl::DirectionKey{node.leaf()?std::uint64_t{0}:bits,id,excluded};
+        const bool directional=impl_->root_reuse&&id!=tree.root;
+        const auto direction=directional?impl_->directions.find(direction_key):impl_->directions.end();
         const auto found=impl_->compact_cache.find(key);
-        if(found!=impl_->compact_cache.end()) {f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);continue;}
+        // Prefer the existing canonical cache to preserve its numerical
+        // provenance. Retained directions survive its whole-cache eviction.
+        if(found!=impl_->compact_cache.end()) {
+            f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);
+            if(directional&&direction==impl_->directions.end()) impl_->store_direction(direction_key,shape,f[id]);
+            continue;
+        }
+        if(direction!=impl_->directions.end()&&direction->second.shape==shape) {
+            f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);continue;
+        }
         if(node.leaf()) f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{leaf(node.label),impl_->next_token++});
         else {
             const auto l=node.children[0],r=node.children[1];
@@ -558,6 +624,7 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:eta_text_bytes);
         impl_->reserve_cache(bytes);
         if(bytes<=64*1024*1024) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;}
+        if(directional&&direction==impl_->directions.end()) impl_->store_direction(direction_key,shape,f[id]);
     }
     score.log_unconditional=log_probability(f[tree.root]->inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;

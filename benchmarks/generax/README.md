@@ -8,7 +8,7 @@ Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
 
 ```sh
-python3 benchmarks/generax/fair_compare.py --aioi build-lu-batch/aioi
+python3 benchmarks/generax/fair_compare.py --aioi build-directional-root/aioi
 ```
 
 Replace that binary path with the actual new build when changing inference.
@@ -58,7 +58,7 @@ their frozen source manifest.
 
 ```sh
 # Rebuild tables from valid cached results; missing methods remain explicit rows.
-python3 benchmarks/generax/fair_compare.py --aioi build-lu-batch/aioi --report-only
+python3 benchmarks/generax/fair_compare.py --aioi build-directional-root/aioi --report-only
 
 # A new timing group ignores historical timings and measures all methods again.
 # Five repetitions rotate every method through every position for each input.
@@ -91,13 +91,17 @@ serial repetitions; do not overlap builds/tests/audits with timed runs. Currentl
 the shared runner supports the validated macOS monitor and JC input protocol;
 other OS/model classes are rejected explicitly.
 
-The current native performance increment batches the independent final verifier's
-LU substitutions and per-RHS residual checks, retaining its scalar dense oracle.
-The fresh same-work/time/scale study and all statuses are documented in
-[LU batch evidence](../../docs/dtlx_lu_batch.md). Its native-only frozen cohort
-(seed 2026121901) is separate from the five-method fixed regression suite.
-1000-species/1000-gene evaluate, fixed root prefixes and capped ML have separate
-return denominators; a partial ML state is not a converged large-tree result.
+The current native performance increment retains directed-edge inside values
+across a root scan, with exact eta/rate-generation boundaries, lazy admission,
+and a scoped FIFO128MiB/8192entry ceiling. The previous independent final LU8
+batch verifier remains enabled and independent. The fresh native-only cohort
+(seed 2026122001), equal-work/equal-time/scale evidence and all statuses are in
+[directional root evidence](../../docs/dtlx_directional_root.md), separate from
+the standing five-method regression suite. Fixed32 prefixes, all1997 fixed-rate
+roots, fixed-tree evaluation and capped ML have separate1000/1000 return
+denominators. Completing a fixed-rate root scan with exit6 does not establish
+eta/branch/topology ML convergence. Prior
+[LU batch evidence](../../docs/dtlx_lu_batch.md) is preserved.
 
 The final implementation adds a native internal sequence start. Its independent
 final study is `benchmarks/results/generax-ml-multistart-heldout/` (seed 20261017,

@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "checks": {
+    "source_sha256": 192,
+    "binary_sha256": 10,
+    "original_sha256": 23,
+    "inputs": 464,
+    "snapshot": 192,
+    "original_manifest": 21,
+    "original_zip": 22,
+    "root-stream-heldout:preservation-sha256.json": 19627,
+    "root-stream-heldout:five-cache-sha256.json": 14000,
+    "solver-layout-heldout:preservation-sha256.json": 19878,
+    "final-aggregation-heldout:preservation-sha256.json": 20101,
+    "lu-batch-heldout:preservation-sha256.json": 20256,
+    "directional-root-heldout:preservation-sha256.json": 48501,
+    "independent_states_scores_tree_trace": 104,
+    "matched_actual_counts": 104,
+    "wall_family_means": 8,
+    "return_denominators": 8,
+    "five_rows": 5
+  },
+  "helper_sha256": "8e75cc57681078080da01ac71c57868d7ce725a3dfd36f396c2013a167466122"
+}

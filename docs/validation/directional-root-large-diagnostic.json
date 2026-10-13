@@ -1,0 +1,47 @@
+{
+  "status": "verified",
+  "helper_sha256": "f6a55924a8bc293f23de1670787d87e008b4c6c2988f99797c5aacb560b3c666",
+  "primary_results_unchanged": true,
+  "baseline_extended_replay": {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/directional-root-heldout/diagnostics/baseline-prefix32-extended",
+    "exit_code": 6,
+    "status": "partial",
+    "wall_seconds": 86.8749446249567,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 86.74000000000001,
+    "process_peak_rss_bytes": 308789248,
+    "diagnostic_only": true,
+    "case": "root-prefix-0",
+    "watchdog_seconds": 300,
+    "matched_total_counted": 33,
+    "maximum_score_difference": 0,
+    "maximum_trace_numeric_difference": 0,
+    "primary_old_status": "timeout",
+    "primary_new_status": "partial"
+  },
+  "full_root_kernel": {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/directional-root-heldout/diagnostics/full-root-kernel-profile-confirmation",
+    "exit_code": 1,
+    "status": "timeout",
+    "wall_seconds": 60.004330083029345,
+    "finished_before_deadline": false,
+    "resource_fallback": false,
+    "cpu_seconds": 59.96,
+    "process_peak_rss_bytes": 192937984,
+    "diagnostic_only": true,
+    "scope": "Fixed-rate root reconciliation only; different declared synthetic modulo7 mapping, no sequence/NNI/final verifier. Do not subtract this RSS from whole-CLI RSS as an exact phase estimate."
+  },
+  "first_incomplete_collector_record": {
+    "status": "incomplete_collector_record",
+    "scope": "Diagnostic only",
+    "watchdog_seconds": 60,
+    "stdout_empty": true,
+    "reported_time_l_real_seconds": 60.0,
+    "exact_wall_seconds": null,
+    "exact_exit_code": null,
+    "stderr_sha256": "b39142f302ef62ae327e8f49fd6dac08b13645aeaa083d8061ce524b7851b3b6",
+    "command_sha256": "9513b5e64cb47d56e9354717e1fea225a3404e52c656dec3ab17c7679aec0c9a",
+    "reason": "The initial helper asserted completion before saving the collector object. Raw logs show60.00s abnormal termination; preserve this attempt and confirm with a fresh complete collector record."
+  }
+}

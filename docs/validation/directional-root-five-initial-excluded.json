@@ -1,0 +1,9 @@
+{
+  "status": "excluded_from_primary_timing",
+  "reason": "The first five-method run was launched before the independent RF/schema audit had finished. Preserve all560 rows and inventories; repeat the entire five-method suite in a fresh serial timing epoch, without choosing inputs or methods by accuracy.",
+  "report_directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/fair-directional-root",
+  "runs": 560,
+  "statuses": {"success": 560},
+  "primary_directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/fair-directional-root-serial",
+  "primary_timing_epoch": "directional-root-serial-20261014-2026122001"
+}

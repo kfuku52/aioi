@@ -16,6 +16,7 @@ struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_
 struct ReconciliationCacheStatistics {
     std::size_t subtree_hits=0,raw_join_hits=0,joins=0,clears=0,entries=0,bytes=0;
     std::size_t topology_builds=0,topology_reuses=0,metadata_entries=0;
+    std::size_t directional_hits=0,directional_stores=0,directional_evictions=0,directional_peak_bytes=0;
 };
 struct ReconciliationScore {
     double log_unconditional = 0;
@@ -50,11 +51,26 @@ public:
     // Rate-dependent extinction, solvers and inside caches are always rebuilt.
     std::unique_ptr<UndatedDtl> with_parameters(DtlParameters) const;
 private:
+    friend class RootInsideReuse;
+    void begin_root_reuse(const Tree&) const;
+    void end_root_reuse() const;
     struct Impl;
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;
+};
+// Borrow one rate generation for a root scan. Only evaluated directions are
+// stored; destruction (including an interrupted scan) releases all storage.
+// No values are shared with a new parameter generation or the final verifier.
+class RootInsideReuse {
+public:
+    RootInsideReuse(const UndatedDtl* model,const Tree& tree):model_(model) {if(model_) model_->begin_root_reuse(tree);}
+    ~RootInsideReuse() {if(model_) model_->end_root_reuse();}
+    RootInsideReuse(const RootInsideReuse&)=delete;
+    RootInsideReuse& operator=(const RootInsideReuse&)=delete;
+private:
+    const UndatedDtl* model_;
 };
 }
