@@ -6,6 +6,7 @@
 namespace aioi {
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
+enum class ReferenceSolve {scalar,batched};
 struct Inside {
     std::vector<double> values;
     std::vector<unsigned> counts;
@@ -26,7 +27,8 @@ class UndatedDtl {
 public:
     UndatedDtl(const Tree&, const QualityResult&, const std::map<std::string,std::string>&,
                DtlParameters, std::string origin="uniform", bool ascertainment=true,bool optimized=true,
-               bool reuse_inside=true,RecipientAggregation reference_aggregation=RecipientAggregation::explicit_sum);
+               bool reuse_inside=true,RecipientAggregation reference_aggregation=RecipientAggregation::explicit_sum,
+               ReferenceSolve reference_solve=ReferenceSolve::scalar);
     ~UndatedDtl();
     UndatedDtl(const UndatedDtl&) = delete;
     UndatedDtl& operator=(const UndatedDtl&) = delete;
@@ -50,6 +52,8 @@ public:
 private:
     struct Impl;
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
+    ReconciliationScore evaluate_batched(const Tree&,double) const;
+    std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;
 };

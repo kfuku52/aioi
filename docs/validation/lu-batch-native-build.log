@@ -1,0 +1,47 @@
+[  8%] Building CXX object CMakeFiles/aioi_beagle.dir/build-inside-reuse/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/Plugin.cpp.o
+[  8%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[ 12%] Building CXX object CMakeFiles/aioi_beagle.dir/build-inside-reuse/_deps/aioi_beagle_source-src/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[ 16%] Linking CXX shared library lib/libhmsbeagle.dylib
+[ 16%] Built target aioi_beagle
+[ 20%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/build-inside-reuse/_deps/aioi_beagle_source-src/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[ 24%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 24%] Built target aioi_beagle_cpu
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 32%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 44%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 48%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 52%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/positive_recipients.cpp.o
+[ 56%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:407:26: warning: declaration shadows a local variable [-Wshadow]
+  407 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:387:24: note: previous declaration is here
+  387 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+[ 60%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+1 warning generated.
+[ 64%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+[ 68%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+[ 72%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+1 warning generated.
+[ 76%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 80%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 84%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/dense_lu.cpp.o
+[ 88%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:149:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  149 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:198:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  198 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+2 warnings generated.
+[ 92%] Linking CXX static library libaioi_core.a
+[ 92%] Built target aioi_core
+[ 96%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[100%] Linking CXX executable aioi
+[100%] Built target aioi

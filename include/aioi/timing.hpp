@@ -19,7 +19,7 @@ enum class TimingPhase : std::size_t {
     verification_sequence_setup,verification_reconciliation_setup,verification_scoring,
     dtl_lu_factorization,dtl_lu_pivots,dtl_lu_forward,dtl_lu_backward,dtl_lu_residual,
     reference_lu_factorization,reference_lu_pivots,reference_lu_forward,reference_lu_backward,reference_lu_residual,
-    reference_recipient_explicit,reference_recipient_positive,count
+    reference_recipient_explicit,reference_recipient_positive,reference_lu_batch_pack,count
 };
 enum class TimingCounter : std::size_t {
     dtl_backends_completed,dtl_iterative_solves,dtl_dense_solves,dtl_triangular_solves,
@@ -27,7 +27,8 @@ enum class TimingCounter : std::size_t {
     dtl_extinction_iterations,edge_path_hops,edge_path_pattern_categories,
     sequence_matrices,sequence_partials,native_matrices,native_partials,nni_candidates,spr_candidates,root_candidates,
     outside_messages,outside_reused,dtl_dense_systems,dtl_rate_backend_hits,dtl_rate_score_hits,dtl_rate_cache_evictions,dtl_inside_plan_builds,dtl_inside_plan_reuses,
-    dtl_iterative_iterations,dtl_iterative_fallbacks,dtl_residual_rejections,dtl_recipient_calls,dtl_recipient_explicit_rows,dtl_recipient_explicit_terms,count
+    dtl_iterative_iterations,dtl_iterative_fallbacks,dtl_residual_rejections,dtl_recipient_calls,dtl_recipient_explicit_rows,dtl_recipient_explicit_terms,
+    reference_lu_batches,reference_lu_batched_rhs,reference_lu_max_batch_width,count
 };
 struct TimingMetric {
     std::uint64_t calls=0,inclusive_ns=0,exclusive_ns=0,max_ns=0,unwound_calls=0;

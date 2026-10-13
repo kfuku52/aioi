@@ -1,0 +1,1 @@
+{"status": "verified", "checks": {"exact_declared_commands": 14, "exact_RSS_including_timeouts": 14, "complete_finite_schema_verified_outputs": 8, "old_dense_diagnostic_replays": 2}}

@@ -1,5 +1,87 @@
 # Implementation status
 
+## Batched independent dense verification (2026-10-14)
+
+M3/M4/M6 performance increment; RQ-12/17/18/20 contracts remain in effect.
+Independent final verification now schedules fresh uncached F/B dependencies in
+bounded8-node frontiers and8-RHS LU tiles. Basic/inner B sources precede dependent
+outer B; ordered operands, X1 mixture order/latent-child denominators and labelled
+copy coefficients are preserved. No optimized plan/cache/dedup/warm start is used.
+Scalar LU remains the native API default/oracle. Pivot/factorization order,
+extinction/certificates/hidden matrix and positive recipient initialization are
+unchanged. Each RHS retains its own1e-10*max(norm,1e-100) residual threshold.
+Logical leaf/join/solve counts match; padded lanes' actual work is charged in time.
+Owned tile capacity is counted; O(GS) full F and O(S²) dense storage remain.
+
+Release/reference **32/32**, ASan/UBSan native **19/19** pass. New **54,391**
+direct matrix/recurrence checks cover pivots, signed/zero/extreme RHS, empty/single/
+partial/multiple tiles, independently accumulated residuals, scratch ownership,
+matrix/shape errors and rate/eta/origin/ascertainment/balanced/ladder cases;
+maximum scalar-positive vs batch-positive log-score difference **0**. Actual DTL
+plus forward X1 enumeration is additionally checked across1..6leaves/4etas/4280
+topology conditions (native model suite86434checks). Extra12scientific pairs/
+24CLI runs cover DL/DTL/DTLX,JC/GTR+G4,rooted/unrooted,conditional support.
+Native test/reference/benchmark-off build finds no Python; cleared environment/
+PATH unavailable80-trial auto-DTLX returns verified expected partial6. Logs are
+`validation/lu-batch-{configure,build-final,ctest-final,sanitize-build-final,
+sanitize-ctest,native-configure,native-build}.log` and native-smoke JSON.
+
+Frozen source/binary before fresh seed2026121901:16families/104inputs,metadata-only
+admission,NJ/one-worker settings,known eta with MSC truth undefined.208 shared60000
+counted-allowance runs **152success/56partial**,no failures/timeouts. All104 actual
+count/fit/search/diagnostic/score/tree/trace pairs match,score difference **0**;
+only rate-cache owned-byte accounting is explicitly excluded and separately saved.
+Wall median new/old **1.003243**,family geometric **1.002581**,exploratory95%CI
+**[.997644,1.007762]**: small-input whole-run speed superiority not established.
+
+Same2s portfolios **416/416** returned,overrun0; selected143success/273partial,
+2176children342success/1760partial/74timeout,all retained/charged. Family etaMAE
+**.219233→.219233**,RF **.071620→.071620**,delta CIs[0,0]. RSS **8.133362→
+8.189575MiB**,deltaCI[-.014160,.136108]. No accuracy or memory superiority.
+Restart portfolios compare ceilings, not equal consumed time/evaluations or native
+deadline/resume. Scale11cases×2:18partial/2parser failures/2timeouts;9returned pairs
+match. Fixed32trials+1verification500species/100genes wall **1.778992→.907968s**,
+1000species/100genes **8.533139→5.154961s** with RSS **189.703→192.031MiB**.
+
+Same-new-core scalar-positive/batch-positive kernels18/18pairs match score/joins/
+logical solves.1000species/100genes internal median **6.975950→3.485796s**.
+Separate complete paired profile **7.370794→3.570377s**; forward/backward/residual
+sum **4.537754→.789215s** (~82.6% lower). Factorization now71.6% of batch kernel;
+83tiles/591RHS/maxwidth8. Actual new CLI fixed-prefix final verification is
+**3.405820/5.046472s**(67.5%). Independent kernel approximately halves at this
+condition; profiles do not describe incomplete ML/1000gene timeouts.
+
+Separate balanced1000species/1000genes60s panel: fixed-tree evaluation **3/3success
+in both**,old49.423–51.931s/new13.807–14.779s; capped1024 ML **1/1partial in both**,
+56.603896→46.294694s; fixed32-root prefix **0/3 in both**(timeout). Return rates
+unchanged.3alignment seeds share topology/mapping,not independent families.
+ML has77branch updates/994search evaluations/1019total counted,no root/topology/
+root-eta trials or rounds; no eta/topology recovery or convergence claim.
+Evaluation RSS271.906–302.625old/293.031–307.234new MiB; ML400.016→411.344MiB.
+All14commands/status/RSS/8finite schema outputs and4returned old/new pairs audited.
+Two separate180s frozen explicit-dense replays agree exactly,without replacing
+primary output/timeouts or entering primary timing. Large memory reduction unproven.
+
+Standing five-method actual `build-lu-batch/aioi` refresh:112inputs/20families,
+**560success**,224 exact verified GeneRax reuse,336 new native runs. All336 native
+fit/state/score/tree/trace pairs match previous positive-scalar version,score delta0.
+RF .1300/.0981/.1336/.1046/.0866 unchanged; walls .1847/.1917/.2969/.2983/.9142s.
+GeneRax original2026-10-13 17:18–17:19JST, native2026-10-14 06:23–06:26JST,
+same recorded M2Max/macOS27.0.1/one-worker/collector conditions; load/temperature
+equivalence not guaranteed. Cache rerun560/560reused,zero inference,unchanged keys/
+status/metrics/wall/RSS. Independent RF1120/native336/GeneRax224/inventory560 audit.
+Shared60s ceilings,not same consumed work/time or fresh all-method superiority.
+
+Original21manifest/22ZIP members,previous19627root/14000five-cache/19878solver/
+20101positive-study files remain unchanged. New20256file inventory saved; frozen
+186source/10binary/464input/23original hashes and raw aggregates/Markdown tables
+checked. See [LU batch report](dtlx_lu_batch.md),[five-method table](five_method_comparison.md)
+and `validation/lu-batch-delivery-verification.json` for commands/provenance/limits.
+Native full-spec support remains partial:1000species/1000genes ML convergence,
+10000gene acceptance,deep>512 parsing,time/memory limits/checkpoint-resume remain
+unresolved. Dense factorization/directional root reuse are proposals. No fallback,
+publication,remote creation or push. Historical sections retain original scope.
+
 ## Independent final-verifier aggregation and handoff (2026-10-14)
 
 M3/M4/M6 performance increment: the CLI's fresh uncached dense final verifier

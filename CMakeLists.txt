@@ -23,6 +23,7 @@ add_library(aioi_core
     src/search/parameters.cpp
     src/io/sha256.cpp
     src/numerics/timing.cpp
+    src/numerics/dense_lu.cpp
     src/cli/analysis.cpp
 )
 target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS})
@@ -107,6 +108,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_lu_batch_tests tests/unit/lu_batch_tests.cpp)
+    target_link_libraries(aioi_lu_batch_tests PRIVATE aioi_core)
+    add_test(NAME lu_batch_correctness COMMAND aioi_lu_batch_tests)
     add_executable(aioi_positive_recipients_tests tests/unit/positive_recipients_tests.cpp)
     target_link_libraries(aioi_positive_recipients_tests PRIVATE aioi_core)
     add_test(NAME positive_recipients_correctness COMMAND aioi_positive_recipients_tests)

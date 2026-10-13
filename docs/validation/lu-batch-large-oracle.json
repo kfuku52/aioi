@@ -1,0 +1,47 @@
+{
+  "status": "verified",
+  "rows": [
+    {
+      "folder": "/opt/benchmark/user/repos/aioi/.validation/lu-batch/large-oracle/evaluate-0",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 83.91146583401132,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 83.86,
+      "process_peak_rss_bytes": 301596672,
+      "case": "evaluate-0",
+      "diagnostic_only": true,
+      "watchdog_seconds": 180,
+      "primary_status_preserved": true,
+      "helper_sha256": "c5c3729bd1cb60f5a4f2aa17b5ab9a26bfbdcca06b8cd7195db1f7300dc4442d",
+      "maximum_score_difference": 0
+    },
+    {
+      "folder": "/opt/benchmark/user/repos/aioi/.validation/lu-batch/large-oracle/ML-0",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 25.968833249993622,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 25.95,
+      "process_peak_rss_bytes": 276774912,
+      "case": "ML-0",
+      "diagnostic_only": true,
+      "watchdog_seconds": 180,
+      "primary_status_preserved": true,
+      "helper_sha256": "c5c3729bd1cb60f5a4f2aa17b5ab9a26bfbdcca06b8cd7195db1f7300dc4442d",
+      "maximum_score_difference": 0
+    }
+  ],
+  "explicit_engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-solver-layout/aioi",
+    "executable_sha256": "35d4162a4ef8768d54dbdb171ea92d02e04275e46c658a29ecafffbc731c907d",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-solver-layout/lib/libhmsbeagle-cpu.41.so": "42c64c0e8b183c87c81111a894b8d363027c62c134d521c22feb83bc688b0aef",
+      "/opt/benchmark/user/repos/aioi/build-solver-layout/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+    }
+  },
+  "primary_results_unchanged": true
+}

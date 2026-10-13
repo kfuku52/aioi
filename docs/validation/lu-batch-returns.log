@@ -1,0 +1,14 @@
+{"stage": "returns", "case": "root-prefix-0", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.004689541994594, "rss": 206503936}
+{"stage": "returns", "case": "root-prefix-0", "method": "batch", "status": "timeout", "returned": false, "seconds": 60.00453954201657, "rss": 205357056}
+{"stage": "returns", "case": "evaluate-0", "method": "batch", "status": "success", "returned": true, "seconds": 14.667764834011905, "rss": 307298304}
+{"stage": "returns", "case": "evaluate-0", "method": "baseline", "status": "success", "returned": true, "seconds": 51.9309717080323, "rss": 317325312}
+{"stage": "returns", "case": "ML-0", "method": "baseline", "status": "partial", "returned": true, "seconds": 56.60389641695656, "rss": 419446784}
+{"stage": "returns", "case": "ML-0", "method": "batch", "status": "partial", "returned": true, "seconds": 46.294693542062305, "rss": 431325184}
+{"stage": "returns", "case": "root-prefix-1", "method": "batch", "status": "timeout", "returned": false, "seconds": 60.00494595791679, "rss": 206290944}
+{"stage": "returns", "case": "root-prefix-1", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.00477833300829, "rss": 206520320}
+{"stage": "returns", "case": "evaluate-1", "method": "baseline", "status": "success", "returned": true, "seconds": 51.4018711670069, "rss": 316915712}
+{"stage": "returns", "case": "evaluate-1", "method": "batch", "status": "success", "returned": true, "seconds": 14.779412999982014, "rss": 307265536}
+{"stage": "returns", "case": "root-prefix-2", "method": "batch", "status": "timeout", "returned": false, "seconds": 60.00499658298213, "rss": 205783040}
+{"stage": "returns", "case": "root-prefix-2", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.005291957990266, "rss": 206192640}
+{"stage": "returns", "case": "evaluate-2", "method": "baseline", "status": "success", "returned": true, "seconds": 49.422816124977544, "rss": 285114368}
+{"stage": "returns", "case": "evaluate-2", "method": "batch", "status": "success", "returned": true, "seconds": 13.806879042065702, "rss": 322158592}

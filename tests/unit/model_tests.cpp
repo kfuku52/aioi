@@ -110,12 +110,13 @@ void dtl_tests() {
     aioi::UndatedDtl deterministic(s,quality(s),mapping,{0,0,0},"crown",false);
     close(deterministic.evaluate(aioi::parse_newick("((a,b),c);",false)).log_likelihood,0,0,"Zero-DTL concordant");expect(!std::isfinite(deterministic.evaluate(aioi::parse_newick("((a,c),b);",false)).log_likelihood),"Zero-DTL impossible discordance");close(deterministic.evaluate(aioi::parse_newick("((a,c),b);",false),.3).log_likelihood,std::log(.15),1e-14,"X1 discordance");close(deterministic.evaluate(aioi::parse_newick("((a,b),c);",false),.3).log_likelihood,std::log(.7),1e-14,"X1 unchanged");
     auto q=quality(s,.72);q.species["B"].detection=.85;q.species["C"].detection=.6;aioi::UndatedDtl dtl(s,q,mapping,{.08,.04,.15},"uniform",true);
+    aioi::UndatedDtl batched(s,q,mapping,{.08,.04,.15},"uniform",true,false,false,aioi::RecipientAggregation::positive_subtrees,aioi::ReferenceSolve::batched);
     for(unsigned n=1;n<=6;++n) {
         const auto shapes=trees((1U<<n)-1);std::map<std::string,double> raw;for(const auto& h:shapes) raw[h->key]=std::exp(dtl.evaluate(aioi::parse_newick(h->key+";",false),0).log_unconditional);
         for(double eta:{0.,.13,.7,1.}) {
             std::map<std::string,double> expected;
             for(const auto& h:shapes) {double normalization=0;for(const auto& [key,entry]:channel(h,eta)) {normalization+=entry.second;expected[key]+=raw[h->key]*entry.second;}close(normalization,1,1e-12,"Forward X1 normalization");}
-            for(const auto& g:shapes) {const auto score=dtl.evaluate(aioi::parse_newick(g->key+";",false),eta);close(score.log_unconditional,std::log(expected[g->key]),1e-9,"DTLX inverse inside vs all latent trees");expect(score.bilinear_operations<=9*(n-1),"X1 B operation bound");}
+            for(const auto& g:shapes) {const auto score=dtl.evaluate(aioi::parse_newick(g->key+";",false),eta);close(score.log_unconditional,std::log(expected[g->key]),1e-9,"DTLX inverse inside vs all latent trees");const auto batch=batched.evaluate(aioi::parse_newick(g->key+";",false),eta);close(batch.log_unconditional,std::log(expected[g->key]),1e-9,"Batched independent DTLX vs all latent trees");expect(batch.bilinear_operations<=9*(n-1),"Batched raw B operation bound");expect(score.bilinear_operations<=9*(n-1),"X1 B operation bound");}
         }
     }
     auto low=q;for(auto& [label,item]:low.species) {(void)label;item.detection*=.5;}aioi::UndatedDtl lower(s,low,mapping,{.08,.04,.15});for(std::size_t i=0;i<s.nodes.size();++i) expect(lower.extinction()[i]>=dtl.extinction()[i],"Detection monotonicity");

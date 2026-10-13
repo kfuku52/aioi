@@ -3,6 +3,7 @@
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
 #include "aioi/detail/positive_recipients.hpp"
+#include "aioi/detail/dense_lu.hpp"
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -13,33 +14,7 @@
 namespace aioi {
 namespace {
 constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
-struct Lu {
-    std::size_t n;std::vector<double> original,a;std::vector<std::size_t> pivots;bool reference;
-    explicit Lu(std::vector<double> matrix,bool ref=false):n(static_cast<std::size_t>(std::sqrt(matrix.size()))),original(matrix),a(std::move(matrix)),pivots(n),reference(ref) {
-        TimingScope timing(reference?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
-        for(std::size_t k=0;k<n;++k) {
-            std::size_t pivot=k;for(std::size_t i=k+1;i<n;++i) if(std::abs(a[i*n+k])>std::abs(a[pivot*n+k])) pivot=i;
-            if(std::abs(a[pivot*n+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
-            pivots[k]=pivot;if(pivot!=k) for(std::size_t j=0;j<n;++j) std::swap(a[k*n+j],a[pivot*n+j]);
-            for(std::size_t i=k+1;i<n;++i) {a[i*n+k]/=a[k*n+k];for(std::size_t j=k+1;j<n;++j) a[i*n+j]-=a[i*n+k]*a[k*n+j];}
-        }
-    }
-    std::vector<double> solve(std::vector<double> b) const {
-        TimingScope timing(TimingPhase::dtl_dense_solve);
-        const auto source=b;
-        {TimingScope phase(reference?TimingPhase::reference_lu_pivots:TimingPhase::dtl_lu_pivots);
-        for(std::size_t k=0;k<n;++k) if(pivots[k]!=k) std::swap(b[k],b[pivots[k]]);}
-        {TimingScope phase(reference?TimingPhase::reference_lu_forward:TimingPhase::dtl_lu_forward);
-        for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<i;++j) b[i]-=a[i*n+j]*b[j];}
-        {TimingScope phase(reference?TimingPhase::reference_lu_backward:TimingPhase::dtl_lu_backward);
-        for(std::size_t i=n;i-->0;) {for(std::size_t j=i+1;j<n;++j) b[i]-=a[i*n+j]*b[j];b[i]/=a[i*n+i];}}
-        double norm=0,solve_residual=0;
-        {TimingScope phase(reference?TimingPhase::reference_lu_residual:TimingPhase::dtl_lu_residual);
-        for(std::size_t i=0;i<n;++i) {double value=0;for(std::size_t j=0;j<n;++j) value+=original[i*n+j]*b[j];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
-        if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
-        return b;
-    }
-};
+using Lu=detail::DenseLu;
 std::vector<double> identity_minus(std::vector<double> matrix,std::size_t n) {
     for(double& x:matrix) x=-x;for(std::size_t i=0;i<n;++i) matrix[i*n+i]+=1;return matrix;
 }
@@ -192,6 +167,7 @@ struct UndatedDtl::Impl {
     mutable std::vector<long double> subtree,ancestors;
     mutable std::vector<double> solve_next,solve_means,join_means_left,join_means_right;
     RecipientAggregation reference_aggregation;
+    ReferenceSolve reference_solve;
     std::unique_ptr<detail::PositiveRecipients> positive_recipients;
     bool reference_ready=false;
     void recipient_means(const std::vector<double>& values,std::vector<double>& means) const {
@@ -283,7 +259,8 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
-    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation) {
+    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy) {
+        if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
         TimingScope timing(TimingPhase::dtl_backend);
         const auto& s=species;
         if(aggregation==RecipientAggregation::positive_subtrees) {
@@ -383,11 +360,11 @@ struct UndatedDtl::Impl {
         timing_count(TimingCounter::dtl_backends_completed);
     }
 };
-UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation)) {}
+UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy)) {}
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
-    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation)));
+    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve)));
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 std::size_t UndatedDtl::working_memory_bytes() const {
@@ -395,7 +372,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
     bytes+=(p.subtree.capacity()+p.ancestors.capacity())*sizeof(long double);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
-    if(p.solver) bytes+=sizeof(Lu)+(p.solver->original.capacity()+p.solver->a.capacity())*sizeof(double)+p.solver->pivots.capacity()*sizeof(std::size_t);
+    if(p.solver) bytes+=p.solver->working_memory_bytes();
     bytes+=p.dependencies.capacity()*sizeof(Impl::Dependency)+p.plan.capacity()*sizeof(Impl::ShapePtr)+p.plan_order.capacity()*sizeof(NodeId)+p.leaf_shapes.capacity()*sizeof(Impl::ShapePtr);
     bytes+=p.leaf_shapes.size()*(sizeof(Impl::Shape)+32)+p.shapes.size()*(sizeof(Impl::Shape)+128);
     return bytes;
@@ -442,7 +419,99 @@ double UndatedDtl::log_probability(const Inside& inside) const {
     double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
     return result>0?std::log(result)+inside.log_scale:negative_infinity;
 }
+std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const Inside*,const Inside*>>& operands) const {
+    const auto& p=*impl_;std::vector<Inside> results(operands.size());std::vector<std::vector<double>> sources;
+    sources.reserve(operands.size());
+    for(std::size_t k=0;k<operands.size();++k) {
+        const auto& [up,vp]=operands[k];const auto& u=*up;const auto& v=*vp;auto& result=results[k];
+        result.counts.resize(u.counts.size());double label_scale=0;
+        for(std::size_t i=0;i<u.counts.size();++i) {
+            result.counts[i]=u.counts[i]+v.counts[i];
+            label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
+        }
+        result.log_scale=u.log_scale+v.log_scale+label_scale;
+        auto um=p.recipient_means(u.values),vm=p.recipient_means(v.values);std::vector<double> source(p.n,0);
+        for(std::size_t i=0;i<p.n;++i) {
+            const double wu=um[i],wv=vm[i];
+            source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
+            const auto& c=p.species.nodes[i].children;
+            if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
+        }
+        sources.push_back(std::move(source));
+    }
+    TimingScope timing(TimingPhase::dtl_linear_solve);
+    auto solved=p.solver->solve_many(sources);p.statistics.dense+=sources.size();timing_count(TimingCounter::dtl_dense_solves,sources.size());
+    timing.finish();
+    for(std::size_t k=0;k<results.size();++k) {results[k].values=std::move(solved[k]);normalize(results[k]);}
+    return results;
+}
+ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) const {
+    TimingScope timing(TimingPhase::reconciliation_evaluate);
+    if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
+    if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
+    const auto& p=*impl_;
+    // A fresh dependency schedule per evaluation. No clade interning, numerical
+    // cache, deduplication or optimized inside plan is consulted. All original
+    // B calls are evaluated, including zero-weight no-block terms at eta=1.
+    std::vector<std::size_t> heights(tree.nodes.size());std::vector<std::vector<NodeId>> levels(1);
+    for(auto id:postorder(tree)) {
+        const auto& node=tree.nodes[id];
+        if(!node.leaf()) {
+            if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
+            heights[id]=1+std::max(heights[node.children[0]],heights[node.children[1]]);
+            if(levels.size()<=heights[id]) levels.resize(heights[id]+1);
+        }
+        levels[heights[id]].push_back(id);
+    }
+    std::vector<Inside> f(tree.nodes.size());ReconciliationScore score;
+    constexpr std::size_t nodes_per_chunk=8;
+    for(std::size_t start=0;start<levels[0].size();start+=nodes_per_chunk) {
+        const auto end=std::min(start+nodes_per_chunk,levels[0].size());std::vector<std::vector<double>> sources;
+        for(std::size_t k=start;k<end;++k) {
+            const auto id=levels[0][k];const auto& species=p.mapping.at(tree.nodes[id].label);
+            f[id].counts.assign(p.leaf_index.size(),0);f[id].counts[p.leaf_index.at(species)]=1;
+            std::vector<double> source(p.n,0);
+            for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf()&&p.species.nodes[i].label==species) source[i]=p.ps[i]*p.rho[i];
+            sources.push_back(std::move(source));
+        }
+        TimingScope phase(TimingPhase::dtl_linear_solve);auto solved=p.solver->solve_many(sources);
+        p.statistics.dense+=sources.size();timing_count(TimingCounter::dtl_dense_solves,sources.size());phase.finish();
+        for(std::size_t k=start;k<end;++k) {auto& value=f[levels[0][k]];value.values=std::move(solved[k-start]);normalize(value);}
+    }
+    struct Reverse {std::size_t inner,outer;NodeId other;double weight;};
+    struct Work {NodeId id;std::size_t base;double weight;std::vector<Reverse> reverse;};
+    for(std::size_t level=1;level<levels.size();++level) for(std::size_t start=0;start<levels[level].size();start+=nodes_per_chunk) {
+        const auto end=std::min(start+nodes_per_chunk,levels[level].size());std::vector<Work> work;
+        std::vector<std::pair<const Inside*,const Inside*>> first;
+        for(std::size_t k=start;k<end;++k) {
+            const auto id=levels[level][k];const auto& node=tree.nodes[id];const auto l=node.children[0],r=node.children[1];
+            const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
+            Work current{id,first.size(),internal?1-eta:1,{}};first.emplace_back(&f[l],&f[r]);
+            if(eta>0) for(unsigned side=0;side<2;++side) {
+                const auto child=node.children[side],c=node.children[1-side];if(tree.nodes[child].leaf()) continue;
+                const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
+                current.reverse.push_back({first.size(),0,d,eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf())))});first.emplace_back(&f[a],&f[c]);
+                current.reverse.push_back({first.size(),0,a,eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf())))});first.emplace_back(&f[d],&f[c]);
+            }
+            work.push_back(std::move(current));
+        }
+        auto raw=join_batched(first);score.bilinear_operations+=first.size();p.cache_stats.joins+=first.size();timing_count(TimingCounter::dtl_joins,first.size());
+        std::vector<std::pair<const Inside*,const Inside*>> second;
+        for(auto& current:work) for(auto& rev:current.reverse) {rev.outer=second.size();second.emplace_back(&raw[rev.inner],&f[rev.other]);}
+        auto outer=join_batched(second);score.bilinear_operations+=second.size();p.cache_stats.joins+=second.size();timing_count(TimingCounter::dtl_joins,second.size());
+        for(const auto& current:work) {
+            std::vector<std::pair<double,const Inside*>> terms{{current.weight,&raw[current.base]}};
+            for(const auto& rev:current.reverse) terms.emplace_back(rev.weight,&outer[rev.outer]);
+            f[current.id]=add_term_views(terms);
+        }
+    }
+    score.log_unconditional=log_probability(f[tree.root]);
+    score.log_ascertainment_correction=p.ascertainment?-std::log(p.z):0;
+    score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
+    return score;
+}
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    if(impl_->reference_solve==ReferenceSolve::batched) return evaluate_batched(tree,eta);
     if(!impl_->reuse_inside) return evaluate_legacy(tree,eta);
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");

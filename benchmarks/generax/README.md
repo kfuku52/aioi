@@ -8,7 +8,7 @@ Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
 
 ```sh
-python3 benchmarks/generax/fair_compare.py --aioi build-solver-layout/aioi
+python3 benchmarks/generax/fair_compare.py --aioi build-lu-batch/aioi
 ```
 
 Replace that binary path with the actual new build when changing inference.
@@ -58,7 +58,7 @@ their frozen source manifest.
 
 ```sh
 # Rebuild tables from valid cached results; missing methods remain explicit rows.
-python3 benchmarks/generax/fair_compare.py --aioi build-solver-layout/aioi --report-only
+python3 benchmarks/generax/fair_compare.py --aioi build-lu-batch/aioi --report-only
 
 # A new timing group ignores historical timings and measures all methods again.
 # Five repetitions rotate every method through every position for each input.
@@ -90,6 +90,14 @@ claim or a 1000-tip acceptance test. For stricter timing use a fresh epoch/five
 serial repetitions; do not overlap builds/tests/audits with timed runs. Currently
 the shared runner supports the validated macOS monitor and JC input protocol;
 other OS/model classes are rejected explicitly.
+
+The current native performance increment batches the independent final verifier's
+LU substitutions and per-RHS residual checks, retaining its scalar dense oracle.
+The fresh same-work/time/scale study and all statuses are documented in
+[LU batch evidence](../../docs/dtlx_lu_batch.md). Its native-only frozen cohort
+(seed 2026121901) is separate from the five-method fixed regression suite.
+1000-species/1000-gene evaluate, fixed root prefixes and capped ML have separate
+return denominators; a partial ML state is not a converged large-tree result.
 
 The final implementation adds a native internal sequence start. Its independent
 final study is `benchmarks/results/generax-ml-multistart-heldout/` (seed 20261017,

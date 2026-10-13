@@ -13,8 +13,8 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
 }
 }
 int main(int argc,char** argv) {try {
-    if(argc!=5) throw std::runtime_error("policy(explicit|positive) species genes profile(0|1)");
-    const std::string policy=argv[1];if(policy!="explicit"&&policy!="positive") throw std::runtime_error("Unknown policy");
+    if(argc!=5) throw std::runtime_error("policy(explicit|positive|batch) species genes profile(0|1)");
+    const std::string policy=argv[1];if(policy!="explicit"&&policy!="positive"&&policy!="batch") throw std::runtime_error("Unknown policy");
     const auto ns=static_cast<unsigned>(std::stoul(argv[2])),ng=static_cast<unsigned>(std::stoul(argv[3]));
     const auto s=aioi::parse_newick(balanced("S",0,ns)+";",true),g=aioi::parse_newick(balanced("g",0,ng)+";",false);
     aioi::QualityResult q;std::map<std::string,std::string> mapping;
@@ -22,7 +22,7 @@ int main(int argc,char** argv) {try {
     for(unsigned i=0;i<ng;++i) mapping["g"+std::to_string(i)]="S"+std::to_string((i*7)%ns);
     aioi::TimingSession session(std::stoi(argv[4])!=0);aioi::TimingScope run(aioi::TimingPhase::run);
     const auto start=std::chrono::steady_clock::now();aioi::TimingScope setup(aioi::TimingPhase::verification_reconciliation_setup);
-    aioi::UndatedDtl dtl(s,q,mapping,{.02,.01,.3},"uniform",true,false,false,policy=="explicit"?aioi::RecipientAggregation::explicit_sum:aioi::RecipientAggregation::positive_subtrees);
+    aioi::UndatedDtl dtl(s,q,mapping,{.02,.01,.3},"uniform",true,false,false,policy=="explicit"?aioi::RecipientAggregation::explicit_sum:aioi::RecipientAggregation::positive_subtrees,policy=="batch"?aioi::ReferenceSolve::batched:aioi::ReferenceSolve::scalar);
     setup.finish();const auto prepared=std::chrono::steady_clock::now();aioi::TimingScope scoring(aioi::TimingPhase::verification_scoring);
     const auto score=dtl.evaluate(g,.3);scoring.finish();const auto end=std::chrono::steady_clock::now();const auto stats=dtl.linear_solver_statistics();run.finish();
     rusage rss{};getrusage(RUSAGE_SELF,&rss);

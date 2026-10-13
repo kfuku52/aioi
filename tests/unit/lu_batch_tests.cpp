@@ -1,0 +1,80 @@
+#include "aioi/detail/dense_lu.hpp"
+#include "aioi/error.hpp"
+#include "aioi/reconciliation.hpp"
+#include "aioi/search.hpp"
+#include "aioi/timing.hpp"
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <stdexcept>
+
+namespace {
+std::size_t checks=0;double max_score_difference=0;
+void expect(bool value,const char* message) {++checks;if(!value) throw std::runtime_error(message);}
+void close(double a,double b,double tolerance) {expect(a==b||(std::isfinite(a)&&std::isfinite(b)&&std::abs(a-b)<=tolerance),"Batched dense oracle differs from scalar");}
+std::string balanced(const char* prefix,unsigned a,unsigned b) {
+    if(b-a==1) return std::string(prefix)+std::to_string(a);const auto m=(a+b)/2;
+    return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
+}
+std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
+}
+int main() {try {
+    std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);
+    for(unsigned n:{1u,2u,7u,31u,65u,129u}) {
+        std::vector<double> matrix(n*n);
+        for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) matrix[i*n+j]=i==j?2.:static_cast<double>(static_cast<int>(rng()%21)-10)/static_cast<double>(40*n);
+        // Force nontrivial sequential pivot swaps without making the system ill-conditioned.
+        if(n>1) for(unsigned j=0;j<n;++j) std::swap(matrix[j],matrix[(n-1)*n+j]);
+        aioi::detail::DenseLu lu(matrix,true);
+        for(unsigned columns:{0u,1u,2u,3u,7u,8u,9u,16u,19u}) {
+            std::vector<std::vector<double>> rhs(columns,std::vector<double>(n)),known=rhs;
+            for(unsigned r=0;r<columns;++r) for(unsigned i=0;i<n;++i) {
+                const double scale=r%4==0?0:r%4==1?1e-280:r%4==2?1e100:1;
+                known[r][i]=scale*(static_cast<int>(rng()%101)-50)/51.;
+            }
+            for(unsigned r=0;r<columns;++r) for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) rhs[r][i]+=matrix[i*n+j]*known[r][j];
+            const auto actual=lu.solve_many(rhs),retained=actual;
+            for(unsigned r=0;r<columns;++r) {
+                const auto scalar=lu.solve(rhs[r]);double norm=0;for(double x:rhs[r]) norm=std::max(norm,std::abs(x));
+                for(unsigned i=0;i<n;++i) {
+                    close(actual[r][i],scalar[i],2e-13*std::max(norm,1e-300));
+                    close(actual[r][i],known[r][i],2e-12*std::max(norm,1e-300));
+                    long double residual=-static_cast<long double>(rhs[r][i]);
+                    for(unsigned j=0;j<n;++j) residual+=static_cast<long double>(matrix[i*n+j])*actual[r][j];
+                    expect(std::abs(residual)<=1e-10L*std::max(norm,1e-100),"Independent per-RHS residual failed");
+                }
+            }
+            lu.solve_many(std::vector<std::vector<double>>(5,std::vector<double>(n)));expect(actual==retained,"Later batch modified returned vectors");
+            expect(lu.solve_many(rhs)==actual,"Batch scratch leaked between calls");
+        }
+        bool mismatch=false;try {lu.solve_many({std::vector<double>(n+1)});}catch(const aioi::Error&) {mismatch=true;}expect(mismatch,"RHS mismatch accepted");
+    }
+    bool singular=false;try {aioi::detail::DenseLu lu({1,1,1,1},true);}catch(const aioi::Error&) {singular=true;}expect(singular,"Singular matrix accepted");
+    for(unsigned ns:{4u,16u}) for(unsigned ng:{1u,2u,6u,17u}) for(bool comb:{false,true}) {
+        const auto s=aioi::parse_newick(balanced("S",0,ns)+";",true),g=aioi::parse_newick((comb?ladder(ng):balanced("g",0,ng))+";",false);
+        std::map<std::string,std::string> mapping;for(unsigned i=0;i<ng;++i) mapping["g"+std::to_string(i)]="S"+std::to_string(i%ns);
+        for(double rho:{.7,1.}) for(auto rates:{aioi::DtlParameters{.02,0,.3},aioi::DtlParameters{.08,.04,.3},aioi::DtlParameters{0,0,.3}})
+        for(auto origin:{"uniform","crown"}) for(bool condition:{false,true}) {
+            aioi::QualityResult q;for(auto label:s.leaf_labels()) q.species[label].detection=rho;
+            aioi::UndatedDtl scalar(s,q,mapping,rates,origin,condition,false,false,aioi::RecipientAggregation::positive_subtrees);
+            auto batch=std::make_unique<aioi::UndatedDtl>(s,q,mapping,rates,origin,condition,false,false,aioi::RecipientAggregation::positive_subtrees,aioi::ReferenceSolve::batched);
+            batch=batch->with_parameters(rates);
+            expect(scalar.extinction()==batch->extinction()&&scalar.biological_extinction()==batch->biological_extinction(),"Batch changed extinction setup");
+            for(double eta:{0.,.3,1.,0.}) {
+                const auto before=scalar.linear_solver_statistics().dense,old=batch->linear_solver_statistics().dense;
+                const auto a=scalar.evaluate(g,eta),b=batch->evaluate(g,eta);
+                close(a.log_likelihood,b.log_likelihood,1e-8);close(a.log_unconditional,b.log_unconditional,1e-8);close(a.log_ascertainment_correction,b.log_ascertainment_correction,0);
+                if(std::isfinite(a.log_likelihood)) max_score_difference=std::max(max_score_difference,std::abs(a.log_likelihood-b.log_likelihood));
+                expect(a.bilinear_operations==b.bilinear_operations,"Batch changed logical X1 join count");
+                expect(scalar.linear_solver_statistics().dense-before==batch->linear_solver_statistics().dense-old,"Batch changed logical solve count");
+            }
+            expect(batch->cache_statistics().subtree_hits==0&&batch->cache_statistics().entries==0&&batch->linear_solver_statistics().iterative==0,"Batch used optimized numeric state");
+        }
+    }
+    run.finish();const auto& counters=session.counters();
+    expect(counters[static_cast<std::size_t>(aioi::TimingCounter::reference_lu_batches)]>0,"No actual LU batches");
+    expect(counters[static_cast<std::size_t>(aioi::TimingCounter::reference_lu_max_batch_width)]==8,"Wrong batch width");
+    std::uint64_t total=0;for(const auto& phase:session.phases()) total+=phase.exclusive_ns;
+    expect(total==session.phases()[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Batch timing partition failed");
+    std::cout<<checks<<" LU batch checks; maximum scalar score difference="<<max_score_difference<<"; pivots/empty/single/tails/zeros/extreme RHS/independent residual/scratch/X1/counts/independence verified\n";
+}catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

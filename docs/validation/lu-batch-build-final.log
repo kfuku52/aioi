@@ -1,0 +1,35 @@
+[  4%] Built target aioi_beagle
+[  7%] Built target aioi_beagle_cpu
+[ 27%] Built target aioi_core
+[ 31%] Built target aioi_root_stream_benchmark
+[ 32%] Built target aioi_final_verifier_benchmark
+[ 37%] Built target aioi
+[ 37%] Built target aioi_solver_layout_benchmark
+[ 39%] Built target aioi_local_msc_diagnostic
+[ 42%] Built target aioi_dtlx_reuse_benchmark
+[ 44%] Built target aioi_timing_benchmark
+[ 46%] Built target aioi_benchmark
+[ 49%] Built target aioi_msc_model
+[ 51%] Built target aioi_dtlx_profile
+[ 54%] Built target aioi_msc_reference
+[ 56%] Built target aioi_coalescent_model
+[ 59%] Built target aioi_lu_batch_tests
+[ 66%] Built target aioi_solver_layout_tests
+[ 66%] Built target aioi_positive_recipients_tests
+[ 66%] Built target aioi_root_stream_tests
+[ 68%] Built target aioi_inside_reuse_tests
+[ 74%] Built target aioi_timing_tests
+[ 74%] Built target aioi_reconciliation_reuse_tests
+[ 75%] Built target aioi_rate_reuse_tests
+[ 78%] Built target aioi_local_msc_tests
+[ 80%] Built target aioi_input_tests
+[ 81%] Building CXX object CMakeFiles/aioi_model_tests.dir/tests/unit/model_tests.cpp.o
+[ 86%] Built target aioi_coalescent_reference
+[ 86%] Built target aioi_msc_search
+[ 89%] Built target aioi_msc_unknown_search
+[ 93%] Built target aioi_coalescent_tests
+[ 93%] Built target aioi_locus_coalescent_model
+[ 98%] Built target aioi_locus_msc
+[ 98%] Built target aioi_locus_coalescent_tests
+[100%] Linking CXX executable aioi_model_tests
+[100%] Built target aioi_model_tests

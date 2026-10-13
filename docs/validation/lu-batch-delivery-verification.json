@@ -1,0 +1,47 @@
+{
+  "status": "verified",
+  "verified_on": "2026-10-14 JST",
+  "checks": {
+    "source_sha256": 186,
+    "binary_sha256": 10,
+    "original_sha256": 23,
+    "input_sha256": 464,
+    "source_snapshot_members": 186,
+    "original_manifest_files": 21,
+    "original_zip_members": 22,
+    "prior_root_inventory": 19627,
+    "prior_five_cache_inventory": 14000,
+    "prior_solver_inventory": 19878,
+    "prior_positive_inventory": 20101,
+    "new_study_inventory": 20256,
+    "work_states_tree_trace_count_pairs": 104,
+    "wall_portfolios": 416,
+    "independent_wall_family_means": 8,
+    "independent_return_denominators": 6,
+    "five_method_markdown_rows": 5,
+    "scale_markdown_rows": 11,
+    "kernel_markdown_rows": 6,
+    "wall_markdown_rows": 4
+  },
+  "maximum_score_difference": 0,
+  "work_statuses": {
+    "success": 152,
+    "partial": 56
+  },
+  "selected_wall_statuses": {
+    "budget_exhausted": 273,
+    "success": 143
+  },
+  "wall_child_statuses": {
+    "partial": 1760,
+    "success": 342,
+    "timeout": 74
+  },
+  "new_inference": 0,
+  "docs_sha256": {
+    "dtlx_lu_batch.md": "8f8ba6354c21f7d58c8eaa3d397e0edfe1e77f746f2463669bf9644a8f7cba63",
+    "five_method_comparison.md": "c9fc2ea2c83b2856033c776b95455f436273c7b78923daaf52581d5fcfb882c6",
+    "implementation_status.md": "0fd489c4ac683c2e7087ae9a9d1a75d52382320f82a6cb07df76cac05857a74d"
+  },
+  "limits": "Fresh Release/reference32/32 and ASan/UBSan19/19. Numerical/RF/return and five-method audits are separately recorded. Read-only hash and raw-aggregate/table recovery checks are not a new timing study or independent new inference cohort."
+}

@@ -1,0 +1,85 @@
+#include "aioi/detail/dense_lu.hpp"
+#include "aioi/error.hpp"
+#include "aioi/timing.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+
+namespace aioi::detail {
+DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::size_t>(std::sqrt(matrix.size()))),original_(matrix),a_(std::move(matrix)),pivots_(n_),reference_(reference) {
+    TimingScope timing(reference_?TimingPhase::reference_lu_factorization:TimingPhase::dtl_lu_factorization);
+    if(!n_||n_*n_!=a_.size()) throw Error(ExitCode::numerical,"Dense LU requires a nonempty square matrix");
+    for(std::size_t k=0;k<n_;++k) {
+        std::size_t pivot=k;for(std::size_t i=k+1;i<n_;++i) if(std::abs(a_[i*n_+k])>std::abs(a_[pivot*n_+k])) pivot=i;
+        if(std::abs(a_[pivot*n_+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
+        pivots_[k]=pivot;if(pivot!=k) for(std::size_t j=0;j<n_;++j) std::swap(a_[k*n_+j],a_[pivot*n_+j]);
+        for(std::size_t i=k+1;i<n_;++i) {a_[i*n_+k]/=a_[k*n_+k];for(std::size_t j=k+1;j<n_;++j) a_[i*n_+j]-=a_[i*n_+k]*a_[k*n_+j];}
+    }
+}
+std::vector<double> DenseLu::solve(std::vector<double> b) const {
+    TimingScope timing(TimingPhase::dtl_dense_solve);
+    if(b.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
+    const auto source=b;
+    {TimingScope phase(reference_?TimingPhase::reference_lu_pivots:TimingPhase::dtl_lu_pivots);
+    for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) std::swap(b[k],b[pivots_[k]]);}
+    {TimingScope phase(reference_?TimingPhase::reference_lu_forward:TimingPhase::dtl_lu_forward);
+    for(std::size_t i=0;i<n_;++i) for(std::size_t j=0;j<i;++j) b[i]-=a_[i*n_+j]*b[j];}
+    {TimingScope phase(reference_?TimingPhase::reference_lu_backward:TimingPhase::dtl_lu_backward);
+    for(std::size_t i=n_;i-->0;) {for(std::size_t j=i+1;j<n_;++j) b[i]-=a_[i*n_+j]*b[j];b[i]/=a_[i*n_+i];}}
+    double norm=0,solve_residual=0;
+    {TimingScope phase(reference_?TimingPhase::reference_lu_residual:TimingPhase::dtl_lu_residual);
+    for(std::size_t i=0;i<n_;++i) {double value=0;for(std::size_t j=0;j<n_;++j) value+=original_[i*n_+j]*b[j];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
+    if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
+    return b;
+}
+std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vector<double>>& rhs) const {
+    if(!reference_) unsupported("Batched LU is an independent reference-only policy");
+    std::vector<std::vector<double>> results;results.reserve(rhs.size());
+    for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
+    for(std::size_t start=0;start<rhs.size();start+=tile_width) {
+        const auto width=std::min(tile_width,rhs.size()-start);
+        if(width==1) {results.push_back(solve(rhs[start]));continue;}
+        TimingScope solve_timing(TimingPhase::dtl_dense_solve);
+        timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
+        timing_max(TimingCounter::reference_lu_max_batch_width,width);
+        std::array<double,tile_width> norm{},residual{};
+        {TimingScope phase(TimingPhase::reference_lu_batch_pack);
+        tile_.assign(n_*tile_width,0);source_.assign(n_*tile_width,0);
+        for(std::size_t i=0;i<n_;++i) for(std::size_t r=0;r<width;++r) {
+            source_[i*tile_width+r]=tile_[i*tile_width+r]=rhs[start+r][i];norm[r]=std::max(norm[r],std::abs(rhs[start+r][i]));
+        }}
+        {TimingScope phase(TimingPhase::reference_lu_pivots);
+        for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile_[k*tile_width+r],tile_[pivots_[k]*tile_width+r]);}
+        {TimingScope phase(TimingPhase::reference_lu_forward);
+        for(std::size_t i=0;i<n_;++i) for(std::size_t j=0;j<i;++j) {
+            const auto coefficient=a_[i*n_+j];
+            for(std::size_t r=0;r<tile_width;++r) tile_[i*tile_width+r]-=coefficient*tile_[j*tile_width+r];
+        }}
+        {TimingScope phase(TimingPhase::reference_lu_backward);
+        for(std::size_t i=n_;i-->0;) {
+            for(std::size_t j=i+1;j<n_;++j) {
+                const auto coefficient=a_[i*n_+j];
+                for(std::size_t r=0;r<tile_width;++r) tile_[i*tile_width+r]-=coefficient*tile_[j*tile_width+r];
+            }
+            for(std::size_t r=0;r<tile_width;++r) tile_[i*tile_width+r]/=a_[i*n_+i];
+        }}
+        {TimingScope phase(TimingPhase::reference_lu_residual);
+        for(std::size_t i=0;i<n_;++i) {
+            std::array<double,tile_width> value{};
+            for(std::size_t j=0;j<n_;++j) {
+                const auto coefficient=original_[i*n_+j];
+                for(std::size_t r=0;r<tile_width;++r) value[r]+=coefficient*tile_[j*tile_width+r];
+            }
+            for(std::size_t r=0;r<width;++r) residual[r]=std::max(residual[r],std::abs(value[r]-source_[i*tile_width+r]));
+        }
+        // Never replace per-column relative residuals with a pooled/global norm.
+        for(std::size_t r=0;r<width;++r) if(residual[r]>1e-10*std::max(norm[r],1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
+        {TimingScope phase(TimingPhase::reference_lu_batch_pack);
+        for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile_[i*tile_width+r];results.push_back(std::move(column));}}
+    }
+    return results;
+}
+std::size_t DenseLu::working_memory_bytes() const {
+    return sizeof(*this)+(original_.capacity()+a_.capacity()+tile_.capacity()+source_.capacity())*sizeof(double)+pivots_.capacity()*sizeof(std::size_t);
+}
+}
