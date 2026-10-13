@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "runs": 560,
+  "reused": 560,
+  "inference_launches": 0,
+  "all_keys_metrics_status_timings_unchanged": true,
+  "prior_configuration_key_upgrades": 224,
+  "old_entries_preserved": true
+}

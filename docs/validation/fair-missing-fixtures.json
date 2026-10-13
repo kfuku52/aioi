@@ -1,0 +1,12 @@
+{
+  "fair-missing-fixture": {
+    "rows": 5,
+    "status": "unavailable",
+    "inference_launches": 0
+  },
+  "fair-cache-miss-fixture": {
+    "rows": 5,
+    "status": "missing",
+    "inference_launches": 0
+  }
+}

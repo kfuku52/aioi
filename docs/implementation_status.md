@@ -1,5 +1,64 @@
 # Implementation status
 
+## Reusable five-method benchmark (2026-10-13)
+
+Development-only `benchmarks/generax/fair_compare.py`/`fair_suite.json` now
+produce GeneRax DL/DTL and aioi DL/DTL/DTLX on every input, with immutable
+execution cache, normalized command/input/binary/library/host/environment/
+collector/repetition/epoch keys and complete output hash inventories. Exact
+cache hits reuse inference; metrics are recomputed from output and truth.
+Missing/unavailable/failed/partial/timeout/late/cache-error remain explicit,
+without fallback or fabricated accuracy. Concurrent/interrupted/corrupt entries
+are refused/preserved. Explicit aioi binary is required to avoid selecting a
+historical build after implementation changes. Standing repository instructions
+require refreshing this five-method readout for future inference changes.
+
+Frozen regression cohort: **112 inputs/20 independent families**, all104
+inside-reuse inputs plus metadata-selected first4 DL families/both lengths.
+All methods share species/alignment/map/NJ start/JC/ML/seed0/one worker/SPR5,
+initialD=.1/L=.2/T=.1(DL T0),60s deadline. Default aioi500000 total allowance
+(499971 search+<=28 diagnostics+1 dense final),100 rounds/K24; GeneRax retains
+its own stopping/trial definition. GeneRax post-search history traceback and
+aioi root support are off. ML DTL likelihood/rate fitting remains on.
+This is a shared wall-ceiling comparison, not equal consumed work/time or
+equal probability models. Whole process wall/RSS includes mandatory outputs.
+
+**560/560 success**, all-five common and all-five-success denominators112.
+Family-weighted normalizedRF: GeneRaxDL **.129993**, GeneRaxDTL **.098071**,
+aioiDL **.133551**, aioiDTL **.104577**, aioiDTLX **.086614** (rounded table
+values; exact estimates in summary). Family-weighted wall means approximately
+.185/.192/.334/.347/1.130s respectively. DTLX etaMAE **.1716**, MSC truth
+undefined. The fixed regression cohort/one timing repetition does not establish
+held-out or universal superiority; recorded conditions do not control historical
+load/temperature. Fresh timing epochs and5 serial rotating repetitions are
+available. No1000-tip acceptance claim and no comparison of raw tool LLs.
+
+Default filling run reused224 GeneRax results from this measurement session and
+executed336 native commands at500000 cap. **Exact rerun:560/560 cache hits,
+zero inference launches**, metrics/status/keys/timings unchanged. Native-only
+cap changes correctly preserve GeneRax keys. A separate60000-cap panel imports
+104 exactly matching archived DTLX runs, retaining55 partials; those results
+are not reused for500000 cap. Earlier default GeneRax history-output timings,
+preflight and all session/source/protocol snapshots remain preserved.
+
+**15/15 cache/fairness regression tests** pass (initial aliasing bug and
+subprocess-mock fixture failure repaired, logs retained). Post-timing independent
+audit: **1120 DendroPy RF**,336 native schema/budget/monotonic trace,224 GeneRax
+model/rate contracts,560 complete output inventories/commands/exact process RSS,
+5 independent family means. Same audit checks the60000 panel separately.
+Generated GeneRax family-file bodies are included in keys;224 early same-study
+entries were copied into extended keys only after exact configuration bytes,
+commands and full inventories matched, preserving the original entries.
+Live32MiB killed-child monitor fixture retains RSS without killing its time
+wrapper; actual missing/unavailable fixtures each retain all5 rows and no
+inference. Native inference/build configuration and frozen binaries unchanged;
+the previous native test evidence remains applicable, not claimed rerun here.
+Native code/runtime never calls Python/GeneRax. The new runner uses Python stdlib,
+with DendroPy/jsonschema only for optional development audit, validated macOS
+monitor and JC protocol. Original21manifest files/22ZIP members unchanged.
+See [standing report](five_method_comparison.md), [workflow](../benchmarks/generax/README.md#reusable-five-method-report)
+and `docs/validation/fair-*.json`. No publication, remote creation or push.
+
 ## Root/inside topology plans and immutable state reuse (2026-10-13)
 
 M3/M4/M6 replace repeated mapped-clade strings with exact interned structural

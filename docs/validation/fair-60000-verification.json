@@ -1,0 +1,20 @@
+{
+  "status": "verified",
+  "checks": {
+    "complete_cache_inventories": 560,
+    "exact_process_peak_rss": 560,
+    "command_contracts": 560,
+    "generax_model_rate_contract": 224,
+    "independent_RF": 1120,
+    "native_schema_budget_trace": 336,
+    "independent_family_means": 5
+  },
+  "rows": 560,
+  "datasets": 112,
+  "statuses": {
+    "success": 505,
+    "partial": 55
+  },
+  "reused": 338,
+  "protocol_sha256": "6f516f18b2030125f5c6ae680e53a72abbf521f7dcf9b0ab3302f9712f8c3908"
+}

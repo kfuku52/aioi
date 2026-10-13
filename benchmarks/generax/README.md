@@ -1,5 +1,96 @@
 # Development-only GeneRax accuracy comparison
 
+## Reusable five-method report
+
+The standing comparison now lives in `fair_compare.py` and `fair_suite.json`.
+It always has **GeneRax DL, GeneRax DTL, aioi DL, aioi DTL, aioi DTLX** rows.
+Use an explicitly named, freshly built aioi executable; the runner never guesses
+which historical build represents the current source:
+
+```sh
+python3 benchmarks/generax/fair_compare.py --aioi build-inside-reuse/aioi
+```
+
+Replace that binary path with the actual new build when changing inference.
+`benchmarks/results/fair-current/comparison.md`, `summary.json`, `results.json`
+and `results.csv` are refreshed together. Each invocation also saves a separate
+immutable session with its protocol/source snapshot. The tracked readout is
+[docs/five_method_comparison.md](../../docs/five_method_comparison.md).
+
+The default frozen regression suite uses 112 inputs/20 independent families:
+all 104 inside-reuse inputs (pure-X1/DTLX/MSC), plus the first four DL families
+and both sequence prefixes from the archived ML cohort. Selection uses metadata,
+not accuracy. All five methods run on **every** input; no regime-based method
+selection. Existing cohort paths are relocated without editing their originals.
+The old raw datasets are necessary to reproduce this particular suite; they are
+local, ignored benchmark evidence, not bundled native product dependencies.
+
+Shared conditions: same species tree, JC DNA alignment, gene mapping, NJ start
+including its branch lengths, seed0, initial D=.1/L=.2/T=.1 (DL T=0), nominal
+SPR radius5, single worker, **60-second end-to-end deadline**. aioi has 500000
+total counted trials (search cap499971 plus at most28 diagnostic trials and one
+dense verification), 100 rounds/K24. GeneRax has its own convergence criteria
+and no comparable trial counter. Early convergence can use less time. This is
+a comparison under shared wall/resource ceilings, not an equal-consumed-time
+or equal-likelihood-evaluation experiment. GeneRax `--do-not-reconcile` removes
+post-search history traceback; **DTL likelihood/rate optimization remain on**.
+aioi root support is off. Both retain mandatory output/diagnostic costs.
+
+`--aioi-total-cap 60000` reproduces the smaller-cap panel. Its exactly matching
+104 archived DTLX measurements can be imported, with all archived output hashes,
+binary/library hashes, exact commands, collector AST, recorded OS/CPU and thread
+settings checked. No import is allowed for the 500000-cap default. Changing this
+native-only cap reuses GeneRax measurements, whose execution is unaffected.
+
+The shared cache is `benchmarks/results/fair-cache/runs/<SHA256>`. Keys include
+all inference input bytes, normalized full arguments/generated GeneRax family
+configuration, method, seed, wall limit,
+executable/non-system linked libraries and BEAGLE plugins, OS/CPU, one-worker
+environment/loader overrides, collector, repetition and timing epoch. Copies
+of output/configuration files are inventoried and all hashes must match before
+reuse. Corrupted or interrupted entries produce `cache-error`; they are preserved
+and never silently overwritten. Concurrent writers are refused. An abandoned
+`writer.lock` requires inspection before manual removal. Failures/timeouts are
+also cached as failures under the same conditions; a new timing epoch reruns
+them. Accuracy truth and analysis code are outside inference keys so accuracy
+can be recomputed without charging another inference. Inputs still must match
+their frozen source manifest.
+
+```sh
+# Rebuild tables from valid cached results; missing methods remain explicit rows.
+python3 benchmarks/generax/fair_compare.py --aioi build-inside-reuse/aioi --report-only
+
+# A new timing group ignores historical timings and measures all methods again.
+# Five repetitions rotate every method through every position for each input.
+python3 benchmarks/generax/fair_compare.py --aioi build-new/aioi \
+  --timing-epoch new-measurement-name --repetitions 5
+
+# The 60000-trial panel retains the exact reusable historical protocol.
+python3 benchmarks/generax/fair_compare.py --aioi build-inside-reuse/aioi \
+  --aioi-total-cap 60000 --directory benchmarks/results/fair-60000
+
+# Development-only cache/denominator regression tests (standard library only).
+python3 benchmarks/generax/fair_compare_tests.py
+
+# After serial measurement finishes, independent RF/schema/cache audit.
+PYTHONPATH=.bench-deps/dtlx-python:.bench-deps/python "$BENCH_PYTHON" \
+  benchmarks/generax/fair_compare_verify.py --directory benchmarks/results/fair-current \
+  --cache benchmarks/results/fair-cache --output docs/validation/fair-verification.json
+```
+
+The report uses all-five common output pairs with **family** weighting and also
+reports the all-five-success subset, all statuses and denominators. Partial exit6
+outputs remain labeled partial. Timeout/late/incomplete work is never assigned
+RF0 or a successful incumbent. Eta error is defined only for DTLX where generating
+eta is known; MSC has no eta truth. Cross-tool raw likelihoods and DTL rate units
+are not comparable. Cached timings are historical observations; matching recorded
+conditions cannot guarantee equal load/temperature on another date. The default
+has one timing repetition and is regression evidence, not a new held-out superiority
+claim or a 1000-tip acceptance test. For stricter timing use a fresh epoch/five
+serial repetitions; do not overlap builds/tests/audits with timed runs. Currently
+the shared runner supports the validated macOS monitor and JC input protocol;
+other OS/model classes are rejected explicitly.
+
 The final implementation adds a native internal sequence start. Its independent
 final study is `benchmarks/results/generax-ml-multistart-heldout/` (seed 20261017,
 64 families/128 paired-length inputs, three methods per true regime, three timing
