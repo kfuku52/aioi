@@ -1,0 +1,128 @@
+{
+  "status": "verified",
+  "agreement_pairs": 12,
+  "runs": 24,
+  "conditional_root_json_agrees": true,
+  "rows": [
+    {
+      "case": "DL-JC-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-JC-rooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DL-JC-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-JC-unrooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-rooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DL-GTR+G4-unrooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-rooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-JC-unrooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-rooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTL-GTR+G4-unrooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-rooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-JC-unrooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-rooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-rooted",
+      "method": "positive",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-unrooted",
+      "method": "baseline",
+      "status": "partial"
+    },
+    {
+      "case": "DTLX-GTR+G4-unrooted",
+      "method": "positive",
+      "status": "partial"
+    }
+  ]
+}

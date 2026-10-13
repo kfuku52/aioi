@@ -1,0 +1,16 @@
+{
+  "status": "verified",
+  "checks": {
+    "old-root-preservation-sha256.json": 19627,
+    "old-root-five-cache-sha256.json": 14000,
+    "old-solver-study-files": 19878,
+    "source_sha256": 179,
+    "binary_sha256": 10,
+    "original_sha256": 23,
+    "source_snapshot_members": 179,
+    "manifest_files": 21,
+    "zip_members": 22,
+    "new_study_files": 20101
+  },
+  "new_study_manifest_sha256": "20f70dc7a048d554a1e2e1487b44592baf774dd6d97953fc748149d00bf05e33"
+}

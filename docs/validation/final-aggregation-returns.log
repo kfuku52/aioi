@@ -1,0 +1,14 @@
+{"stage": "returns", "case": "root-prefix-0", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.004583542002365, "rss": 206323712}
+{"stage": "returns", "case": "root-prefix-0", "method": "positive", "status": "timeout", "returned": false, "seconds": 60.004501874907874, "rss": 206176256}
+{"stage": "returns", "case": "evaluate-0", "method": "positive", "status": "success", "returned": true, "seconds": 49.84247274999507, "rss": 285589504}
+{"stage": "returns", "case": "evaluate-0", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.007276125019416, "rss": 294780928}
+{"stage": "returns", "case": "ML-0", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.00775208394043, "rss": 445415424}
+{"stage": "returns", "case": "ML-0", "method": "positive", "status": "partial", "returned": true, "seconds": 56.428955708048306, "rss": 414990336}
+{"stage": "returns", "case": "root-prefix-1", "method": "positive", "status": "timeout", "returned": false, "seconds": 60.003578625037335, "rss": 206487552}
+{"stage": "returns", "case": "root-prefix-1", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.00283470796421, "rss": 206340096}
+{"stage": "returns", "case": "evaluate-1", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.00599658396095, "rss": 290668544}
+{"stage": "returns", "case": "evaluate-1", "method": "positive", "status": "success", "returned": true, "seconds": 49.80703137500677, "rss": 302006272}
+{"stage": "returns", "case": "root-prefix-2", "method": "positive", "status": "timeout", "returned": false, "seconds": 60.004847250063904, "rss": 206372864}
+{"stage": "returns", "case": "root-prefix-2", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.00469312502537, "rss": 206012416}
+{"stage": "returns", "case": "evaluate-2", "method": "baseline", "status": "timeout", "returned": false, "seconds": 60.007509416900575, "rss": 278822912}
+{"stage": "returns", "case": "evaluate-2", "method": "positive", "status": "success", "returned": true, "seconds": 49.78457433299627, "rss": 285442048}

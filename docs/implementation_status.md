@@ -1,5 +1,95 @@
 # Implementation status
 
+## Independent final-verifier aggregation and handoff (2026-10-14)
+
+M3/M4/M6 performance increment: the CLI's fresh uncached dense final verifier
+now uses an independent positive sibling-subtree recipient operator for join
+sources. Its own species traversal/counts do not use optimized inside plans,
+numeric state or caches. Extinction, subcritical certificates and dense matrix
+initialization retain the former explicit sums/order; pivoted LU, residual
+checks and tolerances are unchanged. Explicit dense aggregation remains the
+native API default and comparison oracle. Opt-in profiles separately record
+verification setup/scoring, LU factorization/pivots/forward/backward/residual
+and explicit/positive recipient sums. O(S) owned scratch is accounted; O(S²)
+dense storage remains. The run JSON identifies the final-verifier policy.
+
+Inherited implementation evidence: Release/reference **31/31**, ASan/UBSan
+native **18/18**, **93,715** new native checks, **12** extra exact scientific
+state pairs/**24** CLI runs (DL/DTL/DTLX, JC/GTR+G4, roots and conditional
+support). Maximum explicit/positive log-score difference **1.42109e-14**.
+Reference/benchmark/test-off native build finds no Python; empty environment
+and unavailable PATH return expected partial6 on an80-trial auto-DTLX smoke.
+The same Release/reference binary rerun on2026-10-14 passes **31/31**. Initial
+handoff execution lacked the development PYTHONPATH and failed3 SciPy reference
+imports; corrected-environment rerun passes, with both logs retained. No native
+dependency or scientific tolerance changed to repair that environment.
+
+Frozen fresh seed2026121801:16 independent families/104 inputs, pure-X1/DTLX/MSC,
+metadata-only admission, identical NJ/one-worker settings. **208** same60000
+counted-allowance runs:180success/28partial, no failures/timeouts. All104 actual
+count/fit/search/diagnostic/tree/trace pairs agree; final scores103bit-exact,
+one difference1.42109e-14 within the declared1e-7. Resource cache-accounting bytes
+are explicitly excluded from scientific equality and retained separately.
+New/old wall median **1.002189**, family geometric **1.007041**, exploratory
+95%CI **[.998425,1.020990]**: no small-input speed superiority established.
+
+**416** same2s portfolios,2124 child runs, all portfolios return verified output
+with recorded overrun0. Selected outputs184success/232partial; children396success/
+1708partial/20timeout are all retained. Family etaMAE **.269603→.269603** and RF
+**.071646→.071646**, both paired delta CIs[0,0]: no accuracy improvement.
+Whole-portfolio RSS **7.895569→7.724548MiB**, deltaCI[-.270325,-.078674]MiB.
+Early convergence means ceilings differ from consumed time; this is an external
+restart portfolio, not implemented native deadline/resume support.
+
+Scale11cases×2:18partial/2parser failures/2timeouts; all9 returned pairs agree.
+Fixed-rate32-trial+1verification balanced500species/100genes wall **2.605585→
+1.783065s**,1000species/100genes **11.979581→8.572394s**, latter peak
+**189.8125MiB** in both. Same-core uncached verifier kernels18/18 pairs match
+scores/joins/solves. Separate complete1000species/100genes profile gives
+explicit10.291711s→positive6.895445s; LU factorization/substitution/residual
+checks now occupy96.9% of the positive kernel. Actual new CLI final verification
+is6.900209/8.526456s(80.9%). The planned half-time target is **not achieved**;
+observed independent verification improvement is about33%.
+
+Separate1000species/1000genes balanced60s return panel: fixed-tree evaluation
+**old0/3→new3/3success**(49.785–49.842s), capped1024-counted ML **old0/1→
+new1/1partial**(56.429s), fixed32-root prefix **0/3 in both**. All14 executions,
+including timeout RSS, are audited. The3 alignment seeds share topology/mapping;
+they are not independent evolutionary families. ML exhausts its allowance during
+initial branch updates, so no eta/topology convergence or accuracy improvement
+is demonstrated. New evaluation RSS272.219–288.016MiB; ML395.766MiB.
+Two old-explicit diagnostic replays agree with the returned evaluate-0/ML-0
+scores exactly under a separate180s watchdog; they do not replace primary60s
+timeouts. Fixed-tree evaluation success is distinct from full inference acceptance.
+
+Standing five-method fixed112input/20family report refreshed using actual
+`build-final-aggregation/aioi`: **560success**,224 exact GeneRax cache hits,
+336 new native runs, all336 scientific state/tree/trace pairs agree with the
+prior implementation; maxscore difference1.42109e-14. RF unchanged
+.1300/.0981/.1336/.1046/.0866; walls .1847/.1917/.2981/.3000/.9172s.
+GeneRax timings are retained from2026-10-13 17:18–17:19JST; native measured
+21:42–21:45JST, same recorded M2Max/macOS27.0.1/one-worker/collector settings,
+without a guarantee of equal thermal/load conditions. Cache rerun560/560reused,
+zero new inference; independent RF1120/native schema336/GeneRax224/inventory560
+audit passes. This is shared wall ceilings, not equal consumed time/work or a
+fresh all-method superiority claim. Historical studies/results remain preserved.
+
+Original21manifest/22ZIP members are unchanged. Frozen179source/10binary/
+464input/23original hashes, prior19627root/14000five-cache/19878solver files
+and new20101study inventory are checked again at handoff. Raw tables and
+consequential calculations are independently recomputed without new inference.
+See [final-verifier report](dtlx_final_aggregation.md),
+[five-method comparison](five_method_comparison.md),
+`validation/final-aggregation-handoff-{ctest.log,verification.json}` and other
+`validation/final-aggregation-*` logs/JSON for actual commands and limits.
+
+LU right-hand-side batching and directional root reuse remain proposals.
+1000species/1000genes ML convergence,1000species/10000genes acceptance, native
+time/memory limits/checkpoint-resume and deep>512 input parsing remain unresolved.
+No model fallback, publication, remote creation or push. Full specification
+support remains partial; historical implementation sections below retain their
+original measurement scope.
+
 ## Iterative solver and recipient layout reuse (2026-10-13)
 
 The native optimized backend now shares immutable contiguous species forks,

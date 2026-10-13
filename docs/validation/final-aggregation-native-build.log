@@ -1,0 +1,7 @@
+[ 16%] Built target aioi_beagle
+[ 25%] Built target aioi_beagle_cpu
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 33%] Linking CXX static library libaioi_core.a
+[ 91%] Built target aioi_core
+[ 95%] Linking CXX executable aioi
+[100%] Built target aioi

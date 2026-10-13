@@ -18,7 +18,11 @@ constexpr std::array phase_names{
     "reconciliation_evaluate","root_eta_profile","root_scoring","nni_generation",
     "spr_generation","root_generation","search","final_verification",
     "parameter_diagnostics","root_diagnostics","local_msc","output","dtl_dense_setup","dtl_inside_prepare","dtl_inside_recur",
-    "dtl_recipient_aggregation","dtl_linear_solve","dtl_iterative_solve","dtl_solve_residual","dtl_dense_solve"};
+    "dtl_recipient_aggregation","dtl_linear_solve","dtl_iterative_solve","dtl_solve_residual","dtl_dense_solve",
+    "verification_sequence_setup","verification_reconciliation_setup","verification_scoring",
+    "dtl_lu_factorization","dtl_lu_pivots","dtl_lu_forward","dtl_lu_backward","dtl_lu_residual",
+    "reference_lu_factorization","reference_lu_pivots","reference_lu_forward","reference_lu_backward","reference_lu_residual",
+    "reference_recipient_explicit","reference_recipient_positive"};
 constexpr std::array counter_names{
     "dtl_backends_completed","dtl_iterative_solves","dtl_dense_solves","dtl_triangular_solves",
     "dtl_max_iterations","dtl_subtree_hits","dtl_raw_hits","dtl_joins","dtl_cache_clears",

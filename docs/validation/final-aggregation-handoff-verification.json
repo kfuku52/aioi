@@ -1,0 +1,46 @@
+{
+  "status": "verified",
+  "verified_on": "2026-10-14 JST",
+  "checks": {
+    "source_sha256": 179,
+    "binary_sha256": 10,
+    "original_sha256": 23,
+    "input_sha256": 464,
+    "source_snapshot_members": 179,
+    "original_manifest_files": 21,
+    "original_zip_members": 22,
+    "prior_root_inventory": 19627,
+    "prior_five_cache_inventory": 14000,
+    "prior_solver_inventory": 19878,
+    "new_study_inventory": 20101,
+    "work_states_tree_trace_count_pairs": 104,
+    "wall_portfolios": 416,
+    "independent_wall_family_means": 8,
+    "independent_return_denominators": 6,
+    "five_method_markdown_rows": 5,
+    "scale_markdown_rows": 11,
+    "kernel_markdown_rows": 6,
+    "wall_markdown_rows": 4
+  },
+  "maximum_score_difference": 1.4210854715202004e-14,
+  "work_statuses": {
+    "success": 180,
+    "partial": 28
+  },
+  "selected_wall_statuses": {
+    "budget_exhausted": 232,
+    "success": 184
+  },
+  "wall_child_statuses": {
+    "partial": 1708,
+    "success": 396,
+    "timeout": 20
+  },
+  "new_inference": 0,
+  "docs_sha256": {
+    "dtlx_final_aggregation.md": "1ab8c2be2556e0f2773bb51458371a1358697a8662298043d77badcd1c027bea",
+    "five_method_comparison.md": "dec69a0cfe48563946dcb497cae83b979b919f719f7973b34f7737f29c3f022f",
+    "implementation_status.md": "1d70c2c07078023abe2f4e1cceb13b20e1366d24cc5550e4a133d780e727a33e"
+  },
+  "limits": "Historical ASan/UBSan and numerical/RF audits reused; fresh Release/reference 31/31. Read-only hash and raw-aggregate/table recovery checks are not a new timing study or independent new inference cohort."
+}

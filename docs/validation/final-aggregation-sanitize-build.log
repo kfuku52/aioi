@@ -1,0 +1,28 @@
+[  9%] Built target aioi_beagle
+[ 13%] Built target aioi_beagle_cpu
+[ 15%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 18%] Linking CXX static library libaioi_core.a
+[ 50%] Built target aioi_core
+[ 52%] Linking CXX executable aioi
+[ 56%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 56%] Linking CXX executable aioi_rate_reuse_tests
+[ 61%] Linking CXX executable aioi_inside_reuse_tests
+[ 61%] Linking CXX executable aioi_root_stream_tests
+[ 63%] Linking CXX executable aioi_solver_layout_tests
+[ 65%] Linking CXX executable aioi_timing_tests
+[ 68%] Building CXX object CMakeFiles/aioi_positive_recipients_tests.dir/tests/unit/positive_recipients_tests.cpp.o
+[ 70%] Built target aioi_timing_tests
+[ 72%] Built target aioi_rate_reuse_tests
+[ 77%] Built target aioi_solver_layout_tests
+[ 77%] Built target aioi_reconciliation_reuse_tests
+[ 79%] Built target aioi_inside_reuse_tests
+[ 81%] Built target aioi_root_stream_tests
+[ 84%] Built target aioi
+[ 86%] Linking CXX executable aioi_local_msc_tests
+[ 88%] Linking CXX executable aioi_model_tests
+[ 90%] Linking CXX executable aioi_input_tests
+[ 93%] Built target aioi_local_msc_tests
+[ 95%] Built target aioi_input_tests
+[ 97%] Built target aioi_model_tests
+[100%] Linking CXX executable aioi_positive_recipients_tests
+[100%] Built target aioi_positive_recipients_tests

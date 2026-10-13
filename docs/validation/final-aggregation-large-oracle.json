@@ -1,0 +1,38 @@
+{
+  "status": "verified",
+  "rows": [
+    {
+      "folder": "/opt/benchmark/user/repos/aioi/.validation/final-aggregation/large-oracle/evaluate-0",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 83.51472054200713,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 83.49,
+      "process_peak_rss_bytes": 301547520,
+      "case": "evaluate-0",
+      "diagnostic_only": true,
+      "watchdog_seconds": 180,
+      "primary_timeout_preserved": true,
+      "helper_sha256": "61d3484d0f295601669ca75d7e33570585ef8e49c1e1d641155b5b0ef246c4e5",
+      "maximum_score_difference": 0
+    },
+    {
+      "folder": "/opt/benchmark/user/repos/aioi/.validation/final-aggregation/large-oracle/ML-0",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 26.000143874902278,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 25.92,
+      "process_peak_rss_bytes": 276955136,
+      "case": "ML-0",
+      "diagnostic_only": true,
+      "watchdog_seconds": 180,
+      "primary_timeout_preserved": true,
+      "helper_sha256": "61d3484d0f295601669ca75d7e33570585ef8e49c1e1d641155b5b0ef246c4e5",
+      "maximum_score_difference": 0
+    }
+  ],
+  "primary_results_unchanged": true
+}

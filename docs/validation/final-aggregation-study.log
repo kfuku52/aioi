@@ -1,0 +1,683 @@
+{"stage": "setup", "inputs": 104, "families": 16, "scales": 11}
+{"stage": "work", "dataset": "pure-00-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.09189475001767278}
+{"stage": "work", "dataset": "pure-00-eta0-n100", "method": "positive", "status": "success", "seconds": 0.08692208305001259}
+{"stage": "work", "dataset": "pure-00-eta0-n500", "method": "positive", "status": "success", "seconds": 0.14484208298381418}
+{"stage": "work", "dataset": "pure-00-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.1423499999800697}
+{"stage": "work", "dataset": "pure-00-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.08314587501809001}
+{"stage": "work", "dataset": "pure-00-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.08364016702398658}
+{"stage": "work", "dataset": "pure-00-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.21283141698222607}
+{"stage": "work", "dataset": "pure-00-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.21138404193334281}
+{"stage": "work", "dataset": "pure-00-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.08382037503179163}
+{"stage": "work", "dataset": "pure-00-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.08457349997479469}
+{"stage": "work", "dataset": "pure-00-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.21415054192766547}
+{"stage": "work", "dataset": "pure-00-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.21141633298248053}
+{"stage": "work", "dataset": "pure-00-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.08904849993996322}
+{"stage": "work", "dataset": "pure-00-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.09011533297598362}
+{"stage": "work", "dataset": "pure-00-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.24549279094208032}
+{"stage": "work", "dataset": "pure-00-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.22728945803828537}
+{"stage": "work", "dataset": "pure-01-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.32170004199724644}
+{"stage": "work", "dataset": "pure-01-eta0-n100", "method": "positive", "status": "success", "seconds": 0.3232121659675613}
+{"stage": "work", "dataset": "pure-01-eta0-n500", "method": "positive", "status": "partial", "seconds": 0.5237467079423368}
+{"stage": "work", "dataset": "pure-01-eta0-n500", "method": "baseline", "status": "partial", "seconds": 0.5231865829555318}
+{"stage": "work", "dataset": "pure-01-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.3266209160210565}
+{"stage": "work", "dataset": "pure-01-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.32092237507458776}
+{"stage": "work", "dataset": "pure-01-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.7971005419967696}
+{"stage": "work", "dataset": "pure-01-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.796760916011408}
+{"stage": "work", "dataset": "pure-01-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.33360658306628466}
+{"stage": "work", "dataset": "pure-01-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.326902125030756}
+{"stage": "work", "dataset": "pure-01-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.8067618330242112}
+{"stage": "work", "dataset": "pure-01-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.7888564169406891}
+{"stage": "work", "dataset": "pure-01-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 0.4808020000346005}
+{"stage": "work", "dataset": "pure-01-eta0.6-n100", "method": "positive", "status": "partial", "seconds": 0.47588687506504357}
+{"stage": "work", "dataset": "pure-01-eta0.6-n500", "method": "positive", "status": "partial", "seconds": 0.7639690410578623}
+{"stage": "work", "dataset": "pure-01-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 0.7561894999817014}
+{"stage": "work", "dataset": "pure-02-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.10026091593317688}
+{"stage": "work", "dataset": "pure-02-eta0-n100", "method": "positive", "status": "success", "seconds": 0.10074279201216996}
+{"stage": "work", "dataset": "pure-02-eta0-n500", "method": "positive", "status": "success", "seconds": 0.28554483293555677}
+{"stage": "work", "dataset": "pure-02-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.2780312499962747}
+{"stage": "work", "dataset": "pure-02-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.1033469159156084}
+{"stage": "work", "dataset": "pure-02-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.0990130000282079}
+{"stage": "work", "dataset": "pure-02-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.26351750001776963}
+{"stage": "work", "dataset": "pure-02-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.26521770807448775}
+{"stage": "work", "dataset": "pure-02-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.1469912090105936}
+{"stage": "work", "dataset": "pure-02-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.14937366591766477}
+{"stage": "work", "dataset": "pure-02-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.3579751669894904}
+{"stage": "work", "dataset": "pure-02-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.3563220410142094}
+{"stage": "work", "dataset": "pure-02-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.09016170806717128}
+{"stage": "work", "dataset": "pure-02-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.09179404098540545}
+{"stage": "work", "dataset": "pure-02-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.27784237498417497}
+{"stage": "work", "dataset": "pure-02-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.2786564159905538}
+{"stage": "work", "dataset": "pure-03-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.33876170800067484}
+{"stage": "work", "dataset": "pure-03-eta0-n100", "method": "positive", "status": "success", "seconds": 0.34049120801500976}
+{"stage": "work", "dataset": "pure-03-eta0-n500", "method": "positive", "status": "success", "seconds": 0.6836676669772714}
+{"stage": "work", "dataset": "pure-03-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.6862969159847125}
+{"stage": "work", "dataset": "pure-03-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.34010166698135436}
+{"stage": "work", "dataset": "pure-03-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.3408045000396669}
+{"stage": "work", "dataset": "pure-03-eta0.15-n500", "method": "positive", "status": "success", "seconds": 1.0120745829772204}
+{"stage": "work", "dataset": "pure-03-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 1.0183476669481024}
+{"stage": "work", "dataset": "pure-03-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.32327175000682473}
+{"stage": "work", "dataset": "pure-03-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.3202107079559937}
+{"stage": "work", "dataset": "pure-03-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.8906068750657141}
+{"stage": "work", "dataset": "pure-03-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.8854858750710264}
+{"stage": "work", "dataset": "pure-03-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 0.5290742920478806}
+{"stage": "work", "dataset": "pure-03-eta0.6-n100", "method": "positive", "status": "partial", "seconds": 0.5293140830472112}
+{"stage": "work", "dataset": "pure-03-eta0.6-n500", "method": "positive", "status": "partial", "seconds": 0.9998567500151694}
+{"stage": "work", "dataset": "pure-03-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 0.9975512500386685}
+{"stage": "work", "dataset": "dtlx-00-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.07377416698727757}
+{"stage": "work", "dataset": "dtlx-00-eta0-n100", "method": "positive", "status": "success", "seconds": 0.08372579095885158}
+{"stage": "work", "dataset": "dtlx-00-eta0-n500", "method": "positive", "status": "success", "seconds": 0.3395026249345392}
+{"stage": "work", "dataset": "dtlx-00-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.171773458016105}
+{"stage": "work", "dataset": "dtlx-00-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.07849824998993427}
+{"stage": "work", "dataset": "dtlx-00-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.07780537498183548}
+{"stage": "work", "dataset": "dtlx-00-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.18704937503207475}
+{"stage": "work", "dataset": "dtlx-00-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.18500900000799447}
+{"stage": "work", "dataset": "dtlx-00-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.10528787493240088}
+{"stage": "work", "dataset": "dtlx-00-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.10566141700837761}
+{"stage": "work", "dataset": "dtlx-00-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.20885412499774247}
+{"stage": "work", "dataset": "dtlx-00-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.21438683301676065}
+{"stage": "work", "dataset": "dtlx-00-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.07480362500064075}
+{"stage": "work", "dataset": "dtlx-00-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.07563162501901388}
+{"stage": "work", "dataset": "dtlx-00-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.1520259160315618}
+{"stage": "work", "dataset": "dtlx-00-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.15215166693087667}
+{"stage": "work", "dataset": "dtlx-01-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.11662412504665554}
+{"stage": "work", "dataset": "dtlx-01-eta0-n100", "method": "positive", "status": "success", "seconds": 0.11645545798819512}
+{"stage": "work", "dataset": "dtlx-01-eta0-n500", "method": "positive", "status": "success", "seconds": 0.2266026670113206}
+{"stage": "work", "dataset": "dtlx-01-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.2185793750686571}
+{"stage": "work", "dataset": "dtlx-01-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.13540645805187523}
+{"stage": "work", "dataset": "dtlx-01-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.1371047500288114}
+{"stage": "work", "dataset": "dtlx-01-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.27757533302064985}
+{"stage": "work", "dataset": "dtlx-01-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.2765763340285048}
+{"stage": "work", "dataset": "dtlx-01-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.1833029999397695}
+{"stage": "work", "dataset": "dtlx-01-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.17680770810693502}
+{"stage": "work", "dataset": "dtlx-01-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.31146970798727125}
+{"stage": "work", "dataset": "dtlx-01-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.30614191701170057}
+{"stage": "work", "dataset": "dtlx-01-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.17661199998110533}
+{"stage": "work", "dataset": "dtlx-01-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.17427612491883337}
+{"stage": "work", "dataset": "dtlx-01-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.32050450006499887}
+{"stage": "work", "dataset": "dtlx-01-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.32283866696525365}
+{"stage": "work", "dataset": "dtlx-02-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.06480241694953293}
+{"stage": "work", "dataset": "dtlx-02-eta0-n100", "method": "positive", "status": "success", "seconds": 0.06397987506352365}
+{"stage": "work", "dataset": "dtlx-02-eta0-n500", "method": "positive", "status": "success", "seconds": 0.14630487491376698}
+{"stage": "work", "dataset": "dtlx-02-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.14455224992707372}
+{"stage": "work", "dataset": "dtlx-02-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.10225862497463822}
+{"stage": "work", "dataset": "dtlx-02-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.10035125003196299}
+{"stage": "work", "dataset": "dtlx-02-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.13822500000242144}
+{"stage": "work", "dataset": "dtlx-02-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.14170783304143697}
+{"stage": "work", "dataset": "dtlx-02-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.07209820894058794}
+{"stage": "work", "dataset": "dtlx-02-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.07172583299688995}
+{"stage": "work", "dataset": "dtlx-02-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.1580964579479769}
+{"stage": "work", "dataset": "dtlx-02-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.1551243329886347}
+{"stage": "work", "dataset": "dtlx-02-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.08426995808258653}
+{"stage": "work", "dataset": "dtlx-02-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.08216599992010742}
+{"stage": "work", "dataset": "dtlx-02-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.18216437508817762}
+{"stage": "work", "dataset": "dtlx-02-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.18289112497586757}
+{"stage": "work", "dataset": "dtlx-03-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.23621412506327033}
+{"stage": "work", "dataset": "dtlx-03-eta0-n100", "method": "positive", "status": "success", "seconds": 0.23773083405103534}
+{"stage": "work", "dataset": "dtlx-03-eta0-n500", "method": "positive", "status": "success", "seconds": 0.45389312505722046}
+{"stage": "work", "dataset": "dtlx-03-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.4567812499590218}
+{"stage": "work", "dataset": "dtlx-03-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.22299904201645404}
+{"stage": "work", "dataset": "dtlx-03-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.21899204107467085}
+{"stage": "work", "dataset": "dtlx-03-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.6366777499206364}
+{"stage": "work", "dataset": "dtlx-03-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.6254565420094877}
+{"stage": "work", "dataset": "dtlx-03-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.28428383299615234}
+{"stage": "work", "dataset": "dtlx-03-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.2846932499669492}
+{"stage": "work", "dataset": "dtlx-03-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.5313493750290945}
+{"stage": "work", "dataset": "dtlx-03-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.5290857499931008}
+{"stage": "work", "dataset": "dtlx-03-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.3298804999794811}
+{"stage": "work", "dataset": "dtlx-03-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.3256276249885559}
+{"stage": "work", "dataset": "dtlx-03-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.5858173749875277}
+{"stage": "work", "dataset": "dtlx-03-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.5794830420054495}
+{"stage": "work", "dataset": "dtlx-04-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.08259933302178979}
+{"stage": "work", "dataset": "dtlx-04-eta0-n100", "method": "positive", "status": "success", "seconds": 0.08374962501693517}
+{"stage": "work", "dataset": "dtlx-04-eta0-n500", "method": "positive", "status": "success", "seconds": 0.21133066690526903}
+{"stage": "work", "dataset": "dtlx-04-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.21064320800360292}
+{"stage": "work", "dataset": "dtlx-04-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.09801837499253452}
+{"stage": "work", "dataset": "dtlx-04-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.09545483300462365}
+{"stage": "work", "dataset": "dtlx-04-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.22063787502702326}
+{"stage": "work", "dataset": "dtlx-04-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.21725570794660598}
+{"stage": "work", "dataset": "dtlx-04-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.09597616596147418}
+{"stage": "work", "dataset": "dtlx-04-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.09543095901608467}
+{"stage": "work", "dataset": "dtlx-04-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.21015674993395805}
+{"stage": "work", "dataset": "dtlx-04-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.20357174996752292}
+{"stage": "work", "dataset": "dtlx-04-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.09722524997778237}
+{"stage": "work", "dataset": "dtlx-04-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.0952187089715153}
+{"stage": "work", "dataset": "dtlx-04-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.31426345894578844}
+{"stage": "work", "dataset": "dtlx-04-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.31709050002973527}
+{"stage": "work", "dataset": "dtlx-05-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.2623906669905409}
+{"stage": "work", "dataset": "dtlx-05-eta0-n100", "method": "positive", "status": "success", "seconds": 0.25731937505770475}
+{"stage": "work", "dataset": "dtlx-05-eta0-n500", "method": "positive", "status": "success", "seconds": 0.701340707950294}
+{"stage": "work", "dataset": "dtlx-05-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.6921051249373704}
+{"stage": "work", "dataset": "dtlx-05-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.44563791691325605}
+{"stage": "work", "dataset": "dtlx-05-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.4505621249554679}
+{"stage": "work", "dataset": "dtlx-05-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.8622591249877587}
+{"stage": "work", "dataset": "dtlx-05-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.8772412090329453}
+{"stage": "work", "dataset": "dtlx-05-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.390449250000529}
+{"stage": "work", "dataset": "dtlx-05-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.3824365839827806}
+{"stage": "work", "dataset": "dtlx-05-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.8835256670136005}
+{"stage": "work", "dataset": "dtlx-05-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.8813357499893755}
+{"stage": "work", "dataset": "dtlx-05-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.35101187496911734}
+{"stage": "work", "dataset": "dtlx-05-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.3539705000584945}
+{"stage": "work", "dataset": "dtlx-05-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.9673047501128167}
+{"stage": "work", "dataset": "dtlx-05-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.963676750077866}
+{"stage": "work", "dataset": "dtlx-06-eta0-n100", "method": "baseline", "status": "partial", "seconds": 0.3354006669251248}
+{"stage": "work", "dataset": "dtlx-06-eta0-n100", "method": "positive", "status": "partial", "seconds": 0.3352560829371214}
+{"stage": "work", "dataset": "dtlx-06-eta0-n500", "method": "positive", "status": "success", "seconds": 0.8780573749681935}
+{"stage": "work", "dataset": "dtlx-06-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.8769420409807935}
+{"stage": "work", "dataset": "dtlx-06-eta0.15-n100", "method": "baseline", "status": "success", "seconds": 0.42029887496028095}
+{"stage": "work", "dataset": "dtlx-06-eta0.15-n100", "method": "positive", "status": "success", "seconds": 0.41332762502133846}
+{"stage": "work", "dataset": "dtlx-06-eta0.15-n500", "method": "positive", "status": "partial", "seconds": 0.9254575829254463}
+{"stage": "work", "dataset": "dtlx-06-eta0.15-n500", "method": "baseline", "status": "partial", "seconds": 0.9475278750760481}
+{"stage": "work", "dataset": "dtlx-06-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.357540583005175}
+{"stage": "work", "dataset": "dtlx-06-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.3572934999829158}
+{"stage": "work", "dataset": "dtlx-06-eta0.3-n500", "method": "positive", "status": "success", "seconds": 0.923380249994807}
+{"stage": "work", "dataset": "dtlx-06-eta0.3-n500", "method": "baseline", "status": "success", "seconds": 0.9187447909498587}
+{"stage": "work", "dataset": "dtlx-06-eta0.6-n100", "method": "baseline", "status": "partial", "seconds": 0.47453129093628377}
+{"stage": "work", "dataset": "dtlx-06-eta0.6-n100", "method": "positive", "status": "partial", "seconds": 0.4731719580013305}
+{"stage": "work", "dataset": "dtlx-06-eta0.6-n500", "method": "positive", "status": "partial", "seconds": 1.015263791079633}
+{"stage": "work", "dataset": "dtlx-06-eta0.6-n500", "method": "baseline", "status": "partial", "seconds": 1.0371103750076145}
+{"stage": "work", "dataset": "dtlx-07-eta0-n100", "method": "baseline", "status": "success", "seconds": 0.37026462506037205}
+{"stage": "work", "dataset": "dtlx-07-eta0-n100", "method": "positive", "status": "success", "seconds": 0.3716238340130076}
+{"stage": "work", "dataset": "dtlx-07-eta0-n500", "method": "positive", "status": "success", "seconds": 0.797650916967541}
+{"stage": "work", "dataset": "dtlx-07-eta0-n500", "method": "baseline", "status": "success", "seconds": 0.7973109160084277}
+{"stage": "work", "dataset": "dtlx-07-eta0.15-n100", "method": "baseline", "status": "partial", "seconds": 0.4783152079908177}
+{"stage": "work", "dataset": "dtlx-07-eta0.15-n100", "method": "positive", "status": "partial", "seconds": 0.47312895802315325}
+{"stage": "work", "dataset": "dtlx-07-eta0.15-n500", "method": "positive", "status": "success", "seconds": 0.8320917079690844}
+{"stage": "work", "dataset": "dtlx-07-eta0.15-n500", "method": "baseline", "status": "success", "seconds": 0.8223418749403208}
+{"stage": "work", "dataset": "dtlx-07-eta0.3-n100", "method": "baseline", "status": "success", "seconds": 0.47103054204490036}
+{"stage": "work", "dataset": "dtlx-07-eta0.3-n100", "method": "positive", "status": "success", "seconds": 0.4700014159316197}
+{"stage": "work", "dataset": "dtlx-07-eta0.3-n500", "method": "positive", "status": "partial", "seconds": 1.150997709017247}
+{"stage": "work", "dataset": "dtlx-07-eta0.3-n500", "method": "baseline", "status": "partial", "seconds": 1.213887625024654}
+{"stage": "work", "dataset": "dtlx-07-eta0.6-n100", "method": "baseline", "status": "success", "seconds": 0.37121154204942286}
+{"stage": "work", "dataset": "dtlx-07-eta0.6-n100", "method": "positive", "status": "success", "seconds": 0.37589333404321223}
+{"stage": "work", "dataset": "dtlx-07-eta0.6-n500", "method": "positive", "status": "success", "seconds": 0.8214972079731524}
+{"stage": "work", "dataset": "dtlx-07-eta0.6-n500", "method": "baseline", "status": "success", "seconds": 0.8161822920665145}
+{"stage": "work", "dataset": "msc-00-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.07329020800534636}
+{"stage": "work", "dataset": "msc-00-etaNone-n100", "method": "positive", "status": "success", "seconds": 0.07328433403745294}
+{"stage": "work", "dataset": "msc-00-etaNone-n500", "method": "positive", "status": "success", "seconds": 0.09126233297865838}
+{"stage": "work", "dataset": "msc-00-etaNone-n500", "method": "baseline", "status": "success", "seconds": 0.09305683302227408}
+{"stage": "work", "dataset": "msc-01-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.3367614169837907}
+{"stage": "work", "dataset": "msc-01-etaNone-n100", "method": "positive", "status": "success", "seconds": 0.3330712920287624}
+{"stage": "work", "dataset": "msc-01-etaNone-n500", "method": "positive", "status": "partial", "seconds": 0.47647841600701213}
+{"stage": "work", "dataset": "msc-01-etaNone-n500", "method": "baseline", "status": "partial", "seconds": 0.4643013750901446}
+{"stage": "work", "dataset": "msc-02-etaNone-n100", "method": "baseline", "status": "success", "seconds": 0.1275119170313701}
+{"stage": "work", "dataset": "msc-02-etaNone-n100", "method": "positive", "status": "success", "seconds": 0.13015891704708338}
+{"stage": "work", "dataset": "msc-02-etaNone-n500", "method": "positive", "status": "success", "seconds": 0.1795438330154866}
+{"stage": "work", "dataset": "msc-02-etaNone-n500", "method": "baseline", "status": "success", "seconds": 0.1777745409635827}
+{"stage": "work", "dataset": "msc-03-etaNone-n100", "method": "baseline", "status": "partial", "seconds": 0.8552457500481978}
+{"stage": "work", "dataset": "msc-03-etaNone-n100", "method": "positive", "status": "partial", "seconds": 0.8655178329208866}
+{"stage": "work", "dataset": "msc-03-etaNone-n500", "method": "positive", "status": "partial", "seconds": 1.1773990830406547}
+{"stage": "work", "dataset": "msc-03-etaNone-n500", "method": "baseline", "status": "partial", "seconds": 1.1738655000226572}
+{"stage": "wall", "dataset": "pure-00-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.16397229197900742}
+{"stage": "wall", "dataset": "pure-00-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.16508770792279392}
+{"stage": "wall", "dataset": "pure-00-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.2818333340110257}
+{"stage": "wall", "dataset": "pure-00-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.27930725004989654}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.18243116699159145}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.1860604159301147}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.35640975006390363}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.36245641694404185}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.1776964170858264}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.18153125001117587}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.35710641590412706}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3568312081042677}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.1888017919845879}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.1900377500569448}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.37450075009837747}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3724359159823507}
+{"stage": "wall", "dataset": "pure-01-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5911164579447359}
+{"stage": "wall", "dataset": "pure-01-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5941908340901136}
+{"stage": "wall", "dataset": "pure-01-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.8942671250551939}
+{"stage": "wall", "dataset": "pure-01-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.8911400419892743}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5362582500092685}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5166075000306591}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.170691040926613}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1699485420249403}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5557803330011666}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5526504999725148}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.1509595409734175}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1089786250377074}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1890123339835554}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.1957021249691024}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.0504716659197584}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.0452549170004204}
+{"stage": "wall", "dataset": "pure-02-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.20412729203235358}
+{"stage": "wall", "dataset": "pure-02-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.19699504098389298}
+{"stage": "wall", "dataset": "pure-02-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4628294170834124}
+{"stage": "wall", "dataset": "pure-02-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4688417499419302}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.189945749938488}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.18881466693710536}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.44295241602230817}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4366063750348985}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.2648089170688763}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.27899662498384714}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5342615830013528}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5529817910864949}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.1787569170119241}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.17579154099803418}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.45814483298454434}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.45685458404477686}
+{"stage": "wall", "dataset": "pure-03-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5560580829624087}
+{"stage": "wall", "dataset": "pure-03-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5533551248954609}
+{"stage": "wall", "dataset": "pure-03-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.1217718749539927}
+{"stage": "wall", "dataset": "pure-03-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1276151669444516}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5493043750757352}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5390370419481769}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.4231787080643699}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.3991756250616163}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5179728330112994}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.49613245902583003}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.316270750015974}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.3090127499308437}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.4139438749989495}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.433133375016041}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.9847089580725878}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.984042666037567}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.19474416703451425}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.19413045898545533}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3144733749795705}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3069752079900354}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.20621254201978445}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.20543704193551093}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3342711660079658}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3283485419815406}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.18886470806319267}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.19253041606862098}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3553570839576423}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3576970000285655}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.15493324992712587}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.15295004192739725}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.2740395829314366}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.28020512498915195}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.33377166697755456}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3480622920906171}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4090166250243783}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3952167499810457}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.2851712079718709}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.27505295793525875}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.46719262504484504}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4886955840047449}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4249657919863239}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4476957090664655}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5235412500333041}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5419803750701249}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3335289580281824}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3272979590110481}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5458388749975711}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5472267920849845}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.14661304093897343}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.14178729197010398}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.24718545807991177}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.2500293329358101}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.18699533306062222}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.19000304210931063}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.2608518749475479}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.2510478750336915}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.15416599996387959}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.1542557090288028}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.2719636249821633}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.26040162495337427}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.16069945902563632}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.17642775003332645}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.30957029201090336}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.29893175000324845}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4385772079695016}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4391204590210691}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.745839542010799}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.7315208750078455}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4248376250034198}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.41053970891516656}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.9531812919303775}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.9505187079776078}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.527196625014767}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5203217910602689}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.8474261249648407}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.8392007080838084}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.6241667920257896}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5939976669615135}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.8293662909418344}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.8213385419221595}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.17263895808719099}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.17261441599112004}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3527197079965845}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.36838120804168284}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.19014974997844547}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.18379704095423222}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3833382499869913}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.3950736670522019}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.19492783304303885}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.18496074993163347}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.3615168750984594}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.34863770799711347}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.18523583305068314}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.18776029103901237}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5015698749339208}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.48257862497121096}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.49369495804421604}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4834632920101285}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.0464066249551252}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.0451174170011654}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.6274181250482798}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.6363750420277938}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.214411124936305}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.2135934999678284}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.6070183329284191}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.6041927499463782}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.2540327500319108}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.2181464170571417}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.6157578330021352}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.6100335840601474}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.26440075004939}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.268586540943943}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5097584170289338}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5298333329847082}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.2734667090699077}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.2765160420676693}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.57300574996043}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5534624160500243}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.984387542004697}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.9838199579389766}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5119676250033081}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4933436249848455}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.307588916970417}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.3026003750273958}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.218999749980867}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.2364427499705926}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.9819561670301482}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.9836222500307485}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5104806669987738}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4981746249832213}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.109288083971478}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1060625420650467}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.9045415420550853}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.9185828749323264}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.264664791058749}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1069902919698507}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.6248010420240462}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.6404792080866173}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.4429799590725452}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.4386459999950603}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5740289170062169}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.575159708969295}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.179145458037965}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.1845479579642415}
+{"stage": "wall", "dataset": "msc-00-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.1483953749993816}
+{"stage": "wall", "dataset": "msc-00-etaNone-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.14520195801742375}
+{"stage": "wall", "dataset": "msc-00-etaNone-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.16392341605387628}
+{"stage": "wall", "dataset": "msc-00-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.1626002499833703}
+{"stage": "wall", "dataset": "msc-01-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.4909306669142097}
+{"stage": "wall", "dataset": "msc-01-etaNone-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.4787876249756664}
+{"stage": "wall", "dataset": "msc-01-etaNone-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.8996105829719454}
+{"stage": "wall", "dataset": "msc-01-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.8995927079813555}
+{"stage": "wall", "dataset": "msc-02-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.5763430419610813}
+{"stage": "wall", "dataset": "msc-02-etaNone-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.5798617909895256}
+{"stage": "wall", "dataset": "msc-02-etaNone-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 0.2895559159805998}
+{"stage": "wall", "dataset": "msc-02-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 0.28953774995170534}
+{"stage": "wall", "dataset": "msc-03-etaNone-n100", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.9833420000504702}
+{"stage": "wall", "dataset": "msc-03-etaNone-n100", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.9843673330033198}
+{"stage": "wall", "dataset": "msc-03-etaNone-n500", "method": "positive", "rep": 0, "status": "returned", "seconds": 1.9840172079857439}
+{"stage": "wall", "dataset": "msc-03-etaNone-n500", "method": "baseline", "rep": 0, "status": "returned", "seconds": 1.9843219999456778}
+{"stage": "wall", "dataset": "pure-00-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.15300637506879866}
+{"stage": "wall", "dataset": "pure-00-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.14646437508054078}
+{"stage": "wall", "dataset": "pure-00-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.2529032080201432}
+{"stage": "wall", "dataset": "pure-00-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.2705730829620734}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.17182812502142042}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.1645268329884857}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.3210092909866944}
+{"stage": "wall", "dataset": "pure-00-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3439505409915}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.17497945809736848}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.16251658299006522}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.32418049999978393}
+{"stage": "wall", "dataset": "pure-00-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3514755410142243}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.1773615840356797}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.17715200001839548}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.35254095797427}
+{"stage": "wall", "dataset": "pure-00-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.36881833302322775}
+{"stage": "wall", "dataset": "pure-01-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5380784580484033}
+{"stage": "wall", "dataset": "pure-01-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5663727089995518}
+{"stage": "wall", "dataset": "pure-01-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.8348088749917224}
+{"stage": "wall", "dataset": "pure-01-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.8321343749994412}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5031530410051346}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5006525840144604}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.1025915410136804}
+{"stage": "wall", "dataset": "pure-01-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.104822334018536}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5192691250704229}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5446359169436619}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.0987417919095606}
+{"stage": "wall", "dataset": "pure-01-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.0923935830360278}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.1778860000194982}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.1869969590334222}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.0329537499928847}
+{"stage": "wall", "dataset": "pure-01-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.047786624985747}
+{"stage": "wall", "dataset": "pure-02-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.1968357909936458}
+{"stage": "wall", "dataset": "pure-02-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.18903145799413323}
+{"stage": "wall", "dataset": "pure-02-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.4578379589365795}
+{"stage": "wall", "dataset": "pure-02-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.466467458056286}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.18779349990654737}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.18935779202729464}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.44551354204304516}
+{"stage": "wall", "dataset": "pure-02-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.4223842080682516}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.2733583329245448}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.2690876249689609}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5264761250000447}
+{"stage": "wall", "dataset": "pure-02-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5538020000094548}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.1759977500187233}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.177201958023943}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5228581670671701}
+{"stage": "wall", "dataset": "pure-02-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.4565970409894362}
+{"stage": "wall", "dataset": "pure-03-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5764227909967303}
+{"stage": "wall", "dataset": "pure-03-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5803245829883963}
+{"stage": "wall", "dataset": "pure-03-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.149825666914694}
+{"stage": "wall", "dataset": "pure-03-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.1321244579739869}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5341189580503851}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5527630409924313}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.3949754170607775}
+{"stage": "wall", "dataset": "pure-03-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.4239255000138655}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5014673330588266}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5170898329233751}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.3039893750101328}
+{"stage": "wall", "dataset": "pure-03-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.314469249919057}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.4301459999987856}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.4111818330129609}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.9842841249192134}
+{"stage": "wall", "dataset": "pure-03-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.9840817919466645}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.18582158302888274}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.19839899998623878}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.2997290410567075}
+{"stage": "wall", "dataset": "dtlx-00-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.2896801669849083}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.20180512499064207}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.21082737494725734}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.32102079200558364}
+{"stage": "wall", "dataset": "dtlx-00-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.30825533298775554}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.1960443330463022}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.19961883395444602}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.34402758395299315}
+{"stage": "wall", "dataset": "dtlx-00-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3440381669206545}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.16765029192902148}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.16241141594946384}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.2649611250963062}
+{"stage": "wall", "dataset": "dtlx-00-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.26536666601896286}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.35325237503275275}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.36161187500692904}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.39768820791505277}
+{"stage": "wall", "dataset": "dtlx-01-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.4075171659933403}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.26229616708587855}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.271536499960348}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.4833562499843538}
+{"stage": "wall", "dataset": "dtlx-01-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.47308562509715557}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.44667645799927413}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.43197237502317876}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5382322500227019}
+{"stage": "wall", "dataset": "dtlx-01-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.53326370799914}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3332958340179175}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.32773716701194644}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5453835419612005}
+{"stage": "wall", "dataset": "dtlx-01-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5426735419314355}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.14197291596792638}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.14776783296838403}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.2588795420015231}
+{"stage": "wall", "dataset": "dtlx-02-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.24619916698429734}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.17506766703445464}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.1837498330278322}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.2631432079942897}
+{"stage": "wall", "dataset": "dtlx-02-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.2554864169796929}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.16017854202073067}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.15937862498685718}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.28484549990389496}
+{"stage": "wall", "dataset": "dtlx-02-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.26971462497022003}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.16409629199188203}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.16450354096014053}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.3140007499605417}
+{"stage": "wall", "dataset": "dtlx-02-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.30171841592527926}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.43089791701640934}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.444698250037618}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.7484641660703346}
+{"stage": "wall", "dataset": "dtlx-03-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.7506174999289215}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.433272791095078}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.4392955000512302}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.9772869580192491}
+{"stage": "wall", "dataset": "dtlx-03-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.9761269580340013}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5356124999234453}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5168800000101328}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.9429827919229865}
+{"stage": "wall", "dataset": "dtlx-03-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.8129989999579266}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5822061660001054}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5745594169711694}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.8310693330131471}
+{"stage": "wall", "dataset": "dtlx-03-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.8306647080462426}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.16731241601519287}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.16667662502732128}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.3666790419956669}
+{"stage": "wall", "dataset": "dtlx-04-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3661962919868529}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.19061400007922202}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.19312583399005234}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.3933742910157889}
+{"stage": "wall", "dataset": "dtlx-04-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3850571670336649}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.1947130000917241}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.19524512498173863}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.35828862502239645}
+{"stage": "wall", "dataset": "dtlx-04-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.3581080409931019}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.19734075001906604}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.19212383299600333}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.49350104201585054}
+{"stage": "wall", "dataset": "dtlx-04-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5098764579743147}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.48543791694100946}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.49457566696219146}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.05651875003241}
+{"stage": "wall", "dataset": "dtlx-05-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.060612833010964}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.6405963749857619}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.636440541013144}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.2487438750686124}
+{"stage": "wall", "dataset": "dtlx-05-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.2369855829747394}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.6097632080782205}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.6122384999180213}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.2570631250273436}
+{"stage": "wall", "dataset": "dtlx-05-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.2670099589740857}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.6289270420093089}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.6304233749397099}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.3045462080044672}
+{"stage": "wall", "dataset": "dtlx-05-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.2927591670304537}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5318305001128465}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5358991670655087}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.2915625419700518}
+{"stage": "wall", "dataset": "dtlx-06-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.2955940410029143}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5830592910060659}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5667511670617387}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.9839907500427216}
+{"stage": "wall", "dataset": "dtlx-06-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.9839719999581575}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5186964160529897}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5103172090603039}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.3327944999327883}
+{"stage": "wall", "dataset": "dtlx-06-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.321084874914959}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.252818957902491}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.2492834579898044}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.984697000007145}
+{"stage": "wall", "dataset": "dtlx-06-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.984159875079058}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5052060829475522}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.510737375007011}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.1199115420458838}
+{"stage": "wall", "dataset": "dtlx-07-eta0-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.1158550420077518}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.931040292023681}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.90393483301159}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.0949402919504791}
+{"stage": "wall", "dataset": "dtlx-07-eta0.15-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.1024720419663936}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.6427991249365732}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.6332267079269513}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.4541765839094296}
+{"stage": "wall", "dataset": "dtlx-07-eta0.3-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.4766238330630586}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5974292089231312}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5913874589605257}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.1880950420163572}
+{"stage": "wall", "dataset": "dtlx-07-eta0.6-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.1784957919735461}
+{"stage": "wall", "dataset": "msc-00-etaNone-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.14438025001436472}
+{"stage": "wall", "dataset": "msc-00-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.1396717909956351}
+{"stage": "wall", "dataset": "msc-00-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.16743408306501806}
+{"stage": "wall", "dataset": "msc-00-etaNone-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.17585608398076147}
+{"stage": "wall", "dataset": "msc-01-etaNone-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.48433100001420826}
+{"stage": "wall", "dataset": "msc-01-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.48498866707086563}
+{"stage": "wall", "dataset": "msc-01-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.851935499929823}
+{"stage": "wall", "dataset": "msc-01-etaNone-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.872802915982902}
+{"stage": "wall", "dataset": "msc-02-etaNone-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.5730025420198217}
+{"stage": "wall", "dataset": "msc-02-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.5609925410244614}
+{"stage": "wall", "dataset": "msc-02-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 0.28507958294358104}
+{"stage": "wall", "dataset": "msc-02-etaNone-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 0.27197833301033825}
+{"stage": "wall", "dataset": "msc-03-etaNone-n100", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.9861302500357851}
+{"stage": "wall", "dataset": "msc-03-etaNone-n100", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.982493916992098}
+{"stage": "wall", "dataset": "msc-03-etaNone-n500", "method": "baseline", "rep": 1, "status": "returned", "seconds": 1.984011874999851}
+{"stage": "wall", "dataset": "msc-03-etaNone-n500", "method": "positive", "rep": 1, "status": "returned", "seconds": 1.9844108331017196}
+{"stage": "kernel", "case": "s50-g100", "method": "baseline", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s50-g100", "method": "positive", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s100-g100", "method": "positive", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s100-g100", "method": "baseline", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s500-g100", "method": "baseline", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s500-g100", "method": "positive", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s1000-g100", "method": "positive", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s1000-g100", "method": "baseline", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s50-g500", "method": "baseline", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s50-g500", "method": "positive", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s50-g1000", "method": "positive", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s50-g1000", "method": "baseline", "rep": 0, "status": "success"}
+{"stage": "kernel", "case": "s50-g100", "method": "positive", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s50-g100", "method": "baseline", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s100-g100", "method": "baseline", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s100-g100", "method": "positive", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s500-g100", "method": "positive", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s500-g100", "method": "baseline", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s1000-g100", "method": "baseline", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s1000-g100", "method": "positive", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s50-g500", "method": "positive", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s50-g500", "method": "baseline", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s50-g1000", "method": "baseline", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s50-g1000", "method": "positive", "rep": 1, "status": "success"}
+{"stage": "kernel", "case": "s50-g100", "method": "baseline", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s50-g100", "method": "positive", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s100-g100", "method": "positive", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s100-g100", "method": "baseline", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s500-g100", "method": "baseline", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s500-g100", "method": "positive", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s1000-g100", "method": "positive", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s1000-g100", "method": "baseline", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s50-g500", "method": "baseline", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s50-g500", "method": "positive", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s50-g1000", "method": "positive", "rep": 2, "status": "success"}
+{"stage": "kernel", "case": "s50-g1000", "method": "baseline", "rep": 2, "status": "success"}
+{"stage": "scale", "case": "s50-g100-balanced", "method": "baseline", "status": "partial", "seconds": 0.035899875103496015, "rss": 8454144}
+{"stage": "scale", "case": "s50-g100-balanced", "method": "positive", "status": "partial", "seconds": 0.029662042041309178, "rss": 8568832}
+{"stage": "scale", "case": "s50-g100-ladder", "method": "positive", "status": "partial", "seconds": 0.035325624980032444, "rss": 8568832}
+{"stage": "scale", "case": "s50-g100-ladder", "method": "baseline", "status": "partial", "seconds": 0.03758487501181662, "rss": 8699904}
+{"stage": "scale", "case": "s50-g500-balanced", "method": "baseline", "status": "partial", "seconds": 0.15597191697452217, "rss": 21807104}
+{"stage": "scale", "case": "s50-g500-balanced", "method": "positive", "status": "partial", "seconds": 0.12839041708502918, "rss": 21610496}
+{"stage": "scale", "case": "s50-g500-ladder", "method": "positive", "status": "partial", "seconds": 0.11534295906312764, "rss": 24674304}
+{"stage": "scale", "case": "s50-g500-ladder", "method": "baseline", "status": "partial", "seconds": 0.12484320893418044, "rss": 24756224}
+{"stage": "scale", "case": "s50-g1000-balanced", "method": "baseline", "status": "partial", "seconds": 0.22995716705918312, "rss": 35438592}
+{"stage": "scale", "case": "s50-g1000-balanced", "method": "positive", "status": "partial", "seconds": 0.18785600003320724, "rss": 36175872}
+{"stage": "scale", "case": "s50-g1000-ladder", "method": "positive", "status": "failed", "seconds": 0.009348917054012418, "rss": 2850816}
+{"stage": "scale", "case": "s50-g1000-ladder", "method": "baseline", "status": "failed", "seconds": 0.0075160840060561895, "rss": 2785280}
+{"stage": "scale", "case": "s8-g1000-balanced", "method": "baseline", "status": "partial", "seconds": 0.05336237500887364, "rss": 31981568}
+{"stage": "scale", "case": "s8-g1000-balanced", "method": "positive", "status": "partial", "seconds": 0.050426999921910465, "rss": 31965184}
+{"stage": "scale", "case": "s100-g100-balanced", "method": "positive", "status": "partial", "seconds": 0.08059362496715039, "rss": 12779520}
+{"stage": "scale", "case": "s100-g100-balanced", "method": "baseline", "status": "partial", "seconds": 0.10695704200770706, "rss": 12746752}
+{"stage": "scale", "case": "s500-g100-balanced", "method": "baseline", "status": "partial", "seconds": 2.6055851250421256, "rss": 62472192}
+{"stage": "scale", "case": "s500-g100-balanced", "method": "positive", "status": "partial", "seconds": 1.7830652500269935, "rss": 62341120}
+{"stage": "scale", "case": "s1000-g100-balanced", "method": "positive", "status": "partial", "seconds": 8.572393791051582, "rss": 199032832}
+{"stage": "scale", "case": "s1000-g100-balanced", "method": "baseline", "status": "partial", "seconds": 11.979580917046405, "rss": 199032832}
+{"stage": "scale", "case": "s1000-g1000-balanced", "method": "baseline", "status": "timeout", "seconds": 60.00518124992959, "rss": 206192640}
+{"stage": "scale", "case": "s1000-g1000-balanced", "method": "positive", "status": "timeout", "seconds": 60.00486062490381, "rss": 206258176}

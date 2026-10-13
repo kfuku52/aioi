@@ -15,6 +15,7 @@ add_library(aioi_core
     src/io/validation.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/undated.cpp
+    src/reconciliation/positive_recipients.cpp
     src/research/local_msc.cpp
     src/search/nni.cpp
     src/search/root_candidates.cpp
@@ -37,6 +38,8 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_final_verifier_benchmark benchmarks/final_verifier.cpp)
+    target_link_libraries(aioi_final_verifier_benchmark PRIVATE aioi_core)
     add_executable(aioi_solver_layout_benchmark benchmarks/solver_layout.cpp)
     target_compile_definitions(aioi_solver_layout_benchmark PRIVATE AIOI_SOLVER_PROFILE)
     target_link_libraries(aioi_solver_layout_benchmark PRIVATE aioi_core)
@@ -104,6 +107,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_positive_recipients_tests tests/unit/positive_recipients_tests.cpp)
+    target_link_libraries(aioi_positive_recipients_tests PRIVATE aioi_core)
+    add_test(NAME positive_recipients_correctness COMMAND aioi_positive_recipients_tests)
     add_executable(aioi_solver_layout_tests tests/unit/solver_layout_tests.cpp)
     target_link_libraries(aioi_solver_layout_tests PRIVATE aioi_core)
     add_test(NAME solver_layout_correctness COMMAND aioi_solver_layout_tests)
