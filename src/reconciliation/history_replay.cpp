@@ -91,6 +91,6 @@ DlReplayScore replay_history(const Tree& s,const QualityResult& quality,const st
    }break;
   }
  }
- check(index==r.events.size()&&terminals==r.latent_tree.nodes.size(),"Replay extra events");long double z=0;for(std::size_t i=0;i<n;++i)z+=q[i]*(1-empty[i]);auto correction=cond?-logarithm(z):0;return {static_cast<double>(weight),static_cast<double>(correction),static_cast<double>(weight+correction)};
+ check(index==r.events.size()&&terminals==r.latent_tree.nodes.size(),"Replay extra events");long double z=0;for(std::size_t i=0;i<n;++i)z+=q[i]*(1-empty[i]);if(p.duplication==0&&no_transfers&&p.loss==0){std::vector<long double> observed(n);for(auto i:so){const auto& c=s.nodes[i].children;observed[i]=c.empty()?rho[i]:observed[c[0]]+observed[c[1]]*(1-observed[c[0]]);}z=0;for(std::size_t i=0;i<n;++i)z+=q[i]*observed[i];}auto correction=cond?-logarithm(z):0;return {static_cast<double>(weight),static_cast<double>(correction),static_cast<double>(weight+correction)};
 }
 }

@@ -110,6 +110,8 @@ DlReplayScore replay_dl_derivation(const Tree& species,const QualityResult& qual
     }
     require(position==r.events.size()&&terminals==r.latent_tree.nodes.size(),"Extraneous DL derivation events");
     long double z=0;for(std::size_t s=0;s<n;++s) z+=q[s]*(1-empty[s]);
+    if(parameters.duplication==0&&parameters.loss==0){std::vector<long double> observed_probability(n);for(auto id:so){const auto& c=species.nodes[id].children;observed_probability[id]=c.empty()?rho[id]:observed_probability[c[0]]+observed_probability[c[1]]*(1-observed_probability[c[0]]);}z=0;for(std::size_t i=0;i<n;++i)z+=q[i]*observed_probability[i];}
+
     const long double correction=ascertainment?-positive_log(z):0;
     return {static_cast<double>(log_weight),static_cast<double>(correction),static_cast<double>(log_weight+correction)};
 }

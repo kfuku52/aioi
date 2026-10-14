@@ -478,7 +478,24 @@ struct UndatedDtl::Impl {
             if(!tree_solver&&(!optimized||n<31||hidden_bound>=.95)) prepare_dense_system();
             if(!optimized) solver=std::make_unique<Lu>(dense_system,true);
         }
+        if(ascertainment&&std::all_of(rho.begin(),rho.end(),[](auto value){return value==0;}))invalid("At-least-one ascertainment has zero detection probability");
         z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);
+        if(ascertainment&&z<1e-4) {
+            const bool pure_observation=std::all_of(pd.begin(),pd.end(),[](auto x){return x==0;})&&std::all_of(pt.begin(),pt.end(),[](auto x){return x==0;})&&std::all_of(pl.begin(),pl.end(),[](auto x){return x==0;});
+            if(pure_observation) {
+                // Stable Bernoulli union, without subtracting a rounded E from 1.
+                std::vector<double> observed(n);for(auto i:detail::derivation_postorder(s)){const auto& c=s.nodes[i].children;observed[i]=c.empty()?rho[i]:observed[c[0]]+observed[c[1]]*(1-observed[c[0]]);}
+                z=0;for(std::size_t i=0;i<n;++i)z+=q[i]*observed[i];
+            } else if(z<1e-10) {
+                // Refuse catastrophically unresolved tiny normalizers. Ordinary
+                // rare-detection cases retain the established solver contract.
+                double error_norm=0,weighted_witness=0;const auto observed_means=recipient_means(e);
+                for(std::size_t i=0;i<n;++i){const auto& c=s.nodes[i].children;double terminal=c.empty()?1-rho[i]:e[c[0]]*e[c[1]];double rhs=pl[i]+pd[i]*e[i]*e[i]+pt[i]*e[i]*observed_means[i]+ps[i]*terminal;
+                    double roundoff=(static_cast<double>(n)+8)*std::numeric_limits<double>::epsilon()*std::abs(rhs);error_norm=std::max(error_norm,(std::abs(rhs-e[i])+roundoff)/certificate[i]);weighted_witness+=q[i]*certificate[i];}
+                const double error_bound=error_norm*weighted_witness/(1-finite_bound);
+                if(!(error_bound<=1e-8*z))throw Error(ExitCode::numerical,"At-least-one normalization cannot be verified at extinction precision");
+            }
+        }
         if(ascertainment&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
         // Independent reference initialization and dense coefficients stay unchanged.
         // Optimized large systems may use tree elimination for the same certificate
