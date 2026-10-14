@@ -1,0 +1,765 @@
+{
+  "status": "passed",
+  "baseline_sha256": "867742b3a85d653eadd99a04b9647d8b66b81831dbf344598a67630d775cb300",
+  "aioi_sha256": "f60bf3aebfca627746f2a8abe788c7302bdb50d9a07f7c5473b4cb362eabe233",
+  "pairs": [
+    {
+      "id": "evaluate-fixed-DL-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DL-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DL-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DL-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTL-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTL-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTL-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTL-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTLX-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTLX-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTLX-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-fixed-DTLX-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DL-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DL-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DL-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DL-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTL-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTL-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTL-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTL-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTLX-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTLX-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTLX-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "evaluate-ml-DTLX-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DL-uniform-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DL-uniform-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DL-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DL-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTL-uniform-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTL-uniform-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTL-crown-none",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTL-crown-at-least-one",
+      "exit_code": 0,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTLX-uniform-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTLX-uniform-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTLX-crown-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-fixed-DTLX-crown-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DL-uniform-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DL-uniform-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DL-crown-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DL-crown-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTL-uniform-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTL-uniform-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTL-crown-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTL-crown-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTLX-uniform-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTLX-uniform-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTLX-crown-none",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    },
+    {
+      "id": "infer-ml-DTLX-crown-at-least-one",
+      "exit_code": 6,
+      "exact_fields": [
+        "scores",
+        "model",
+        "search",
+        "parameter_diagnostics",
+        "seed_diagnostics",
+        "dtlx_initialization",
+        "solver",
+        "outputs"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "evaluate-fixed-DL-uniform-none",
+      "Decimal80_JSON_replay_log_weight": -10.395467709978986,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DL-uniform-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -9.96594487745815,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DL-crown-none",
+      "Decimal80_JSON_replay_log_weight": -8.786029797544884,
+      "absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DL-crown-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -8.472715254020185,
+      "absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-ml-DL-uniform-none",
+      "Decimal80_JSON_replay_log_weight": -9.963829915682233,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "evaluate-ml-DL-uniform-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -9.856122045625003,
+      "absolute_difference": 3.552713678800501e-15
+    },
+    {
+      "id": "evaluate-ml-DL-crown-none",
+      "Decimal80_JSON_replay_log_weight": -8.35439200324814,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "evaluate-ml-DL-crown-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -8.512340652532705,
+      "absolute_difference": 3.552713678800501e-15
+    },
+    {
+      "id": "infer-fixed-DL-uniform-none",
+      "Decimal80_JSON_replay_log_weight": -9.64465057300944,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "infer-fixed-DL-uniform-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -9.215127740488603,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "infer-fixed-DL-crown-none",
+      "Decimal80_JSON_replay_log_weight": -8.035212660575338,
+      "absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DL-crown-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -7.72189811705064,
+      "absolute_difference": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-ml-DL-uniform-none",
+      "Decimal80_JSON_replay_log_weight": -8.031384146343267,
+      "absolute_difference": 0.0
+    },
+    {
+      "id": "infer-ml-DL-uniform-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -7.601861313822431,
+      "absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-ml-DL-crown-none",
+      "Decimal80_JSON_replay_log_weight": -6.421946233909167,
+      "absolute_difference": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-ml-DL-crown-at-least-one",
+      "Decimal80_JSON_replay_log_weight": -6.108631690384468,
+      "absolute_difference": 1.7763568394002505e-15
+    }
+  ],
+  "paired_runs": 48,
+  "emitted_JSON_replays": 16,
+  "max_absolute_JSON_replay_difference": 3.552713678800501e-15,
+  "limits": "One four-gene fixture; full model/scaling/biological validation is not claimed."
+}

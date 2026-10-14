@@ -1,0 +1,1 @@
+{"status":"passed","cases":13500,"checks":69673,"enumerated_cycle_free_histories":29700,"max_absolute_replay_difference":9.2370555648813024e-14,"max_absolute_oracle_difference":7.460698725481052e-14,"long_double_mantissa_bits":53,"underflow_copy_count":1000}

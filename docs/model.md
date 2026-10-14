@@ -2,7 +2,9 @@
 
 The file-only visualization scope and the A0 representative derivation
 measurement/proof are recorded in [representative derivations](representative_derivation.md).
-This reference stage does not implement native traceback or change summed inference.
+A0 did not implement native traceback. [A1](dl_representative_derivation.md) now provides
+opt-in undated DL representative derivations, independently re-scored; summed
+inference is unchanged. DTL/DTLX traceback remains pending.
 
 The canonical definition is AIOI_SPEC.md §§3–7 and Appendix A. The native
 baseline computes DNA sequence and undated DTL/DTLX likelihoods. Dated and

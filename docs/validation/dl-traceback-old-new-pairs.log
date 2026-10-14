@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "baseline_sha256": "867742b3a85d653eadd99a04b9647d8b66b81831dbf344598a67630d775cb300",
+  "aioi_sha256": "f60bf3aebfca627746f2a8abe788c7302bdb50d9a07f7c5473b4cb362eabe233",
+  "paired_runs": 48,
+  "emitted_JSON_replays": 16,
+  "max_absolute_JSON_replay_difference": 3.552713678800501e-15,
+  "limits": "One four-gene fixture; full model/scaling/biological validation is not claimed."
+}

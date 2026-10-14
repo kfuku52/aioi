@@ -1,9 +1,11 @@
 # A0: partially marginalized representative derivations
 
-This stage defines and independently verifies a discrete representation for
-future native traceback. It does **not** implement C++ traceback or populate
-`latent_tree`/`representative_reconciliation`, and it does not change the summed
-likelihood, parameter fitting or topology search.
+A0 defined and independently verified the discrete representation for native
+traceback. Its Python code remains development-only mathematical reference.
+[A1 native DL derivations](dl_representative_derivation.md) now implements the
+undated DL subset and populates the latent/representative fields when explicitly
+requested. Summed likelihood, parameter fitting and topology search are unchanged.
+The reference results below retain their original A0 scope and limits.
 
 ## Representation and measurement
 
@@ -96,9 +98,11 @@ python reference/verify_representative_derivation.py --max-leaves 5 \
 
 CTest registers `representative_derivation_reference` only with
 `AIOI_ENABLE_REFERENCE_TESTS=ON`. It is never called from the native CLI or a
-normal build. Remaining A1–A4 gates are native event decomposition/backpointers,
+normal build. At A0, A1–A4 remained native event decomposition/backpointers,
 fresh independent re-scoring of emitted derivations, saved-state fidelity,
 numerical/tie/certificate boundaries, output rollback and resource limits.
+A1 now passes the undated DL decomposition/replay gates; its linked readout
+identifies remaining DTL/X1, saved-state, output and scaling gates.
 Dated reconstruction, posterior sampling and expected-event maps are separate
 future work. No representative events or probabilities are faked meanwhile.
 

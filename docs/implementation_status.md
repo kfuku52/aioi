@@ -1,5 +1,42 @@
 # Implementation status
 
+## A1 native DL representative derivations (2026-10-14)
+
+Implementation `8239af0`, isolated on the locally preserved A0 `4aacd58`.
+Opt-in `--traceback-mode viterbi_derivation` implements undated DL max-product
+backpointers after final verified fitting/search. Nonobserved side trees remain
+integrated in E, ordered D/S assignments retain one inverse-binomial factor,
+origin is selected before ascertainment, and H has no substitution lengths.
+This is the A0 partially marginalized derivation, not full R MAP, H marginal
+MAP or posterior sampling. DTL/DTLX/dating remain explicit unsupported modes.
+
+Fresh native Release **26/26**, ASan/UBSan **26/26**, A0/contract refs **2/2** pass.
+**13,500** native cases/**69,673** assertions preserve summed scores bit-for-bit;
+**29,700** independent enumerated cycle-free histories check the maximum.
+Native analytic event replay differs by at most **9.23706e-14**.
+**48** old/new DL/DTL/DTLX fixed/ML evaluate/infer pairs retain exact scores,
+models, search state/counters and outputs. **16** emitted DL JSON derivations
+pass schema plus independent Decimal80 replay (max **3.55272e-15**).
+Native empty-environment/PATH=/nonexistent trace works with no Python/Rust/nwkit.
+A 1000-copy/one-species log-space underflow test passes; large-species performance
+is not established. Table ceiling is8million cells, not a total RSS guarantee.
+
+Standing five methods refreshed on the same frozen112-input/20-family cohort,
+one new repetition, **560/560 success**, reuse0. All five family RF values match
+the prior three-repetition table; no accuracy or speed improvement is claimed.
+Traceback is off and GeneRax `--do-not-reconcile` remains; this is not a history
+quality/cost comparison. Independent audit checks560 inventories/RSS/commands,
+1120 RF and336 native schema/count/trace outputs. Historical tables and copied
+427 input hashes are preserved. See [five methods](five_method_comparison.md).
+
+Run output embeds the selected DL trace and separate verification/timing data;
+it does not produce a full-run completed marker or A4 standalone/common export.
+Next gates are A2 DTL paths, A3 H/G/X1 traceback and A4 exact saved-state
+restoration/self-contained output with rollback/resource checks. The original
+bundle, A0 evidence, main's dated work and historical benchmark inputs remain
+preserved. No pushes/publication. See [A1 evidence](dl_representative_derivation.md)
+for measurement, exact commands/logs, initial failures and remaining limits.
+
 ## Reconciliation document contract and A0 reference (2026-10-14)
 
 Isolated on `4a68cd8bd04d2a33f19b6a44759b44a2c19ce1a9`, preserving the primary
