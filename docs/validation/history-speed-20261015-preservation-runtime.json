@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "frozen_source_hashes": 61,
+  "binary_sha256": "e35bd568c6dc04fb542fc3e63124d9c4935170d325d29e77ec4ef962a5b75e05",
+  "preserved_bundle_hashes": 21,
+  "runtime_environment": {
+    "PATH": "/nonexistent"
+  },
+  "runtime_exit_code": 0,
+  "history_inventory_files": 4
+}

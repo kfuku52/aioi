@@ -162,3 +162,15 @@ all336 native scientific records in the refreshed560-run cohort remain exact.
 Final Release30/30, affected sanitizer5/5, exact1500, and added300 heterogeneous
 history conditions pass. Viewer fixes cover X1 event colors, displayed coordinates
 and deep XML; affected492 tests and reproducible distribution checks pass.
+
+## Subsequent performance increment (2026-10-15)
+
+[Native history timing and reproduction](history_speed_20261015.md) records fixed
+event-log caching, stable species metadata, immutable subtree references and
+reused synchronous snapshot storage. The18 fixed-work history conditions improve
+by20.1–51.9%, with90 exact output/replay pairs. All336 audit-II saved histories
+restore to byte-identical common documents/events/latent trees. Sum likelihoods,
+search/trial accounting, candidate/tie order and independent replay are unchanged.
+Default traceback-off inference speed is not claimed to double. Final native30/30,
+affected sanitizer5/5, exact1500 and48 CLI conditions pass; the refreshed560-run
+five-method comparison and all112 restored manifests pass independent checks.

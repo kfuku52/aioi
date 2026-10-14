@@ -1,0 +1,2 @@
+  PID STARTED                      COMMAND
+23728 Thu Oct 15 03:50:14 2026     /opt/benchmark/python/bin/python3 benchmarks/generax/full_ml_extended.py run benchmarks/results/full-ml-extended-v5-until-convergence --case 0 --label solo-convergence --wall 172800 --cap 100000000 --rounds 1000

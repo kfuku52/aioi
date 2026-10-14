@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "manifests": 112,
+  "verified_source_documents": 560,
+  "history_statuses": {
+    "available": 336,
+    "missing": 224
+  },
+  "nwkit_implementation_commit": "0eacbdd8",
+  "scope": "Previous audit II saved inference records restored using new aioi; no refit or substituted GeneRax history."
+}

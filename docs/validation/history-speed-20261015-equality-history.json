@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "native_scientific_records_exact": 336,
+  "native_fields_compared": [
+    "scores",
+    "model",
+    "search",
+    "solver",
+    "parameter_diagnostics",
+    "outputs",
+    "reconciliation_state",
+    "reconciliation_state_sha256",
+    "dtlx_initialization",
+    "root_support",
+    "seed_diagnostics",
+    "substitution_Q",
+    "msc_eta",
+    "model_id",
+    "status",
+    "exit_code",
+    "warnings"
+  ],
+  "tree_bytes_and_metrics_exact": 560,
+  "history_statuses": {
+    "missing": 224,
+    "available": 336
+  },
+  "byte_identical_restored_history_documents_events_latent_trees": 336,
+  "input_count": 112,
+  "history_source": "previous audit II saved runs, restored with new binary without refitting; original inference timings retained",
+  "history_directory": "benchmarks/results/all-history-speed-20261015"
+}

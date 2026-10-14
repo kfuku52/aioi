@@ -1,5 +1,38 @@
 # Implementation status
 
+## Native history performance increment (2026-10-15)
+
+Traceback caches fixed libm event logs, species child order and E-recipient means;
+immutable subtree cache entries are referenced rather than copied. Synchronous
+hidden-path snapshots reuse storage. Score addition/candidate/tie order, model,
+convergence, trial budgets, cell accounting and independent replay remain intact.
+Native runtime remains independent of Python/Rust/nwkit; the new fixed-work
+benchmark target is development-only behind AIOI_BUILD_BENCHMARKS.
+
+Same-source/flags paired timing: **36 conditions, 360 serial processes, 5 pairs
+per condition** with one warmup per process. All **18 history** conditions improve
+by20.1–51.9%; 50-species/100-gene DTLX balanced208.202→102.488ms, ladder201.590→
+97.014ms. **90 history document/replay pairs** and **90 summed-reference score
+pairs** agree exactly. Reference summed speed is unchanged within observed noise;
+default traceback-off inference is not claimed to be twice as fast. Peak RSS has
+no consistent improvement. Existing host load is preserved; own builds/tests do
+not overlap primary timings. No large-scale convergence/OS-wide speed guarantee.
+
+Final Release **30/30**, affected ASan/UBSan **5/5**, exact Fraction **1500/1500**,
+**48** CLI/Decimal80/fixed-state cases pass. Fresh five-method regression **560/560
+success, 0 reused**, independently audited. All560 tree bytes/accuracy metrics
+and336 native scientific/fixed-state records match audit II. Restoring336 previous
+saved runs gives byte-identical documents/events/latent trees;224 GeneRax histories
+remain explicitly missing with their trees retained. Viewer verifies112 manifests/
+560 source documents. Original21 bundle hashes and61 frozen source hashes match;
+native reconstruction succeeds in an empty environment with PATH=/nonexistent.
+
+See [workload, timings, verification and reproduction](history_speed_20261015.md)
+and [five-method readout](five_method_comparison.md). Native source commit34b8014;
+binary SHA-256 e35bd568c6dc04fb542fc3e63124d9c4935170d325d29e77ec4ef962a5b75e05.
+Existing work, historical runs/builds/readouts and nwkit code are preserved.
+No push/publication.
+
 ## Numerical, transaction and rendering audit II (2026-10-15)
 
 Finite near-critical DL/DTL histories now pass an independently constructed and
