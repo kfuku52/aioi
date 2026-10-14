@@ -5470,10 +5470,10 @@ removing build/bdist.macosx-11.0-arm64/wheel
 Successfully built nwkit-0.43.50.tar.gz and nwkit-0.43.50-py3-none-any.whl
 + /opt/benchmark/user/worktrees/snapshot/venv/bin/python tools/normalize_sdist.py dist/nwkit-0.43.50.tar.gz
 + /opt/benchmark/user/worktrees/snapshot/venv/bin/python tools/check_dist.py
-Checking 
+Checking
 /opt/benchmark/user/worktrees/snapshot/nwkit/dist/nwkit-0.43.
 50-py3-none-any.whl: PASSED
-Checking 
+Checking
 /opt/benchmark/user/worktrees/snapshot/nwkit/dist/nwkit-0.43.
 50.tar.gz: PASSED
 /opt/benchmark/user/worktrees/snapshot/nwkit/dist/nwkit-0.43.50-py3-none-any.whl: OK
