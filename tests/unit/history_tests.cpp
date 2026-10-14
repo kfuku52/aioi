@@ -1,0 +1,39 @@
+#include "aioi/history.hpp"
+#include "aioi/reconciliation.hpp"
+#include "aioi/error.hpp"
+#include <cmath>
+#include <iostream>
+#include <functional>
+#include <set>
+#include <algorithm>
+#include <iomanip>
+namespace {
+void require(bool b,const char* m){if(!b)throw std::runtime_error(m);}
+std::map<unsigned,std::vector<std::string>> cache;
+std::vector<std::string> trees(unsigned mask){if(cache.contains(mask))return cache[mask];std::vector<std::string> out;if((mask&(mask-1))==0){unsigned i=0;while((1U<<i)!=mask)++i;out.push_back("g"+std::to_string(i));}else{auto first=mask&(~mask+1);for(unsigned left=(mask-1)&mask;left;left=(left-1)&mask){auto right=mask^left;if(!right||!(left&first))continue;for(auto a:trees(left))for(auto b:trees(right))out.push_back("("+a+","+b+")");}}return cache[mask]=out;}
+}
+int main(int argc,char**)try{
+ if(argc>1){std::cout<<std::setprecision(17);unsigned config=0;for(auto st:{"A;","(A,B);","(A,B);"}){auto s=aioi::parse_newick(st,true);aioi::DtlParameters p=config==0?aioi::DtlParameters{16.0/105,0,13.0/35}:config==1?aioi::DtlParameters{1.0/9,0,0}:aioi::DtlParameters{0,.25,0};aioi::QualityResult q;for(auto name:s.leaf_labels())q.species[name].detection=config==2?7.0/16:1;std::map<std::string,std::string> m;for(unsigned i=0;i<5;++i)m["g"+std::to_string(i)]=config==0?"A":(i==0||i==1||i==4?"A":"B");aioi::UndatedDtl backend(s,q,m,p);
+ for(unsigned n=1;n<=5;++n)for(auto text:trees((1U<<n)-1))for(double eta:{0.0,.25,2.0/3,1.0}){auto g=aioi::parse_newick(text+";",false);if(!std::isfinite(backend.evaluate(g,eta).log_likelihood)){try{aioi::traceback_history(s,q,m,p,"uniform",true,g,eta);throw std::runtime_error("fabricated impossible history");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::numerical,"wrong impossible exit");}std::cout<<"{\"config\":"<<config<<",\"tree\":\""<<text<<"\",\"eta\":"<<eta<<",\"maximum\":null,\"sum\":null,\"document\":null}\n";continue;}auto r=aioi::traceback_history(s,q,m,p,"uniform",true,g,eta);std::cout<<"{\"config\":"<<config<<",\"tree\":\""<<text<<"\",\"eta\":"<<eta<<",\"maximum\":"<<r.log_weight<<",\"sum\":"<<backend.evaluate(g,eta).log_likelihood<<",\"document\":"<<aioi::history_document_json(s,g,r,p,"uniform",true,eta,"DTLX")<<"}\n";}++config;}return 0;
+ }
+std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
+ for(auto st:{"(A,B);","((A,B),C);"}){auto s=aioi::parse_newick(st,true);auto labels=s.leaf_labels();std::map<std::string,std::string> m;for(unsigned i=0;i<5;++i)m["g"+std::to_string(i)]=labels[i%labels.size()];
+ for(auto p:{aioi::DtlParameters{.05,.1,.2},aioi::DtlParameters{.3,.2,.5},aioi::DtlParameters{0,0,0}})for(double rho:{.3,1.0})for(auto origin:{"uniform","crown"})for(bool cond:{false,true}){
+ aioi::QualityResult q;for(auto name:labels)q.species[name].detection=rho;aioi::UndatedDtl backend(s,q,m,p,origin,cond);
+ for(unsigned size=1;size<=5;++size)for(auto text:trees((1U<<size)-1))for(double eta:{0.0,.25,.67,1.0}){
+ auto g=aioi::parse_newick(text+";",false);auto before=backend.evaluate(g,eta);if(!std::isfinite(before.log_likelihood))continue;
+ auto r=aioi::traceback_history(s,q,m,p,origin,cond,g,eta);auto v=aioi::replay_history(s,q,m,p,origin,cond,g,eta,r);auto after=backend.evaluate(g,eta);
+ require(before.log_likelihood==after.log_likelihood,"summed likelihood changed");double error=std::abs(v.log_weight-r.log_weight);max_error=std::max(max_error,error);require(error<1e-10*std::max(1.0,std::abs(r.log_weight)),"independent replay mismatch");require(r.log_weight<=before.log_likelihood+1e-10,"maximum exceeds sum");
+ blocks+=r.blocks.size();for(auto e:r.events)transfers+=e.kind==aioi::HistoryKind::transfer||e.kind==aioi::HistoryKind::hidden_transfer;
+ auto poisoned=r;poisoned.log_weight=999;require(aioi::replay_history(s,q,m,p,origin,cond,g,eta,poisoned).log_weight==v.log_weight,"stored weights used");
+ if(size>1&&p.transfer==0&&eta==0){auto dl=backend.traceback_dl(g);require(std::abs(dl.log_weight-r.log_weight)<1e-10,"DL compatibility mismatch");}
+ ++cases;
+ }
+ }
+ }
+ // Emit one native wire fixture for independent exact development reference.
+ auto s=aioi::parse_newick("(A,B);",true),g=aioi::parse_newick("((g0,g1),g2);",false);aioi::QualityResult q;q.species["A"].detection=.3;q.species["B"].detection=.7;std::map<std::string,std::string> m{{"g0","A"},{"g1","B"},{"g2","A"}};aioi::DtlParameters p{.1,.2,.3};auto r=aioi::traceback_history(s,q,m,p,"uniform",true,g,.67);
+ auto bad=r;bad.events.pop_back();try{aioi::replay_history(s,q,m,p,"uniform",true,g,.67,bad);throw std::runtime_error("accepted missing event");}catch(const aioi::Error&){}
+ try{aioi::traceback_history(s,q,m,p,"uniform",true,g,.67,1);throw std::runtime_error("ignored ceiling");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::resource,"wrong ceiling exit");}
+ std::cout<<"{\"cases\":"<<cases<<",\"selected_X1_blocks\":"<<blocks<<",\"transfers\":"<<transfers<<",\"max_replay_error\":"<<max_error<<"}\n";
+}catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

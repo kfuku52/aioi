@@ -60,7 +60,7 @@ foreach(mode IN ITEMS fixed ml)
 endforeach()
 set(dtl_inputs ${inputs})
 list(REMOVE_ITEM dtl_inputs --reconciliation DL)
-run(3 evaluate ${dtl_inputs} --reconciliation DTL --parameter-mode fixed --traceback-mode viterbi_derivation)
+run(0 evaluate ${dtl_inputs} --reconciliation DTL --parameter-mode fixed --dtl-parameters "${work}/rates.json" --traceback-mode viterbi_derivation)
 run(3 evaluate ${inputs} --parameter-mode fixed --traceback-mode posterior)
 run(3 validate ${inputs} --traceback-mode viterbi_derivation)
 # Existing files are checked before trace/inference output writes.

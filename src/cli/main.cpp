@@ -1,6 +1,7 @@
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
 #include "aioi/analysis.hpp"
+#include "aioi/history_io.hpp"
 #include <cmath>
 #include <iostream>
 #include <new>
@@ -21,6 +22,7 @@ Usage:
                 [--reconciliation none|DL|DTL|DTLX] [--discordance-model X1]
                 [--x-rate auto|fixed:FRACTION] [--origin uniform|crown]
                 [--ascertainment at-least-one|none] [--stem-length LENGTH]
+  aioi reconcile --run saved.run.json --prefix history [--force]
   aioi models
   aioi resources
   aioi --version
@@ -61,7 +63,7 @@ Optional --profile-timing writes all-generation wall times/counters to a separat
 Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
 AA/codon likelihoods, +R, dated likelihood, MAP priors,
-DTL/DTLX traceback and resume are pending (exit 3). Undated DL traceback is
+resume is pending (exit 3). Undated DL/DTL/DTLX traceback is
 opt-in with --traceback-mode viterbi_derivation and independently re-scored.
 Output contract is baseline-partial:
 run/diagnostics/gene tree/quality/search, without a full-run completed marker.
@@ -151,7 +153,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
 int run(int argc, char** argv) {
     if (argc == 1 || (argc == 2 && (std::string_view(argv[1]) == "--help" || std::string_view(argv[1]) == "-h"))) { help(); return 0; }
     const std::string command = argv[1];
-    if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer")) { help(); return 0; }
+    if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer"||command=="reconcile")) { help(); return 0; }
     if (command == "--version") {
         if (argc != 2) aioi::invalid("--version takes no arguments");
         std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-undated-baseline\n";
@@ -161,6 +163,7 @@ int run(int argc, char** argv) {
         aioi::AnalysisOptions options;options.search.topology_moves="spr";options.input=arguments(argc,argv,&options);
         for(int i=0;i<argc;++i) options.arguments.emplace_back(argv[i]);
         return aioi::run_analysis(options,command=="infer");
+    } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
         std::cout << R"({"software_name":"aioi","software_version":"0.1.0-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';

@@ -15,6 +15,11 @@ add_library(aioi_core
     src/io/validation.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/undated.cpp
+    src/io/json.cpp
+    src/cli/history_io.cpp
+    src/reconciliation/history.cpp
+    src/reconciliation/history_replay.cpp
+    src/reconciliation/history_document.cpp
     src/reconciliation/dl_derivation.cpp
     src/reconciliation/dl_replay.cpp
     src/reconciliation/positive_recipients.cpp
@@ -123,6 +128,13 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_json_tests tests/unit/json_tests.cpp)
+    target_link_libraries(aioi_json_tests PRIVATE aioi_core)
+    add_test(NAME json_transport_correctness COMMAND aioi_json_tests)
+    add_test(NAME history_restoration_contract COMMAND "${CMAKE_COMMAND}" -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi> -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/history_restoration_contract.cmake")
+    add_executable(aioi_history_tests tests/unit/history_tests.cpp)
+    target_link_libraries(aioi_history_tests PRIVATE aioi_core)
+    add_test(NAME history_correctness COMMAND aioi_history_tests)
     add_executable(aioi_dl_derivation_tests tests/unit/dl_derivation_tests.cpp)
     target_link_libraries(aioi_dl_derivation_tests PRIVATE aioi_core)
     add_test(NAME dl_derivation_correctness COMMAND aioi_dl_derivation_tests)
@@ -221,6 +233,9 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME document_contract_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_document_contract.py"
         --output "${CMAKE_CURRENT_BINARY_DIR}/document_contract_result.json")
+    add_test(NAME native_history_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_native_history.py"
+        --binary "$<TARGET_FILE:aioi_history_tests>" --output "${CMAKE_CURRENT_BINARY_DIR}/native_history_reference.json" --replace-build-output)
     add_test(NAME representative_derivation_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_representative_derivation.py"
         --max-leaves 5 --output "${CMAKE_CURRENT_BINARY_DIR}/representative_derivation_result.json")

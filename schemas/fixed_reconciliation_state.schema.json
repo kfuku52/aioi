@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aioi:fixed-reconciliation-state:0.1.0",
+  "type": "object",
+  "properties": {
+    "kind": {
+      "const": "fixed_reconciliation_state"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "species_tree": {
+      "type": "string",
+      "minLength": 1
+    },
+    "gene_tree": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mapping": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "detection": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      }
+    },
+    "duplication": {
+      "type": "number",
+      "minimum": 0
+    },
+    "transfer": {
+      "type": "number",
+      "minimum": 0
+    },
+    "loss": {
+      "type": "number",
+      "minimum": 0
+    },
+    "eta": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "origin": {
+      "enum": [
+        "uniform",
+        "crown"
+      ]
+    },
+    "ascertainment": {
+      "type": "boolean"
+    },
+    "model": {
+      "enum": [
+        "DL",
+        "DTL",
+        "DTLX"
+      ]
+    },
+    "log_reconciliation": {
+      "type": "number"
+    },
+    "species_units": {
+      "enum": [
+        "topology",
+        "coalescent",
+        "time"
+      ]
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "kind",
+    "schema_version",
+    "species_tree",
+    "gene_tree",
+    "mapping",
+    "detection",
+    "duplication",
+    "transfer",
+    "loss",
+    "eta",
+    "origin",
+    "ascertainment",
+    "model",
+    "log_reconciliation",
+    "species_units"
+  ]
+}
