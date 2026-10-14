@@ -20,6 +20,15 @@ METHODS = ('GeneRax_DL', 'GeneRax_DTL', 'aioi_DL', 'aioi_DTL', 'aioi_DTLX')
 def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
+def verified_cache(row, method, repetition):
+    folder=Path(row['folder']);raw=json.loads((folder/'cache-entry.json').read_text());entry=fair.cached(folder,raw['identity'])
+    if entry['key']!=row['key'] or entry['identity']['method']!=method or entry['identity']['repetition']!=repetition:
+        raise ValueError('Benchmark row/cache execution identity mismatch')
+    if row['status'] in ('success','partial') and (entry['measurement']['status']!=row['status'] or not entry['measurement']['finished_before_deadline']):
+        raise ValueError('Benchmark row/cache status or deadline mismatch')
+    return folder,entry
+
+
 def export(results, dataset, repetition, directory, aioi, supplied, ceiling):
     if directory.exists():
         raise ValueError('Output directory exists; preserve previous history exports')
@@ -28,17 +37,32 @@ def export(results, dataset, repetition, directory, aioi, supplied, ceiling):
     if len(selected)!=sum(r['dataset']==dataset and r['repetition']==repetition for r in rows):
         raise ValueError('Duplicate benchmark method row')
     if not selected:raise ValueError('Requested dataset/repetition does not exist')
+    if set(selected)-set(METHODS):raise ValueError('Unknown benchmark method row')
+    for row in selected.values():
+        if row.get('folder') and directory.resolve().is_relative_to(Path(row['folder']).resolve()):
+            raise ValueError('History output directory must not modify an immutable inference cache')
     directory.mkdir(parents=True)
     panels=[]
     for method in METHODS:
         row=selected.get(method)
         timing={'seconds':row.get('wall_seconds') if row else None,'measured_at':row.get('provenance',{}).get('timestamp') if row else None,'conditions':{'source_results_sha256':sha(results),'execution_key':row.get('key') if row else None,'historical_inference_timing':True}}
-        status=row['status'] if row else 'missing'
+        raw_status=row['status'] if row else 'missing'
+        status={'cache-error':'failed','output-error':'failed','late-output':'timeout','unavailable':'missing'}.get(raw_status,raw_status)
+        if status not in {'success','partial','failed','timeout','missing'}:raise ValueError('Unknown benchmark status')
         panel={'id':method,'label':method.replace('_',' '),'document':None,'document_sha256':None,'inference_status':status,'history_status':'missing','inference_runtime':timing,'history_runtime':{'seconds':None,'measured_at':None,'conditions':{}}}
         panels.append(panel)
-        if row and row.get('folder'):
-            folder=Path(row['folder']);entry=json.loads((folder/'cache-entry.json').read_text());fair.cached(folder,entry['identity'])
-            if entry['key']!=row['key']:raise ValueError('Benchmark row/cache key mismatch')
+        if status!=raw_status:panel['annotations']={'benchmark_status':raw_status,'benchmark_error':row.get('error')}
+        if raw_status in {'cache-error','output-error','late-output'}:panel['history_status']='failed' if status=='failed' else 'timeout'
+        if row and (row.get('folder') or status in ('success','partial')):
+            try:
+                folder,entry=verified_cache(row,method,repetition)
+                if method.startswith('GeneRax') and status in ('success','partial'):
+                    relative='generax/results/family/geneTree.newick';tree=folder/relative
+                    if Path(row['tree_path']).resolve()!=tree.resolve() or row['tree_sha256']!=entry['files'][relative]:
+                        raise ValueError('GeneRax tree is not the inventoried cache output')
+            except (ValueError,KeyError,OSError) as error:
+                panel.update(inference_status='failed',history_status='failed',annotations={'benchmark_status':raw_status,'cache_verification_error':str(error)})
+                continue
         if method in supplied:
             source=supplied[method];target=directory/(method+'.reconciliation.json');shutil.copyfile(source,target)
             panel.update(document=target.name,document_sha256=sha(target),history_status='available')
@@ -58,7 +82,7 @@ def export(results, dataset, repetition, directory, aioi, supplied, ceiling):
         try:
             completed=subprocess.run(command,text=True,capture_output=True,timeout=ceiling)
             code=completed.returncode;stdout,stderr=completed.stdout,completed.stderr
-            history_status='available' if code==0 else 'failed'
+            history_status='available' if code==0 else 'unsupported' if code==3 else 'failed'
         except subprocess.TimeoutExpired as error:
             stdout=error.stdout or b'';stderr=error.stderr or b'';history_status='timeout'
             if isinstance(stdout,bytes):stdout=stdout.decode(errors='replace')

@@ -1,5 +1,42 @@
 # Implementation status
 
+## History and generic drawing audit (2026-10-15)
+
+Confirmed run/state score/unit contradictions and dangling-output-symlink
+replacement are fixed. History export now validates indices and finite JSON,
+reads saved runs within a 32MiB bound and hashes exact bytes, rechecks output
+preconditions under its lock and preserves backups on failed rollback. Cleanup
+failure after completion cannot remove an already committed bundle. Viewer fixes
+scope panel/tree identity, retain expandable HTML geometry and nested canvas width,
+validate full X1/identity transformations and use one verified source-byte snapshot.
+The file-only five-method wrapper retains all failure classes and verifies source
+cache identity/inventory instead of trusting row relabeling or redirected trees.
+
+Final Release native29/29, affected ASan/UBSan4/4, exact reference1500/1500 and
+48 CLI/Decimal80/reconstruction cases pass. Native runtime succeeds without a
+Python PATH. Original bundle21 SHA-256 entries remain unchanged. nwkit affected
+487 tests, Ruff/mypy272 sources and distribution reproducibility checks pass;
+this is not a whole-repository or live optional-backend claim. Native leak
+sanitization is unavailable on this macOS platform and was not claimed.
+
+New five-method regression: **560/560 fresh success, 0 reused**, with all560 tree
+bytes/accuracy metrics and all336 native scores/model/search/solver/output/fixed
+states identical to prior A2–A4. Independent inventory/command/RSS/schema/RF audit
+passes. All336 native fixed histories restore; all224 GeneRax histories remain
+explicitly missing because inference disabled history output, with224 trees
+retained. All112 manifests/560 sources load through the strengthened viewer.
+Existing host jobs were preserved; timings make no idle-host or speed claim.
+
+See [audit scope and remaining limits](history_audit_20261015.md),
+[final source/binary freeze](validation/history-audit-20261015-source-freeze.json),
+[CLI invariance](validation/history-audit-20261015-cli-invariance-final.json),
+[exact reference](validation/history-audit-20261015-native-exact-final.json),
+[Release log](validation/history-audit-20261015-native-final.log),
+[sanitizer log](validation/history-audit-20261015-sanitize-final.log),
+[five-method audit](validation/history-audit-20261015-five-method.json) and
+[scientific equality/all-history export](validation/history-audit-20261015-all-history.json).
+No push/publication; primary checkouts and previous evidence preserved.
+
 ## Representative history stages A2–A4 (2026-10-14)
 
 Native undated DTL/X1 representative derivations, independently replayed common

@@ -138,3 +138,14 @@ Artifacts: `validation/native-history-exact.json`,
 `validation/history-cli-A2-A4.json`, `validation/history-contract-check.json`,
 and the final native/reference/sanitizer logs. Historical A0/A1 evidence and
 runs are retained. No push or publication was performed.
+
+
+## Subsequent audit (2026-10-15)
+
+[Audit corrections and evidence](history_audit_20261015.md) document stricter
+run/state score/unit consistency, bounded byte-accurate input transport, safe
+symlink/lock/rollback handling and formatter index checks. A post-completion
+cleanup error reports a committed bundle and its staging path rather than
+rolling back after old backups were deleted. Likelihood/search equations remain
+unchanged. The final 560-run regression and all native scientific records agree
+exactly with the prior A2–A4 execution; historical evidence above remains intact.
