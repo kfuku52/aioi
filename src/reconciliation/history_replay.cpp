@@ -15,6 +15,7 @@ long double label(const Counts& a,const Counts& b){long double out=0;for(auto [n
 }
 DlReplayScore replay_history(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,DtlParameters p,const std::string& origin,bool cond,const Tree& g,double eta,const History& r){
  const auto so=detail::derivation_postorder(s),ho=detail::derivation_postorder(r.latent_tree),go=detail::derivation_postorder(g);const auto n=s.nodes.size();
+ for(auto name:s.leaf_labels())check(quality.species.contains(name),"Replay missing species detection");for(auto name:r.latent_tree.leaf_labels())check(mapping.contains(name)&&quality.species.contains(mapping.at(name)),"Replay invalid leaf mapping");
  check(r.origin<n,"Replay unknown origin");for(auto x:{p.duplication,p.transfer,p.loss})check(x>=0&&std::isfinite(x),"Replay invalid propensity");check(eta>=0&&eta<=1,"Replay invalid eta");
  std::vector<std::set<NodeId>> ancestors(n);for(auto i:so){auto j=i;while(true){ancestors[i].insert(j);if(!s.nodes[j].parent)break;j=*s.nodes[j].parent;}}
  std::vector<std::vector<NodeId>> recipients(n);std::vector<long double> ps(n),pd(n),pt(n),pl(n),rho(n),q(n),empty(n),next(n),witness(n,1);

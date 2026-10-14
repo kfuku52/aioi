@@ -34,6 +34,10 @@ std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
  // Emit one native wire fixture for independent exact development reference.
  auto s=aioi::parse_newick("(A,B);",true),g=aioi::parse_newick("((g0,g1),g2);",false);aioi::QualityResult q;q.species["A"].detection=.3;q.species["B"].detection=.7;std::map<std::string,std::string> m{{"g0","A"},{"g1","B"},{"g2","A"}};aioi::DtlParameters p{.1,.2,.3};auto r=aioi::traceback_history(s,q,m,p,"uniform",true,g,.67);
  auto bad=r;bad.events.pop_back();try{aioi::replay_history(s,q,m,p,"uniform",true,g,.67,bad);throw std::runtime_error("accepted missing event");}catch(const aioi::Error&){}
+ // Malformed public wire payloads must reject before indexed access.
+ for(unsigned mutation=0;mutation<4;++mutation){auto malformed=r;if(mutation==0)malformed.origin=aioi::absent_node;else if(mutation==1)malformed.events[0].gene=aioi::absent_node;else if(mutation==2){aioi::HistoryBlock b;b.source=aioi::absent_node;malformed.blocks.push_back(b);}else malformed.events[0].kind=static_cast<aioi::HistoryKind>(999);
+ try{aioi::history_document_json(s,g,malformed,p,"uniform",true,.67,"DTLX");throw std::runtime_error("serialized malformed history");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::input,"wrong malformed document exit");}}
+ auto missing_quality=q;missing_quality.species.erase("A");try{aioi::replay_history(s,missing_quality,m,p,"uniform",true,g,.67,r);throw std::runtime_error("accepted missing replay quality");}catch(const aioi::Error&){}
  try{aioi::traceback_history(s,q,m,p,"uniform",true,g,.67,1);throw std::runtime_error("ignored ceiling");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::resource,"wrong ceiling exit");}
  std::cout<<"{\"cases\":"<<cases<<",\"selected_X1_blocks\":"<<blocks<<",\"transfers\":"<<transfers<<",\"max_replay_error\":"<<max_error<<"}\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
