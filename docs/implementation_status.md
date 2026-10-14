@@ -1,5 +1,51 @@
 # Implementation status
 
+## Reconciliation document contract and A0 reference (2026-10-14)
+
+Isolated on `4a68cd8bd04d2a33f19b6a44759b44a2c19ce1a9`, preserving the primary
+checkout's concurrent dated work. The common file contract is version **0.1.0**.
+Its three schema copies match nwkit byte-for-byte with recorded SHA-256; view
+and comparison schemas are reserved for later stages, not implemented commands.
+The synthetic display fixture is not an aioi inference output.
+
+A0 defines a maximum-weight partially marginalized derivation: ordered label
+assignments and one surviving event/X1 path, with nonobserved side histories
+integrated in E. It is not full physical R MAP or H marginal MAP. The exact
+reference separately checks sum/max recurrences, simple hidden paths under
+certified subcriticality, origins, binomial factors and nonoverlapping X1 blocks.
+**60 rational process/size/eta conditions and 1,500 topology conditions pass**
+for 1–5 labelled leaves in three undated configurations. This is development
+mathematics; numerical native traceback and large-scale runtime remain pending.
+
+A fresh native C++20 Release configure/build with
+`AIOI_ENABLE_REFERENCE_TESTS=OFF` passes **24/24 CTests**. Normal configuration
+contains no Python discovery or nwkit dependency. AppleClang 21.0.0 retains
+baseline conversion/shadow/initializer warnings; no native source was changed.
+The new opt-in `document_contract_reference` and
+`representative_derivation_reference` pass **2/2** with Python 3.14.7 and
+jsonschema 4.26.0. The entire optional reference suite and sanitizers were not
+rerun for this reference/schema-only increment. Original bundle hashes pass
+**21/21** inventory checks, and no bundled original file or manifest changed.
+
+No production inference, optimizer, performance or result-schema behavior
+changed; `latent_tree` and `representative_reconciliation` remain null.
+Accordingly the standing five-method measurements were not rerun or relabelled
+as new measurements. The existing table's GeneRax `--do-not-reconcile` condition
+still supplies no representative history. Missing histories must remain missing.
+
+Next native gates: **A1 DL** event decomposition/backpointers with independently
+re-scored emitted derivations; **A2 DTL** explicit ordered donor/recipient paths;
+**A3 DTLX** latent H and verified X1 mappings to G; **A4** saved-run restoration,
+file-only common-document output and transactional output tests. nwkit's generic
+reader/layout/PDF does not reconstruct or refit these histories.
+
+Evidence: [A0 definition and proof](representative_derivation.md),
+[exact reference result](validation/representative-derivation-A0.json),
+[contract and preserved inventory](validation/reconciliation-contract-check.json),
+[native tests](validation/reconciliation-native-ctest.log),
+[new reference tests](validation/reconciliation-reference-ctest.log).
+No pushes, publication or remote repository creation.
+
 ## Fixed-topology diagnosis, bounded LRU and explicit analytic ML (2026-10-14)
 
 M3/M4/M6 increment on055c7a7. RQ-12/17/18/20 and native C++20/CMake contracts

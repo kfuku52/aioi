@@ -1,5 +1,9 @@
 # Scientific contract
 
+The file-only visualization scope and the A0 representative derivation
+measurement/proof are recorded in [representative derivations](representative_derivation.md).
+This reference stage does not implement native traceback or change summed inference.
+
 The canonical definition is AIOI_SPEC.md §§3–7 and Appendix A. The native
 baseline computes DNA sequence and undated DTL/DTLX likelihoods. Dated and
 other sequence state spaces remain pending; syntax validation is broader.

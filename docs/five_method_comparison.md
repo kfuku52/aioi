@@ -46,6 +46,16 @@ JSONには全status/母数、全手法success組のRF、根精度、条件別、
 
 保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-ml-gradient-fresh/sessions/20261014T151415-f282f391`
 
+## 汎用描画・A0追加時の扱い（2026-10-14）
+
+共通document契約と開発用の代表derivation検証を追加した。nativeの推論・
+optimizer・性能は変更していないため、この段階では5手法を再実行していない。
+上表の測定日・条件・母数は保持しており、新規履歴復元の結果とは呼ばない。
+GeneRaxの既存測定は `--do-not-reconcile` で履歴なし、aioiもnative代表履歴は
+未実装。これらを架空のイベント図へ変換しない。A1–A4のnative出力や実行時間を
+変更する段階で、全5手法の共通protocolを更新して再測定する。
+[A0と検証範囲](representative_derivation.md)を参照。
+
 ## 新版の診断・精度維持・大規模MLの範囲
 
 今回のnative binaryは `build-ml-gradient/aioi`、既定rate optimizerはlegacy。

@@ -210,6 +210,12 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
     endif()
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME document_contract_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_document_contract.py"
+        --output "${CMAKE_CURRENT_BINARY_DIR}/document_contract_result.json")
+    add_test(NAME representative_derivation_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_representative_derivation.py"
+        --max-leaves 5 --output "${CMAKE_CURRENT_BINARY_DIR}/representative_derivation_result.json")
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
