@@ -221,7 +221,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // useful topology changes. First optimize the supplied positive-rate model,
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
-    struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;};
+    struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr_move;};
     auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile) {
         TimingScope timing(TimingPhase::root_scoring);
         if(model.reconciliation&&profile&&model.profile_root_eta) {
@@ -247,7 +247,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         Tree scratch;
         auto view=[&](const Candidate& candidate)->const Tree& {
             if(!candidate.tree.nodes.empty()) return candidate.tree;
-            scratch=current;apply_nni(scratch,*candidate.move);return scratch;
+            scratch=current;
+            if(candidate.move) apply_nni(scratch,*candidate.move);
+            else if(candidate.spr_move) apply_spr(scratch,*candidate.spr_move);
+            else invalid("Lazy search candidate has no move descriptor");
+            return scratch;
         };
         auto materialize=[&](Candidate& candidate) {if(candidate.tree.nodes.empty()) candidate.tree=view(candidate);};
         auto retain=[&](const Candidate& candidate) {
@@ -289,7 +293,17 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             }
             return true;
         };
-        if(!scan_nni()||(options.topology_moves=="spr"&&!scan(spr_neighbors(current,options.spr_radius),"spr"))) {commit();return result;}
+        auto scan_spr=[&]() {
+            if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
+            SprCandidates candidates(current,options.spr_radius);
+            while(candidates.next()) {
+                JointScore score;++result.topology_candidates;
+                if(!evaluate(candidates.tree(),score)) return false;
+                Candidate candidate{{},score,"spr",model.eta,{},candidates.move()};retain(candidate);ranked.push_back(std::move(candidate));
+            }
+            return true;
+        };
+        if(!scan_nni()||(options.topology_moves=="spr"&&!scan_spr())) {commit();return result;}
         if(options.optimize_branches) {
             // Union of joint, sequence, reconciliation and evenly spaced
             // exploratory candidates; no single score discards every candidate.

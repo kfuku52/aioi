@@ -1,0 +1,6 @@
+{'dataset': 'large-0', 'method': 'baseline', 'status': 'partial', 'seconds': 31.911932833958417, 'rss': 356843520}
+{'dataset': 'large-0', 'method': 'fast', 'status': 'partial', 'seconds': 13.707526542013511, 'rss': 359497728}
+{'dataset': 'large-1', 'method': 'fast', 'status': 'partial', 'seconds': 13.50069033401087, 'rss': 378159104}
+{'dataset': 'large-1', 'method': 'baseline', 'status': 'partial', 'seconds': 30.531101499916986, 'rss': 371654656}
+{'dataset': 'large-2', 'method': 'baseline', 'status': 'partial', 'seconds': 31.260596374981105, 'rss': 371589120}
+{'dataset': 'large-2', 'method': 'fast', 'status': 'partial', 'seconds': 13.400133916991763, 'rss': 377585664}

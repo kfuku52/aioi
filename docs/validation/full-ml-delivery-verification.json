@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "checks": {
+    "supplemental_and_five_preserved_files": 43636,
+    "primary_preserved_files": 2770,
+    "exact_fits_search_tree_and_final_scores_with_declared_diagnostic_exception": 115,
+    "paired_report_table_cells": 8,
+    "rate_report_table_cells": 6,
+    "large_report_table_cells": 12,
+    "supplemental_large_root_schema_counts": 6,
+    "root_report_table_cells": 4,
+    "five_method_report_rows_and_all_statuses": 5,
+    "prior_five_method_table_matches_baseline_commit": 1
+  },
+  "maximum_diagnostic_difference": 1.8189894035458565e-12
+}

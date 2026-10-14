@@ -1,5 +1,77 @@
 # Implementation status
 
+## Tree elimination, streamed SPR and full ML scaling (2026-10-14)
+
+M3/M4/M6 increment on3939dc0; RQ-12/17/18/20 contracts retained. Exact hierarchical
+elimination of the same uniform-incomparable-transfer linear system usesO(S)
+factor/RHS scratch for>=32 species. Independent residual checks and original
+same-equation Neumann/LU retry remain. Interval-certified non-subcritical rate
+proposals can be rejected before dense factorization. Extinction iteration, X1,
+origin/detection/ascertainment, fit tolerances and search schedule are retained.
+Large gene caches skip descendants of cached F and request X1 grandchildren
+explicitly. SPR streams one candidate with<=6-node rollback and exact interned
+canonical topology dedup; NNI rolls back by its inverse. No search candidate,
+radius, shortlist, root/eta scan, fit phase or evaluation charge is reduced.
+
+Release/reference **36/36**, normal native **23/23**, ASan/UBSan **23/23** pass.
+Tree-transfer **15775** independent matrix/score/rate checks: maximum scaled
+matrix error **1.98882e-15**,64species/64tip full root/NNI/SPR log-score error
+**3.41061e-13** against eager/scalar dense. Streamed SPR **1001926** checks preserve
+order/layout/lengths/dedup/search states. Additional6 ML JC/GTR+G4×DL/DTL/DTLX
+conditional-root pairs have exact counts, states, trees/traces and final scores.
+Reference-off build searches no Python/Rust/nwkit, and an empty-environment,
+PATH=/nonexistent DTLX evaluation passes independent final verification/schema.
+
+New seed2026122301 after208-source-file/binary/library freeze:20 unused families,
+112 inputs, paired60s/500000-ceiling auto-DTLX ML runs. **224/224 success**, each
+version **112/112 converged** under the configured local stopping rule. All112
+actual counts/fitted states/tree/trace bytes agree; final score difference **0**.
+Family RF **0.092307→0.092307**, etaMAE **0.197615→0.197615** (16 known-eta families).
+Known native generating-rate MAE D/T/L **.045539/.017858/.090206**, unchanged.
+Family mean wall **.826460→.821214s**, geometric ratio **1.001398**,
+exploratory95%CI **[.994223,1.009265]**; no small-input speed gain established.
+RSS family mean **7.866504→7.560840MiB**.
+
+1000species/1000tips balanced modulo7/JC100/quality.75+.03*(i%8),3 fresh alignment
+replicates on one topology/mapping: total60000 allowance gives **3/3 partial**
+in each version, actual totals59996/59995/59996 match. Mean **51.050829→9.631256s**,
+RSS **424.083333→339.182292MiB**; exact fitted/search state, branch/tree bytes and
+final scores. Diagnostic conditional log-likelihood differs by at most
+**1.81899e-12**: primary bit assertion failed and is preserved. A declared,
+hashed report-only amendment compares only these likelihood scalars at existing
+final-score1e-7; native tolerances/raw outputs remain unchanged. This relaxes the
+diagnostic bit requirement explicitly; other fitted/counter/coordinate fields
+remain exact. These partials stop in initial branches: rounds/root/topology0,
+eta0/initial DTL rates, so they are not complete all-parameter ML.
+
+**Full auto-eta/rates/branches/root-all/SPR5/K24/100rounds ML with5million trial
+safety ceiling still times out at60s: both versions0/3 converged.** No large full
+ML accuracy/count is invented for missing verified output. Timeout peak mean
+**8249.359375→200.526042MiB** is a shared-wall-ceiling observation with different
+progress/verification, not matched work. Separate fixedD=.02/T=.01/L=.3/eta=.3,
+branch-off1997-root tests return3/3 in each,1999 counted trials and exact tree/state/
+final score: mean **31.234544→13.536117s**, RSS **349.708333→354.526042MiB**. Memory
+does not improve in every panel. Three large seeds are not independent families.
+
+Standing five methods use actual `build-tree-transfer/aioi`, explicit new suite,
+20 families/112 inputs×3: **1680/1680 success**, timing reuse0. Family RF GeneRax
+DL/DTL, aioi DL/DTL/DTLX **.0875/.0810/.0882/.0878/.0923**. Whole-cohort DTLX−DTL
+RF delta+.0045, exploratoryCI[-.0058,.0173]; no general DTLX superiority claimed.
+Independent checks cover1680 output inventories/RSS/commands,3360 DendroPy RF,
+1008 native schema/count/trace and5 family aggregates. Primary audit verifies236
+native measurements,230 emitted schemas/counts,6 explicit timeouts, original
+manifest21/ZIP22,208 snapshot members,2770 new files and historical inventories.
+
+The original bundle and all historical raw measurements are preserved. Source
+changes/benchmarks/docs live in the attached `full-ml-60s/aioi` worktree because
+dated development owns overlapping uncommitted files in the primary checkout.
+Evidence is for the3939dc0-based undated topology model, not concurrent dated
+changes. Remaining limits include **1000/1000 full ML convergence within60s**,
+1000species/10000gene acceptance, O(S²) recipient/reference storage, O(GS) inside,
+deep>512 CLI parsing and native wall/memory/checkpoint-resume. No publication,
+remote creation or push. See [full ML evidence](full_ml_scaling.md),
+[five-method table](five_method_comparison.md) and linked raw validation.
+
 ## Recipient aggregation and streamed NNI (2026-10-14)
 
 M3/M4/M6 increment; RQ-12/17/18/20 scientific and native-build contracts retained.

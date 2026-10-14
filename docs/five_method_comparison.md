@@ -12,28 +12,28 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 
 | 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GeneRax_DL | 336 / 0 / 0 | 0 (0) | 0.0841 | 0.0405 | 0.1678 | 11.2272 | — |
-| GeneRax_DTL | 336 / 0 / 0 | 0 (0) | 0.0599 | 0.0292 | 0.1727 | 11.2632 | — |
-| aioi_DL | 336 / 0 / 0 | 0 (0) | 0.0901 | 0.0453 | 0.2330 | 6.4075 | — |
-| aioi_DTL | 336 / 0 / 0 | 0 (0) | 0.0619 | 0.0297 | 0.2628 | 6.3648 | — |
-| aioi_DTLX | 336 / 0 / 0 | 0 (0) | 0.0518 | 0.0261 | 0.7783 | 7.8299 | 0.2045 |
+| GeneRax_DL | 336 / 0 / 0 | 0 (0) | 0.0875 | 0.0367 | 0.1561 | 11.4190 | — |
+| GeneRax_DTL | 336 / 0 / 0 | 0 (0) | 0.0810 | 0.0356 | 0.1607 | 11.4492 | — |
+| aioi_DL | 336 / 0 / 0 | 0 (0) | 0.0882 | 0.0377 | 0.2324 | 6.0598 | — |
+| aioi_DTL | 336 / 0 / 0 | 0 (0) | 0.0878 | 0.0384 | 0.2789 | 6.0893 | — |
+| aioi_DTLX | 336 / 0 / 0 | 0 (0) | 0.0923 | 0.0397 | 0.7971 | 7.5402 | 0.1976 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
 | 条件 | 共通組 | GeneRax_DL | GeneRax_DTL | aioi_DL | aioi_DTL | aioi_DTLX |
 |---|---:|---:|---:|---:|---:|---:|
-| DL | 24 | 0.0000 | 0.0000 | 0.0250 | 0.0250 | 0.0250 |
-| DTLX | 192 | 0.0962 | 0.0435 | 0.1011 | 0.0421 | 0.0306 |
-| MSC | 24 | 0.1654 | 0.1654 | 0.1654 | 0.1558 | 0.1558 |
-| pure-X1 | 96 | 0.0630 | 0.0471 | 0.0582 | 0.0447 | 0.0168 |
+| DL | 24 | 0.0227 | 0.0227 | 0.0227 | 0.0227 | 0.0227 |
+| DTLX | 192 | 0.0487 | 0.0345 | 0.0516 | 0.0324 | 0.0276 |
+| MSC | 24 | 0.2615 | 0.2712 | 0.2615 | 0.3115 | 0.3558 |
+| pure-X1 | 96 | 0.0558 | 0.0423 | 0.0534 | 0.0399 | 0.0279 |
 
 対応付きRF差（左−右、family bootstrap探索的95%区間、5000再標本、多重比較補正なし）:
 
-- aioi_DL − GeneRax_DL: 0.0060, [-0.0014, 0.0175] (20 families)
-- aioi_DTL − GeneRax_DTL: 0.0020, [-0.0087, 0.0153] (20 families)
-- aioi_DTLX − aioi_DTL: -0.0102, [-0.0205, -0.0009] (20 families)
+- aioi_DL − GeneRax_DL: 0.0007, [-0.0041, 0.0064] (20 families)
+- aioi_DTL − GeneRax_DTL: 0.0068, [-0.0178, 0.0338] (20 families)
+- aioi_DTLX − aioi_DTL: 0.0045, [-0.0058, 0.0173] (20 families)
 
-入力suite: New families generated after source/binary freeze.112 inputs/20 independent families, DL/pure-X1/DTLX/MSC; all five methods on every input; no outcome selection.
+入力suite: Fresh full-ML optimization cohort, seed2026122301 after product/source freeze:112 inputs/20 families; DL/pure-X1/DTLX/MSC; all five methods on every input.
 測定は各入力3反復。共通組は入力×反復の数であり、独立family数とは異なる。
 転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
 ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
@@ -44,13 +44,14 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-recipient-nni-fresh/sessions/20261014T100557-e1eec16c`
+保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full-ml-fresh/sessions/20261014T120715-b3a1cfac`
 
-## 未使用cohortと全status
+## 未使用cohort・全status・大規模条件との区別
 
-source／製品binary凍結後、seed2026122101で生成したDL4／pure-X1 4／DTLX8／MSC4の20family。
-metadataだけで採用し、入力・手法を精度で選ばない。全方法・全入力・3反復を新規測定。
-今回の再利用は0。各方法336実行、共通組は入力×反復336で、独立familyは20。
+2026-10-14 JST。source／binary／libraries凍結後、seed2026122301で生成した
+DL4／pure-X1 4／DTLX8／MSC4の20family。全112入力・全5手法・3反復を新規測定し、
+過去timing再利用0。metadataだけで採用し、精度から入力や方法を選ばない。
+各手法336実行、共通組336は入力×反復数で、独立family数20とは異なる。
 
 | 手法のstatus | success | partial | timeout | failed | late-output | missing | unavailable | cache-error |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -60,12 +61,20 @@ metadataだけで採用し、入力・手法を精度で選ばない。全方法
 | aioi_DTL status | 336 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | aioi_DTLX status | 336 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
-3反復の循環順であり、5反復の完全なposition均衡ではない。全時間は同じwall上限で測り、消費時間／評価数の一致とは異なる。
+3循環反復であり、5反復の完全なposition均衡ではない。
+DTLX−DTLの全体RF差は+0.0045、探索的95%CI[-0.0058,0.0173]。
+DTLX生成／pure-X1でのRFは低いが、MSC controlでは高く、全条件での優位は示せない。
+MSCのη真値は未定義、DTLXのηMAEはknown-η16familyを等重みで集計する。
+DTL率の単位はツール間で違い、この表では共通率誤差を捏造しない。
 
-旧固定regression表は[保存版](validation/recipient-nni-prior-five-method-comparison.md)と既存Git履歴に保持する。
+別の1000種・1000葉modulo7／JC100site／3配列反復の全ML60秒panelは、
+旧新版とも3/3 timeout、完遂0/3。verified出力がなく、RF・η／率誤差はNA。
+同評価数の60000途中返却と固定率η=.3の1997根補助比較を、全パラメータ収束の代わりに数えない。
+新旧nativeの同実評価数／precision／memory／完遂率は[大規模報告](full_ml_scaling.md)に掲載する。
+この5手法cohortは小さい未使用familyであり、1000/1000 acceptanceの証拠ではない。
 
-[実装・同評価回数・同2秒・modulo7返却の証拠](dtlx_recipient_nni.md)を参照。
-
-記録日時: 2026-10-14 10:05:57～10:15:53 JST。Apple M2 Max／macOS 27.0.1／1 worker。
-cache読み戻し1680/1680、新規推論0。key・status・metrics・wall・RSS・provenanceは不変。
-独立検証: inventory／RSS／command各1680、GeneRax contract672、native schema1008、RF3360、family平均5。
+[独立RF・schema・RSS・hash検証](validation/full-ml-five-independent-verification.json)では
+1680 cache inventories／commands／RSS、1008 native schema／予算／trace、
+DendroPy3360 RF、5family平均を確認した。
+原本bundle・SHA manifestと旧raw測定を保持し、前回5手法表も
+[保存版](validation/full-ml-prior-five-method-comparison.md)とGit履歴に残す。

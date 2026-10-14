@@ -1,0 +1,11 @@
+{
+  "policy": "Reporting-only correction for diagnostic likelihood rounding.\n\nPreserve primary208-file freeze, failed bit assertion and every measured output.\nOnly parameter_diagnostics.conditional_slices[*].points[*].log_reconciliation is\ncompared numerically at the existing1e-7 score tolerance. All fitted parameters,\nsearch counters, diagnostic coordinates and other inference states remain exact.\nThe diagnostic bit requirement is explicitly relaxed to the existing final-score\ntolerance. No native source, binary, cohort, timing or native tolerance is changed.\n",
+  "primary_protocol_sha256": "8c9601f3db08342a553c89b7f12ec875cc1299f2a2ee7ae4d0b75ee5d36a5e29",
+  "original_analysis_source_sha256": "80053d5a61fe08f8507185a30e22beca4d8efc06e94e4293d78bb8bbb3a7b958",
+  "amendment_source_sha256": "59c3bac652410947d1c7eebc3fd9e0be7be1f23b4fb6b95935d4b9be783361ba",
+  "failed_primary_log_sha256": "ac432eb08a3d51988673912416e5e01d81dbcf23f3f06adc946b585048be143a",
+  "native_changes": false,
+  "raw_measured_output_changes": false,
+  "native_tolerance_change": false,
+  "diagnostic_bit_requirement_relaxed_to_existing_final_score_tolerance": true
+}

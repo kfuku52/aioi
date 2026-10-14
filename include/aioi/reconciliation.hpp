@@ -8,12 +8,13 @@ struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
 enum class ReferenceSolve {scalar,batched};
 enum class OptimizedRecipients {legacy,positive_exceptions};
+enum class OptimizedSolve {legacy,tree_elimination};
 struct Inside {
     std::vector<double> values;
     std::vector<unsigned> counts;
     double log_scale = 0;
 };
-struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_iterations=0;double contraction_bound=1;};
+struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_iterations=0;double contraction_bound=1;std::size_t structured=0;};
 struct ReconciliationCacheStatistics {
     std::size_t subtree_hits=0,raw_join_hits=0,joins=0,clears=0,entries=0,bytes=0;
     std::size_t topology_builds=0,topology_reuses=0,metadata_entries=0;
@@ -31,7 +32,8 @@ public:
                DtlParameters, std::string origin="uniform", bool ascertainment=true,bool optimized=true,
                bool reuse_inside=true,RecipientAggregation reference_aggregation=RecipientAggregation::explicit_sum,
                ReferenceSolve reference_solve=ReferenceSolve::scalar,
-               OptimizedRecipients optimized_recipients=OptimizedRecipients::positive_exceptions);
+               OptimizedRecipients optimized_recipients=OptimizedRecipients::positive_exceptions,
+               OptimizedSolve optimized_solve=OptimizedSolve::tree_elimination);
     ~UndatedDtl();
     UndatedDtl(const UndatedDtl&) = delete;
     UndatedDtl& operator=(const UndatedDtl&) = delete;

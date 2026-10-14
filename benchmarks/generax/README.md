@@ -8,7 +8,7 @@ Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
 
 ```sh
-python3 benchmarks/generax/fair_compare.py --aioi build-recipient-nni/aioi
+python3 benchmarks/generax/fair_compare.py --aioi build-tree-transfer/aioi
 ```
 
 Replace that binary path with the actual new build when changing inference.
@@ -532,3 +532,31 @@ order; all partials, failures and timeouts are kept. Deep ladders are constructe
 directly for kernel measurements, while CLI input nesting limitations are
 reported separately. Never interpret inclusive phase sums or fixed-work1000-leaf
 completion as complete large-tree inference acceptance.
+
+### Full ML scalability increment (2026-10-14)
+
+`full_ml_study.py` freezes the actual `build-tree-transfer/aioi`, the SHA-verified
+3939dc0 baseline and libraries before generating seed2026122301. It records20
+fresh families/112 inputs and3 balanced1000/1000 modulo7 alignment replicates.
+The paired fresh panel has shared60s/500000-trial ceilings and verifies actual
+counts and emitted scientific states. The large panel separates60000-trial
+prefixes from auto-eta/rates/branches/root-all/SPR5/K24 full ML with a5million
+safety ceiling. Only exit0/no-improving-tested-move plus independent final
+verification counts as convergence; partials and timeouts remain explicit.
+
+```sh
+PYTHONPATH=.bench-deps/dtlx-python:.bench-deps/python "$BENCH_PYTHON" \
+  benchmarks/generax/fair_compare.py --aioi build-tree-transfer/aioi \
+  --suite benchmarks/generax/fair_full_ml_fresh_suite.json \
+  --directory benchmarks/results/fair-full-ml-fresh \
+  --cache benchmarks/results/fair-full-ml-cache --no-import
+```
+
+All five methods run on every input with3 fresh cyclic repetitions. Source/input
+and output inventories, statuses and family-weighted denominators are preserved.
+Do not overwrite old cohort directories or reuse timings without exact verified
+execution keys. This host-specific development study uses the preserved baseline
+in the primary checkout while product changes are isolated in a managed worktree.
+See [full ML evidence](../../docs/full_ml_scaling.md) for the exact source/binary
+freeze, numerical tests, supplemental matched-root check and limitations. It does
+not establish1000/1000 complete ML convergence within60seconds.

@@ -369,13 +369,13 @@ void incremental_tests() {
     const auto large_species=aioi::parse_newick(clades[0]+";",true);
     const std::map<std::string,std::string> large_mapping{{"a","S0"},{"b","S8"},{"c","S20"},{"d","S35"},{"e","S49"},{"f","S0"}};
     for(double transfer:{.001,.1,.5}) for(double detection:{.01,.6,1.}) {
-        aioi::UndatedDtl fast(large_species,quality(large_species,detection),large_mapping,{.1,transfer,1});
+        aioi::UndatedDtl fast(large_species,quality(large_species,detection),large_mapping,{.1,transfer,1},"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy);
         aioi::UndatedDtl dense(large_species,quality(large_species,detection),large_mapping,{.1,transfer,1},"uniform",true,false);
         for(unsigned i=0;i<30;++i) {auto candidates=aioi::spr_neighbors(tree,3);tree=candidates[random()%candidates.size()];for(double eta:{0.,.5,1.}) likelihood_close(fast.evaluate(tree,eta).log_likelihood,dense.evaluate(tree,eta).log_likelihood,1e-9,"50-species certified Neumann solve vs pivoted dense LU");}
         expect(fast.linear_solver_statistics().iterative>0,"Large DTL comparison exercised certified iteration");
     }
     {
-        aioi::UndatedDtl fast(large_species,quality(large_species,1e-6),large_mapping,{.9,.001,1});
+        aioi::UndatedDtl fast(large_species,quality(large_species,1e-6),large_mapping,{.9,.001,1},"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy);
         aioi::UndatedDtl dense(large_species,quality(large_species,1e-6),large_mapping,{.9,.001,1},"uniform",true,false);
         likelihood_close(fast.evaluate(tree,.5).log_likelihood,dense.evaluate(tree,.5).log_likelihood,1e-9,"Conservative-bound dense fallback retains the same probability model");
         expect(fast.linear_solver_statistics().dense>0,"Conservative-bound test exercised dense fallback");

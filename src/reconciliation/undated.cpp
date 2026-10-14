@@ -3,6 +3,7 @@
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
 #include "aioi/detail/positive_recipients.hpp"
+#include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/detail/dense_lu.hpp"
 #include <algorithm>
 #include <bit>
@@ -95,6 +96,8 @@ struct UndatedDtl::Impl {
     const std::vector<std::vector<std::size_t>>& recipients;
     std::vector<double> ps,pd,pt,pl,e,e_ext;
     mutable std::unique_ptr<Lu> solver;mutable std::vector<double> dense_system;std::vector<double> certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
+    std::unique_ptr<detail::TreeTransferSolve> tree_solver;
+    OptimizedSolve optimized_solve;
     std::size_t n;bool optimized,triangular;
     const std::vector<NodeId>& order;
     std::vector<double> diagonal,left,right;
@@ -269,6 +272,18 @@ struct UndatedDtl::Impl {
     std::vector<double> solve(std::vector<double> source) const {
         TimingScope timing(TimingPhase::dtl_linear_solve);
         if(!triangular) {
+            if(tree_solver) {
+                try {
+                    TimingScope phase(TimingPhase::dtl_tree_solve);
+                    auto value=tree_solver->solve(source,1e-12);
+                    ++statistics.structured;timing_count(TimingCounter::dtl_tree_solves);return value;
+                } catch(const Error& error) {
+                    if(error.code()!=ExitCode::numerical) throw;
+                    timing_count(TimingCounter::dtl_tree_fallbacks);
+                    // Same equation, original Neumann/LU residual checks; never
+                    // change the biological model after an elimination failure.
+                }
+            }
             if(optimized&&n>=31&&hidden_bound<.95) {
                 TimingScope iterative_timing(TimingPhase::dtl_iterative_solve);
                 double norm=0;for(double v:source) norm=std::max(norm,std::abs(v));
@@ -316,7 +331,7 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
-    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
+    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),optimized_solve(linear_policy),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
         TimingScope timing(TimingPhase::dtl_backend);
         const auto& s=species;
@@ -339,6 +354,25 @@ struct UndatedDtl::Impl {
             certificate.assign(n,0);
             for(auto i:order) {double value=1;for(auto c:s.nodes[i].children) value+=ps[i]*certificate[c];certificate[i]=value/(1-2*pd[i]);}
         } else {
+            bool solved=false;
+            if(optimized&&n>=63&&optimized_solve==OptimizedSolve::tree_elimination) {
+                try {
+                    TimingScope phase(TimingPhase::dtl_tree_factorization);
+                    std::vector<double> a(n),l(n,0),r(n,0),c(n,0);
+                    for(std::size_t i=0;i<n;++i) {
+                        a[i]=1-(2*pd[i]+pt[i]);
+                        if(context->recipient_count[i]) c[i]=pt[i]/static_cast<double>(context->recipient_count[i]);
+                        if(!s.nodes[i].leaf()) l[i]=r[i]=ps[i];
+                    }
+                    detail::TreeTransferSolve factor(s,std::move(a),std::move(l),std::move(r),std::move(c),true);
+                    certificate=factor.solve(std::vector<double>(n,1));solved=true;
+                    timing_count(TimingCounter::dtl_tree_certificates);
+                } catch(const Error& error) {
+                    if(error.code()!=ExitCode::numerical) throw;
+                    timing_count(TimingCounter::dtl_tree_fallbacks);
+                }
+            }
+            if(!solved) {
             std::vector<double> mean(n*n,0);
             for(std::size_t i=0;i<n;++i) {
                 mean[i*n+i]=2*pd[i]+pt[i];
@@ -347,6 +381,7 @@ struct UndatedDtl::Impl {
             }
             try {certificate=Lu(identity_minus(std::move(mean),n),!optimized).solve(std::vector<double>(n,1));}
             catch(const Error&) {invalid("Undated DTL process is not certified subcritical (singular mean-progeny system)");}
+            }
         }
         const auto recipient_certificate=recipient_means(certificate);
         for(std::size_t i=0;i<n;++i) {
@@ -405,19 +440,30 @@ struct UndatedDtl::Impl {
         if(!triangular) {
             hidden_bound=0;const auto means_h=recipient_means(certificate);
             for(std::size_t i=0;i<n;++i) {double value=(1-diagonal[i])*certificate[i]+pt[i]*e[i]*means_h[i];const auto& c=species.nodes[i].children;if(!c.empty()) value+=left[i]*certificate[c[0]]+right[i]*certificate[c[1]];hidden_bound=std::max(hidden_bound,value/certificate[i]);}
-            if(!optimized||n<31||hidden_bound>=.95) prepare_dense_system();
+            if(optimized&&n>=63&&optimized_solve==OptimizedSolve::tree_elimination) {
+                try {
+                    TimingScope phase(TimingPhase::dtl_tree_factorization);
+                    std::vector<double> c(n,0);
+                    for(std::size_t i=0;i<n;++i) if(context->recipient_count[i]) c[i]=pt[i]*e[i]/static_cast<double>(context->recipient_count[i]);
+                    tree_solver=std::make_unique<detail::TreeTransferSolve>(s,diagonal,left,right,std::move(c));
+                } catch(const Error& error) {
+                    if(error.code()!=ExitCode::numerical) throw;
+                    timing_count(TimingCounter::dtl_tree_fallbacks);
+                }
+            }
+            if(!tree_solver&&(!optimized||n<31||hidden_bound>=.95)) prepare_dense_system();
             if(!optimized) solver=std::make_unique<Lu>(dense_system,true);
         }
         z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);
         if(ascertainment&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
-        // Retain the former explicit E/certificate/hidden-matrix setup exactly.
-        // Positive aggregation accelerates only independently recomputed join
-        // sources after initialization; all LU coefficients stay unchanged.
+        // Independent reference initialization and dense coefficients stay unchanged.
+        // Optimized large systems may use tree elimination for the same certificate
+        // and hidden equations; extinction iteration and acceptance tolerances stay fixed.
         reference_ready=true;
         timing_count(TimingCounter::dtl_backends_completed);
     }
 };
-UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy,recipient_policy)) {}
+UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy,recipient_policy,linear_policy)) {}
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 void UndatedDtl::begin_root_reuse(const Tree& tree) const {
@@ -427,7 +473,7 @@ void UndatedDtl::begin_root_reuse(const Tree& tree) const {
 }
 void UndatedDtl::end_root_reuse() const {impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
-    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients)));
+    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients,impl_->optimized_solve)));
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 std::size_t UndatedDtl::working_memory_bytes() const {
@@ -438,6 +484,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     bytes+=(p.subtree.capacity()+p.ancestors.capacity()+p.incomparable.capacity())*sizeof(long double)+p.exception_rows.capacity()*sizeof(std::size_t);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
+    if(p.tree_solver) bytes+=p.tree_solver->working_memory_bytes();
     bytes+=p.dependencies.capacity()*sizeof(Impl::Dependency)+p.plan.capacity()*sizeof(Impl::ShapePtr)+p.plan_order.capacity()*sizeof(NodeId)+p.leaf_shapes.capacity()*sizeof(Impl::ShapePtr);
     bytes+=p.leaf_shapes.size()*(sizeof(Impl::Shape)+32)+p.shapes.size()*(sizeof(Impl::Shape)+128);
     return bytes;
@@ -604,7 +651,13 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         }
         return value;
     };
-    for(auto id:impl_->plan_order) {
+    // Large-species elimination can reuse a complete cached F without visiting
+    // its descendants. X1 explicitly requests its grandchildren when needed;
+    // raw B and channel-applied F retain separate identities. Small models keep
+    // the historical traversal/cache provenance for the regression cohort.
+    const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&impl_->n>=63&&tree.nodes.size()>=127;
+    auto value=[&](auto&& self,NodeId id)->void {
+        if(f[id]) return;
         const auto& node=tree.nodes[id];const auto shape=impl_->plan[id];
         const auto key=std::make_pair(node.leaf()?std::uint64_t{0}:bits,shape->token);
         NodeId excluded=tree.root;
@@ -618,14 +671,19 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         if(found!=impl_->compact_cache.end()) {
             f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);
             if(directional&&direction==impl_->directions.end()) impl_->store_direction(direction_key,shape,f[id]);
-            continue;
+            return;
         }
         if(direction!=impl_->directions.end()&&direction->second.shape==shape) {
-            f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);continue;
+            f[id]=direction->second.value;++impl_->cache_stats.directional_hits;timing_count(TimingCounter::dtl_directional_hits);return;
         }
         if(node.leaf()) f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{leaf(node.label),impl_->next_token++});
         else {
             const auto l=node.children[0],r=node.children[1];
+            if(lazy) {
+                self(self,l);self(self,r);
+                if(eta>0) for(auto child:node.children) if(!tree.nodes[child].leaf())
+                    for(auto grandchild:tree.nodes[child].children) self(self,grandchild);
+            }
             const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
             std::vector<Impl::Value> owners;owners.reserve(5);
             std::vector<std::pair<double,const Inside*>> terms;terms.reserve(5);
@@ -646,7 +704,8 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         impl_->reserve_cache(bytes);
         if(bytes<=64*1024*1024) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;}
         if(directional&&direction==impl_->directions.end()) impl_->store_direction(direction_key,shape,f[id]);
-    }
+    };
+    if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
     score.log_unconditional=log_probability(f[tree.root]->inside);
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;

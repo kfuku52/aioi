@@ -1,0 +1,135 @@
+#include "aioi/detail/tree_transfer_solve.hpp"
+#include "aioi/detail/dense_lu.hpp"
+#include "aioi/reconciliation.hpp"
+#include "aioi/search.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <stdexcept>
+
+namespace {
+std::size_t checks=0;double maximum_scaled_error=0,maximum_score_error=0;
+void expect(bool ok,const char* text) {++checks;if(!ok) throw std::runtime_error(text);}
+std::string species(unsigned a,unsigned b,bool ladder=false,const char* prefix="S") {
+    if(b-a==1) return std::string(prefix)+std::to_string(a);
+    const auto m=ladder?b-1:(a+b)/2;
+    return "("+species(a,m,ladder,prefix)+","+species(m,b,ladder,prefix)+")";
+}
+bool ancestor(const aioi::Tree& tree,aioi::NodeId a,aioi::NodeId b) {
+    while(tree.nodes[b].parent) {b=*tree.nodes[b].parent;if(a==b) return true;}
+    return false;
+}
+void compare(const std::vector<double>& a,const std::vector<double>& b,double tolerance=1e-10) {
+    expect(a.size()==b.size(),"Solver shape differs");double scale=1e-300;
+    for(auto x:b) scale=std::max(scale,std::abs(x));
+    for(std::size_t i=0;i<a.size();++i) {
+        const auto error=std::abs(a[i]-b[i])/scale;maximum_scaled_error=std::max(maximum_scaled_error,error);
+        expect(error<tolerance,"Structured solve differs from explicit dense oracle");
+    }
+}
+}
+int main() {try {
+    std::mt19937_64 rng(2026122201);std::uniform_real_distribution<double> uniform(0,1);
+    for(unsigned leaves:{1U,2U,4U,8U,16U,32U,64U}) for(bool ladder:{false,true}) for(unsigned trial=0;trial<3;++trial) {
+        const auto tree=aioi::parse_newick(species(0,leaves,ladder)+";",true);const auto n=tree.nodes.size();
+        std::vector<double> a(n),l(n),r(n),c(n),matrix(n*n,0);
+        for(std::size_t i=0;i<n;++i) {
+            a[i]=1+uniform(rng);c[i]=.2*uniform(rng)/static_cast<double>(n);matrix[i*n+i]=a[i];
+            if(!tree.nodes[i].leaf()) {
+                l[i]=.2*uniform(rng);r[i]=.2*uniform(rng);
+                matrix[i*n+tree.nodes[i].children[0]]-=l[i];matrix[i*n+tree.nodes[i].children[1]]-=r[i];
+            }
+            for(std::size_t j=0;j<n;++j) if(i!=j&&!ancestor(tree,i,j)&&!ancestor(tree,j,i)) matrix[i*n+j]-=c[i];
+        }
+        aioi::detail::TreeTransferSolve fast(tree,a,l,r,c);aioi::detail::DenseLu dense(matrix);
+        for(unsigned rhs=0;rhs<8;++rhs) {
+            std::vector<double> source(n);
+            for(auto& x:source) x=rhs==0?0:rhs==1?1:uniform(rng)*(rhs==2?1e-200:rhs==3?1e100:1)*(rhs>=4&&uniform(rng)<.5?-1:1);
+            compare(fast.solve(source),dense.solve(source));
+        }
+        expect(fast.working_memory_bytes()<n*1024+4096,"Tree-transfer working memory is not linear");
+    }
+    {
+        const auto tree=aioi::parse_newick("(A,B);",true);
+        for(auto diagonal:std::vector<std::vector<double>>{{0,1,1},{1,1,1}}) {
+            bool caught=false;
+            try {aioi::detail::TreeTransferSolve singular(tree,diagonal,{0,0,0},{0,0,0},{0,1,1});}
+            catch(const aioi::Error& error) {caught=error.code()==aioi::ExitCode::numerical;}
+            expect(caught,"Nonpositive elimination pivot accepted");
+        }
+    }
+    for(unsigned ns:{8U,32U,64U}) for(bool ladder:{false,true}) {
+        const auto tree=aioi::parse_newick(species(0,ns,ladder)+";",true);
+        const auto gene=aioi::parse_newick(species(0,8,false,"g")+";",false);
+        aioi::QualityResult quality;std::map<std::string,std::string> mapping;
+        for(unsigned i=0;i<ns;++i) quality.species["S"+std::to_string(i)].detection=.2+.1*(i%8);
+        for(unsigned i=0;i<8;++i) mapping["g"+std::to_string(i)]="S"+std::to_string((i*7)%ns);
+        for(auto rates:std::vector<aioi::DtlParameters>{{.02,.01,.3},{.1,.05,.2},{.02,0,.3}}) {
+            aioi::UndatedDtl fast(tree,quality,mapping,rates),
+                old(tree,quality,mapping,rates,"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,
+                    aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy),
+                dense(tree,quality,mapping,rates,"uniform",true,false);
+            compare(fast.extinction(),old.extinction());compare(fast.biological_extinction(),old.biological_extinction());
+            expect(std::abs(fast.finite_process_bound()-old.finite_process_bound())<1e-10,"Finite-process certification differs");
+            for(double eta:{0.,.2,.5,1.}) {
+                const auto x=fast.evaluate(gene,eta),y=old.evaluate(gene,eta),z=dense.evaluate(gene,eta);
+                expect(std::abs(x.log_likelihood-y.log_likelihood)<1e-9&&std::abs(x.log_likelihood-z.log_likelihood)<1e-9,"DTLX structured/dense score differs");
+            }
+            if(ns>=32&&rates.transfer>0) expect(fast.linear_solver_statistics().structured>0,"Large backend did not use structured solve");
+            auto changed=fast.with_parameters({.03,.02,.2});
+            aioi::UndatedDtl fresh(tree,quality,mapping,{.03,.02,.2},"uniform",true,false);
+            expect(std::abs(changed->evaluate(gene,.3).log_likelihood-fresh.evaluate(gene,.3).log_likelihood)<1e-9,"Rate generation reused stale factor");
+        }
+    }
+    {
+        const auto gene=aioi::parse_newick(species(0,8,false,"g")+";",false);
+        for(bool ladder:{false,true}) {
+            const auto tree=aioi::parse_newick(species(0,32,ladder)+";",true);
+            aioi::QualityResult quality;std::map<std::string,std::string> mapping;
+            for(unsigned i=0;i<32;++i) quality.species["S"+std::to_string(i)].detection=.7;
+            for(unsigned i=0;i<8;++i) mapping["g"+std::to_string(i)]="S"+std::to_string(i*3);
+            for(double d:{.02,.3,1.,5.}) for(double t:{.01,.1,1.,5.}) for(double loss:{.2,1.}) {
+                bool accepted[2]{};double likelihood[2]{};
+                for(unsigned policy=0;policy<2;++policy) {
+                    try {
+                        aioi::UndatedDtl model(tree,quality,mapping,{d,t,loss},"uniform",true,true,true,
+                            aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,
+                            aioi::OptimizedRecipients::positive_exceptions,policy?aioi::OptimizedSolve::tree_elimination:aioi::OptimizedSolve::legacy);
+                        accepted[policy]=true;likelihood[policy]=model.evaluate(gene,.3).log_likelihood;
+                    } catch(const aioi::Error& error) {if(error.code()!=aioi::ExitCode::input) throw;}
+                }
+                expect(accepted[0]==accepted[1],"Structured subcritical classification differs from dense oracle");
+                if(accepted[0]) expect(std::abs(likelihood[0]-likelihood[1])<1e-9,"Structured rate-grid score differs");
+            }
+        }
+    }
+    {
+        const auto tree=aioi::parse_newick(species(0,64)+";",true);
+        const auto gene=aioi::parse_newick(species(0,64,false,"g")+";",false);
+        aioi::QualityResult quality;std::map<std::string,std::string> mapping;
+        for(unsigned i=0;i<64;++i) {quality.species["S"+std::to_string(i)].detection=.7;mapping["g"+std::to_string(i)]="S"+std::to_string((i*7)%64);}
+        aioi::UndatedDtl fast(tree,quality,mapping,{.02,.01,.3}),
+            eager(tree,quality,mapping,{.02,.01,.3},"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,
+                aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy),
+            dense(tree,quality,mapping,{.02,.01,.3},"uniform",true,false);
+        auto check_score=[&](const aioi::Tree& candidate,double eta) {
+            const auto a=fast.evaluate(candidate,eta).log_likelihood,b=eager.evaluate(candidate,eta).log_likelihood,
+                c=dense.evaluate(candidate,eta).log_likelihood;
+            maximum_score_error=std::max({maximum_score_error,std::abs(a-b),std::abs(a-c)});
+            expect(std::abs(a-b)<1e-9&&std::abs(a-c)<1e-9,"Lazy X1 dependencies differ from eager/dense oracle");
+        };
+        for(double eta:{0.,.3,1.}) {
+            {
+                aioi::RootInsideReuse fast_scope(&fast,gene),eager_scope(&eager,gene);
+                aioi::RootCandidates roots(gene);while(roots.next()) check_score(roots.tree(),eta);
+            }
+            aioi::NniCandidates nni(gene);while(nni.next()) check_score(nni.tree(),eta);
+            aioi::SprCandidates spr(gene,5);unsigned count=0;while(count++<30&&spr.next()) check_score(spr.tree(),eta);
+            check_score(gene,eta);
+        }
+    }
+    std::cout<<"Tree transfer checks="<<checks<<"; maximum scaled matrix error="<<maximum_scaled_error
+        <<"; maximum score error="<<maximum_score_error<<"\n";
+}catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

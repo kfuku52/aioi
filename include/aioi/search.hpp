@@ -2,7 +2,10 @@
 #include "aioi/likelihood.hpp"
 #include "aioi/reconciliation.hpp"
 #include <functional>
+#include <array>
 #include <set>
+#include <unordered_map>
+#include <unordered_set>
 
 namespace aioi {
 class LocalMscGuide;
@@ -15,7 +18,7 @@ struct SearchOptions {
     bool optimize_branches=true;
     std::string topology_moves="nni",root_search="fixed";
     std::size_t spr_radius=0,candidate_refinements=8,branch_iterations=30;
-    bool stream_nni=true;
+    bool stream_nni=true,stream_spr=true;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
@@ -66,8 +69,37 @@ private:
     std::set<std::string> keys_;
     std::size_t index_=0;
     unsigned which_=0;
-    bool deduplicate_=false;
+    bool deduplicate_=false,active_=false;
     NniMove move_;
+};
+struct SprMove {NodeId prune=0,target=0;};
+void apply_spr(Tree&,SprMove);
+// One candidate, bounded node rollback, and exact interned canonical topologies.
+// Hash collisions resolve by full integer-key equality, not a fingerprint.
+class SprCandidates {
+public:
+    explicit SprCandidates(const Tree&,std::size_t radius=0);
+    bool next();
+    const Tree& tree() const {return candidate_;}
+    SprMove move() const {return move_;}
+private:
+    using ShapeKey=std::array<std::uint64_t,3>;
+    struct ShapeHash {std::size_t operator()(const ShapeKey&) const noexcept;};
+    Tree source_,candidate_;
+    std::vector<NodeId> order_;
+    std::vector<bool> pruned_;
+    std::vector<std::size_t> distance_;
+    std::vector<std::pair<NodeId,Node>> undo_;
+    std::vector<ShapeKey> dependencies_;
+    std::vector<std::uint64_t> tokens_,leaves_;
+    std::unordered_map<ShapeKey,std::uint64_t,ShapeHash> shapes_;
+    std::unordered_set<std::uint64_t> visited_;
+    std::uint64_t next_token_=1;
+    std::size_t radius_,cut_=0,target_=0;
+    bool ready_=false;
+    SprMove move_;
+    std::uint64_t shape();
+    void rollback();
 };
 // One reusable candidate and an immutable undirected edge layout. next() keeps
 // the legacy edge/child order, branch arithmetic and NodeIds. tree() is borrowed

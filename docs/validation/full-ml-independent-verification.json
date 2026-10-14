@@ -1,0 +1,47 @@
+{
+  "checks": {
+    "frozen_snapshot_members": 208,
+    "original_manifest": 21,
+    "original_zip_members": 22,
+    "historical:root-stream-heldout:preservation-sha256.json": 19627,
+    "historical:root-stream-heldout:five-cache-sha256.json": 14000,
+    "historical:solver-layout-heldout:preservation-sha256.json": 19878,
+    "historical:final-aggregation-heldout:preservation-sha256.json": 20101,
+    "historical:lu-batch-heldout:preservation-sha256.json": 20256,
+    "historical:directional-root-heldout:preservation-sha256.json": 48501,
+    "historical:recipient-nni-heldout:preservation-sha256.json": 63638,
+    "unused_alignment_inputs": 112,
+    "independent_modulo7_inputs": 3,
+    "complete_native_output_inventories": 236,
+    "exact_native_RSS": 236,
+    "unchanged_full_ML_command_contracts": 236,
+    "verified_schema_actual_counts_and_convergence": 230,
+    "no_fabricated_timeout_accuracy": 6,
+    "independent_family_weighted_means": 8,
+    "new_study_preserved_files": 2770
+  },
+  "design": {
+    "seed": 2026122301,
+    "pure_families": 4,
+    "DTLX_families": 8,
+    "MSC_controls": 4,
+    "eta": [
+      0,
+      0.15,
+      0.3,
+      0.6
+    ],
+    "sites": [
+      100,
+      500
+    ],
+    "total_cap": 500000,
+    "wall_seconds": 60.0,
+    "large_cap": 5000000,
+    "large_equal_cap": 60000,
+    "large_replicates": 3,
+    "bootstrap_seed": 2026122302,
+    "bootstrap_repeats": 5000
+  },
+  "status": "passed"
+}

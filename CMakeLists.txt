@@ -19,12 +19,14 @@ add_library(aioi_core
     src/research/local_msc.cpp
     src/search/nni.cpp
     src/search/nni_candidates.cpp
+    src/search/spr_candidates.cpp
     src/search/root_candidates.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
     src/io/sha256.cpp
     src/numerics/timing.cpp
     src/numerics/dense_lu.cpp
+    src/numerics/tree_transfer_solve.cpp
     src/cli/analysis.cpp
 )
 target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS})
@@ -136,6 +138,12 @@ if(BUILD_TESTING)
     add_executable(aioi_recipient_nni_tests tests/unit/recipient_nni_tests.cpp)
     target_link_libraries(aioi_recipient_nni_tests PRIVATE aioi_core)
     add_test(NAME recipient_nni_correctness COMMAND aioi_recipient_nni_tests)
+    add_executable(aioi_tree_transfer_tests tests/unit/tree_transfer_tests.cpp)
+    target_link_libraries(aioi_tree_transfer_tests PRIVATE aioi_core)
+    add_test(NAME tree_transfer_correctness COMMAND aioi_tree_transfer_tests)
+    add_executable(aioi_spr_stream_tests tests/unit/spr_stream_tests.cpp)
+    target_link_libraries(aioi_spr_stream_tests PRIVATE aioi_core)
+    add_test(NAME spr_stream_correctness COMMAND aioi_spr_stream_tests)
     add_executable(aioi_rate_reuse_tests tests/unit/rate_reuse_tests.cpp)
     target_link_libraries(aioi_rate_reuse_tests PRIVATE aioi_core)
     add_test(NAME rate_reuse_correctness COMMAND aioi_rate_reuse_tests)

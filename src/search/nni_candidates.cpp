@@ -21,13 +21,15 @@ NniCandidates::NniCandidates(const Tree& tree):source_(tree),candidate_(tree),or
 bool NniCandidates::next() {
     TimingScope timing(TimingPhase::nni_generation);
     while(index_<order_.size()) {
+        if(active_) {apply_nni(candidate_,move_);active_=false;}
         const auto id=order_[index_];const auto& node=source_.nodes[id];
         if(node.leaf()||!node.parent) {++index_;which_=0;continue;}
         move_={id,which_++};if(which_==2) {++index_;which_=0;}
-        candidate_=source_;apply_nni(candidate_,move_);
+        apply_nni(candidate_,move_);active_=true;
         if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) continue;
         timing_count(TimingCounter::nni_candidates);return true;
     }
+    if(active_) {apply_nni(candidate_,move_);active_=false;}
     return false;
 }
 }

@@ -1,0 +1,13 @@
+{
+  "python": "/opt/benchmark/python/bin/python3",
+  "python_version": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "dev_packages": {
+    "numpy": "2.5.4",
+    "msprime": "1.4.4",
+    "dendropy": "5.0.8",
+    "jsonschema": "4.26.0"
+  },
+  "Python_search_in_normal_CMake": "none; AIOI_ENABLE_REFERENCE_TESTS=OFF",
+  "native_backend_source": "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+}

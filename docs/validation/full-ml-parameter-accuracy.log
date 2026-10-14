@@ -1,0 +1,1 @@
+{'baseline': {'inputs': 104, 'families': 16, 'MAE': {'duplication': 0.04553897020281204, 'transfer': 0.0178579491765268, 'loss': 0.09020633297151463}}, 'fast': {'inputs': 104, 'families': 16, 'MAE': {'duplication': 0.04553897020281204, 'transfer': 0.0178579491765268, 'loss': 0.09020633297151463}}}

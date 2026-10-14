@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/full_ml_study.py", line 178, in <module>
+    args=parser.parse_args();globals()[args.stage](args.directory.resolve())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/full_ml_study.py", line 161, in analyze
+    q.update(score_difference=agreement(a,b),actual_count_equal=p['baseline']['total_counted']==p['fast']['total_counted'])
+                              ^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/final_aggregation_agreement.py", line 23, in agreement
+    assert state(a)==state(b),'Fitted/search/diagnostic state differs'
+           ^^^^^^^^^^^^^^^^^^
+AssertionError: Fitted/search/diagnostic state differs
