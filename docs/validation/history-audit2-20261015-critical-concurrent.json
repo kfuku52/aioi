@@ -1,0 +1,34 @@
+{
+  "critical_cases": [
+    {
+      "model": "DL",
+      "binary": "before",
+      "exit": 4,
+      "stderr": "aioi: Independent replay finite-process witness failed"
+    },
+    {
+      "model": "DL",
+      "binary": "after",
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "model": "DTL",
+      "binary": "before",
+      "exit": 4,
+      "stderr": "aioi: Independent replay finite-process witness failed"
+    },
+    {
+      "model": "DTL",
+      "binary": "after",
+      "exit": 0,
+      "stderr": ""
+    }
+  ],
+  "two_writer_trials": 20,
+  "writer_exit_counts": {
+    "5": 20,
+    "0": 20
+  },
+  "marker_inventories_verified": 20
+}

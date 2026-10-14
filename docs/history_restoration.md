@@ -24,8 +24,9 @@ cycle contracts. Synchronous max relaxation therefore needs at most n−1 edges
 of a simple optimal hidden path. Hidden donor-surviving transfers and hidden
 duplications are individual contracting self loops; they cannot improve the
 representative. This does not truncate the summed likelihood or maximize an
-inverse matrix. Native likelihood, fitting and search implementation are
-unchanged; default traceback remains off.
+inverse matrix. Fitting/search models are unchanged; boundary-case numerical
+corrections are recorded in the subsequent audits below. Default traceback
+remains off.
 
 ## Commands
 
@@ -122,7 +123,7 @@ algorithmic independence, rather than a precision claim, is the replay basis.
 The 48 CLI cases use one four-copy family. They do not establish biological
 calibration, posterior quality or worst-case resource/performance behavior.
 Dated histories, posterior inference and checkpoint/resume remain outside
-A2–A4. Native near-critical/uncertified cases fail explicitly. Dense transfer
+A2–A4. Uncertified/nonfinite native cases fail explicitly. Dense transfer
 systems and very large X1 histories have no new runtime/readability guarantee.
 All 560 fresh five-method inference runs and their independent inventories/RF
 audits pass. Separate restoration succeeds for all 336 aioi saved states;
@@ -149,3 +150,15 @@ cleanup error reports a committed bundle and its staging path rather than
 rolling back after old backups were deleted. Likelihood/search equations remain
 unchanged. The final 560-run regression and all native scientific records agree
 exactly with the prior A2–A4 execution; historical evidence above remains intact.
+
+## Additional numerical and fault audit (2026-10-15)
+
+[Audit II](history_audit2_20261015.md) records independent near-critical replay,
+stable pure-observation conditioning, rejection of unresolved tiny nontrivial
+normalizers, and real Darwin rename/unlink faults plus concurrent writers.
+The incorrect positive log probability at detection1e-14 is intentionally
+corrected; global likelihood invariance is not claimed. Normal48 CLI cases and
+all336 native scientific records in the refreshed560-run cohort remain exact.
+Final Release30/30, affected sanitizer5/5, exact1500, and added300 heterogeneous
+history conditions pass. Viewer fixes cover X1 event colors, displayed coordinates
+and deep XML; affected492 tests and reproducible distribution checks pass.

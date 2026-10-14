@@ -1,5 +1,42 @@
 # Implementation status
 
+## Numerical, transaction and rendering audit II (2026-10-15)
+
+Finite near-critical DL/DTL histories now pass an independently constructed and
+checked mean-process witness. Weighted replay residuals are converted to absolute
+bounds; fixed-state serialization validates trees before indexed traversal.
+Pure-observation tiny conditioning avoids cancellation (single-lineage detection
+1e-14: incorrect log probability+0.000799597430194865 corrected to0). Nontrivial
+Z<1e-10 is refused with numerical exit4 when estimated relative precision cannot
+be verified. This guard is limited to that domain, not a global accuracy proof.
+Normal 48 CLI cases and the frozen benchmark scientific outputs remain exact.
+
+Final Release **30/30**, affected ASan/UBSan **5/5**, independent exact Fraction
+**1500/1500**, **48** CLI/Decimal80/restoration cases pass. Added **300** uneven-tree,
+heterogeneous/zero-detection and rate/X1 conditions have maximum replay difference
+9.23706e-14. Darwin test-only faults verify install rollback, backup preservation
+after rollback failure, and a committed bundle after cleanup failure. Twenty
+two-writer trials verify20 success/20 resource refusals and20 complete inventories.
+Final source/binary hashes and original21 bundle hashes match; native restoration
+also succeeds with an empty environment and PATH=/nonexistent.
+
+nwkit branch-only X1 highlighting preserves biological event/legend meanings;
+selected upper context and collapsed descendants retain correct displayed-event
+coordinates. Iterative serialization round-trips deep recPhyloXML and opaque
+metadata without changing global recursion settings. Affected **492** checks,
+Ruff, mypy **273 sources**, maintainability and distribution reproducibility pass.
+
+Five methods: **560/560 fresh success, 0 reused**, independently audited. All560
+tree bytes/accuracy metrics and all336 native scientific records/fixed states
+match the first audit. Restored336 native histories, retained224 explicit missing
+GeneRax histories and their inferred trees; final viewer verifies112 manifests/
+560 source documents. Existing host load was preserved; no speed claim.
+
+See [audit II fixes, evidence and limits](history_audit2_20261015.md). General tiny
+nontrivial normalization, arbitrary OS/power-failure recovery, full optional/live
+backend coverage, dated/posterior/checkpoint features remain outside the verified
+scope. Previous evidence below is historical and preserved. No push/publication.
+
 ## History and generic drawing audit (2026-10-15)
 
 Confirmed run/state score/unit contradictions and dangling-output-symlink

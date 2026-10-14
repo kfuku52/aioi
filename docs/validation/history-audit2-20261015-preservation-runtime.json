@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "source_hashes_verified": 59,
+  "binary_sha256": "1697581208d286c883d142e2d0c512ce03214898bb0c3445c1a799072a74caaf",
+  "original_bundle_hashes_verified": 21,
+  "runtime_environment": {
+    "PATH": "/nonexistent"
+  },
+  "runtime_exit_code": 0,
+  "runtime_stderr": ""
+}
