@@ -132,6 +132,14 @@ if(BUILD_TESTING)
     target_link_libraries(aioi_json_tests PRIVATE aioi_core)
     add_test(NAME json_transport_correctness COMMAND aioi_json_tests)
     add_test(NAME history_restoration_contract COMMAND "${CMAKE_COMMAND}" -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi> -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/history_restoration_contract.cmake")
+    if(APPLE)
+        add_library(aioi_history_fs_faults SHARED tests/integration/history_fs_faults.cpp)
+        target_compile_features(aioi_history_fs_faults PRIVATE cxx_std_20)
+        add_test(NAME history_transaction_faults COMMAND ${CMAKE_COMMAND}
+            -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>
+            -DFAULT_LIBRARY=$<TARGET_FILE:aioi_history_fs_faults>
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/history_transaction_faults.cmake)
+    endif()
     add_executable(aioi_history_tests tests/unit/history_tests.cpp)
     target_link_libraries(aioi_history_tests PRIVATE aioi_core)
     add_test(NAME history_correctness COMMAND aioi_history_tests)

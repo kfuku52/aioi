@@ -18,6 +18,8 @@ std::string saved_tree_newick(const Tree& tree) {
 }
 }
 Json fixed_history_state(const Tree& s,const Tree& g,const QualityResult& q,const std::map<std::string,std::string>& mapping,DtlParameters p,const std::string& origin,bool cond,double eta,const std::string& model,double score,const std::string& units){
+ detail::derivation_postorder(s);detail::derivation_postorder(g);
+
  Json::Object rho,m;for(auto [name,item]:q.species)rho.emplace(name,item.detection);for(auto [name,species]:mapping)m.emplace(name,species);
  return Json(Json::Object{{"kind",std::string("fixed_reconciliation_state")},{"schema_version",std::string("0.1.0")},{"species_tree",saved_tree_newick(s)},{"gene_tree",saved_tree_newick(g)},{"mapping",m},{"detection",rho},{"duplication",p.duplication},{"transfer",p.transfer},{"loss",p.loss},{"origin",origin},{"ascertainment",cond},{"eta",eta},{"model",model},{"log_reconciliation",score},{"species_units",units}});
 }

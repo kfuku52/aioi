@@ -1,4 +1,6 @@
 #include "aioi/history.hpp"
+#include "aioi/history_io.hpp"
+#include <random>
 #include "aioi/reconciliation.hpp"
 #include "aioi/error.hpp"
 #include <cmath>
@@ -31,6 +33,20 @@ std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
  }
  }
  }
+ // Independent boundary checks: nearly critical but finite DL, heterogeneous
+ // detection, zero-detection branches, uneven trees, and X channel endpoints.
+ std::mt19937_64 rng(2026101502);unsigned diverse=0;double boundary_error=0;
+ for(auto text:{"(A,B);","((A,B),(C,D));","(((A,B),C),D);"})for(unsigned trial=0;trial<100;++trial){
+  auto species=aioi::parse_newick(text,true);auto names=species.leaf_labels();aioi::QualityResult quality;for(auto name:names)quality.species[name].detection=trial%5==0?1.0:(.1+static_cast<double>(rng()%800)/1000);
+  if(trial%7==0)quality.species[names[0]].detection=0;
+  std::map<std::string,std::string> map{{"x",names.back()},{"y",names[1]},{"z",names.back()}};auto gene=aioi::parse_newick("((x,y),z);",false);
+  double d=trial%3==0?.999:static_cast<double>(rng()%200)/1000;double t=trial%2==0?0:.01+static_cast<double>(rng()%100)/1000;double l=(t>0?1.5:.25)+static_cast<double>(rng()%600)/1000;double x=trial%4==0?0:trial%4==1?1:static_cast<double>(rng()%1000)/1000;
+  aioi::DtlParameters rates{d,t,l};aioi::UndatedDtl backend(species,quality,map,rates);auto before=backend.evaluate(gene,x);auto history=aioi::traceback_history(species,quality,map,rates,"uniform",true,gene,x);auto replay=aioi::replay_history(species,quality,map,rates,"uniform",true,gene,x,history);double error=std::abs(replay.log_weight-history.log_weight);boundary_error=std::max(boundary_error,error);require(error<1e-10,"heterogeneous boundary replay mismatch");require(before.log_likelihood==backend.evaluate(gene,x).log_likelihood,"boundary summed score changed");++diverse;
+ }
+ {auto species=aioi::parse_newick("(A,B);",true),gene=aioi::parse_newick("(a,b);",false);aioi::QualityResult quality;quality.species["A"].detection=1;quality.species["B"].detection=1;std::map<std::string,std::string> map{{"a","A"},{"b","B"}};for(auto rates:{aioi::DtlParameters{.99999,0,0},aioi::DtlParameters{0,.99999,0}}){auto history=aioi::traceback_history(species,quality,map,rates,"uniform",true,gene);auto replay=aioi::replay_history(species,quality,map,rates,"uniform",true,gene,0,history);require(std::abs(replay.log_weight-history.log_weight)<1e-12,"near-critical replay failed");}
+  aioi::DtlParameters rates{.99999,0,0};
+  auto bad_tree=species;bad_tree.root=aioi::absent_node;try{aioi::fixed_history_state(bad_tree,gene,quality,map,rates,"uniform",true,0,"DL",-1,"topology");throw std::runtime_error("serialized invalid state tree");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::input,"wrong invalid tree exit");}}
+ std::cout<<"Diverse boundary cases="<<diverse<<" max replay error="<<boundary_error<<'\n';
  // Emit one native wire fixture for independent exact development reference.
  auto s=aioi::parse_newick("(A,B);",true),g=aioi::parse_newick("((g0,g1),g2);",false);aioi::QualityResult q;q.species["A"].detection=.3;q.species["B"].detection=.7;std::map<std::string,std::string> m{{"g0","A"},{"g1","B"},{"g2","A"}};aioi::DtlParameters p{.1,.2,.3};auto r=aioi::traceback_history(s,q,m,p,"uniform",true,g,.67);
  auto bad=r;bad.events.pop_back();try{aioi::replay_history(s,q,m,p,"uniform",true,g,.67,bad);throw std::runtime_error("accepted missing event");}catch(const aioi::Error&){}
