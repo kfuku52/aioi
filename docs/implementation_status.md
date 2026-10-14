@@ -1,5 +1,89 @@
 # Implementation status
 
+## Fixed-topology diagnosis, bounded LRU and explicit analytic ML (2026-10-14)
+
+M3/M4/M6 increment on055c7a7. RQ-12/17/18/20 and native C++20/CMake contracts
+retained. Development-only truth-vs-estimate conditional ML on18 inputs/36 trees
+preserves unrooted topology, fits JC branches from3 starts, and all roots with
+eta0/.2/.5/1 and coupled native rate multistarts. All36 reach configured
+stationarity; estimated-tree refit gain<=3.3903e-8. Six discordant MSC inputs
+prefer the estimated tree under joint likelihood. MSC03/100 truth−estimate
+is−26.1540 joint,+11.5011 sequence,−37.6552 reconciliation. This supports finite
+sequence/model-objective effects, not a demonstrated omission of the true tree;
+no global optimum or sole cause is certified. Former2026122301 heldout data are
+now development data; truth never enters product inference.
+
+`evaluate_gradient` differentiates observed extinction implicitly and each
+hidden solve byM dx=db−dM x, including raw B/X1 nonoverlap weights, eta endpoints,
+label scaling, origin and ascertainment. `--rate-optimizer analytic` explicitly
+uses projected analytic BFGS plus the original starts/Brent boundaries and
+verified incumbent. It changes optimizer trajectories, not the ML model. Legacy
+stays default: development equal200-trial16/64-species fits can have lower joint
+with analytic, and1000/1000 conditional fits both timeout60s. Gradient score's
+bilinear-operation field is uninstrumented0; real linear solves are recorded.
+
+Default>=32species/>=64genes inside/raw cache uses bounded LRU rather than full
+clear at4096entries/64MiB, including128byte metadata accounting per entry. Root
+direction128MiB/8192entry bounds and exact eta/rate keys remain. In-place branch
+verification/rollback removes full tree copies; sequence buffers reuse exact
+validated tip dependencies. No tested candidate, radius, root, shortlist,
+warmup, tolerance, likelihood correction or verifier is removed.
+
+Release/reference **37/37**, reference-off normal native **24/24**, ASan/UBSan
+native **24/24** pass. **296** independent dense finite-difference gradient
+checks(max scaled error1.73873e-5), **12** analytic optimizer budget/boundary/
+penalty/incumbent/dense checks, **240** actual LRU/root/eta operations with
+dense scores and cache ceilings. Initial one-sided FD h1e-5 truncation failure
+is retained;h1e-6 passes at the original assertion threshold. Dev SciPy/path
+setup failures are retained; SciPy1.18.1 and absolute dev PYTHONPATH repair
+reference tests. Normal configure searches no Python/Rust/nwkit.
+Empty-environment/PATH=/nonexistent native DTLX fixed evaluation also passes
+independent final verification/schema after supplying the required rates JSON.
+
+After **215** source/binary/library freeze, fresh seed2026122401 yields20unused
+families/112inputs. Each of baseline/default-new/explicit-analytic completes
+**112/112** under60s/500000 ceilings; all failure/partial/timeout/missing statuses0.
+Default paired112 actual counts/model/search/tree/trace/final scores are exact,
+as are3 large equal-work pairs(max final/diagnostic difference0). Family RF
+**.0388038901** and etaMAE **.1787672105** are unchanged; known native D/T/L MAE
+**.04984082/.03143873/.07084302**, unchanged(16families/104inputs, MSC excluded).
+Default family wall **.802856→.796365s**, geometric ratio **1.000322** CI
+**[.988173,1.017209]**: no small-scale speed gain. RSS **7.780859→7.969824MiB**.
+Analytic RF is same112/112, final joint delta about±1.3e-8, etaMAE.17876754,
+wall.723729s; geometric ratio.868255 CI[.842753,.894206]. Actual counts agree0/112,
+mean trials87791.857→90465.813; equal physical work is not claimed. This fresh
+readout does not tune defaults or choose models.
+
+**1000species/1000leaves modulo7 all-parameter ML60s remains unmet:** baseline,
+default new and analytic each **0/3 converged,3/3 timeout**, no verified tree/
+accuracy/count invented. Timeout RSS201.541667/215.651042/215.375MiB reflects
+unmatched progress. Same60000 allowance has actual59996/59995/59996 each,
+**3/3 partial and0/3 ML completion**; mean **9.323045→8.062512s**, RSS
+**344.625→359.869792MiB**. Counts/fit/search/tree/trace/final score exact but
+root/topology/rounds0 and eta0/initial DTL rates: initial branches only. Separate
+fixed-rate eta.3 branch-off1997-root/1999-trial panel is3/3 partial each, exact
+final score/tree/trace/state;14.235844→14.105856s,346.968750→346.802083MiB.
+Three large seeds are one topology/mapping's alignment replicates.
+
+Standing five-method comparison uses actual `build-ml-gradient/aioi`, explicit
+new suite,20families/112inputs×3: **1680/1680success**, reuse0. Family RF GeneRax
+DL/DTL and aioi DL/DTL/DTLX **.0810/.0461/.0753/.0488/.0388**. DTLX is lower in
+this cohort, but baseline returns the same.0388; not an implementation accuracy
+improvement. All statuses/denominators/shared ceilings and historical prior
+table retained. Independent audit verifies351 native inventories/RSS/commands,
+342 emitted schemas/counts,336DendroPy RF,9 missing timeout accuracies,36 fixed
+topologies,original21manifest/22ZIP,215snapshot and2829past files. Five-method
+audit independently verifies1680inventories/RSS/commands,3360RF,1008native
+schema/count/trace and5family aggregates.
+
+See [diagnosis and scaling](ml_gradient_scaling.md),
+[five methods](five_method_comparison.md),
+[independent audit](validation/ml-gradient-independent-verification.json),
+[five-method audit](validation/ml-gradient-five-verification.json).
+Source/work is isolated in the attached worktree; main's concurrent dated work
+and originals/historical measurements are preserved. No remote publication.
+
+
 ## Tree elimination, streamed SPR and full ML scaling (2026-10-14)
 
 M3/M4/M6 increment on3939dc0; RQ-12/17/18/20 contracts retained. Exact hierarchical

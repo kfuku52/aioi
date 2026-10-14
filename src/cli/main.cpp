@@ -28,6 +28,7 @@ Usage:
   aioi evaluate [input options above] [--parameter-mode ml|fixed]
                 --dtl-parameters rates.json --x-rate fixed:0.1
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
+             [--rate-optimizer legacy|analytic]
              [--max-evaluations 10000] [--max-rounds 10]
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
@@ -41,6 +42,7 @@ Usage:
 Numerical baseline: DNA JC/HKY/GTR, +Gk conditional means and +I;
 CPU BEAGLE double, undated DL/DTL/DTLX with sampling and ascertainment.
 Default ml estimates DNA/ASRV and shared DTL parameters; fixed preserves supplied values.
+The experimental analytic rate optimizer uses the same ML objective; legacy is default.
 DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
 weights hold fitted parameters fixed and do not integrate their uncertainty.
@@ -80,7 +82,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
-        const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
+        const std::set<std::string> analysis_options{"--parameter-mode","--rate-optimizer","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -105,6 +107,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         else if (name == "--stem-length") options.stem_length = aioi::parse_number(value,name);
         else if(analysis) {
             if(name=="--parameter-mode") analysis->parameter_mode=value;
+            else if(name=="--rate-optimizer") analysis->rate_optimizer=value;
             else if(name=="--dtl-parameters") analysis->dtl_parameters=value;
             else if(name=="--root-search") analysis->root_search=value;
             else if(name=="--topology-moves") analysis->search.topology_moves=value;

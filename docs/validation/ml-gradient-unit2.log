@@ -1,0 +1,2 @@
+ns=32 rho=1 condition=0 eta=0 axis=3 actual=812.283 expected=812.248 error=4.34549e-05
+implicit reconciliation gradient fails independent finite differences

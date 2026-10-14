@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/input.hpp"
 #include <cstdint>
+#include <array>
 #include <memory>
 
 namespace aioi {
@@ -19,12 +20,18 @@ struct ReconciliationCacheStatistics {
     std::size_t subtree_hits=0,raw_join_hits=0,joins=0,clears=0,entries=0,bytes=0;
     std::size_t topology_builds=0,topology_reuses=0,metadata_entries=0;
     std::size_t directional_hits=0,directional_stores=0,directional_evictions=0,directional_peak_bytes=0;
+    std::size_t lru_evictions=0;
 };
 struct ReconciliationScore {
     double log_unconditional = 0;
     double log_ascertainment_correction = 0;
     double log_likelihood = 0;
     std::size_t bilinear_operations = 0;
+};
+struct ReconciliationGradient {
+    ReconciliationScore score;
+    // Derivatives in raw duplication/transfer/loss propensity and eta units.
+    std::array<double,4> gradient{};
 };
 class UndatedDtl {
 public:
@@ -41,6 +48,9 @@ public:
     Inside join(const Inside&, const Inside&) const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const;
+    // Forward derivatives of the same summed likelihood, including implicit
+    // extinction/hidden-system derivatives and ascertainment. No finite differences.
+    ReconciliationGradient evaluate_gradient(const Tree&,double eta=0,bool differentiate_eta=true) const;
     const std::vector<double>& extinction() const;
     const std::vector<double>& biological_extinction() const;
     double ascertainment_probability() const;

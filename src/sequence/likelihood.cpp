@@ -491,18 +491,17 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;const auto order=postorder(tree);
     const int tips=static_cast<int>(patterns.taxa.size());
     if(impl_->matrix_lengths.size()!=tree.nodes.size()) impl_->matrix_lengths.assign(tree.nodes.size(),std::numeric_limits<double>::quiet_NaN());
-    std::vector<int> buffer(tree.nodes.size(),-1);std::map<std::string,int> tip_index;
-    for(int i=0;i<tips;++i) tip_index[patterns.taxa[static_cast<std::size_t>(i)]]=i;
+    std::vector<int> buffer(tree.nodes.size(),-1);
     std::vector<BeagleOperation> operations;std::vector<int> scale_indices;
     impl_->keys(tree,order);
     if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),0);
-    int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?tip_index.at(tree.nodes[id].label):tips+internal++;
+    int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?static_cast<int>(impl_->dependencies[id][1]):tips+internal++;
     if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
     impl_->buffer_layout=buffer;
 
     for(auto id:order) {
         const auto& node=tree.nodes[id];
-        if(node.leaf()) buffer[id]=tip_index.at(node.label);
+        if(node.leaf()) buffer[id]=static_cast<int>(impl_->dependencies[id][1]);
         else {
             if(node.children.size()!=2) unsupported("Baseline sequence backend requires binary gene tree");
             const int scale=buffer[id]-tips;scale_indices.push_back(scale);

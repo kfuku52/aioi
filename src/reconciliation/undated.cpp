@@ -10,6 +10,7 @@
 #include <cmath>
 #include <functional>
 #include <deque>
+#include <list>
 #include <tuple>
 #include <limits>
 #include <numeric>
@@ -116,6 +117,19 @@ struct UndatedDtl::Impl {
     struct CompactEntry {ShapePtr shape;Value value;};
     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,CompactEntry> compact_cache;
     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,Value> compact_raw;
+    using CacheKey=std::tuple<bool,std::uint64_t,std::uint64_t>;
+    struct CacheAge {std::size_t bytes;std::list<CacheKey>::iterator position;};
+    mutable std::list<CacheKey> cache_lru;
+    mutable std::map<CacheKey,CacheAge> cache_ages;
+    mutable bool use_lru=false;
+    void touch_cache(bool raw,const std::pair<std::uint64_t,std::uint64_t>& key) const {
+        if(!use_lru) return;const auto found=cache_ages.find({raw,key.first,key.second});
+        if(found!=cache_ages.end()) cache_lru.splice(cache_lru.end(),cache_lru,found->second.position);
+    }
+    void remember_cache(bool raw,const std::pair<std::uint64_t,std::uint64_t>& key,std::size_t bytes) const {
+        if(!use_lru) return;const CacheKey k{raw,key.first,key.second};cache_lru.push_back(k);
+        cache_ages.emplace(k,CacheAge{bytes,std::prev(cache_lru.end())});
+    }
     // Weak interning does not retain dead candidate trees. Parent shapes own
     // child shapes, so a live cached clade cannot lose its structural identity.
     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,std::weak_ptr<const Shape>> shapes;
@@ -165,6 +179,16 @@ struct UndatedDtl::Impl {
     }
     void reserve_cache(std::size_t bytes) const {
         constexpr std::size_t byte_limit=64*1024*1024,entry_limit=4096;
+        if(use_lru) {
+            while(!cache_lru.empty()&&(compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit)) {
+                const auto key=cache_lru.front();const auto age=cache_ages.find(key);
+                const auto pair=std::make_pair(std::get<1>(key),std::get<2>(key));
+                if(std::get<0>(key)) compact_raw.erase(pair);else compact_cache.erase(pair);
+                cache_stats.bytes-=age->second.bytes;cache_ages.erase(age);cache_lru.pop_front();
+                ++cache_stats.lru_evictions;
+            }
+            return;
+        }
         if(cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit) {
             cache.clear();raw_cache.clear();compact_cache.clear();compact_raw.clear();cache_stats.bytes=0;++cache_stats.clears;timing_count(TimingCounter::dtl_cache_clears);
         }
@@ -628,6 +652,11 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
+    if(!impl_->use_lru&&impl_->n>=63&&tree.nodes.size()>=127) {
+        // The first large-tree call has no retained entries. If this backend
+        // previously evaluated a small tree, discard its untracked cache once.
+        impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
+    }
     impl_->prepare_inside(tree);TimingScope recur(TimingPhase::dtl_inside_recur);
     if(impl_->root_reuse) {
         std::vector<std::vector<NodeId>> graph;std::vector<std::size_t> tips;
@@ -642,12 +671,12 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     const auto eta_text_bytes=std::to_string(bits).size()+1;
     auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
         const auto key=std::make_pair(u->token,v->token);
-        if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
+        if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
         auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join(u->inside,v->inside),impl_->next_token++});
         if(eta>0) {
-            const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key);impl_->reserve_cache(bytes);
-            if(bytes<=64*1024*1024) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;}
+            const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes);
+            if(bytes<=64*1024*1024) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
         }
         return value;
     };
@@ -665,12 +694,14 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         const auto direction_key=Impl::DirectionKey{node.leaf()?std::uint64_t{0}:bits,id,excluded};
         const bool directional=impl_->root_reuse&&id!=tree.root;
         const auto direction=directional?impl_->directions.find(direction_key):impl_->directions.end();
+        const bool direction_missing=direction==impl_->directions.end();
         const auto found=impl_->compact_cache.find(key);
         // Prefer the existing canonical cache to preserve its numerical
         // provenance. Retained directions survive its whole-cache eviction.
         if(found!=impl_->compact_cache.end()) {
+            impl_->touch_cache(false,key);
             f[id]=found->second.value;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);
-            if(directional&&direction==impl_->directions.end()) impl_->store_direction(direction_key,shape,f[id]);
+            if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id]);
             return;
         }
         if(direction!=impl_->directions.end()&&direction->second.shape==shape) {
@@ -700,10 +731,10 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         }
         // Charge the legacy canonical key's byte length to keep numerical
         // eviction cadence and cached operand provenance exactly comparable.
-        const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:eta_text_bytes);
+        const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:eta_text_bytes)+(impl_->use_lru?128:0);
         impl_->reserve_cache(bytes);
-        if(bytes<=64*1024*1024) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;}
-        if(directional&&direction==impl_->directions.end()) impl_->store_direction(direction_key,shape,f[id]);
+        if(bytes<=64*1024*1024) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes);}
+        if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id]);
     };
     if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
     score.log_unconditional=log_probability(f[tree.root]->inside);
@@ -760,5 +791,131 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
     score.log_ascertainment_correction=impl_->ascertainment?-std::log(impl_->z):0;
     score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;
     return score;
+}
+ReconciliationGradient UndatedDtl::evaluate_gradient(const Tree& tree,double eta,bool differentiate_eta) const {
+    const auto& p=*impl_;const unsigned dimensions=differentiate_eta?4:3;
+    if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
+    if(tree.unrooted) unsupported("Reconciliation gradient requires a rooted binary tree");
+    using Derivatives=std::array<std::vector<double>,4>;
+    struct Dual {Inside value;Derivatives derivative;};
+    // Signed derivatives use disjoint sibling sums. Subtracting almost all
+    // signed mass is particularly ill conditioned; recipient membership stays
+    // identical to the likelihood's uniform-incomparable transfer equation.
+    auto means=[&](const std::vector<double>& x) {
+        std::vector<double> result(p.n,0);std::vector<long double> sub(x.begin(),x.end()),other(p.n,0);
+        for(const auto& fork:p.context->forks) {sub[fork.id]+=sub[fork.left];sub[fork.id]+=sub[fork.right];}
+        for(auto it=p.context->forks.rbegin();it!=p.context->forks.rend();++it) {
+            other[it->left]=other[it->id]+sub[it->right];other[it->right]=other[it->id]+sub[it->left];
+        }
+        for(std::size_t i=0;i<p.n;++i) if(p.context->recipient_count[i]) result[i]=static_cast<double>(other[i]/p.context->recipient_count[i]);
+        return result;
+    };
+    Derivatives dps,dpd,dpt,dpl,de,ddiag,dleft,dright,dtransfer;
+    for(unsigned k=0;k<dimensions;++k) for(auto* a:{&dps,&dpd,&dpt,&dpl,&de,&ddiag,&dleft,&dright,&dtransfer}) (*a)[k].assign(p.n,0);
+    for(unsigned k=0;k<3;++k) for(std::size_t i=0;i<p.n;++i) {
+        const bool active=k!=1||p.context->recipient_count[i];if(!active) continue;
+        dps[k][i]=-p.ps[i]*p.ps[i];dpd[k][i]=((k==0?1:0)-p.pd[i])*p.ps[i];
+        dpt[k][i]=((k==1?1:0)-p.pt[i])*p.ps[i];dpl[k][i]=((k==2?1:0)-p.pl[i])*p.ps[i];
+    }
+    const auto me=means(p.e);
+    for(unsigned k=0;k<3;++k) {
+        std::vector<double> source(p.n);
+        for(std::size_t i=0;i<p.n;++i) {
+            const auto& c=p.species.nodes[i].children;
+            const double spec=c.empty()?1-p.rho[i]:p.e[c[0]]*p.e[c[1]];
+            source[i]=dpl[k][i]+dpd[k][i]*p.e[i]*p.e[i]+dpt[k][i]*p.e[i]*me[i]+dps[k][i]*spec;
+        }
+        de[k]=p.solve(std::move(source));const auto mde=means(de[k]);
+        for(std::size_t i=0;i<p.n;++i) {
+            ddiag[k][i]=-2*(dpd[k][i]*p.e[i]+p.pd[i]*de[k][i])-dpt[k][i]*me[i]-p.pt[i]*mde[i];
+            dtransfer[k][i]=dpt[k][i]*p.e[i]+p.pt[i]*de[k][i];const auto& c=p.species.nodes[i].children;
+            if(!c.empty()) {dleft[k][i]=dps[k][i]*p.e[c[1]]+p.ps[i]*de[k][c[1]];dright[k][i]=dps[k][i]*p.e[c[0]]+p.ps[i]*de[k][c[0]];}
+        }
+    }
+    auto solve_dual=[&](Dual& d,std::vector<double> source,Derivatives rhs) {
+        d.value.values=p.solve(std::move(source));const auto mx=means(d.value.values);
+        for(unsigned k=0;k<dimensions;++k) {
+            for(std::size_t i=0;i<p.n;++i) {
+                rhs[k][i]+=-ddiag[k][i]*d.value.values[i]+dtransfer[k][i]*mx[i];const auto& c=p.species.nodes[i].children;
+                if(!c.empty()) rhs[k][i]+=dleft[k][i]*d.value.values[c[0]]+dright[k][i]*d.value.values[c[1]];
+            }
+            d.derivative[k]=p.solve(std::move(rhs[k]));
+        }
+    };
+    auto normalize_dual=[&](Dual& d) {
+        double m=0;for(double x:d.value.values) {if(x< -1e-11) throw Error(ExitCode::numerical,"negative gradient likelihood");m=std::max(m,x);}
+        // At a zero-probability boundary, first derivatives can be nonzero.
+        // Keep them in a finite scale so the parent can acquire positive mass.
+        if(m==0) for(const auto& dx:d.derivative) for(double x:dx) m=std::max(m,std::abs(x));
+        if(m==0) {d.value.log_scale=negative_infinity;return;}
+        for(double& x:d.value.values) x=std::max(0.,x)/m;
+        for(auto& dx:d.derivative) for(double& x:dx) x/=m;
+        // Scaling is a constant chosen at this evaluation point: derivatives
+        // represent d(unscaled probability)/constant, not d(normalized value).
+        d.value.log_scale+=std::log(m);
+    };
+    auto join_dual=[&](const Dual& u,const Dual& v) {
+        Dual d;d.value.counts.resize(u.value.counts.size());double labels=0;
+        for(std::size_t i=0;i<d.value.counts.size();++i) {d.value.counts[i]=u.value.counts[i]+v.value.counts[i];
+            labels+=std::lgamma(u.value.counts[i]+1.)+std::lgamma(v.value.counts[i]+1.)-std::lgamma(d.value.counts[i]+1.);}
+        d.value.log_scale=u.value.log_scale+v.value.log_scale+labels;
+        std::vector<double> source(p.n);Derivatives rhs;for(auto& a:rhs) a.resize(p.n);
+        const auto um=means(u.value.values),vm=means(v.value.values);
+        std::array<std::vector<double>,4> dum,dvm;for(unsigned k=0;k<dimensions;++k) {dum[k]=means(u.derivative[k]);dvm[k]=means(v.derivative[k]);}
+        for(std::size_t i=0;i<p.n;++i) {
+            const double a=u.value.values[i],b=v.value.values[i],dup=2*a*b,transfer=a*vm[i]+b*um[i];
+            const auto& c=p.species.nodes[i].children;double spec=0;
+            if(!c.empty()) spec=u.value.values[c[0]]*v.value.values[c[1]]+v.value.values[c[0]]*u.value.values[c[1]];
+            source[i]=p.pd[i]*dup+p.pt[i]*transfer+p.ps[i]*spec;
+            for(unsigned k=0;k<dimensions;++k) {
+                rhs[k][i]=dpd[k][i]*dup+dpt[k][i]*transfer+dps[k][i]*spec
+                    +2*p.pd[i]*(u.derivative[k][i]*b+a*v.derivative[k][i])
+                    +p.pt[i]*(u.derivative[k][i]*vm[i]+a*dvm[k][i]+v.derivative[k][i]*um[i]+b*dum[k][i]);
+                if(!c.empty()) rhs[k][i]+=p.ps[i]*(u.derivative[k][c[0]]*v.value.values[c[1]]+u.value.values[c[0]]*v.derivative[k][c[1]]+v.derivative[k][c[0]]*u.value.values[c[1]]+v.value.values[c[0]]*u.derivative[k][c[1]]);
+            }
+        }
+        solve_dual(d,std::move(source),std::move(rhs));normalize_dual(d);return d;
+    };
+    std::vector<Dual> f(tree.nodes.size());ReconciliationGradient result;
+    for(auto id:postorder(tree)) {
+        const auto& node=tree.nodes[id];
+        if(node.leaf()) {
+            auto& d=f[id];d.value.counts.assign(p.leaf_index.size(),0);const auto& species=p.mapping.at(node.label);d.value.counts[p.leaf_index.at(species)]=1;
+            std::vector<double> source(p.n,0);Derivatives rhs;for(auto& a:rhs) a.assign(p.n,0);
+            for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf()&&p.species.nodes[i].label==species) {source[i]=p.ps[i]*p.rho[i];for(unsigned k=0;k<3;++k) rhs[k][i]=dps[k][i]*p.rho[i];}
+            solve_dual(d,std::move(source),std::move(rhs));normalize_dual(d);continue;
+        }
+        if(node.children.size()!=2) unsupported("Reconciliation gradient requires binary gene tree");
+        const auto l=node.children[0],r=node.children[1];const bool internal=!tree.nodes[l].leaf()||!tree.nodes[r].leaf();
+        struct Term {double weight,eta_derivative;Dual value;};
+        std::vector<Term> terms;terms.push_back({internal?1-eta:1,internal?-1.:0.,join_dual(f[l],f[r])});
+        // Include zero-weight terms at eta=0/1: dropping them loses the
+        // one-sided derivative. Inner B remains channel-free, as in X1.
+        if(eta>0||differentiate_eta) for(unsigned side=0;side<2;++side) {const auto child=node.children[side],c=node.children[1-side];if(tree.nodes[child].leaf()) continue;
+            const auto a=tree.nodes[child].children[0],b=tree.nodes[child].children[1];
+            const double wa=1./(2*(1+static_cast<unsigned>(!tree.nodes[b].leaf()))),wb=1./(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf())));
+            terms.push_back({eta*wa,wa,join_dual(join_dual(f[a],f[c]),f[b])});
+            terms.push_back({eta*wb,wb,join_dual(join_dual(f[b],f[c]),f[a])});
+        }
+        auto& d=f[id];d.value.counts=terms.front().value.value.counts;d.value.values.assign(p.n,0);for(auto& a:d.derivative) a.assign(p.n,0);
+        d.value.log_scale=negative_infinity;
+        for(const auto& t:terms) d.value.log_scale=std::max(d.value.log_scale,t.value.value.log_scale);
+        if(d.value.log_scale==negative_infinity) continue;
+        for(const auto& t:terms) {const auto factor=std::exp(t.value.value.log_scale-d.value.log_scale);
+            for(std::size_t i=0;i<p.n;++i) {d.value.values[i]+=factor*t.weight*t.value.value.values[i];
+                for(unsigned k=0;k<dimensions;++k) d.derivative[k][i]+=factor*(t.weight*t.value.derivative[k][i]+(k==3?t.eta_derivative*t.value.value.values[i]:0));}
+        }
+        normalize_dual(d);
+    }
+    const auto& root=f[tree.root];double probability=0;for(std::size_t i=0;i<p.n;++i) probability+=p.q[i]*root.value.values[i];
+    result.score.log_unconditional=probability>0?std::log(probability)+root.value.log_scale:negative_infinity;
+    result.score.log_ascertainment_correction=p.ascertainment?-std::log(p.z):0;
+    result.score.log_likelihood=result.score.log_unconditional+result.score.log_ascertainment_correction;
+    for(unsigned k=0;k<dimensions;++k) {
+        double derivative=0;for(std::size_t i=0;i<p.n;++i) derivative+=p.q[i]*root.derivative[k][i];
+        result.gradient[k]=probability>0?derivative/probability:std::numeric_limits<double>::quiet_NaN();
+        if(p.ascertainment&&k<3) {double dz=0;for(std::size_t i=0;i<p.n;++i) dz-=p.q[i]*de[k][i];result.gradient[k]-=dz/p.z;}
+    }
+    return result;
 }
 }

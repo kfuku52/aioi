@@ -17,5 +17,6 @@ VectorMaximum maximize_simplex(std::vector<double> initial,double value,double l
 // Only finite, evaluated points can replace the incumbent.
 VectorMaximum maximize_quasi_newton(std::vector<double> initial,double value,
     const std::vector<double>& lower,const std::vector<double>& upper,
-    const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations=60);
+    const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations=60,
+    const std::function<bool(const std::vector<double>&,double&,std::vector<double>&)>& analytic_gradient={});
 }

@@ -1,0 +1,1460 @@
+{
+  "paired": {
+    "analytic": {
+      "total": 112,
+      "statuses": {
+        "success": 112
+      },
+      "returned": 112,
+      "converged": 112,
+      "family_weighted": {
+        "seconds": {
+          "mean": 0.7237290607168688,
+          "families": 20
+        },
+        "rss_MiB": {
+          "mean": 7.91474609375,
+          "families": 20
+        },
+        "RF": {
+          "mean": 0.03880389014580191,
+          "families": 20
+        },
+        "eta_MAE": {
+          "mean": 0.17876753902489587,
+          "families": 16
+        }
+      }
+    },
+    "baseline": {
+      "total": 112,
+      "statuses": {
+        "success": 112
+      },
+      "returned": 112,
+      "converged": 112,
+      "family_weighted": {
+        "seconds": {
+          "mean": 0.8028560190301505,
+          "families": 20
+        },
+        "rss_MiB": {
+          "mean": 7.780859375,
+          "families": 20
+        },
+        "RF": {
+          "mean": 0.03880389014580191,
+          "families": 20
+        },
+        "eta_MAE": {
+          "mean": 0.17876721051973746,
+          "families": 16
+        }
+      }
+    },
+    "fast": {
+      "total": 112,
+      "statuses": {
+        "success": 112
+      },
+      "returned": 112,
+      "converged": 112,
+      "family_weighted": {
+        "seconds": {
+          "mean": 0.7963645554773393,
+          "families": 20
+        },
+        "rss_MiB": {
+          "mean": 7.96982421875,
+          "families": 20
+        },
+        "RF": {
+          "mean": 0.03880389014580191,
+          "families": 20
+        },
+        "eta_MAE": {
+          "mean": 0.17876721051973746,
+          "families": 16
+        }
+      }
+    }
+  },
+  "large": {
+    "equal-work": {
+      "baseline": {
+        "total": 3,
+        "statuses": {
+          "partial": 3
+        },
+        "returned": 3,
+        "converged": 0,
+        "family_weighted": {
+          "seconds": {
+            "mean": 9.323045430666147,
+            "families": 3
+          },
+          "rss_MiB": {
+            "mean": 344.625,
+            "families": 3
+          }
+        }
+      },
+      "fast": {
+        "total": 3,
+        "statuses": {
+          "partial": 3
+        },
+        "returned": 3,
+        "converged": 0,
+        "family_weighted": {
+          "seconds": {
+            "mean": 8.062512124655768,
+            "families": 3
+          },
+          "rss_MiB": {
+            "mean": 359.8697916666667,
+            "families": 3
+          }
+        }
+      }
+    },
+    "full-ML": {
+      "analytic": {
+        "total": 3,
+        "statuses": {
+          "timeout": 3
+        },
+        "returned": 0,
+        "converged": 0,
+        "family_weighted": {
+          "seconds": {
+            "mean": 60.00506558335231,
+            "families": 3
+          },
+          "rss_MiB": {
+            "mean": 215.375,
+            "families": 3
+          }
+        }
+      },
+      "baseline": {
+        "total": 3,
+        "statuses": {
+          "timeout": 3
+        },
+        "returned": 0,
+        "converged": 0,
+        "family_weighted": {
+          "seconds": {
+            "mean": 60.00560133302739,
+            "families": 3
+          },
+          "rss_MiB": {
+            "mean": 201.54166666666666,
+            "families": 3
+          }
+        }
+      },
+      "fast": {
+        "total": 3,
+        "statuses": {
+          "timeout": 3
+        },
+        "returned": 0,
+        "converged": 0,
+        "family_weighted": {
+          "seconds": {
+            "mean": 60.005243319358364,
+            "families": 3
+          },
+          "rss_MiB": {
+            "mean": 215.65104166666666,
+            "families": 3
+          }
+        }
+      }
+    }
+  },
+  "agreement": [
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-00-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-01-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-02-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "pure-03-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-00-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-01-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-02-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-03-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-04-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-05-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-06-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0.15-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0.15-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0.3-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0.3-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0.6-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dtlx-07-eta0.6-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-00-etaNone-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-00-etaNone-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-01-etaNone-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-01-etaNone-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-02-etaNone-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-02-etaNone-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-03-etaNone-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "msc-03-etaNone-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-00-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-00-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-01-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-01-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-02-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-02-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-03-n100",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "family",
+      "dataset": "dl-03-n500",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "equal-work",
+      "dataset": "large-0",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "equal-work",
+      "dataset": "large-1",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "equal-work",
+      "dataset": "large-2",
+      "both_returned": true,
+      "actual_count_equal": true,
+      "maximum_score_difference": 0.0,
+      "model_equal": true,
+      "search_equal": true,
+      "tree_bytes_equal": true,
+      "trace_bytes_equal": true
+    },
+    {
+      "panel": "full-ML",
+      "dataset": "large-0",
+      "both_returned": false
+    },
+    {
+      "panel": "full-ML",
+      "dataset": "large-1",
+      "both_returned": false
+    },
+    {
+      "panel": "full-ML",
+      "dataset": "large-2",
+      "both_returned": false
+    }
+  ]
+}

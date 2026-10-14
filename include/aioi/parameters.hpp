@@ -9,7 +9,7 @@ public:
     ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
         std::string origin,bool ascertainment,bool estimate_eta,
         SubstitutionParameters&,DtlParameters&,std::unique_ptr<UndatedDtl>&,SearchModel&,
-        bool reuse_rate_trials=true);
+        bool reuse_rate_trials=true,bool analytic_rates=false);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     std::string diagnostics(const Tree&);
@@ -22,7 +22,8 @@ private:
     std::size_t trials_=0,infeasible_=0,updates_=0,profiles_=0;
     std::size_t backend_builds_=0,backend_reuses_=0;
     std::size_t eta_hint_starts_=0;
-    bool reuse_rate_trials_;
+    bool reuse_rate_trials_,analytic_rates_;
+    std::size_t gradient_trials_=0;
     std::size_t rate_score_hits_=0,rate_backend_hits_=0,rate_evictions_=0,rate_peak_bytes_=0;
     struct RateMemo {double likelihood,correction;bool infeasible;};
     std::map<std::array<std::uint64_t,4>,RateMemo> rate_memo_;

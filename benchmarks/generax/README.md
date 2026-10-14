@@ -560,3 +560,29 @@ in the primary checkout while product changes are isolated in a managed worktree
 See [full ML evidence](../../docs/full_ml_scaling.md) for the exact source/binary
 freeze, numerical tests, supplemental matched-root check and limitations. It does
 not establish1000/1000 complete ML convergence within60seconds.
+
+## Fixed-topology diagnosis and analytic-gradient/cache increment
+
+The frozen default-optimizer fresh suite is
+`fair_ml_gradient_fresh_suite.json` (seed2026122401,20families/112inputs,3serial
+cyclic repetitions,60s ceilings, dedicated cache, no historical timing import).
+Use the actual new binary:
+
+```sh
+"$BENCH_PYTHON" benchmarks/generax/fair_compare.py --aioi build-ml-gradient/aioi \
+  --suite benchmarks/generax/fair_ml_gradient_fresh_suite.json \
+  --directory benchmarks/results/fair-ml-gradient-fresh \
+  --cache benchmarks/results/fair-ml-gradient-cache --no-import
+```
+
+`ml_gradient_study.py` records baseline055c7a7 vs new-default and explicit
+`--rate-optimizer analytic` on all fresh inputs, plus separate1000/1000 modulo7
+equal-work/full-ML panels. Actual trials, trees/states and score agreement are
+checked for the default pair. Analytic score+gradient trials count once; signed
+solves have separate physical counters, so equal trials do not imply equal work.
+The defaults stay legacy, fixed before fresh generation; the analytic experiment
+is not chosen by heldout accuracy. `fixed_topology_diagnosis.py` uses the former
+2026122301 cohort as development data: identical branch/root/rate/eta fitting
+rules on truth and estimated trees without topology changes. See
+[diagnosis/scaling](../../docs/ml_gradient_scaling.md) for actual evidence,
+explicit partial/timeouts, model limitations and reproduction.

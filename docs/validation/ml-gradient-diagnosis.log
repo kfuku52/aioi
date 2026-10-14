@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fixed_topology_diagnosis.py", line 62, in <module>
+    p=argparse.ArgumentParser();p.add_argument('directory',type=Path);o=p.parse_args();run(o.directory.resolve())
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fixed_topology_diagnosis.py", line 40, in run
+    r=execute(command,folder,time.perf_counter()+240);r.update(dataset=d['id'],family=d['family'],suite=d['suite'],which=which,command=command)
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py", line 66, in execute
+    assert not folder.exists(),'inspect interrupted run directory';folder.mkdir(parents=True);dump(folder/'command.json',args)
+           ^^^^^^^^^^^^^^^^^^^
+AssertionError: inspect interrupted run directory
