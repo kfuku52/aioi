@@ -1,0 +1,43 @@
+{
+  "status": "verified",
+  "checks": {
+    "declared_benchmark_only_corrections": 2,
+    "recipient-nni-heldout:source_sha256": 200,
+    "recipient-nni-heldout:binary_sha256": 10,
+    "recipient-nni-heldout:original_sha256": 23,
+    "recipient-nni-heldout:snapshot_members": 202,
+    "recipient-nni-followup:source_sha256": 202,
+    "recipient-nni-followup:binary_sha256": 11,
+    "recipient-nni-followup:original_sha256": 23,
+    "recipient-nni-followup:snapshot_members": 202,
+    "primary_inputs": 496,
+    "original_manifest": 21,
+    "original_zip_members": 22,
+    "root-stream-heldout:preservation-sha256.json": 19627,
+    "root-stream-heldout:five-cache-sha256.json": 14000,
+    "solver-layout-heldout:preservation-sha256.json": 19878,
+    "final-aggregation-heldout:preservation-sha256.json": 20101,
+    "lu-batch-heldout:preservation-sha256.json": 20256,
+    "directional-root-heldout:preservation-sha256.json": 48501,
+    "recipient-nni-heldout:preservation-sha256.json": 63638,
+    "exact_states_tree_trace_and_matched_actual_counts": 104,
+    "independent_wall_family_means_and_table_cells": 8,
+    "return_commands_and_exact_RSS": 20,
+    "returned_large_schema_and_counts": 17,
+    "independent_modulo7_mappings": 3,
+    "return_denominators_and_table_cells": 8,
+    "exact_cache_rereads_no_inference": 1680,
+    "five_method_primary_table_rows": 5,
+    "scale_table_rows": 11,
+    "kernel_table_rows": 6,
+    "inherited_test_logs": 2,
+    "corrected_nni_isolation_pairs": 2
+  },
+  "maximum_score_difference": 0,
+  "docs_sha256": {
+    "dtlx_recipient_nni.md": "5ccf3776d1392425a466961172f2f29353e702e34d6bd53838743f4969861151",
+    "five_method_comparison.md": "5b1ccfb1e3191dcad31bdf44938436f1d0125db2f4348a3f33ca1d1a4158fdaf",
+    "implementation_status.md": "2e42657715e9adc72e9dc4c8d533e60759b01fca653e32821de35a56af681000"
+  },
+  "helper_sha256": "3472cb1913faf3de1c405330d605fe4836743fa568c77410f1c12e0fb52be71b"
+}

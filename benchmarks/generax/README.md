@@ -8,7 +8,7 @@ Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
 
 ```sh
-python3 benchmarks/generax/fair_compare.py --aioi build-directional-root/aioi
+python3 benchmarks/generax/fair_compare.py --aioi build-recipient-nni/aioi
 ```
 
 Replace that binary path with the actual new build when changing inference.
@@ -58,7 +58,7 @@ their frozen source manifest.
 
 ```sh
 # Rebuild tables from valid cached results; missing methods remain explicit rows.
-python3 benchmarks/generax/fair_compare.py --aioi build-directional-root/aioi --report-only
+python3 benchmarks/generax/fair_compare.py --aioi build-recipient-nni/aioi --report-only
 
 # A new timing group ignores historical timings and measures all methods again.
 # Five repetitions rotate every method through every position for each input.
@@ -91,7 +91,36 @@ serial repetitions; do not overlap builds/tests/audits with timed runs. Currentl
 the shared runner supports the validated macOS monitor and JC input protocol;
 other OS/model classes are rejected explicitly.
 
-The current native performance increment retains directed-edge inside values
+The recipient/NNI increment uses an explicitly recorded new cohort, generated
+after the product/source freeze: seed2026122101, DL4/pure-X1 4/DTLX8/MSC4,
+20 independent families/112 inputs. All five methods run on every input, with
+three cyclic repetitions and no historical timing import:
+
+```sh
+PYTHONPATH=.bench-deps/dtlx-python:.bench-deps/python "$BENCH_PYTHON" \
+  benchmarks/generax/fair_compare.py --aioi build-recipient-nni/aioi \
+  --suite benchmarks/results/recipient-nni-heldout/five-suite.json \
+  --directory benchmarks/results/fair-recipient-nni-fresh --no-import
+```
+
+The source descriptor may specify `manifest: "five-datasets.json"`; absent that
+field, the established `datasets.json` loader remains the default. The explicitly
+tracked descriptor is `fair_recipient_nni_fresh_suite.json`, and the generated
+`five-suite.json` adds seed/admission provenance. Site prefixes, eta draws and
+repetitions remain within-family observations, not new independent families.
+Three repetitions do not balance every method through all five positions.
+The default regression suite is preserved; select the fresh suite explicitly.
+
+The primary source/protocol/input/output freeze remains in
+`recipient-nni-heldout/`. A supplementary benchmark correction (RootCandidates
+to NniCandidates in NNI isolation) and suite-specific report labels have their
+own freeze/amendment in `recipient-nni-followup/`; product/core/library hashes
+are unchanged. Never mix supplementary 180s baseline diagnostic replays into
+the primary60s timeout denominators. See
+[recipient/NNI evidence](../../docs/dtlx_recipient_nni.md) for same-count/same2s,
+modulo7 all1997-root returns, peak memory, native checks and limits.
+
+The previous native performance increment retains directed-edge inside values
 across a root scan, with exact eta/rate-generation boundaries, lazy admission,
 and a scoped FIFO128MiB/8192entry ceiling. The previous independent final LU8
 batch verifier remains enabled and independent. The fresh native-only cohort

@@ -38,6 +38,23 @@ class FairComparisonTests(unittest.TestCase):
             self.assertNotEqual(before, self.key(), name)
             p.write_text(old)
 
+    def test_explicit_dataset_manifest_preserves_default(self):
+        folder=(self.root/'source').resolve();folder.mkdir()
+        texts={'species.nwk':'(A,B);','initial.nwk':'(a,b);','truth.nwk':'(a,b);',
+               'mapping.tsv':'gene\tspecies\na\tA\nb\tB\n','alignment.fasta':'>a\nACGT\n>b\nAGGT\n'}
+        for name,text in texts.items():(folder/name).write_text(text)
+        record=dict(id='default',family='f',suite='DL',sites=4,genes=2,directory=str(folder),
+                    alignment=str(folder/'alignment.fasta'),initial=str(folder/'initial.nwk'),truth=str(folder/'truth.nwk'),eta_true=0)
+        f.dump(folder/'datasets.json',[record]);fresh=dict(record,id='fresh');f.dump(folder/'five-datasets.json',[fresh])
+        f.dump(folder/'input-sha256.json',{name:f.sha(folder/name) for name in texts})
+        cfg=dict(sources=[dict(directory='source',select='all',namespace='test')])
+        with patch.object(f,'ROOT',self.root):
+            self.assertEqual(f.datasets(cfg)[0]['id'],'test:default')
+            cfg['sources'][0]['manifest']='five-datasets.json'
+            self.assertEqual(f.datasets(cfg)[0]['id'],'test:fresh')
+            cfg['sources'][0]['manifest']='../five-datasets.json'
+            with self.assertRaises(ValueError):f.datasets(cfg)
+
     def test_truth_and_aliases_do_not_invalidate_inference(self):
         before = self.key()
         Path(self.d['paths']['truth']).write_text('different truth')

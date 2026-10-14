@@ -1,0 +1,23 @@
+{
+  "primary_protocol_sha256": "d34adf70eb4a251f3f72128b721a341683d722834bdd41b509ec29cddc8bdc33",
+  "primary_snapshot_sha256": "ff2d08a318a75d9d6565f8161a7510e548a97d504c8bc4505ad339e9811438a6",
+  "source_changes": {
+    "benchmarks/generax/fair_compare.py": {
+      "before": "96662c1c054f5136794b3f639676b18123eebcf54dacfe5aaa41383ce5a1aedf",
+      "after": "756c6ea994c36b1050a950d9285c263d14e1fefb63f21ec9e51cf7d0169b670d"
+    },
+    "benchmarks/nni_stream.cpp": {
+      "before": "00d3d5711278e45bc8963ba6000d2b51ac45cb2388b3a9fc4c774ce722cf17e0",
+      "after": "8d243fd29b63f590b1eb7d98807bee8d6f110bcd8774c5dbd44c45cedc809215"
+    }
+  },
+  "excluded_isolation_binary": {
+    "path": "benchmarks/results/recipient-nni-heldout/excluded/nni-stream-wrong-kind-binary",
+    "sha256": "6ba740d7af3d3488a7a1a43083a8bb27cbea84da68972089de9311bdbb9ece22"
+  },
+  "pre_correction_isolation_measurements": 0,
+  "reasons": {
+    "benchmarks/nni_stream.cpp": "Supplementary NNI benchmark used RootCandidates; use NniCandidates.",
+    "benchmarks/generax/fair_compare.py": "Label explicit source manifests from suite metadata instead of a hard-coded regression cohort."
+  }
+}

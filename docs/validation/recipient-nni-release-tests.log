@@ -1,0 +1,74 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-recipient-nni
+Test project /opt/benchmark/user/repos/aioi/build-recipient-nni
+      Start 12: recipient_nni_correctness
+      Start 11: directional_root_correctness
+      Start 20: model_correctness
+      Start 27: x1_exact_reference
+      Start  7: positive_recipients_correctness
+      Start 29: msc_eta_independent_reference
+ 1/34 Test #29: msc_eta_independent_reference ......   Passed    0.82 sec
+      Start 16: reconciliation_reuse_correctness
+ 2/34 Test #16: reconciliation_reuse_correctness ...   Passed    1.00 sec
+      Start 13: rate_reuse_correctness
+ 3/34 Test #27: x1_exact_reference .................   Passed    2.17 sec
+      Start 10: inside_reuse_correctness
+ 4/34 Test  #7: positive_recipients_correctness ....   Passed    2.22 sec
+      Start 28: local_msc_independent_reference
+ 5/34 Test #28: local_msc_independent_reference ....   Passed    0.35 sec
+      Start  4: locus_msc_contract
+ 6/34 Test #20: model_correctness ..................   Passed    2.67 sec
+      Start 30: coalescent_dense_reference
+ 7/34 Test #13: rate_reuse_correctness .............   Passed    0.88 sec
+      Start  3: msc_search_contract
+ 8/34 Test  #4: locus_msc_contract .................   Passed    0.36 sec
+      Start  5: msc_unknown_contract
+ 9/34 Test  #3: msc_search_contract ................   Passed    0.31 sec
+      Start  6: lu_batch_correctness
+10/34 Test #30: coalescent_dense_reference .........   Passed    0.38 sec
+      Start  2: locus_coalescent_correctness
+11/34 Test #10: inside_reuse_correctness ...........   Passed    0.92 sec
+      Start  1: coalescent_correctness
+12/34 Test  #5: msc_unknown_contract ...............   Passed    0.26 sec
+      Start  9: root_stream_correctness
+13/34 Test  #2: locus_coalescent_correctness .......   Passed    0.20 sec
+      Start 26: analysis_contract
+14/34 Test  #1: coalescent_correctness .............   Passed    0.20 sec
+      Start 33: DTLMSC_lattice_reference
+15/34 Test  #6: lu_batch_correctness ...............   Passed    0.31 sec
+      Start 15: timing_contract
+16/34 Test #15: timing_contract ....................   Passed    0.06 sec
+      Start 34: DTLMSC_continuous_reference
+17/34 Test #26: analysis_contract ..................   Passed    0.16 sec
+      Start 31: DLMSC_lattice_reference
+18/34 Test #33: DTLMSC_lattice_reference ...........   Passed    0.16 sec
+      Start  8: solver_layout_correctness
+19/34 Test  #9: root_stream_correctness ............   Passed    0.30 sec
+      Start 32: DLMSC_continuous_reference
+20/34 Test #31: DLMSC_lattice_reference ............   Passed    0.11 sec
+      Start 21: input_contract
+21/34 Test #34: DTLMSC_continuous_reference ........   Passed    0.15 sec
+      Start 14: timing_correctness
+22/34 Test #32: DLMSC_continuous_reference .........   Passed    0.12 sec
+      Start 18: local_msc_correctness
+23/34 Test  #8: solver_layout_correctness ..........   Passed    0.26 sec
+      Start 19: local_msc_contract
+24/34 Test #21: input_contract .....................   Passed    0.21 sec
+      Start 25: cli_contract
+25/34 Test #14: timing_correctness .................   Passed    0.20 sec
+      Start 17: msc_eta_contract
+26/34 Test #19: local_msc_contract .................   Passed    0.06 sec
+      Start 22: validate_dna
+27/34 Test #25: cli_contract .......................   Passed    0.04 sec
+      Start 24: validate_codon
+28/34 Test #22: validate_dna .......................   Passed    0.00 sec
+      Start 23: validate_aa
+29/34 Test #24: validate_codon .....................   Passed    0.00 sec
+30/34 Test #23: validate_aa ........................   Passed    0.00 sec
+31/34 Test #17: msc_eta_contract ...................   Passed    0.04 sec
+32/34 Test #18: local_msc_correctness ..............   Passed    0.20 sec
+33/34 Test #11: directional_root_correctness .......   Passed    4.79 sec
+34/34 Test #12: recipient_nni_correctness ..........   Passed    7.16 sec
+
+100% tests passed, 0 tests failed out of 34
+
+Total Test time (real) =   7.16 sec

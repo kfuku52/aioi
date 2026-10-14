@@ -1,0 +1,48 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-recipient-nni-sanitize
+Test project /opt/benchmark/user/repos/aioi/build-recipient-nni-sanitize
+      Start  1: lu_batch_correctness
+      Start  2: positive_recipients_correctness
+      Start  3: solver_layout_correctness
+      Start  4: root_stream_correctness
+      Start  5: inside_reuse_correctness
+      Start  6: directional_root_correctness
+ 1/21 Test  #3: solver_layout_correctness ..........   Passed    1.84 sec
+      Start  7: recipient_nni_correctness
+ 2/21 Test  #4: root_stream_correctness ............   Passed    4.25 sec
+      Start  8: rate_reuse_correctness
+ 3/21 Test  #1: lu_batch_correctness ...............   Passed    5.17 sec
+      Start  9: timing_correctness
+ 4/21 Test  #9: timing_correctness .................   Passed    0.27 sec
+      Start 10: timing_contract
+ 5/21 Test #10: timing_contract ....................   Passed    1.22 sec
+      Start 11: reconciliation_reuse_correctness
+ 6/21 Test  #5: inside_reuse_correctness ...........   Passed   24.38 sec
+      Start 12: msc_eta_contract
+ 7/21 Test #12: msc_eta_contract ...................   Passed    0.25 sec
+      Start 13: local_msc_correctness
+ 8/21 Test #13: local_msc_correctness ..............   Passed    0.28 sec
+      Start 14: local_msc_contract
+ 9/21 Test #14: local_msc_contract .................   Passed    0.62 sec
+      Start 15: model_correctness
+10/21 Test #11: reconciliation_reuse_correctness ...   Passed   26.89 sec
+      Start 16: input_contract
+11/21 Test #16: input_contract .....................   Passed    0.26 sec
+      Start 17: validate_dna
+12/21 Test #17: validate_dna .......................   Passed    0.02 sec
+      Start 18: validate_aa
+13/21 Test #18: validate_aa ........................   Passed    0.02 sec
+      Start 19: validate_codon
+14/21 Test #19: validate_codon .....................   Passed    0.02 sec
+      Start 20: cli_contract
+15/21 Test #20: cli_contract .......................   Passed    0.24 sec
+      Start 21: analysis_contract
+16/21 Test  #8: rate_reuse_correctness .............   Passed   30.50 sec
+17/21 Test #21: analysis_contract ..................   Passed    2.54 sec
+18/21 Test  #2: positive_recipients_correctness ....   Passed   47.86 sec
+19/21 Test #15: model_correctness ..................   Passed   73.19 sec
+20/21 Test  #6: directional_root_correctness .......   Passed  144.66 sec
+21/21 Test  #7: recipient_nni_correctness ..........   Passed  201.93 sec
+
+100% tests passed, 0 tests failed out of 21
+
+Total Test time (real) = 203.77 sec

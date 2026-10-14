@@ -201,9 +201,12 @@ struct UndatedDtl::Impl {
     // Per-backend scratch. No shared globals or warm starts; every invocation
     // overwrites it in the original order, including zeroing ancestor sums.
     mutable std::vector<long double> subtree,ancestors;
+    mutable std::vector<long double> incomparable;
+    mutable std::vector<std::size_t> exception_rows;
     mutable std::vector<double> solve_next,solve_means,join_means_left,join_means_right;
     RecipientAggregation reference_aggregation;
     ReferenceSolve reference_solve;
+    OptimizedRecipients optimized_recipients;
     std::unique_ptr<detail::PositiveRecipients> positive_recipients;
     bool reference_ready=false;
     void recipient_means(const std::vector<double>& values,std::vector<double>& means) const {
@@ -222,12 +225,30 @@ struct UndatedDtl::Impl {
         }
         const auto total=subtree[species.root];
         std::size_t explicit_rows=0,explicit_terms=0;
+        // Preserve initialization and small-species arithmetic exactly. Large
+        // exceptional rows use positive disjoint sibling sums, not subtraction.
+        const bool positive=reference_ready&&n>=63&&optimized_recipients==OptimizedRecipients::positive_exceptions;
+        exception_rows.clear();
         for(std::size_t i=0;i<n;++i) if(context->recipient_count[i]) {
             auto sum=total-subtree[i]-ancestors[i];
             // Subtracting nearly all mass can lose relative precision. Keep a
             // positive explicit sum on this exceptional path, including zeros.
-            if(sum<1e-10L*total) {sum=0;for(auto j:recipients[i]) sum+=values[j];++explicit_rows;explicit_terms+=context->recipient_count[i];}
+            if(sum<1e-10L*total) {
+                if(positive) {exception_rows.push_back(i);continue;}
+                sum=0;for(auto j:recipients[i]) sum+=values[j];++explicit_rows;explicit_terms+=context->recipient_count[i];
+            }
             means[i]=static_cast<double>(sum/static_cast<long double>(context->recipient_count[i]));
+        }
+        if(!exception_rows.empty()) {
+            TimingScope phase(TimingPhase::optimized_recipient_positive);
+            incomparable.assign(n,0);
+            for(auto it=context->forks.rbegin();it!=context->forks.rend();++it) {
+                incomparable[it->left]=incomparable[it->id]+subtree[it->right];
+                incomparable[it->right]=incomparable[it->id]+subtree[it->left];
+            }
+            for(auto i:exception_rows) means[i]=static_cast<double>(incomparable[i]/static_cast<long double>(context->recipient_count[i]));
+            timing_count(TimingCounter::dtl_recipient_positive_calls);
+            timing_count(TimingCounter::dtl_recipient_positive_rows,exception_rows.size());
         }
         timing_count(TimingCounter::dtl_recipient_explicit_rows,explicit_rows);
         timing_count(TimingCounter::dtl_recipient_explicit_terms,explicit_terms);
@@ -295,7 +316,7 @@ struct UndatedDtl::Impl {
         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
         return result;
     }
-    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy) {
+    Impl(std::shared_ptr<const Context> shared,DtlParameters p,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy):context(std::move(shared)),species(context->species),mapping(context->mapping),leaf_index(context->leaf_index),rho(context->rho),q(context->q),recipients(context->recipients),ascertainment(condition),n(species.nodes.size()),optimized(optimize),triangular(optimize&&p.transfer==0),order(context->order),reuse_inside(reuse&&optimize),reference_aggregation(aggregation),reference_solve(solve_policy),optimized_recipients(recipient_policy) {
         if(solve_policy==ReferenceSolve::batched&&optimize) unsupported("Batched LU is an independent dense reference path");
         TimingScope timing(TimingPhase::dtl_backend);
         const auto& s=species;
@@ -396,7 +417,7 @@ struct UndatedDtl::Impl {
         timing_count(TimingCounter::dtl_backends_completed);
     }
 };
-UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy)) {}
+UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy,recipient_policy)) {}
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 void UndatedDtl::begin_root_reuse(const Tree& tree) const {
@@ -406,7 +427,7 @@ void UndatedDtl::begin_root_reuse(const Tree& tree) const {
 }
 void UndatedDtl::end_root_reuse() const {impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
-    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve)));
+    return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients)));
 }
 ReconciliationCacheStatistics UndatedDtl::cache_statistics() const {auto s=impl_->cache_stats;s.entries=impl_->cache.size()+impl_->raw_cache.size()+impl_->compact_cache.size()+impl_->compact_raw.size();s.metadata_entries=impl_->shapes.size()+impl_->leaf_shapes.size();return s;}
 std::size_t UndatedDtl::working_memory_bytes() const {
@@ -414,7 +435,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     bytes+=p.root_species.capacity()*sizeof(std::size_t)+p.root_layout.capacity()*sizeof(std::vector<NodeId>);
     for(const auto& edges:p.root_layout) bytes+=edges.capacity()*sizeof(NodeId);
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
-    bytes+=(p.subtree.capacity()+p.ancestors.capacity())*sizeof(long double);
+    bytes+=(p.subtree.capacity()+p.ancestors.capacity()+p.incomparable.capacity())*sizeof(long double)+p.exception_rows.capacity()*sizeof(std::size_t);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
     bytes+=p.dependencies.capacity()*sizeof(Impl::Dependency)+p.plan.capacity()*sizeof(Impl::ShapePtr)+p.plan_order.capacity()*sizeof(NodeId)+p.leaf_shapes.capacity()*sizeof(Impl::ShapePtr);

@@ -18,6 +18,7 @@ add_library(aioi_core
     src/reconciliation/positive_recipients.cpp
     src/research/local_msc.cpp
     src/search/nni.cpp
+    src/search/nni_candidates.cpp
     src/search/root_candidates.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
@@ -39,6 +40,10 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_nni_stream_benchmark benchmarks/nni_stream.cpp)
+    target_link_libraries(aioi_nni_stream_benchmark PRIVATE aioi_core)
+    add_executable(aioi_recipient_nni_benchmark benchmarks/recipient_nni.cpp)
+    target_link_libraries(aioi_recipient_nni_benchmark PRIVATE aioi_core)
     add_executable(aioi_directional_root_benchmark benchmarks/directional_root.cpp)
     target_link_libraries(aioi_directional_root_benchmark PRIVATE aioi_core)
     add_executable(aioi_final_verifier_benchmark benchmarks/final_verifier.cpp)
@@ -128,6 +133,9 @@ if(BUILD_TESTING)
     add_executable(aioi_directional_root_tests tests/unit/directional_root_tests.cpp)
     target_link_libraries(aioi_directional_root_tests PRIVATE aioi_core)
     add_test(NAME directional_root_correctness COMMAND aioi_directional_root_tests)
+    add_executable(aioi_recipient_nni_tests tests/unit/recipient_nni_tests.cpp)
+    target_link_libraries(aioi_recipient_nni_tests PRIVATE aioi_core)
+    add_test(NAME recipient_nni_correctness COMMAND aioi_recipient_nni_tests)
     add_executable(aioi_rate_reuse_tests tests/unit/rate_reuse_tests.cpp)
     target_link_libraries(aioi_rate_reuse_tests PRIVATE aioi_core)
     add_test(NAME rate_reuse_correctness COMMAND aioi_rate_reuse_tests)

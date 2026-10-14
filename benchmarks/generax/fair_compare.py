@@ -160,7 +160,10 @@ def datasets(recipe):
     rows = []
     for source in recipe['sources']:
         base = (ROOT / source['directory']).resolve()
-        data = read(base / 'datasets.json')
+        manifest = source.get('manifest', 'datasets.json')
+        if Path(manifest).name != manifest or not manifest.endswith('.json'):
+            raise ValueError('Dataset manifest must be a JSON filename in its source directory')
+        data = read(base / manifest)
         if source['select'] == 'DL-first-four-families':
             families = sorted({d['family'] for d in data if d.get('regime') == 'DL'})[:4]
             data = [d for d in data if d['family'] in families]
@@ -468,7 +471,8 @@ def render(cfg, result, session):
     for v in result['comparisons']:
         ci = v['exploratory_95_ci']
         lines.append(f"- {v['first']} − {v['second']}: {number(v['rf_delta'])}, " + (f"[{number(ci[0])}, {number(ci[1])}]" if ci else '—') + f" ({v['families']} families)")
-    lines += ['', '入力は既存の固定回帰コホート。新しい未使用データでの優位性の証拠として扱わない。',
+    lines += ['', '入力suite: ' + cfg.get('description', '事前指定した入力cohort。精度で選択しない。'),
+              f"測定は各入力{cfg['repetitions']}反復。共通組は入力×反復の数であり、独立family数とは異なる。",
               '転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。',
               'ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。',
               '終了6、失敗、タイムアウト、未実行、欠損、期限後出力を別statusで保存し、RF=0やsuccessへ置換しない。',
@@ -511,7 +515,7 @@ def main():
                     analysis_sha256={name: sha(ROOT / 'benchmarks/generax' / name) for name in ['conditions_metrics.py', 'trees.py']},
                     wall_protocol='Single process, common deadline; convergence allowed; no extraction from killed/late runs',
                     reuse='Exact execution key and complete output checksum inventory. Analysis/true tree excluded from inference identity.',
-                    input_selection='Prespecified whole inside cohort plus first four DL families, all prefixes; no outcome selection')
+                    input_selection=cfg.get('admission', cfg.get('description', 'Prespecified source selection; no outcome selection')))
     dump(session / 'protocol.json', protocol)
     shutil.copy(__file__, session / 'fair_compare.py')
     rows = []

@@ -1,5 +1,59 @@
 # Implementation status
 
+## Recipient aggregation and streamed NNI (2026-10-14)
+
+M3/M4/M6 increment; RQ-12/17/18/20 scientific and native-build contracts retained.
+Large-species exceptional recipient rows use positive disjoint sibling sums after
+unchanged initialization. NNI candidates are generated in legacy order and
+unrefined candidates retain move/score descriptors. Candidate-by-candidate tree
+copying, materialized SPR, O(S²) recipient/dense storage and O(GS) inside remain.
+Independent fresh uncached positive-recipient LU8 final verification is retained.
+
+Inherited Release/reference **34/34**, ASan/UBSan native **21/21**, **348584** checks,
+12 extra scientific pairs and native no-Python/empty-environment smoke logs remain
+valid for SHA-verified unchanged product binaries. This chat completed actual
+measurements, independent RF/schema/RSS checks and documentation. Supplementary
+NNI benchmark corrected to use NniCandidates; runner **16/16** tests rerun.
+Two benchmark/report-only corrections have a separate freeze/amendment; the
+primary source snapshot/protocol and excluded old isolation binary are preserved.
+
+Fresh seed2026122101: 16 families/104 inputs, 208 shared60000-allowance runs
+**partial 38, success 170**, no failure/timeout. All104 actual counts, fitted/search states,
+tree/trace bytes and scores agree; maximum score difference **0**. Only explicitly
+recorded rate-cache owned-byte accounting is excluded from scientific equality.
+Small-input family geometric wall ratio **1.010666**, exploratory95%CI
+**[1.002548,1.018637]**; no small-input speed gain.
+
+Same2s:416/416 portfolios returned, recorded overrun0. Family etaMAE
+**0.275239→0.275239**, RF
+**0.064151→0.064151**, deltaCIs[0,0].
+Whole-portfolio RSS **7.865845→7.775635MiB**;
+small-cohort memory reduction is not a large-run general guarantee.
+
+Balanced1000species/1000tips modulo7 mapping, JC100sites, fixedD=.02/T=.01/L=.3,
+eta=.3, branch/support off: all1997 roots plus independent final verification
+**new3/3 partial in31.266–31.830s versus old0/3 timeout at60s**. Exactly1999 counted
+trials. Full-scan new RSS340–355MiB; timeout baseline stops earlier, so its RSS is
+not a matched-work memory comparison. Prefix32 returns3/3 in both (old55–57s,
+new17–18s); fixed evaluate3/3 in both; capped1024 ML1/1 partial in both.
+Three alignment seeds share topology/mapping, not three independent families.
+Separate180s baseline full-root diagnostic also timed out and never replaces60s
+timeouts; full1997-root old/new state agreement remains unverified. No
+automatic-eta/branch/topology ML convergence claim.
+
+Standing five-method comparison uses actual `build-recipient-nni/aioi`, explicit
+fresh DL/pure-X1/DTLX/MSC suite,20 families/112 inputs/3 repetitions,
+**1680 executions: success 1680**, historical timing reuse0.
+GeneRax DL/DTL and aioi DL/DTL/DTLX family RF **0.0841/0.0599/0.0901/0.0619/0.0518**.
+Shared60s ceilings differ from consumed work/time;3 cyclic repetitions do not
+balance all5 positions. Historical results remain preserved. See
+[recipient/NNI evidence](dtlx_recipient_nni.md) and [five-method table](five_method_comparison.md).
+
+Specification-wide support remains partial: transactional NNI rollback, deep>512
+parsing, native time/memory limits/checkpoint-resume,1000/1000 ML convergence and
+1000species/10000gene acceptance remain unresolved. No fallback, publication,
+remote creation or push. The original bundle and SHA manifest remain unchanged.
+
 ## Directional inside reuse across root candidates (2026-10-14)
 
 M3/M4/M6 performance increment. `RootInsideReuse` retains only evaluated directed

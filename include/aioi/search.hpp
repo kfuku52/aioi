@@ -15,6 +15,7 @@ struct SearchOptions {
     bool optimize_branches=true;
     std::string topology_moves="nni",root_search="fixed";
     std::size_t spr_radius=0,candidate_refinements=8,branch_iterations=30;
+    bool stream_nni=true;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
@@ -48,6 +49,26 @@ RootEtaProfile profile_root_eta(const Tree&,const UndatedDtl&,const JointScore&,
 std::vector<Tree> nni_neighbors(const Tree&);
 std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
 std::vector<Tree> root_candidates(const Tree&);
+struct NniMove {NodeId child=0;unsigned which=0;};
+void apply_nni(Tree&,NniMove);
+// Source snapshot plus one borrowed candidate; exact legacy order/layout.
+// Unique gene labels imply distinct rooted NNI proposals; duplicate labels
+// retain legacy canonical deduplication. A move can be materialized later.
+class NniCandidates {
+public:
+    explicit NniCandidates(const Tree&);
+    bool next();
+    const Tree& tree() const {return candidate_;}
+    NniMove move() const {return move_;}
+private:
+    Tree source_,candidate_;
+    std::vector<NodeId> order_;
+    std::set<std::string> keys_;
+    std::size_t index_=0;
+    unsigned which_=0;
+    bool deduplicate_=false;
+    NniMove move_;
+};
 // One reusable candidate and an immutable undirected edge layout. next() keeps
 // the legacy edge/child order, branch arithmetic and NodeIds. tree() is borrowed
 // until the next call; callers copy only an incumbent they need to retain.

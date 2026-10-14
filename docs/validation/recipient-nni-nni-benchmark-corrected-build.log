@@ -1,0 +1,6 @@
+[ 15%] Built target aioi_beagle
+[ 23%] Built target aioi_beagle_cpu
+[ 92%] Built target aioi_core
+[ 96%] Building CXX object CMakeFiles/aioi_nni_stream_benchmark.dir/benchmarks/nni_stream.cpp.o
+[100%] Linking CXX executable aioi_nni_stream_benchmark
+[100%] Built target aioi_nni_stream_benchmark

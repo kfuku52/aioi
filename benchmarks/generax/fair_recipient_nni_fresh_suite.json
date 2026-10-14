@@ -1,0 +1,13 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Source/binaryを凍結後にseed2026122101で生成する未使用20family・112入力。全入力で全5手法を実行する。",
+  "sources": [
+    {"directory": "benchmarks/results/recipient-nni-heldout", "select": "all", "namespace": "fresh", "manifest": "five-datasets.json"}
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 3,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "recipient-nni-heldout-2026122101"
+}

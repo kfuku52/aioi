@@ -7,6 +7,7 @@ namespace aioi {
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
 enum class ReferenceSolve {scalar,batched};
+enum class OptimizedRecipients {legacy,positive_exceptions};
 struct Inside {
     std::vector<double> values;
     std::vector<unsigned> counts;
@@ -29,7 +30,8 @@ public:
     UndatedDtl(const Tree&, const QualityResult&, const std::map<std::string,std::string>&,
                DtlParameters, std::string origin="uniform", bool ascertainment=true,bool optimized=true,
                bool reuse_inside=true,RecipientAggregation reference_aggregation=RecipientAggregation::explicit_sum,
-               ReferenceSolve reference_solve=ReferenceSolve::scalar);
+               ReferenceSolve reference_solve=ReferenceSolve::scalar,
+               OptimizedRecipients optimized_recipients=OptimizedRecipients::positive_exceptions);
     ~UndatedDtl();
     UndatedDtl(const UndatedDtl&) = delete;
     UndatedDtl& operator=(const UndatedDtl&) = delete;

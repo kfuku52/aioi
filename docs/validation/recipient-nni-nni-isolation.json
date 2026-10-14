@@ -1,0 +1,114 @@
+[
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recipient-nni-followup/nni-isolation/prefix-legacy",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 1.2360670000780374,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 0.94,
+    "process_peak_rss_bytes": 420544512,
+    "mode": "prefix",
+    "method": "legacy",
+    "kernel": {
+      "kind": "nni_generation_not_inference",
+      "method": "legacy",
+      "genes": 1000,
+      "shape": "balanced",
+      "mode": "prefix",
+      "warmups": 1,
+      "repeats": 2,
+      "visited": 1,
+      "checksum": 13501474689843499601,
+      "process_peak_rss_bytes": 420528128,
+      "samples_seconds": [
+        0.304865833,
+        0.311200042
+      ]
+    }
+  },
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recipient-nni-followup/nni-isolation/prefix-stream",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 0.007514125085435808,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 0.0,
+    "process_peak_rss_bytes": 2686976,
+    "mode": "prefix",
+    "method": "stream",
+    "kernel": {
+      "kind": "nni_generation_not_inference",
+      "method": "stream",
+      "genes": 1000,
+      "shape": "balanced",
+      "mode": "prefix",
+      "warmups": 1,
+      "repeats": 2,
+      "visited": 1,
+      "checksum": 13501474689843499601,
+      "process_peak_rss_bytes": 2670592,
+      "samples_seconds": [
+        0.00022525,
+        0.000216292
+      ]
+    }
+  },
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recipient-nni-followup/nni-isolation/all-legacy",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 1.0983172500273213,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 1.08,
+    "process_peak_rss_bytes": 485654528,
+    "mode": "all",
+    "method": "legacy",
+    "kernel": {
+      "kind": "nni_generation_not_inference",
+      "method": "legacy",
+      "genes": 1000,
+      "shape": "balanced",
+      "mode": "all",
+      "warmups": 1,
+      "repeats": 2,
+      "visited": 1996,
+      "checksum": 5590036511389301847,
+      "process_peak_rss_bytes": 485638144,
+      "samples_seconds": [
+        0.353792208,
+        0.35055375
+      ]
+    }
+  },
+  {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recipient-nni-followup/nni-isolation/all-stream",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 0.18713554204441607,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 0.17,
+    "process_peak_rss_bytes": 3080192,
+    "mode": "all",
+    "method": "stream",
+    "kernel": {
+      "kind": "nni_generation_not_inference",
+      "method": "stream",
+      "genes": 1000,
+      "shape": "balanced",
+      "mode": "all",
+      "warmups": 1,
+      "repeats": 2,
+      "visited": 1996,
+      "checksum": 5590036511389301847,
+      "process_peak_rss_bytes": 3047424,
+      "samples_seconds": [
+        0.059980375,
+        0.059522709
+      ]
+    }
+  }
+]
