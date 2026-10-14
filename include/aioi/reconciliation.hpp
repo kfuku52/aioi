@@ -1,5 +1,6 @@
 #pragma once
 #include "aioi/input.hpp"
+#include "aioi/derivation.hpp"
 #include <cstdint>
 #include <array>
 #include <memory>
@@ -48,6 +49,9 @@ public:
     Inside join(const Inside&, const Inside&) const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const;
+    // A1: undated zero-transfer DL only, final fixed state, no effect on summed
+    // inference. The default cell ceiling bounds diagnostic working memory.
+    DlDerivation traceback_dl(const Tree&,std::size_t max_cells=8000000) const;
     // Forward derivatives of the same summed likelihood, including implicit
     // extinction/hidden-system derivatives and ascertainment. No finite differences.
     ReconciliationGradient evaluate_gradient(const Tree&,double eta=0,bool differentiate_eta=true) const;

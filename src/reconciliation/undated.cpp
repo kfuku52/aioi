@@ -488,6 +488,12 @@ struct UndatedDtl::Impl {
     }
 };
 UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,OptimizedSolve linear_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy,recipient_policy,linear_policy)) {}
+DlDerivation UndatedDtl::traceback_dl(const Tree& tree,std::size_t max_cells) const {
+    const auto& p=*impl_;
+    if(std::any_of(p.pt.begin(),p.pt.end(),[](double value){return value!=0;})) unsupported("A1 traceback implements zero-transfer undated DL only");
+    return detail::traceback_dl(p.species,p.mapping,tree,
+        {p.ps,p.pd,p.e,p.rho,p.q,p.certificate,p.finite_bound,p.z,p.ascertainment},max_cells);
+}
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 void UndatedDtl::begin_root_reuse(const Tree& tree) const {

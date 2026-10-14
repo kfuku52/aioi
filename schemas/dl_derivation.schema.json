@@ -1,0 +1,271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aioi:schema:dl_derivation:0.1.0",
+  "title": "A1 embedded DL representative derivation; model conditions belong to parent run",
+  "type": "object",
+  "required": [
+    "kind",
+    "schema_version",
+    "software_version",
+    "model_id",
+    "history_kind",
+    "selection",
+    "origin",
+    "log_unconditional",
+    "log_ascertainment_correction",
+    "log_weight",
+    "hidden_contraction_bound",
+    "cells",
+    "trees",
+    "events"
+  ],
+  "properties": {
+    "kind": {
+      "const": "dl_representative_derivation"
+    },
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "software_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "model_id": {
+      "const": "undated_DL"
+    },
+    "history_kind": {
+      "const": "representative"
+    },
+    "selection": {
+      "type": "object",
+      "required": [
+        "method",
+        "measurement",
+        "tie_rule",
+        "nonobserved_side_trees",
+        "is_full_R_MAP",
+        "is_marginal_H_MAP"
+      ],
+      "properties": {
+        "method": {
+          "const": "viterbi_derivation"
+        },
+        "measurement": {
+          "const": "partially_marginalized_ordered_derivation_v1"
+        },
+        "tie_rule": {
+          "const": "strict_double_max_then_stable_clade_source_order_v1"
+        },
+        "nonobserved_side_trees": {
+          "const": "integrated_in_E"
+        },
+        "is_full_R_MAP": {
+          "const": false
+        },
+        "is_marginal_H_MAP": {
+          "const": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "origin": {
+      "type": "string",
+      "pattern": "^S:[0-9a-f]{64}$"
+    },
+    "log_unconditional": {
+      "type": "number"
+    },
+    "log_ascertainment_correction": {
+      "type": "number"
+    },
+    "log_weight": {
+      "type": "number"
+    },
+    "hidden_contraction_bound": {
+      "type": "number",
+      "minimum": 0,
+      "exclusiveMaximum": 1
+    },
+    "cells": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "trees": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "reconciliation_document.schema.json#/$defs/tree"
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "lower_node",
+          "upper_node",
+          "observed_arity",
+          "ordered_gene_children",
+          "ordered_species_children",
+          "marginalized_species",
+          "support",
+          "time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^event:[0-9]+$"
+          },
+          "type": {
+            "enum": [
+              "leaf",
+              "duplication",
+              "speciation"
+            ]
+          },
+          "lower_node": {
+            "type": "string",
+            "pattern": "^H:[0-9a-f]{64}$"
+          },
+          "upper_node": {
+            "type": "string",
+            "pattern": "^S:[0-9a-f]{64}$"
+          },
+          "observed_arity": {
+            "enum": [
+              0,
+              1,
+              2
+            ]
+          },
+          "ordered_gene_children": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^H:[0-9a-f]{64}$"
+            },
+            "maxItems": 2
+          },
+          "ordered_species_children": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^S:[0-9a-f]{64}$"
+            },
+            "maxItems": 2
+          },
+          "marginalized_species": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^S:[0-9a-f]{64}$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "support": {
+            "type": "null"
+          },
+          "time": {
+            "type": "null"
+          }
+        },
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "observed_arity": {
+                  "const": 0
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "ordered_gene_children": {
+                  "minItems": 0,
+                  "maxItems": 0
+                },
+                "ordered_species_children": {
+                  "minItems": 0,
+                  "maxItems": 0
+                },
+                "type": {
+                  "const": "leaf"
+                },
+                "marginalized_species": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "observed_arity": {
+                  "const": 1
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "ordered_gene_children": {
+                  "minItems": 1,
+                  "maxItems": 1
+                },
+                "ordered_species_children": {
+                  "minItems": 1,
+                  "maxItems": 1
+                },
+                "type": {
+                  "const": "speciation"
+                },
+                "marginalized_species": {
+                  "type": "string",
+                  "pattern": "^S:[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "observed_arity": {
+                  "const": 2
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "ordered_gene_children": {
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "ordered_species_children": {
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "type": {
+                  "enum": [
+                    "speciation",
+                    "duplication"
+                  ]
+                },
+                "marginalized_species": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

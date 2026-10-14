@@ -28,7 +28,7 @@ Usage:
   aioi evaluate [input options above] [--parameter-mode ml|fixed]
                 --dtl-parameters rates.json --x-rate fixed:0.1
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
-             [--rate-optimizer legacy|analytic]
+             [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations 10000] [--max-rounds 10]
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
@@ -61,7 +61,9 @@ Optional --profile-timing writes all-generation wall times/counters to a separat
 Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
 AA/codon likelihoods, +R, dated likelihood, MAP priors,
-traceback and resume are pending (exit 3). Output contract is baseline-partial:
+DTL/DTLX traceback and resume are pending (exit 3). Undated DL traceback is
+opt-in with --traceback-mode viterbi_derivation and independently re-scored.
+Output contract is baseline-partial:
 run/diagnostics/gene tree/quality/search, without a full-run completed marker.
 
 Validation checks inputs and model syntax. It does not compute a likelihood.
@@ -82,7 +84,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
-        const std::set<std::string> analysis_options{"--parameter-mode","--rate-optimizer","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
+        const std::set<std::string> analysis_options{"--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -116,6 +118,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
             }
             else if(name=="--prefix") analysis->prefix=value;
+            else if(name=="--traceback-mode") analysis->traceback_mode=value;
             else if(name=="--profile-timing") analysis->profile_timing=value;
             else if(name=="--threads") {if(value!="1") aioi::unsupported("Baseline supports --threads 1 only");}
             else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
