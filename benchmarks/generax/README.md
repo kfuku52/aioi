@@ -586,3 +586,20 @@ is not chosen by heldout accuracy. `fixed_topology_diagnosis.py` uses the former
 rules on truth and estimated trees without topology changes. See
 [diagnosis/scaling](../../docs/ml_gradient_scaling.md) for actual evidence,
 explicit partial/timeouts, model limitations and reproduction.
+
+## File-only history comparison wrapper (A2–A4)
+
+`export_history_comparison.py` takes an explicit dataset/repetition from a saved
+five-method `results.json` and verifies each exact cache execution key and output
+inventory. It invokes native `aioi reconcile` on fixed aioi saved states, and
+writes an arbitrary-panel common comparison manifest. It keeps every method,
+its inference/history status, original inference timing date/conditions and
+new separate reconstruction timing/binary hash. It does not refit or search.
+GeneRax `--do-not-reconcile` rows retain inferred trees with missing histories;
+optional explicit common history JSONs preserve their own model/selection.
+
+The generic renderer is `nwkit draw --comparison MANIFEST --outfile FIGURE.pdf`
+or `.html`. The wrapper is development Python, with no native aioi dependency
+on nwkit. See `docs/history_restoration.md` for commands, transaction semantics
+and validation. The final-source inference regression uses
+`fair_history_A2_A4_suite.json`; all historical benchmark artifacts stay intact.

@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "native_cases": 1500,
+  "reference": "exact Fraction forward enumeration of H and all nonoverlapping X1 channels; independent simple-path enumeration",
+  "maximum_absolute_log_error": 8.881784197001252e-15
+}

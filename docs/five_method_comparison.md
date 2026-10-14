@@ -12,11 +12,11 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 
 | 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.0810 | 0.0353 | 0.1601 | 11.4412 | — |
-| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0461 | 0.0192 | 0.1676 | 11.4744 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2299 | 6.3296 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2608 | 6.3196 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7861 | 8.0206 | 0.1788 |
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.0810 | 0.0353 | 0.1572 | 11.4344 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0461 | 0.0192 | 0.1698 | 11.4796 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2270 | 6.5396 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2576 | 6.4967 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7782 | 8.2530 | 0.1788 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -33,7 +33,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 - aioi_DTL − GeneRax_DTL: 0.0027, [-0.0085, 0.0157] (20 families)
 - aioi_DTLX − aioi_DTL: -0.0100, [-0.0177, -0.0034] (20 families)
 
-入力suite: Frozen ML-gradient cohort reused for A1 default-off inference regression:112 inputs/20 families, all five methods on every input; no new held-out or performance superiority claim.
+入力suite: Frozen 112-input/20-family cohort, all five methods, final A2-A4 default-off inference regression. No new held-out or speed/accuracy superiority claim.
 測定は各入力1反復。共通組は入力×反復の数であり、独立family数とは異なる。
 転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
 ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
@@ -44,37 +44,45 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-dl-traceback-A1/sessions/20261014T201134-70d910e4`
+保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-history-A2-A4/sessions/20261014T214734-93e87a25`
 
-## A1 native DL履歴復元追加時の回帰比較（2026-10-14）
 
-実装commit `8239af0`、実測binary `build-dl-traceback-native/aioi`。
-同じ凍結済みML-gradient cohortの112入力/20独立familyを再利用し、
-入力の選択は変更していない。新規のheld-out精度改善実験とは呼ばない。
-今回は1反復、新しいtiming epochで全560実行を新規測定し、timing再利用0。
-以前の3反復表・歴史的測定は[保存した前表](validation/dl-traceback-prior-five-method-comparison.md)に保持した。
+## A2–A4 regression and separate history restoration (2026-10-14)
 
-|手法|success|partial|failed|timeout|missing/late/unavailable/cache-error|
-|---|---:|---:|---:|---:|---:|
-|GeneRax DL|112|0|0|0|0|
-|GeneRax DTL|112|0|0|0|0|
-|aioi DL|112|0|0|0|0|
-|aioi DTL|112|0|0|0|0|
-|aioi DTLX|112|0|0|0|0|
+Final native implementation commit: `9225c43`. All **560/560** fresh inference
+runs succeeded (0 reused/imported; no partial, failed, timeout or missing rows).
+All five full-precision family RF means equal the preserved A1 study's means.
+This is an inference regression check on the frozen cohort, with no new
+held-out, speed or accuracy superiority claim. Traceback remains off during
+inference timing; history restoration and rendering are separate postprocessing.
+Other existing long-running jobs on this host began before this session and
+were preserved; CPU/load/thermal conditions are not controlled. These wall
+measurements do not establish a speed advantage or an idle-host experiment.
 
-全5手法successの共通組112。family RFは全5手法とも前表と同じ値で、
-この追加による精度改善・速度改善は主張しない。共通60秒wall上限であり、
-同じ消費時間や同じ尤度評価回数の比較ではない。1反復の時間/RSSは観測値で、
-厳密な速度優位・温度/負荷条件の一致は保証しない。
+Actual binary SHA-256:
+`eee4a8a4738600b4862108614cda8b27a02937bc42d1ff92fc12caf6ba454b74`.
+Protocol SHA-256:
+`cb2ff1db97cae9f4360e005b3f11eef9bc5c6dea8167cd23a19c0a9c4f9dd058`.
+Suite: `benchmarks/generax/fair_history_A2_A4_suite.json`.
+Independent audit: 560 inventories/commands/RSS checks, 1,120 independent RF
+checks, 336 native schema/budget checks, 224 GeneRax model/rate checks and
+5 independent family aggregates all pass.
 
-aioiは既定のtraceback off、GeneRaxは `--do-not-reconcile` のため、
-この表は推論の回帰比較であり、履歴の品質/復元コストの比較ではない。
-A1のDL traceは明示オプション時だけ最終検証済み状態から作る。
-[48組の旧/新binary検証と16件の独立JSON replay](validation/dl-traceback-old-new-pairs.json)
-は別の4遺伝子fixtureであり、上表の112入力と母数を混ぜない。
+Saved-state reconstruction on all 112 inputs yields **336/336 aioi histories**
+(112 DL, 112 DTL, 112 DTLX), with no failures/timeouts. Each native reconstruction
+verifies its saved summed reconciliation score and independently replays its
+selected history. The **224 GeneRax histories remain missing** because those
+runs explicitly used `--do-not-reconcile`; their 224 emitted inferred trees are
+retained. Missing histories are not replaced with an aioi model.
 
-独立監査は560出力inventory/RSS/command、1120 DendroPy RF、
-336 native schema/count/trace、および5 family aggregatesを検証。
-[監査結果](validation/dl-traceback-five-method-verification.json)、
-[固定suite](../benchmarks/generax/fair_dl_traceback_A1_suite.json)、
-[A1の測定定義と限界](dl_representative_derivation.md)を参照。
+Restoration wall timings are postprocessing measurements with separate timestamps,
+commands and binary hashes; load/thermal conditions are not controlled and they
+are not a matched-time comparison with inference. The common viewer accepts
+these five panels without fitting or optimizing any tree or model. Exact/new
+state and legacy input-hash restoration are tested separately.
+
+Historical A1 readout: `validation/history-prior-A1-five-method-comparison.md`;
+A0/prior studies and raw caches remain preserved. Evidence:
+`validation/history-five-method-audit.json`, `validation/all-history-A2-A4.json`,
+`benchmarks/results/fair-history-A2-A4/`, and
+`benchmarks/results/all-history-A2-A4/`. No push or publication occurred.

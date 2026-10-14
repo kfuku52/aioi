@@ -1,5 +1,37 @@
 # Implementation status
 
+## Representative history stages A2–A4 (2026-10-14)
+
+Native undated DTL/X1 representative derivations, independently replayed common
+S/H/G documents, and exact fixed-state `aioi reconcile --run ... --prefix ...`
+are implemented. Default traceback remains off; no likelihood/optimizer/search
+model is replaced. New runs preserve hashed effective detection/mapping/final
+parameters and lossless tree state; legacy records require original input hashes.
+History bundles stage/roll back related outputs and install a checked inventory
+marker last. That marker does not claim checkpoint/resume or the full inference
+output contract. See [implemented behavior and limits](history_restoration.md).
+
+Release **29/29**, ASan/UBSan **29/29** plus **4/4** affected final-source checks,
+and the selected development references **3/3** pass. Native testing covers
+**16,176** positive conditions; exact forward H/X1 enumeration covers **1,500**
+conditions, including **219** impossible histories rejected by native traceback.
+All **48** CLI old/new pairs preserve scientific scores, search/solver counts;
+all **48** Decimal80 wire replays and saved-state restorations pass. Shared
+schemas are byte-identical to nwkit; the preserved original bundle passes
+**21/21** checks. File-only nwkit consumption preserves native runtime independence. nwkit N3/N4
+comparison/HTML/PDF and recorded three-layer nesting pass **495** selected
+regression tests, maintainability checks and reproducible packaging. Browser
+view/PDF downloads and wheel-only export are verified separately.
+
+The frozen five-method inference comparison passes **560/560 success**, with
+no reused/partial/failed/timeout/missing rows, using the final actual binary and
+recorded `fair_history_A2_A4_suite.json`. All five full-precision family RF means
+equal A1. Other pre-existing jobs were preserved on the host; elapsed timings
+are load-dependent and establish no speed advantage. Separate saved-state restoration yields **336/336 aioi histories**;
+**224 GeneRax histories remain missing** and their inferred trees are retained. No push, publication or original-bundle
+mutation is authorized or performed. Older A0/A1 sections below are historical.
+
+
 ## A1 native DL representative derivations (2026-10-14)
 
 Implementation `8239af0`, isolated on the locally preserved A0 `4aacd58`.
