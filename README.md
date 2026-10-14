@@ -1,3 +1,5 @@
+![aioi: Species-tree-aware gene tree inference with duplication, transfer, loss, and topological discordance](assets/readme/aioi-banner.png)
+
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
