@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "checks": {
+    "independent_aggregate_calculations": 108,
+    "independent_budget_pair_calculations": 108,
+    "local_links": 17,
+    "native_source_unchanged": 39,
+    "frozen_artifact_files": 84,
+    "independent_model_pair_calculations": 108
+  },
+  "figures": {
+    "RF-coverage.png": "5382368a256456a3294e5d1a42f728dc8e932c4563452d006b46270b13d9fb59",
+    "RF-marginal.pdf": "cd4f0fb3d143baca8e63eff3aa607d4b032efb2e0544275748f07c585e652243",
+    "RF-marginal.png": "7184dcd16d02b3b21b693d530ad7cb356df4c086009fa5e382744ad4219a3c00",
+    "RF-coverage.pdf": "598ae799d5bbebfadd0075b729e669a1c68d4d1066afdcdfd3b4b0462031f94b",
+    "wall.pdf": "1b59bd23236771118a41c8629c4c18f43aa703f9456dccc9f2afa1a520452b34",
+    "wall.png": "3236bf5e845ab4fc6691c10e259a9c4059eaaaecfcdd62b795e8f736b497ec14",
+    "root-coverage.png": "bb4dbfd8c85d8ae8fd25593653822be529ae7cd41902e2b74b89e0ca5689ccbb",
+    "completion.pdf": "0bcd64eb4729792d47c691c5a4a393770be777effaeb40d248002269e0e6ebb9",
+    "root-marginal.pdf": "1eeac358536ee0a300d64d5cbe15590574888382a275c456fffb53a222901ec7",
+    "memory.pdf": "e3f215a8fd51c4d612b783554307dc3129db496d99715da092dae0cbf4351b1f",
+    "completion.png": "1e0fe3f0c7b38f0f8d98e42c2683c66c7a901e9c17728f8528762bbe3190b454",
+    "root-marginal.png": "537f3a1b858269048ed2de7bdf6c92bf33875f25a6d51f2e986f7faca09d5f36",
+    "memory.png": "16b17843c9e42b938a6748cd8990709aab1312766eeba379a70cd017249ffac9",
+    "root-coverage.pdf": "078ffab89abe6d9b72725ba2ddec5d6fec0a5f4e1b7d499d05a2d0cf82c31c6e"
+  },
+  "visual_scope": "All seven PNG figures inspected; RF/root coverage legends moved outside axes and re-rendered; PDF exports share the same Matplotlib figures, no separate PDF visual audit",
+  "validation_scope": "All aggregate point estimates and all108 budget-pair mean/bound calculations independently recomputed from raw rows; bootstrap intervals produced by recorded5000-draw source, no separate bootstrap implementation",
+  "main_report_sha256": "129672d2cee8529b28a605bab5559c20972acae7c9e67898e48ee9c0ddfb4a23"
+}

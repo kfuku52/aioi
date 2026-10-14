@@ -1,0 +1,1 @@
+{"families": [{"family": "DL", "copies": 4, "attempts": 1}, {"family": "DTL", "copies": 6, "attempts": 1}, {"family": "DTLX", "copies": 5, "attempts": 2}, {"family": "MSC", "copies": 4, "attempts": 0}], "inputs": 20, "scheduled_runs": 180}

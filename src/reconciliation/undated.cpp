@@ -63,8 +63,13 @@ struct UndatedDtl::Impl {
         std::vector<Fork> forks;
         std::vector<NodeId> left_child,right_child;
         std::vector<std::size_t> recipient_count;
-        Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin):
+        std::vector<double> branch_weights;
+        Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin,std::vector<double> weights={}):
             species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s.nodes.size()),order(postorder(s)) {
+            branch_weights=std::move(weights);
+            if(branch_weights.empty()) branch_weights.assign(s.nodes.size(),1);
+            if(branch_weights.size()!=s.nodes.size()) invalid("Branch weight count differs from species tree");
+            for(double w:branch_weights) if(!(w>=0&&std::isfinite(w))) invalid("Undated branch weights must be finite and nonnegative");
             TimingScope timing(TimingPhase::dtl_context);
             left_child.assign(s.nodes.size(),s.nodes.size());right_child=left_child;
             recipient_count.resize(s.nodes.size());
@@ -328,9 +333,11 @@ struct UndatedDtl::Impl {
         for(double x:{p.duplication,p.transfer,p.loss}) if(!(x>=0&&std::isfinite(x))) invalid("Undated DTL propensities must be finite and nonnegative");
         ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);
         for(std::size_t i=0;i<n;++i) {
-            const double transfer=recipients[i].empty()?0:p.transfer;
-            const double denominator=1+p.duplication+transfer+p.loss;
-            ps[i]=1/denominator;pd[i]=p.duplication/denominator;pt[i]=transfer/denominator;pl[i]=p.loss/denominator;
+            const double w=context->branch_weights[i];
+            const double transfer=recipients[i].empty()?0:p.transfer*w;
+            const double denominator=1+p.duplication*w+transfer+p.loss*w;
+            if(!std::isfinite(denominator)) invalid("Undated branch-weighted event denominator is nonfinite");
+            ps[i]=1/denominator;pd[i]=p.duplication*w/denominator;pt[i]=transfer/denominator;pl[i]=p.loss*w/denominator;
         }
         // A positive h with M h < h certifies spectral radius(M)<1 even when
         // row sums exceed one (e.g. deterministic finite species speciations).
@@ -417,7 +424,7 @@ struct UndatedDtl::Impl {
         timing_count(TimingCounter::dtl_backends_completed);
     }
 };
-UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin),p,condition,optimize,reuse,aggregation,solve_policy,recipient_policy)) {}
+UndatedDtl::UndatedDtl(const Tree& s,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string origin,bool condition,bool optimize,bool reuse,RecipientAggregation aggregation,ReferenceSolve solve_policy,OptimizedRecipients recipient_policy,std::vector<double> weights):impl_(std::make_unique<Impl>(std::make_shared<Impl::Context>(s,q,m,origin,std::move(weights)),p,condition,optimize,reuse,aggregation,solve_policy,recipient_policy)) {}
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 void UndatedDtl::begin_root_reuse(const Tree& tree) const {

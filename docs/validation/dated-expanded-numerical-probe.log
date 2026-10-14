@@ -1,0 +1,8 @@
+{"case": "initial", "max_step": 0.005, "status": "success", "exit_code": 0, "wall_seconds": 0.02958404100000002}
+{"case": "duplication-100", "max_step": 0.005, "status": "success", "exit_code": 0, "wall_seconds": 0.297653791}
+{"case": "transfer-100", "max_step": 0.005, "status": "failed", "exit_code": 4, "wall_seconds": 0.14167475000000007}
+{"case": "transfer-100", "max_step": 0.0025, "status": "failed", "exit_code": 4, "wall_seconds": 0.142752}
+{"case": "transfer-100", "max_step": 0.00125, "status": "failed", "exit_code": 4, "wall_seconds": 0.14105091699999994}
+{"case": "transfer-100", "max_step": 0.0001, "status": "success", "exit_code": 0, "wall_seconds": 1.125185916}
+{"case": "transfer-100", "max_step": 5e-05, "status": "success", "exit_code": 0, "wall_seconds": 2.177278375}
+{"case": "loss-100", "max_step": 0.005, "status": "success", "exit_code": 0, "wall_seconds": 0.2966614999999999}

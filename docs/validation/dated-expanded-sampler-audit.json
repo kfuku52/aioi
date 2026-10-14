@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "checks": {
+    "family_label_sets": 72,
+    "contemporaneous_simulated_transfers": 25,
+    "ultrametric_perturbed_inputs": 392
+  },
+  "Yule": {
+    "draws": 20000,
+    "expected_mean": 2.181472265498201,
+    "observed_mean": 2.17935,
+    "mean_standard_errors": -0.18695113151435835,
+    "p1_standard_errors": 1.1903650948858877
+  },
+  "MSC": {
+    "draws": 20000,
+    "expected_concordance": 0.7547470392190384,
+    "observed_concordance": 0.75395,
+    "standard_errors": -0.26199128867644556
+  },
+  "limits": "analytic single-species pure-birth and zero-DTL MSC limits, transfer chronology and input/label checks; not full multi-species DTL normalization or joint DTL+MSC verification"
+}

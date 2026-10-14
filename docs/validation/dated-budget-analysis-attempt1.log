@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_analyze.py", line 204, in <module>
+    main()
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_analyze.py", line 121, in main
+    aggregates.append(dict(species=species, cap=cap, method=method, **aggregate(group)))
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_analyze.py", line 40, in aggregate
+    eta_zero=sum(r.get('eta', 0) <= 1e-5 for r in emitted),
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_analyze.py", line 40, in <genexpr>
+    eta_zero=sum(r.get('eta', 0) <= 1e-5 for r in emitted),
+TypeError: '<=' not supported between instances of 'NoneType' and 'float'

@@ -1,0 +1,60 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-dated-check
+Test project /opt/benchmark/user/repos/aioi/build-dated-check
+      Start  1: dated_correctness
+ 1/27 Test  #1: dated_correctness ..................   Passed   31.89 sec
+      Start  2: lu_batch_correctness
+ 2/27 Test  #2: lu_batch_correctness ...............   Passed    1.19 sec
+      Start  3: positive_recipients_correctness
+ 3/27 Test  #3: positive_recipients_correctness ....   Passed   10.76 sec
+      Start  4: solver_layout_correctness
+ 4/27 Test  #4: solver_layout_correctness ..........   Passed    0.45 sec
+      Start  5: root_stream_correctness
+ 5/27 Test  #5: root_stream_correctness ............   Passed    0.98 sec
+      Start  6: inside_reuse_correctness
+ 6/27 Test  #6: inside_reuse_correctness ...........   Passed    4.66 sec
+      Start  7: directional_root_correctness
+ 7/27 Test  #7: directional_root_correctness .......   Passed   29.15 sec
+      Start  8: recipient_nni_correctness
+ 8/27 Test  #8: recipient_nni_correctness ..........   Passed   45.18 sec
+      Start  9: rate_reuse_correctness
+ 9/27 Test  #9: rate_reuse_correctness .............   Passed    6.21 sec
+      Start 10: timing_correctness
+10/27 Test #10: timing_correctness .................   Passed    0.24 sec
+      Start 11: timing_contract
+11/27 Test #11: timing_contract ....................   Passed    0.51 sec
+      Start 12: reconciliation_reuse_correctness
+12/27 Test #12: reconciliation_reuse_correctness ...   Passed    5.76 sec
+      Start 13: msc_eta_contract
+13/27 Test #13: msc_eta_contract ...................   Passed    0.17 sec
+      Start 14: local_msc_correctness
+14/27 Test #14: local_msc_correctness ..............   Passed    0.23 sec
+      Start 15: local_msc_contract
+15/27 Test #15: local_msc_contract .................   Passed    0.25 sec
+      Start 16: model_correctness
+16/27 Test #16: model_correctness ..................   Passed   16.94 sec
+      Start 17: input_contract
+17/27 Test #17: input_contract .....................   Passed    0.42 sec
+      Start 18: validate_dna
+18/27 Test #18: validate_dna .......................   Passed    0.03 sec
+      Start 19: validate_aa
+19/27 Test #19: validate_aa ........................   Passed    0.02 sec
+      Start 20: validate_codon
+20/27 Test #20: validate_codon .....................   Passed    0.02 sec
+      Start 21: cli_contract
+21/27 Test #21: cli_contract .......................   Passed    0.22 sec
+      Start 22: dated_contract
+22/27 Test #22: dated_contract .....................   Passed    4.04 sec
+      Start 23: analysis_contract
+23/27 Test #23: analysis_contract ..................   Passed    0.87 sec
+      Start 24: dated_independent_reference
+24/27 Test #24: dated_independent_reference ........   Passed   13.99 sec
+      Start 25: x1_exact_reference
+25/27 Test #25: x1_exact_reference .................   Passed    2.08 sec
+      Start 26: local_msc_independent_reference
+26/27 Test #26: local_msc_independent_reference ....   Passed    0.45 sec
+      Start 27: msc_eta_independent_reference
+27/27 Test #27: msc_eta_independent_reference ......   Passed    1.38 sec
+
+100% tests passed, 0 tests failed out of 27
+
+Total Test time (real) = 178.10 sec

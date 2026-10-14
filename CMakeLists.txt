@@ -14,6 +14,7 @@ add_library(aioi_core
     src/observation/quality.cpp
     src/io/validation.cpp
     src/sequence/likelihood.cpp
+    src/reconciliation/dated.cpp
     src/reconciliation/undated.cpp
     src/reconciliation/positive_recipients.cpp
     src/research/local_msc.cpp
@@ -115,6 +116,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_dated_tests tests/unit/dated_tests.cpp)
+    target_link_libraries(aioi_dated_tests PRIVATE aioi_core)
+    add_test(NAME dated_correctness COMMAND aioi_dated_tests)
     add_executable(aioi_lu_batch_tests tests/unit/lu_batch_tests.cpp)
     target_link_libraries(aioi_lu_batch_tests PRIVATE aioi_core)
     add_test(NAME lu_batch_correctness COMMAND aioi_lu_batch_tests)
@@ -184,6 +188,9 @@ if(BUILD_TESTING)
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/cli_contract.cmake")
+    add_test(NAME dated_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/dated_contract.cmake")
     add_test(NAME analysis_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
@@ -195,6 +202,9 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
     endif()
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME dated_independent_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/dated_ode_verify.py"
+        --executable "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/dated-oracle")
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")

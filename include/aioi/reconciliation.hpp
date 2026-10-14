@@ -25,33 +25,52 @@ struct ReconciliationScore {
     double log_likelihood = 0;
     std::size_t bilinear_operations = 0;
 };
-class UndatedDtl {
+class ReconciliationBackend {
+public:
+    virtual ~ReconciliationBackend()=default;
+    virtual ReconciliationScore evaluate(const Tree&,double eta=0) const=0;
+    virtual std::unique_ptr<ReconciliationBackend> clone_parameters(DtlParameters) const=0;
+    virtual double ascertainment_probability() const=0;
+    virtual double extinction_residual() const {return 0;}
+    virtual double finite_process_bound() const {return 0;}
+    virtual LinearSolverStatistics linear_solver_statistics() const {return {};}
+    virtual ReconciliationCacheStatistics cache_statistics() const {return {};}
+    virtual std::size_t working_memory_bytes() const=0;
+    virtual void enter_root_scan(const Tree&) const {}
+    virtual void leave_root_scan() const {}
+    virtual std::string numerical_diagnostics() const {return "null";}
+};
+class UndatedDtl : public ReconciliationBackend {
 public:
     UndatedDtl(const Tree&, const QualityResult&, const std::map<std::string,std::string>&,
                DtlParameters, std::string origin="uniform", bool ascertainment=true,bool optimized=true,
                bool reuse_inside=true,RecipientAggregation reference_aggregation=RecipientAggregation::explicit_sum,
                ReferenceSolve reference_solve=ReferenceSolve::scalar,
-               OptimizedRecipients optimized_recipients=OptimizedRecipients::positive_exceptions);
+               OptimizedRecipients optimized_recipients=OptimizedRecipients::positive_exceptions,
+               std::vector<double> branch_weights={});
     ~UndatedDtl();
     UndatedDtl(const UndatedDtl&) = delete;
     UndatedDtl& operator=(const UndatedDtl&) = delete;
     Inside leaf(const std::string&) const;
     Inside join(const Inside&, const Inside&) const;
     double log_probability(const Inside&) const;
-    ReconciliationScore evaluate(const Tree&, double eta=0) const;
+    ReconciliationScore evaluate(const Tree&, double eta=0) const override;
     const std::vector<double>& extinction() const;
     const std::vector<double>& biological_extinction() const;
-    double ascertainment_probability() const;
-    double extinction_residual() const;
-    double finite_process_bound() const;
-    LinearSolverStatistics linear_solver_statistics() const;
-    ReconciliationCacheStatistics cache_statistics() const;
+    double ascertainment_probability() const override;
+    double extinction_residual() const override;
+    double finite_process_bound() const override;
+    LinearSolverStatistics linear_solver_statistics() const override;
+    ReconciliationCacheStatistics cache_statistics() const override;
     // Estimated owned working storage, excluding the shared immutable context.
     // Includes vector capacities and bounded inside-cache accounting, not RSS.
-    std::size_t working_memory_bytes() const;
+    std::size_t working_memory_bytes() const override;
     // Shares only immutable species/mapping/observation/origin configuration.
     // Rate-dependent extinction, solvers and inside caches are always rebuilt.
     std::unique_ptr<UndatedDtl> with_parameters(DtlParameters) const;
+    std::unique_ptr<ReconciliationBackend> clone_parameters(DtlParameters p) const override {return with_parameters(p);}
+    void enter_root_scan(const Tree& t) const override {begin_root_reuse(t);}
+    void leave_root_scan() const override {end_root_reuse();}
 private:
     friend class RootInsideReuse;
     void begin_root_reuse(const Tree&) const;
@@ -68,11 +87,11 @@ private:
 // No values are shared with a new parameter generation or the final verifier.
 class RootInsideReuse {
 public:
-    RootInsideReuse(const UndatedDtl* model,const Tree& tree):model_(model) {if(model_) model_->begin_root_reuse(tree);}
-    ~RootInsideReuse() {if(model_) model_->end_root_reuse();}
+    RootInsideReuse(const ReconciliationBackend* model,const Tree& tree):model_(model) {if(model_) model_->enter_root_scan(tree);}
+    ~RootInsideReuse() {if(model_) model_->leave_root_scan();}
     RootInsideReuse(const RootInsideReuse&)=delete;
     RootInsideReuse& operator=(const RootInsideReuse&)=delete;
 private:
-    const UndatedDtl* model_;
+    const ReconciliationBackend* model_;
 };
 }

@@ -37,7 +37,7 @@
         "eta": {"type": ["number", "null"], "minimum": 0, "maximum": 1},
         "observation_mode": {"enum": ["complete-assumption", "species-probabilities"]},
         "ascertainment": {"enum": ["at-least-one", "none"]},
-        "species_units": {"enum": ["topology", "coalescent", "time"]},
+        "species_units": {"enum": ["topology", "coalescent", "time", "substitutions"]},
         "coalescent_lengths_used": {"const": false},
         "origin": {"type": "object"},
         "dtl_parameters": {"type": "object"}

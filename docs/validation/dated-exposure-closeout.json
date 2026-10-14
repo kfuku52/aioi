@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-14",
+  "status": "passed",
+  "scope": "documentation-only checkpoint closeout",
+  "changed_documents": [
+    "README.md",
+    "docs/dated_and_exposure_models.md",
+    "docs/implementation_status.md",
+    "docs/model.md",
+    "benchmarks/generax/README.md",
+    "docs/five_method_comparison.md"
+  ],
+  "local_links_checked": 133,
+  "native_source_hashes_unchanged": 39,
+  "benchmark_execution_sources_unchanged": 5,
+  "binary_and_libraries_unchanged": true,
+  "original_manifest_files_unchanged": 21,
+  "original_manifest_and_zip_unchanged": true,
+  "budget_readout_hash_preserved": true,
+  "five_method_numeric_tables_preserved": true,
+  "standing_five_evidence": {
+    "rows": 560,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 560,
+    "measurement_session": "2026-10-14T10:58:37+0900"
+  },
+  "new_build_test_or_inference_runs": false
+}

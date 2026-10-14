@@ -1,5 +1,191 @@
 # Development-only GeneRax accuracy comparison
 
+## Dated/exposure closeout (2026-10-14)
+
+The extension investigation is closed at this checkpoint. Ordinary constant-
+undated DL/DTL/DTLX remains the baseline, while dated and scaled exposure remain
+implemented experimental features with all frozen sources/results retained.
+The workflows below describe completed studies and replication, not scheduled
+continuation. [Conclusions and restart conditions](../../docs/dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14)
+require targeted numerical/optimizer/model-error evidence before another broad
+registered comparison. Independent new families confirm any proposed benefit;
+existing repeated conditions or budget levels do not add independent families.
+
+The standing five-method protocol continues unchanged with GeneRax DL/DTL and
+aioi DL/DTL/DTLX on every input. Refresh it with the actual changed binary for
+future inference/optimizer/performance changes, including ordinary-undated
+changes. Keep all statuses/denominators and verify exact keys/output inventories
+for reuse; preserve historical timing conditions. This documentation closeout
+does not initiate a new timing run or alter the current560/560-success readout.
+
+## Correct-input budget ladder
+
+`dated-budget-ladder-v1` is registered before measurement and retains **all72**
+families from the expanded study, correct inputs only (32/32/8 at8/16/32 species).
+Every family receives all nine dated/constant/scaled × DL/DTL/DTLX methods at
+6000,20000,60000 counted-evaluation ceilings: **1944 scheduled commands**.
+All three levels share300s whole-command wall and200 rounds **per search start**,
+K4/NNI/all-root eligibility, ML, sequence seed/root-eta profiling/support off,
+one worker and one timing repeat. Search caps reserve29 final/diagnostic trials.
+Each level starts independently from the same original input tree. It is not an
+optimizer continuation; DTLX's adaptive boundary/positive-start allocation can
+change with the cap. A larger cap need not improve the returned RF/root accuracy
+or even the cross-run terminal objective.
+
+The27 cap/method combinations rotate by family index. No completed method,
+failure or family is skipped based on outcomes. The6000 level is measured afresh:
+the historical20s/40-round runs are not reused under the new execution identity.
+Unrelated host load and temperature are not controlled; start load averages are
+saved. Do not overlap this study's timed commands with its audits or native builds.
+
+```sh
+python3 benchmarks/generax/dated_budget_ladder.py setup \
+  --source benchmarks/results/dated-exposure-expanded-v1 \
+  --directory benchmarks/results/dated-budget-ladder-v1 --aioi build-dated/aioi
+python3 benchmarks/generax/dated_budget_ladder.py run \
+  --directory benchmarks/results/dated-budget-ladder-v1 --aioi build-dated/aioi
+# Run the following only after all timed commands have finished.
+python3 benchmarks/generax/dated_budget_analyze.py \
+  --directory benchmarks/results/dated-budget-ladder-v1 \
+  --tables docs/dated_budget_ladder_tables.md
+PYTHONPATH="$PWD/.bench-deps/dtlx-python:$PWD/.bench-deps/python" "$BENCH_PYTHON" \
+  benchmarks/generax/dated_budget_verify.py \
+  --directory benchmarks/results/dated-budget-ladder-v1 --aioi build-dated/aioi
+PYTHONPATH="$PWD/.bench-deps/python" "$BENCH_PYTHON" benchmarks/generax/dated_budget_figures.py \
+  --directory benchmarks/results/dated-budget-ladder-v1 \
+  --output docs/validation/dated-budget-figures
+```
+
+The writer resumes only verified exact keys/inventories, preserves all statuses,
+and rejects an unfinished run directory until its interruption is inspected.
+The original expanded input/source bundle remains unchanged. The new suite
+records native executable/libraries/source checksums and copied input checksums.
+Report success/partial/failed/timeout/late/missing and all denominators; operational
+normal termination is not global convergence. DTLX boundary termination and
+positive-start attempts/skips are separate diagnostics. `parameter_diagnostics`
+counts describe the final estimator object, not necessarily all earlier DTLX
+stages; completed/partial parameter-fit trace stages are also counted.
+Return-pair family bootstrap intervals are exploratory; missing-output algebraic
+bounds are distinct. Resource medians include failures; faster failure is not
+speed improvement. The unchanged standing five-method regression remains a
+separate suite with GeneRax DL/DTL and aioi DL/DTL/DTLX on every input.
+
+## Expanded dated / species-branch exposure validation
+
+The frozen `dated-exposure-expanded-v1` study increases the four-family pilot
+to **72 independent families**: 32 at8 species,32 at16, and8 at32. The core
+has8 independent families per generating DL/DTL/DTLX/MSC regime per size;
+32 species is a correct-input stress panel with2 per regime. There are392
+inputs and3528 scheduled runs for all nine combinations of
+dated/constant-undated/scaled-undated and DL/DTL/DTLX. Six conditions share each
+core family's alignment, mapping, truth and NJ start, so they are paired
+observations rather than six independent families.
+
+The setup records its protocol before generating outcomes. Species trees are
+independently generated random coalescence topologies, crown1 and finite stem.5.
+Nonempty DTL-family draws are admitted without copy-count or accuracy filtering;
+only extinct draws are retried and their histories remain logged. MSC is an
+independent Kingman model with population.35, not a DTLX generator. Sequences
+are JC300 with independent molecular gene lengths. Species-time inputs are
+correct or globally age-warped (power1.6/.65); species substitution lengths have
+lognormal rate differences (sigma1), estimation error (sigma.65), or both with
+young ages. These rate errors concern supplied species phylograms, not a joint
+clock-fitting experiment on the gene alignment.
+
+Inference uses ML, NNI/all roots,40 rounds/K4, sequence seed and root-eta profile
+off,1 worker, **20s whole-command deadline and6000 total counted evaluations**
+(search5971 plus29 reserved final/diagnostic trials). Default dated step.005 and
+mandatory final half-step verification are retained. Uniform branch-time origin
+in dated differs from uniform species-branch origin in undated; neither is the
+simulator's point origin at stem top. Shared ceilings do not give equal consumed
+time/work or establish ML convergence. The prior complete four-family study
+and the standing five-method regression comparison remain separate evidence.
+
+```sh
+# Fresh directory only; setup refuses to overwrite historical evidence.
+python3 benchmarks/generax/dated_expanded_study.py setup \
+  --directory benchmarks/results/dated-exposure-expanded-reproduction \
+  --aioi build-dated/aioi --seed 2026101421
+python3 benchmarks/generax/dated_expanded_study.py run \
+  --directory benchmarks/results/dated-exposure-expanded-reproduction \
+  --aioi build-dated/aioi
+
+# After serial timing finishes: analysis and independent audits.
+python3 benchmarks/generax/dated_expanded_analyze.py \
+  --directory benchmarks/results/dated-exposure-expanded-reproduction \
+  --report docs/dated-expanded-reproduction.md
+python3 benchmarks/generax/dated_expanded_sampler_audit.py \
+  --directory benchmarks/results/dated-exposure-expanded-reproduction
+PYTHONPATH="$PWD/.bench-deps/dtlx-python:$PWD/.bench-deps/python" "$BENCH_PYTHON" \
+  benchmarks/generax/dated_expanded_verify.py \
+  --directory benchmarks/results/dated-exposure-expanded-reproduction \
+  --aioi build-dated/aioi
+```
+
+Each native execution saves the exact command, binary/non-system-library/host
+fingerprints, frozen input/source hashes, output inventory, peak process RSS and
+time. Restart only reuses an exact execution key with a verified inventory;
+failed/timeout records remain failures. An exclusive writer lock refuses
+concurrent writes. Never remove another writer's lock or replace a failing run
+with a selected retry. Timed runs remain serial and do not overlap tests/audits.
+
+`dated_chronology_suite.json` prospectively registers a separate branch-specific
+age-error panel, selecting the first2 families per core size/regime by metadata
+(16 existing families,144 additional runs, **0 new independent families**).
+Positive internal age excesses above the older child are multiplied by
+lognormal sigma.8 and crown-normalized; ancestors remain older than descendants
+but incomparable nodes may reverse order. All selected inputs are retained.
+Correct-input counterparts are the preserved primary measurements.
+
+```sh
+python3 benchmarks/generax/dated_expanded_chronology.py setup \
+  --source benchmarks/results/dated-exposure-expanded-v1 \
+  --registration benchmarks/generax/dated_chronology_suite.json \
+  --directory benchmarks/results/dated-exposure-chronology-v1 --aioi build-dated/aioi
+python3 benchmarks/generax/dated_expanded_chronology.py run \
+  --source benchmarks/results/dated-exposure-expanded-v1 \
+  --registration benchmarks/generax/dated_chronology_suite.json \
+  --directory benchmarks/results/dated-exposure-chronology-v1 --aioi build-dated/aioi
+python3 benchmarks/generax/dated_chronology_analyze.py \
+  --source benchmarks/results/dated-exposure-expanded-v1 \
+  --directory benchmarks/results/dated-exposure-chronology-v1 \
+  --report docs/dated_chronology_evaluation.md
+```
+
+The independent verifier checks every emitted rooted/unrooted RF and root
+partition with DendroPy, every command/key/inventory/schema/cap/trace/RSS, and
+unused-input invariance. Fixed-final likelihood replay is explicitly sampled
+(first2 emitted correct outputs per size/method), rather than claimed for all
+outputs. Use `--replay-condition chronology_error` for the supplement. Family
+bootstrap intervals are exploratory; all status denominators and algebraic
+best/worst missing-RF/root bounds remain visible. Quick failures must not be
+interpreted as speed gains. Raw local results remain development evidence,
+with no native Python dependency and no publication.
+
+The completed readout is [expanded findings](../../docs/dated_exposure_expanded_evaluation.md),
+with [all condition tables](../../docs/dated_exposure_expanded_tables.md) and
+[chronology results](../../docs/dated_chronology_evaluation.md). The main run has
+3528 rows (success156/partial3211/failed149/timeout12), supplement144
+(success6/partial133/failed5). Main/supplement audits pass3367/139 emitted trees;
+54/36 fixed-final replay samples agree within9.1e-13. Intervals with fewer
+than2 paired families are unavailable, rather than singleton zero-width claims.
+Fixed balanced8-species T100 fails under the default/hazard-limited grid and
+succeeds at actual smaller steps; these probes never replace primary failures.
+The standing five-method readout reuses560 exact-key/inventory-verified
+measurements for the unchanged frozen binary, with their original14 Oct timings.
+
+```sh
+python3 benchmarks/generax/dated_numerical_probe.py \
+  --directory benchmarks/results/dated-numerical-reproduction \
+  --resource benchmarks/results/dated-expanded-resource-v1 --aioi build-dated/aioi
+python3 benchmarks/generax/dated_expanded_cross_audit.py \
+  --primary benchmarks/results/dated-exposure-expanded-v1 \
+  --chronology benchmarks/results/dated-exposure-chronology-v1 \
+  --probes benchmarks/results/dated-expanded-numerical-v1 \
+  --registration docs/validation/dated-expanded-chronology-registration.json \
+  --aioi build-dated/aioi
+```
+
 ## Reusable five-method report
 
 The standing comparison now lives in `fair_compare.py` and `fair_suite.json`.
@@ -532,3 +718,35 @@ order; all partials, failures and timeouts are kept. Deep ladders are constructe
 directly for kernel measurements, while CLI input nesting limitations are
 reported separately. Never interpret inclusive phase sums or fixed-work1000-leaf
 completion as complete large-tree inference acceptance.
+
+### Dated/species-substitution exposure pilot (2026-10-14)
+
+`dated_exposure_study.py setup/run/report` is a separate prespecified suite:
+`dated-exposure-pilot-v1`, seed2026101401, 4 independent DL/DTL/DTLX/MSC families,
+20 paired inputs, nine models on every input. It does not replace or mix into the
+standing GeneRax five-method suite. Source/binary/libraries/host/protocol are
+frozen before generation; exact execution keys and output inventories govern
+reuse. The finite-time DTL sampler retains histories and all empty-family redraws;
+MSC has a separate analytic quartet-frequency audit. No inferred history accuracy
+is claimed. One family per regime is descriptive only.
+
+Conditions are metadata-defined correct dates, younger/older internal dates,
+heterogeneous species substitution speeds, and species branch estimation errors.
+Gene substitution lengths are independent and fixed for sequence generation.
+Shared ceilings are60s and20000 counted native evaluations, including mandatory
+final/diagnostic work; consumed time/evaluations differ. One worker, JC100sites,
+NJ start, root all, SPR radius5/K8, ML, sequence seed off. All failures, partials,
+timeouts and missing/undefined metric denominators stay in the report.
+
+```sh
+python3 benchmarks/generax/dated_exposure_study.py setup \
+  --directory benchmarks/results/dated-exposure-new --aioi build-dated/aioi
+python3 benchmarks/generax/dated_exposure_study.py run \
+  --directory benchmarks/results/dated-exposure-new --aioi build-dated/aioi
+PYTHONPATH="$PWD/.bench-deps/dtlx-python:$PWD/.bench-deps/python" "$BENCH_PYTHON" \
+  benchmarks/generax/dated_exposure_verify.py \
+  --directory benchmarks/results/dated-exposure-new --aioi build-dated/aioi
+```
+
+Run verification only after primary measurement completes. Model definitions and
+mathematical test scope are in `docs/dated_and_exposure_models.md`.

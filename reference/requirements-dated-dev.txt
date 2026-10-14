@@ -1,0 +1,3 @@
+# Independent dated ODE reference only; never required by native builds/runtime.
+numpy==2.5.4
+scipy==1.18.1

@@ -1,0 +1,1 @@
+{"status": "passed", "cases": 96, "max_log_error": 3.1299407510232413e-12, "oracle": "simultaneous_clades_DOP853_rtol2e-12_atol2e-14_origin_augmented_ODE"}

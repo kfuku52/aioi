@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "scheduled_runs": 180,
+  "statuses": {
+    "success": 180
+  },
+  "checks": {
+    "output_inventories": 180,
+    "exact_execution_keys": 180,
+    "native_schema": 180,
+    "shared_cap": 180,
+    "monotone_trace": 180,
+    "fixed_final_score_replays": 180,
+    "independent_rooted_RF": 180,
+    "independent_root_correctness": 180,
+    "independent_unrooted_RF": 180
+  },
+  "max_joint_replay_error": 2.2737367544323206e-13,
+  "max_reconciliation_replay_error": 1.7763568394002505e-15,
+  "source_sha256": "d69605836ad150274bc4193609ab73396f8e3ccec248925244212eb30f3a2612",
+  "limits": "RF/root and native fixed final score replay; not event history accuracy, global ML certification or independent continuous DTL oracle"
+}

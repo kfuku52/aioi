@@ -1,0 +1,12 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-dated-check
+Test project /opt/benchmark/user/repos/aioi/build-dated-check
+    Start 24: dated_independent_reference
+1/3 Test #24: dated_independent_reference .......   Passed   12.52 sec
+    Start 26: local_msc_independent_reference
+2/3 Test #26: local_msc_independent_reference ...   Passed    0.49 sec
+    Start 27: msc_eta_independent_reference
+3/3 Test #27: msc_eta_independent_reference .....   Passed    2.25 sec
+
+100% tests passed, 0 tests failed out of 3
+
+Total Test time (real) =  15.26 sec

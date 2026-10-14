@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_verify.py", line 146, in <module>
+    main()
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_verify.py", line 24, in main
+    check_freeze(root, a.aioi)
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/dated_budget_ladder.py", line 39, in check_freeze
+    assert engine(binary) == v['engine'] and host() == v['host']
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

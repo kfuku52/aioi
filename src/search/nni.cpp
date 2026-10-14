@@ -15,13 +15,13 @@ namespace aioi {
 double eta_regularization(double eta,double linear,double precision,double center) {
     return -linear*eta-precision*(eta-center)*(eta-center);
 }
-JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const UndatedDtl* dtl,double eta,double penalty,double precision,double center) {
+JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const ReconciliationBackend* dtl,double eta,double penalty,double precision,double center) {
     JointScore score;score.sequence=sequence.evaluate(tree);
     if(dtl) {const auto r=dtl->evaluate(tree,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
     score.parameter_prior=eta_regularization(eta,penalty,precision,center);
     score.objective=score.sequence+score.reconciliation+score.parameter_prior;return score;
 }
-RootEtaProfile profile_root_eta(const Tree& tree,const UndatedDtl& dtl,const JointScore& baseline,
+RootEtaProfile profile_root_eta(const Tree& tree,const ReconciliationBackend& dtl,const JointScore& baseline,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision,double center,std::optional<double> hint) {
     TimingScope timing(TimingPhase::root_eta_profile);
@@ -127,7 +127,7 @@ std::vector<Tree> root_candidates(const Tree& tree) {
     }
     timing_count(TimingCounter::root_candidates,result.size());return result;
 }
-SearchResult search_nni(Tree tree,SequenceLikelihood& seq,const UndatedDtl* dtl,double eta,SearchOptions options) {
+SearchResult search_nni(Tree tree,SequenceLikelihood& seq,const ReconciliationBackend* dtl,double eta,SearchOptions options) {
     SearchModel model{seq,dtl,eta,{},{}};
     return search_joint(std::move(tree),model,options);
 }

@@ -221,7 +221,7 @@ void parameter_tests() {
     std::map<std::string,std::string> mapping{{"a","S"},{"b","S"},{"c","S"}};
     aioi::SubstitutionParameters sp;aioi::DtlParameters p{.01,0,.05};
     aioi::SequenceLikelihood seq(r.alignment,aioi::make_substitution(r.model,aioi::Datatype::dna,sp));
-    auto d=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,mapping,p,"crown",true);
+    std::unique_ptr<aioi::ReconciliationBackend> d=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,mapping,p,"crown",true);
     aioi::SearchModel model{seq,d.get(),0,{}};auto score=aioi::score_tree(tree,seq,d.get(),0);const double initial=score.objective;
     aioi::ParameterEstimator fit(r,mapping,"crown",true,false,sp,p,d,model);std::size_t n=1;
     expect(fit.fit(tree,score,n,10000),"DTL ML fit completes");expect(score.objective>initial,"DTL ML improves actual likelihood");
@@ -233,7 +233,7 @@ void parameter_tests() {
     expect(p.transfer==0&&d->finite_process_bound()<1,"DL zero axis and finite domain retained");
     auto r1=r;r1.reconciliation="none";r1.model=aioi::parse_model("HKY",aioi::Datatype::dna);r1.alignment=aioi::parse_fasta(">a\nAAAAAAAACCCCGGGGGGTT\n","dna");
     const auto leaf=aioi::parse_newick("a;",false);aioi::SubstitutionParameters q;
-    aioi::SequenceLikelihood s1(r1.alignment,aioi::make_substitution(r1.model,aioi::Datatype::dna,q));std::unique_ptr<aioi::UndatedDtl> no_dtl;
+    aioi::SequenceLikelihood s1(r1.alignment,aioi::make_substitution(r1.model,aioi::Datatype::dna,q));std::unique_ptr<aioi::ReconciliationBackend> no_dtl;
     aioi::SearchModel m1{s1,nullptr,0,{}};auto sc=aioi::score_tree(leaf,s1,nullptr,0);aioi::ParameterEstimator f1(r1,{{"a","S"}},"crown",true,false,q,p,no_dtl,m1);n=1;
     for(unsigned pass=0;pass<8;++pass) expect(f1.fit(leaf,sc,n,10000),"Frequency ML completes");
     for(unsigned i=0;i<4;++i) close(q.frequencies[i],std::vector<double>{.4,.2,.3,.1}[i],2e-4,"Frequency ML vs multinomial analytic maximum");
@@ -245,7 +245,7 @@ void parameter_tests() {
     expect(gc.sequence>=g_before-1e-8&&gp.exchangeabilities.back()==1,"DNA ML improves and keeps identifiable GTR anchor");
     close(gc.sequence,aioi::reference_sequence_log_likelihood(tree,aioi::compress_patterns(rg.alignment),aioi::make_substitution(rg.model,aioi::Datatype::dna,gp)),1e-8,"Estimated DNA/Gamma/I independent pruning");
     for(std::size_t cap=1;cap<=80;++cap) {
-        aioi::SubstitutionParameters x;auto p0=p;std::unique_ptr<aioi::UndatedDtl> none;
+        aioi::SubstitutionParameters x;auto p0=p;std::unique_ptr<aioi::ReconciliationBackend> none;
         aioi::SequenceLikelihood qseq(rg.alignment,aioi::make_substitution(rg.model,aioi::Datatype::dna,x));
         aioi::SearchModel qmodel{qseq,nullptr,0,{}};auto qscore=aioi::score_tree(tree,qseq,nullptr,0);const auto before=qscore.objective;std::size_t used=1;
         aioi::ParameterEstimator fit(rg,mapping,"uniform",true,false,x,p0,none,qmodel);fit.fit_sequence(tree,qscore,used,cap);
@@ -258,7 +258,7 @@ void parameter_tests() {
     for(unsigned i=0;i<12;++i) {q.kappa=i%2?3:7;q.gamma_shape=i%3?.6:1.3;const auto sub=aioi::make_substitution(h,aioi::Datatype::dna,q);cache.set_substitution(sub);auto t=aioi::root_candidates(tree)[i%3];t.nodes[0].length=.01*(i+1);close(cache.evaluate(t),aioi::reference_sequence_log_likelihood(t,aioi::compress_patterns(r.alignment),sub),1e-8,"Transition cache invalidation across Q/rates/root/length changes");}
     // Every truncation must leave an independently re-evaluable incumbent.
     for(std::size_t cap=1;cap<=80;++cap) {
-        aioi::SubstitutionParameters x;auto p0=aioi::DtlParameters{.1,0,.2};auto d0=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,mapping,p0);
+        aioi::SubstitutionParameters x;auto p0=aioi::DtlParameters{.1,0,.2};std::unique_ptr<aioi::ReconciliationBackend> d0=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,mapping,p0);
         aioi::SearchModel m0{seq,d0.get(),0,{}};auto c0=aioi::score_tree(tree,seq,d0.get(),0);const double before=c0.objective;std::size_t used=1;
         aioi::ParameterEstimator f0(r,mapping,"uniform",true,false,x,p0,d0,m0);f0.fit(tree,c0,used,cap);
         expect(used<=cap&&c0.objective>=before-1e-8,"Parameter budget and monotone incumbent");close(c0.objective,aioi::score_tree(tree,seq,d0.get(),m0.eta).objective,1e-8,"Interrupted parameter model restoration");
@@ -269,7 +269,7 @@ void parameter_tests() {
     auto tx=aioi::parse_newick("((a:0.1,c:0.1):0.1,b:0.1);",false);
     for(std::size_t cap:{1,2,5,20,80,250,800,4000}) {
         aioi::SubstitutionParameters x;auto px=aioi::DtlParameters{.1,.1,.2};
-        auto dx=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,px);
+        std::unique_ptr<aioi::ReconciliationBackend> dx=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,px);
         aioi::SearchModel mod{seq,dx.get(),0,{}};auto scx=aioi::score_tree(tx,seq,dx.get(),0);const double before=scx.objective;std::size_t used=1;
         aioi::ParameterEstimator fx(rx,mx,"uniform",true,true,x,px,dx,mod);fx.fit(tx,scx,used,cap);
         expect(used<=cap&&scx.objective>=before-1e-8,"Coupled T eta budget retains boundary incumbent");
@@ -306,7 +306,7 @@ void parameter_tests() {
     // Penalized coupled parameter fits must restore the same criterion at every
     // budget interruption, rather than comparing ML trials to penalized states.
     for(std::size_t cap:{1,5,50,500,3000}) {
-        aioi::SubstitutionParameters sp;auto p=aioi::DtlParameters{.1,.1,.2};auto d=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,p);
+        aioi::SubstitutionParameters sp;auto p=aioi::DtlParameters{.1,.1,.2};std::unique_ptr<aioi::ReconciliationBackend> d=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,p);
         aioi::SearchModel model{seq,d.get(),.2,{}};model.eta_penalty=4;
         model.eta_precision=precision;model.eta_center=center;model.eta_hint=.9;
         auto score=aioi::score_tree(tx,seq,d.get(),.2,4,precision,center);std::size_t used=1;const double before=score.objective;
@@ -318,7 +318,7 @@ void parameter_tests() {
     std::array<std::size_t,2> counts{};std::array<double,2> objectives{},etas{};
     for(unsigned scenario=0;scenario<2;++scenario) {
       for(unsigned hinted=0;hinted<2;++hinted) {
-        aioi::SubstitutionParameters sp;auto p=scenario?aioi::DtlParameters{.01,.01,.1}:aioi::DtlParameters{.1,.1,.2};auto d=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,p);
+        aioi::SubstitutionParameters sp;auto p=scenario?aioi::DtlParameters{.01,.01,.1}:aioi::DtlParameters{.1,.1,.2};std::unique_ptr<aioi::ReconciliationBackend> d=std::make_unique<aioi::UndatedDtl>(rx.species_tree,rx.quality,mx,p);
         const double initial_eta=scenario?.25:.2; aioi::SearchModel model{seq,d.get(),initial_eta,{}};if(hinted) model.eta_hint=.2;
         auto score=aioi::score_tree(tx,seq,d.get(),initial_eta);counts[hinted]=1;
         aioi::ParameterEstimator fit(rx,mx,"uniform",true,true,sp,p,d,model);fit.fit(tx,score,counts[hinted],10000);objectives[hinted]=score.objective;etas[hinted]=model.eta;
@@ -339,7 +339,7 @@ void incremental_tests() {
     auto substitution=aioi::make_substitution(model,aioi::Datatype::dna,params);
     aioi::SequenceLikelihood cached(alignment,substitution),full(alignment,substitution,false);
     std::mt19937 random(20261027);
-    std::unique_ptr<aioi::UndatedDtl> dtl,reference;
+    std::unique_ptr<aioi::ReconciliationBackend> dtl,reference;
     for(unsigned i=0;i<10000;++i) {
         if(i%100==0) {
             params.exchangeabilities={1.,2.+(i%7),.7,1.4,3.2,1};params.gamma_shape=.2+.1*(i%9);params.frequencies={.4,.1,.2,.3};

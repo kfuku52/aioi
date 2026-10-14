@@ -1,0 +1,37 @@
+{
+  "registered_before_primary_completion": true,
+  "recorded_utc": "2026-10-14T03:12:30.495011+00:00",
+  "registration_sha256": "cb956ca02bc38f3b5e13ed952cec652be9d7c2abf385fb1dd5c1d2f8e488abcb",
+  "registration": {
+    "suite": "dated-exposure-chronology-v1",
+    "registered_utc": "2026-10-14T03:11:07Z",
+    "primary_suite": "dated-exposure-expanded-v1",
+    "selection": "replicate < 2; species 8 or16; all four generating regimes",
+    "independent_families": 16,
+    "additional_independent_families": 0,
+    "seed_offset": 200000000,
+    "date_error": "each internal positive age excess above older child multiplied by independent lognormal sigma.8 mean1; crown normalized1; tips0",
+    "age_order": "ancestral parent-child order preserved; incomparable internal nodes may reverse",
+    "conditions": [
+      "chronology_error"
+    ],
+    "methods": [
+      "dated_DL",
+      "dated_DTL",
+      "dated_DTLX",
+      "undated_DL",
+      "undated_DTL",
+      "undated_DTLX",
+      "scaled_DL",
+      "scaled_DTL",
+      "scaled_DTLX"
+    ],
+    "wall_seconds": 20,
+    "total_counted_ceiling": 6000,
+    "scheduled_runs": 144,
+    "correct_baseline": "exact archived primary correct-input rows; no retiming or accuracy-based replacement",
+    "admission": "metadata selection only; all selected families retained even if some have no reversed node pairs",
+    "purpose": "supplement monotone age warps with branch-specific chronology error; analyze paired RF/root changes and failures, without claiming global ML or rigorous time-grid error certification"
+  },
+  "primary_log_last_line": "{\"done\": 1172, \"total\": 3528, \"family\": \"DTLX-s8-05\", \"condition\": \"species_length_error\", \"method\": \"undated_DTLX\", \"status\": \"partial\", \"wall\": 0.046, \"reused\": false}"
+}

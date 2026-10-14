@@ -1,0 +1,10 @@
+{
+  "recorded_utc": "20261014T035838Z",
+  "dead_writer_pid": 52060,
+  "saved_rows": 2359,
+  "interrupted_directories": [
+    "benchmarks/results/dated-exposure-expanded-v1/runs/DTL-s16-03/species_length_error/dated_DTLX"
+  ],
+  "quarantine": "benchmarks/results/dated-exposure-expanded-v1/interrupted/20261014T035838Z",
+  "policy": "saved exact-key measurements are verified and reused; interrupted command has no completed measurement and is separately preserved"
+}

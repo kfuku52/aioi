@@ -1,0 +1,9 @@
+-- Install configuration: "Release"
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/lib/libhmsbeagle.1.dylib
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/lib/libhmsbeagle.dylib
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/lib/libhmsbeagle-cpu.41.so
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/bin/aioi
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/share/aioi/LICENSE
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/share/aioi/THIRD_PARTY_NOTICES
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/share/aioi/dependencies.lock.json
+-- Installing: /opt/benchmark/user/repos/aioi/install-dated/share/aioi/licenses/beagle-LICENSE.txt

@@ -1,4 +1,5 @@
 #include "aioi/parameters.hpp"
+#include "aioi/dated.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
@@ -13,15 +14,16 @@
 
 namespace aioi {
 namespace {
-constexpr double rate_upper=20,negative_infinity=-std::numeric_limits<double>::infinity();
+constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
 }
 ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::string,std::string> m,
     std::string origin,bool ascertainment,bool estimate_eta,SubstitutionParameters& s,
-    DtlParameters& p,std::unique_ptr<UndatedDtl>& d,SearchModel& model,bool reuse_rate_trials):
+    DtlParameters& p,std::unique_ptr<ReconciliationBackend>& d,SearchModel& model,bool reuse_rate_trials):
     report_(r),mapping_(std::move(m)),origin_(std::move(origin)),ascertainment_(ascertainment),
     estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model),reuse_rate_trials_(reuse_rate_trials) {
-    if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting propensities must be within [0,20]");
+    const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
+    if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting rates exceed recorded bounds");
     if(s.kappa<.01||s.kappa>100||s.invariant_fraction>.99) invalid("ML starting DNA parameters exceed recorded optimization bounds");
     if(r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
     if(r.model.base=="GTR") {
@@ -29,11 +31,13 @@ ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::s
         for(double x:s.exchangeabilities) if(x<1e-4||x>1e4) invalid("ML relative exchangeabilities must be within [0.0001,10000]");
     }
 }
-std::unique_ptr<UndatedDtl> ParameterEstimator::make_dtl(DtlParameters p) const {
-    if(dtl_) return dtl_->with_parameters(p);
-    return std::make_unique<UndatedDtl>(report_.species_tree,report_.quality,mapping_,p,origin_,ascertainment_);
+std::unique_ptr<ReconciliationBackend> ParameterEstimator::make_dtl(DtlParameters p) const {
+    if(dtl_) return dtl_->clone_parameters(p);
+    return make_reconciliation(report_,mapping_,p,origin_,ascertainment_);
 }
 bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    const double rate_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
+    const double rate_upper=report_.dtl_mode=="dated"?100:20;
     auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
     // Every parameter trial uses the actual likelihood; infeasible processes are
     // rejected. Numerical failures propagate, rather than becoming dummy scores.
@@ -43,13 +47,13 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
         auto same=[](const DtlParameters& a,const DtlParameters& b) {return a.duplication==b.duplication&&a.transfer==b.transfer&&a.loss==b.loss;};
         // Extinction, hidden propagation and ascertainment do not depend on eta.
         // Keep one backend for consecutive eta trials; its subtree keys include eta.
-        DtlParameters cached_rates=rates_;std::unique_ptr<UndatedDtl> cached;
+        DtlParameters cached_rates=rates_;std::unique_ptr<ReconciliationBackend> cached;
         using RateKey=std::array<std::uint64_t,3>;using ScoreKey=std::array<std::uint64_t,4>;
         auto key=[](const DtlParameters& p) {return RateKey{std::bit_cast<std::uint64_t>(p.duplication),std::bit_cast<std::uint64_t>(p.transfer),std::bit_cast<std::uint64_t>(p.loss)};};
         // Numeric backends live only in this fit. Scalar DTL scores may survive
         // branch/Q updates, which do not enter DTL, for the exact same ordered
         // mapped topology. No symmetric reordering or rounded rate/eta keys.
-        struct Backend {RateKey key;std::unique_ptr<UndatedDtl> value;};
+        struct Backend {RateKey key;std::unique_ptr<ReconciliationBackend> value;};
         std::list<Backend> backends;
         if(reuse_rate_trials_) {
             std::string shape;
@@ -86,7 +90,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             }
             try {
                 if(!found) {
-                    const UndatedDtl* backend=nullptr;
+                    const ReconciliationBackend* backend=nullptr;
                     if(same(p,rates_)) {backend=dtl_.get();++backend_reuses_;}
                     else if(!reuse_rate_trials_) {
                         if(cached&&same(p,cached_rates)) {backend=cached.get();++backend_reuses_;}
@@ -95,7 +99,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
                         if(cached&&same(p,cached_rates)) {++backend_reuses_;}
                         else {
                             auto hit=std::find_if(backends.begin(),backends.end(),[&](const auto& b) {return b.key==rk;});
-                            std::unique_ptr<UndatedDtl> selected;
+                            std::unique_ptr<ReconciliationBackend> selected;
                             if(hit!=backends.end()) {selected=std::move(hit->value);backends.erase(hit);++backend_reuses_;++rate_backend_hits_;timing_count(TimingCounter::dtl_rate_backend_hits);}
                             // The active trial slot is the original one-backend
                             // baseline cache, including large models. Only the
@@ -127,6 +131,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
         };
         bool complete=true;std::vector<DtlParameters> starts{rates_};
         if(first_) {starts.push_back({.01,report_.reconciliation=="DL"?0:.01,.1});starts.push_back({.3,report_.reconciliation=="DL"?0:.1,1});}
+        if(first_&&report_.dtl_mode=="dated") for(std::size_t j=1;j<starts.size();++j) {starts[j].duplication/=report_.time->scale;starts[j].transfer/=report_.time->scale;starts[j].loss/=report_.time->scale;}
         std::vector<double> eta_starts{model_.eta,.2,.5};
         if(first_&&estimate_eta_&&model_.eta_hint) {
             bool duplicate=false;
@@ -139,15 +144,15 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             if(!evaluate(p,eta,local)) {complete=false;break;}
             if(start_index==3) ++eta_hint_starts_;
             std::vector<unsigned> dimensions{0,2};if(report_.reconciliation!="DL") dimensions.insert(dimensions.begin()+1,1);
-            std::vector<double> simplex_start;for(auto axis:dimensions) simplex_start.push_back(std::log1p(rate(p,axis)));
+            std::vector<double> simplex_start;for(auto axis:dimensions) simplex_start.push_back(std::log1p(rate(p,axis)*rate_scale));
             const double eta_scale=std::log1p(rate_upper);
             if(estimate_eta_) simplex_start.push_back(eta*eta_scale);
             JointScore simplex_score=local;
             const auto simplex=maximize_simplex(simplex_start,local.objective,0,std::log1p(rate_upper),[&](const auto& x,double& f) {
-                auto q=p;for(std::size_t i=0;i<dimensions.size();++i) rate(q,dimensions[i])=std::expm1(x[i]);JointScore s;
+                auto q=p;for(std::size_t i=0;i<dimensions.size();++i) rate(q,dimensions[i])=std::expm1(x[i])/rate_scale;JointScore s;
                 if(!evaluate(q,estimate_eta_?x.back()/eta_scale:eta,s)) return false;f=s.objective;if(f>simplex_score.objective) simplex_score=s;return true;
             });
-            for(std::size_t i=0;i<dimensions.size();++i) rate(p,dimensions[i])=std::expm1(simplex.x[i]);
+            for(std::size_t i=0;i<dimensions.size();++i) rate(p,dimensions[i])=std::expm1(simplex.x[i])/rate_scale;
             if(estimate_eta_) eta=simplex.x.back()/eta_scale;local=simplex_score;
             if(!simplex.complete) {complete=false;break;}
             for(unsigned pass=0;pass<5;++pass) {
@@ -155,9 +160,9 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
                 for(unsigned axis=0;axis<3;++axis) {
                     if(axis==1&&report_.reconciliation=="DL") continue;
                     JointScore selected=local;
-                    auto trial=[&](double x,double& f) {auto q=p;rate(q,axis)=std::expm1(x);JointScore s;if(!evaluate(q,eta,s)) return false;f=s.objective;if(f>selected.objective) selected=s;return true;};
-                    const auto best=maximize_bounded(0,std::log1p(rate_upper),std::log1p(rate(p,axis)),local.objective,trial,2e-5,40);
-                    rate(p,axis)=std::expm1(best.x);local=selected;
+                    auto trial=[&](double x,double& f) {auto q=p;rate(q,axis)=std::expm1(x)/rate_scale;JointScore s;if(!evaluate(q,eta,s)) return false;f=s.objective;if(f>selected.objective) selected=s;return true;};
+                    const auto best=maximize_bounded(0,std::log1p(rate_upper),std::log1p(rate(p,axis)*rate_scale),local.objective,trial,2e-5,40);
+                    rate(p,axis)=std::expm1(best.x)/rate_scale;local=selected;
                     if(!best.complete) {complete=false;break;}
                 }
                 if(!complete) break;
@@ -233,22 +238,25 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     return true;
 }
 std::string ParameterEstimator::diagnostics(const Tree& tree) {
+    const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
     TimingScope timing(TimingPhase::parameter_diagnostics);
     std::ostringstream out;out<<std::setprecision(17);
-    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"DTL_rate_score_reuses\":"<<rate_score_hits_<<",\"DTL_rate_backend_hits\":"<<rate_backend_hits_<<",\"DTL_rate_cache_evictions\":"<<rate_evictions_<<",\"DTL_rate_cache_peak_accounted_bytes\":"<<rate_peak_bytes_<<",\"DTL_rate_cache_entry_limit\":4,\"DTL_rate_retired_entry_limit\":3,\"DTL_rate_active_backend_excluded_from_byte_cap\":true,\"DTL_rate_cache_accounting_limit_bytes\":4194304,\"DTL_rate_score_entry_limit\":512,\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{\"undated_propensities\":[0,20],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
+    out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"DTL_rate_score_reuses\":"<<rate_score_hits_<<",\"DTL_rate_backend_hits\":"<<rate_backend_hits_<<",\"DTL_rate_cache_evictions\":"<<rate_evictions_<<",\"DTL_rate_cache_peak_accounted_bytes\":"<<rate_peak_bytes_<<",\"DTL_rate_cache_entry_limit\":4,\"DTL_rate_retired_entry_limit\":3,\"DTL_rate_active_backend_excluded_from_byte_cap\":true,\"DTL_rate_cache_accounting_limit_bytes\":4194304,\"DTL_rate_score_entry_limit\":512,\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{"<<json_string(report_.dtl_mode=="dated"?"rates_per_internal_time":"undated_propensities")<<":[0,"<<(report_.dtl_mode=="dated"?100:20)<<"],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
+    const double boundary_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
     bool comma=false;
     if(dtl_) for(unsigned axis=0;axis<4;++axis) {
         if((axis==1&&report_.reconciliation=="DL")||(axis==3&&!estimate_eta_)) continue;
         if(comma) out<<",";comma=true;
         const char* name=axis==0?"duplication":axis==1?"transfer":axis==2?"loss":"eta";
         auto p=rates_;const double estimate=axis==3?model_.eta:rate(p,axis),upper=axis==3?1:rate_upper;
-        out<<"{\"parameter\":"<<json_string(name)<<",\"estimate\":"<<estimate<<",\"at_lower_bound\":"<<(estimate<=1e-5?"true":"false")<<",\"at_upper_bound\":"<<(estimate>=upper-1e-3?"true":"false")<<",\"points\":[";
+        out<<"{\"parameter\":"<<json_string(name)<<",\"estimate\":"<<estimate<<",\"at_lower_bound\":"<<(estimate*(axis==3?1:boundary_scale)<=1e-5?"true":"false")<<",\"at_upper_bound\":"<<((upper-estimate)*(axis==3?1:boundary_scale)<=1e-3?"true":"false")<<",\"points\":[";
         std::vector<double> points=axis==3?std::vector<double>{0,.05,.2,.5,1,estimate}:std::vector<double>{0,.01,.1,1,5,20,estimate};
+        if(axis!=3&&report_.dtl_mode=="dated") {points={0,.01/report_.time->scale,.1/report_.time->scale,1/report_.time->scale,5/report_.time->scale,100/report_.time->scale,estimate};}
         std::sort(points.begin(),points.end());points.erase(std::unique(points.begin(),points.end()),points.end());bool pc=false;
         for(double x:points) {
             if(pc) out<<",";pc=true;auto candidate=rates_;double eta=model_.eta;if(axis==3) eta=x;else rate(candidate,axis)=x;
             out<<"{\"value\":"<<x<<",\"log_reconciliation\":";
-            ++profiles_;try {std::unique_ptr<UndatedDtl> changed;const UndatedDtl* backend=dtl_.get();if(candidate.duplication!=rates_.duplication||candidate.transfer!=rates_.transfer||candidate.loss!=rates_.loss) {changed=make_dtl(candidate);backend=changed.get();}const double ll=backend->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
+            ++profiles_;try {std::unique_ptr<ReconciliationBackend> changed;const ReconciliationBackend* backend=dtl_.get();if(candidate.duplication!=rates_.duplication||candidate.transfer!=rates_.transfer||candidate.loss!=rates_.loss) {changed=make_dtl(candidate);backend=changed.get();}const double ll=backend->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
         }
         out<<"]}";
     }

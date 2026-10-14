@@ -4,17 +4,31 @@
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
 tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.0-dev
-provides a **DNA / undated scientific baseline**, with summed DTL+X1 likelihoods
+provides a **DNA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
+Dated inference and species-branch exposure are implemented experimental features.
 It is not the completed specification.
 
 Numerical models: JC/HKY/GTR, conditional-mean Gamma and invariant sites;
-undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
-Default ML estimates DNA/ASRV and shared undated DTL/X1 parameters; explicit fixed
+dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
+Default ML estimates DNA/ASRV and shared DTL/X1 parameters; explicit fixed
 mode preserves supplied values. Numerical evaluation uses CPU BEAGLE and double
 precision. AA/codon syntax validation is available; their likelihoods, FreeRate,
-dated inference, MAP priors, traceback and resume
+MAP priors, traceback and resume
 remain unsupported (exit 3).
+Experimental time inputs use `--species-units time` and optionally an age table, time-unit
+label and finite stem. Rates are per original time unit. The independent
+experimental `--species-units substitutions --undated-branch-model scaled`
+uses normalized species substitution lengths as event exposure, with the existing
+constant undated model preserved by default. See the [model and numerical
+contract](docs/dated_and_exposure_models.md) for validation and limits.
+
+The dated/exposure investigation is closed at this checkpoint (2026-10-14).
+Ordinary constant-undated DL/DTL/DTLX and the [standing five-method comparison](docs/five_method_comparison.md)
+remain the baseline. The experimental implementations, tests and historical
+results are retained. Their stable additional accuracy benefit has not been
+established; [conclusions and restart conditions](docs/dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14)
+record the decision and the work required before another broad comparison.
 
 Build with a C++20 compiler and CMake >=3.20:
 

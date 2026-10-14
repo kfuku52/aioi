@@ -28,7 +28,7 @@ struct SearchResult {
 };
 struct SearchModel {
     SequenceLikelihood& sequence;
-    const UndatedDtl* reconciliation=nullptr;
+    const ReconciliationBackend* reconciliation=nullptr;
     double eta=0;
     std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_parameters;
     std::function<bool(const Tree&,JointScore&,std::size_t&,std::size_t)> fit_sequence_parameters={};
@@ -39,11 +39,11 @@ struct SearchModel {
     double eta_precision=0,eta_center=0;
 };
 double eta_regularization(double eta,double linear,double precision=0,double center=0);
-JointScore score_tree(const Tree&,SequenceLikelihood&,const UndatedDtl*,double eta,double eta_penalty=0,double precision=0,double center=0);
+JointScore score_tree(const Tree&,SequenceLikelihood&,const ReconciliationBackend*,double eta,double eta_penalty=0,double precision=0,double center=0);
 struct RootEtaProfile {JointScore score;double eta=0;bool complete=true;std::size_t evaluations=0;};
 // Fixed D/T/L and sequence term; endpoint/grid/Brent trials use the true X1
 // likelihood. Partial profiles preserve the best evaluated eta within the cap.
-RootEtaProfile profile_root_eta(const Tree&,const UndatedDtl&,const JointScore&,
+RootEtaProfile profile_root_eta(const Tree&,const ReconciliationBackend&,const JointScore&,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision=0,double center=0,std::optional<double> hint={});
 std::vector<Tree> nni_neighbors(const Tree&);
@@ -88,6 +88,6 @@ private:
     std::size_t edge_=0;
     bool singleton_=false,deduplicate_=false;
 };
-SearchResult search_nni(Tree,SequenceLikelihood&,const UndatedDtl*,double eta,SearchOptions={});
+SearchResult search_nni(Tree,SequenceLikelihood&,const ReconciliationBackend*,double eta,SearchOptions={});
 SearchResult search_joint(Tree,SearchModel&,SearchOptions={});
 }

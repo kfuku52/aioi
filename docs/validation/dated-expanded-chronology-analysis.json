@@ -1,0 +1,3348 @@
+{
+  "statuses": {
+    "partial": 133,
+    "failed": 5,
+    "success": 6
+  },
+  "independent_families": 16,
+  "additional_independent_families": 0,
+  "groups": [
+    {
+      "species": 8,
+      "method": "dated_DL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 1,
+        "partial": 7,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "success": {
+          "n": 1,
+          "median_wall": 1.7921380410000012,
+          "median_RSS_MiB": 46.453125,
+          "max_RSS_MiB": 46.453125
+        },
+        "partial": {
+          "n": 7,
+          "median_wall": 2.074401250000001,
+          "median_RSS_MiB": 44.921875,
+          "max_RSS_MiB": 72.046875
+        }
+      },
+      "rf": 0.04583333333333334,
+      "rf_CI": [
+        0.0,
+        0.10833333333333334
+      ],
+      "rooted_rf": 0.1232142857142857,
+      "rooted_rf_CI": [
+        0.041666666666666664,
+        0.21726190476190474
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.04583333333333334,
+        0.04583333333333334
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 2.039690167000007,
+      "median_RSS_MiB": 45.6875,
+      "max_RSS_MiB": 72.046875,
+      "evaluations_median": 5983.0,
+      "evaluations_range": [
+        5139,
+        5986
+      ],
+      "fit_trials_zero": 0,
+      "fit_trials_positive": 8,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 8,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 2.58058463487032e-10,
+      "success_only_outputs": 1,
+      "success_only_rf": 0.0,
+      "success_only_root": 0
+    },
+    {
+      "species": 8,
+      "method": "dated_DTL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 6,
+      "statuses": {
+        "success": 1,
+        "partial": 5,
+        "failed": 2,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "success": {
+          "n": 1,
+          "median_wall": 3.355486208000002,
+          "median_RSS_MiB": 47.71875,
+          "max_RSS_MiB": 47.71875
+        },
+        "partial": {
+          "n": 5,
+          "median_wall": 2.8119268749999975,
+          "median_RSS_MiB": 59.03125,
+          "max_RSS_MiB": 85.171875
+        },
+        "failed": {
+          "n": 2,
+          "median_wall": 1.915354999999998,
+          "median_RSS_MiB": 27.59375,
+          "max_RSS_MiB": 49.125
+        }
+      },
+      "rf": 0.03333333333333333,
+      "rf_CI": [
+        0.0,
+        0.10000000000000002
+      ],
+      "rooted_rf": 0.11666666666666667,
+      "rooted_rf_CI": [
+        0.027777777777777776,
+        0.2222222222222222
+      ],
+      "root_correct": 3,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.16666666666666666,
+        0.8333333333333334
+      ],
+      "missing_RF_range": [
+        0.025,
+        0.275
+      ],
+      "missing_root_range": [
+        0.375,
+        0.625
+      ],
+      "median_wall": 3.0837065415,
+      "median_RSS_MiB": 48.421875,
+      "max_RSS_MiB": 85.171875,
+      "evaluations_median": 5989.0,
+      "evaluations_range": [
+        5524,
+        5993
+      ],
+      "fit_trials_zero": 1,
+      "fit_trials_positive": 5,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 6,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 5.666933589054679e-11,
+      "success_only_outputs": 1,
+      "success_only_rf": 0.0,
+      "success_only_root": 0
+    },
+    {
+      "species": 8,
+      "method": "dated_DTLX",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 5,
+      "statuses": {
+        "success": 0,
+        "partial": 5,
+        "failed": 3,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 5,
+          "median_wall": 5.779042541999999,
+          "median_RSS_MiB": 52.609375,
+          "max_RSS_MiB": 68.96875
+        },
+        "failed": {
+          "n": 3,
+          "median_wall": 2.345148667,
+          "median_RSS_MiB": 32.203125,
+          "max_RSS_MiB": 55.78125
+        }
+      },
+      "rf": 0.04,
+      "rf_CI": [
+        0.0,
+        0.12000000000000002
+      ],
+      "rooted_rf": 0.13999999999999999,
+      "rooted_rf_CI": [
+        0.03333333333333333,
+        0.24666666666666667
+      ],
+      "root_correct": 2,
+      "root_accuracy": 0.4,
+      "root_CI": [
+        0.0,
+        0.8
+      ],
+      "missing_RF_range": [
+        0.025,
+        0.4
+      ],
+      "missing_root_range": [
+        0.25,
+        0.625
+      ],
+      "median_wall": 5.234928854000003,
+      "median_RSS_MiB": 51.8671875,
+      "max_RSS_MiB": 68.96875,
+      "evaluations_median": 5996,
+      "evaluations_range": [
+        5995,
+        5996
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 3,
+      "eta_zero": 5,
+      "eta_positive": 0,
+      "dated_outputs": 5,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 4.273914555597003e-12,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 8,
+      "method": "undated_DL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 1,
+        "partial": 7,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "success": {
+          "n": 1,
+          "median_wall": 0.023886749999995516,
+          "median_RSS_MiB": 4.1875,
+          "max_RSS_MiB": 4.1875
+        },
+        "partial": {
+          "n": 7,
+          "median_wall": 0.029881500000001893,
+          "median_RSS_MiB": 4.359375,
+          "max_RSS_MiB": 6.234375
+        }
+      },
+      "rf": 0.06666666666666667,
+      "rf_CI": [
+        0.0,
+        0.15833333333333333
+      ],
+      "rooted_rf": 0.1232142857142857,
+      "rooted_rf_CI": [
+        0.041666666666666664,
+        0.21726190476190474
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.06666666666666667,
+        0.06666666666666667
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 0.028675103999999507,
+      "median_RSS_MiB": 4.3203125,
+      "max_RSS_MiB": 6.234375,
+      "evaluations_median": 5983.0,
+      "evaluations_range": [
+        5269,
+        5986
+      ],
+      "fit_trials_zero": 1,
+      "fit_trials_positive": 7,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 1,
+      "success_only_rf": 0.0,
+      "success_only_root": 0
+    },
+    {
+      "species": 8,
+      "method": "undated_DTL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 1,
+        "partial": 7,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "success": {
+          "n": 1,
+          "median_wall": 0.026318458000005762,
+          "median_RSS_MiB": 4.09375,
+          "max_RSS_MiB": 4.09375
+        },
+        "partial": {
+          "n": 7,
+          "median_wall": 0.035684791999997856,
+          "median_RSS_MiB": 4.546875,
+          "max_RSS_MiB": 6.40625
+        }
+      },
+      "rf": 0.025,
+      "rf_CI": [
+        0.0,
+        0.07500000000000001
+      ],
+      "rooted_rf": 0.10833333333333334,
+      "rooted_rf_CI": [
+        0.025,
+        0.19166666666666665
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.025,
+        0.025
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.033268958499999,
+      "median_RSS_MiB": 4.4609375,
+      "max_RSS_MiB": 6.40625,
+      "evaluations_median": 5989.0,
+      "evaluations_range": [
+        5092,
+        5993
+      ],
+      "fit_trials_zero": 0,
+      "fit_trials_positive": 8,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 1,
+      "success_only_rf": 0.0,
+      "success_only_root": 0
+    },
+    {
+      "species": 8,
+      "method": "undated_DTLX",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.045070250499998465,
+          "median_RSS_MiB": 4.7265625,
+          "max_RSS_MiB": 6.484375
+        }
+      },
+      "rf": 0.025,
+      "rf_CI": [
+        0.0,
+        0.07500000000000001
+      ],
+      "rooted_rf": 0.10833333333333334,
+      "rooted_rf_CI": [
+        0.025,
+        0.19166666666666665
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.025,
+        0.025
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.045070250499998465,
+      "median_RSS_MiB": 4.7265625,
+      "max_RSS_MiB": 6.484375,
+      "evaluations_median": 5995.5,
+      "evaluations_range": [
+        5995,
+        5996
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 8,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 3.552713678800501e-15,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 8,
+      "method": "scaled_DL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 1,
+        "partial": 7,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "success": {
+          "n": 1,
+          "median_wall": 0.024011208000004558,
+          "median_RSS_MiB": 4.140625,
+          "max_RSS_MiB": 4.140625
+        },
+        "partial": {
+          "n": 7,
+          "median_wall": 0.028588458000001538,
+          "median_RSS_MiB": 4.28125,
+          "max_RSS_MiB": 6.296875
+        }
+      },
+      "rf": 0.04583333333333334,
+      "rf_CI": [
+        0.0,
+        0.10833333333333334
+      ],
+      "rooted_rf": 0.1232142857142857,
+      "rooted_rf_CI": [
+        0.041666666666666664,
+        0.21726190476190474
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.04583333333333334,
+        0.04583333333333334
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.0282287080000021,
+      "median_RSS_MiB": 4.2734375,
+      "max_RSS_MiB": 6.296875,
+      "evaluations_median": 5983.0,
+      "evaluations_range": [
+        5143,
+        5986
+      ],
+      "fit_trials_zero": 1,
+      "fit_trials_positive": 7,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 1,
+      "success_only_rf": 0.0,
+      "success_only_root": 0
+    },
+    {
+      "species": 8,
+      "method": "scaled_DTL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 1,
+        "partial": 7,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "success": {
+          "n": 1,
+          "median_wall": 0.02955383300000136,
+          "median_RSS_MiB": 4.28125,
+          "max_RSS_MiB": 4.28125
+        },
+        "partial": {
+          "n": 7,
+          "median_wall": 0.033360375000000886,
+          "median_RSS_MiB": 4.5,
+          "max_RSS_MiB": 6.4375
+        }
+      },
+      "rf": 0.025,
+      "rf_CI": [
+        0.0,
+        0.07500000000000001
+      ],
+      "rooted_rf": 0.10833333333333334,
+      "rooted_rf_CI": [
+        0.025,
+        0.19166666666666665
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.025,
+        0.025
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.032873812500001875,
+      "median_RSS_MiB": 4.421875,
+      "max_RSS_MiB": 6.4375,
+      "evaluations_median": 5989.0,
+      "evaluations_range": [
+        5177,
+        5993
+      ],
+      "fit_trials_zero": 0,
+      "fit_trials_positive": 8,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 1,
+      "success_only_rf": 0.0,
+      "success_only_root": 0
+    },
+    {
+      "species": 8,
+      "method": "scaled_DTLX",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.045314625000005826,
+          "median_RSS_MiB": 4.7109375,
+          "max_RSS_MiB": 6.375
+        }
+      },
+      "rf": 0.025,
+      "rf_CI": [
+        0.0,
+        0.07500000000000001
+      ],
+      "rooted_rf": 0.10833333333333334,
+      "rooted_rf_CI": [
+        0.025,
+        0.19166666666666665
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.025,
+        0.025
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.045314625000005826,
+      "median_RSS_MiB": 4.7109375,
+      "max_RSS_MiB": 6.375,
+      "evaluations_median": 5995.0,
+      "evaluations_range": [
+        5995,
+        5996
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 8,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "dated_DL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 8.133275562500003,
+          "median_RSS_MiB": 123.734375,
+          "max_RSS_MiB": 171.015625
+        }
+      },
+      "rf": 0.05637591575091575,
+      "rf_CI": [
+        0.015625,
+        0.0985576923076923
+      ],
+      "rooted_rf": 0.08621933621933622,
+      "rooted_rf_CI": [
+        0.022727272727272728,
+        0.1468253968253968
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        1.0
+      ],
+      "missing_RF_range": [
+        0.05637591575091575,
+        0.05637591575091575
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 8.133275562500003,
+      "median_RSS_MiB": 123.734375,
+      "max_RSS_MiB": 171.015625,
+      "evaluations_median": 5985.0,
+      "evaluations_range": [
+        5983,
+        5986
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 8,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 4.029203637401224e-10,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "dated_DTL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 9.953421291999987,
+          "median_RSS_MiB": 123.8359375,
+          "max_RSS_MiB": 176.71875
+        }
+      },
+      "rf": 0.046760531135531136,
+      "rf_CI": [
+        0.011904761904761904,
+        0.08029990842490842
+      ],
+      "rooted_rf": 0.0927128427128427,
+      "rooted_rf_CI": [
+        0.022727272727272728,
+        0.17063492063492058
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.046760531135531136,
+        0.046760531135531136
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 9.953421291999987,
+      "median_RSS_MiB": 123.8359375,
+      "max_RSS_MiB": 176.71875,
+      "evaluations_median": 5991.0,
+      "evaluations_range": [
+        5989,
+        5993
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 8,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 5.686473514288082e-11,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "dated_DTLX",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 7.557448958500018,
+          "median_RSS_MiB": 125.6953125,
+          "max_RSS_MiB": 180.703125
+        }
+      },
+      "rf": 0.046760531135531136,
+      "rf_CI": [
+        0.011904761904761904,
+        0.08029990842490842
+      ],
+      "rooted_rf": 0.0927128427128427,
+      "rooted_rf_CI": [
+        0.022727272727272728,
+        0.17063492063492058
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.046760531135531136,
+        0.046760531135531136
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 7.557448958500018,
+      "median_RSS_MiB": 125.6953125,
+      "max_RSS_MiB": 180.703125,
+      "evaluations_median": 5996.0,
+      "evaluations_range": [
+        5995,
+        5997
+      ],
+      "fit_trials_zero": 5,
+      "fit_trials_positive": 3,
+      "eta_zero": 7,
+      "eta_positive": 1,
+      "dated_outputs": 8,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 2.3348434297076892e-11,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "undated_DL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.05190658299999029,
+          "median_RSS_MiB": 6.5234375,
+          "max_RSS_MiB": 7.921875
+        }
+      },
+      "rf": 0.05637591575091575,
+      "rf_CI": [
+        0.015625,
+        0.0985576923076923
+      ],
+      "rooted_rf": 0.08053751803751803,
+      "rooted_rf_CI": [
+        0.017857142857142856,
+        0.1369047619047619
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        1.0
+      ],
+      "missing_RF_range": [
+        0.05637591575091575,
+        0.05637591575091575
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 0.05190658299999029,
+      "median_RSS_MiB": 6.5234375,
+      "max_RSS_MiB": 7.921875,
+      "evaluations_median": 5985.0,
+      "evaluations_range": [
+        5983,
+        5986
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "undated_DTL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.07181802099999857,
+          "median_RSS_MiB": 6.5078125,
+          "max_RSS_MiB": 8.0
+        }
+      },
+      "rf": 0.03485576923076923,
+      "rf_CI": [
+        0.009615384615384616,
+        0.06971153846153846
+      ],
+      "rooted_rf": 0.08134920634920634,
+      "rooted_rf_CI": [
+        0.017857142857142856,
+        0.16269841269841268
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.03485576923076923,
+        0.03485576923076923
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 0.07181802099999857,
+      "median_RSS_MiB": 6.5078125,
+      "max_RSS_MiB": 8.0,
+      "evaluations_median": 5991.0,
+      "evaluations_range": [
+        5990,
+        5992
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 1.4210854715202004e-14,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "undated_DTLX",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.0530219580000022,
+          "median_RSS_MiB": 6.671875,
+          "max_RSS_MiB": 8.1875
+        }
+      },
+      "rf": 0.040808150183150184,
+      "rf_CI": [
+        0.009615384615384616,
+        0.07211538461538461
+      ],
+      "rooted_rf": 0.08703102453102453,
+      "rooted_rf_CI": [
+        0.017857142857142856,
+        0.16269841269841268
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.040808150183150184,
+        0.040808150183150184
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 0.0530219580000022,
+      "median_RSS_MiB": 6.671875,
+      "max_RSS_MiB": 8.1875,
+      "evaluations_median": 5996.0,
+      "evaluations_range": [
+        5995,
+        5997
+      ],
+      "fit_trials_zero": 5,
+      "fit_trials_positive": 3,
+      "eta_zero": 8,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 3.552713678800501e-15,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "scaled_DL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.051010187000002816,
+          "median_RSS_MiB": 6.5,
+          "max_RSS_MiB": 7.90625
+        }
+      },
+      "rf": 0.03714514652014652,
+      "rf_CI": [
+        0.009615384615384616,
+        0.07429029304029303
+      ],
+      "rooted_rf": 0.06268037518037517,
+      "rooted_rf_CI": [
+        0.017045454545454544,
+        0.11823593073593072
+      ],
+      "root_correct": 5,
+      "root_accuracy": 0.625,
+      "root_CI": [
+        0.25,
+        1.0
+      ],
+      "missing_RF_range": [
+        0.03714514652014652,
+        0.03714514652014652
+      ],
+      "missing_root_range": [
+        0.625,
+        0.625
+      ],
+      "median_wall": 0.051010187000002816,
+      "median_RSS_MiB": 6.5,
+      "max_RSS_MiB": 7.90625,
+      "evaluations_median": 5985.0,
+      "evaluations_range": [
+        5984,
+        5986
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 0,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "scaled_DTL",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.06912935450000646,
+          "median_RSS_MiB": 6.5546875,
+          "max_RSS_MiB": 7.96875
+        }
+      },
+      "rf": 0.046760531135531136,
+      "rf_CI": [
+        0.011904761904761904,
+        0.08029990842490842
+      ],
+      "rooted_rf": 0.10407647907647907,
+      "rooted_rf_CI": [
+        0.027777777777777776,
+        0.18055555555555552
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.046760531135531136,
+        0.046760531135531136
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.06912935450000646,
+      "median_RSS_MiB": 6.5546875,
+      "max_RSS_MiB": 7.96875,
+      "evaluations_median": 5991.0,
+      "evaluations_range": [
+        5989,
+        5992
+      ],
+      "fit_trials_zero": 2,
+      "fit_trials_positive": 6,
+      "eta_zero": 0,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 7.105427357601002e-15,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    },
+    {
+      "species": 16,
+      "method": "scaled_DTLX",
+      "runs": 8,
+      "eligible": 8,
+      "outputs": 8,
+      "statuses": {
+        "success": 0,
+        "partial": 8,
+        "failed": 0,
+        "timeout": 0,
+        "late": 0,
+        "missing": 0
+      },
+      "status_resources": {
+        "partial": {
+          "n": 8,
+          "median_wall": 0.0548258749999917,
+          "median_RSS_MiB": 6.6640625,
+          "max_RSS_MiB": 8.234375
+        }
+      },
+      "rf": 0.046760531135531136,
+      "rf_CI": [
+        0.011904761904761904,
+        0.08029990842490842
+      ],
+      "rooted_rf": 0.10407647907647907,
+      "rooted_rf_CI": [
+        0.027777777777777776,
+        0.18055555555555552
+      ],
+      "root_correct": 4,
+      "root_accuracy": 0.5,
+      "root_CI": [
+        0.125,
+        0.875
+      ],
+      "missing_RF_range": [
+        0.046760531135531136,
+        0.046760531135531136
+      ],
+      "missing_root_range": [
+        0.5,
+        0.5
+      ],
+      "median_wall": 0.0548258749999917,
+      "median_RSS_MiB": 6.6640625,
+      "max_RSS_MiB": 8.234375,
+      "evaluations_median": 5996.0,
+      "evaluations_range": [
+        5995,
+        5998
+      ],
+      "fit_trials_zero": 6,
+      "fit_trials_positive": 2,
+      "eta_zero": 8,
+      "eta_positive": 0,
+      "dated_outputs": 0,
+      "dated_same_effective_ceiling_outputs": 0,
+      "max_final_halfstep_difference": 7.105427357601002e-15,
+      "success_only_outputs": 0,
+      "success_only_rf": null,
+      "success_only_root": null
+    }
+  ],
+  "sensitivities": [
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 5,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        5,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 1,
+      "RF_delta": 0.0,
+      "RF_delta_CI": null,
+      "root_delta": 0,
+      "root_delta_CI": null,
+      "RF_better_tie_worse": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 1,
+      "RF_delta": 0.0,
+      "RF_delta_CI": null,
+      "root_delta": 0,
+      "root_delta_CI": null,
+      "RF_better_tie_worse": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 1,
+      "RF_delta": 0.0,
+      "RF_delta_CI": null,
+      "root_delta": 0,
+      "root_delta_CI": null,
+      "RF_better_tie_worse": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 4,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0.25,
+      "root_delta_CI": [
+        0.0,
+        0.75
+      ],
+      "RF_better_tie_worse": [
+        0,
+        4,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 1,
+      "RF_delta": 0.0,
+      "RF_delta_CI": null,
+      "root_delta": 0,
+      "root_delta_CI": null,
+      "RF_better_tie_worse": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 0,
+      "RF_delta": null,
+      "RF_delta_CI": null,
+      "root_delta": null,
+      "root_delta_CI": null,
+      "RF_better_tie_worse": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0.5,
+      "root_delta_CI": [
+        0.0,
+        1.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 1,
+      "RF_delta": 0.0,
+      "RF_delta_CI": null,
+      "root_delta": 0,
+      "root_delta_CI": null,
+      "RF_better_tie_worse": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 8,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": -0.009615384615384616,
+      "RF_delta_CI": [
+        -0.028846153846153848,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        1,
+        7,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": -0.038461538461538464,
+      "RF_delta_CI": [
+        -0.07692307692307693,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        -0.028846153846153848,
+        0.028846153846153848
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        1,
+        6,
+        1
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        -0.07692307692307693,
+        0.07692307692307693
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        1,
+        0,
+        1
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": -0.009615384615384616,
+      "RF_delta_CI": [
+        -0.028846153846153848,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        1,
+        7,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "dated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": -0.038461538461538464,
+      "RF_delta_CI": [
+        -0.07692307692307693,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "undated_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTL",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": null,
+      "total_families": 8,
+      "pairs": 8,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        8,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTL",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "DTLX",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "method": "scaled_DTLX",
+      "condition": "chronology_error",
+      "species": 16,
+      "regime": "MSC",
+      "total_families": 2,
+      "pairs": 2,
+      "RF_delta": 0.0,
+      "RF_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "root_delta": 0,
+      "root_delta_CI": [
+        0.0,
+        0.0
+      ],
+      "RF_better_tie_worse": [
+        0,
+        2,
+        0
+      ]
+    }
+  ],
+  "input_errors": [
+    {
+      "family": "DL-s8-00",
+      "reversed_internal_age_pairs": 1,
+      "internal_node_age_MAE": 0.03844390858238884
+    },
+    {
+      "family": "DL-s8-01",
+      "reversed_internal_age_pairs": 0,
+      "internal_node_age_MAE": 0.030831195722629764
+    },
+    {
+      "family": "DTL-s8-00",
+      "reversed_internal_age_pairs": 0,
+      "internal_node_age_MAE": 0.01867923108621432
+    },
+    {
+      "family": "DTL-s8-01",
+      "reversed_internal_age_pairs": 2,
+      "internal_node_age_MAE": 0.11593852475005365
+    },
+    {
+      "family": "DTLX-s8-00",
+      "reversed_internal_age_pairs": 0,
+      "internal_node_age_MAE": 0.1512850510825884
+    },
+    {
+      "family": "DTLX-s8-01",
+      "reversed_internal_age_pairs": 1,
+      "internal_node_age_MAE": 0.08374530520562176
+    },
+    {
+      "family": "MSC-s8-00",
+      "reversed_internal_age_pairs": 1,
+      "internal_node_age_MAE": 0.10688337602596364
+    },
+    {
+      "family": "MSC-s8-01",
+      "reversed_internal_age_pairs": 1,
+      "internal_node_age_MAE": 0.060951995405744364
+    },
+    {
+      "family": "DL-s16-00",
+      "reversed_internal_age_pairs": 6,
+      "internal_node_age_MAE": 0.08285784586528087
+    },
+    {
+      "family": "DL-s16-01",
+      "reversed_internal_age_pairs": 8,
+      "internal_node_age_MAE": 0.09686822466735823
+    },
+    {
+      "family": "DTL-s16-00",
+      "reversed_internal_age_pairs": 7,
+      "internal_node_age_MAE": 0.12673607508033177
+    },
+    {
+      "family": "DTL-s16-01",
+      "reversed_internal_age_pairs": 16,
+      "internal_node_age_MAE": 0.08534188671885606
+    },
+    {
+      "family": "DTLX-s16-00",
+      "reversed_internal_age_pairs": 12,
+      "internal_node_age_MAE": 0.11006141818169238
+    },
+    {
+      "family": "DTLX-s16-01",
+      "reversed_internal_age_pairs": 3,
+      "internal_node_age_MAE": 0.08458349068762197
+    },
+    {
+      "family": "MSC-s16-00",
+      "reversed_internal_age_pairs": 13,
+      "internal_node_age_MAE": 0.08086149858900642
+    },
+    {
+      "family": "MSC-s16-01",
+      "reversed_internal_age_pairs": 5,
+      "internal_node_age_MAE": 0.07246123113428805
+    }
+  ],
+  "scope": "metadata first2 per size/regime; paired correct baseline from primary, not new timing; exploratory family bootstrap intervals"
+}

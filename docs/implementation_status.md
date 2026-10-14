@@ -1,5 +1,289 @@
 # Implementation status
 
+## Dated/exposure investigation closed at checkpoint (2026-10-14)
+
+At the user's direction, ordinary constant-undated DL/DTL/DTLX and the standing
+GeneRax DL/DTL + aioi DL/DTL/DTLX comparison remain the baseline. Dated inference
+and scaled species-branch exposure stay implemented experimental features;
+their native code/options/tests and historical studies are retained. Defaults
+are unchanged. The investigation is closed here, without closing ordinary
+undated development or treating experimental inference as unimplemented syntax.
+
+The72-family1944-run ladder established that more evaluations can improve
+operational termination and some DTLX RF results. It did not establish stable
+additional accuracy/cost benefit for dated or scaled over ordinary undated.
+Dated missing outputs/numerical failures and costs remain material; scaled's
+incremental RF/root effects vary by model, species count and input error.
+The saved cross-budget DTLX regressions also require optimizer investigation.
+See the [recorded conclusion and restart conditions](dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14):
+targeted dated numerical/reference-grid validation, DTLX allocation/incumbent
+checks and exposure rate/length-error counterexamples precede a new registered
+comparison with independent families and retained failure denominators.
+Experimental restart and default adoption are separate decisions.
+
+This closeout changes documentation only: no new native implementation,
+rebuild, CTest or inference run. The frozen39 native-source hashes and archived
+validation remain the basis of the measured evidence below. The standing
+five-method560/560-success readout remains unchanged, including14 Oct10:58 JST
+historical timing provenance and exact-key/inventory reuse. The original
+bundle/manifest, protocols, raw outputs and prior readouts are preserved.
+[Documentation checks](validation/dated-exposure-closeout.json) verify local
+links,39 unchanged native-source hashes, the measured binary/libraries,
+original bundle hashes and preserved five-method numerical tables.
+
+## Correct-input budget ladder (2026-10-14)
+
+The registered `dated-budget-ladder-v1` reuses all72 existing independent
+families (32/32/8 at8/16/32 species,4–52 copies), correct inputs only,
+without outcome selection or new family draws. All nine dated/constant/scaled
+× DL/DTL/DTLX settings run at6000/20000/60000 counted ceilings, each with
+300s whole-command wall and200 rounds per search start, NNI/K4/all-root
+eligibility, ML,1 worker, sequence-seed/root-eta-profile/support off.
+All1944 commands are newly measured; no old20s/40-round timings are reused.
+Independent restarts and cyclic27-condition order are recorded before runs.
+
+All1944 measured:957 success,876 partial,108 failed,3 timeout,0 late/missing.
+Normal termination by cap is32/648,344/648,581/648 (4.9%,53.1%,89.7%).
+Status S/P/F/T is32/591/25/0,344/262/42/0,581/23/41/3.
+Whole-command wall sums26.95/78.90/103.55min,total209.40min (3.49h),
+measured14 Oct15:12:47–18:45:12 JST; CPU total3.45h. Memory maximum per cap
+747.02/958.77/935.75MiB. One repeat; unrelated host load/temperature are
+not controlled, and start load averages are saved. Equal ceilings do not
+mean equal consumed work. Native39 sources and executable/libraries match
+the frozen implementation; no native edit/rebuild/new CTest in this study.
+Archived Release23/23 and ASan/UBSan/reference27/27 remain prior evidence.
+
+Six-thousand evaluations were insufficient for operational termination,
+especially at16 species (0/288 normal,90/288 at20k,264/288 at60k).
+Accuracy is not monotonic:6k→60k constant/scaled DTLX RF differences are
+−0.01003/−0.01107 across72 pairs (exploratory95% intervals exclude0),
+but root differences are−1/72 and0. Dated DTLX RF improves−0.02867 on
+44 both-output pairs, while coverage shrinks60→46→44 of72; its full-cohort
+missing-RF delta range[−0.19440,+0.36115] does not determine a sign.
+At20k→60k dated DTL has58 unchanged RF/root pairs, and dated DTLX improves
+RF in2/44 with unchanged roots. Normal termination is not global convergence.
+
+DTLX-s16-06 exposes a cross-budget regression:constant/scaled DTLX at60k
+returns lower joint objective by4.95421/1.58158 and higher RF by.11538/.03846
+than20k; all four results are partial. Fixed-final replay reproduces them
+within9.09e-13. DTLX's3/4 boundary allocation and independent starts change
+the search path; the lower-cap result is not carried forward. No optimizer
+policy was changed midway. All108 failures are dated (103 negative/nonfinite
+inside,5 final-score verification), as are three300s timeouts onDTLX-s32-01.
+No lower-cap result/fine-grid fallback replaces failed or killed commands.
+
+All1944 keys/commands/inventories/RSS and all1833 returned schemas/models/
+budgets/monotone within-run traces pass. Independent DendroPy rooted/unrooted
+RF and root partitions agree for all1833; scaled weights agree for648.
+81 fixed-final replay samples have max4.55e-13; these are not independent
+all-output ODE certification. No emitted dated case has internal hazard>=10,
+but the known configured-half identical-grid limitation remains. Parameter
+diagnostics count the final estimator; DTLX earlier-boundary fitting must
+be read from its trace/initialization records, not inferred from final trial0.
+617 old/new both-output6000 fingerprints match; eight old20s timeouts become
+six partial/two failed under300s. Original input bytes and source history stay
+preserved; original21 manifest/22 ZIP checks are retained/rechecked.
+
+Standing five-method comparison is refreshed with actual `build-dated/aioi`
+SHA4dbbe69b7749a2ca54cffeb39e317b84bba821ebc97e1b595901adbcbd200f6d:
+560/560 success,560 exact-key/inventory reuse from14 Oct10:58 JST,
+0 partial/failed/timeout/late/missing. GeneRax DL/DTL + aioi DL/DTL/DTLX
+remain on all112 inputs/20 families. 560 inventory/RSS/command,336 native
+schema/budget/trace,224 GeneRax contract,1120 RF and5 family-mean checks pass.
+This separate standing suite does not add GeneRax to the72-family ladder.
+
+See [budget findings](dated_budget_ladder_evaluation.md),
+[overview](dated_budget_ladder_overview.md),[full tables](dated_budget_ladder_tables.md),
+and `validation/dated-budget-{protocol,provenance,analysis,verification,
+objective-decrease-probe,five-method-verification,readout-QA,artifact-freeze,
+preserved-spec}.json`. Larger-budget input-error sensitivity, independent
+new-cohort confirmation, numeric fixes/full-domain certification, global ML,
+event-history accuracy and1000/10000 acceptance remain unestablished.
+No publication/remote creation/push. Previous readouts remain below.
+
+## Expanded dated/exposure validation (2026-10-14)
+
+The four-family pilot is now supplemented by a frozen **72-independent-family**
+study:32 at8 species,32 at16,8 at32; DL/DTL/DTLX/MSC generation,
+392 inputs and all nine dated/constant/scaled × DL/DTL/DTLX configurations.
+Core8/16 has8 families per regime/size and six paired input-error conditions.
+The32-species stress panel has2 per regime and correct inputs only.
+All surviving draws are retained without copy-count/accuracy filtering
+(actual4–52 copies); extinct redraw histories remain archived.
+The prospective metadata-selected chronology supplement uses16 existing
+families,144 additional runs and **0 additional independent families**.
+13/16 inputs reverse76 incomparable-node age pairs while retaining ancestral
+order and ultrametricity. All methods run on every admitted input.
+
+Primary **3528/3528 measured**: success156, partial3211, failed149, timeout12,
+late/missing0. Supplement **144/144**: success6, partial133, failed5,
+timeout/late/missing0. These use20s whole-command and6000-count shared ceilings,
+NNI/all-root eligibility,40 rounds/K4, ML, sequence-seed/root-eta-profile/support off,1 worker.
+Consumed work/time differs; returned counts1367–5999. All16-species returned
+outputs are partial. Final-estimator parameter-fit trials are zero in1239/3367
+primary outputs; DTLX resets that estimator after the boundary stage, so these
+counts alone do not establish that all preceding stages lacked fitting;
+there is no complete-ML or completed-all-roots assertion for partial rows.
+The native source/binary is unchanged in this study:39 native source hashes
+and measured executable/library bytes match the original freeze. Release23/23
+and ASan/UBSan/reference27/27 remain archived evidence for that same implementation,
+not newly run CTests. No build dependency on these development Python benchmarks.
+
+Under these bounds, correct-input16-species dated DTLX worsens RF versus
+constant by **+0.02021**, exploratory95%CI[0.00796,0.03511],29/32 matched
+families,0/22/7 RF wins/ties/losses. Even best-case RF0 in the three missing
+dated rows leaves this finite-cohort mean difference >=+0.01591. Correct8-species
+dated DTL has20/27 correct roots (eligible32) versus constant18/32;
+root gains do not imply uniform RF improvement. Scaled effects change sign
+across models/sizes; no uniform improvement/default adoption is established.
+Species-rate heterogeneity sigma1 causes two8-species scaled-DTLX RF losses
+and root losses; young age power1.6 causes two16-species dated-DTL RF losses.
+Other conditions have ties/improvements and exploratory intervals include zero.
+
+Correct-input dated-DTLX returned RF/root outputs25/32,29/32,3/8 across8/16/32;
+median whole-command wall6.189/6.666/18.958s and RSS62.51/122.20/372.05MiB,
+including failed/timeout attempts. Primary peak **537.05MiB**. Constant/scaled
+DTLX medians are .045–.095s and4.71–10.63MiB on this cohort. These are measured
+resource costs under shared ceilings, not equal consumed work or asymptotic
+scaling. The32-species accuracy denominator is small and incomplete.
+
+All149 primary failures and12 timeouts are dated:143 inside nonfinite/negative,
+6 final-score verification failures. Fixed balanced8-species D=.1/T=100/L=.2,
+eta=.05 reproduces exit4 at configured steps.005/.0025/.00125 and succeeds
+at.0001/.00005; returned joint difference2.27e-10. Single-axisD100/L100 succeed
+on that calibration input. Actual grid ceiling is min(step,.025/internal hazard).
+At hazard>=10, changing default.005 to final.0025 leaves the whole grid identical;
+the half-step error check can be vacuous there. Primary emitted dated outputs
+have0 cases in that same-ceiling domain, but the extreme probes expose it.
+No rigorous grid error certificate/all-rate positivity is claimed. Fine-step
+diagnostic successes never replace primary failures. Failure phase is not
+instrumented for every primary row.
+
+Audit passes:3528+144 exact keys/inventories/commands/RSS;3367+139 schemas,
+actual model flags/caps/traces and independent DendroPy rooted/unrooted RF/root
+checks. Fixed-final replay54+36 **samples** has max joint9.09e-13; this is not
+an independent all-output ODE audit. Main1688 unused-input invariance pairs
+and96 cross-panel controls agree exactly; scaled weights1224 independently
+match supplied phylograms. Generator checks72 mapping/label sets,392
+ultrametric inputs,25 contemporaneous simulated transfers;20000-draw analytic
+Yule/Kingman limits have maximum absolute z1.19. Full multi-species DTL
+normalization/joint DTL+MSC verification remains outside these checks.
+
+Measurements14 Oct11:42–13:57 JST; an interrupted uncompleted command is
+quarantined separately. Saved2359 exact-key/inventory measurements were reused
+after restart, including saved failures, and remaining work completed. Frozen
+protocol, input/source/native binaries, all outputs and historical runs are retained.
+Original **21/21 manifest and22/22 ZIP bytes** rechecked unchanged.
+
+Standing five-method regression is maintained separately at112 inputs/20 families:
+**560/560 success**,0 partial/failed/timeout/late/missing,560 verified-key reuse
+from14 Oct10:58 JST session, actual `build-dated/aioi` SHA
+`4dbbe69b7749a2ca54cffeb39e317b84bba821ebc97e1b595901adbcbd200f6d`.
+GeneRax DL/DTL and aioi DL/DTL/DTLX remain present on every input;560 inventory/
+RSS/command,336 native schema/budget/trace,224 GeneRax contract and1120 RF checks
+pass. Timings are historical same-condition observations, not remeasurements.
+This does not add GeneRax to the new72-family cohort. Prior readouts are preserved.
+
+See [expanded findings](dated_exposure_expanded_evaluation.md),
+[all condition tables](dated_exposure_expanded_tables.md),
+[chronology supplement](dated_chronology_evaluation.md),
+[standing five methods](five_method_comparison.md), and
+`validation/dated-expanded-{verification,chronology-verification,cross-audit,
+sampler-audit,five-method-verification,artifact-freeze,preserved-spec}.json`.
+The original pilot below remains historical evidence. Event-history accuracy,
+time estimation, rigorous full parameter-domain certification, global ML,
+1000/10000 target acceptance and general biological superiority remain unestablished.
+README image candidates remain untouched. No publication, remote creation or push.
+
+## Dated inference and experimental substitution exposure (2026-10-14)
+
+M5 implementation now connects DNA dated DL/DTL/DTLX to fixed evaluation and
+bounded rate/eta/root/NNI/SPR ML search. RQ-01/02/03/15/17/18/20 retained.
+Validated full node ages, unit/source precedence, positive-duration epochs,
+simultaneous/zero-length splits and finite stem survive into native ODE backends
+and JSON. Rates use original time units and explicit crown/stem normalization.
+No time estimation, implicit fallback or conversion from coalescent units.
+Main changes: `src/reconciliation/dated.cpp`, `include/aioi/dated.hpp`,
+`include/aioi/reconciliation.hpp`, `src/io/validation.cpp`, `src/search/parameters.cpp`,
+`src/cli/{main,analysis}.cpp`, native/reference tests and the worktree run schema.
+Typical build commands were CMake configure/build with Release or ASan/UBSan
+plus references, followed by `ctest --test-dir build-dated --output-on-failure`
+and the analogous `build-dated-check` run; exact restricted-tool commands are
+in `validation/dated-native-environment.json`.
+
+`DatedDtl` implements A.2 extinction, biological extinction and time-function
+inside with RK4/cubic Hermite, species boundaries, uniform branch-time origin
+or crown point origin, same-q ascertainment, factorial label scaling and raw
+B/F X1 separation. Finite-time nonexplosive rates use their own domain, without
+undated subcritical restrictions. A common `ReconciliationBackend` integrates
+existing optimizer/root machinery while preserving undated numerical paths.
+The final score uses a fresh half-step backend and uncached BEAGLE; comparison
+failure >1e-7 exits4. The grid difference is empirical, not a rigorous error bound.
+
+Explicit experimental `--species-units substitutions --undated-branch-model
+scaled` uses non-root lengths divided by their arithmetic mean, root weight1,
+zero exposure0, missing/nonpositive-mean rejection, local D/T/L propensity
+renormalization, and the existing finite-process certificate. `constant` remains
+the existing undated default. All weights1 exactly recover existing likelihoods.
+No biological calibration or accuracy improvement is assumed.
+
+Final Release native CTest **23/23**, ASan/UBSan plus optional references
+**27/27**; the new dated/scaled native unit reports **4,635 checks**. Logs `validation/dated-{configure,build,ctest,check-configure,check-build,
+check-ctest,check-reference-ctest,install}.log`. An early reference run lacked
+SciPy because its PYTHONPATH was relative to CTest's build directory; the final
+full run uses absolute development paths and passes. No product Python dependency.
+Native checks include copy-count analytic pure-birth/birth-death/thinning,
+rho0/.4/1, all labelled trees through5 copies, X1 all observed latent H through5
+leaves/four eta values, unit invariance, strict-grid convergence, direct
+noncontemporaneous transfer source exactly0, and simultaneous boundaries.
+Independent simultaneous-clade DOP853/augmented-origin ODE and forward-X1
+latent-H sums pass **96 conditions**, maximum log difference **3.13e-12**
+([tracked verification](validation/dated-reference-verification.json)). This integrates unobserved
+continuous histories rather than truncating their enumeration.
+
+A dated DTLX ML infer example completes **17,454 search evaluations**, with
+half-step log difference **5.68e-14**; the earlier5000 cap is preserved as partial.
+Logs `validation/dated-ml-{example,complete,final}.{json,stderr}`. The final run
+uses the frozen measured binary and repeats the same17,454-evaluation result. Relocated installed
+DNA version/validate/evaluate/infer smoke passes with PATH=/nonexistent in/tmp;
+the infer smoke correctly returns6. A fresh pinned-dependency configure/build/
+**23/23 native CTest**/install also passes with a restricted PATH exposing no
+Python/pip/Rust/Cargo/nwkit tools; `validation/dated-native-{configure,build,ctest,
+install}.log` and `dated-native-environment.json` record the exact tool inventory. `validation/dated-relocated-runtime.json`
+records actual outputs and binary hash. This is macOS arm64 smoke, not complete
+T-B01..08/container/all-platform acceptance. Original bundle **21/21 manifest**
+and **22/22 ZIP-byte** checks pass (`validation/dated-preserved-spec.json`).
+
+[Model/extension contract](dated_and_exposure_models.md) records numerical and
+biological limits. The common five-method suite is refreshed using the actual
+`build-dated/aioi`; dated/exposure evaluation uses a separate frozen metadata
+suite `dated-exposure-pilot-v1` (4 families/20 inputs/9 methods). Final standing regression comparison: **560/560 success**, 112 inputs/20 families,
+five methods, one repetition, **0 reused/partial/failed/timeout/missing**. All 560
+output inventories/RSS/commands, 336 native schema/budget/traces, 224 GeneRax
+contracts and 1,120 independent RF checks pass; family means agree. The previous
+three-repeat fresh-cohort report is preserved separately; its cohort differs,
+so table-to-table RF changes are not implementation effects. See
+[five-method readout](five_method_comparison.md) and
+`validation/dated-five-method-{verification.json,verification.log}`.
+
+The separate pilot has **180/180 success**, 20 inputs/4 families, nine methods,
+with **0 partial/failed/timeout/missing**. All 180 minimum JSON schemas pass. Native fixed-final scores replay180/180
+(max joint2.27e-13), independent rooted/unrooted RF360/360 and root checks180/180.
+Actual total trials2,826–15,544 under a shared20,000 ceiling; dated samples303–1105,
+stored states2121–7735, active states567–2066, max final half-step log difference
+1.67e-9. Dated median command times1.04/1.86/5.73s and RSS17.0/18.9/25.9MiB for
+DL/DTL/DTLX show the current time-function cost; no speed advantage is claimed.
+All ordinary undated methods recover these unrooted trees; weighted exposure
+has no RF gain and loses a DTLX-family root under heterogeneous species speeds.
+Dated DL loses the MSC topology (mean RF.25); age perturbations show no RF change
+in this small pilot. No general age-error robustness is established. See
+[pilot evidence and all rows](dated_exposure_evaluation.md).
+Older dated-pending statements below describe archived implementations and are
+superseded by this section. No event traceback/posterior, resume, AA/codon/FreeRate, maximum target scaling,
+per-trial rigorous numerical error bound or global optimum is claimed. Existing
+README image candidate changes remain untouched. No publication, remote creation
+or push was performed.
+
 ## Recipient aggregation and streamed NNI (2026-10-14)
 
 M3/M4/M6 increment; RQ-12/17/18/20 scientific and native-build contracts retained.
@@ -1091,9 +1375,9 @@ original bundle's 21 SHA-256 entries remain unchanged.
 | M0 | Local C++20/CMake, input validation, docs and tests done; remote CI pending. |
 | M1 | DNA JC/HKY/GTR, Gamma/+I, CPU BEAGLE and independent pruning verified. Native local ML estimates applicable DNA/ASRV parameters, with GTR scale anchor, explicit bounds and boundary flags. Single-edge spectral branch trials match full BEAGLE and the two-tip JC analytic maximum. AA/codon, FreeRate and global optimality remain pending. |
 | M2 | Undated DTL core, sampling, origin, ascertainment and label scaling locally verified. Dense reference retained; linear recipient aggregation, exact DL postorder and checked Neumann/dense DTL solvers verified locally, including 50-species cases. |
-| M3 | Native inverse X1 with actual undated DTL agrees with all-latent-tree oracle through 6 leaves. Production never enumerates H. Dated integration pending. |
+| M3 | Native inverse X1 with actual undated DTL agrees with all-latent-tree oracle through 6 leaves. Production never enumerates H. Dated X1 integration and all-H checks through five leaves are recorded in the 2026-10-14 section. |
 | M4 | NNI/SPR, bounded branches, all-edge roots and per-family ML D/L/T/eta implemented, including coupled T/eta simplex, eta-only backend reuse and an explicitly budgeted eta=0 incumbent plus positive-eta input start; fixed-model warmup then alternating ML. Bounded simplex/Brent and several starts address correlated rates. Joint/sequence/reconciliation/exploratory candidate union and candidate root scans are heuristic. Dependency-keyed BEAGLE/native partials and bounded reconciliation F caches are now verified against full recomputation in 10,000 moves/rollbacks. Coupled DNA BFGS, initial DNA fitting and post-convergence stall refinement are implemented. A fixed-phi probe skips redundant secondary topology basins; optional full starts with less remaining work than the primary needed are explicitly skipped if the probe has no gain. Conditional slices are not optimized profiles or confidence intervals. In-place move logs, traceback and full output/checkpoint contract pending. |
-| M5 | Not implemented; dated analysis returns 3. Time syntax validation is separate. |
+| M5 | DNA dated DL/DTL/DTLX evaluate and bounded ML infer implemented; ODE, full node ages, finite stem, time normalization, epochs and half-step final verification. Native/reference evidence and numerical/scaling limits are in the 2026-10-14 dated section; no general calibration or maximum-size claim. |
 | M6 | Historical 50/100 timing retained. Pilot, first ML and final multistart studies completed; 64-family final study improves aggregate DL/DTL accuracy/runtime. Expanded 122-history/338-input/1068-run study covers sites/rates/starts/GTR/Gamma/sampling/16–50 species: 1061 success, one partial, six size timeouts. GTR/ASRV/sampling accuracy and large-scale runtime weaknesses prevent a general superiority claim. DTLX superiority, maximum target sizes, other datatypes, parallelism, maximum-size scaling and resume remain unestablished/pending; the optimized solver/cache revision has separate current correctness and frozen comparison evidence below. Its 140 primary inputs all succeed; universal precision/runtime superiority remains unestablished. |
 | M7 | Local relocatable DNA evaluate/infer smoke passed with cleared environment/PATH. Clean OS, other platforms, all models, full commands and distribution acceptance pending. |
 
@@ -1101,7 +1385,7 @@ original bundle's 21 SHA-256 entries remain unchanged.
 |---|---|
 | RQ-01/02 | Exactly one fixed rooted species tree and one initial gene tree; species tree is never optimized. |
 | RQ-03/04 | Full alignment/tree/mapping consistency; paralogs permitted and factorial label scaling tested. |
-| RQ-05 | Actual D/T/L undated summed likelihood; dated pending. |
+| RQ-05 | Actual D/T/L undated and finite-time dated summed likelihoods. |
 | RQ-06 | Normalized nonoverlapping X1 only, not a causal/full ILS claim. |
 | RQ-07 | Quality priority/BUSCO input validation, exact rho=0/1, actual sampling and E/E_ext implemented. No loss posterior/traceback output yet. |
 | RQ-08 | DNA numerical models only; AA/codon syntax does not imply likelihood support. |
@@ -1110,7 +1394,7 @@ original bundle's 21 SHA-256 entries remain unchanged.
 | RQ-11 | NNI/SPR, continuous branches, all-edge roots and local ML model parameters. Three largest first-pilot same-model counterexamples are matched/exceeded by the new fixed search; global optimality is not established. Held-out search diagnostics are separate. |
 | RQ-13 | MIT project/CPU subset; provenance-noted upstream resource benchmark excluded. Other-target audits pending. |
 | RQ-14 | CLI evaluate/infer and minimum JSON schema available, explicitly baseline-partial. No fake traceback or completed marker. Resume/quality subcommand pending. |
-| RQ-15 | Units checked, no coalescent-to-time conversion. Undated likelihood rejects dated selection. |
+| RQ-15 | Explicit dated time normalization with original-unit rates; no coalescent-to-time conversion. Constant and experimental substitution-exposure undated models are distinct explicit choices. |
 | RQ-16/17 | Objective is log_sequence+log_summed_reconciliation, including ascertainment exactly once; no surrogate weight or dummy score. |
 | RQ-18 | At most 9 raw B calls per observed internal node; virtual clade scaling and latent denominator tests pass. Dense reference is retained; exact DL and certified Neumann/tree-operator DTL accelerations are tested through 50 species, not the maximum target. |
 | RQ-19/20 | No nwkit/binding/product Python/Rust. Development oracles opt-in only. Local installation is not full T-B03/04 acceptance. |

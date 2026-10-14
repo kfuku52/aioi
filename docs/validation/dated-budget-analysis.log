@@ -1,0 +1,1 @@
+{"runs": 1944, "statuses": {"partial": 876, "failed": 108, "success": 957, "timeout": 3}, "total_wall_hours": 3.489988332326109, "total_cpu_hours": 3.450472222222222, "measured_at_range": ["2026-10-14T15:12:47+0900", "2026-10-14T18:45:12+0900"]}

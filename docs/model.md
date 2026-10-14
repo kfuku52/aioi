@@ -1,8 +1,14 @@
 # Scientific contract
 
 The canonical definition is AIOI_SPEC.md §§3–7 and Appendix A. The native
-baseline computes DNA sequence and undated DTL/DTLX likelihoods. Dated and
-other sequence state spaces remain pending; syntax validation is broader.
+CLI computes DNA sequence and dated/undated DL/DTL/DTLX likelihoods.
+Ordinary constant-undated remains the default and comparison baseline. Dated
+inference and scaled species exposure are retained experimental features;
+their investigation is closed at the2026-10-14 checkpoint under the
+[recorded conclusion and restart conditions](dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14).
+Other sequence state spaces remain pending; syntax validation is broader.
+The [dated and experimental exposure contract](dated_and_exposure_models.md)
+defines time normalization, ODE functions, stem/origin and numerical evidence.
 
 The objective is log_sequence + log_summed_reconciliation. DTL histories R and
 observed latent copy trees H are summed; a maximum derivation is not the marginal

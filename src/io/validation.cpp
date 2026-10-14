@@ -1,8 +1,10 @@
 #include "aioi/input.hpp"
+#include "aioi/dated.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <functional>
 #include <set>
 #include <sstream>
 
@@ -11,7 +13,7 @@ namespace {
 template<typename T> void choice(const T& value, std::initializer_list<T> allowed, const std::string& name) {
     if (std::find(allowed.begin(),allowed.end(),value) == allowed.end()) unsupported("Unknown " + name + ": " + value);
 }
-std::optional<double> metadata_height(const Table& table, const Tree& tree, bool time) {
+std::optional<std::vector<double>> metadata_ages(const Table& table, const Tree& tree, bool time) {
     const std::set<std::string> columns{"species_node_id","age","coalescent_length"};
     if (std::find(table.header.begin(),table.header.end(),"species_node_id") == table.header.end()) invalid("Metadata requires species_node_id");
     for (const auto& column : table.header) if (!columns.contains(column)) unsupported("Unsupported metadata column: " + column);
@@ -40,11 +42,13 @@ std::optional<double> metadata_height(const Table& table, const Tree& tree, bool
     }
     for (NodeId i = 0; i < tree.nodes.size(); ++i) for (const auto child : tree.nodes[i].children)
         if (ages.at(i) < ages.at(child)) invalid("Species parent age is younger than its child");
-    return ages.at(tree.root);
+    std::vector<double> result(tree.nodes.size());
+    for(const auto& [id,age]:ages) result[id]=age;
+    return result;
 }
 }
 ValidationReport validate_inputs(const ValidationOptions& options) {
-    choice(options.species_units,{std::string("time"),std::string("coalescent"),std::string("topology")},"species units");
+    choice(options.species_units,{std::string("time"),std::string("coalescent"),std::string("topology"),std::string("substitutions")},"species units");
     choice(options.dtl_mode,{std::string("auto"),std::string("dated"),std::string("undated")},"DTL mode");
     choice(options.reconciliation,{std::string("none"),std::string("DL"),std::string("DTL"),std::string("DTLX")},"reconciliation");
     choice(options.discordance_model,{std::string("X1")},"discordance model");
@@ -55,7 +59,11 @@ ValidationReport validate_inputs(const ValidationOptions& options) {
         const double eta = parse_number(std::string_view(options.x_rate).substr(6),"fixed x-rate");
         if (eta < 0 || eta > 1) invalid("X1 rate must be in [0,1]");
     }
+    choice(options.undated_branch_model,{std::string("constant"),std::string("scaled")},"undated branch model");
+    if(options.undated_branch_model=="scaled"&&(options.species_units!="substitutions"||options.dtl_mode=="dated")) invalid("Scaled undated branches require --species-units substitutions and undated mode");
+    if(!(options.dated_max_step>0&&options.dated_max_step<=.1&&std::isfinite(options.dated_max_step))) invalid("dated-max-step must be in (0,0.1] normalized time units");
     ValidationReport result;
+    result.undated_branch_model=options.undated_branch_model;result.dated_max_step=options.dated_max_step;
     result.species_units = options.species_units;
     result.reconciliation = options.reconciliation;
     result.species_tree = parse_newick(read_text(options.species_tree),true);
@@ -82,15 +90,23 @@ ValidationReport validate_inputs(const ValidationOptions& options) {
     result.dtl_mode = options.dtl_mode == "auto" ? (options.species_units == "time" ? "dated" : "undated") : options.dtl_mode;
     if (result.dtl_mode == "dated" && options.species_units != "time") invalid("Dated DTL requires --species-units time; numeric lengths alone do not declare time");
     if (options.species_metadata) {
-        const auto ages = metadata_height(parse_tsv(read_text(*options.species_metadata)),result.species_tree,options.species_units == "time");
-        if (ages) { result.crown_height = ages; result.warnings.push_back("Species times use the explicit node-age table; Newick branch lengths do not override it"); }
+        const auto ages = metadata_ages(parse_tsv(read_text(*options.species_metadata)),result.species_tree,options.species_units == "time");
+        if (ages) { result.time=TimeMetadata{};result.time->ages=*ages;result.time->source="explicit-node-ages";result.crown_height = (*ages)[result.species_tree.root]; result.warnings.push_back("Species times use the explicit node-age table; Newick branch lengths do not override it"); }
         else if (options.species_units != "time") result.warnings.push_back("Species metadata is validated but does not define time in the declared units");
     }
-    if (options.species_units == "time" && !result.crown_height) result.crown_height = validate_ultrametric(result.species_tree);
+    if (options.species_units == "time" && !result.crown_height) {
+        result.crown_height = validate_ultrametric(result.species_tree);
+        result.time=TimeMetadata{};auto& times=*result.time;
+        times.source="ultrametric-time-branches";times.ages.resize(result.species_tree.nodes.size());
+        // The validator accepts only roundoff-level path disagreement. Use the
+        // deterministic maximum descendant height; never fit/ultrametricize.
+        std::function<double(NodeId)> age=[&](NodeId id) {double x=0;for(auto c:result.species_tree.nodes[id].children) x=std::max(x,age(c)+*result.species_tree.nodes[c].length);return times.ages[id]=x;};
+        age(result.species_tree.root);
+    }
     if (options.species_units != "time") {
         bool lengths = false;
         for (const auto& node : result.species_tree.nodes) if (node.length) lengths = true;
-        if (lengths) result.warnings.push_back("unused_species_branch_lengths: species lengths are not calendar time and do not enter the common-eta X1 kernel");
+        if (lengths&&options.undated_branch_model=="constant") result.warnings.push_back("unused_species_branch_lengths: species lengths are not calendar time and do not enter the common-eta X1 kernel");
     }
     if (options.stem_length && (!std::isfinite(*options.stem_length) || *options.stem_length < 0)) invalid("Stem length must be finite and nonnegative");
     if (result.dtl_mode == "dated") {
@@ -100,9 +116,25 @@ ValidationReport validate_inputs(const ValidationOptions& options) {
             result.warnings.push_back("Root stem defaults to crown height; this is a computational assumption, not an estimated age");
         }
         if (*result.crown_height == 0 && *result.stem_length <= 0) invalid("Zero-height dated tree requires a positive explicit root stem");
+    if(result.time) {
+            auto& times=*result.time;times.stem=*result.stem_length;times.unit_label=options.time_unit;
+            times.scale=*result.crown_height>0?*result.crown_height:times.stem;
+            times.epochs=times.ages;times.epochs.push_back(*result.crown_height+times.stem);
+            if(!std::isfinite(times.epochs.back())) invalid("Species crown plus stem overflows finite time");
+            std::sort(times.epochs.begin(),times.epochs.end());times.epochs.erase(std::unique(times.epochs.begin(),times.epochs.end()),times.epochs.end());
+        }
     } else if (options.stem_length) unsupported("stem-length is defined only for dated DTL");
+    if(result.undated_branch_model=="scaled") {substitution_branch_weights(result.species_tree);result.warnings.push_back("Experimental scaled undated propensities use normalized species substitution lengths; these are not dates or calibrated event rates");}
     result.warnings.push_back("M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented");
     return result;
+}
+std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
+    std::vector<std::vector<std::string>> clades(tree.nodes.size());
+    std::function<void(NodeId)> labels=[&](NodeId id) {if(tree.nodes[id].leaf()) clades[id]={tree.nodes[id].label};else for(auto c:tree.nodes[id].children) {labels(c);clades[id].insert(clades[id].end(),clades[c].begin(),clades[c].end());}std::sort(clades[id].begin(),clades[id].end());};labels(tree.root);
+    auto branch_id=[&](NodeId id) {std::string key="species:[";for(std::size_t j=0;j<clades[id].size();++j) {if(j) key+=",";key+=json_string(clades[id][j]);}return key+"]";};
+    std::ostringstream out;out<<std::setprecision(17)<<"{\"source\":"<<json_string(t.source)<<",\"unit_label\":"<<json_string(t.unit_label)<<",\"original_units_per_internal_unit\":"<<t.scale<<",\"stem_original\":"<<t.stem<<",\"stem_internal\":"<<t.stem/t.scale<<",\"node_ages\":[";
+    for(NodeId i=0;i<t.ages.size();++i) {if(i) out<<",";out<<"{\"node_index\":"<<i<<",\"branch_id\":"<<json_string(branch_id(i))<<",\"input_label\":"<<json_string(tree.nodes[i].label)<<",\"age_original\":"<<t.ages[i]<<",\"age_internal\":"<<t.ages[i]/t.scale<<"}";}
+    out<<"],\"epochs_original\":[";for(std::size_t i=0;i<t.epochs.size();++i) {if(i) out<<",";out<<t.epochs[i];}return out.str()+"]}";
 }
 std::string validation_json(const ValidationReport& report) {
     std::ostringstream out;
@@ -115,6 +147,7 @@ std::string validation_json(const ValidationReport& report) {
     out << ",\n  \"gene_tree_rooting\": " << json_string(report.gene_tree.unrooted ? "unrooted" : "rooted");
     out << ",\n  \"species_units\": " << json_string(report.species_units) << ",\n  \"dtl_mode\": " << json_string(report.dtl_mode);
     if (report.crown_height) out << ",\n  \"crown_height\": " << *report.crown_height;
+    if(report.time) out << ",\n  \"time_metadata\": " << time_metadata_json(*report.time,report.species_tree);
     if (report.stem_length) out << ",\n  \"stem_length\": " << *report.stem_length;
     out << ",\n  \"observation_mode\": " << json_string(report.quality.observation_mode) << ",\n  \"species_quality\": [";
     bool first = true;

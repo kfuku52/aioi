@@ -15,8 +15,9 @@ Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
                 --alignment A.fasta --mapping M.tsv --datatype dna|aa|codon
                 [--model MODEL] [--species-quality Q.tsv]
-                [--species-units topology|coalescent|time]
-                [--species-metadata T.tsv] [--dtl-mode auto|undated|dated]
+                [--species-units topology|coalescent|time|substitutions]
+                [--time-unit LABEL] [--undated-branch-model constant|scaled]
+                [--dated-max-step 0.005] [--species-metadata T.tsv] [--dtl-mode auto|undated|dated]
                 [--default-detection FRACTION] [--fragmented-weight FRACTION]
                 [--reconciliation none|DL|DTL|DTLX] [--discordance-model X1]
                 [--x-rate auto|fixed:FRACTION] [--origin uniform|crown]
@@ -39,13 +40,18 @@ Usage:
              [--profile-timing JSON_PATH] [--prefix PATH] [--force]
 
 Numerical baseline: DNA JC/HKY/GTR, +Gk conditional means and +I;
-CPU BEAGLE double, undated DL/DTL/DTLX with sampling and ascertainment.
+CPU BEAGLE double, dated and undated DL/DTL/DTLX with sampling and ascertainment.
 Default ml estimates DNA/ASRV and shared DTL parameters; fixed preserves supplied values.
 DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
 weights hold fitted parameters fixed and do not integrate their uncertainty.
 An explicit x-penalty adds -lambda*eta to a labelled penalized objective;
 default lambda=0 preserves ML. It never silently switches DTLX to DTL.
+Dated parameters are rates per original --time-unit; internal rates multiply
+the recorded normalization scale. dated-max-step is in internal time units.
+Experimental undated scaled mode requires species-units substitutions: divide
+non-root lengths by their arithmetic mean; root weight=1, zeros stay zero.
+Every non-root length is required; an all-zero mean is rejected.
 rates.json: {"duplication":0.1,"transfer":0.1,"loss":0.1}.
 Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
 --kappa 2; --gamma-shape 1; --invariant-fraction 0.1. Values are recorded.
@@ -58,7 +64,7 @@ evaluate preserves the tree and requires all gene substitution branch lengths.
 Optional --profile-timing writes all-generation wall times/counters to a separate JSON.
 Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
-AA/codon likelihoods, +R, dated likelihood, MAP priors,
+AA/codon likelihoods, +R, MAP priors,
 traceback and resume are pending (exit 3). Output contract is baseline-partial:
 run/diagnostics/gene tree/quality/search, without a full-run completed marker.
 
@@ -79,7 +85,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
     for (int i = 2; i < argc; ++i) {
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
-        const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
+        const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
         const std::set<std::string> analysis_options{"--parameter-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
@@ -102,6 +108,9 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         else if (name == "--ascertainment") options.ascertainment = value;
         else if (name == "--default-detection") options.default_detection = aioi::parse_number(value,name);
         else if (name == "--fragmented-weight") options.fragmented_weight = aioi::parse_number(value,name);
+        else if (name == "--time-unit") options.time_unit=value;
+        else if (name == "--undated-branch-model") options.undated_branch_model=value;
+        else if (name == "--dated-max-step") options.dated_max_step=aioi::parse_number(value,name);
         else if (name == "--stem-length") options.stem_length = aioi::parse_number(value,name);
         else if(analysis) {
             if(name=="--parameter-mode") analysis->parameter_mode=value;
@@ -157,7 +166,7 @@ int run(int argc, char** argv) {
         return aioi::run_analysis(options,command=="infer");
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.0-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.0-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1","dated_DL","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

@@ -1,0 +1,82 @@
+[
+  {
+    "family": "DL-s8-00",
+    "reversed_internal_age_pairs": 1,
+    "internal_node_age_MAE": 0.03844390858238884
+  },
+  {
+    "family": "DL-s8-01",
+    "reversed_internal_age_pairs": 0,
+    "internal_node_age_MAE": 0.030831195722629764
+  },
+  {
+    "family": "DTL-s8-00",
+    "reversed_internal_age_pairs": 0,
+    "internal_node_age_MAE": 0.01867923108621432
+  },
+  {
+    "family": "DTL-s8-01",
+    "reversed_internal_age_pairs": 2,
+    "internal_node_age_MAE": 0.11593852475005365
+  },
+  {
+    "family": "DTLX-s8-00",
+    "reversed_internal_age_pairs": 0,
+    "internal_node_age_MAE": 0.1512850510825884
+  },
+  {
+    "family": "DTLX-s8-01",
+    "reversed_internal_age_pairs": 1,
+    "internal_node_age_MAE": 0.08374530520562176
+  },
+  {
+    "family": "MSC-s8-00",
+    "reversed_internal_age_pairs": 1,
+    "internal_node_age_MAE": 0.10688337602596364
+  },
+  {
+    "family": "MSC-s8-01",
+    "reversed_internal_age_pairs": 1,
+    "internal_node_age_MAE": 0.060951995405744364
+  },
+  {
+    "family": "DL-s16-00",
+    "reversed_internal_age_pairs": 6,
+    "internal_node_age_MAE": 0.08285784586528087
+  },
+  {
+    "family": "DL-s16-01",
+    "reversed_internal_age_pairs": 8,
+    "internal_node_age_MAE": 0.09686822466735823
+  },
+  {
+    "family": "DTL-s16-00",
+    "reversed_internal_age_pairs": 7,
+    "internal_node_age_MAE": 0.12673607508033177
+  },
+  {
+    "family": "DTL-s16-01",
+    "reversed_internal_age_pairs": 16,
+    "internal_node_age_MAE": 0.08534188671885606
+  },
+  {
+    "family": "DTLX-s16-00",
+    "reversed_internal_age_pairs": 12,
+    "internal_node_age_MAE": 0.11006141818169238
+  },
+  {
+    "family": "DTLX-s16-01",
+    "reversed_internal_age_pairs": 3,
+    "internal_node_age_MAE": 0.08458349068762197
+  },
+  {
+    "family": "MSC-s16-00",
+    "reversed_internal_age_pairs": 13,
+    "internal_node_age_MAE": 0.08086149858900642
+  },
+  {
+    "family": "MSC-s16-01",
+    "reversed_internal_age_pairs": 5,
+    "internal_node_age_MAE": 0.07246123113428805
+  }
+]

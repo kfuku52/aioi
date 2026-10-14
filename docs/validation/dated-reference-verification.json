@@ -1,0 +1,968 @@
+{
+  "status": "passed",
+  "cases": 96,
+  "max_log_error": 3.1299407510232413e-12,
+  "oracle": "simultaneous_clades_DOP853_rtol2e-12_atol2e-14_origin_augmented_ODE",
+  "records": [
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 4.440892098500626e-16,
+      "expected": -2.2374310077048576,
+      "actual": -2.237431007704858
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 4.440892098500626e-16,
+      "expected": -2.7929779262556544,
+      "actual": -2.792977926255655
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 1.1102230246251565e-14,
+      "expected": -2.7827264244896144,
+      "actual": -2.7827264244896255
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 4.440892098500626e-16,
+      "expected": -2.2374310077048576,
+      "actual": -2.237431007704858
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 4.440892098500626e-16,
+      "expected": -2.7929779262556544,
+      "actual": -2.792977926255655
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 3.419486915845482e-14,
+      "expected": -2.5952988136277377,
+      "actual": -2.595298813627772
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 7.549516567451064e-15,
+      "expected": -3.9752716542703044,
+      "actual": -3.975271654270312
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 3.108624468950438e-14,
+      "expected": -7.410346539677738,
+      "actual": -7.410346539677769
+    },
+    {
+      "model": "DL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.0605739337042905e-13,
+      "expected": -8.465609628033487,
+      "actual": -8.465609628033281
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 3.552713678800501e-15,
+      "expected": -2.5221439357908193,
+      "actual": -2.5221439357908157
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 1.0880185641326534e-14,
+      "expected": -1.1373491721033329,
+      "actual": -1.137349172103322
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 4.440892098500626e-15,
+      "expected": -2.132004399876618,
+      "actual": -2.1320043998766134
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 3.552713678800501e-15,
+      "expected": -2.5221439357908193,
+      "actual": -2.5221439357908157
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 1.0880185641326534e-14,
+      "expected": -1.1373491721033329,
+      "actual": -1.137349172103322
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 0,
+      "expected": null,
+      "actual": null
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 1.3766765505351941e-14,
+      "expected": -2.21894036263851,
+      "actual": -2.218940362638496
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 3.3306690738754696e-14,
+      "expected": -2.7602264783541592,
+      "actual": -2.760226478354126
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 3.1299407510232413e-12,
+      "expected": -11.391173388035957,
+      "actual": -11.391173388039087
+    },
+    {
+      "model": "DL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.0801138589376933e-12,
+      "expected": -9.897686968174101,
+      "actual": -9.897686968176181
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.7763568394002505e-15,
+      "expected": -2.340610627543996,
+      "actual": -2.340610627543998
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 5.329070518200751e-15,
+      "expected": -3.206945163518245,
+      "actual": -3.2069451635182395
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 2.842170943040401e-14,
+      "expected": -5.253711764791595,
+      "actual": -5.253711764791624
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 3.4638958368304884e-14,
+      "expected": -6.8463788328685125,
+      "actual": -6.846378832868547
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 2.220446049250313e-15,
+      "expected": -2.907204422666726,
+      "actual": -2.9072044226667284
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 7.016609515630989e-14,
+      "expected": -6.318687297901271,
+      "actual": -6.318687297901201
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 7.904787935331115e-14,
+      "expected": -6.694071003616522,
+      "actual": -6.694071003616601
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 4.405364961712621e-13,
+      "expected": -9.613488777562504,
+      "actual": -9.613488777562944
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.7763568394002505e-15,
+      "expected": -2.340610627543996,
+      "actual": -2.340610627543998
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 5.329070518200751e-15,
+      "expected": -3.206945163518245,
+      "actual": -3.2069451635182395
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 2.842170943040401e-14,
+      "expected": -5.253711764791595,
+      "actual": -5.253711764791624
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 3.375077994860476e-14,
+      "expected": -6.8463788328685125,
+      "actual": -6.846378832868546
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 2.7533531010703882e-14,
+      "expected": -2.7181316915823253,
+      "actual": -2.718131691582353
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 4.707345624410664e-14,
+      "expected": -4.327114287043824,
+      "actual": -4.327114287043871
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 1.8207657603852567e-13,
+      "expected": -5.896999141242464,
+      "actual": -5.896999141242646
+    },
+    {
+      "model": "DTL",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.0516921495072893e-13,
+      "expected": -7.638942379532082,
+      "actual": -7.6389423795322875
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.4654943925052066e-13,
+      "expected": -2.421761829262494,
+      "actual": -2.4217618292623473
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 2.744471316873387e-13,
+      "expected": -1.8778865572039707,
+      "actual": -1.8778865572036962
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 4.2454928461665986e-13,
+      "expected": -5.177869788126407,
+      "actual": -5.177869788126832
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 3.5083047578154947e-13,
+      "expected": -5.493532281108415,
+      "actual": -5.493532281108766
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 3.090860900556436e-13,
+      "expected": -2.3895434456745033,
+      "actual": -2.389543445674194
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 1.4450662888521038e-12,
+      "expected": -5.270533352848754,
+      "actual": -5.270533352847309
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 1.284305994886381e-12,
+      "expected": -5.56701996366334,
+      "actual": -5.567019963664625
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.0055068716828828e-12,
+      "expected": -8.382154268255963,
+      "actual": -8.382154268253958
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.4654943925052066e-13,
+      "expected": -2.421761829262494,
+      "actual": -2.4217618292623473
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 2.744471316873387e-13,
+      "expected": -1.8778865572039707,
+      "actual": -1.8778865572036962
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 4.2454928461665986e-13,
+      "expected": -5.177869788126407,
+      "actual": -5.177869788126832
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 3.5083047578154947e-13,
+      "expected": -5.493532281108415,
+      "actual": -5.493532281108766
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 2.877698079828406e-13,
+      "expected": -2.4132818701266645,
+      "actual": -2.4132818701263767
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 4.4497738826976274e-13,
+      "expected": -3.3869969105163618,
+      "actual": -3.386996910515917
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 1.049826892085548e-12,
+      "expected": -5.4884410129543735,
+      "actual": -5.488441012955423
+    },
+    {
+      "model": "DTL",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 1.7763568394002505e-15,
+      "expected": -6.875546020026549,
+      "actual": -6.875546020026551
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.7763568394002505e-15,
+      "expected": -2.340610627543996,
+      "actual": -2.340610627543998
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 3.1086244689504383e-15,
+      "expected": -3.5097468994333396,
+      "actual": -3.5097468994333365
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 8.881784197001252e-15,
+      "expected": -4.554868964073049,
+      "actual": -4.554868964073058
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.3092638912203256e-14,
+      "expected": -6.8395310044151785,
+      "actual": -6.839531004415202
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 2.220446049250313e-15,
+      "expected": -2.907204422666726,
+      "actual": -2.9072044226667284
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 3.730349362740526e-14,
+      "expected": -6.417284421648851,
+      "actual": -6.417284421648814
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 4.796163466380676e-14,
+      "expected": -6.627972008583725,
+      "actual": -6.627972008583773
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 5.933031843596837e-13,
+      "expected": -9.65367105118011,
+      "actual": -9.653671051180703
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.7763568394002505e-15,
+      "expected": -2.340610627543996,
+      "actual": -2.340610627543998
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 3.1086244689504383e-15,
+      "expected": -3.5097468994333396,
+      "actual": -3.5097468994333365
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 8.881784197001252e-15,
+      "expected": -4.554868964073049,
+      "actual": -4.554868964073058
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.3092638912203256e-14,
+      "expected": -6.8395310044151785,
+      "actual": -6.839531004415202
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 2.7533531010703882e-14,
+      "expected": -2.7181316915823253,
+      "actual": -2.718131691582353
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 5.861977570020827e-14,
+      "expected": -4.5983710081540865,
+      "actual": -4.598371008154145
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 1.1901590823981678e-13,
+      "expected": -5.4453413894166145,
+      "actual": -5.4453413894167335
+    },
+    {
+      "model": "DTLX",
+      "rho": 0.4,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 1.2878587085651816e-13,
+      "expected": -7.668646352900883,
+      "actual": -7.668646352901011
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.4654943925052066e-13,
+      "expected": -2.421761829262494,
+      "actual": -2.4217618292623473
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 2.6334490144108713e-13,
+      "expected": -2.2188777990867687,
+      "actual": -2.2188777990865054
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 1.5365486660812167e-13,
+      "expected": -3.585206254087953,
+      "actual": -3.585206254087799
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.5845992013273644e-13,
+      "expected": -5.5583392597358605,
+      "actual": -5.558339259736119
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 3.090860900556436e-13,
+      "expected": -2.3895434456745033,
+      "actual": -2.389543445674194
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 7.842615445952106e-13,
+      "expected": -5.350629414767635,
+      "actual": -5.350629414766851
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 7.602807272633072e-13,
+      "expected": -5.516546757115876,
+      "actual": -5.516546757116636
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 1.637801005927031e-12,
+      "expected": -8.330248589751637,
+      "actual": -8.33024858975
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "(a,b)",
+      "log_error": 1.4654943925052066e-13,
+      "expected": -2.421761829262494,
+      "actual": -2.4217618292623473
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,b),c)",
+      "log_error": 2.6334490144108713e-13,
+      "expected": -2.2188777990867687,
+      "actual": -2.2188777990865054
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),b)",
+      "log_error": 1.5365486660812167e-13,
+      "expected": -3.585206254087953,
+      "actual": -3.585206254087799
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "crown",
+      "tree": "((a,c),(b,d))",
+      "log_error": 2.5845992013273644e-13,
+      "expected": -5.5583392597358605,
+      "actual": -5.558339259736119
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "(a,b)",
+      "log_error": 2.877698079828406e-13,
+      "expected": -2.4132818701266645,
+      "actual": -2.4132818701263767
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,b),c)",
+      "log_error": 3.6903813338540203e-13,
+      "expected": -3.692593270070541,
+      "actual": -3.692593270070172
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),b)",
+      "log_error": 1.687538997430238e-13,
+      "expected": -4.757662996546013,
+      "actual": -4.757662996546181
+    },
+    {
+      "model": "DTLX",
+      "rho": 1,
+      "stem": 0.7,
+      "origin": "uniform",
+      "tree": "((a,c),(b,d))",
+      "log_error": 6.128431095930864e-14,
+      "expected": -6.922938732396629,
+      "actual": -6.922938732396568
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "passed",
+  "native_source_files_unchanged": 39,
+  "binary_libraries_unchanged": true,
+  "report_links": 24,
+  "correct_table_rows": 27,
+  "figures": {
+    "PNG": 5,
+    "PDF": 5,
+    "visual_review": "all5 plots inspected; coverage margins repaired, re-rendered and checked"
+  },
+  "analysis_files": {
+    "benchmarks/generax/dated_expanded_analyze.py": "eeb123b17383333a3e7efaac77505c5056d91f3953c8e98176e621fdb5f29e8c",
+    "benchmarks/generax/dated_expanded_figures.py": "944eda0c0184436577acfd5623cf1555f6f292a4d16872d09df114bc78187e4a",
+    "benchmarks/generax/dated_expanded_cross_audit.py": "b864aaa3fbf63d1e485b2d35da8bf73cf2770faf9b81248e57f332e47a0cd770"
+  },
+  "readout_files": {
+    "docs/dated_exposure_expanded_evaluation.md": "c3c91023cc25ef13d2bbd32145410b85d2797d861306dac5253bdd8665f2e0ad",
+    "docs/dated_exposure_expanded_tables.md": "33e52e6d1758eb82dd94e42e1f57b49b3ce5ba675a0a74ef77b74d0cc521c8bb",
+    "docs/dated_chronology_evaluation.md": "34056a6d82e0238841e15daad2d15a36efb7cb6ab97bdc43aa0747fffbffd3b9",
+    "docs/five_method_comparison.md": "2a2df8cc30c927aa6510ba2118da9cc08a1bca72b9a9b467fc0c9b06b1b6100f"
+  },
+  "figure_files": {
+    "docs/validation/dated-expanded-figures/RF-sensitivity.png": "352b832d8ad77af09dcce08ab4a9a7b0a977f40b70c46a124964387c87998656",
+    "docs/validation/dated-expanded-figures/RF-sensitivity.pdf": "300b5611c5eff355e691261da84a30bc449119b02c080a76feff9ae190a9b21f",
+    "docs/validation/dated-expanded-figures/root-sensitivity.pdf": "02642e9cc7c81185d43f44e34f234b6388f993a8fc8c6490547b3b4a6bd3b3ad",
+    "docs/validation/dated-expanded-figures/accuracy-coverage.pdf": "18a8a078d611f66f767a637fc4be557631c2a5a1a51d068c43d016742c1aa475",
+    "docs/validation/dated-expanded-figures/root-sensitivity.png": "400905e96e5a600e1c4700e88d1982b87b21294e318e6f734261b9cb7771cb67",
+    "docs/validation/dated-expanded-figures/accuracy-coverage.png": "7b767fd94f05bed186b0c67f47203a86b92124e017c3f304a7399e34bc5e027e",
+    "docs/validation/dated-expanded-figures/scaling.png": "ed6d27bfb17ed7a8051474c1f40089e0b18ce30c386b7e864163f24bba1d861d",
+    "docs/validation/dated-expanded-figures/scaling.pdf": "b346362d07d847935ae601c1f50a2a31bd63b6d51478964fb3c35221557f6582",
+    "docs/validation/dated-expanded-figures/root-coverage.png": "ee9bde221639124c91228dbc9b625bd9e72e733eadcf758eccd2456e371a936e",
+    "docs/validation/dated-expanded-figures/root-coverage.pdf": "9d186acc5aedaed947b6665fa56de21e5afe115abfa04d057e903162606bc6e9"
+  }
+}

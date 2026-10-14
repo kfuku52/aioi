@@ -1,0 +1,88 @@
+{
+  "suite": "dated-exposure-expanded-v1",
+  "date_local": "2026-10-14",
+  "seed": 2026101421,
+  "core_species": [
+    8,
+    16
+  ],
+  "core_families_per_regime_size": 8,
+  "stress_species": 32,
+  "stress_families_per_regime": 2,
+  "independent_families": 72,
+  "regimes": [
+    "DL",
+    "DTL",
+    "DTLX",
+    "MSC"
+  ],
+  "methods": [
+    "dated_DL",
+    "dated_DTL",
+    "dated_DTLX",
+    "undated_DL",
+    "undated_DTL",
+    "undated_DTLX",
+    "scaled_DL",
+    "scaled_DTL",
+    "scaled_DTLX"
+  ],
+  "conditions": [
+    "correct",
+    "young_dates",
+    "old_dates",
+    "species_speed",
+    "species_length_error",
+    "combined_error"
+  ],
+  "inputs": 392,
+  "scheduled_runs": 3528,
+  "admission": "all generated nonempty families; empty-copy redraws logged, no minimum-copy/topology/accuracy selection",
+  "species_tree": "independent random backward pair-coalescence topology with exp(k) waiting times; normalized crown1; not a fitted species tree",
+  "gene_sequence_model": "JC300, independent internal b~Uniform(.015,.05), terminal b~Uniform(.08,.16), no gene clock tied to species times",
+  "simulation_origin": "one copy at finite stem top age1.5 for DL/DTL/DTLX; MSC ancestral population extends beyond crown",
+  "inference_origin": "uniform branch-time with stem.5 for dated; uniform species branches for undated; these origin priors differ and are not generator-point origins",
+  "generating_rates": {
+    "DL": [
+      0.18,
+      0,
+      0.1
+    ],
+    "DTL": [
+      0.15,
+      0.12,
+      0.1
+    ],
+    "DTLX": [
+      0.15,
+      0.12,
+      0.1
+    ]
+  },
+  "generating_eta": 0.3,
+  "MSC_population": 0.35,
+  "sampling": 1,
+  "date_error": "internal ages power1.6 (young) or power.65 (old), crown1 and tip0 preserved",
+  "species_rate_error": "independent lognormal sigma1.0 mean1 per non-root edge; multiplies true duration",
+  "branch_estimation_error": "independent lognormal sigma.65 mean1 per non-root edge",
+  "combined": "young dates plus the same species-rate and branch-estimation perturbations",
+  "stem": 0.5,
+  "wall_seconds": 20,
+  "total_counted_ceiling": 6000,
+  "search_cap": 5971,
+  "root_search": "all",
+  "topology_moves": "nni",
+  "max_rounds": 40,
+  "candidate_refinements": 4,
+  "sequence_seed": false,
+  "root_eta_profile": false,
+  "parameter_mode": "ml",
+  "repetitions": 1,
+  "threads": 1,
+  "comparison": "same ceilings, unequal consumed work; accuracy excludes failed/timeout/late output with explicit denominators and missing-RF bounds",
+  "statistics": "family-paired cluster bootstrap; conditions are dependent repetitions; exploratory95% intervals, no multiplicity or global optimization claim",
+  "large_scope": "32-species stress correct-input only, separate from 8/16 sensitivity inference",
+  "numerical_policy": "unchanged default dated max-step .005 and mandatory half-step verification; failures retained, no implicit fallback or accuracy-selected retry",
+  "resource_calibration": "separate balanced 8/16/32 cases at cap40; default/half/quarter max-step probes; no accuracy metric used",
+  "event_accuracy": "pending actual inferred histories; not estimated by inferred rate magnitude"
+}

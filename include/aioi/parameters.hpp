@@ -8,7 +8,7 @@ class ParameterEstimator {
 public:
     ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
         std::string origin,bool ascertainment,bool estimate_eta,
-        SubstitutionParameters&,DtlParameters&,std::unique_ptr<UndatedDtl>&,SearchModel&,
+        SubstitutionParameters&,DtlParameters&,std::unique_ptr<ReconciliationBackend>&,SearchModel&,
         bool reuse_rate_trials=true);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
@@ -18,7 +18,7 @@ private:
     std::map<std::string,std::string> mapping_;
     std::string origin_;bool ascertainment_,estimate_eta_,first_=true;
     SubstitutionParameters& substitution_;DtlParameters& rates_;
-    std::unique_ptr<UndatedDtl>& dtl_;SearchModel& model_;
+    std::unique_ptr<ReconciliationBackend>& dtl_;SearchModel& model_;
     std::size_t trials_=0,infeasible_=0,updates_=0,profiles_=0;
     std::size_t backend_builds_=0,backend_reuses_=0;
     std::size_t eta_hint_starts_=0;
@@ -27,6 +27,6 @@ private:
     struct RateMemo {double likelihood,correction;bool infeasible;};
     std::map<std::array<std::uint64_t,4>,RateMemo> rate_memo_;
     std::string rate_topology_;
-    std::unique_ptr<UndatedDtl> make_dtl(DtlParameters) const;
+    std::unique_ptr<ReconciliationBackend> make_dtl(DtlParameters) const;
 };
 }

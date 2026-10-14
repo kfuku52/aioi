@@ -45,7 +45,7 @@ the supplied stem; --stem-length overrides it, otherwise crown height is the rec
 computational default. A zero-height dated tree needs positive stem.
 
 `validate` resolves model syntax rather than evaluating a likelihood. Its syntax
-catalogue is broader than the numerical DNA/undated baseline in evaluate/infer.
+catalogue is broader than the numerical DNA dated/undated baseline in evaluate/infer.
 See implementation_status.md for supported analysis models and limits.
 All unused/unknown CLI options return 3 rather than being silently ignored.
 `validation_json` is a separate report type from schemas/run.schema.json.
@@ -71,13 +71,13 @@ Single-edge spectral profiles accelerate branch trials. Any selected branch leng
 is verified by full CPU BEAGLE before adoption. Near-zero probability cancellation
 uses positive transition products. Transition matrices are reused only for an
 unchanged substitution model, node index and length; Q/ASRV updates invalidate them.
-Every accepted topology/root has an all-site joint score. Undated reconciliation
-is reused only during substitution-branch trials because it does not depend on
+Every accepted topology/root has an all-site joint score. Reconciliation
+is reused during substitution-branch trials because it does not depend on
 those lengths. `branch_updates` includes coordinate improvements within candidate
 refinements, even for candidates later discarded. Full tree copies replace move
 rollback; no incremental reconciliation cache has been introduced.
 
-`--parameter-mode ml` is now the default. Native ML estimates shared undated
+`--parameter-mode ml` is now the default. Native ML estimates shared dated rates or undated propensities
 D/L/T (DL fixes T=0), X1 eta with `--x-rate auto`, HKY/GTR frequencies and relative
 exchangeabilities, Gamma shape and invariant fraction. `--x-rate fixed:VALUE`
 holds eta fixed even in ML mode. DTL JSON and DNA flags are initial values in ML;
@@ -117,5 +117,11 @@ count parameter and spectral-edge likelihood trials, including infeasible rate
 proposals. One final full-score verification and separately counted diagnostic
 slice evaluations are outside the search cap. Budget interruption retains a
 matching best parameter/tree/score state. MAP, AA/codon numerical models,
-FreeRate, dated likelihood, traceback and resume explicitly return 3. Prefix
+FreeRate, traceback and resume explicitly return 3. Prefix
 outputs remain baseline-partial, without a full-contract completed marker.
+
+Dated rates, full validated node ages, original/internal time units, finite stem,
+epochs, solver state counts and final half-step difference are recorded in run
+JSON. `--dated-max-step` is in internal normalized time. Experimental scaled
+undated inference requires `--species-units substitutions` and records normalized
+non-root species lengths and root weight1. Details: [model contract](dated_and_exposure_models.md).

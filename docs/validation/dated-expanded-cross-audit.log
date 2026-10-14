@@ -1,0 +1,1 @@
+{"status": "passed", "checks": {"metadata_selected_families": 16, "same_family_input_files": 112, "unchanged_species_phylograms": 16, "cross_panel_unused_age_invariance": 96, "probe_inventories_commands_RSS": 8}, "bad_cases": 38}

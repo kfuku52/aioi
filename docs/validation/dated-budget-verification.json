@@ -1,0 +1,596 @@
+{
+  "status": "passed",
+  "runs": 1944,
+  "statuses": {
+    "partial": 876,
+    "failed": 108,
+    "success": 957,
+    "timeout": 3
+  },
+  "checks": {
+    "inventories": 1944,
+    "keys_commands_limits": 1944,
+    "process_RSS": 1944,
+    "schemas": 1833,
+    "native_models_budgets": 1833,
+    "monotone_within_run_trace": 1833,
+    "independent_rooted_RF": 1833,
+    "independent_root": 1833,
+    "independent_unrooted_RF": 1833,
+    "sampled_fixed_final_replay": 81,
+    "nonoutput_statuses_retained": 111,
+    "independent_scaled_weights": 648
+  },
+  "replays": [
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "dated_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "undated_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "undated_DTL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "undated_DTLX",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "scaled_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "scaled_DTL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 6000,
+      "method": "scaled_DTLX",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "dated_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "undated_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "undated_DTL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "undated_DTLX",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "scaled_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "scaled_DTL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 20000,
+      "method": "scaled_DTLX",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "dated_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "undated_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "undated_DTL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "undated_DTLX",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "scaled_DL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "scaled_DTL",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-00",
+      "species": 8,
+      "cap": 60000,
+      "method": "scaled_DTLX",
+      "joint_error": 2.2737367544323206e-13
+    },
+    {
+      "family": "DL-s8-01",
+      "species": 8,
+      "cap": 6000,
+      "method": "dated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s8-01",
+      "species": 8,
+      "cap": 6000,
+      "method": "dated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s8-01",
+      "species": 8,
+      "cap": 20000,
+      "method": "dated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s8-01",
+      "species": 8,
+      "cap": 20000,
+      "method": "dated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s8-01",
+      "species": 8,
+      "cap": 60000,
+      "method": "dated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s8-01",
+      "species": 8,
+      "cap": 60000,
+      "method": "dated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "undated_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "scaled_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "scaled_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "scaled_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "dated_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "dated_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "undated_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "undated_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "undated_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "scaled_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "scaled_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 20000,
+      "method": "scaled_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "dated_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "dated_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "undated_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "undated_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "undated_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "scaled_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "scaled_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 60000,
+      "method": "scaled_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "dated_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "dated_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "dated_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "undated_DL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-00",
+      "species": 16,
+      "cap": 6000,
+      "method": "undated_DTL",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-01",
+      "species": 16,
+      "cap": 20000,
+      "method": "dated_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s16-01",
+      "species": 16,
+      "cap": 60000,
+      "method": "dated_DTLX",
+      "joint_error": 4.547473508864641e-13
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "dated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "dated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "undated_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "undated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "undated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "scaled_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "scaled_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "scaled_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "dated_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "dated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "dated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "undated_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "undated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "undated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "scaled_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "scaled_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 60000,
+      "method": "scaled_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "dated_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "dated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "dated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "undated_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "undated_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "undated_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "scaled_DL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "scaled_DTL",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 6000,
+      "method": "scaled_DTLX",
+      "joint_error": 0.0
+    },
+    {
+      "family": "DL-s32-00",
+      "species": 32,
+      "cap": 20000,
+      "method": "dated_DL",
+      "joint_error": 0.0
+    }
+  ],
+  "max_fixed_final_replay_error": 4.547473508864641e-13,
+  "replay_scope": "First emitted output in recorded plan order per species/cap/method; samples, not all-output or independent ODE likelihood validation",
+  "verifier_sha256": "093abc508643e695eef7ab6022e63a7d4e1e06b753d29808898a5b03d403ac6d"
+}

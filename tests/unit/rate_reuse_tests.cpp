@@ -29,7 +29,7 @@ int main() {try {
         std::array<aioi::DtlParameters,2> rates;std::array<aioi::JointScore,2> scores;std::array<double,2> eta{};std::array<std::size_t,2> used{};std::array<bool,2> complete{};
         for(unsigned mode=0;mode<2;++mode) {
             rates[mode]={.1,config==0?0:.04,.2};aioi::SequenceLikelihood seq(report.alignment,subst);
-            auto dtl=std::make_unique<aioi::UndatedDtl>(report.species_tree,report.quality,mapping,rates[mode],origin);
+            std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(report.species_tree,report.quality,mapping,rates[mode],origin);
             const double initial_eta=config==0||config==1?0:config==2?1:.3;
             aioi::SearchModel model{seq,dtl.get(),initial_eta,{}};
             if(config>=4) {model.eta_penalty=4;model.eta_precision=16;model.eta_center=.25;model.eta_hint=.9;}
@@ -61,7 +61,7 @@ int main() {try {
         auto r=report;r.species_tree=aioi::parse_newick(balanced(names,0,names.size())+";",true);r.quality=quality(r.species_tree,1e-6);r.reconciliation="DTLX";
         const std::map<std::string,std::string> m{{"a","S0"},{"b","S8"},{"c","S16"},{"d","S24"},{"e","S31"},{"f","S0"}};
         aioi::SubstitutionParameters sub;aioi::DtlParameters p{.1,.04,.2};aioi::SequenceLikelihood seq(r.alignment,aioi::make_substitution(r.model,aioi::Datatype::dna));
-        auto dtl=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,m,p);auto inside=dtl->evaluate(tree,.3);
+        std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,m,p);auto inside=dtl->evaluate(tree,.3);
         expect(dtl->working_memory_bytes()>4194304/3,"Byte-eviction fixture does not allocate large dense state");
         aioi::SearchModel model{seq,dtl.get(),.3,{}};auto score=aioi::score_tree(tree,seq,dtl.get(),model.eta);std::size_t used=1;
         aioi::ParameterEstimator fit(r,m,"uniform",true,true,sub,p,dtl,model);fit.fit(tree,score,used,20);const auto diag=fit.diagnostics(tree);

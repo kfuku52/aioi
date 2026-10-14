@@ -94,7 +94,7 @@ int main(int argc,char** argv) {try {
             if(max_edge_error>1e-7) throw std::runtime_error("Fixed-edge derivatives fail whole-tree likelihood check");
         }else if(mode=="root-profile") {
             aioi::SequenceLikelihood sequence(data.alignment,data.substitution);
-            auto dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,aioi::DtlParameters{.02,.01,.3});
+            std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,aioi::DtlParameters{.02,.01,.3});
             const auto baseline=aioi::score_tree(data.gene,sequence,dtl.get(),.3);++root_total_evaluations;
             const auto roots=aioi::root_candidates(data.gene);const auto count=std::min<std::size_t>(roots.size(),ng<=32?8:4);
             std::ostringstream states;states<<std::setprecision(17)<<'[';
@@ -111,7 +111,7 @@ int main(int argc,char** argv) {try {
             report.model=aioi::parse_model(model,aioi::Datatype::dna);report.reconciliation="DTLX";
             aioi::SubstitutionParameters sp;aioi::DtlParameters p{.02,.01,.3};
             aioi::SequenceLikelihood sequence(data.alignment,data.substitution);
-            auto dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,p);
+            std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,p);
             aioi::SearchModel search{sequence,dtl.get(),.3,{}};auto score=aioi::score_tree(data.gene,sequence,dtl.get(),search.eta);
             aioi::ParameterEstimator fit(report,data.mapping,"uniform",true,true,sp,p,dtl,search);
             std::size_t evaluations=1;fit.fit(data.gene,score,evaluations,ng<=32?1000:200);fit_total_evaluations+=evaluations;
@@ -120,9 +120,9 @@ int main(int argc,char** argv) {try {
             // included in this fixed-work sample, just as in CLI outputs.
             fit_diagnostics=fit.diagnostics(data.gene);
         }else {
-            auto dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,aioi::DtlParameters{.02,.01,.3});
+            std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(data.species,data.quality,data.mapping,aioi::DtlParameters{.02,.01,.3});
             if(mode=="rates") for(unsigned generation=0;generation<3;++generation) {
-                dtl=dtl->with_parameters({.02+.002*generation,.01+.001*generation,.3+.003*generation});
+                dtl=dtl->clone_parameters({.02+.002*generation,.01+.001*generation,.3+.003*generation});
                 checksum+=dtl->evaluate(data.gene,.3).log_likelihood;
             }else for(double eta:{0.,.3,1.,.3}) checksum+=dtl->evaluate(data.gene,eta).log_likelihood;
         }

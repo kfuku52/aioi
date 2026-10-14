@@ -1,0 +1,63 @@
+{
+  "suite": "dated-budget-ladder-v1",
+  "registered_at": "2026-10-14T15:12:31+0900",
+  "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/dated-exposure-expanded-v1",
+  "source_protocol_sha256": "1135d4bfe98f84536e3437a02c8b23446a36e02981af949dbf8a3150b7057683",
+  "source_input_manifest_sha256": "1e62d79535b3beecbd60f8375448983a010c47457d47a4322f58a788ca73c9a7",
+  "admission": "All 72 existing nonempty families, correct inputs only; no outcome selection",
+  "independent_families": 72,
+  "species_counts": {
+    "8": 32,
+    "16": 32,
+    "32": 8
+  },
+  "generating_regimes": [
+    "DL",
+    "DTL",
+    "DTLX",
+    "MSC"
+  ],
+  "inputs": 72,
+  "methods": [
+    "dated_DL",
+    "dated_DTL",
+    "dated_DTLX",
+    "undated_DL",
+    "undated_DTL",
+    "undated_DTLX",
+    "scaled_DL",
+    "scaled_DTL",
+    "scaled_DTLX"
+  ],
+  "counted_caps": [
+    6000,
+    20000,
+    60000
+  ],
+  "final_diagnostic_reserve": 29,
+  "search_caps": [
+    5971,
+    19971,
+    59971
+  ],
+  "scheduled_runs": 1944,
+  "wall_seconds": 300,
+  "max_rounds": 200,
+  "parameter_mode": "ml",
+  "root_search": "all",
+  "topology_moves": "nni",
+  "candidate_refinements": 4,
+  "sequence_seed": false,
+  "root_eta_profile": false,
+  "root_support": false,
+  "repetitions": 1,
+  "threads": 1,
+  "order": "27 cap/method conditions cyclically rotated by family index; no skipping completed/failed methods",
+  "starts": "Each cap starts independently from the same original input tree; no optimizer resume",
+  "comparison": "Same wall and round ceilings across caps; consumed time/evaluations differ. Fresh 6000-cap measurements; old 20s/40-round study is historical only.",
+  "completion": "success plus no-improving-tested-move is operational termination, not global convergence; DTLX boundary stop and positive-start skip are reported separately",
+  "numerical_policy": "Frozen default max-step .005 plus mandatory configured-half verification; numerical failures retained, no fallback/retry replacement",
+  "statistics": "Family-paired bootstrap 5000 draws seed451, exploratory95% intervals, no multiplicity correction; 32-species n8 separate",
+  "standing_five": "Separate unchanged 20-family/112-input GeneRax DL/DTL + aioi DL/DTL/DTLX suite, exact-key/inventory reuse only",
+  "timing_limit": "One timing repeat; unrelated host jobs/load/temperature not controlled; cyclic order and observed load archived"
+}

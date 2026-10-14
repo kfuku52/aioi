@@ -1,0 +1,32 @@
+{
+  "suite": "dated-exposure-pilot-v1",
+  "statuses": {
+    "success": 180
+  },
+  "denominator": 180,
+  "independent_families": 4,
+  "inputs": 20,
+  "RF_output_denominator": 180,
+  "root_output_denominator": 180,
+  "counted_evaluations_min_max": [
+    2826,
+    15544
+  ],
+  "max_final_half_step_log_difference": 1.6711112493794644e-09,
+  "dated_time_samples_min_max": [
+    303,
+    1105
+  ],
+  "dated_stored_states_min_max": [
+    2121,
+    7735
+  ],
+  "dated_active_states_min_max": [
+    567,
+    2066
+  ],
+  "frozen_binary_sha256": "4dbbe69b7749a2ca54cffeb39e317b84bba821ebc97e1b595901adbcbd200f6d",
+  "shared_wall_ceiling": 60,
+  "shared_total_evaluation_ceiling": 20000,
+  "equal_consumed_work": false
+}

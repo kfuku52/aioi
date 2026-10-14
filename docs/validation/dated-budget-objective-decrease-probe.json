@@ -1,0 +1,98 @@
+[
+  {
+    "family": "DTLX-s16-06",
+    "method": "undated_DTLX",
+    "cap": 20000,
+    "status": "partial",
+    "objective": -5641.697104001257,
+    "replay_error": 0.0,
+    "eta": 0.12499385999163025,
+    "initialization": {
+      "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+      "boundary_evaluations": 14978,
+      "boundary_evaluation_cap": 14978,
+      "boundary_sequence_seed": null,
+      "boundary_stop_reason": "max-evaluations",
+      "boundary_objective": -5657.166364756093,
+      "positive_start_eta": 0.2,
+      "positive_start_evaluations": 0,
+      "positive_start_improved": false,
+      "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+      "shared_evaluation_cap": 19971,
+      "accuracy_guaranteed": false
+    },
+    "search_stop": "max-evaluations"
+  },
+  {
+    "family": "DTLX-s16-06",
+    "method": "undated_DTLX",
+    "cap": 60000,
+    "status": "partial",
+    "objective": -5646.651315019044,
+    "replay_error": 9.094947017729282e-13,
+    "eta": 0,
+    "initialization": {
+      "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+      "boundary_evaluations": 44977,
+      "boundary_evaluation_cap": 44978,
+      "boundary_sequence_seed": null,
+      "boundary_stop_reason": "max-evaluations",
+      "boundary_objective": -5646.651315115779,
+      "positive_start_eta": 0.2,
+      "positive_start_evaluations": 0,
+      "positive_start_improved": false,
+      "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+      "shared_evaluation_cap": 59971,
+      "accuracy_guaranteed": false
+    },
+    "search_stop": "max-evaluations"
+  },
+  {
+    "family": "DTLX-s16-06",
+    "method": "scaled_DTLX",
+    "cap": 20000,
+    "status": "partial",
+    "objective": -5643.916691102005,
+    "replay_error": 0.0,
+    "eta": 0.06250332277560895,
+    "initialization": {
+      "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+      "boundary_evaluations": 14978,
+      "boundary_evaluation_cap": 14978,
+      "boundary_sequence_seed": null,
+      "boundary_stop_reason": "max-evaluations",
+      "boundary_objective": -5653.902891720165,
+      "positive_start_eta": 0.2,
+      "positive_start_evaluations": 0,
+      "positive_start_improved": false,
+      "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+      "shared_evaluation_cap": 19971,
+      "accuracy_guaranteed": false
+    },
+    "search_stop": "max-evaluations"
+  },
+  {
+    "family": "DTLX-s16-06",
+    "method": "scaled_DTLX",
+    "cap": 60000,
+    "status": "partial",
+    "objective": -5645.498271536577,
+    "replay_error": 9.094947017729282e-13,
+    "eta": 0,
+    "initialization": {
+      "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+      "boundary_evaluations": 41169,
+      "boundary_evaluation_cap": 44978,
+      "boundary_sequence_seed": null,
+      "boundary_stop_reason": "no-improving-tested-move",
+      "boundary_objective": -5645.498271550053,
+      "positive_start_eta": 0.2,
+      "positive_start_evaluations": 0,
+      "positive_start_improved": false,
+      "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+      "shared_evaluation_cap": 59971,
+      "accuracy_guaranteed": false
+    },
+    "search_stop": "max-evaluations"
+  }
+]

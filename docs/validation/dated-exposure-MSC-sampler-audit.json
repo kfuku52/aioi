@@ -1,0 +1,7 @@
+{
+  "draws": 20000,
+  "expected": 0.7547470392190384,
+  "observed": 0.7596,
+  "standard_errors": 1.5951955920492027,
+  "scope": "unrooted quartet zero-DTL Kingman limit; not a joint DTL+MSC oracle"
+}

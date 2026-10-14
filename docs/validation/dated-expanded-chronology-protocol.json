@@ -1,0 +1,115 @@
+{
+  "suite": "dated-exposure-chronology-v1",
+  "date_local": "2026-10-14",
+  "seed": 2026101421,
+  "core_species": [
+    8,
+    16
+  ],
+  "core_families_per_regime_size": 8,
+  "stress_species": 32,
+  "stress_families_per_regime": 2,
+  "independent_families": 16,
+  "regimes": [
+    "DL",
+    "DTL",
+    "DTLX",
+    "MSC"
+  ],
+  "methods": [
+    "dated_DL",
+    "dated_DTL",
+    "dated_DTLX",
+    "undated_DL",
+    "undated_DTL",
+    "undated_DTLX",
+    "scaled_DL",
+    "scaled_DTL",
+    "scaled_DTLX"
+  ],
+  "conditions": [
+    "chronology_error"
+  ],
+  "inputs": 16,
+  "scheduled_runs": 144,
+  "admission": "all generated nonempty families; empty-copy redraws logged, no minimum-copy/topology/accuracy selection",
+  "species_tree": "independent random backward pair-coalescence topology with exp(k) waiting times; normalized crown1; not a fitted species tree",
+  "gene_sequence_model": "JC300, independent internal b~Uniform(.015,.05), terminal b~Uniform(.08,.16), no gene clock tied to species times",
+  "simulation_origin": "one copy at finite stem top age1.5 for DL/DTL/DTLX; MSC ancestral population extends beyond crown",
+  "inference_origin": "uniform branch-time with stem.5 for dated; uniform species branches for undated; these origin priors differ and are not generator-point origins",
+  "generating_rates": {
+    "DL": [
+      0.18,
+      0,
+      0.1
+    ],
+    "DTL": [
+      0.15,
+      0.12,
+      0.1
+    ],
+    "DTLX": [
+      0.15,
+      0.12,
+      0.1
+    ]
+  },
+  "generating_eta": 0.3,
+  "MSC_population": 0.35,
+  "sampling": 1,
+  "date_error": "node-specific positive excess above older child, times lognormal sigma .8 mean1, then crown normalized1; parent-child order preserved but incomparable nodes can swap",
+  "species_rate_error": "independent lognormal sigma1.0 mean1 per non-root edge; multiplies true duration",
+  "branch_estimation_error": "independent lognormal sigma.65 mean1 per non-root edge",
+  "combined": "young dates plus the same species-rate and branch-estimation perturbations",
+  "stem": 0.5,
+  "wall_seconds": 20,
+  "total_counted_ceiling": 6000,
+  "search_cap": 5971,
+  "root_search": "all",
+  "topology_moves": "nni",
+  "max_rounds": 40,
+  "candidate_refinements": 4,
+  "sequence_seed": false,
+  "root_eta_profile": false,
+  "parameter_mode": "ml",
+  "repetitions": 1,
+  "threads": 1,
+  "comparison": "16 selected primary families are paired with their archived correct inputs; additional conditions do not add independent families; same20s/6000 ceilings, all9 methods",
+  "statistics": "family-paired cluster bootstrap; conditions are dependent repetitions; exploratory95% intervals, no multiplicity or global optimization claim",
+  "large_scope": "32-species stress correct-input only, separate from 8/16 sensitivity inference",
+  "numerical_policy": "unchanged default dated max-step .005 and mandatory half-step verification; failures retained, no implicit fallback or accuracy-selected retry",
+  "resource_calibration": "separate balanced 8/16/32 cases at cap40; default/half/quarter max-step probes; no accuracy metric used",
+  "event_accuracy": "pending actual inferred histories; not estimated by inferred rate magnitude",
+  "primary_source": "/opt/benchmark/user/repos/aioi/benchmarks/results/dated-exposure-expanded-v1",
+  "registration": {
+    "suite": "dated-exposure-chronology-v1",
+    "registered_utc": "2026-10-14T03:11:07Z",
+    "primary_suite": "dated-exposure-expanded-v1",
+    "selection": "replicate < 2; species 8 or16; all four generating regimes",
+    "independent_families": 16,
+    "additional_independent_families": 0,
+    "seed_offset": 200000000,
+    "date_error": "each internal positive age excess above older child multiplied by independent lognormal sigma.8 mean1; crown normalized1; tips0",
+    "age_order": "ancestral parent-child order preserved; incomparable internal nodes may reverse",
+    "conditions": [
+      "chronology_error"
+    ],
+    "methods": [
+      "dated_DL",
+      "dated_DTL",
+      "dated_DTLX",
+      "undated_DL",
+      "undated_DTL",
+      "undated_DTLX",
+      "scaled_DL",
+      "scaled_DTL",
+      "scaled_DTLX"
+    ],
+    "wall_seconds": 20,
+    "total_counted_ceiling": 6000,
+    "scheduled_runs": 144,
+    "correct_baseline": "exact archived primary correct-input rows; no retiming or accuracy-based replacement",
+    "admission": "metadata selection only; all selected families retained even if some have no reversed node pairs",
+    "purpose": "supplement monotone age warps with branch-specific chronology error; analyze paired RF/root changes and failures, without claiming global ML or rigorous time-grid error certification"
+  }
+}
