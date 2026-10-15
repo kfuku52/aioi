@@ -20,6 +20,7 @@ struct SearchOptions {
     std::size_t spr_radius=0,candidate_refinements=8,branch_iterations=30;
     bool stream_nni=true,stream_spr=true;
     RootCacheLimits root_cache;
+    InsideCacheLimits inside_cache;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;

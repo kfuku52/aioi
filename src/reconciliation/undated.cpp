@@ -207,10 +207,10 @@ struct UndatedDtl::Impl {
         directions.emplace(key,DirectionEntry{shape,value,bytes});direction_fifo.push_back(key);direction_bytes+=bytes;
         ++cache_stats.directional_stores;cache_stats.directional_peak_bytes=std::max(cache_stats.directional_peak_bytes,direction_bytes);
     }
-    void reserve_cache(std::size_t bytes) const {
-        constexpr std::size_t byte_limit=64*1024*1024,entry_limit=4096;
+    void reserve_cache(std::size_t bytes,InsideCacheLimits limits) const {
+        const auto byte_limit=limits.bytes,entry_limit=limits.entries;
         if(use_lru) {
-            while(!cache_lru.empty()&&(compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit)) {
+            while(!cache_lru.empty()&&(compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes>byte_limit||bytes>byte_limit-cache_stats.bytes)) {
                 const auto key=cache_lru.front();const auto age=cache_ages.find(key);
                 const auto pair=std::make_pair(std::get<1>(key),std::get<2>(key));
                 if(std::get<0>(key)) compact_raw.erase(pair);else compact_cache.erase(pair);
@@ -219,9 +219,13 @@ struct UndatedDtl::Impl {
             }
             return;
         }
-        if(cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes+bytes>byte_limit) {
+        if(cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>=entry_limit||cache_stats.bytes>byte_limit||bytes>byte_limit-cache_stats.bytes) {
             cache.clear();raw_cache.clear();compact_cache.clear();compact_raw.clear();cache_stats.bytes=0;++cache_stats.clears;timing_count(TimingCounter::dtl_cache_clears);
         }
+    }
+    void constrain_cache(InsideCacheLimits limits) const {
+        if(cache_stats.bytes>limits.bytes||cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>limits.entries)
+            reserve_cache(0,limits);
     }
     static std::size_t inside_bytes(const Inside& value) {
         return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
@@ -271,7 +275,13 @@ struct UndatedDtl::Impl {
         }
         dependencies=std::move(next_dependencies);plan=std::move(next_plan);plan_order=std::move(order_now);plan_root=tree.root;
         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
-        if(shapes.size()>8192) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
+        // A large numeric cache keeps most shape owners live. Scanning every
+        // weak entry after each SPR edit can dominate scoring. Amortize only
+        // the explicit larger-budget mode; default accounting stays identical.
+        // Expired weak entries never keep numeric values/shapes alive: lock()
+        // still fails, so token creation and operand provenance are unchanged.
+        const bool collect=InsideCacheBudget::current().bytes<=64*1024*1024||cache_stats.topology_builds%64==0;
+        if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
     }
     mutable LinearSolverStatistics statistics;
     // Per-backend scratch. No shared globals or warm starts; every invocation
@@ -553,6 +563,13 @@ struct UndatedDtl::Impl {
         timing_count(TimingCounter::dtl_backends_completed);
     }
 };
+thread_local InsideCacheBudget* InsideCacheBudget::current_=nullptr;
+InsideCacheBudget::InsideCacheBudget(InsideCacheLimits limits) noexcept:limits_(limits),previous_(current_) {current_=this;}
+InsideCacheBudget::~InsideCacheBudget() {
+    auto** link=&current_;while(*link&&*link!=this) link=&(*link)->previous_;
+    if(*link) *link=previous_;
+}
+InsideCacheLimits InsideCacheBudget::current() noexcept {return current_?current_->limits_:InsideCacheLimits{};}
 thread_local RootCacheBudget* RootCacheBudget::current_=nullptr;
 RootCacheBudget::RootCacheBudget(const UndatedDtl* model,RootCacheLimits limits) noexcept:
     model_(model),limits_(limits),previous_(current_) {current_=this;}
@@ -747,6 +764,7 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         // previously evaluated a small tree, discard its untracked cache once.
         impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
     }
+    const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
     impl_->prepare_inside(tree);TimingScope recur(TimingPhase::dtl_inside_recur);
     if(impl_->root_reuse) {
         if(!impl_->same_root_graph(tree)) {
@@ -765,8 +783,8 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
         auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join(u->inside,v->inside),impl_->next_token++});
         if(eta>0) {
-            const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes);
-            if(bytes<=64*1024*1024) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
+            const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
+            if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
         }
         return value;
     };
@@ -822,8 +840,8 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         // Charge the legacy canonical key's byte length to keep numerical
         // eviction cadence and cached operand provenance exactly comparable.
         const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:eta_text_bytes)+(impl_->use_lru?128:0);
-        impl_->reserve_cache(bytes);
-        if(bytes<=64*1024*1024) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes);}
+        impl_->reserve_cache(bytes,inside_limits);
+        if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes);}
         if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
     };
     if(lazy) value(value,tree.root);else for(auto id:impl_->plan_order) value(value,id);
@@ -836,6 +854,7 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
     TimingScope timing(TimingPhase::reconciliation_evaluate);
     if(!(eta>=0&&eta<=1&&std::isfinite(eta))) invalid("X1 eta must be in [0,1]");
     if(tree.unrooted) unsupported("Undated reconciliation currently requires an explicitly rooted binary gene tree");
+    const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
     ReconciliationScore score;std::vector<Impl::CachedInside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
     const auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
     auto b=[&](const Impl::CachedInside& u,const Impl::CachedInside& v) {
@@ -848,8 +867,8 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
         // At eta=0 there are no virtual joins: the F cache already stores the
         // one raw join per clade. Avoid a redundant map allocation/lookup.
         if(impl_->optimized&&eta>0) {
-            const auto bytes=Impl::inside_bytes(value.inside)+sizeof(key);impl_->reserve_cache(bytes);
-            if(bytes<=64*1024*1024) {impl_->raw_cache.emplace(key,value);impl_->cache_stats.bytes+=bytes;}
+            const auto bytes=Impl::inside_bytes(value.inside)+sizeof(key);impl_->reserve_cache(bytes,inside_limits);
+            if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->raw_cache.emplace(key,value);impl_->cache_stats.bytes+=bytes;}
         }
         return value;
     };
@@ -860,7 +879,7 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
         // Leaves do not depend on eta; their cached tokens can also serve raw
         // joins across successive eta profiles within this rate generation.
         const auto cache_key=(node.leaf()?std::string{}:eta_key)+keys[id];
-        auto store=[&]() {if(impl_->optimized) {const auto bytes=Impl::inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes);if(bytes<=64*1024*1024) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
+        auto store=[&]() {if(impl_->optimized) {const auto bytes=Impl::inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes,inside_limits);if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
         if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);continue;}}
         if(node.leaf()) {f[id]={leaf(node.label),impl_->next_token++};store();continue;}
         if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");

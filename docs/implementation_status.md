@@ -27,6 +27,21 @@ a memory tradeoff for a fixed root phase, not whole-ML convergence/speed. Latest
 five-method refresh has560 success/336 fresh native/224 exact GeneRax reuse,
 with all metrics/5712 native fields/tree/trace unchanged and independent audit.
 The user-approved8192MiB full run is in progress; no convergence claim is made.
+Latest209a4c0a adds explicit inside/raw budgets (default64MiB unchanged) and
+amortizes weak-metadata scans only above64MiB. Native30/30, ASan/UBSan6/6 plus
+2/2 affected checks and2050 actual1000/10000 SPR scores pass; all2050 scores and
+counters match Release. Default48 CLI records retain all17 scientific fields.
+Three paired fixed-SPR runs give capacity64→1024MiB wall ratio.026261 (RSS
+median537837568→645496832 bytes), while GC alone at the same1024MiB gives.955056
+with6150 exact scores/all counters. These are phase measurements, not full-ML
+speed/convergence claims. Latest five-method560 success and large2timeout/3partial
+are independently audited; prior metrics/5712 native fields/tree/trace are exact.
+At1000000 search evaluations, old4ffc/root8GiB7aa/current209a agree on likelihood,
+model/search/tree/trace/diagnostics after19997 roots/243115 topology candidates;
+all are partial, eta0, no completed positive-eta root profiling. The current split
+case peaks at2469462016 RSS bytes, an explicit capacity tradeoff. Full1000/10000
+ML continues with root7168+inside1024MiB, target8GiB cache accounting, separate
+from RSS. Full convergence is still unverified.
 See [current evidence and explicit outstanding work](full10k_ml_20261015.md).
 
 ## Large-input independent verifier performance increment (2026-10-15)

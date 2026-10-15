@@ -132,6 +132,7 @@ SearchResult search_nni(Tree tree,SequenceLikelihood& seq,const UndatedDtl* dtl,
     return search_joint(std::move(tree),model,options);
 }
 SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+    InsideCacheBudget inside_budget(options.inside_cache);
     TimingScope timing(TimingPhase::search);
     auto& seq=model.sequence;
     if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");

@@ -1,12 +1,13 @@
 # 5手法の共通比較
 
-最新native binaryは`7aaec641fde2332a2de58f556ee1acbdbdf6daa43e94cfdb9ee323ca28a9f557`。
+最新native binaryは`209a4c0a38597f6340e14bff55353e6db311666e4c1852d98d93dade07bb7bd7`。
 112入力/20familyの560件は全てsuccess。aioi336件は新規実行、GeneRax224件は同日10:58の
-正確なexecution keyと全出力inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
-旧1964aedc版との全560精度指標、native336×17fields=5712項目、全樹/探索traceが一致した。
-独立auditは全inventory/RSS/commands、1120 RF等を検査した。通常128MiB設定での比較で、
-明示8192MiBの根phase測定と1000種/10000配列の完全ML収束とは分ける。後者は未確認。
-前回readoutは`validation/full10k-ml-slabs-five-method-comparison.md`に保全した。
+正確なexecution keyと全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
+前回7aa版との全560精度指標、native336×17fields=5712項目、全樹/探索traceが一致した。
+独立auditは全inventory/RSS/command、1120 RF、5 family means等を検査した。
+通常64MiB inside/raw・128MiB rootでの比較で、大容量設定の固定仕事測定とは分ける。
+1000種/10000配列の完全ML収束はまだ未確認。過去readoutは
+`validation/full10k-ml-root-cache-five-method-comparison.md`等に保全している。
 
 112入力 / 20独立family。各入力 60秒上限、CPU 1 worker。
 同じ種樹・配列・対応表・NJ初期木、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。
@@ -22,9 +23,9 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0.0810 | 0.0353 | 0.1596 | 11.4367 | — |
 | GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0.0461 | 0.0192 | 0.1683 | 11.4816 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2007 | 6.4035 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2318 | 6.3605 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7230 | 8.0083 | 0.1788 |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.1998 | 6.3597 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2356 | 6.3436 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7310 | 7.7976 | 0.1788 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -41,7 +42,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 - aioi_DTL − GeneRax_DTL: 0.0027, [-0.0085, 0.0157] (20 families)
 - aioi_DTLX − aioi_DTL: -0.0100, [-0.0177, -0.0034] (20 families)
 
-入力suite: Frozen 112-input/20-family regression after explicit configurable root cache; actual frozen 7aaec641 executable, default128MiB unchanged. Full1000-species/10000-gene ML convergence and explicit8192MiB budget are reported separately. Same scientific search and timing epoch as the prior1964aedc comparison.
+入力suite: Frozen112-input/20-family regression after explicit inside/raw and root cache controls and larger-budget weak-metadata cleanup; actual209a4c0a executable, default64/128MiB unchanged. Explicit1024/7168MiB full1000/10000 ML convergence reported separately. Same scientific search/timing epoch as prior7aa/196 readouts.
 測定は各入力1反復。共通組は入力×反復の数であり、独立family数とは異なる。
 転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
 ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
@@ -52,31 +53,37 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-root-cache-20261015/sessions/20261015T125425-0280f3f2`
+保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-inside-cache-20261015/sessions/20261015T132950-9e636ed6`
 
 ## 別枠：1000種・10000配列の上限付きstress比較
 
-seed2026101505のJC100、単一の生成balanced入力を全5手法へ渡した。開始樹は生成樹でNJではない。
-全種検出1/初期D=.1/T=.1/L=.2（DL T=0）、60s wall/1 worker、native総60000。主ML収束実行の
-検出確率・初期率・評価上限とは異なる。1 synthetic familyで一般的な精度や優劣を推定しない。
-入力は`fair_full10k_scale_compatible_20261015_suite.json`で明示した。安全な英数字labelの引用符だけを
-外し、親子関係・label・根・枝長の完全一致を検査した。元の引用付き入力での2failed/3partialも保存し、
-GeneRax rooted parserで種樹を読めなかったことを記録する。2s parser probeは測定/精度の母数に入れない。
+同じ1000種/10000遺伝子・JC100、seed2026101505、生成したbalanced初期樹/枝長を5手法で共有する。
+単一の合成familyで、一般的な生物学的精度を保証しない。complete observation、初期D=.1/T=.1/L=.2
+（DL T=0）、1 worker、seed0、SPR5/K24、共通wall60秒、native総評価60000/100rounds。
+完全ML実行の検出確率.75..96/初期.02/.01/.3/大容量設定とは別scope。通常64/128MiBを使う。
 
-| 手法 | status | wall s | process peak MiB | counted native trials |
-|---|---|---:|---:|---:|
-| GeneRax_DL | timeout | 60.033 | 2638.52 | — |
-| GeneRax_DTL | timeout | 60.173 | 5149.64 | — |
-| aioi_DL | partial | 25.533 | 886.12 | 59984 |
-| aioi_DTL | partial | 27.138 | 912.17 | 59990 |
-| aioi_DTLX | partial | 38.322 | 1146.47 | 59995 |
+全5件が記録され、GeneRax DL/DTLはtimeout、aioi DL/DTL/DTLXはpartial。共通0/1、全success0/1。
+accuracyの共通順位は計算できない。native3件は最新209a版で新規実行。GeneRax2件は同日12:14/12:15
+測定の完全に同じexecution key/全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
+失敗/上限/timeoutをsuccessやRF=0へ置き換えない。これは同じwall上限であり、実消費時間/評価回数は同一でない。
 
-5行全てfresh、GeneRax2timeout/native3partial、共通組0/1、全success組0/1。
-missing/failed/unavailable0。timeoutをRF0や未検証incumbentへ置換しない。各partialも未収束。
-異なるmodelのraw joint尤度を横断順位に使わない。共通wall上限は同じ消費時間・同じ評価数ではない。
-実行・出力・resourceの独立auditを通過した。タイムアウト/partialの個別resourceは上表で示し、
-共通組のRF・平均時間・RSSは母数0のため定義しない。
+| 手法 | status | wall s | CPU s | process peak MiB | 再利用 |
+|---|---|---:|---:|---:|---|
+| GeneRax_DL | timeout | 60.033 | 58.35 | 2638.52 | 12:14/12:15旧測定 |
+| GeneRax_DTL | timeout | 60.173 | 59.06 | 5149.64 | 12:14/12:15旧測定 |
+| aioi_DL | partial | 23.764 | 23.31 | 839.94 | 新規 |
+| aioi_DTL | partial | 24.714 | 23.72 | 875.62 | 新規 |
+| aioi_DTLX | partial | 36.287 | 36.00 | 1140.66 | 新規 |
 
-大規模集計は全葉対距離を保持せず、bitset RFと共通祖先による距離queryで元と同じ20000 quartet/seedを
-評価する。独立BFS/tuple計算との31988距離、16metric record、10000-tip self/cross-root-swapを含む
-3 testsを通過。テストprocessのpeak RSS118013952 bytes、約2.56s（診断値、native速度測定とは別）。
+独立auditは5 inventory/RSS/commands、3 native schema/budget/trace、6 RFを検査した。
+sourceは`full10k-scale-compatible-20261015-source/`、suiteは
+`benchmarks/generax/fair_full10k_scale_cache_current_20261015_suite.json`、rawは
+`benchmarks/results/fair-full10k-scale-cache-current-20261015/`に保存する。
+
+元の引用付きNewickではGeneRax2failed/native3partialだった。safe ASCII labelだけをunquoteした別入力で、
+全node/parent/label/lengthの同一性を独立に確認し、compatibility amendmentを保存した。旧入力を改変しない。
+旧1964版の2timeout/3partial、元の2failed/3partialも元session/cacheと過去readoutへ保全している。
+
+大規模集計は全葉対距離表を作らず、bitset RFとbinary-lifting LCAで同じ20000 quartets/seed20261023を
+評価する。独立BFS/tupleとの31988距離、16metric records、10000-tip self/cross-root-swapを含む3 testsを
+通過した（test process peak118013952 bytes）。これはnativeのRSS削減とは別processである。

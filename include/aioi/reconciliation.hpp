@@ -26,6 +26,24 @@ struct ReconciliationCacheStatistics {
 struct RootCacheLimits {
     std::size_t bytes=128*1024*1024,entries=8192;
 };
+struct InsideCacheLimits {
+    std::size_t bytes=64*1024*1024,entries=4096;
+};
+// An execution budget for optimized inside/raw caches on this thread. Rate
+// generations receive the same limit, but never share cached numeric values.
+// Independent uncached/batched verifiers do not use this storage.
+class InsideCacheBudget {
+public:
+    explicit InsideCacheBudget(InsideCacheLimits) noexcept;
+    ~InsideCacheBudget();
+    InsideCacheBudget(const InsideCacheBudget&)=delete;
+    InsideCacheBudget& operator=(const InsideCacheBudget&)=delete;
+    static InsideCacheLimits current() noexcept;
+private:
+    InsideCacheLimits limits_;
+    InsideCacheBudget* previous_;
+    static thread_local InsideCacheBudget* current_;
+};
 struct ReconciliationScore {
     double log_unconditional = 0;
     double log_ascertainment_correction = 0;
