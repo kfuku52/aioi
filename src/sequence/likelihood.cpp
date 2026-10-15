@@ -93,7 +93,7 @@ double logadd(double a,double b) {
 }
 }
 std::vector<NodeId> postorder(const Tree& tree) {
-    std::vector<NodeId> order;order.reserve(tree.nodes.size());
+    std::vector<NodeId> order;
     std::function<void(NodeId)> visit=[&](NodeId id) {for(auto c:tree.nodes.at(id).children) visit(c); order.push_back(id);};
     visit(tree.root); return order;
 }
