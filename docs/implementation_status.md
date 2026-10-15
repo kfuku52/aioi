@@ -19,8 +19,14 @@ The112-input standing five-method refresh has560 successes (336 fresh native,
 224 exact-verified same-day GeneRax reuse), all prior metrics/native fields/tree/
 trace unchanged. Separate1000/10000 all-five stress has2 timeout/3 partial,
 common0/1; quoted-input2 failed/3 partial is preserved, with lossless unquoting
-recorded separately. Neither panel establishes large ML convergence. An optional
-larger root-cache budget is being investigated; default128MiB is unchanged.
+recorded separately. Neither panel establishes large ML convergence. The explicit `infer --root-cache-mib` option is now tested; default128MiB is
+unchanged. Actual7aaec641 binary passes Release30/30, ASan/UBSan8/8 and48 exact
+CLI/Decimal80 cases. Three alternating128/8192MiB pairs give144 bit-exact scores,
+root-phase paired wall ratio.128699, RSS median535166976→621690880 bytes; this is
+a memory tradeoff for a fixed root phase, not whole-ML convergence/speed. Latest
+five-method refresh has560 success/336 fresh native/224 exact GeneRax reuse,
+with all metrics/5712 native fields/tree/trace unchanged and independent audit.
+The user-approved8192MiB full run is in progress; no convergence claim is made.
 See [current evidence and explicit outstanding work](full10k_ml_20261015.md).
 
 ## Large-input independent verifier performance increment (2026-10-15)

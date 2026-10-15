@@ -56,5 +56,33 @@ int main() {try {
         auto tips=tree;for(auto& node:tips.nodes) if(node.label=="g0") node.label="g1";
         {aioi::RootInsideReuse scope(&reused,tree);compare(reused,baseline,dense,tips,.3);compare(reused,baseline,dense,tree,1);}
     }
+    {
+        aioi::QualityResult quality;for(const auto& label:labels) quality.species[label].detection=1;
+        const auto small=aioi::parse_newick(balanced(0,12)+";",false);
+        for(const auto limits:std::vector<aioi::RootCacheLimits>{{0,0},{1024,2},{256*1024*1024,16384}}) {
+            aioi::UndatedDtl reused(species,quality,mapping,{.1,.04,.3}),baseline(species,quality,mapping,{.1,.04,.3}),
+                dense(species,quality,mapping,{.1,.04,.3},"uniform",true,false);
+            {
+                aioi::RootCacheBudget budget(&reused,limits);
+                expect(aioi::RootCacheBudget::current_for(&baseline).bytes==128*1024*1024,"Budget leaked into another backend");
+                auto clone=reused.with_parameters({.1,.04,.3});
+                expect(aioi::RootCacheBudget::current_for(clone.get()).bytes==128*1024*1024,"Budget leaked into a new rate generation");
+                {aioi::RootCacheBudget nested(&baseline,{0,0});
+                 expect(aioi::RootCacheBudget::current_for(&reused).bytes==limits.bytes,"Nested model budget hid its parent");
+                 expect(aioi::RootCacheBudget::current_for(&baseline).bytes==0,"Nested budget not applied");}
+                aioi::RootInsideReuse scope(&reused,small);aioi::RootCandidates roots(small);unsigned count=0;
+                while(count<8&&roots.next()) {for(double eta:{0.,.3,1.}) compare(reused,baseline,dense,roots.tree(),eta);++count;}
+                const auto stats=reused.cache_statistics();
+                expect(stats.directional_peak_bytes<=limits.bytes,"Configured byte cap exceeded");
+                if(!limits.bytes) expect(stats.directional_stores==0&&stats.directional_hits==0,"Disabled directions were retained");
+                if(limits.entries==2) expect(stats.directional_evictions>0,"Configured entry cap did not evict");
+            }
+            expect(aioi::RootCacheBudget::current_for(&reused).bytes==128*1024*1024,"Budget scope was not restored");
+            auto first=std::make_unique<aioi::RootCacheBudget>(&reused,aioi::RootCacheLimits{1024,2});
+            auto second=std::make_unique<aioi::RootCacheBudget>(&reused,aioi::RootCacheLimits{2048,4});first.reset();
+            expect(aioi::RootCacheBudget::current_for(&reused).bytes==2048,"Independent budget destruction corrupted nesting");
+            second.reset();
+        }
+    }
     std::cout<<"Directional root checks="<<checks<<", retained hits="<<hits<<"; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

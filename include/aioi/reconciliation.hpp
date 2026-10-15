@@ -23,6 +23,9 @@ struct ReconciliationCacheStatistics {
     std::size_t directional_hits=0,directional_stores=0,directional_evictions=0,directional_peak_bytes=0;
     std::size_t lru_evictions=0;
 };
+struct RootCacheLimits {
+    std::size_t bytes=128*1024*1024,entries=8192;
+};
 struct ReconciliationScore {
     double log_unconditional = 0;
     double log_ascertainment_correction = 0;
@@ -90,5 +93,21 @@ public:
     RootInsideReuse& operator=(const RootInsideReuse&)=delete;
 private:
     const UndatedDtl* model_;
+};
+// A thread-local, model-specific search scope. Keep it outside RootInsideReuse
+// so scan destruction releases values before the configured budget ends.
+// It changes cache retention only, and never applies to another rate backend.
+class RootCacheBudget {
+public:
+    RootCacheBudget(const UndatedDtl*,RootCacheLimits) noexcept;
+    ~RootCacheBudget();
+    RootCacheBudget(const RootCacheBudget&)=delete;
+    RootCacheBudget& operator=(const RootCacheBudget&)=delete;
+    static RootCacheLimits current_for(const UndatedDtl*) noexcept;
+private:
+    const UndatedDtl* model_;
+    RootCacheLimits limits_;
+    RootCacheBudget* previous_;
+    static thread_local RootCacheBudget* current_;
 };
 }

@@ -4,6 +4,7 @@
 #include "aioi/history_io.hpp"
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <new>
 #include <set>
 #include <string>
@@ -35,6 +36,7 @@ Usage:
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
              [--root-eta-profile on|off] [--root-support conditional|off]
+             [--root-cache-mib 0..16384]
              [--local-msc off|diagnostic|select] [--local-msc-mean 1]
              [--local-msc-windows 16]
              [--msc-eta off|proposal|regularized] [--msc-eta-strength 16]
@@ -55,6 +57,8 @@ Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
 --kappa 2; --gamma-shape 1; --invariant-fraction 0.1. Values are recorded.
 infer performs NNI/SPR, bounded continuous branch optimization and root search.
 Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
+Root cache defaults to 128 MiB; 0 disables retained directions. Its accounting
+limit is separate from process RSS. Larger budgets trade memory for reuse.
 Candidate refinement combines joint, sequence, reconciliation and exploratory shortlists.
 ML inference also tests a short sequence-only internal seed (on by default).
 Input-seed result is retained; both joint starts share the evaluation cap.
@@ -86,7 +90,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length"};
-        const std::set<std::string> analysis_options{"--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
+        const std::set<std::string> analysis_options{"--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -128,6 +132,13 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}
             else if(name=="--root-eta-profile") {if(value!="on"&&value!="off") aioi::invalid("root-eta-profile must be on or off");analysis->root_eta_profile=value=="on";}
             else if(name=="--root-support") {if(value!="conditional"&&value!="off") aioi::unsupported("root-support must be conditional or off");analysis->root_support=value=="conditional";}
+            else if(name=="--root-cache-mib") {
+                const double n=aioi::parse_number(value,name);
+                if(n<0||n>16384||std::floor(n)!=n) aioi::invalid("root-cache-mib must be an integer in [0,16384]");
+                constexpr std::size_t unit=1024*1024;
+                if(n>static_cast<double>(std::numeric_limits<std::size_t>::max()/unit)) aioi::invalid("root-cache-mib exceeds addressable size");
+                analysis->search.root_cache={static_cast<std::size_t>(n)*unit,static_cast<std::size_t>(n)*64};
+            }
             else if(name=="--local-msc") {if(value!="off"&&value!="diagnostic"&&value!="select") aioi::unsupported("local-msc must be off, diagnostic or select");analysis->local_msc=value;}
             else if(name=="--local-msc-mean") {const double n=aioi::parse_number(value,name);if(n<.01||n>10) aioi::invalid("local-msc-mean must be in [0.01,10]");analysis->local_msc_mean=n;}
             else if(name=="--local-msc-windows") {const double n=aioi::parse_number(value,name);if(n<1||n>64||std::floor(n)!=n) aioi::invalid("local-msc-windows must be an integer in [1,64]");analysis->local_msc_windows=static_cast<std::size_t>(n);}
