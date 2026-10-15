@@ -22,6 +22,12 @@ traces/metrics exact. Alternative total8GiB cache allocation gained little while
 increasing RSS, so root7GiB/inside1GiB is retained. Full evidence and historical
 attempts/limits: docs/full10k_ml_20261015.md. Earlier stage evidence follows.
 
+At21:11 JST,268 latest/422 reference statistical snapshots remain in eta0
+initialization. A separately compiled debug object has identical64572-byte
+search text; sampled callers identify NNI/SPR scoring and candidate-specific
+all-root refinement. This verifies sampled work locations, not progress
+fractions, full-runtime CPU shares or convergence; running code is unchanged.
+
 A fresh JC100-site input/seed2026101505 is frozen before measurement. Earlier archived
 old/new binaries ran full configured DTLX ML (all roots/SPR5/K24/rates/eta/
 branches,100million existing CLI cap,100000 rounds). **Convergence is not yet
