@@ -2135,3 +2135,31 @@ remain pending. Native runtime/build remains independent of Python/Rust/nwkit.
 See [implementation and results](dtlx_improvements.md),
 `benchmarks/results/dtlx-improved-heldout/{evaluation-protocol,provenance,results,analysis,budget-analysis,verification,independent-RF-verification}.json`,
 and calibration/regression records. No publication, remote creation or push.
+
+### Adopted cherry million-prefix verification
+
+採用f869の`million-prefix/cherry/`も1000000評価上限でexit6/partial。非採用299aに対して
+17項目・樹・trace・全global counterが完全一致し、299aとf4a1の17項目/樹/trace一致へ接続した。
+従ってf869もf4a1と同じobjective=-517384.5075508417、1 accepted NNI、19997根候補、243115樹形候補、
+root η評価0を返す。独立uncached batched LU8の最終検証は通過した。未収束であり、η0探索の地点である。
+全体counterのf4a1に対する差はjoins/structured solvesとも-14123、recipient calls-28246、
+raw hits+10787、subtree hits+3336の5項目だけで、他は一致する。探索結果/solver snapshotは診断前に
+保存され、その後の条件付きηスライスにη>0がある。f869と299aの全counter一致によって、
+この差をcherry再利用と非採用の正規化省略から切り分けた。数値診断値も全て一致する。
+
+rawは`cherry-million-{result,equality,protocol}.json`、`single-million-equality.json`。
+最初の299a集計は樹ファイル名を誤っており、native自体はexit6で正常に上限へ到達した。
+元ログ/スクリプトを保全し、出力を作り変えずgene_tree.nwkを照合した。全counter一致という
+過剰な初期assertionも失敗記録を保全し、差の全5項目と上記の追加実行で原因を確認した。
+f869のwall761.293秒/CPU585.87秒/peak2228453376 bytes、299aのwall1169.267秒（記録済み停止含む）/
+CPU587.6秒/peak2292006912 bytesは並行診断で、因果的な速度/RSS比較には使わない。
+
+### 実行中スタックの探索段階
+
+`src/cli/analysis.cpp`を同じRelease flagsと-gline-tables-onlyで別objectへcompileし、
+製品objectとの__text全127848 bytesのSHA-256一致を確認した（fe18a7f3807cee816c0fbe4a07d6afcbb3f588ce8d51013d0b76e0712031c263）。
+run_analysis+57380をanalysis.cpp:245のeta0境界`search_joint`へ対応付けた。
+f4a1の109標本、f869の30標本は全てこの呼出元で、当該採取時点では主DTLX段階へ未到達。
+これは1秒の統計標本の呼出元確認で、全時間のCPU割合や進捗率ではない。
+別object/debug情報は実行中binaryに読み込ませず、製品の命令・状態は変更しない。
+rawは`phase-symbolization/`。全MLの完全停止は未確認である。
