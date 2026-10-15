@@ -48,6 +48,7 @@ def main():
             run=f.read(folder/'aioi.run.json');jsonschema.validate(run,schema)
             assert run['model']['parameter_mode']==argv[argv.index('--parameter-mode')+1] and run['model']['reconciliation']==row['model']
             assert run['runtime']['threads']==1 and run['search']['evaluations']<=int(argv[argv.index('--max-evaluations')+1])
+            assert run['runtime']['species']==c['species'] and run['runtime']['sequences']==c['genes']
             if run['model']['parameter_mode']=='fixed':assert run['parameter_diagnostics'] is None
             else:assert run['parameter_diagnostics']['diagnostic_evaluations']<=28
             assert run['scores']['objective_value']==sum(run['scores'][v] for v in ['log_sequence','log_reconciliation','log_parameter_prior'])
@@ -57,6 +58,7 @@ def main():
             checks['returned_schema_score_budget_hash']+=1
         groups[index,row['model'],row['repetition']][row['engine']]=row
         checks['command_input_inventory_rss_status']+=1
+    assert len(groups)==len(proto['datasets'])*len(proto['models'])*(proto['repetitions']+1)
     exact=0
     for key,pair in groups.items():
         assert set(pair)=={'before','after'}

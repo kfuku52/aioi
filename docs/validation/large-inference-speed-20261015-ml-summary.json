@@ -1,0 +1,44 @@
+{
+  "measured_processes": 12,
+  "warmups": 4,
+  "statuses": {
+    "partial": 12
+  },
+  "exact_returned_pairs": 6,
+  "cells": [
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 6.71505950007122,
+      "after_wall": 6.643834499991499,
+      "median_wall_ratio": 0.9877185830198436,
+      "before_cpu": 6.66,
+      "after_cpu": 6.609999999999999,
+      "before_peak_rss": 71860224,
+      "after_peak_rss": 85524480
+    },
+    {
+      "species": 1000,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 8.612602999899536,
+      "after_wall": 6.020739874918945,
+      "median_wall_ratio": 0.7198203536463519,
+      "before_cpu": 8.43,
+      "after_cpu": 6.0,
+      "before_peak_rss": 355614720,
+      "after_peak_rss": 375586816
+    }
+  ]
+}

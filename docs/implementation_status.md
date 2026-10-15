@@ -1,5 +1,46 @@
 # Implementation status
 
+## Large-input independent verifier performance increment (2026-10-15)
+
+Fresh1000-species/1000-gene fixed32 DTLX profiling attributes11.226/12.042s
+(93.2%) to independent final verification: dense residual/factorization/forward/
+backward dominate. Dense LU now keeps each row's fixed multiplier, local RHS
+accumulators and four independent residual rows. Per-element coefficient order,
+pivots, tolerance, per-RHS certificates, independent numeric state, solver8 policy,
+model/search/trials and heap accounting remain unchanged. No fast-math/runtime
+dependency or reduced verification is introduced.
+
+Prespecified6 synthetic scale inputs × all3 native models:108 measured processes
+and36 warmups, all exit6 partial; success/failure/timeout/missing0. All54 measured
+and18 warmup pairs exactly match17 scientific fields/tree/trace.1000/1000 wall
+medians DL5.332→3.107s, DTL5.463→3.217s, DTLX11.300→7.243s; paired ratios
+.586990/.588458/.640911 (41.30/41.15/35.91% shorter),3 serial alternating pairs.
+Supplementary DTLX ML at60000 total trials:2 synthetic inputs,12 measured/4 warmup
+processes, all exit6. All6 measured/2 warmup pairs exactly match.1000/1000 wall
+8.613→6.021s (paired28.02% shorter), CPU8.43→6.00s.256/256 difference≈1.2% is
+small; no stable benefit is claimed. ML peak RSS medians rise5.6%/19.0%; ranges
+overlap and cause remains unresolved. No memory-reduction claim. Both ML cases
+exhaust the cap during early work with0 accepted topology/root moves; full large
+ML convergence and1000species/10000genes remain unverified.
+
+Final native30/30, affected ASan/UBSan7/7, LU107012 checks with exactly matching
+old/new solution bit digest and frozen scalar factorization; Fraction1500/1500;
+CLI/Decimal80/fixed-state48/48. Empty-environment native ML runs feasible exit6
+under80 trials; original21 hashes unchanged. Full sanitizer/LSan is not claimed.
+Independent scaling audit validates all160 command/input/schema/budget/hash/RSS
+records and all60 measured plus20 warmup pairs; all20 condition summaries pass.
+
+Standing five-method refresh:560/560 fresh success,0 reused,112 inputs/20 families;
+all other statuses0. All560 tree bytes/accuracy metrics and336 native scientific/
+state/trace records exactly match the prior inference-speed run. Independent audit
+passes. Shared60s ceilings/native500000 trials are not equal-consumed-time or
+equal-evaluation-count across tools. Own build/test/profile/audit does not overlap
+primary timing; existing work/jobs remain preserved. No push/publication.
+
+Source7a9a539, binary4ffc29f4c56168d7fd13d56a497751bb1770aa71e5a6cdfee109cd13f29aed4e.
+See [large-input evidence, RSS caveat and reproduction](large_inference_speed_20261015.md)
+and [current five-method report](five_method_comparison.md).
+
 ## Whole-inference edge-profile performance increment (2026-10-15)
 
 Current12 profiled inference cases attribute45–79% of time to branch fitting,

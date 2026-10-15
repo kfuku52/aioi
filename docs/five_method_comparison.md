@@ -12,11 +12,11 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 
 | 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.0810 | 0.0353 | 0.1648 | 11.4435 | — |
-| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0461 | 0.0192 | 0.1703 | 11.4811 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2155 | 6.5744 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2473 | 6.5508 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7591 | 8.2183 | 0.1788 |
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.0810 | 0.0353 | 0.1665 | 11.4353 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0461 | 0.0192 | 0.1704 | 11.4771 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2171 | 6.4330 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2465 | 6.4232 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7533 | 8.1504 | 0.1788 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -33,7 +33,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 - aioi_DTL − GeneRax_DTL: 0.0027, [-0.0085, 0.0157] (20 families)
 - aioi_DTLX − aioi_DTL: -0.0100, [-0.0177, -0.0034] (20 families)
 
-入力suite: Frozen 112-input/20-family inference regression after sequence edge-profile allocation and invariant-log reuse; unchanged likelihood/search/budgets. Paired native inference timing is recorded separately.
+入力suite: Frozen 112-input/20-family regression after large-input dense independent verifier memory-access optimization; unchanged inference model, search, logical budgets and verifier tolerance. Large native scaling has its own prespecified design.
 測定は各入力1反復。共通組は入力×反復の数であり、独立family数とは異なる。
 転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
 ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
@@ -44,40 +44,34 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-inference-speed-20261015/sessions/20261015T092115-8d953ab2`
+保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-large-inference-speed-20261015/sessions/20261015T095619-33ecaa2a`
 
-## 推定本体高速化後の回帰確認（2026-10-15）
+## 大規模検証高速化後の回帰確認（2026-10-15）
 
-記録suite `benchmarks/generax/fair_inference_speed_20261015_suite.json`。
-source commit `c65b1873f4573b25c902959e105ddd3d3c9f8f8a`、実binary
+記録suite `benchmarks/generax/fair_large_inference_speed_20261015_suite.json`。
+製品source freeze `7a9a539c63a90907556ab3ea1aeee37a54fec38e`、実binary
 `build-dl-traceback-native/aioi` SHA-256は
-`6358fb8615cebeba2b679d8184b28724c380506b588922623e2f002755ac15ac`。
-全112入力・20 family、560/560 fresh success、再利用0。
+`4ffc29f4c56168d7fd13d56a497751bb1770aa71e5a6cdfee109cd13f29aed4e`。
+全112入力・20 familyで560/560 fresh success、再利用0。
 partial/failed/timeout/late-output/output-error/missing/unavailable/cache-errorはすべて0。
-各入力60秒wall・aioi総trial500000、実消費時間と評価回数はツール間で一致させていない。
+前回と560/560推定樹byte・accuracy指標、336/336 native科学的17 field・固定state・
+探索trace byteが完全一致。独立監査は560 inventory/command/RSS、1120 RF、336 native
+schema/budget、224 GeneRax modelと5 family平均を検証した。
 
-前回履歴高速化と **560/560推定樹byte・accuracy指標**、**336/336 nativeの17科学的field・
-固定状態・探索trace byte**が完全一致。独立inventory/command/RSS560、RF1120、
-native schema/budget336、GeneRax model224、family平均5を検証した。
-モデル・探索規則・論理trialは変更せず、辺尤度の不変message/logとowned bufferを再利用する。
+変更は独立dense LU検証の固定係数/作業行/複数残差行のメモリアクセス。
+モデル、探索、pivot/係数順序、残差許容値、論理trial、検証の独立性を維持する。
+大規模native旧新対応測定では1000種/1000配列、固定32評価のDTLXが約36%短縮、
+ML60000評価上限のDTLXが約28%短縮。全60 measured pairs/20 warmup pairsの科学的状態・
+樹・traceが完全一致。すべてexit6のprefixでありML収束ではない。
+256種MLでの効果は小さく、ML process peak RSS増も観測したため詳細へ記載した。
 
-別の20-family/500-site/全native3modelの直列交替5組測定は600 success、warmup120 success。
-全300組で科学的状態・樹・traceが完全一致し、family geometric wall比.927329
-（7.27%短縮）、探索的95% family区間.922228〜.932336（6.77〜7.78%短縮）。
-速度効果の根拠はこの対応比較で、旧readoutとの単純な時間比ではない。
-全720のschema・command・trial・hash・RSS、112 input原本、family集計を独立監査した。
-[推定本体の測定・検証](inference_speed_20261015.md)。
+この表の時間は2026-10-15の新規1反復で、旧時間をimportしていない。
+速度効果の根拠は大規模の対応測定であり、この旧新readoutの単純比ではない。
+共通wall上限は同じ実消費時間/評価数ではない。全status・母数・限界を保持し、
+GeneRaxへの速度優位、新cohortでのaccuracy優位、最大10000配列ML完遂は主張しない。
+本タスクのbuild/test/profile/auditはprimary timingと重ねず、以前の他タスクは変更しない。
 
-この表の時間は2026-10-15の新規観測で旧測定をimportしない。別タスクの既存長時間
-ジョブを保全し、[負荷記録](validation/inference-speed-20261015-concurrent-host-jobs.txt)を残す。
-本タスクのbuild/test/profile/独立検証はprimary timingと重ねていない。
-無負荷ホスト、GeneRaxへの速度優越性、新cohortのaccuracy優越性、全規模・他OSでの
-速度を主張しない。GeneRax --do-not-reconcile、aioi traceback offを維持する。
-生のjoint尤度をツール間で順位付けしない。
-
-旧測定・cache・履歴・build・配布物を保持した。
-[直前readout](validation/inference-speed-prior-five-method-comparison.md)、
-[5手法独立監査](validation/inference-speed-20261015-five-method.json)、
-[全出力一致](validation/inference-speed-20261015-five-equality.json)、
-[paired監査](validation/inference-speed-20261015-paired-audit.json)、
-[最終source/binary](validation/inference-speed-20261015-source-freeze.json)。
+[測定・実装・限界と再現](large_inference_speed_20261015.md)、
+[5手法監査](validation/large-inference-speed-20261015-five-method.json)、
+[全出力一致](validation/large-inference-speed-20261015-five-equality.json)、
+[直前readout](validation/large-inference-speed-prior-five-method-comparison.md)。

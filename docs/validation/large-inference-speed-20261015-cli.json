@@ -1,0 +1,252 @@
+{
+  "status": "passed",
+  "paired_cases": 48,
+  "wire_Decimal80_replays": 48,
+  "fixed_state_restorations": 48,
+  "max_absolute_wire_replay_error": 3.552713678800501e-15,
+  "baseline_sha256": "6358fb8615cebeba2b679d8184b28724c380506b588922623e2f002755ac15ac",
+  "aioi_sha256": "4ffc29f4c56168d7fd13d56a497751bb1770aa71e5a6cdfee109cd13f29aed4e",
+  "cases": [
+    {
+      "id": "evaluate-fixed-DL-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DL-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DL-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DL-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DTL-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DTL-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DTL-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DTL-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DTLX-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DTLX-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "evaluate-fixed-DTLX-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-fixed-DTLX-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DL-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DL-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 3.552713678800501e-15
+    },
+    {
+      "id": "evaluate-ml-DL-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DL-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 3.552713678800501e-15
+    },
+    {
+      "id": "evaluate-ml-DTL-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DTL-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "evaluate-ml-DTL-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "evaluate-ml-DTL-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DTLX-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DTLX-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "evaluate-ml-DTLX-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "evaluate-ml-DTLX-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-fixed-DL-uniform-none",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-fixed-DL-uniform-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-fixed-DL-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DL-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DTL-uniform-none",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DTL-uniform-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-fixed-DTL-crown-none",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DTL-crown-at-least-one",
+      "exit_code": 0,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DTLX-uniform-none",
+      "exit_code": 6,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-fixed-DTLX-uniform-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-fixed-DTLX-crown-none",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-fixed-DTLX-crown-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-ml-DL-uniform-none",
+      "exit_code": 6,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-ml-DL-uniform-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-ml-DL-crown-none",
+      "exit_code": 6,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-ml-DL-crown-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-ml-DTL-uniform-none",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-ml-DTL-uniform-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-ml-DTL-crown-none",
+      "exit_code": 6,
+      "wire_replay_error": 8.881784197001252e-16
+    },
+    {
+      "id": "infer-ml-DTL-crown-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-ml-DTLX-uniform-none",
+      "exit_code": 6,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-ml-DTLX-uniform-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 0.0
+    },
+    {
+      "id": "infer-ml-DTLX-crown-none",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    },
+    {
+      "id": "infer-ml-DTLX-crown-at-least-one",
+      "exit_code": 6,
+      "wire_replay_error": 1.7763568394002505e-15
+    }
+  ],
+  "limits": "One four-copy fixture. Default scientific scores, solver and search counters are exact; new state/document fields are intentional additive output."
+}

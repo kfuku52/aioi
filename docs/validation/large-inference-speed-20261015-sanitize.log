@@ -1,0 +1,19 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-sanitize
+    Start 14: tree_transfer_correctness
+    Start 24: model_correctness
+1/7 Test #24: model_correctness ..................   Passed   72.05 sec
+    Start 20: reconciliation_reuse_correctness
+2/7 Test #20: reconciliation_reuse_correctness ...   Passed   26.94 sec
+    Start  4: history_correctness
+3/7 Test  #4: history_correctness ................   Passed   26.17 sec
+    Start  7: lu_batch_correctness
+4/7 Test  #7: lu_batch_correctness ...............   Passed    6.68 sec
+    Start 30: analysis_contract
+5/7 Test #30: analysis_contract ..................   Passed    3.12 sec
+    Start 18: timing_correctness
+6/7 Test #18: timing_correctness .................   Passed    0.32 sec
+7/7 Test #14: tree_transfer_correctness ..........   Passed  301.60 sec
+
+100% tests passed out of 7
+
+Total Test time (real) = 301.60 sec
