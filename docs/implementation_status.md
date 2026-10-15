@@ -7,8 +7,20 @@ old/new binaries are running full configured DTLX ML (all roots/SPR5/K24/rates/e
 branches,100million existing CLI cap,100000 rounds). **Convergence is not yet
 verified.** Caps/timeouts are incomplete. Root metadata/graph allocation and
 independent-verifier lifetime changes pass native30/30 and48 exact CLI cases.
-RSS diagnostic controls separate live heap from allocator retention; primary
-paired measurements, final sanitizer and five-method refresh remain pending.
+RSS controls separate live heap from allocator retention. The1964aedc native
+increment passes30/30 Release,7/7 ASan/UBSan before the slab change and3/3 affected
+checks after it,48 exact CLI/Decimal cases and1500 Fraction histories. Three
+capped-ML scales/5 pairs return30 partial measurements+6 warmups, all15 measured
+and3 warmup pairs exact across17 fields/tree/trace.1000/10000 paired wall ratio
+.973603, peak RSS median1264484352→1201864704 bytes; eta0 root-prefix ratio.753867.
+Fixed-positive eta.3 also passes independent full dense verification with exact
+old/new17 fields. First-positive-root timing shows no stable speed gain.
+The112-input standing five-method refresh has560 successes (336 fresh native,
+224 exact-verified same-day GeneRax reuse), all prior metrics/native fields/tree/
+trace unchanged. Separate1000/10000 all-five stress has2 timeout/3 partial,
+common0/1; quoted-input2 failed/3 partial is preserved, with lossless unquoting
+recorded separately. Neither panel establishes large ML convergence. An optional
+larger root-cache budget is being investigated; default128MiB is unchanged.
 See [current evidence and explicit outstanding work](full10k_ml_20261015.md).
 
 ## Large-input independent verifier performance increment (2026-10-15)

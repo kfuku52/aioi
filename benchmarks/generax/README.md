@@ -1,5 +1,22 @@
 # Development-only GeneRax accuracy comparison
 
+The separate `fair_full10k_scale_20261015_suite.json` records one fixed
+1000-species/10000-gene JC100 stress input (seed2026101505), using the same
+generated balanced starting tree and lengths for all five methods. It uses
+complete observation/default initial rates, a shared60s wall ceiling and60000
+native total trials. It is separate from the quality/rate settings and uncapped
+wall of the full-convergence diagnostics, and from the112-input regression
+cohort. Its single synthetic family cannot establish general biological accuracy.
+Use `fair_compare.py --aioi <actual-new-binary> --suite
+benchmarks/generax/fair_full10k_scale_20261015_suite.json` with a fresh output/cache;
+the source inventory is in `benchmarks/results/full10k-scale-20261015-source/`.
+
+Large-tree report metrics use bitset RF and binary-lifting distances for the
+same20000 sampled quartets/seed20261023. They do not build all-pairs distance
+tables. `python3 benchmarks/generax/conditions_metrics_tests.py` checks exact
+equality with the old BFS/tuple calculations on small balanced/ladder trees and
+10000-tip self/cross-root-swap cases. This is development-only report code.
+
 ## Reusable five-method report
 
 The standing comparison now lives in `fair_compare.py` and `fair_suite.json`.
