@@ -51,7 +51,8 @@ Its1M prefix retains all17 scientific fields/tree/trace/global profile counters,
 but is still partial; observed RSS2633498624 bytes is not a matched-RSS comparison.
 Both standing560success and stress2timeout/3partial are refreshed with actualf4a1;
 metrics/5712 standing and51 stress native fields/tree/trace match209a, independently
-verified. Original baseline/209a/currentf4a1 full ML jobs continue; the superseded
+verified. Original baseline/f4a1 and adopted f869 full ML jobs continue;209a was subsequently
+interrupted as incomplete with resources preserved. The superseded
 slab-only job is archived as interrupted/nonconverged with CPU/RSS. Periodic
 owned-PID stack sampling covers the remaining current run; recorded SIGSTOP
 intervals exclude causal interpretation of its full wall phase profile.
@@ -69,6 +70,17 @@ small dense/ordinary-cache actual-eta tests. Actual f869 standing560success and
 scale2timeout/3partial, independently audited; all5712+51 native fields/trees/
 traces and all metrics match f4a1. Full convergence remains unverified. Details,
 parser-failure preservation and raw paths: docs/full10k_ml_20261015.md.
+
+A normalized single-term prototype (299a9a6d) was rejected: matched actual-root
+CPU13.97→14.05s and SPR CPU3.38→3.35s did not show stable meaningful gain.
+Its30 native/5 sanitizer/48 CLI/6150 exact SPR scores/counters, actual-root and
+560+5 five-method exact audits are preserved in separate single-* evidence and
+explicit suites. Source is restored to c71468b; Release reproduces f869 SHA
+exactly; adopted-source ASan/UBSan inside_reuse also passes1/1 (109.46s, no LSan).
+Adopted f869 full ML started15:28:34 JST with7168+1024MiB caches and
+same immutable input/options; baseline/f4a1 continue. Intermediate209a stopped
+with SIGTERM/exit-15, wall7877.955s and wait4 resources preserved, not converged.
+Full convergence remains unverified; no checkpoint/resume or publication.
 
 ## Large-input independent verifier performance increment (2026-10-15)
 
