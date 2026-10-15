@@ -153,12 +153,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     };
     auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
         TimingScope timing(TimingPhase::branch_optimization);
+        EdgeLikelihood profile;
         for(unsigned pass=0;pass<passes;++pass) {
             const double before=current_score.objective;
             for(auto id:ids) {
                 if(id==current.root) continue;
                 const double original=current.nodes[id].length.value_or(.1);
-                const auto profile=seq.edge_likelihood(current,id);
+                seq.prepare_edge_likelihood(current,id,profile);
                 double best_length=original,best_objective=current_score.objective;
                 auto trial=[&](double length,double& objective) {
                     if(length==original) {objective=current_score.objective;return true;}

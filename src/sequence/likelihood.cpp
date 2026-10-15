@@ -93,7 +93,7 @@ double logadd(double a,double b) {
 }
 }
 std::vector<NodeId> postorder(const Tree& tree) {
-    std::vector<NodeId> order;
+    std::vector<NodeId> order;order.reserve(tree.nodes.size());
     std::function<void(NodeId)> visit=[&](NodeId id) {for(auto c:tree.nodes.at(id).children) visit(c); order.push_back(id);};
     visit(tree.root); return order;
 }
@@ -362,10 +362,13 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     impl_->model_token=impl_->fresh_token();impl_->incoming.clear();impl_->outgoing.clear();impl_->node_tokens.clear();
 }
 EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge) const {
+    EdgeLikelihood profile;prepare_edge_likelihood(tree,edge,profile);return profile;
+}
+void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,EdgeLikelihood& profile) const {
     TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
-    EdgeLikelihood profile;profile.substitution=s;profile.pattern_weights=patterns.weights;
+    profile.substitution=s;profile.pattern_weights=patterns.weights;
     const auto categories=s.rates.size(),count=patterns.masks.size();
     profile.coefficients.resize(count*categories*4);profile.log_scales.resize(count*categories);
     profile.inside.resize(count*categories*4);profile.outside.resize(count*categories*4);
@@ -388,20 +391,22 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
             const auto& matrices=impl_->native_matrices;
             const auto& partial=impl_->native_partials;
             const auto& scales=impl_->native_scales;
-            std::vector<double> outside;double log_scale=0;NodeId parent=tree.root;
+            std::vector<double> recomputed;const double* outside=nullptr;double log_scale=0;NodeId parent=tree.root;
             if(impl_->incremental) {
-                const auto& message=impl_->outgoing[edge];outside.assign(message.values.begin()+static_cast<std::ptrdiff_t>(offset),message.values.begin()+static_cast<std::ptrdiff_t>(offset+4));log_scale=message.scales[k];
-            } else outside=s.frequencies;
+                // Messages stay immutable while this profile is assembled. Read
+                // their four values directly instead of allocating per pattern.
+                const auto& message=impl_->outgoing[edge];outside=message.values.data()+offset;log_scale=message.scales[k];
+            } else recomputed=s.frequencies;
             auto through_sibling=[&](NodeId child) {
                 const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
-                for(unsigned i=0;i<4;++i) {double value=0;for(unsigned j=0;j<4;++j) value+=matrices[sibling][cat*16+i*4+j]*partial[sibling][offset+j];outside[i]*=value;}
-                log_scale+=scales[sibling][k]+normalize(outside.data());
+                for(unsigned i=0;i<4;++i) {double value=0;for(unsigned j=0;j<4;++j) value+=matrices[sibling][cat*16+i*4+j]*partial[sibling][offset+j];recomputed[i]*=value;}
+                log_scale+=scales[sibling][k]+normalize(recomputed.data());
             };
             if(!impl_->incremental) for(auto child:path) {
-                through_sibling(child);std::vector<double> next(4,0);for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) next[j]+=outside[i]*matrices[child][cat*16+i*4+j];
-                outside=std::move(next);log_scale+=normalize(outside.data());parent=child;
+                through_sibling(child);std::vector<double> next(4,0);for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) next[j]+=recomputed[i]*matrices[child][cat*16+i*4+j];
+                recomputed=std::move(next);log_scale+=normalize(recomputed.data());parent=child;
             }
-            if(!impl_->incremental) through_sibling(edge);
+            if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
             profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
             for(unsigned i=0;i<4;++i) {profile.inside[offset+i]=partial[edge][offset+i];profile.outside[offset+i]=outside[i];}
             for(unsigned k=0;k<4;++k) {
@@ -412,13 +417,17 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
     }
     outside_timing.finish();
     if(impl_->incremental) profile.prepare_mixture();
-    return profile;
+    else {profile.mixture_centers.clear();profile.category_scales.clear();}
 }
 void EdgeLikelihood::prepare_mixture() {
     const auto cats=substitution.rates.size();mixture_centers.assign(pattern_weights.size(),-std::numeric_limits<double>::infinity());category_scales.assign(pattern_weights.size()*cats,0);
+    // Category weights do not vary across sites. Cache libm's exact values,
+    // preserving both additions and the original per-site normalization.
+    std::vector<double> log_weights(cats);
+    for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) log_weights[cat]=std::log(substitution.weights[cat]);
     for(std::size_t site=0;site<pattern_weights.size();++site) {
-        for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) mixture_centers[site]=std::max(mixture_centers[site],std::log(substitution.weights[cat])+log_scales[site*cats+cat]);
-        if(std::isfinite(mixture_centers[site])) for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) category_scales[site*cats+cat]=std::exp(std::log(substitution.weights[cat])+log_scales[site*cats+cat]-mixture_centers[site]);
+        for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) mixture_centers[site]=std::max(mixture_centers[site],log_weights[cat]+log_scales[site*cats+cat]);
+        if(std::isfinite(mixture_centers[site])) for(std::size_t cat=0;cat<cats;++cat) if(substitution.weights[cat]>0) category_scales[site*cats+cat]=std::exp(log_weights[cat]+log_scales[site*cats+cat]-mixture_centers[site]);
     }
 }
 double EdgeLikelihood::evaluate(double length) const {

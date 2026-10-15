@@ -409,8 +409,11 @@ void outside_dependency_tests() {
     aioi::SequenceLikelihood cached(a,sub),full(a,sub,false);
     aioi::TimingSession timing(true);
     auto messages=[&] {return timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::outside_messages)];};
+    aioi::EdgeLikelihood reusable;
     auto check=[&](const aioi::Tree& t,aioi::NodeId id) {
         const auto x=cached.edge_likelihood(t,id);auto y=full.edge_likelihood(t,id);y.prepare_mixture();
+        cached.prepare_edge_likelihood(t,id,reusable);
+        expect(reusable.inside==x.inside&&reusable.outside==x.outside&&reusable.log_scales==x.log_scales&&reusable.coefficients==x.coefficients&&reusable.mixture_centers==x.mixture_centers&&reusable.category_scales==x.category_scales,"Reused profile storage is an exact owned snapshot");
         expect(x.inside==y.inside&&x.outside==y.outside&&x.log_scales==y.log_scales&&x.coefficients==y.coefficients,"All exact dependency messages survive reassignment/rollback/Q changes");
         for(double length:{0.,1e-12,.1,10.}) likelihood_close(x.evaluate(length),y.evaluate(length),0,"Reused profile endpoints exact");
     };
@@ -430,6 +433,28 @@ void outside_dependency_tests() {
     std::swap(tree.nodes[a_id].label,tree.nodes[b_id].label);check(tree,a_id);
     p.frequencies={.4,.3,.2,.1};p.gamma_shape=.7;sub=aioi::make_substitution(spec,aioi::Datatype::dna,p);cached.set_substitution(sub);full.set_substitution(sub);
     for(auto id:aioi::postorder(tree)) if(id!=tree.root) check(tree,id);
+    // Switching cached/full backends and category layouts cannot retain stale
+    // mixtures or expose a pointer into the backend after the call returns.
+    const auto edge_id=aioi::postorder(tree).front();cached.prepare_edge_likelihood(tree,edge_id,reusable);const auto saved=reusable;
+    full.prepare_edge_likelihood(tree,edge_id,reusable);
+    expect(reusable.mixture_centers.empty()&&reusable.category_scales.empty(),"Full-path overwrite clears prior mixture cache");
+    aioi::SequenceLikelihood single_category(a,aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna));
+    single_category.prepare_edge_likelihood(tree,edge_id,reusable);
+    expect(reusable.substitution.rates.size()==1&&reusable.coefficients.size()==reusable.pattern_weights.size()*4,"Reused buffers shrink to a new category layout");
+    auto trial=tree;trial.nodes[edge_id].length=.07;
+    likelihood_close(saved.evaluate(.07),full.evaluate(trial),1e-8,"Saved owned profile survives backend mutation and buffer reuse");
     expect(timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::outside_reused)]>0,"Root-side cache has observable reuse");
 }
-int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}
+void mixture_weight_tests() {
+    aioi::EdgeLikelihood profile;profile.pattern_weights={1,2,3};profile.substitution.rates={0,.1,1,2};
+    profile.log_scales={-0.,-1.,-1000.,-2., -INFINITY,-INFINITY,-INFINITY,-INFINITY, -1e-12,-700.,-3.,-4.};
+    for(auto weights:{std::vector<double>{.2,0,.3,.5},std::vector<double>{0,.25,.25,.5},std::vector<double>{.1,.2,.3,.4}}){
+        profile.substitution.weights=weights;std::vector<double> centers(3,-INFINITY),scales(12,0);
+        for(std::size_t site=0;site<3;++site){
+            for(std::size_t cat=0;cat<4;++cat)if(weights[cat]>0)centers[site]=std::max(centers[site],std::log(weights[cat])+profile.log_scales[site*4+cat]);
+            if(std::isfinite(centers[site]))for(std::size_t cat=0;cat<4;++cat)if(weights[cat]>0)scales[site*4+cat]=std::exp(std::log(weights[cat])+profile.log_scales[site*4+cat]-centers[site]);
+        }
+        profile.prepare_mixture();expect(profile.mixture_centers==centers&&profile.category_scales==scales,"Cached libm category logs match original per-site formula exactly");
+    }
+}
+int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}

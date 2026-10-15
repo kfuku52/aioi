@@ -43,6 +43,9 @@ public:
     double evaluate(const Tree&);
     void set_substitution(Substitution);
     EdgeLikelihood edge_likelihood(const Tree&,NodeId) const;
+    // Overwrite an owned profile while retaining its vector capacities. The
+    // original returning method still produces an independent snapshot.
+    void prepare_edge_likelihood(const Tree&,NodeId,EdgeLikelihood&) const;
     std::size_t pattern_count() const;
     std::string backend() const;
 private:
