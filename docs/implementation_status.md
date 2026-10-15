@@ -27,6 +27,11 @@ initialization. A separately compiled debug object has identical64572-byte
 search text; sampled callers identify NNI/SPR scoring and candidate-specific
 all-root refinement. This verifies sampled work locations, not progress
 fractions, full-runtime CPU shares or convergence; running code is unchanged.
+At22:44 JST the latest native remains active (CPU340:39.61/current RSS1617313792
+bytes), still in eta0 initialization. Hourly continuation on this same thread
+will inspect completion/errors and finish independent rescoring/documentation;
+native jobs and finite sample monitors remain active. This is pending work,
+not convergence evidence. The continuation is stopped after verified completion.
 
 A fresh JC100-site input/seed2026101505 is frozen before measurement. Earlier archived
 old/new binaries ran full configured DTLX ML (all roots/SPR5/K24/rates/eta/
