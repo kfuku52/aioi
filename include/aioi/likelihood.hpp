@@ -42,6 +42,9 @@ public:
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
     double evaluate(const Tree&);
     void set_substitution(Substitution);
+    // Drop numeric caches and the BEAGLE instance while retaining input/model
+    // metadata. A subsequent evaluation recreates its private workspace.
+    void release_workspace() noexcept;
     EdgeLikelihood edge_likelihood(const Tree&,NodeId) const;
     // Overwrite an owned profile while retaining its vector capacities. The
     // original returning method still produces an independent snapshot.

@@ -85,8 +85,12 @@ bool TreeTransferSolve::provably_non_m_matrix() const {
 std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,double tolerance) const {
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
-    node_source_.assign(size_,0);total_source_.assign(size_,0);
-    left_source_.assign(size_,0);right_source_.assign(size_,0);incoming_.assign(size_,0);
+    // Every source entry is written in postorder before it is read. Every
+    // non-root incoming entry is written by its parent in preorder. Retain
+    // capacity without clearing values that these passes fully overwrite;
+    // only the root boundary is an input to the pass, never a warm start.
+    node_source_.resize(size_);total_source_.resize(size_);
+    left_source_.resize(size_);right_source_.resize(size_);incoming_.resize(size_);incoming_[root_]=0;
     double norm=0;bool valid=true;
     for(auto id:order_) {
         valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
@@ -114,7 +118,9 @@ std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,d
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
     // Recompute recipient sums from the returned doubles, independently of the
     // elimination's incoming values. No total-minus-path subtraction or clipping.
-    subtree_.assign(result.begin(),result.end());incomparable_.assign(size_,0);
+    subtree_.assign(result.begin(),result.end());
+    // The independent residual pass likewise assigns every non-root sum.
+    incomparable_.resize(size_);incomparable_[root_]=0;
     for(auto id:order_) if(left_child_[id]!=size_) {
         subtree_[id]+=subtree_[left_child_[id]];subtree_[id]+=subtree_[right_child_[id]];
     }

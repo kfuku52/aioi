@@ -16,13 +16,23 @@ def main():
     p.add_argument('--directory',type=Path,required=True)
     p.add_argument('--baseline-profiles',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--archived-engine',action='append',default=[],metavar='NAME=PATH',
+                   help='Verify an immutable archived copy when the recorded build path was rebuilt; all executable/library hashes must still match')
     a=p.parse_args()
     assert not a.output.exists()
     proto=f.read(a.directory/'protocol.json');rows=f.read(a.directory/'results.json');summary=f.read(a.directory/'summary.json')
     assert f.sha(a.baseline_profiles)==proto['source_sha256']
     assert f.read(a.baseline_profiles)==proto['datasets']
     assert f.sha(Path(__file__).with_name('large_inference_speed.py'))==proto['helper_sha256']
-    assert {k:f.engine(Path(v['path'])) for k,v in proto['engines'].items()}==proto['engines']
+    archives={}
+    for value in a.archived_engine:
+        name,separator,path=value.partition('=')
+        assert separator and name in proto['engines'] and name not in archives
+        archives[name]=path
+    for name,expected in proto['engines'].items():
+        actual=f.engine(Path(archives.get(name,expected['path'])))
+        if name in archives:actual['path']=expected['path']
+        assert actual==expected
     assert len(rows)==len(proto['datasets'])*len(proto['models'])*2*(proto['repetitions']+1)
     schema=f.read(f.ROOT/'schemas/run.schema.json')
     fields=['scores','model','search','solver','parameter_diagnostics','outputs','reconciliation_state','reconciliation_state_sha256','dtlx_initialization','root_support','seed_diagnostics','substitution_Q','msc_eta','model_id','status','exit_code','warnings']
@@ -78,6 +88,7 @@ def main():
             for engine in ['before','after']:
                 for metric,field in [('wall','wall_seconds'),('cpu','cpu_seconds'),('peak_rss','process_peak_rss_bytes')]:assert cell[f'{engine}_{metric}']==statistics.median(v[engine]['measurement'][field] for v in valid)
     out=dict(status='verified',checks=dict(checks),exact_measured_pairs=exact,processes=len(rows),conditions=len(summary['cells']),limits='fixed-work prefixes; all status/denominators retained; no inference convergence or biological accuracy claim')
+    if archives:out['verified_archived_engine_paths']=archives
     f.dump(a.output,out);print(json.dumps(out))
 
 

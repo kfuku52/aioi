@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Frozen 112-input/20-family regression after full10k ML root metadata and independent-verifier lifetime optimization; unchanged model/search/budgets; separate large convergence attempts and memory/scaling studies retain incomplete statuses.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/ml-gradient-heldout",
+      "select": "all",
+      "namespace": "fresh",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-ml-20261015-metadata-lifetime-default-off",
+  "fresh_family_seed": 2026122401,
+  "admission": "DL/DTLX count6..24 and observed_species>=4 only; MSC no eta truth; sites/eta/repetitions share family, no independent recount.",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately."
+}

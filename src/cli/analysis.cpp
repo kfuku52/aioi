@@ -296,6 +296,9 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     // A fresh final pruning pass validates the best state after all trial model
     // changes. This is a verification evaluation, separate from the search cap.
     TimingScope verification_timing(TimingPhase::final_verification);
+    // Search has finished. Keep metadata for the report, but release its large
+    // private pruning/outside buffers before constructing the independent pass.
+    sequence.release_workspace();
     std::unique_ptr<UndatedDtl> final_dtl;
     { // The fresh sequence backend is needed only by final score verification.
     TimingScope verification_sequence_timing(TimingPhase::verification_sequence_setup);

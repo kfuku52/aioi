@@ -445,6 +445,32 @@ void outside_dependency_tests() {
     likelihood_close(saved.evaluate(.07),full.evaluate(trial),1e-8,"Saved owned profile survives backend mutation and buffer reuse");
     expect(timing.counters()[static_cast<std::size_t>(aioi::TimingCounter::outside_reused)]>0,"Root-side cache has observable reuse");
 }
+void sequence_release_tests() {
+    const auto a=aioi::parse_fasta(">a\nACGTRN\n>b\nTCGTNN\n>c\nGGGTAA\n","dna");
+    const auto tree=aioi::parse_newick("((a:0,b:0.2):0.1,c:10);",false);
+    const auto spec=aioi::parse_model("GTR+G4+I",aioi::Datatype::dna);
+    aioi::SubstitutionParameters p;p.frequencies={.1,.2,.3,.4};p.gamma_shape=.2;p.invariant_fraction=.4;
+    const auto initial=aioi::make_substitution(spec,aioi::Datatype::dna,p);
+    for(bool incremental:{false,true}) {
+        aioi::SequenceLikelihood backend(a,initial,incremental);
+        const double expected=backend.evaluate(tree);
+        const auto count=backend.pattern_count();const auto name=backend.backend();
+        const auto edge=aioi::postorder(tree).front();const auto saved=backend.edge_likelihood(tree,edge);
+        backend.release_workspace();backend.release_workspace();
+        expect(backend.pattern_count()==count&&backend.backend()==name,"Release preserves report metadata and is idempotent");
+        auto trial=tree;trial.nodes[edge].length=.07;
+        likelihood_close(saved.evaluate(.07),aioi::reference_sequence_log_likelihood(trial,aioi::compress_patterns(a),initial),1e-8,"Owned edge profile survives complete workspace release");
+        // Native edge profiles may recreate first; BEAGLE is still lazy.
+        const auto restored=backend.edge_likelihood(tree,edge);
+        expect(saved.inside==restored.inside&&saved.outside==restored.outside&&saved.coefficients==restored.coefficients,"Released native workspace rebuilds identical owned messages");
+        likelihood_close(backend.evaluate(tree),expected,0,"Released BEAGLE workspace recreates the exact likelihood");
+        backend.release_workspace();p.frequencies={.4,.3,.2,.1};
+        const auto updated=aioi::make_substitution(spec,aioi::Datatype::dna,p);
+        backend.set_substitution(updated);
+        likelihood_close(backend.evaluate(tree),aioi::reference_sequence_log_likelihood(tree,aioi::compress_patterns(a),updated),1e-8,"Model update after release cannot reuse old buffers");
+        backend.release_workspace();
+    }
+}
 void mixture_weight_tests() {
     aioi::EdgeLikelihood profile;profile.pattern_weights={1,2,3};profile.substitution.rates={0,.1,1,2};
     profile.log_scales={-0.,-1.,-1000.,-2., -INFINITY,-INFINITY,-INFINITY,-INFINITY, -1e-12,-700.,-3.,-4.};
@@ -457,4 +483,4 @@ void mixture_weight_tests() {
         profile.prepare_mixture();expect(profile.mixture_centers==centers&&profile.category_scales==scales,"Cached libm category logs match original per-site formula exactly");
     }
 }
-int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}
+int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();sequence_release_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}
