@@ -1,5 +1,33 @@
 # Development-only GeneRax accuracy comparison
 
+## Repository efficiency audit (2026-10-15)
+
+The native input/sequence/NNI/build audit is recorded in
+[repository efficiency](../../docs/repository_efficiency.md). Its fixed-work
+kernels are separate from the standing inference comparison. Build the same
+`benchmarks/efficiency.cpp` against the baseline and changed native libraries,
+with Release and `AIOI_BUILD_BENCHMARKS=ON`, then run serially after builds/tests:
+
+Keep the baseline source/library immutable. Rebuilding an old build directory
+against the edited source would replace the baseline; use its recorded source
+revision in a separate checkout when reproducing it.
+
+```sh
+python3 benchmarks/efficiency_audit.py --baseline-ref f76cc5b --before build-efficiency-baseline \
+  --after build-efficiency --directory benchmarks/results/efficiency-20261015-v1
+python3 benchmarks/generax/fair_compare.py --aioi build-efficiency/aioi \
+  --directory benchmarks/results/fair-efficiency \
+  --timing-epoch efficiency-20261015-v1
+```
+
+The first command freezes 12 workloads and five alternating paired repetitions
+before timing. It retains failures/timeouts, compares exact checksums and saves
+all commands, samples and source/binary hashes. Kernel speedups do not imply
+equal full-inference speedups. The second command retains all five methods on
+the existing 112 inputs/20 families, with a fresh timing epoch and one repeat.
+Do not overlap the two commands or their audits with timed inference.
+Use a new output directory/epoch for another measurement; preserve old runs.
+
 ## Dated/exposure closeout (2026-10-14)
 
 The extension investigation is closed at this checkpoint. Ordinary constant-

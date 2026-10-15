@@ -1,0 +1,27 @@
+{
+  "status": "verified",
+  "baseline_commit": "f76cc5b1d6fbd989b7fdb9d0152c3cd616f15234",
+  "kernel_sources_match_current": true,
+  "binary_inventory_matches": true,
+  "fair_session": "/opt/benchmark/user/repos/aioi/benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087",
+  "measurement_start": "2026-10-15T14:51:16+0900",
+  "measurement_end": "2026-10-15T14:56:59+0900",
+  "timing_provenance": {
+    "measured": 560
+  },
+  "artifacts_sha256": {
+    "benchmarks/results/efficiency-20261015-v1/baseline-source.tar": "5988251feb5a63998f5a4506625b542b3a831244a67235024ba42b58e6366354",
+    "benchmarks/results/efficiency-20261015-v1/protocol.json": "7415fbbb0e6f28dfdab02231425d5fc61b980bc3683d408a4c81617495a445f3",
+    "benchmarks/results/efficiency-20261015-v1/results.json": "692796bb5b827b81668972e1dd60cb7ce7e742090dbe27a4bf4a2e76e2198168",
+    "benchmarks/results/efficiency-20261015-v1/summary.json": "c19c8b565eca764d4cf1d1734219a918d2d8ea61b80da0de8ee9675eb95fc90f",
+    "benchmarks/results/efficiency-20261015-v1/source-snapshot.tar.gz": "c01536f4d045f30b9b335fedf3f092781f2137adacd7453320326b9b4f063d4b",
+    "benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087/protocol.json": "b02eb1ec84281e26d2caeffb2f4f93c4b0d3aca60cb7b29cba2d69bf2c7b612e",
+    "benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087/results.json": "e692ec069f886bd23f2fc5edeafe8203bfafb63e4639883fd6300d23e6bd2cb5",
+    "benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087/results.csv": "4004b9c55d7891a05d88274ea47e53f34b09ff0daaa677c694e2928b72e2c1d3",
+    "benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087/summary.json": "eb908855206aba44e796e96e8d5ec5a1ee01465dbc0cbf82094a85d93489a1e5",
+    "benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087/comparison.md": "faa18d0c19a376109433b23c749c69bb8f577c2ca1704dbc91fe795200bf8e8a",
+    "benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087/fair_compare.py": "756c6ea994c36b1050a950d9285c263d14e1fefb63f21ec9e51cf7d0169b670d",
+    "benchmarks/generax/efficiency_verify.py": "c51a19daa5098b7eda867ce0921eaee63d7e912e008a0867f98727d3cb98ce74"
+  },
+  "aioi_sha256": "0c4526b7f53a321f070d4efa2c08f351decd3aa0c1ec727d8a1d07991628595e"
+}

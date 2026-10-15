@@ -1,0 +1,7 @@
+{
+  "manifest_checks": 21,
+  "zip_checks": 22,
+  "all_passed": true,
+  "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa",
+  "zip_sha256": "f4903f2e94f05966dc0dc809a974a9290d10ffe7347541ffc9686d85d01581da"
+}

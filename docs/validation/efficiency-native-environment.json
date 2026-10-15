@@ -1,0 +1,99 @@
+{
+  "status": "verified",
+  "build_path": "/tmp/aioi-dated-native-tools",
+  "build_without_on_PATH": [
+    "Python",
+    "Rust",
+    "nwkit"
+  ],
+  "runtime_PATH": "/opt/benchmark/user/repos/aioi/build-efficiency-native/empty-path",
+  "runtime_commands": [
+    {
+      "command": [
+        "/opt/benchmark/user/repos/aioi/install-efficiency/bin/aioi",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "aioi 0.1.0-dev commit=unversioned backend=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-undated-baseline\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/benchmark/user/repos/aioi/install-efficiency/bin/aioi",
+        "resources"
+      ],
+      "exit": 0,
+      "stdout": "{\"software_name\":\"aioi\",\"software_version\":\"0.1.0-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":\"4.1.0 (PRE-RELEASE)\",\"cpu_likelihood_available\":true,\"effective_threads\":1,\"resources\":[{\"name\":\"CPU (arm64)\",\"flags\":3392198647}]}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/benchmark/user/repos/aioi/install-efficiency/bin/aioi",
+        "evaluate",
+        "--species-tree",
+        "examples/species.nwk",
+        "--gene-tree",
+        "examples/initial_gene.nwk",
+        "--alignment",
+        "examples/family.dna.fasta",
+        "--mapping",
+        "examples/gene_to_species.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "JC",
+        "--species-units",
+        "topology",
+        "--reconciliation",
+        "DTLX",
+        "--x-rate",
+        "fixed:0.2",
+        "--parameter-mode",
+        "fixed",
+        "--dtl-parameters",
+        "/opt/benchmark/user/repos/aioi/build-efficiency-native/runtime-rates.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":\"baseline:DNA:JC:DTLX:undated:constant:X1\",\"status\":\"success\",\"exit_code\":0,\"output_contract\":\"baseline-partial\",\"inputs\":{\"species_tree\":{\"path\":\"/opt/benchmark/user/repos/aioi/examples/species.nwk\",\"sha256\":\"e6c40cc0c903dccdfb48b1ba1a2a17707319329c99367ce9cecec8eb0a6600fb\"},\"gene_tree\":{\"path\":\"/opt/benchmark/user/repos/aioi/examples/initial_gene.nwk\",\"sha256\":\"d3942e720608797e459d3d34d966cb80319b2004fd199b9fdf802053254763ad\"},\"alignment\":{\"path\":\"/opt/benchmark/user/repos/aioi/examples/family.dna.fasta\",\"sha256\":\"e130feee2cdb38767eb416e872d555856d42ab205a57f3fe5f22579bfb14b3af\"},\"mapping\":{\"path\":\"/opt/benchmark/user/repos/aioi/examples/gene_to_species.tsv\",\"sha256\":\"d567effcc8ac66b68b71bb82fc09fc37de7e47174d1d3f1f08afe60738955b72\"},\"species_quality\":null,\"dtl_parameters\":{\"path\":\"/opt/benchmark/user/repos/aioi/build-efficiency-native/runtime-rates.json\",\"sha256\":\"79f2a81b85dd70eb88b6886537e56b2561f5ee012640561aa1d1c6c60d50e178\"}},\"model\":{\"datatype\":\"dna\",\"substitution\":\"JC\",\"parameter_mode\":\"fixed\",\"criterion\":\"ml\",\"x_penalty\":0,\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":[0.25,0.25,0.25,0.25],\"exchangeabilities\":[1,1,1,1,1,1],\"kappa\":2,\"gamma_shape\":1,\"invariant_fraction\":0,\"category_rates\":[1],\"category_weights\":[1],\"reconciliation\":\"DTLX\",\"dtl_mode\":\"undated\",\"discordance_model\":\"X1\",\"eta\":0.20000000000000001,\"observation_mode\":\"complete-assumption\",\"ascertainment\":\"at-least-one\",\"species_units\":\"topology\",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":\"uniform\",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":\"undated_propensities\",\"duplication\":0.10000000000000001,\"transfer\":0.10000000000000001,\"loss\":0.20000000000000001}},\"scores\":{\"feasible\":true,\"log_sequence\":-127.17779904128199,\"log_reconciliation\":-10.873827718803257,\"log_ascertainment_correction\":0.16816143454803381,\"log_parameter_prior\":-0,\"objective_value\":-138.05162676008524,\"objective_kind\":\"joint_tree_ml\"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":\"fixed-tree-evaluation\",\"evaluations\":1,\"accepted_moves\":0,\"branch_updates\":0,\"rounds\":0,\"root_search_mode\":\"fixed\",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":\"none\",\"spr_radius\":0,\"candidate_refinements\":8,\"root_moves\":0,\"spr_moves\":0,\"root_candidates\":0,\"root_eta_profile_enabled\":false,\"root_eta_evaluations\":0,\"topology_candidates\":0,\"stall_rescue_candidates\":0,\"branch_optimizer\":\"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE\",\"local_msc_selected_extra\":0,\"local_msc_selection_rounds\":0,\"local_msc_profile_evaluations_charged\":0,\"candidate_shortlist\":\"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8\",\"parameter_schedule\":\"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml\",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":\"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B\",\"branch_trial_bounds\":[0,10],\"initialized_branches\":0},\"runtime\":{\"seconds\":0.005291792,\"peak_rss_bytes\":3014656,\"system\":\"Darwin\",\"machine\":\"arm64\",\"threads\":1,\"backend\":\"4.1.0 (PRE-RELEASE):CPU (arm64):CPU-4State-Double\",\"sites\":36,\"patterns\":15,\"species\":4,\"sequences\":5},\"solver\":{\"extinction_residual\":4.9960036108132044e-16,\"mean_progeny_spectral_radius_upper_bound\":0.88554066428036282,\"final_reconciliation_verifier\":\"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums\",\"optimized_recipient_policy\":\"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species\",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":\"certified_tree_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder\",\"current_parameter_generation_solves\":{\"iterative\":0,\"dense\":20,\"triangular\":0,\"max_iterations\":0},\"current_parameter_generation_cache\":{\"subtree_hits\":1,\"raw_join_hits\":0,\"joins\":16,\"clears\":0,\"entries\":24,\"accounted_bytes\":5214,\"entry_limit\":4096,\"accounting_limit_bytes\":67108864},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":0,\"stores\":0,\"evictions\":0,\"peak_accounted_bytes\":0,\"entry_limit\":8192,\"accounting_limit_bytes\":134217728},\"ascertainment_probability\":0.84521737638526606},\"arguments\":[\"/opt/benchmark/user/repos/aioi/install-efficiency/bin/aioi\",\"evaluate\",\"--species-tree\",\"examples/species.nwk\",\"--gene-tree\",\"examples/initial_gene.nwk\",\"--alignment\",\"examples/family.dna.fasta\",\"--mapping\",\"examples/gene_to_species.tsv\",\"--datatype\",\"dna\",\"--model\",\"JC\",\"--species-units\",\"topology\",\"--reconciliation\",\"DTLX\",\"--x-rate\",\"fixed:0.2\",\"--parameter-mode\",\"fixed\",\"--dtl-parameters\",\"/opt/benchmark/user/repos/aioi/build-efficiency-native/runtime-rates.json\"],\"time_metadata\":null,\"undated_branch_model\":\"constant\",\"numerical_reconciliation\":null,\"final_reconciliation_log_difference\":0,\"seed_diagnostics\":null,\"dtlx_initialization\":null,\"parameter_diagnostics\":null,\"root_support\":{\"kind\":\"conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":7,\"returned_root_weight\":0.070016464412925,\"entropy\":1.3718337001515228,\"normalized_entropy\":0.70498306451482917,\"roots\":[{\"gene_tree_newick\":\"(('A1','B1'),('D1',('A2','C1')));\",\"log_reconciliation\":-8.7234991295912057,\"weight\":0.60127897378347306,\"returned_root\":false},{\"gene_tree_newick\":\"(('A2','C1'),('D1',('A1','B1')));\",\"log_reconciliation\":-10.720110251556902,\"weight\":0.081650495463631761,\"returned_root\":false},{\"gene_tree_newick\":\"('D1',(('A1','B1'),('A2','C1')));\",\"log_reconciliation\":-10.873827718803257,\"weight\":0.070016464412925,\"returned_root\":true},{\"gene_tree_newick\":\"('A1',('B1',('D1',('A2','C1'))));\",\"log_reconciliation\":-11.005604703641241,\"weight\":0.061371983452317341,\"returned_root\":false},{\"gene_tree_newick\":\"('B1',('A1',('D1',('A2','C1'))));\",\"log_reconciliation\":-10.903222194558674,\"weight\":0.067988321279494071,\"returned_root\":false},{\"gene_tree_newick\":\"('A2',('C1',('D1',('A1','B1'))));\",\"log_reconciliation\":-10.67754239843905,\"weight\":0.085201218949839369,\"returned_root\":false},{\"gene_tree_newick\":\"('C1',('A2',('D1',('A1','B1'))));\",\"log_reconciliation\":-11.641547532755583,\"weight\":0.032492542658319509,\"returned_root\":false}]},\"local_msc\":null,\"msc_eta\":null,\"local_msc_profile_seconds\":0,\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Representative traceback, checkpoint/resume and the full output contract are pending; no completed marker is emitted.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\",\"No quality file: complete detection rho=1 is assumed for every species\",\"A: rho=1 strictly excludes undetected extant copies\",\"B: rho=1 strictly excludes undetected extant copies\",\"C: rho=1 strictly excludes undetected extant copies\",\"D: rho=1 strictly excludes undetected extant copies\",\"unused_species_branch_lengths: species lengths are not calendar time and do not enter the common-eta X1 kernel\"],\"substitution_Q\":[-1,0.33333333333333331,0.33333333333333331,0.33333333333333331,0.33333333333333331,-1,0.33333333333333331,0.33333333333333331,0.33333333333333331,0.33333333333333331,-1,0.33333333333333331,0.33333333333333331,0.33333333333333331,0.33333333333333331,-1],\"outputs\":{\"gene_tree_newick\":\"('D1':0.14999999999999999,(('A1':0.10000000000000001,'B1':0.10000000000000001):0.050000000000000003,('A2':0.10000000000000001,'C1':0.10000000000000001):0.050000000000000003):0.050000000000000003);\",\"latent_tree\":null,\"representative_reconciliation\":null}}\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "macOS arm64 with tools withheld from PATH; not a clean OS image or cross-platform test",
+  "exposed_build_tools": [
+    "ar",
+    "awk",
+    "cat",
+    "clang",
+    "clang++",
+    "cmake",
+    "cp",
+    "ctest",
+    "dirname",
+    "dsymutil",
+    "expr",
+    "find",
+    "head",
+    "install",
+    "ld",
+    "lipo",
+    "ln",
+    "ls",
+    "make",
+    "mkdir",
+    "pwd",
+    "ranlib",
+    "rm",
+    "sed",
+    "sh",
+    "sort",
+    "strip",
+    "sw_vers",
+    "tail",
+    "touch",
+    "tr",
+    "uname",
+    "wc",
+    "xcode-select",
+    "xcrun"
+  ]
+}

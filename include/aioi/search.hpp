@@ -51,7 +51,7 @@ std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
 std::vector<Tree> root_candidates(const Tree&);
 struct NniMove {NodeId child=0;unsigned which=0;};
 void apply_nni(Tree&,NniMove);
-// Source snapshot plus one borrowed candidate; exact legacy order/layout.
+// One owned snapshot, edited and restored in place; exact legacy order/layout.
 // Unique gene labels imply distinct rooted NNI proposals; duplicate labels
 // retain legacy canonical deduplication. A move can be materialized later.
 class NniCandidates {
@@ -61,12 +61,12 @@ public:
     const Tree& tree() const {return candidate_;}
     NniMove move() const {return move_;}
 private:
-    Tree source_,candidate_;
+    Tree candidate_;
     std::vector<NodeId> order_;
     std::set<std::string> keys_;
     std::size_t index_=0;
     unsigned which_=0;
-    bool deduplicate_=false;
+    bool deduplicate_=false,applied_=false;
     NniMove move_;
 };
 // One reusable candidate and an immutable undirected edge layout. next() keeps

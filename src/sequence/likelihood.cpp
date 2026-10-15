@@ -155,9 +155,11 @@ std::vector<double> Substitution::transition(double length) const {
     if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
     std::vector<double> result(states*states,0);
     if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
+    std::vector<double> decay(states);
+    for(std::size_t k=0;k<states;++k) decay[k]=std::exp(eigenvalues[k]*length);
     for(std::size_t i=0;i<states;++i) for(std::size_t j=0;j<states;++j) {
         double value=0;
-        for(std::size_t k=0;k<states;++k) value+=eigenvectors[i*states+k]*std::exp(eigenvalues[k]*length)*eigenvectors[j*states+k];
+        for(std::size_t k=0;k<states;++k) value+=eigenvectors[i*states+k]*decay[k]*eigenvectors[j*states+k];
         value*=std::sqrt(frequencies[j]/frequencies[i]);
         if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
         result[i*states+j]=std::max(0.0,value);
@@ -165,12 +167,19 @@ std::vector<double> Substitution::transition(double length) const {
     return result;
 }
 Patterns compress_patterns(const Alignment& alignment) {
-    Patterns p;for(const auto& [label,masks]:alignment.masks) { (void)masks;p.taxa.push_back(label); }
+    Patterns p;std::vector<const std::vector<std::uint64_t>*> sequences;
+    p.taxa.reserve(alignment.masks.size());sequences.reserve(alignment.masks.size());
+    for(const auto& [label,masks]:alignment.masks) {p.taxa.push_back(label);sequences.push_back(&masks);}
     std::map<std::vector<std::uint64_t>,std::size_t> index;
+    std::vector<std::uint64_t> pattern(sequences.size());
     for(std::size_t site=0;site<alignment.sites;++site) {
-        std::vector<std::uint64_t> pattern;for(const auto& taxon:p.taxa) pattern.push_back(alignment.masks.at(taxon).at(site));
-        auto [it,added]=index.emplace(pattern,p.masks.size());
-        if(added) {p.masks.push_back(std::move(pattern));p.weights.push_back(0);}
+        for(std::size_t taxon=0;taxon<sequences.size();++taxon) pattern[taxon]=sequences[taxon]->at(site);
+        // Retain first-occurrence ordering without allocating a map node or a
+        // new column buffer for every repeated site.
+        auto it=index.lower_bound(pattern);
+        if(it==index.end()||it->first!=pattern) {
+            it=index.emplace_hint(it,pattern,p.masks.size());p.masks.push_back(pattern);p.weights.push_back(0);
+        }
         p.weights[it->second]+=1;
     }
     return p;
@@ -219,6 +228,9 @@ struct SequenceLikelihood::Impl {
     std::vector<std::string> leaf_labels;
     std::map<std::string,std::size_t> taxa;
     std::vector<int> buffer_layout;
+    std::vector<int> buffers,scale_indices;
+    std::vector<BeagleOperation> operations;
+    std::vector<double> transition_matrices;
     std::vector<std::vector<double>> native_partials,native_scales,native_matrices;
     struct Message {
         Key key{};std::uint64_t token=0;
@@ -388,17 +400,17 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
             const auto& matrices=impl_->native_matrices;
             const auto& partial=impl_->native_partials;
             const auto& scales=impl_->native_scales;
-            std::vector<double> outside;double log_scale=0;NodeId parent=tree.root;
+            std::array<double,4> outside{};double log_scale=0;NodeId parent=tree.root;
             if(impl_->incremental) {
-                const auto& message=impl_->outgoing[edge];outside.assign(message.values.begin()+static_cast<std::ptrdiff_t>(offset),message.values.begin()+static_cast<std::ptrdiff_t>(offset+4));log_scale=message.scales[k];
-            } else outside=s.frequencies;
+                const auto& message=impl_->outgoing[edge];std::copy_n(message.values.data()+offset,4,outside.data());log_scale=message.scales[k];
+            } else std::copy_n(s.frequencies.data(),4,outside.data());
             auto through_sibling=[&](NodeId child) {
                 const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
                 for(unsigned i=0;i<4;++i) {double value=0;for(unsigned j=0;j<4;++j) value+=matrices[sibling][cat*16+i*4+j]*partial[sibling][offset+j];outside[i]*=value;}
                 log_scale+=scales[sibling][k]+normalize(outside.data());
             };
             if(!impl_->incremental) for(auto child:path) {
-                through_sibling(child);std::vector<double> next(4,0);for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) next[j]+=outside[i]*matrices[child][cat*16+i*4+j];
+                through_sibling(child);std::array<double,4> next{};for(unsigned j=0;j<4;++j) for(unsigned i=0;i<4;++i) next[j]+=outside[i]*matrices[child][cat*16+i*4+j];
                 outside=std::move(next);log_scale+=normalize(outside.data());parent=child;
             }
             if(!impl_->incremental) through_sibling(edge);
@@ -491,19 +503,18 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;const auto order=postorder(tree);
     const int tips=static_cast<int>(patterns.taxa.size());
     if(impl_->matrix_lengths.size()!=tree.nodes.size()) impl_->matrix_lengths.assign(tree.nodes.size(),std::numeric_limits<double>::quiet_NaN());
-    std::vector<int> buffer(tree.nodes.size(),-1);std::map<std::string,int> tip_index;
-    for(int i=0;i<tips;++i) tip_index[patterns.taxa[static_cast<std::size_t>(i)]]=i;
-    std::vector<BeagleOperation> operations;std::vector<int> scale_indices;
+    auto& buffer=impl_->buffers;buffer.resize(tree.nodes.size());
+    auto& operations=impl_->operations;operations.clear();operations.reserve(tree.nodes.size());
+    auto& scale_indices=impl_->scale_indices;scale_indices.clear();scale_indices.reserve(tree.nodes.size());
     impl_->keys(tree,order);
     if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),0);
-    int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?tip_index.at(tree.nodes[id].label):tips+internal++;
+    int internal=0;for(NodeId id=0;id<tree.nodes.size();++id) buffer[id]=tree.nodes[id].leaf()?static_cast<int>(impl_->dependencies[id][1]):tips+internal++;
     if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
     impl_->buffer_layout=buffer;
 
     for(auto id:order) {
         const auto& node=tree.nodes[id];
-        if(node.leaf()) buffer[id]=tip_index.at(node.label);
-        else {
+        if(!node.leaf()) {
             if(node.children.size()!=2) unsupported("Baseline sequence backend requires binary gene tree");
             const int scale=buffer[id]-tips;scale_indices.push_back(scale);
             if(!impl_->incremental||impl_->beagle_keys[id]!=impl_->node_tokens[id])
@@ -511,7 +522,7 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
             impl_->beagle_keys[id]=impl_->node_tokens[id];
         }
         if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
-            std::vector<double> matrices;
+            auto& matrices=impl_->transition_matrices;matrices.clear();matrices.reserve(s.rates.size()*s.states*s.states);
             for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
             timing_count(TimingCounter::sequence_matrices);
             checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");

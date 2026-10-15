@@ -1,0 +1,65 @@
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  7%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[ 11%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/Plugin.cpp.o
+[ 14%] Linking CXX shared library lib/libhmsbeagle.dylib
+[ 14%] Built target aioi_beagle
+[ 18%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[ 22%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 22%] Built target aioi_beagle_cpu
+[ 25%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 33%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 37%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 44%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dated.cpp.o
+[ 48%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/dated.cpp:77:30: warning: implicit conversion from 'std::size_t' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
+   77 |             if(count>200000||samples+count+1>1000000) throw Error(ExitCode::resource,"Dated time grid exceeds one million samples; use appropriate time/rate units");
+      |                              ^~~~~~~~
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:419:26: warning: declaration shadows a local variable [-Wshadow]
+  419 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:399:24: note: previous declaration is here
+  399 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+[ 51%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/positive_recipients.cpp.o
+[ 55%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+1 warning generated.
+[ 59%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+1 warning generated.
+[ 62%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni_candidates.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:246:61: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  246 |         Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
+      |                                                             ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:258:139: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  258 |         auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta};};
+      |                                                                                                                                           ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:278:60: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  278 |                 Candidate c{std::move(t),s,action,model.eta};retain(c);ranked.push_back(std::move(c));
+      |                                                            ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:342:60: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  342 |             best={result.tree,result.score,"none",model.eta};
+      |                                                            ^
+[ 66%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+[ 70%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+[ 74%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+5 warnings generated.
+[ 77%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 81%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 85%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/dense_lu.cpp.o
+[ 88%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:153:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  153 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:202:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  202 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+2 warnings generated.
+[ 92%] Linking CXX static library libaioi_core.a
+[ 92%] Built target aioi_core
+[ 96%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[100%] Linking CXX executable aioi
+[100%] Built target aioi

@@ -33,7 +33,9 @@ string(REPLACE "m_handle = dlopen(libname.c_str(),RTLD_NOW|RTLD_LOCAL);"
     "Dl_info coreInfo{};\n    if (dladdr(reinterpret_cast<void*>(&beagleGetVersion), &coreInfo) && coreInfo.dli_fname) {\n        std::string corePath(coreInfo.dli_fname);\n        auto slash = corePath.find_last_of('/');\n        if (slash != std::string::npos) libname = corePath.substr(0, slash + 1) + libname;\n    }\n    m_handle = dlopen(libname.c_str(),RTLD_NOW|RTLD_LOCAL);"
     loader_header "${loader_header}")
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/plugin")
-file(WRITE "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/plugin/UnixSharedLibrary.h" "${loader_header}")
+# Preserve timestamps when the audited overlay bytes are unchanged, so CMake
+# reconfiguration does not recompile and relink BEAGLE and every executable.
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/plugin/UnixSharedLibrary.h" CONTENT "${loader_header}" @ONLY)
 # Upstream's optional resource benchmark includes linalg.cpp with MrBayes/PAUP
 # provenance notes. It is unnecessary for likelihoods and is excluded entirely,
 # including its API definition, rather than importing that source into aioi.
@@ -49,7 +51,7 @@ if(benchmark_begin LESS 0 OR benchmark_end LESS benchmark_begin)
 endif()
 string(SUBSTRING "${core_source}" 0 ${benchmark_begin} core_prefix)
 string(SUBSTRING "${core_source}" ${benchmark_end} -1 core_suffix)
-file(WRITE "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp" "${core_prefix}\n// Resource benchmarking API excluded in the aioi CPU subset.\n${core_suffix}")
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp" CONTENT "${core_prefix}\n// Resource benchmarking API excluded in the aioi CPU subset.\n${core_suffix}" @ONLY)
 add_library(aioi_beagle SHARED
     "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp"
     "${beagle_src}/plugin/Plugin.cpp"

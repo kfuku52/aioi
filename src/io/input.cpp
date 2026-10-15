@@ -168,8 +168,9 @@ Alignment parse_fasta(std::string_view text, std::string_view datatype) {
             if (!sequences.emplace(current, "").second) invalid("Duplicate FASTA ID: " + current);
         } else {
             if (current.empty()) invalid("FASTA sequence appears before its header");
+            auto& sequence = sequences.at(current);
             for (char c : line) if (!std::isspace(static_cast<unsigned char>(c)))
-                sequences.at(current) += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+                sequence += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
         }
     }
     if (sequences.empty()) invalid("Empty FASTA input");

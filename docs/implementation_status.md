@@ -1,5 +1,56 @@
 # Implementation status
 
+## Repository efficiency audit and native optimizations (2026-10-15)
+
+M4/M6 progress (RQ-10/12/17/18/20/21): remove whole-tree copying between NNI
+proposals with an owned inverse/rollback snapshot; hoist FASTA/taxon lookups,
+reuse pattern/pruning buffers, avoid per-pattern four-state heap arrays and
+repeated matrix exponentials. CMake retains generated BEAGLE timestamps when
+bytes are unchanged. Models, candidate order, stopping/budget policy and
+independent verification remain unchanged. The repository-wide source audit
+also records remaining SPR, root, recipient/dense solver, dated-grid storage,
+large-alignment, hashing and research/tooling costs with implementation limits.
+
+Fresh baseline Release CTest **28/28**, changed Release **29/29** (optional
+research benchmarks included); ASan/UBSan plus four reference oracles **28/28**
+(24 native, four optional Python). Sequence preparation checks 25,107 and
+recipient/NNI checks 481,188 include independent recomputation, layout/label/
+model invalidation, exact ordered moves, duplicate labels, iterator copying and
+rollback. The initial new-test failure rejected matching exact-zero log masses;
+that assertion was corrected and the final complete suite passes. Initial and
+final logs remain preserved. Fresh native-only build/install without Python,
+Rust or nwkit on PATH and installed CPU DNA DTLX evaluation with empty PATH pass
+on macOS arm64; this is not a clean OS-image or other-platform acceptance claim.
+Three unchanged reconfigurations preserve all 24 monitored native/generated
+artifacts with zero recompilations/relinks. Original 21 manifest/22 ZIP checks pass.
+
+Twelve fixed-work kernels × five paired repeats × two builds are **120/120**
+successful, with exact checksum/count agreement. Pattern compression improves
+5.13–14.52× and NNI generation 25.54–268.69× on these workloads; edge preparation
+is only 1.04–1.12×. These are measured kernels, not full-inference speedups.
+Existing unrelated CPU load and uncontrolled temperature are recorded.
+
+Standing five methods are refreshed with actual `build-efficiency/aioi` SHA
+`0c4526b7f53a321f070d4efa2c08f351decd3aa0c1ec727d8a1d07991628595e`:
+**560/560 success**, 112 per method, zero partial/failed/timeout/late/missing/
+unavailable/cache-error. All 560 timings are fresh, 15 Oct 14:51:16–14:56:59 JST,
+with no historical reuse. The same 112-input/20-family suite, 60s ceilings, 500000 native
+allowance, 100 rounds/K24/all roots/SPR5 and one worker remain. Consumption differs
+by method; no matched-consumed-time/evaluation claim. Independent audit passes
+560 key/inventory/RSS/commands,336 native schemas/budgets/traces,224 GeneRax
+contracts,1120 RF and five family means. All336 old/new native scientific
+records, tree files, search traces, metrics and counted evaluations match exactly;
+672 inventories across both sessions are verified. Runtime/RSS/paths are excluded explicitly.
+
+See [repository audit, all measurements and remaining work](repository_efficiency.md),
+[current five-method comparison](five_method_comparison.md), and
+`validation/efficiency-*` logs/protocols/verification/artifact freezes. Previous
+five-method timing provenance/readout and all raw runs are preserved. No new
+cohort, implicit model fallback, full M6/max-scale acceptance, new dated benefit
+or end-to-end speed guarantee is claimed. No publication/remote creation/push;
+existing README image candidates remain untouched. Earlier reports below are
+historical evidence for their recorded implementations.
+
 ## Dated/exposure investigation closed at checkpoint (2026-10-14)
 
 At the user's direction, ordinary constant-undated DL/DTL/DTLX and the standing

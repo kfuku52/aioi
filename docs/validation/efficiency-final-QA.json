@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "checks": {
+    "efficiency-baseline-ctest.log": 28,
+    "efficiency-ctest.log": 29,
+    "efficiency-check-ctest.log": 28,
+    "local_document_links": "passed",
+    "kernel_source_freeze": 90,
+    "efficiency-kernels.json": "verified",
+    "efficiency-five-method-verification.json": "verified",
+    "efficiency-scientific-equivalence.json": "verified",
+    "efficiency-incremental-build.json": "verified",
+    "efficiency-artifact-freeze.json": "verified",
+    "efficiency-native-environment.json": "verified",
+    "five_method_tables_and_fresh_timing": "passed"
+  }
+}

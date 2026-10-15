@@ -20,6 +20,10 @@ void stream(const aioi::Tree& tree) {
     const auto old=aioi::nni_neighbors(tree);aioi::NniCandidates next(tree);std::size_t i=0;
     while(next.next()) {expect(i<old.size(),"Extra NNI");identical(next.tree(),old[i++]);auto t=tree;aioi::apply_nni(t,next.move());identical(t,next.tree());}
     expect(i==old.size()&&!next.next(),"Missing NNI/exhausted iterator restarted");
+    identical(next.tree(),tree);
+    // Copy a live iterator between proposals: each copy owns its rollback.
+    aioi::NniCandidates original(tree);
+    if(original.next()) {auto copy=original;while(original.next()) {expect(copy.next(),"Copied NNI stream ended early");identical(copy.tree(),original.tree());}expect(!copy.next(),"Copied NNI stream has extra candidates");identical(copy.tree(),tree);}
     auto source=tree;aioi::NniCandidates owned(source);source=aioi::parse_newick("(x,y);",false);i=0;while(owned.next()) identical(owned.tree(),old[i++]);
 }
 }
@@ -32,6 +36,7 @@ int main() {try {
     }
     for(const auto& text:{"a;","(a,b);","((a:0,b:10),(c,d));"}) stream(aioi::parse_newick(text,false));
     auto duplicate=aioi::parse_newick("((a,b),(c,d));",false);for(auto& node:duplicate.nodes) if(node.leaf()) node.label="same";stream(duplicate);
+    auto aliases=aioi::parse_newick("(((a,b)internal,c),(d,(e,f)));",false);for(auto& node:aliases.nodes) if(node.label=="e"||node.label=="c") node.label="a";stream(aliases);
     stream(aioi::parse_newick(balanced("g",0,64)+";",false));
     {aioi::TimingSession clock(true);const auto big=aioi::parse_newick(balanced("g",0,1000)+";",false);aioi::NniCandidates next(big);
         expect(next.next(),"Missing large prefix");expect(clock.counters()[static_cast<std::size_t>(aioi::TimingCounter::nni_candidates)]==1,"Generated unvisited NNI candidates");}
