@@ -42,6 +42,19 @@ all are partial, eta0, no completed positive-eta root profiling. The current spl
 case peaks at2469462016 RSS bytes, an explicit capacity tradeoff. Full1000/10000
 ML continues with root7168+inside1024MiB, target8GiB cache accounting, separate
 from RSS. Full convergence is still unverified.
+Currentf4a1dc80 also replaces public postorder type erasure with direct recursion,
+retaining child order/bounds checks/vector growth. Eighteen traversal/capacity
+cases through10000 tips and invalid-index exceptions are exact vs209a. Native30/30,
+ASan/UBSan6/6,48 CLI cases and6150 fixed-SPR scores/all numeric counters pass.
+Paired wall ratio.987874 is small/noisy; no strong overall gain claimed.
+Its1M prefix retains all17 scientific fields/tree/trace/global profile counters,
+but is still partial; observed RSS2633498624 bytes is not a matched-RSS comparison.
+Both standing560success and stress2timeout/3partial are refreshed with actualf4a1;
+metrics/5712 standing and51 stress native fields/tree/trace match209a, independently
+verified. Original baseline/209a/currentf4a1 full ML jobs continue; the superseded
+slab-only job is archived as interrupted/nonconverged with CPU/RSS. Periodic
+owned-PID stack sampling covers the remaining current run; recorded SIGSTOP
+intervals exclude causal interpretation of its full wall phase profile.
 See [current evidence and explicit outstanding work](full10k_ml_20261015.md).
 
 ## Large-input independent verifier performance increment (2026-10-15)

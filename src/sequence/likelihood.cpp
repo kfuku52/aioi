@@ -96,8 +96,10 @@ double logadd(double a,double b) {
 }
 std::vector<NodeId> postorder(const Tree& tree) {
     std::vector<NodeId> order;
-    std::function<void(NodeId)> visit=[&](NodeId id) {for(auto c:tree.nodes.at(id).children) visit(c); order.push_back(id);};
-    visit(tree.root); return order;
+    // Keep child order and vector growth: capacity participates in backend
+    // memory accounting. A direct recursive call avoids type erasure per node.
+    auto visit=[&](auto&& self,NodeId id)->void {for(auto c:tree.nodes.at(id).children) self(self,c);order.push_back(id);};
+    visit(visit,tree.root);return order;
 }
 std::string canonical_newick(const Tree& tree,bool lengths) {
     std::function<std::string(NodeId)> visit=[&](NodeId id) {

@@ -1,13 +1,13 @@
 # 5手法の共通比較
 
-最新native binaryは`209a4c0a38597f6340e14bff55353e6db311666e4c1852d98d93dade07bb7bd7`。
+最新native binaryは`f4a1dc806336847bf2250df20ed49b482cbfb3249b217b394a39601e1c821aee`。
 112入力/20familyの560件は全てsuccess。aioi336件は新規実行、GeneRax224件は同日10:58の
-正確なexecution keyと全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
-前回7aa版との全560精度指標、native336×17fields=5712項目、全樹/探索traceが一致した。
-独立auditは全inventory/RSS/command、1120 RF、5 family means等を検査した。
-通常64MiB inside/raw・128MiB rootでの比較で、大容量設定の固定仕事測定とは分ける。
-1000種/10000配列の完全ML収束はまだ未確認。過去readoutは
-`validation/full10k-ml-root-cache-five-method-comparison.md`等に保全している。
+正確なexecution key/全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
+209a版との全560精度指標、native336×17fields=5712項目、全樹/探索traceが一致した。
+別大規模panelもnative3×17fields/樹/traceが旧版と一致し、双方の独立auditを通過した。
+通常64MiB inside/raw・128MiB rootでの比較であり、大容量設定の固定仕事測定とは別scope。
+1000種/10000配列の完全ML停止は依然確認中。前回readoutは
+`validation/full10k-ml-inside-cache-five-method-comparison.md`等に保全した。
 
 112入力 / 20独立family。各入力 60秒上限、CPU 1 worker。
 同じ種樹・配列・対応表・NJ初期木、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。
@@ -23,9 +23,9 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0.0810 | 0.0353 | 0.1596 | 11.4367 | — |
 | GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0.0461 | 0.0192 | 0.1683 | 11.4816 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.1998 | 6.3597 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2356 | 6.3436 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7310 | 7.7976 | 0.1788 |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.1986 | 6.3742 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2341 | 6.3675 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7221 | 8.1737 | 0.1788 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -42,7 +42,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 - aioi_DTL − GeneRax_DTL: 0.0027, [-0.0085, 0.0157] (20 families)
 - aioi_DTLX − aioi_DTL: -0.0100, [-0.0177, -0.0034] (20 families)
 
-入力suite: Frozen112-input/20-family regression after explicit inside/raw and root cache controls and larger-budget weak-metadata cleanup; actual209a4c0a executable, default64/128MiB unchanged. Explicit1024/7168MiB full1000/10000 ML convergence reported separately. Same scientific search/timing epoch as prior7aa/196 readouts.
+入力suite: Frozen112-input/20-family regression with actualf4a1dc80 executable, direct public postorder recursion preserving child order/vector capacity. Prior metadata/lifetime/slab and explicit cache controls retained; default64MiB inside and128MiB root. Scientific search/timing epoch unchanged; full1000/10000 ML and explicit8GiB cache scope reported separately.
 測定は各入力1反復。共通組は入力×反復の数であり、独立family数とは異なる。
 転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
 ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
@@ -53,7 +53,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-inside-cache-20261015/sessions/20261015T132950-9e636ed6`
+保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-postorder-20261015/sessions/20261015T135600-c0725a35`
 
 ## 別枠：1000種・10000配列の上限付きstress比較
 
@@ -63,7 +63,7 @@ JSONには全status/母数、全手法success組のRF、根精度、条件別、
 完全ML実行の検出確率.75..96/初期.02/.01/.3/大容量設定とは別scope。通常64/128MiBを使う。
 
 全5件が記録され、GeneRax DL/DTLはtimeout、aioi DL/DTL/DTLXはpartial。共通0/1、全success0/1。
-accuracyの共通順位は計算できない。native3件は最新209a版で新規実行。GeneRax2件は同日12:14/12:15
+accuracyの共通順位は計算できない。native3件は最新f4a1版で新規実行。GeneRax2件は同日12:14/12:15
 測定の完全に同じexecution key/全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
 失敗/上限/timeoutをsuccessやRF=0へ置き換えない。これは同じwall上限であり、実消費時間/評価回数は同一でない。
 
@@ -71,14 +71,14 @@ accuracyの共通順位は計算できない。native3件は最新209a版で新�
 |---|---|---:|---:|---:|---|
 | GeneRax_DL | timeout | 60.033 | 58.35 | 2638.52 | 12:14/12:15旧測定 |
 | GeneRax_DTL | timeout | 60.173 | 59.06 | 5149.64 | 12:14/12:15旧測定 |
-| aioi_DL | partial | 23.764 | 23.31 | 839.94 | 新規 |
-| aioi_DTL | partial | 24.714 | 23.72 | 875.62 | 新規 |
-| aioi_DTLX | partial | 36.287 | 36.00 | 1140.66 | 新規 |
+| aioi_DL | partial | 22.368 | 22.34 | 848.33 | 新規 |
+| aioi_DTL | partial | 23.230 | 23.06 | 852.72 | 新規 |
+| aioi_DTLX | partial | 36.158 | 35.90 | 1152.14 | 新規 |
 
 独立auditは5 inventory/RSS/commands、3 native schema/budget/trace、6 RFを検査した。
 sourceは`full10k-scale-compatible-20261015-source/`、suiteは
-`benchmarks/generax/fair_full10k_scale_cache_current_20261015_suite.json`、rawは
-`benchmarks/results/fair-full10k-scale-cache-current-20261015/`に保存する。
+`benchmarks/generax/fair_full10k_scale_postorder_20261015_suite.json`、rawは
+`benchmarks/results/fair-full10k-scale-postorder-20261015/`に保存する。
 
 元の引用付きNewickではGeneRax2failed/native3partialだった。safe ASCII labelだけをunquoteした別入力で、
 全node/parent/label/lengthの同一性を独立に確認し、compatibility amendmentを保存した。旧入力を改変しない。
