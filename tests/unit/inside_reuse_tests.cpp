@@ -72,8 +72,8 @@ int main() {try {
         const auto t=aioi::parse_newick(balanced(0,80)+";",false);
         std::map<std::string,std::string> map;for(unsigned i=0;i<80;++i) map["g"+std::to_string(i)]="g"+std::to_string(i%species_count);
         const auto q=quality(s,.8);aioi::UndatedDtl oracle(s,q,map,{.1,.04,.3},"uniform",true,false,false);
-        for(const auto limits:std::vector<aioi::InsideCacheLimits>{{0,0},{8192,3},{16*1024*1024,65536}}) {
-            aioi::UndatedDtl cached(s,q,map,{.1,.04,.3});
+        for(const auto limits:std::vector<aioi::InsideCacheLimits>{{0,0},{8192,3},{256*1024*1024,65536}}) {
+            aioi::UndatedDtl cached(s,q,map,{.1,.04,.3}),ordinary(s,q,map,{.1,.04,.3});
             {
                 aioi::InsideCacheBudget budget(limits);
                 auto generation=cached.with_parameters({.1,.04,.3});
@@ -84,6 +84,10 @@ int main() {try {
                         const auto score=cached.evaluate(candidates.tree(),eta).log_likelihood;
                         const auto fresh=oracle.evaluate(candidates.tree(),eta).log_likelihood;
                         expect(score==fresh||std::abs(score-fresh)<1e-9,"Inside budget differs from uncached dense score");
+                        if(limits.bytes>64*1024*1024) {
+                            aioi::InsideCacheBudget historical({});
+                            expect(score==ordinary.evaluate(candidates.tree(),eta).log_likelihood,"Eta-invariant cherry reuse changed exact score");
+                        }
                         const auto stats=cached.cache_statistics();
                         expect(stats.bytes<=limits.bytes&&stats.entries<=limits.entries,"Configured inside budget exceeded");
                     }
@@ -91,6 +95,14 @@ int main() {try {
                 }
                 const auto stats=cached.cache_statistics();
                 if(limits.entries==3) expect(species_count==64?stats.lru_evictions>0:stats.clears>0,"Tight budget eviction untested");
+                if(limits.bytes>64*1024*1024) {
+                    expect(stats.joins<ordinary.cache_statistics().joins,"Constant cherry raw-join reuse untested");
+                    aioi::JointScore baseline;std::size_t a=0,b=0;
+                    const auto fast=aioi::profile_root_eta(t,cached,baseline,0,0,a,1000);
+                    aioi::RootEtaProfile old;
+                    {aioi::InsideCacheBudget historical({});old=aioi::profile_root_eta(t,ordinary,baseline,0,0,b,1000);}
+                    expect(fast.eta==old.eta&&fast.score.objective==old.score.objective&&a==b,"Constant cherries changed eta optimization");
+                }
                 const auto score=generation->evaluate(t,.3).log_likelihood;
                 expect(std::abs(score-oracle.evaluate(t,.3).log_likelihood)<1e-9,"New rate generation changed budgeted score");
                 expect(generation->cache_statistics().bytes<=limits.bytes,"New rate generation escaped budget");

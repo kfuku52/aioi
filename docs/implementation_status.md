@@ -57,6 +57,19 @@ owned-PID stack sampling covers the remaining current run; recorded SIGSTOP
 intervals exclude causal interpretation of its full wall phase profile.
 See [current evidence and explicit outstanding work](full10k_ml_20261015.md).
 
+The f869f2e2 increment shares eta-independent cherry F tokens only with inside
+budgets>64MiB. Actual public root-eta profiling,2 initial roots/3 paired repeats
+plus1 warmup/engine, preserves selected eta/score/objective/evaluation count
+exactly in all8 paired root profiles. Matched7168MiB root/1024MiB inside wall
+ratio median.771831; peak RSS median2286141440→1988902912 bytes. This is a fixed
+initial-state phase result, not full ML speed/convergence. The16-root diagnostic
+remains4 complete/12 unfinished at180s; its concurrent timing is not causal.
+Final source: Release30/30, ASan/UBSan5/5 (no LSan),48×17 exact CLI fields and
+small dense/ordinary-cache actual-eta tests. Actual f869 standing560success and
+scale2timeout/3partial, independently audited; all5712+51 native fields/trees/
+traces and all metrics match f4a1. Full convergence remains unverified. Details,
+parser-failure preservation and raw paths: docs/full10k_ml_20261015.md.
+
 ## Large-input independent verifier performance increment (2026-10-15)
 
 Fresh1000-species/1000-gene fixed32 DTLX profiling attributes11.226/12.042s

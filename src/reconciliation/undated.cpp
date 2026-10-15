@@ -777,6 +777,7 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     const auto root_limits=RootCacheBudget::current_for(this);
     const auto bits=std::bit_cast<std::uint64_t>(eta);
     const auto eta_text_bytes=std::to_string(bits).size()+1;
+    const bool cache_constant_cherries=eta>0&&inside_limits.bytes>64*1024*1024;
     auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
         const auto key=std::make_pair(u->token,v->token);
         if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
@@ -796,10 +797,16 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     auto value=[&](auto&& self,NodeId id)->void {
         if(f[id]) return;
         const auto& node=tree.nodes[id];const auto shape=impl_->plan[id];
-        const auto key=std::make_pair(node.leaf()?std::uint64_t{0}:bits,shape->token);
+        // A cherry has no eligible internal child, hence no X1 term. Keeping
+        // its F token across eta trials also reuses raw joins of constant
+        // cherries/tips. Preserve historical default-cache accounting.
+        const bool constant_cherry=cache_constant_cherries&&node.children.size()==2&&
+            tree.nodes[node.children[0]].leaf()&&tree.nodes[node.children[1]].leaf();
+        const auto eta_bits=node.leaf()||constant_cherry?std::uint64_t{0}:bits;
+        const auto key=std::make_pair(eta_bits,shape->token);
         NodeId excluded=tree.root;
         if(id!=tree.root) {excluded=*node.parent;if(excluded==tree.root) {const auto& c=tree.nodes[tree.root].children;excluded=c[c[0]==id?1:0];}}
-        const auto direction_key=Impl::DirectionKey{node.leaf()?std::uint64_t{0}:bits,id,excluded};
+        const auto direction_key=Impl::DirectionKey{eta_bits,id,excluded};
         const bool directional=impl_->root_reuse&&id!=tree.root;
         const auto direction=directional?impl_->directions.find(direction_key):impl_->directions.end();
         const bool direction_missing=direction==impl_->directions.end();
@@ -839,7 +846,7 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         }
         // Charge the legacy canonical key's byte length to keep numerical
         // eviction cadence and cached operand provenance exactly comparable.
-        const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:eta_text_bytes)+(impl_->use_lru?128:0);
+        const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
         impl_->reserve_cache(bytes,inside_limits);
         if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes);}
         if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
@@ -857,6 +864,7 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
     const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
     ReconciliationScore score;std::vector<Impl::CachedInside> f(tree.nodes.size());std::vector<std::string> keys(tree.nodes.size());
     const auto eta_key=std::to_string(std::bit_cast<std::uint64_t>(eta))+":";
+    const bool cache_constant_cherries=eta>0&&inside_limits.bytes>64*1024*1024;
     auto b=[&](const Impl::CachedInside& u,const Impl::CachedInside& v) {
         // Ordered operands preserve the original floating-point evaluation
         // order. Sharing symmetric but reversed calls could perturb optimizers.
@@ -878,7 +886,9 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
         else {auto a=keys[node.children[0]],other=keys[node.children[1]];if(a>other) std::swap(a,other);keys[id]="("+a+","+other+")";}
         // Leaves do not depend on eta; their cached tokens can also serve raw
         // joins across successive eta profiles within this rate generation.
-        const auto cache_key=(node.leaf()?std::string{}:eta_key)+keys[id];
+        const bool constant_cherry=cache_constant_cherries&&node.children.size()==2&&
+            tree.nodes[node.children[0]].leaf()&&tree.nodes[node.children[1]].leaf();
+        const auto cache_key=(node.leaf()?std::string{}:constant_cherry?"0:":eta_key)+keys[id];
         auto store=[&]() {if(impl_->optimized) {const auto bytes=Impl::inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes,inside_limits);if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
         if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);continue;}}
         if(node.leaf()) {f[id]={leaf(node.label),impl_->next_token++};store();continue;}

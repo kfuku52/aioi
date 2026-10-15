@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Actual f869f2e2 executable: eta-independent cherry memoization only with inside cache greater than64MiB. Ordinary default64MiB inside/128MiB root behavior preserved. Frozen1000-species/10000-gene compatible safe-label JC100 stress cohort, one family/seed2026101505, actualf4a1dc80 native executable. Common generated balanced start/lengths and60s ceiling, complete observation/default rates/native60000 total cap, ordinary64/128MiB caches. Prior quoted-source failures and compatible209a/196 panels retained. Separate from full ML8GiB cache diagnostics.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/full10k-scale-compatible-20261015-source",
+      "select": "all",
+      "namespace": "scale10k",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 60000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-scale-compatible-20261015-default-off",
+  "admission": "Exactly the frozen deterministic1000species/10000genes JC100 input, no accuracy-based filtering",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately.",
+  "initial_tree_description": "\u751f\u6210balanced\u521d\u671f\u6728\uff08\u51685\u624b\u6cd5\u5171\u901a\uff09"
+}
