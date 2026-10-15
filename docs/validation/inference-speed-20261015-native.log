@@ -1,0 +1,65 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native
+      Start  1: json_transport_correctness
+ 1/30 Test  #1: json_transport_correctness .........   Passed    0.19 sec
+      Start  2: history_restoration_contract
+ 2/30 Test  #2: history_restoration_contract .......   Passed    0.33 sec
+      Start  3: history_transaction_faults
+ 3/30 Test  #3: history_transaction_faults .........   Passed    0.09 sec
+      Start  4: history_correctness
+ 4/30 Test  #4: history_correctness ................   Passed    0.96 sec
+      Start  5: dl_derivation_correctness
+ 5/30 Test  #5: dl_derivation_correctness ..........   Passed    1.06 sec
+      Start  6: dl_traceback_contract
+ 6/30 Test  #6: dl_traceback_contract ..............   Passed    0.07 sec
+      Start  7: lu_batch_correctness
+ 7/30 Test  #7: lu_batch_correctness ...............   Passed    0.33 sec
+      Start  8: positive_recipients_correctness
+ 8/30 Test  #8: positive_recipients_correctness ....   Passed    1.84 sec
+      Start  9: solver_layout_correctness
+ 9/30 Test  #9: solver_layout_correctness ..........   Passed    0.20 sec
+      Start 10: root_stream_correctness
+10/30 Test #10: root_stream_correctness ............   Passed    0.28 sec
+      Start 11: inside_reuse_correctness
+11/30 Test #11: inside_reuse_correctness ...........   Passed    0.82 sec
+      Start 12: directional_root_correctness
+12/30 Test #12: directional_root_correctness .......   Passed    4.39 sec
+      Start 13: recipient_nni_correctness
+13/30 Test #13: recipient_nni_correctness ..........   Passed    6.53 sec
+      Start 14: tree_transfer_correctness
+14/30 Test #14: tree_transfer_correctness ..........   Passed   10.53 sec
+      Start 15: spr_stream_correctness
+15/30 Test #15: spr_stream_correctness .............   Passed    0.34 sec
+      Start 16: reconciliation_gradient
+16/30 Test #16: reconciliation_gradient ............   Passed    0.82 sec
+      Start 17: rate_reuse_correctness
+17/30 Test #17: rate_reuse_correctness .............   Passed    0.90 sec
+      Start 18: timing_correctness
+18/30 Test #18: timing_correctness .................   Passed    0.20 sec
+      Start 19: timing_contract
+19/30 Test #19: timing_contract ....................   Passed    0.07 sec
+      Start 20: reconciliation_reuse_correctness
+20/30 Test #20: reconciliation_reuse_correctness ...   Passed    0.98 sec
+      Start 21: msc_eta_contract
+21/30 Test #21: msc_eta_contract ...................   Passed    0.04 sec
+      Start 22: local_msc_correctness
+22/30 Test #22: local_msc_correctness ..............   Passed    0.27 sec
+      Start 23: local_msc_contract
+23/30 Test #23: local_msc_contract .................   Passed    0.06 sec
+      Start 24: model_correctness
+24/30 Test #24: model_correctness ..................   Passed    2.47 sec
+      Start 25: input_contract
+25/30 Test #25: input_contract .....................   Passed    0.21 sec
+      Start 26: validate_dna
+26/30 Test #26: validate_dna .......................   Passed    0.00 sec
+      Start 27: validate_aa
+27/30 Test #27: validate_aa ........................   Passed    0.00 sec
+      Start 28: validate_codon
+28/30 Test #28: validate_codon .....................   Passed    0.00 sec
+      Start 29: cli_contract
+29/30 Test #29: cli_contract .......................   Passed    0.04 sec
+      Start 30: analysis_contract
+30/30 Test #30: analysis_contract ..................   Passed    0.18 sec
+
+100% tests passed out of 30
+
+Total Test time (real) =  34.21 sec

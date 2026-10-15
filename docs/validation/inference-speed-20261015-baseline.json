@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "9ffd98caffb52e9c544bbfd14cb1b07531588881",
+  "binary_sha256": "e35bd568c6dc04fb542fc3e63124d9c4935170d325d29e77ec4ef962a5b75e05",
+  "profile_datasets": [
+    "fresh:dl-03-n500",
+    "fresh:pure-01-eta0-n500",
+    "fresh:dtlx-07-eta0-n500",
+    "fresh:msc-01-etaNone-n500"
+  ],
+  "selection": "largest gene count then metadata id within each suite, 500 sites; no accuracy selection",
+  "models": [
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "paired_followup": "frozen 112-input/20-family cohort, serial alternating old/new measurements; fixed-wall/trial budgets; all statuses preserved"
+}

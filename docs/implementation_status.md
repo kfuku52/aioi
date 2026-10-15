@@ -1,5 +1,48 @@
 # Implementation status
 
+## Whole-inference edge-profile performance increment (2026-10-15)
+
+Current12 profiled inference cases attribute45–79% of time to branch fitting,
+20–37% to edge preparation (nested). The sequence path now reads immutable
+root-side messages directly during assembly, caches exact libm category logs,
+and reuses owned edge-profile vector capacities across edges/sweeps. The old
+returning API retains independent snapshots; a new prepare_edge_likelihood
+method fills owned storage. Full-path overwrite clears mixture caches. Arithmetic,
+candidate/tie order, Newton/Brent, BEAGLE acceptance, logical trials, model,
+convergence and final verification are unchanged. A global postorder reserve
+prototype was removed to preserve even the prior cache-capacity diagnostics.
+
+Final native **30/30**, model **86,493 checks** including10k move/rollback/profile
+comparisons, affected ASan/UBSan **6/6**, exact Fraction **1500/1500** and **48**
+CLI/Decimal80/fixed-state cases pass. Final independent native infer succeeds with
+empty environment/PATH=/nonexistent as feasible budget-exhausted exit6 under80
+search trials; full convergence is not claimed. Original21 and62 frozen-source
+hashes match. LeakSanitizer and a complete final sanitizer suite are not claimed.
+
+Complete paired inference:20 families, metadata-first500-site input each, all
+three native models,5 serial alternating pairs plus one warmup per engine/case.
+**600 measured success/120 warmup success**, no partial/failure/timeout/missing.
+All **300 pairs** agree exactly in17 scientific fields/tree/trace bytes, including
+scores/search/solver/capacity diagnostics. Family geometric wall ratio **.927329**
+(7.27% shorter), exploratory95% family interval **.922228–.932336** (6.77–7.78%
+shorter); paired CPU median ratio.928286. Peak RSS median ratio1.003 has no
+consistent improvement. Existing host jobs are preserved; own build/test/profile
+does not overlap primary timings. The independent auditor checks all720 schema/
+commands/budgets/hash/RSS,112 original input inventories and family bootstrap.
+
+Fresh five-method regression **560/560 success,0 reused**; all statuses/112-input/
+20-family denominators retained. Independent audit passes. All560 tree bytes/
+accuracy metrics and all336 native scientific/fixed-state/trace outputs exactly
+match prior history-speed runs. Shared60s ceilings and500000 native trials are
+not equal-consumed-time/evaluation-count across tools. Performance evidence is
+the paired study, not historical timing differences. JC500-site normal-cohort
+speed does not establish1000species/10000genes or GTR/other-OS performance.
+
+See [implementation, measured effect, audit and reproduction](inference_speed_20261015.md)
+and [five-method readout](five_method_comparison.md). Native source c65b187, binary
+6358fb8615cebeba2b679d8184b28724c380506b588922623e2f002755ac15ac.
+Existing work and nwkit remain preserved; no push/publication.
+
 ## Native history performance increment (2026-10-15)
 
 Traceback caches fixed libm event logs, species child order and E-recipient means;

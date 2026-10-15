@@ -1,0 +1,18 @@
+{
+  "status": "complete",
+  "measured_processes": 600,
+  "warmups": 120,
+  "statuses": {
+    "success": 600
+  },
+  "exact_scientific_tree_trace_pairs": 300,
+  "eligible_timing_pairs": 300,
+  "families": 20,
+  "median_paired_wall_ratio": 0.925715869659213,
+  "median_paired_cpu_ratio": 0.9282857142857142,
+  "family_geometric_wall_ratio": 0.9273288359825208,
+  "exploratory_family_bootstrap_95_interval": [
+    0.9222283985246211,
+    0.9323361493318227
+  ]
+}
