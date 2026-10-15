@@ -1,0 +1,6 @@
+[ 14%] Built target aioi_beagle
+[ 21%] Built target aioi_beagle_cpu
+[ 92%] Built target aioi_core
+[ 96%] Building CXX object CMakeFiles/aioi_spr_stream_tests.dir/tests/unit/spr_stream_tests.cpp.o
+[100%] Linking CXX executable aioi_spr_stream_tests
+[100%] Built target aioi_spr_stream_tests

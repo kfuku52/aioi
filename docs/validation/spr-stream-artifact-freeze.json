@@ -1,0 +1,40 @@
+{
+  "status": "verified",
+  "baseline_commit": "cb08151256acaedfd71cebf110359de5a397a1a0",
+  "baseline_aioi_sha256": "0c4526b7f53a321f070d4efa2c08f351decd3aa0c1ec727d8a1d07991628595e",
+  "aioi_sha256": "dad9131154511e9a7dcf4de0c2c5f05a49775db0278b66800dc748c18952c3b2",
+  "sources_match_kernel_freeze": 71,
+  "binaries_match_kernel_freeze": true,
+  "reference_function_sha256": "268a30b6799db50af62e6746f7ba023d9e7aa5d3f382fcc642fc525d14e78121",
+  "fair_session": "/opt/benchmark/user/repos/aioi/benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2",
+  "measurement_start": "2026-10-15T15:20:57+0900",
+  "measurement_end": "2026-10-15T15:25:39+0900",
+  "timing_provenance": {
+    "measured": 560
+  },
+  "kernel_start_load_average": [
+    103.072265625,
+    96.00634765625,
+    130.681640625
+  ],
+  "post_measurement_load_average": [
+    30.3447265625,
+    53.8525390625,
+    97.1416015625
+  ],
+  "artifacts_sha256": {
+    "benchmarks/results/spr-stream-v1/protocol.json": "d19a919e0ce62e84d4ade46b4ddbcd224f80fee8d32f52ed783c807fa73a0be1",
+    "benchmarks/results/spr-stream-v1/results.json": "171cfa59dd5c2630410ea87d55ddc6d4d3d2bcfa6e0943f85799aae017677e15",
+    "benchmarks/results/spr-stream-v1/summary.json": "55ad1b8eff9ca583dcbcdd1ac7ce0dee80ab0545ae8999cda625c21ec2db8062",
+    "benchmarks/results/spr-stream-v1/source-snapshot.tar.gz": "a7ad64789172d2a6750a692221e397f48036329e4bbf4fd14d090e3e8fed7ba2",
+    "benchmarks/results/spr-stream-v1/baseline-source.tar": "2b0d544721ac930d5142b5cfd24c868b01b204fdcde8997779dd39ad17bcea0f",
+    "benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2/protocol.json": "d4458aa4342e5fe5821232ce586e939e340eed0390f2d3ad30c2c19494d46e32",
+    "benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2/results.json": "c9404db984fb6717303954a3eb74a7effc908fca30e60fa57c925ed20b4fba90",
+    "benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2/summary.json": "6e41059ab4204d64100580f51fe80c7b31597b412e23de012d80887aa5b48dc0",
+    "benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2/results.csv": "3d678fe243921cb810123d64db571c7659d7aa5f68e17453bb12bf038ae43fc8",
+    "benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2/comparison.md": "a27067b04c5fc24b9ce5d4fd1640072aadc2a218934497cd06d18b1c495fe63e",
+    "benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2/fair_compare.py": "756c6ea994c36b1050a950d9285c263d14e1fefb63f21ec9e51cf7d0169b670d",
+    "benchmarks/generax/efficiency_verify.py": "c51a19daa5098b7eda867ce0921eaee63d7e912e008a0867f98727d3cb98ce74",
+    "benchmarks/generax/fair_compare_verify.py": "d1c9c8ab870e7f98918904796a6f1217fccb90f3f5a8b7a41d9c32638d4e38bd"
+  }
+}

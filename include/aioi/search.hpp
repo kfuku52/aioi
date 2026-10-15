@@ -3,6 +3,7 @@
 #include "aioi/reconciliation.hpp"
 #include <functional>
 #include <set>
+#include <cstdint>
 
 namespace aioi {
 class LocalMscGuide;
@@ -16,6 +17,7 @@ struct SearchOptions {
     std::string topology_moves="nni",root_search="fixed";
     std::size_t spr_radius=0,candidate_refinements=8,branch_iterations=30;
     bool stream_nni=true;
+    bool stream_spr=true;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
@@ -68,6 +70,28 @@ private:
     unsigned which_=0;
     bool deduplicate_=false,applied_=false;
     NniMove move_;
+};
+struct SprMove {NodeId pruned=0,target=0;};
+void apply_spr(Tree&,SprMove);
+// One owned tree and compact moves, in exactly the legacy SPR order. tree() is
+// borrowed after a successful next(), until the following call. No unvisited
+// suffix is generated. fingerprint_mask can force collisions in native tests;
+// exact clade differences resolve every hit, regardless of fingerprint width.
+class SprCandidates {
+public:
+    explicit SprCandidates(const Tree&,std::size_t radius=0,
+        std::uint64_t fingerprint_mask=~std::uint64_t{0});
+    ~SprCandidates();
+    SprCandidates(const SprCandidates&);
+    SprCandidates& operator=(const SprCandidates&);
+    SprCandidates(SprCandidates&&) noexcept;
+    SprCandidates& operator=(SprCandidates&&) noexcept;
+    bool next();
+    const Tree& tree() const;
+    SprMove move() const;
+private:
+    struct Impl;
+    std::unique_ptr<Impl> impl_;
 };
 // One reusable candidate and an immutable undirected edge layout. next() keeps
 // the legacy edge/child order, branch arithmetic and NodeIds. tree() is borrowed

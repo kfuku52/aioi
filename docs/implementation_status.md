@@ -1,5 +1,65 @@
 # Implementation status
 
+## Streaming SPR generation and compact ranked candidates (2026-10-15)
+
+M4/M6 progress, RQ-10/12/17/18/20/21: `SprCandidates` generates the exact legacy
+prune/target order lazily, restores at most six nodes in one owned tree, uses
+bounded BFS/generation stamps for finite radii and stores compact SPR moves
+in search. Exact signed differences of interval clades resolve all fingerprint
+hits; hash equality alone never removes a topology. Duplicate-label native API
+trees retain canonical-string deduplication. The unchanged materialized
+`spr_neighbors()`/native search control remain reference paths. Likelihoods,
+branch arithmetic, ties, root/fit/refinement/rescue policies and scientific
+budget accounting are unchanged; opt-in generation counters count the actual
+prefix rather than an eagerly generated unvisited suffix.
+
+Fresh Release CTest **30/30** and ASan/UBSan + optional references **29/29**
+(25 native + four Python mathematical oracles) pass. The expanded SPR unit was
+also rebuilt/retested under both builds: **2,082,249 checks**, 35,237 ordered
+proposals, all 105 rooted five-tip trees, 1000 randomized six-tip/layout/length
+sequences, forced hash collisions, duplicate labels, ownership/copy/move and
+1000-tip prefix. Forty-eight paired searches include JC/GTR+G4, none/DL/DTL/
+DTLX, fixed/all roots, radii 0/2/5, six caps, branch/refinement controls, actual
+flat-fit callbacks and separate MSC guides. They exercise 14 fit calls, 290 root
+candidates, 71 rescue candidates and 4 MSC selection rounds with exact trees,
+scores/traces/counters and MSC diagnostics. Fresh native build/install without
+Python/Rust/nwkit on PATH and installed fixed-DTLX SPR infer with empty PATH pass;
+its sidecar records 58 generated SPR candidates. This is macOS arm64 PATH
+isolation, not a clean OS image or cross-platform acceptance.
+
+The prespecified 12-workload × 5 paired-repeat × 2-method generator study gives
+**120/120 success**, zero failed/timeout/missing rows, matching complete ordered
+node/optional-length checksums and counts. Full neighborhoods improve 6.49–15.76×
+(including common checksum overhead); 64-tip balanced/unrestricted process peak
+RSS is 179.17→3.33 MiB; 128-tip balanced/radius5 is 145.22→2.59 MiB. Prefix ratios
+compare one demanded proposal with the old eager whole-neighborhood generation,
+not equal generated work. Uncontrolled host load/temperature and all workload
+rows are retained; these are not full-inference or maximum-scale claims.
+
+Standing comparison with actual `build-spr-stream/aioi`, SHA-256
+`dad9131154511e9a7dcf4de0c2c5f05a49775db0278b66800dc748c18952c3b2`, is refreshed:
+**560/560 success**, 112 per method, zero partial/failed/timeout/late/missing/
+unavailable/cache-error. All 560 timings are fresh, 15 Oct 15:20:57–15:25:39 JST,
+with no timing reuse. GeneRax DL/DTL and aioi DL/DTL/DTLX retain all 112 inputs/
+20 families, 60s wall ceilings, 500000 native allowance, 100 rounds/K24/all roots/
+SPR5/one worker. Shared ceilings do not mean equal consumed work/time. Independent
+checks pass 560 keys/inventories/RSS/commands, 224 GeneRax contracts, 336 native
+schemas/budgets/traces, 1120 RF and five family means. **All 336 native old/new
+scientific records, final tree files, search traces, metrics and counts match
+exactly** after 672 inventory checks. Runtime/RSS/paths/git/profile seconds are
+excluded explicitly. Previous 15 Oct 14:51–14:56 timings/readout remain preserved.
+
+See [SPR implementation/proof, all measurements and limits](spr_streaming.md),
+[standing five methods](five_method_comparison.md), and
+`validation/spr-stream-*` build/unit/CTest/protocol/equivalence/freeze records.
+The initial missing-brace compile failure is archived separately from final
+success. Original 21 manifest and 22 ZIP checks pass unchanged. Unrestricted
+neighborhood size, duplicate-label canonical storage, root/solver/sequence memory
+and full 1000/10000 acceptance remain limited/unverified as documented. No new
+biological/model scope, default likelihood change, publication, remote creation
+or push. Existing README image candidates remain untouched. Prior sections
+below are historical evidence for their recorded implementations.
+
 ## Repository efficiency audit and native optimizations (2026-10-15)
 
 M4/M6 progress (RQ-10/12/17/18/20/21): remove whole-tree copying between NNI

@@ -29,11 +29,11 @@ objects. Its size follows the largest evaluated layout/category count. No
 floating-point reassociation, compiler fast-math option, relaxed residual,
 rounded cache key, candidate pruning or concurrency was introduced.
 
-## Findings that require separate implementation work
+## Findings at the audit baseline
 
 | Area | Source evidence and implication | Required next work |
 |---|---|---|
-| SPR | `spr_neighbors()` in `src/search/nni.cpp` creates all candidate trees and canonical keys; search retains candidate trees in its ranked list. Storage grows with candidate count × tree size, and generation happens before the evaluation cap is consumed. | A streaming SPR iterator with compact moves, exact legacy deduplication/order, rollback and partial-budget tests. This audit does not claim this cost was removed. |
+| SPR | At this audit's baseline, `spr_neighbors()` in `src/search/nni.cpp` creates all candidate trees and canonical keys; search retains candidate trees in its ranked list. Storage grows with candidate count × tree size, and generation happens before the evaluation cap is consumed. | Implemented subsequently in [streaming SPR](spr_streaming.md), with compact moves, exact collision-resolved clade deduplication/order, rollback and partial-budget tests. The original kernel study below remains historical evidence. |
 | Root scans | `RootCandidates::next()` reorients all nodes for each eligible edge. Directional reconciliation caches already reduce scoring work, but full enumeration still visits all roots. | Incremental orientation or a separately specified root-selection policy. Silently skipping roots would alter the search contract. |
 | Undated reconciliation | `UndatedDtl::Context` materializes incomparable-recipient lists in O(S²) space; dense systems and LU fallback retain quadratic storage/cubic factorization. Existing positive recipient aggregation and shared rate contexts already reduce repeated work. | A separately validated compact recipient context and solver design, preserving finite-process certificates, cache provenance and independent dense verification. |
 | Dated reconciliation | `dated.cpp` stores values/derivatives over every species × time sample for each inside object; RK stages allocate vectors repeatedly and X1 terms copy large objects. | Stage-buffer reuse and active-epoch storage need independent ODE, positivity and grid checks first. The recorded high-rate/grid limitations and experimental closeout remain in force. No new dated accuracy claim is made here. |
@@ -42,8 +42,9 @@ rounded cache key, candidate pruning or concurrency was introduced.
 | Local MSC/research | Quartet preparation repeatedly profiles small trees; coalescent/locus research enumerates constrained state/history spaces with explicit scope limits. | Separate workload-specific studies. Do not remove mathematical truncation/scope disclosures or substitute these research models for production inference. |
 | Benchmark tooling | Several historical scripts are tied to frozen studies. Inventory checks and complete execution identities intentionally reread outputs/binaries; full-array JSON checkpoint writes grow with run count. | Optimize orchestration separately if measured overhead matters; retain crash recovery, exact-key verification, all failure statuses and historical evidence. These costs are not native inference timings. |
 
-None of these remaining items is represented as implemented or benchmarked by
-the new kernels. AA/codon likelihoods, resume, memory ceilings and production
+These items are not represented as implemented or benchmarked by the original
+kernels below; SPR has its own subsequent validation and measurements linked
+above. AA/codon likelihoods, resume, memory ceilings and production
 scale remain subject to the existing implementation-status limits; M0 syntax
 validation is distinct from inference support.
 

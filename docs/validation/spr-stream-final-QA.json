@@ -1,0 +1,19 @@
+{
+  "status": "verified",
+  "checks": {
+    "spr-stream-ctest.log": 30,
+    "spr-stream-check-ctest.log": 29,
+    "spr-stream-unit-final.log": "verified",
+    "spr-stream-check-unit-final.log": "verified",
+    "local_document_links": "verified",
+    "frozen_sources": 71,
+    "frozen_binaries": "verified",
+    "spr-stream-kernels.json": "verified",
+    "spr-stream-five-method-verification.json": "verified",
+    "spr-stream-scientific-equivalence.json": "verified",
+    "spr-stream-artifact-freeze.json": "verified",
+    "spr-stream-native-environment.json": "verified",
+    "spr-stream-preserved-spec.json": "verified",
+    "five_method_tables_and_denominators": "verified"
+  }
+}

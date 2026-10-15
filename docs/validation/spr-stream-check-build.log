@@ -1,0 +1,102 @@
+[  5%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  5%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/Plugin.cpp.o
+[  5%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  6%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  6%] Built target aioi_beagle
+[  8%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[ 10%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 10%] Built target aioi_beagle_cpu
+[ 11%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 13%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 15%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 16%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 18%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 20%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dated.cpp.o
+[ 21%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:419:26: warning: declaration shadows a local variable [-Wshadow]
+  419 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:399:24: note: previous declaration is here
+  399 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+/opt/benchmark/user/repos/aioi/src/reconciliation/dated.cpp:77:30: warning: implicit conversion from 'std::size_t' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
+   77 |             if(count>200000||samples+count+1>1000000) throw Error(ExitCode::resource,"Dated time grid exceeds one million samples; use appropriate time/rate units");
+      |                              ^~~~~~~~
+[ 23%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/positive_recipients.cpp.o
+[ 25%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+1 warning generated.
+[ 26%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+1 warning generated.
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni_candidates.cpp.o
+[ 30%] Building CXX object CMakeFiles/aioi_core.dir/src/search/spr_candidates.cpp.o
+[ 31%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+[ 33%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+1 warning generated.
+[ 35%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 36%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 38%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/dense_lu.cpp.o
+[ 41%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:153:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  153 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:202:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  202 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+2 warnings generated.
+[ 43%] Linking CXX static library libaioi_core.a
+[ 43%] Built target aioi_core
+[ 45%] Building CXX object CMakeFiles/aioi_sequence_preparation_tests.dir/tests/unit/sequence_preparation_tests.cpp.o
+[ 46%] Building CXX object CMakeFiles/aioi_spr_stream_tests.dir/tests/unit/spr_stream_tests.cpp.o
+[ 48%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[ 50%] Building CXX object CMakeFiles/aioi_dated_tests.dir/tests/unit/dated_tests.cpp.o
+[ 51%] Linking CXX executable aioi
+[ 51%] Built target aioi
+[ 53%] Building CXX object CMakeFiles/aioi_lu_batch_tests.dir/tests/unit/lu_batch_tests.cpp.o
+[ 55%] Linking CXX executable aioi_sequence_preparation_tests
+[ 55%] Built target aioi_sequence_preparation_tests
+[ 56%] Building CXX object CMakeFiles/aioi_positive_recipients_tests.dir/tests/unit/positive_recipients_tests.cpp.o
+[ 58%] Linking CXX executable aioi_spr_stream_tests
+[ 58%] Built target aioi_spr_stream_tests
+[ 60%] Building CXX object CMakeFiles/aioi_solver_layout_tests.dir/tests/unit/solver_layout_tests.cpp.o
+[ 61%] Linking CXX executable aioi_dated_tests
+[ 61%] Built target aioi_dated_tests
+[ 63%] Building CXX object CMakeFiles/aioi_root_stream_tests.dir/tests/unit/root_stream_tests.cpp.o
+[ 65%] Linking CXX executable aioi_lu_batch_tests
+[ 65%] Built target aioi_lu_batch_tests
+[ 66%] Building CXX object CMakeFiles/aioi_inside_reuse_tests.dir/tests/unit/inside_reuse_tests.cpp.o
+[ 68%] Linking CXX executable aioi_solver_layout_tests
+[ 68%] Built target aioi_solver_layout_tests
+[ 70%] Linking CXX executable aioi_positive_recipients_tests
+[ 71%] Building CXX object CMakeFiles/aioi_directional_root_tests.dir/tests/unit/directional_root_tests.cpp.o
+[ 71%] Built target aioi_positive_recipients_tests
+[ 73%] Building CXX object CMakeFiles/aioi_recipient_nni_tests.dir/tests/unit/recipient_nni_tests.cpp.o
+[ 75%] Linking CXX executable aioi_root_stream_tests
+[ 75%] Built target aioi_root_stream_tests
+[ 76%] Building CXX object CMakeFiles/aioi_rate_reuse_tests.dir/tests/unit/rate_reuse_tests.cpp.o
+[ 78%] Linking CXX executable aioi_inside_reuse_tests
+[ 78%] Built target aioi_inside_reuse_tests
+[ 80%] Building CXX object CMakeFiles/aioi_timing_tests.dir/tests/unit/timing_tests.cpp.o
+[ 81%] Linking CXX executable aioi_directional_root_tests
+[ 81%] Built target aioi_directional_root_tests
+[ 83%] Building CXX object CMakeFiles/aioi_reconciliation_reuse_tests.dir/tests/unit/reconciliation_reuse_tests.cpp.o
+[ 85%] Linking CXX executable aioi_recipient_nni_tests
+[ 85%] Built target aioi_recipient_nni_tests
+[ 86%] Building CXX object CMakeFiles/aioi_local_msc_tests.dir/tests/unit/local_msc_tests.cpp.o
+[ 88%] Linking CXX executable aioi_timing_tests
+[ 88%] Built target aioi_timing_tests
+[ 90%] Building CXX object CMakeFiles/aioi_model_tests.dir/tests/unit/model_tests.cpp.o
+[ 91%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 91%] Built target aioi_reconciliation_reuse_tests
+[ 93%] Building CXX object CMakeFiles/aioi_input_tests.dir/tests/unit/input_tests.cpp.o
+[ 95%] Linking CXX executable aioi_local_msc_tests
+[ 95%] Built target aioi_local_msc_tests
+[ 96%] Linking CXX executable aioi_rate_reuse_tests
+[ 96%] Built target aioi_rate_reuse_tests
+[ 98%] Linking CXX executable aioi_input_tests
+[ 98%] Built target aioi_input_tests
+[100%] Linking CXX executable aioi_model_tests
+[100%] Built target aioi_model_tests

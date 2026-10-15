@@ -1,0 +1,262 @@
+{
+  "status": "verified",
+  "rows": 120,
+  "statuses": {
+    "success": 120
+  },
+  "protocol_sha256": "d19a919e0ce62e84d4ade46b4ddbcd224f80fee8d32f52ed783c807fa73a0be1",
+  "workloads": [
+    {
+      "genes": 16,
+      "shape": "balanced",
+      "radius": 0,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 668,
+      "median_seconds": {
+        "legacy": 0.003600333,
+        "stream": 0.000555167
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 4636672,
+        "stream": 2129920
+      },
+      "speedup": 6.485135103491382
+    },
+    {
+      "genes": 32,
+      "shape": "balanced",
+      "radius": 0,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 3292,
+      "median_seconds": {
+        "legacy": 0.032696292,
+        "stream": 0.003394792
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 22986752,
+        "stream": 2506752
+      },
+      "speedup": 9.631309370353176
+    },
+    {
+      "genes": 64,
+      "shape": "balanced",
+      "radius": 0,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 14620,
+      "median_seconds": {
+        "legacy": 0.281609083,
+        "stream": 0.019392792
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 187875328,
+        "stream": 3489792
+      },
+      "speedup": 14.521327460223365
+    },
+    {
+      "genes": 64,
+      "shape": "balanced",
+      "radius": 5,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 2652,
+      "median_seconds": {
+        "legacy": 0.043458291,
+        "stream": 0.006515583
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 36274176,
+        "stream": 2326528
+      },
+      "speedup": 6.6699006059780075
+    },
+    {
+      "genes": 128,
+      "shape": "balanced",
+      "radius": 5,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 5852,
+      "median_seconds": {
+        "legacy": 0.237163791,
+        "stream": 0.01504625
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 152272896,
+        "stream": 2719744
+      },
+      "speedup": 15.76231891667359
+    },
+    {
+      "genes": 16,
+      "shape": "ladder",
+      "radius": 0,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 522,
+      "median_seconds": {
+        "legacy": 0.002931125,
+        "stream": 0.000273625
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 4161536,
+        "stream": 2129920
+      },
+      "speedup": 10.712197350388307
+    },
+    {
+      "genes": 32,
+      "shape": "ladder",
+      "radius": 0,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 2554,
+      "median_seconds": {
+        "legacy": 0.021598875,
+        "stream": 0.002707708
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 18644992,
+        "stream": 2293760
+      },
+      "speedup": 7.976811015072526
+    },
+    {
+      "genes": 64,
+      "shape": "ladder",
+      "radius": 0,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 11226,
+      "median_seconds": {
+        "legacy": 0.213780792,
+        "stream": 0.017803916
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 145063936,
+        "stream": 3080192
+      },
+      "speedup": 12.007515200588456
+    },
+    {
+      "genes": 64,
+      "shape": "ladder",
+      "radius": 5,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 1306,
+      "median_seconds": {
+        "legacy": 0.024848292,
+        "stream": 0.002011417
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 19300352,
+        "stream": 2228224
+      },
+      "speedup": 12.353625329804808
+    },
+    {
+      "genes": 128,
+      "shape": "ladder",
+      "radius": 5,
+      "mode": "all",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 2714,
+      "median_seconds": {
+        "legacy": 0.130028542,
+        "stream": 0.009382583
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 72253440,
+        "stream": 2408448
+      },
+      "speedup": 13.858501651410917
+    },
+    {
+      "genes": 128,
+      "shape": "balanced",
+      "radius": 5,
+      "mode": "prefix",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 1,
+      "median_seconds": {
+        "legacy": 0.208902,
+        "stream": 2.7292e-05
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 152223744,
+        "stream": 2080768
+      },
+      "speedup": 7654.3309394694425
+    },
+    {
+      "genes": 128,
+      "shape": "ladder",
+      "radius": 5,
+      "mode": "prefix",
+      "scheduled": 10,
+      "statuses": {
+        "success": 10
+      },
+      "exact_outputs": true,
+      "visited": 1,
+      "median_seconds": {
+        "legacy": 0.135981125,
+        "stream": 2.5834e-05
+      },
+      "median_process_peak_rss_bytes": {
+        "legacy": 72220672,
+        "stream": 2080768
+      },
+      "speedup": 5263.649647751026
+    }
+  ]
+}

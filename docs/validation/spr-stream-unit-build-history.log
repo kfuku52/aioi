@@ -1,0 +1,130 @@
+[  7%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  7%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/Plugin.cpp.o
+[ 11%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[ 14%] Linking CXX shared library lib/libhmsbeagle.dylib
+[ 14%] Built target aioi_beagle
+[ 18%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[ 22%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[ 22%] Built target aioi_beagle_cpu
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 33%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 37%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 37%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 44%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dated.cpp.o
+[ 48%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:419:26: warning: declaration shadows a local variable [-Wshadow]
+  419 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:399:24: note: previous declaration is here
+  399 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+[ 51%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/positive_recipients.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/dated.cpp:77:30: warning: implicit conversion from 'std::size_t' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
+   77 |             if(count>200000||samples+count+1>1000000) throw Error(ExitCode::resource,"Dated time grid exceeds one million samples; use appropriate time/rate units");
+      |                              ^~~~~~~~
+[ 55%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+1 warning generated.
+[ 59%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+1 warning generated.
+[ 62%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni_candidates.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+[ 66%] Building CXX object CMakeFiles/aioi_core.dir/src/search/spr_candidates.cpp.o
+[ 70%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+[ 74%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:27:73: error: function definition is not allowed here
+   27 | Clade subtract(std::size_t a,std::size_t b,std::size_t c,std::size_t d) {
+      |                                                                         ^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:32:46: error: function definition is not allowed here
+   32 | std::uint64_t hash_clade(const Clade& clade) {
+      |                                              ^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:46:23: error: cannot define or redeclare 'Impl' here because namespace '' does not enclose namespace 'SprCandidates'
+   46 | struct SprCandidates::Impl {
+      |        ~~~~~~~~~~~~~~~^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:158:16: error: cannot define or redeclare 'SprCandidates' here because namespace '' does not enclose namespace 'SprCandidates'
+  158 | SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask) {TimingScope timing(TimingPhase::spr_generation);impl_=std::make_unique<Impl>(tree,radius,mask);}
+      | ~~~~~~~~~~~~~~~^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:158:135: error: use of undeclared identifier 'impl_'
+  158 | SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask) {TimingScope timing(TimingPhase::spr_generation);impl_=std::make_unique<Impl>(tree,radius,mask);}
+      |                                                                                                                                       ^~~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:158:158: error: unknown type name 'Impl'; did you mean 'SprCandidates::Impl'?
+  158 | SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask) {TimingScope timing(TimingPhase::spr_generation);impl_=std::make_unique<Impl>(tree,radius,mask);}
+      |                                                                                                                                                              ^~~~
+      |                                                                                                                                                              SprCandidates::Impl
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:46:23: note: 'SprCandidates::Impl' declared here
+   46 | struct SprCandidates::Impl {
+      |                       ^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:158:164: error: use of undeclared identifier 'tree'
+  158 | SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask) {TimingScope timing(TimingPhase::spr_generation);impl_=std::make_unique<Impl>(tree,radius,mask);}
+      |                                                                                                                                                                    ^~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:158:169: error: use of undeclared identifier 'radius'
+  158 | SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask) {TimingScope timing(TimingPhase::spr_generation);impl_=std::make_unique<Impl>(tree,radius,mask);}
+      |                                                                                                                                                                         ^~~~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:158:176: error: use of undeclared identifier 'mask'
+  158 | SprCandidates::SprCandidates(const Tree& tree,std::size_t radius,std::uint64_t mask) {TimingScope timing(TimingPhase::spr_generation);impl_=std::make_unique<Impl>(tree,radius,mask);}
+      |                                                                                                                                                                                ^~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:159:16: error: cannot define or redeclare '~SprCandidates' here because namespace '' does not enclose namespace 'SprCandidates'
+  159 | SprCandidates::~SprCandidates()=default;
+      | ~~~~~~~~~~~~~~~^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:160:16: error: cannot define or redeclare 'SprCandidates' here because namespace '' does not enclose namespace 'SprCandidates'
+  160 | SprCandidates::SprCandidates(const SprCandidates& other):impl_(other.impl_?std::make_unique<Impl>(*other.impl_):nullptr) {}
+      | ~~~~~~~~~~~~~~~^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:160:64: error: use of undeclared identifier 'other'
+  160 | SprCandidates::SprCandidates(const SprCandidates& other):impl_(other.impl_?std::make_unique<Impl>(*other.impl_):nullptr) {}
+      |                                                                ^~~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:160:93: error: unknown type name 'Impl'; did you mean 'SprCandidates::Impl'?
+  160 | SprCandidates::SprCandidates(const SprCandidates& other):impl_(other.impl_?std::make_unique<Impl>(*other.impl_):nullptr) {}
+      |                                                                                             ^~~~
+      |                                                                                             SprCandidates::Impl
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:46:23: note: 'SprCandidates::Impl' declared here
+   46 | struct SprCandidates::Impl {
+      |                       ^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:160:100: error: use of undeclared identifier 'other'
+  160 | SprCandidates::SprCandidates(const SprCandidates& other):impl_(other.impl_?std::make_unique<Impl>(*other.impl_):nullptr) {}
+      |                                                                                                    ^~~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:161:31: error: cannot define or redeclare 'operator=' here because namespace '' does not enclose namespace 'SprCandidates'
+  161 | SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) impl_=other.impl_?std::make_unique<Impl>(*other.impl_):nullptr;return *this;}
+      |                ~~~~~~~~~~~~~~~^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:161:73: error: invalid use of 'this' outside of a non-static member function
+  161 | SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) impl_=other.impl_?std::make_unique<Impl>(*other.impl_):nullptr;return *this;}
+      |                                                                         ^
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:161:80: error: use of undeclared identifier 'other'
+  161 | SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) impl_=other.impl_?std::make_unique<Impl>(*other.impl_):nullptr;return *this;}
+      |                                                                                ^~~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:161:87: error: use of undeclared identifier 'impl_'
+  161 | SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) impl_=other.impl_?std::make_unique<Impl>(*other.impl_):nullptr;return *this;}
+      |                                                                                       ^~~~~
+/opt/benchmark/user/repos/aioi/src/search/spr_candidates.cpp:161:93: error: use of undeclared identifier 'other'
+  161 | SprCandidates& SprCandidates::operator=(const SprCandidates& other) {if(this!=&other) impl_=other.impl_?std::make_unique<Impl>(*other.impl_):nullptr;return *this;}
+      |                                                                                             ^~~~~
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[3]: *** [CMakeFiles/aioi_core.dir/src/search/spr_candidates.cpp.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+1 warning generated.
+make[2]: *** [CMakeFiles/aioi_core.dir/all] Error 2
+make[1]: *** [CMakeFiles/aioi.dir/rule] Error 2
+make: *** [aioi] Error 2
+make: *** No rule to make target `aioi_spr_stream_tests'.  Stop.
+[ 14%] Built target aioi_beagle
+[ 22%] Built target aioi_beagle_cpu
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 33%] Building CXX object CMakeFiles/aioi_core.dir/src/search/spr_candidates.cpp.o
+[ 37%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/dense_lu.cpp.o
+[ 44%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:153:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  153 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:202:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  202 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+2 warnings generated.
+[ 48%] Linking CXX static library libaioi_core.a
+[ 92%] Built target aioi_core
+[ 96%] Building CXX object CMakeFiles/aioi_spr_stream_tests.dir/tests/unit/spr_stream_tests.cpp.o
+[100%] Linking CXX executable aioi_spr_stream_tests
+[100%] Built target aioi_spr_stream_tests

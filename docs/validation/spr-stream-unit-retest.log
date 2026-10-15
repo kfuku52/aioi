@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-spr-stream
+Test project /opt/benchmark/user/repos/aioi/build-spr-stream
+    Start 6: spr_stream_correctness
+1/1 Test #6: spr_stream_correctness ...........   Passed    0.43 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.44 sec

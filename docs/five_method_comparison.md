@@ -1,9 +1,9 @@
 # 5手法の共通比較
 
-2026-10-15の入力・配列尤度・NNI・再ビルド効率化後の、実際の `build-efficiency/aioi` による更新です。
-通常constant-undatedを基準とし、dated/scaledは実験機能として維持します。
-全560件を新しい timing epoch `efficiency-20261015-v1` で測定し、旧タイミングの再利用は0件です。
-同じ固定112入力・20 familyを使う回帰比較で、新しい独立familyは追加していません。
+2026-10-15のSPR候補生成・候補保持の効率化後の、実際の `build-spr-stream/aioi` による更新です。
+全560件を新しい timing epoch `spr-stream-20261015-v1` で測定し、旧タイミングの再利用は0件です。
+同じ固定112入力・20独立familyを使う回帰比較で、新しい独立familyは追加していません。
+通常constant-undatedを基準とし、dated/scaledは実験機能のままです。
 
 112入力 / 20独立family。各入力 60秒上限、CPU 1 worker。
 同じ種樹・配列・対応表・NJ初期木、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。
@@ -17,11 +17,11 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 
 | 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.2781 | 11.2854 | — |
-| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.2838 | 11.3244 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.4376 | 7.0560 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.4191 | 7.0463 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 1.3045 | 8.5523 | 0.1716 |
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.2274 | 11.2825 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.2408 | 11.3193 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3629 | 6.4792 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3632 | 6.4938 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 1.0961 | 8.1960 | 0.1716 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -49,11 +49,11 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-efficiency/sessions/20261015T145116-095d6087`
+保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-spr-stream/sessions/20261015T152057-b91868e2`
 
-2026-10-15 14:51:16–14:56:59 JSTの測定記録です。ホスト上では別の長時間CPUジョブが動作し、
-負荷・熱状態を専有/統制していません。各入力1反復であり、旧表との時間比から解析全体の高速化や退化は結論しません。
-処理別の同条件・交互5反復の測定は[効率監査](repository_efficiency.md#fixed-work-measurements)に分離して記載しました。
+測定記録は2026-10-15 15:20:57–15:25:39 JSTです。負荷・熱状態を専有/統制していません。
+各入力1反復で、前回と測定時間帯・環境負荷が異なるため、旧表との比から解析全体の高速化率は結論しません。
+[SPRの同一実行ファイル・交互5反復の測定](spr_streaming.md#measured-candidate-generation)は候補生成と全ノードchecksumの値です。
 
 | 手法 | family平均根正解率 | 根正解数/出力 | success/partial/failed/timeout/late/missing |
 |---|---:|---:|---|
@@ -64,14 +64,15 @@ JSONには全status/母数、全手法success組のRF、根精度、条件別、
 | aioi_DTLX | 0.518750 | 56/112 | 112/0/0/0/0/0 |
 
 全560件success、partial/failed/timeout/late/missing/unavailable/cache-errorはいずれも0です。
-実測binaryのSHA-256は `0c4526b7f53a321f070d4efa2c08f351decd3aa0c1ec727d8a1d07991628595e`。
-[全560件の独立検証](validation/efficiency-five-method-verification.json)では、execution key/inventory/RSS/command各560件、
+実測binaryのSHA-256は `dad9131154511e9a7dcf4de0c2c5f05a49775db0278b66800dc748c18952c3b2`。
+[独立検証](validation/spr-stream-five-method-verification.json)で、execution key/inventory/RSS/command各560件、
 GeneRax契約224件、native schema/budget/trace336件、RF1120件、family平均5件が通過しました。
 
-[変更前との科学的結果の照合](validation/efficiency-scientific-equivalence.json)も全336 native件で通過しました。
-樹形・枝長の出力ファイル、探索履歴、モデル/尤度/パラメータ/診断、精度指標・評価回数が完全一致しています。
-実時間・RSS・出力先/コマンドpath・git識別情報は一致条件に含めません。
-変更前336件＋変更後336件、計672件の output inventoryを再検証しました。旧測定の時間を新たに測定したものとして扱っていません。
+[変更前との照合](validation/spr-stream-scientific-equivalence.json)も全336 native件で通過しました。
+樹形・枝長ファイル、探索履歴、モデル/尤度/パラメータ/診断、精度指標・評価回数が完全一致しています。
+実時間・RSS・出力先/コマンドpath・git識別情報・profile秒数は一致条件に含めません。
+変更前336件＋変更後336件、計672件の output inventoryを再検証しました。
 
-直前の表と2026-10-14 10:58:37 JST開始の再利用履歴は[保存版](validation/efficiency-prior-five-method-comparison.md)に保持しました。
-原データ・過去session・全statusは保存しています。公開・remote作成・pushは行っていません。
+変更前の測定は2026-10-15 14:51:16–14:56:59 JST、旧binary SHA
+`0c4526b7f53a321f070d4efa2c08f351decd3aa0c1ec727d8a1d07991628595e`です。[直前の表](validation/spr-stream-prior-five-method-comparison.md)と全原データ・過去sessionを保存しました。
+旧タイミングを今回の測定として流用していません。公開・remote作成・pushは行っていません。

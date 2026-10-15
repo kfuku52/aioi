@@ -1,5 +1,40 @@
 # Development-only GeneRax accuracy comparison
 
+## Streaming SPR (2026-10-15)
+
+The [SPR implementation and exactness proof](../../docs/spr_streaming.md) cover
+lazy generation, interval-clade deduplication with exact collision resolution,
+and compact ranked moves. The unchanged `spr_neighbors()` remains the native
+materialized reference. Build with Release, `BUILD_TESTING=ON` and
+`AIOI_BUILD_BENCHMARKS=ON`; run the tests before serial timing:
+
+```sh
+python3 benchmarks/generax/spr_stream_study.py --build build-spr-stream \
+  --baseline-ref cb08151 --directory benchmarks/results/spr-stream-v1
+python3 benchmarks/generax/fair_compare.py --aioi build-spr-stream/aioi \
+  --directory benchmarks/results/fair-spr-stream \
+  --timing-epoch spr-stream-20261015-v1
+```
+
+The kernel protocol freezes 12 balanced/ladder, radius0/5, full/prefix workloads
+and five alternating paired repeats before timing. One common executable runs
+the byte-unchanged legacy reference and stream; full ordered-node checksums,
+counts, process RSS, commands, sources and statuses are saved. Its timer includes
+checksumming and teardown, so it is not a likelihood/full-inference speed claim.
+The second command retains all five methods on all registered112 inputs/20
+families with fresh timings. Preserve old directories/epochs; do not overlap
+timed commands with builds, tests or post-run audits. Independent comparison:
+
+```sh
+python3 benchmarks/generax/efficiency_verify.py \
+  --before benchmarks/results/fair-efficiency \
+  --after benchmarks/results/fair-spr-stream --cache benchmarks/results/fair-cache \
+  --output docs/validation/spr-stream-scientific-equivalence.json
+```
+
+Use the documented development Python dependencies for the post-run RF/schema
+verifier and the standing comparison; none is a native product dependency.
+
 ## Repository efficiency audit (2026-10-15)
 
 The native input/sequence/NNI/build audit is recorded in

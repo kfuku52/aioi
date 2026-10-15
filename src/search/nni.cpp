@@ -221,7 +221,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // useful topology changes. First optimize the supplied positive-rate model,
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
-    struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;};
+    struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr;};
     auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile) {
         TimingScope timing(TimingPhase::root_scoring);
         if(model.reconciliation&&profile&&model.profile_root_eta) {
@@ -243,11 +243,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             parameters_active=true;if(!fit()||!all_branches(2)) return result;
         }
         result.rounds=round+1;const Tree current=result.tree;const double original_score=result.score.objective;
-        Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
+        Candidate best{current,result.score,"none",model.eta,{},{}};std::vector<Candidate> ranked;
         Tree scratch;
         auto view=[&](const Candidate& candidate)->const Tree& {
             if(!candidate.tree.nodes.empty()) return candidate.tree;
-            scratch=current;apply_nni(scratch,*candidate.move);return scratch;
+            scratch=current;
+            if(candidate.move) apply_nni(scratch,*candidate.move);else apply_spr(scratch,*candidate.spr);
+            return scratch;
         };
         auto materialize=[&](Candidate& candidate) {if(candidate.tree.nodes.empty()) candidate.tree=view(candidate);};
         auto retain=[&](const Candidate& candidate) {
@@ -255,7 +257,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 best=candidate;if(best.tree.nodes.empty()) best.tree=view(candidate);
             }
         };
-        auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta};};
+        auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta,{},{}};};
         auto commit=[&]() {
             if(best.score.objective>result.score.objective+1e-8) {result.tree=std::move(best.tree);result.score=best.score;model.eta=best.eta;++result.accepted_moves;if(best.action=="root") ++result.root_moves;if(best.action=="spr") ++result.spr_moves;trace(best.action);}
         };
@@ -275,7 +277,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             for(auto& t:candidates) {
                 JointScore s;++result.topology_candidates;
                 if(!evaluate(t,s)) return false;
-                Candidate c{std::move(t),s,action,model.eta};retain(c);ranked.push_back(std::move(c));
+                Candidate c{std::move(t),s,action,model.eta,{},{}};retain(c);ranked.push_back(std::move(c));
             }
             return true;
         };
@@ -285,11 +287,21 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             while(candidates.next()) {
                 JointScore s;++result.topology_candidates;
                 if(!evaluate(candidates.tree(),s)) return false;
-                Candidate c{{},s,"nni",model.eta,candidates.move()};retain(c);ranked.push_back(std::move(c));
+                Candidate c{{},s,"nni",model.eta,candidates.move(),{}};retain(c);ranked.push_back(std::move(c));
             }
             return true;
         };
-        if(!scan_nni()||(options.topology_moves=="spr"&&!scan(spr_neighbors(current,options.spr_radius),"spr"))) {commit();return result;}
+        auto scan_spr=[&]() {
+            if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
+            SprCandidates candidates(current,options.spr_radius);
+            while(candidates.next()) {
+                JointScore s;++result.topology_candidates;
+                if(!evaluate(candidates.tree(),s)) return false;
+                Candidate c{{},s,"spr",model.eta,{},candidates.move()};retain(c);ranked.push_back(std::move(c));
+            }
+            return true;
+        };
+        if(!scan_nni()||(options.topology_moves=="spr"&&!scan_spr())) {commit();return result;}
         if(options.optimize_branches) {
             // Union of joint, sequence, reconciliation and evenly spaced
             // exploratory candidates; no single score discards every candidate.
@@ -339,7 +351,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(result.score.objective>before+1e-7) continue;
             // Even a flat parameter update can change another tree's score.
             // Never retain proposals scored under the previous Q or DTL rates.
-            best={result.tree,result.score,"none",model.eta};
+            best={result.tree,result.score,"none",model.eta,{},{}};
             for(auto& c:ranked) {if(!evaluate(view(c),c.score)) {commit();return result;}c.eta=model.eta;retain(c);}
             if(model.reconciliation&&options.root_search!="fixed") {
                 RootInsideReuse reuse(model.reconciliation,result.tree);

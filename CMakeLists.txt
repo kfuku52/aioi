@@ -20,6 +20,7 @@ add_library(aioi_core
     src/research/local_msc.cpp
     src/search/nni.cpp
     src/search/nni_candidates.cpp
+    src/search/spr_candidates.cpp
     src/search/root_candidates.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
@@ -41,6 +42,8 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
+    target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
     add_executable(aioi_efficiency_benchmark benchmarks/efficiency.cpp)
     target_link_libraries(aioi_efficiency_benchmark PRIVATE aioi_core)
     add_executable(aioi_nni_stream_benchmark benchmarks/nni_stream.cpp)
@@ -118,6 +121,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_spr_stream_tests tests/unit/spr_stream_tests.cpp)
+    target_link_libraries(aioi_spr_stream_tests PRIVATE aioi_core)
+    add_test(NAME spr_stream_correctness COMMAND aioi_spr_stream_tests)
     add_executable(aioi_sequence_preparation_tests tests/unit/sequence_preparation_tests.cpp)
     target_link_libraries(aioi_sequence_preparation_tests PRIVATE aioi_core)
     add_test(NAME sequence_preparation_correctness COMMAND aioi_sequence_preparation_tests)
