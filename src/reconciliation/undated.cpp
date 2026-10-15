@@ -135,7 +135,12 @@ struct UndatedDtl::Impl {
     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,std::weak_ptr<const Shape>> shapes;
     std::vector<ShapePtr> leaf_shapes;
     mutable std::uint64_t next_shape=1;
-    struct Dependency {NodeId left=0,right=0;std::size_t species=0;bool leaf=false;};
+    struct Dependency {
+        // Internal nodes use left; tips borrow an immutable Context map key.
+        // The union keeps the existing metadata size and accounting intact.
+        union {NodeId left=0;const std::string* label;};
+        NodeId right=0;std::size_t species=0;bool leaf=false;
+    };
     mutable std::vector<Dependency> dependencies;
     mutable std::vector<ShapePtr> plan;
     mutable std::vector<NodeId> plan_order;
@@ -165,6 +170,32 @@ struct UndatedDtl::Impl {
         for(auto id:{a,b}) {auto& edges=graph[id];edges.erase(std::find(edges.begin(),edges.end(),tree.root));}
         graph[tree.root].clear();graph[a].push_back(b);graph[b].push_back(a);
         for(auto& edges:graph) std::sort(edges.begin(),edges.end());
+        return true;
+    }
+    bool same_root_graph(const Tree& tree) const {
+        // Compare the same suppressed-root adjacency directly. Each node has
+        // at most three neighbors; no temporary graph or repeated mapping
+        // lookup is needed after prepare_inside validated the tip identities.
+        if(tree.nodes.size()!=root_layout.size()||root_species.size()!=tree.nodes.size()||
+            tree.root>=tree.nodes.size()||!root_layout[tree.root].empty()) return false;
+        const auto& children=tree.nodes[tree.root].children;
+        if(children.size()!=2||root_species[tree.root]!=leaf_index.size()) return false;
+        const auto a=children[0],b=children[1];
+        for(NodeId id=0;id<tree.nodes.size();++id) {
+            if(id==tree.root) continue;
+            const auto& node=tree.nodes[id];
+            if(node.children.size()>2||!node.parent) return false;
+            const auto species=node.leaf()?dependencies[id].species:leaf_index.size();
+            if(species!=root_species[id]) return false;
+            std::array<NodeId,3> adjacent{};std::size_t count=0;
+            for(auto child:node.children) adjacent[count++]=child;
+            auto parent=*node.parent;
+            if(parent==tree.root) {
+                if(id==a) parent=b;else if(id==b) parent=a;else return false;
+            }
+            adjacent[count++]=parent;std::sort(adjacent.begin(),adjacent.begin()+count);
+            if(root_layout[id].size()!=count||!std::equal(adjacent.begin(),adjacent.begin()+count,root_layout[id].begin())) return false;
+        }
         return true;
     }
     void store_direction(const DirectionKey& key,const ShapePtr& shape,const Value& value) const {
@@ -200,22 +231,41 @@ struct UndatedDtl::Impl {
         TimingScope timing(TimingPhase::dtl_inside_prepare);
         bool same=plan.size()==tree.nodes.size()&&plan_root==tree.root;
         if(same) for(std::size_t id=0;id<tree.nodes.size();++id) {
-            const auto& node=tree.nodes[id];const auto& d=dependencies[id];
+            const auto& node=tree.nodes[id];auto& d=dependencies[id];
             if(node.leaf()!=d.leaf) {same=false;break;}
-            if(node.leaf()) {if(leaf_index.at(mapping.at(node.label))!=d.species) {same=false;break;}}
+            if(node.leaf()) {
+                if(*d.label!=node.label) {
+                    const auto found=mapping.find(node.label);
+                    const auto species=leaf_index.at(mapping.at(node.label));
+                    if(species!=d.species) {same=false;break;}
+                    d.label=&found->first;
+                }
+            }
             else if(node.children.size()!=2||node.children[0]!=d.left||node.children[1]!=d.right) {same=false;break;}
         }
         if(same) {++cache_stats.topology_reuses;timing_count(TimingCounter::dtl_inside_plan_reuses);return;}
         auto order_now=postorder(tree);std::vector<ShapePtr> next_plan(tree.nodes.size());std::vector<Dependency> next_dependencies(tree.nodes.size());
         for(auto id:order_now) {
             const auto& node=tree.nodes[id];auto& d=next_dependencies[id];d.leaf=node.leaf();
-            if(node.leaf()) {d.species=leaf_index.at(mapping.at(node.label));next_plan[id]=leaf_shapes[d.species];continue;}
+            if(node.leaf()) {
+                if(id<dependencies.size()&&dependencies[id].leaf&&*dependencies[id].label==node.label) {
+                    d.species=dependencies[id].species;d.label=dependencies[id].label;
+                } else {
+                    const auto found=mapping.find(node.label);
+                    d.species=leaf_index.at(mapping.at(node.label));d.label=&found->first;
+                }
+                next_plan[id]=leaf_shapes[d.species];continue;
+            }
             if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
             d.left=node.children[0];d.right=node.children[1];
             auto a=next_plan[d.left],b=next_plan[d.right];
             // Identity is unordered like the legacy canonical string key;
             // numerical joins still use the original ordered children.
             if(a->token>b->token) std::swap(a,b);
+            // The old plan keeps this exact interned shape alive. Avoid a
+            // map search when both ordered-by-token children are unchanged;
+            // token creation order and weak interning lifetimes stay intact.
+            if(id<plan.size()&&plan[id]&&plan[id]->left==a&&plan[id]->right==b) {next_plan[id]=plan[id];continue;}
             const auto key=std::make_pair(a->token,b->token);auto& weak=shapes[key];auto shape=weak.lock();
             if(!shape) {if(next_shape==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::numerical,"Inside shape token space exhausted");shape=std::make_shared<Shape>(Shape{next_shape++,a->text_bytes+b->text_bytes+3,a,b});weak=shape;}
             next_plan[id]=std::move(shape);
@@ -589,7 +639,11 @@ std::vector<Inside> UndatedDtl::join_batched(const std::vector<std::pair<const I
             label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
         }
         result.log_scale=u.log_scale+v.log_scale+label_scale;
-        auto um=p.recipient_means(u.values),vm=p.recipient_means(v.values);std::vector<double> source(p.n,0);
+        // Owned by this independent reference backend. Reuse its recipient
+        // scratch; no optimized numerical state or term ordering is shared.
+        auto& um=p.join_means_left;auto& vm=p.join_means_right;
+        p.recipient_means(u.values,um);p.recipient_means(v.values,vm);
+        std::vector<double> source(p.n,0);
         for(std::size_t i=0;i<p.n;++i) {
             const double wu=um[i],wv=vm[i];
             source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
@@ -682,8 +736,7 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     }
     impl_->prepare_inside(tree);TimingScope recur(TimingPhase::dtl_inside_recur);
     if(impl_->root_reuse) {
-        std::vector<std::vector<NodeId>> graph;std::vector<std::size_t> tips;
-        if(!impl_->root_graph(tree,graph,tips)||graph!=impl_->root_layout||tips!=impl_->root_species) {
+        if(!impl_->same_root_graph(tree)) {
             // A topology or mapped-tip edit is not another root of this layout.
             // Continue normal scoring, with every borrowed direction discarded.
             impl_->clear_directions();impl_->root_reuse=false;

@@ -53,5 +53,26 @@ int main() {try {
     aioi::UndatedDtl dense(s,quality(s,.2),{{"a","D"},{"b","B"},{"c","A"},{"d","C"},{"e","A"},{"f","B"}},{.2,.1,.3},"crown",false,false);
     close(different.evaluate(tree,.4).log_likelihood,dense.evaluate(tree,.4).log_likelihood);
     expect(std::abs(other->evaluate(tree,.4).log_likelihood-different.evaluate(tree,.4).log_likelihood)>1e-3,"Configuration separation fixture is uninformative");
+    {
+        auto labels=mapping;const std::string alias(1024,'x');labels.emplace(alias,"A");labels.emplace("a_other","C");
+        const auto frozen=labels;
+        auto cached=std::make_unique<aioi::UndatedDtl>(s,quality(s,.7),labels,aioi::DtlParameters{.1,.04,.2});
+        aioi::UndatedDtl oracle(s,quality(s,.7),frozen,{.1,.04,.2},"uniform",true,false,false);
+        labels.clear(); // No borrowed key may refer to the caller's map.
+        auto g=aioi::parse_newick("((a,b),(c,d));",false);
+        close(cached->evaluate(g,.3).log_likelihood,oracle.evaluate(g,.3).log_likelihood);
+        const auto initial=cached->cache_statistics();
+        for(auto& node:g.nodes) if(node.label=="a") node.label=alias;
+        close(cached->evaluate(g,.3).log_likelihood,oracle.evaluate(g,.3).log_likelihood);
+        const auto renamed=cached->cache_statistics();
+        expect(renamed.topology_builds==initial.topology_builds&&renamed.topology_reuses==initial.topology_reuses+1,"Same-species alias changed plan identity");
+        for(auto& node:g.nodes) if(node.label==alias) node.label="a_other";
+        close(cached->evaluate(g,.3).log_likelihood,oracle.evaluate(g,.3).log_likelihood);
+        expect(cached->cache_statistics().topology_builds==renamed.topology_builds+1,"Mapped tip edit reused stale plan");
+        auto generation=cached->with_parameters({.1,.04,.2});cached.reset();
+        close(generation->evaluate(g,.3).log_likelihood,oracle.evaluate(g,.3).log_likelihood);
+        for(auto& node:g.nodes) if(node.label=="a_other") node.label="a";
+        close(generation->evaluate(g,.3).log_likelihood,oracle.evaluate(g,.3).log_likelihood);
+    }
     std::cout<<"Reconciliation reuse checked across rates, eta, roots, topology, rollback, copies, detection, origin, parent destruction and eviction; raw hits="<<hits<<", clears="<<clears<<"\n";
 }catch(const std::exception& error) {std::cerr<<error.what()<<"\n";return 1;}}

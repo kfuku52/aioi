@@ -296,10 +296,11 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     // A fresh final pruning pass validates the best state after all trial model
     // changes. This is a verification evaluation, separate from the search cap.
     TimingScope verification_timing(TimingPhase::final_verification);
+    std::unique_ptr<UndatedDtl> final_dtl;
+    { // The fresh sequence backend is needed only by final score verification.
     TimingScope verification_sequence_timing(TimingPhase::verification_sequence_setup);
     SequenceLikelihood final_sequence(report.alignment,substitution,false);
     verification_sequence_timing.finish();
-    std::unique_ptr<UndatedDtl> final_dtl;
     {TimingScope phase(TimingPhase::verification_reconciliation_setup);
     if(dtl) final_dtl=std::make_unique<UndatedDtl>(report.species_tree,report.quality,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",false,false,RecipientAggregation::positive_subtrees,ReferenceSolve::batched);}
     TimingScope verification_score_timing(TimingPhase::verification_scoring);
@@ -308,10 +309,10 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     if(std::isfinite(verified.objective)!=std::isfinite(result.score.objective)) throw Error(ExitCode::numerical,"Cached and full final score disagree on feasibility");
     if(std::isfinite(verified.objective)&&std::isfinite(result.score.objective)&&std::abs(verified.objective-result.score.objective)>1e-7) throw Error(ExitCode::numerical,"Returned search state failed final score verification");
     result.score=verified;
+    }
     verification_timing.finish();
     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
-    const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
     const bool feasible=std::isfinite(result.score.objective);
     const auto root_support=options.root_support&&final_dtl&&feasible?conditional_roots(result.tree,*final_dtl,eta):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
@@ -339,6 +340,11 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
         const double duration=std::chrono::duration<double>(std::chrono::steady_clock::now()-trace_start).count();
         traceback=",\"traceback\":{\"mode\":\"viterbi_derivation\",\"state\":\"returned_tree_and_fixed_final_fitted_parameters\",\"independent_verifier\":\"independent_polynomial_extinction_ordered_events_and_X1_replay\",\"replayed_log_weight\":"+number(replay.log_weight)+",\"max_absolute_replay_difference\":"+number(difference)+",\"verification_tolerance\":"+number(tolerance)+",\"seconds\":"+number(duration)+",\"is_posterior_support\":false}";
     }
+    // Root support and DL traceback are the last users of the independent
+    // dense verifier. Release it before allocating perturbed rate diagnostics;
+    // keep those diagnostics on the original optimized backend as before.
+    final_dtl.reset();
+    const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     TimingScope output_timing(TimingPhase::output);
     struct rusage usage{};getrusage(RUSAGE_SELF,&usage);

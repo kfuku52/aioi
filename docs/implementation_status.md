@@ -1,5 +1,16 @@
 # Implementation status
 
+## 1000-species/10000-gene full ML investigation (in progress, 2026-10-15)
+
+A fresh JC100-site input/seed2026101505 is frozen before measurement. Archived
+old/new binaries are running full configured DTLX ML (all roots/SPR5/K24/rates/eta/
+branches,100million existing CLI cap,100000 rounds). **Convergence is not yet
+verified.** Caps/timeouts are incomplete. Root metadata/graph allocation and
+independent-verifier lifetime changes pass native30/30 and48 exact CLI cases.
+RSS diagnostic controls separate live heap from allocator retention; primary
+paired measurements, final sanitizer and five-method refresh remain pending.
+See [current evidence and explicit outstanding work](full10k_ml_20261015.md).
+
 ## Large-input independent verifier performance increment (2026-10-15)
 
 Fresh1000-species/1000-gene fixed32 DTLX profiling attributes11.226/12.042s
