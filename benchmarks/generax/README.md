@@ -18,10 +18,10 @@ equality with the old BFS/tuple calculations on small balanced/ladder trees and
 10000-tip self/cross-root-swap cases. This is development-only report code.
 
 The current compatible large-input refresh is explicitly recorded by
-`fair_full10k_scale_cherry_20261015_suite.json`; it uses a separate,
+`fair_full10k_scale_convergence_20261015_suite.json`; it uses a separate,
 losslessly unquoted safe-label source. Preserve the original quoted-source
 failures and both source inventories. The current ordinary112-input executable
-refresh is `fair_full10k_cherry_20261015_suite.json`. Explicit large-run
+refresh is `fair_full10k_convergence_20261015_suite.json`. Explicit large-run
 cache settings (`--inside-cache-mib 1024 --root-cache-mib 7168`) and full ML
 convergence are separate from those default-budget suites. Fixed-SPR and root
 capacity experiments, exact score checks, ASan/UBSan, raw source/commands and RSS

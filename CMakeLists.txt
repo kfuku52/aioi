@@ -234,6 +234,7 @@ if(BUILD_TESTING)
     add_test(NAME analysis_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DAIOI_POINTER_BYTES=${CMAKE_SIZEOF_VOID_P}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/analysis_contract.cmake")
 endif()
 

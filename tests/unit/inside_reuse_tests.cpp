@@ -102,6 +102,17 @@ int main() {try {
                     aioi::RootEtaProfile old;
                     {aioi::InsideCacheBudget historical({});old=aioi::profile_root_eta(t,ordinary,baseline,0,0,b,1000);}
                     expect(fast.eta==old.eta&&fast.score.objective==old.score.objective&&a==b,"Constant cherries changed eta optimization");
+                    aioi::NniCandidates changed(t);expect(changed.next(),"Missing rollback candidate");
+                    auto broken=changed.tree();
+                    const auto visit=aioi::postorder(broken);
+                    for(auto it=visit.rbegin();it!=visit.rend();++it) if(broken.nodes[*it].leaf()) {broken.nodes[*it].label="unmapped-late-tip";break;}
+                    const auto before_failure=cached.cache_statistics();bool unmapped=false;
+                    try {cached.evaluate(broken,.3);}catch(const std::out_of_range&) {unmapped=true;}
+                    expect(unmapped,"Late unmapped input unexpectedly scored");
+                    expect(cached.cache_statistics().topology_builds==before_failure.topology_builds,"Failed plan counted as built");
+                    const auto recovered=cached.evaluate(t,.3).log_likelihood;
+                    expect(cached.cache_statistics().topology_reuses==before_failure.topology_reuses+1,"Failed update did not preserve the old topology plan");
+                    expect(std::abs(recovered-oracle.evaluate(t,.3).log_likelihood)<1e-9,"Plan rollback changed the recovered score");
                 }
                 const auto score=generation->evaluate(t,.3).log_likelihood;
                 expect(std::abs(score-oracle.evaluate(t,.3).log_likelihood)<1e-9,"New rate generation changed budgeted score");

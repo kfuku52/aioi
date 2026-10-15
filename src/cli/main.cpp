@@ -2,6 +2,7 @@
 #include "aioi/error.hpp"
 #include "aioi/analysis.hpp"
 #include "aioi/history_io.hpp"
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -33,6 +34,7 @@ Usage:
   aioi infer [evaluate options] [--root-search adaptive|all|fixed]
              [--rate-optimizer legacy|analytic] [--traceback-mode off|viterbi_derivation]
              [--max-evaluations 10000] [--max-rounds 10]
+             (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
              [--root-eta-profile on|off] [--root-support conditional|off]
@@ -149,7 +151,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--msc-eta-strength") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("msc-eta-strength must be in [0,1000000]");analysis->msc_eta_strength=n;}
             else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
             else if(name=="--max-evaluations"||name=="--max-rounds") {
-                const double n=aioi::parse_number(value,name);if(n<1||n>100000000||std::floor(n)!=n) aioi::invalid("Search budget must be an integer in [1,100000000]");
+                // Leave headroom for the DTLX boundary budget's multiply by3.
+                // Defaults and the round limit are unchanged; long explicit
+                // inference runs may exceed the former100million trial cap.
+                const double upper=name=="--max-evaluations"?std::min(1000000000000.0,static_cast<double>(std::numeric_limits<std::size_t>::max()/4)):100000000.0;
+                const double n=aioi::parse_number(value,name);if(n<1||n>upper||std::floor(n)!=n) aioi::invalid(name+" must be an integer in [1,"+std::to_string(static_cast<std::size_t>(upper))+"]");
                 if(name=="--max-evaluations") analysis->search.max_evaluations=static_cast<std::size_t>(n);else analysis->search.max_rounds=static_cast<std::size_t>(n);
             } else if(name=="--frequencies"||name=="--exchangeabilities") {
                 std::vector<double> values;std::size_t begin=0;

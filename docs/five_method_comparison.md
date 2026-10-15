@@ -1,14 +1,14 @@
 # 5手法の共通比較
 
-最新native binaryは`f869f2e28170fde37f26ab22981ff4d60f776d3cc828eacbc660b4ddb5d070d5`。
+最新native binaryは`b787699c97761be6e3a1e66b42735144cc44323a14c46e552e1a1bef459841c0`。
 112入力/20familyの560件は全てsuccess。aioi336件は新規実行、GeneRax224件は同日10:58の
 正確なexecution key/全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
-f4a1版との全560精度指標、native336×17fields=5712項目、全樹/探索traceが完全一致した。
-別大規模panelもnative3×17fields/樹/traceが完全一致し、双方の独立auditを通過した。
-通常64MiB inside/raw・128MiB rootでの比較で、今回のη非依存cherry共有は大容量設定だけで有効。
-同容量7GiB root/1GiB insideの別測定は実η探索2根/3対応反復で時間比中央値.771831、RSS中央値
-2286141440→1988902912 bytes。全MLの速度・完全収束を示す数値ではない。
-旧readoutは`validation/full10k-ml-postorder-five-method-comparison.md`等に保全した。
+488a版との全560精度指標、native336×17fields=5712項目、全樹/探索traceが完全一致した。
+別大規模panelもnative3×17fields/樹/traceが一致し、双方の独立auditを通過した。
+通常64MiB inside/raw・128MiB rootを使用。大容量だけで有効なcherry再利用/局所plan更新とは別scope。
+このsuiteの評価上限500000/60000は維持し、CLIの明示上限拡張1兆回を比較予算の拡大に使わない。
+完全MLの別実行は1000種/10000配列・検出確率入力・7GiB root/1GiB inside・1兆回上限で追跡中。
+完全収束は未確認。旧readoutは`validation/full10k-ml-cherry-five-method-comparison.md`等に保全した。
 
 112入力 / 20独立family。各入力 60秒上限、CPU 1 worker。
 同じ種樹・配列・対応表・NJ初期木、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。
@@ -24,9 +24,9 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 |---|---:|---:|---:|---:|---:|---:|---:|
 | GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0.0810 | 0.0353 | 0.1596 | 11.4367 | — |
 | GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0.0461 | 0.0192 | 0.1683 | 11.4816 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2406 | 6.3952 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2778 | 6.3708 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.8460 | 8.2409 | 0.1788 |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.2321 | 6.3961 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2759 | 6.3656 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.7916 | 8.1024 | 0.1788 |
 
 各条件の共通組RF（全体と同じfamily重み）:
 
@@ -43,7 +43,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 - aioi_DTL − GeneRax_DTL: 0.0027, [-0.0085, 0.0157] (20 families)
 - aioi_DTLX − aioi_DTL: -0.0100, [-0.0177, -0.0034] (20 families)
 
-入力suite: Actual f869f2e2 executable: eta-independent cherry memoization only with inside cache greater than64MiB. Ordinary default64MiB inside/128MiB root behavior preserved. Frozen112-input/20-family regression with actualf4a1dc80 executable, direct public postorder recursion preserving child order/vector capacity. Prior metadata/lifetime/slab and explicit cache controls retained; default64MiB inside and128MiB root. Scientific search/timing epoch unchanged; full1000/10000 ML and explicit8GiB cache scope reported separately.
+入力suite: Frozen112 inputs/20 families, actualb787699c native binary. Transactional inside-plan updates only above64MiB and explicit64-bit CLI evaluation limit up to1e12. Default64/128MiB caches and this suite500000 total cap/scientific setup/timing epoch unchanged. Full1000x10000 ML uses a separate recorded1e12-budget protocol.
 測定は各入力1反復。共通組は入力×反復の数であり、独立family数とは異なる。
 転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
 ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
@@ -54,7 +54,7 @@ GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度�
 実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
 JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
 
-保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-cherry-20261015/sessions/20261015T151024-6d72cd45`
+保存session: `/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-convergence-20261015/sessions/20261015T165236-3fb3f502`
 
 ## 別枠：1000種・10000配列の上限付きstress比較
 
@@ -64,7 +64,7 @@ JSONには全status/母数、全手法success組のRF、根精度、条件別、
 完全ML実行の検出確率.75..96/初期.02/.01/.3/大容量設定とは別scope。通常64/128MiBを使う。
 
 全5件が記録され、GeneRax DL/DTLはtimeout、aioi DL/DTL/DTLXはpartial。共通0/1、全success0/1。
-accuracyの共通順位は計算できない。native3件はf869f2e2版で新規実行。GeneRax2件は同日12:14/12:15
+accuracyの共通順位は計算できない。native3件はb787699c版で新規実行。GeneRax2件は同日12:14/12:15
 測定の完全に同じexecution key/全inventoryを検証して再利用した。負荷・熱状態の一致は保証しない。
 失敗/上限/timeoutをsuccessやRF=0へ置き換えない。これは同じwall上限であり、実消費時間/評価回数は同一でない。
 
@@ -72,14 +72,14 @@ accuracyの共通順位は計算できない。native3件はf869f2e2版で新規
 |---|---|---:|---:|---:|---|
 | GeneRax_DL | timeout | 60.033 | 58.35 | 2638.52 | 12:14/12:15旧測定 |
 | GeneRax_DTL | timeout | 60.173 | 59.06 | 5149.64 | 12:14/12:15旧測定 |
-| aioi_DL | partial | 30.981 | 26.35 | 882.58 | 新規 |
-| aioi_DTL | partial | 29.165 | 26.03 | 915.67 | 新規 |
-| aioi_DTLX | partial | 39.753 | 38.49 | 1137.91 | 新規 |
+| aioi_DL | partial | 23.589 | 23.27 | 899.67 | 新規 |
+| aioi_DTL | partial | 23.862 | 23.59 | 879.62 | 新規 |
+| aioi_DTLX | partial | 38.759 | 38.23 | 995.94 | 新規 |
 
 独立auditは5 inventory/RSS/commands、3 native schema/budget/trace、6 RFを検査した。
 sourceは`full10k-scale-compatible-20261015-source/`、suiteは
-`benchmarks/generax/fair_full10k_scale_cherry_20261015_suite.json`、rawは
-`benchmarks/results/fair-full10k-scale-cherry-20261015/`に保存する。
+`benchmarks/generax/fair_full10k_scale_convergence_20261015_suite.json`、rawは
+`benchmarks/results/fair-full10k-scale-convergence-20261015/`に保存する。
 
 元の引用付きNewickではGeneRax2failed/native3partialだった。safe ASCII labelだけをunquoteした別入力で、
 全node/parent/label/lengthの同一性を独立に確認し、compatibility amendmentを保存した。旧入力を改変しない。

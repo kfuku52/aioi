@@ -2,8 +2,28 @@
 
 ## 1000-species/10000-gene full ML investigation (in progress, 2026-10-15)
 
-A fresh JC100-site input/seed2026101505 is frozen before measurement. Archived
-old/new binaries are running full configured DTLX ML (all roots/SPR5/K24/rates/eta/
+Latest b787699c is running the immutable1000-species/10000-gene JC100 input
+with DTLX ML/all roots/SPR5/K24/threads1,7168MiB root+1024MiB inside, explicit
+1e12 evaluation cap/100000 rounds, no external deadline. **Full convergence is
+still unverified.** The advanced f4 reference retains its old100million cap;
+baseline/f869 jobs were interrupted/not-converged with wait4 resources preserved.
+
+Transactional inside-plan updates only above64MiB preserve old/new shape
+lifetimes/order/accounting and roll back late invalid tips. Matched1024SPR/3
+pairs:6150 exact scores/all counters, CPU median3.35→3.21s; no whole-ML speed
+claim. A million-trial actual488a prefix preserves17 fields/tree/trace/all
+counters exactly vs f869. Large ASan/UBSan2050 scores/counters/metadata exact to
+Release, native30/30, sanitizer5/5. The final b787 inference core has27 identical
+object members to488a; only CLI explicit evaluation ceiling changes to1e12 with
+overflow-safe DTLX budget allocation checked natively. Final native30/30,
+CLI/analysis sanitizer2/2,48 exact CLI cases. Actual b787 standing560success and
+scale2timeout/3partial independently audited, all5712+51 native fields/trees/
+traces/metrics exact. Alternative total8GiB cache allocation gained little while
+increasing RSS, so root7GiB/inside1GiB is retained. Full evidence and historical
+attempts/limits: docs/full10k_ml_20261015.md. Earlier stage evidence follows.
+
+A fresh JC100-site input/seed2026101505 is frozen before measurement. Earlier archived
+old/new binaries ran full configured DTLX ML (all roots/SPR5/K24/rates/eta/
 branches,100million existing CLI cap,100000 rounds). **Convergence is not yet
 verified.** Caps/timeouts are incomplete. Root metadata/graph allocation and
 independent-verifier lifetime changes pass native30/30 and48 exact CLI cases.
@@ -51,7 +71,8 @@ Its1M prefix retains all17 scientific fields/tree/trace/global profile counters,
 but is still partial; observed RSS2633498624 bytes is not a matched-RSS comparison.
 Both standing560success and stress2timeout/3partial are refreshed with actualf4a1;
 metrics/5712 standing and51 stress native fields/tree/trace match209a, independently
-verified. Original baseline/f4a1 and adopted f869 full ML jobs continue;209a was subsequently
+verified. At that stage baseline/f4a1/f869 ran; baseline/f869 were later retired at final
+consolidation.209a was subsequently
 interrupted as incomplete with resources preserved. The superseded
 slab-only job is archived as interrupted/nonconverged with CPU/RSS. Periodic
 owned-PID stack sampling covers the remaining current run; recorded SIGSTOP

@@ -227,6 +227,62 @@ struct UndatedDtl::Impl {
         if(cache_stats.bytes>limits.bytes||cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>limits.entries)
             reserve_cache(0,limits);
     }
+    bool update_inside_plan(const Tree& tree,const std::vector<NodeId>& order_now) const {
+        if(InsideCacheBudget::current().bytes<=64*1024*1024||plan.size()!=tree.nodes.size()||
+            dependencies.size()!=plan.size()||plan_order.size()!=plan.size()||order_now.size()!=plan.size()||
+            plan_root>=plan.size()||tree.nodes[tree.root].parent||
+            std::any_of(plan.begin(),plan.end(),[](const auto& p){return !p;})) return false;
+        // Keep permissive handling of malformed public Tree objects on the
+        // original path. Native candidates have reciprocal binary edges.
+        for(auto id:order_now) {
+            const auto& c=tree.nodes[id].children;
+            if(!c.empty()&&(c.size()!=2||c[0]==c[1]||tree.nodes[c[0]].parent!=id||tree.nodes[c[1]].parent!=id)) return false;
+        }
+        struct Change {NodeId id;ShapePtr shape;Dependency dependency;};
+        std::vector<Change> changes;
+        // The old root transitively owns every old shape. Together with the
+        // updated nodes this keeps exactly the old/new interning lifetimes of
+        // the two-vector build, without copying all shared_ptrs. Roll back on
+        // input/allocation failures before exposing a partially updated plan.
+        auto previous_root=plan[plan_root];
+        try {
+            for(auto id:order_now) {
+                const auto& node=tree.nodes[id];Dependency d;d.leaf=node.leaf();
+                ShapePtr created;const ShapePtr* replacement=nullptr;
+                if(d.leaf) {
+                    if(dependencies[id].leaf&&*dependencies[id].label==node.label) {
+                        d.species=dependencies[id].species;d.label=dependencies[id].label;
+                    } else {
+                        const auto found=mapping.find(node.label);
+                        d.species=leaf_index.at(mapping.at(node.label));d.label=&found->first;
+                    }
+                    replacement=&leaf_shapes[d.species];
+                } else {
+                    d.left=node.children[0];d.right=node.children[1];
+                    const auto* a=&plan[d.left];const auto* b=&plan[d.right];
+                    if((*a)->token>(*b)->token) std::swap(a,b);
+                    if(plan[id]->left==*a&&plan[id]->right==*b) replacement=&plan[id];
+                    else {
+                        const auto key=std::make_pair((*a)->token,(*b)->token);auto& weak=shapes[key];created=weak.lock();
+                        if(!created) {if(next_shape==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::numerical,"Inside shape token space exhausted");created=std::make_shared<Shape>(Shape{next_shape++,(*a)->text_bytes+(*b)->text_bytes+3,*a,*b});weak=created;}
+                        replacement=&created;
+                    }
+                }
+                const auto& old=dependencies[id];
+                const bool same_dependency=d.leaf==old.leaf&&d.right==old.right&&d.species==old.species&&
+                    (d.leaf?d.label==old.label:d.left==old.left);
+                if(plan[id]!=*replacement||!same_dependency) {
+                    changes.push_back({id,plan[id],old});
+                    if(plan[id]!=*replacement) plan[id]=*replacement;
+                    dependencies[id]=d;
+                }
+            }
+        } catch(...) {
+            for(auto it=changes.rbegin();it!=changes.rend();++it) {plan[it->id]=std::move(it->shape);dependencies[it->id]=it->dependency;}
+            throw;
+        }
+        return true;
+    }
     static std::size_t inside_bytes(const Inside& value) {
         return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
     }
@@ -247,33 +303,37 @@ struct UndatedDtl::Impl {
             else if(node.children.size()!=2||node.children[0]!=d.left||node.children[1]!=d.right) {same=false;break;}
         }
         if(same) {++cache_stats.topology_reuses;timing_count(TimingCounter::dtl_inside_plan_reuses);return;}
-        auto order_now=postorder(tree);std::vector<ShapePtr> next_plan(tree.nodes.size());std::vector<Dependency> next_dependencies(tree.nodes.size());
-        for(auto id:order_now) {
-            const auto& node=tree.nodes[id];auto& d=next_dependencies[id];d.leaf=node.leaf();
-            if(node.leaf()) {
-                if(id<dependencies.size()&&dependencies[id].leaf&&*dependencies[id].label==node.label) {
-                    d.species=dependencies[id].species;d.label=dependencies[id].label;
-                } else {
-                    const auto found=mapping.find(node.label);
-                    d.species=leaf_index.at(mapping.at(node.label));d.label=&found->first;
+        auto order_now=postorder(tree);
+        if(!update_inside_plan(tree,order_now)) {
+            std::vector<ShapePtr> next_plan(tree.nodes.size());std::vector<Dependency> next_dependencies(tree.nodes.size());
+            for(auto id:order_now) {
+                const auto& node=tree.nodes[id];auto& d=next_dependencies[id];d.leaf=node.leaf();
+                if(node.leaf()) {
+                    if(id<dependencies.size()&&dependencies[id].leaf&&*dependencies[id].label==node.label) {
+                        d.species=dependencies[id].species;d.label=dependencies[id].label;
+                    } else {
+                        const auto found=mapping.find(node.label);
+                        d.species=leaf_index.at(mapping.at(node.label));d.label=&found->first;
+                    }
+                    next_plan[id]=leaf_shapes[d.species];continue;
                 }
-                next_plan[id]=leaf_shapes[d.species];continue;
+                if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
+                d.left=node.children[0];d.right=node.children[1];
+                auto a=next_plan[d.left],b=next_plan[d.right];
+                // Identity is unordered like the legacy canonical string key;
+                // numerical joins still use the original ordered children.
+                if(a->token>b->token) std::swap(a,b);
+                // The old plan keeps this exact interned shape alive. Avoid a
+                // map search when both ordered-by-token children are unchanged;
+                // token creation order and weak interning lifetimes stay intact.
+                if(id<plan.size()&&plan[id]&&plan[id]->left==a&&plan[id]->right==b) {next_plan[id]=plan[id];continue;}
+                const auto key=std::make_pair(a->token,b->token);auto& weak=shapes[key];auto shape=weak.lock();
+                if(!shape) {if(next_shape==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::numerical,"Inside shape token space exhausted");shape=std::make_shared<Shape>(Shape{next_shape++,a->text_bytes+b->text_bytes+3,a,b});weak=shape;}
+                next_plan[id]=std::move(shape);
             }
-            if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");
-            d.left=node.children[0];d.right=node.children[1];
-            auto a=next_plan[d.left],b=next_plan[d.right];
-            // Identity is unordered like the legacy canonical string key;
-            // numerical joins still use the original ordered children.
-            if(a->token>b->token) std::swap(a,b);
-            // The old plan keeps this exact interned shape alive. Avoid a
-            // map search when both ordered-by-token children are unchanged;
-            // token creation order and weak interning lifetimes stay intact.
-            if(id<plan.size()&&plan[id]&&plan[id]->left==a&&plan[id]->right==b) {next_plan[id]=plan[id];continue;}
-            const auto key=std::make_pair(a->token,b->token);auto& weak=shapes[key];auto shape=weak.lock();
-            if(!shape) {if(next_shape==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::numerical,"Inside shape token space exhausted");shape=std::make_shared<Shape>(Shape{next_shape++,a->text_bytes+b->text_bytes+3,a,b});weak=shape;}
-            next_plan[id]=std::move(shape);
+            dependencies=std::move(next_dependencies);plan=std::move(next_plan);
         }
-        dependencies=std::move(next_dependencies);plan=std::move(next_plan);plan_order=std::move(order_now);plan_root=tree.root;
+        plan_order=std::move(order_now);plan_root=tree.root;
         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
         // A large numeric cache keeps most shape owners live. Scanning every
         // weak entry after each SPR edit can dominate scoring. Amortize only

@@ -17,6 +17,29 @@ function(expect_exit expected)
 endfunction()
 expect_exit(0 evaluate ${inputs} --reconciliation none)
 set(sequence_only_baseline "${last_output}")
+# Exercise the real DTLX boundary allocation above the former100million cap,
+# with one round/fixed branches so this remains a short native contract check.
+if(AIOI_POINTER_BYTES GREATER_EQUAL 8)
+execute_process(COMMAND "${AIOI_EXECUTABLE}" infer
+    --species-tree "${work}/species.nwk" --gene-tree "${work}/gene.nwk"
+    --alignment "${work}/alignment.fasta" --mapping "${work}/mapping.tsv"
+    --datatype dna --model JC --parameter-mode ml --reconciliation DTLX
+    --x-rate auto --dtl-parameters "${work}/dtl.json" --root-search fixed
+    --branch-optimization off --max-rounds 1 --max-evaluations 1000000000000
+    RESULT_VARIABLE large_code OUTPUT_VARIABLE large_output ERROR_VARIABLE large_error TIMEOUT 30)
+if(NOT "${large_code}" STREQUAL "0" AND NOT "${large_code}" STREQUAL "6")
+    message(FATAL_ERROR "Large explicit evaluation budget failed: ${large_code}\n${large_error}")
+endif()
+string(JSON large_total GET "${large_output}" dtlx_initialization shared_evaluation_cap)
+string(JSON large_boundary GET "${large_output}" dtlx_initialization boundary_evaluation_cap)
+if(NOT large_total EQUAL 1000000000000 OR NOT large_boundary EQUAL 750000000000)
+    message(FATAL_ERROR "Large explicit evaluation budget overflowed or was truncated")
+endif()
+endif()
+foreach(invalid_budget 0 1.5 1000000000001 -1)
+    expect_exit(2 infer ${inputs} --max-evaluations ${invalid_budget})
+endforeach()
+expect_exit(2 infer ${inputs} --max-rounds 100000001)
 expect_exit(3 evaluate ${inputs} --root-cache-mib 128)
 expect_exit(3 infer ${inputs} --reconciliation none --root-cache-mib 128)
 foreach(invalid_cache -1 0.5 16385 bogus)
