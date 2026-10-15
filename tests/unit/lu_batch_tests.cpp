@@ -4,6 +4,8 @@
 #include "aioi/search.hpp"
 #include "aioi/timing.hpp"
 #include <cmath>
+#include <bit>
+#include <cstdint>
 #include <iostream>
 #include <random>
 #include <stdexcept>
@@ -12,6 +14,20 @@ namespace {
 std::size_t checks=0;double max_score_difference=0;
 void expect(bool value,const char* message) {++checks;if(!value) throw std::runtime_error(message);}
 void close(double a,double b,double tolerance) {expect(a==b||(std::isfinite(a)&&std::isfinite(b)&&std::abs(a-b)<=tolerance),"Batched dense oracle differs from scalar");}
+// Frozen pre-optimization scalar loops: independent factorization/storage and
+// the original coefficient order, including sequential pivot exchanges.
+std::vector<double> legacy_solve(std::vector<double> a,std::vector<double> b) {
+    const auto n=b.size();std::vector<std::size_t> pivots(n);
+    for(std::size_t k=0;k<n;++k) {
+        std::size_t pivot=k;for(std::size_t i=k+1;i<n;++i) if(std::abs(a[i*n+k])>std::abs(a[pivot*n+k])) pivot=i;
+        pivots[k]=pivot;if(pivot!=k) for(std::size_t j=0;j<n;++j) std::swap(a[k*n+j],a[pivot*n+j]);
+        for(std::size_t i=k+1;i<n;++i) {a[i*n+k]/=a[k*n+k];for(std::size_t j=k+1;j<n;++j) a[i*n+j]-=a[i*n+k]*a[k*n+j];}
+    }
+    for(std::size_t k=0;k<n;++k) if(pivots[k]!=k) std::swap(b[k],b[pivots[k]]);
+    for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<i;++j) b[i]-=a[i*n+j]*b[j];
+    for(std::size_t i=n;i-->0;) {for(std::size_t j=i+1;j<n;++j) b[i]-=a[i*n+j]*b[j];b[i]/=a[i*n+i];}
+    return b;
+}
 std::string balanced(const char* prefix,unsigned a,unsigned b) {
     if(b-a==1) return std::string(prefix)+std::to_string(a);const auto m=(a+b)/2;
     return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
@@ -19,8 +35,9 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
 std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
 }
 int main() {try {
+    std::uint64_t matrix_digest=14695981039346656037ULL;
     std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);
-    for(unsigned n:{1u,2u,7u,31u,65u,129u}) {
+    for(unsigned n:{1u,2u,3u,4u,5u,7u,31u,65u,129u,257u}) {
         std::vector<double> matrix(n*n);
         for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) matrix[i*n+j]=i==j?2.:static_cast<double>(static_cast<int>(rng()%21)-10)/static_cast<double>(40*n);
         // Force nontrivial sequential pivot swaps without making the system ill-conditioned.
@@ -35,7 +52,13 @@ int main() {try {
             for(unsigned r=0;r<columns;++r) for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) rhs[r][i]+=matrix[i*n+j]*known[r][j];
             const auto actual=lu.solve_many(rhs),retained=actual;
             for(unsigned r=0;r<columns;++r) {
-                const auto scalar=lu.solve(rhs[r]);double norm=0;for(double x:rhs[r]) norm=std::max(norm,std::abs(x));
+                const auto scalar=lu.solve(rhs[r]);
+                for(double value:actual[r]) {matrix_digest^=std::bit_cast<std::uint64_t>(value);matrix_digest*=1099511628211ULL;}
+                if(columns==9) {
+                    const auto legacy=legacy_solve(matrix,rhs[r]);
+                    expect(scalar==legacy,"Scalar result changed from frozen legacy factorization");
+                }
+                double norm=0;for(double x:rhs[r]) norm=std::max(norm,std::abs(x));
                 for(unsigned i=0;i<n;++i) {
                     close(actual[r][i],scalar[i],2e-13*std::max(norm,1e-300));
                     close(actual[r][i],known[r][i],2e-12*std::max(norm,1e-300));
@@ -49,6 +72,7 @@ int main() {try {
         }
         bool mismatch=false;try {lu.solve_many({std::vector<double>(n+1)});}catch(const aioi::Error&) {mismatch=true;}expect(mismatch,"RHS mismatch accepted");
     }
+    std::cout<<"matrix solution bit digest="<<matrix_digest<<'\n';
     bool singular=false;try {aioi::detail::DenseLu lu({1,1,1,1},true);}catch(const aioi::Error&) {singular=true;}expect(singular,"Singular matrix accepted");
     for(unsigned ns:{4u,16u}) for(unsigned ng:{1u,2u,6u,17u}) for(bool comb:{false,true}) {
         const auto s=aioi::parse_newick(balanced("S",0,ns)+";",true),g=aioi::parse_newick((comb?ladder(ng):balanced("g",0,ng))+";",false);
@@ -76,5 +100,5 @@ int main() {try {
     expect(counters[static_cast<std::size_t>(aioi::TimingCounter::reference_lu_max_batch_width)]==8,"Wrong batch width");
     std::uint64_t total=0;for(const auto& phase:session.phases()) total+=phase.exclusive_ns;
     expect(total==session.phases()[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Batch timing partition failed");
-    std::cout<<checks<<" LU batch checks; maximum scalar score difference="<<max_score_difference<<"; pivots/empty/single/tails/zeros/extreme RHS/independent residual/scratch/X1/counts/independence verified\n";
+    std::cout<<checks<<" LU batch checks; maximum scalar score difference="<<max_score_difference<<"; legacy exact/pivots/empty/single/RHS and row tails/zeros/extreme RHS/independent residual/scratch/X1/counts/independence verified\n";
 }catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

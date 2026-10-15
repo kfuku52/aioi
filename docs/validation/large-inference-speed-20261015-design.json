@@ -1,0 +1,54 @@
+{
+  "schema": "aioi-large-inference-speed-design-1",
+  "baseline_commit": "1c897a4",
+  "seed": 2026101504,
+  "sites": 100,
+  "cases": [
+    {
+      "species": 50,
+      "genes": 1000,
+      "shape": "balanced"
+    },
+    {
+      "species": 128,
+      "genes": 128,
+      "shape": "balanced"
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "balanced"
+    },
+    {
+      "species": 512,
+      "genes": 512,
+      "shape": "balanced"
+    },
+    {
+      "species": 1000,
+      "genes": 1000,
+      "shape": "balanced"
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "ladder"
+    }
+  ],
+  "models": [
+    "DL",
+    "DTL",
+    "DTLX"
+  ],
+  "fixed_prefix": {
+    "max_evaluations": 32,
+    "max_rounds": 1,
+    "branch_optimization": "off",
+    "parameters": "fixed .02/.01/.3",
+    "eta": 0.3,
+    "root_search": "all"
+  },
+  "measurement": "profiles separate; then one warmup and three serial alternating before/after pairs, 60 second per-process wall ceiling; full statuses including failures and timeouts; no convergence claim",
+  "baseline_sha256": "6358fb8615cebeba2b679d8184b28724c380506b588922623e2f002755ac15ac",
+  "date": "2026-10-15T00:40:22.053757+00:00"
+}
