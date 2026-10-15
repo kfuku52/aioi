@@ -11,6 +11,7 @@
 #include <map>
 #include <numeric>
 #include <sstream>
+#include <span>
 #include <stdexcept>
 #include <type_traits>
 
@@ -238,7 +239,11 @@ struct SequenceLikelihood::Impl {
     std::vector<int> evaluation_buffer,scale_indices;
     std::vector<BeagleOperation> operations;
     std::vector<double> transition_buffer;
-    std::vector<std::vector<double>> native_partials,native_scales,native_matrices;
+    // Fixed-width node rows share three owned slabs. This avoids thousands of
+    // separately retained allocator blocks when the search workspace is freed.
+    std::vector<double> native_partial_storage,native_scale_storage,native_matrix_storage;
+    std::vector<std::span<double>> native_partials,native_scales,native_matrices;
+    bool native_layout_valid=false;
     struct Message {
         Key key{};std::uint64_t token=0;
         std::vector<double> values,scales;
@@ -275,18 +280,37 @@ struct SequenceLikelihood::Impl {
     void prepare_native(const Tree& tree) {
         TimingScope timing(TimingPhase::native_prepare);
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
-        if(native_keys.size()!=n) {native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);}
+        if(!native_layout_valid||native_keys.size()!=n) {
+            native_layout_valid=false;
+            auto product=[](std::size_t a,std::size_t b) {
+                if(b&&a>std::numeric_limits<std::size_t>::max()/b) throw Error(ExitCode::resource,"Sequence workspace size overflow");
+                return a*b;
+            };
+            const auto scale_width=product(sites,cats),partial_width=product(scale_width,4),matrix_width=product(cats,product(substitution.states,substitution.states));
+            native_partial_storage.resize(product(n,partial_width));
+            native_scale_storage.resize(product(n,scale_width));
+            native_matrix_storage.resize(product(n,matrix_width));
+            native_partials.resize(n);native_scales.resize(n);native_matrices.resize(n);
+            for(std::size_t id=0;id<n;++id) {
+                native_partials[id]={native_partial_storage.data()+id*partial_width,partial_width};
+                native_scales[id]={native_scale_storage.data()+id*scale_width,scale_width};
+                native_matrices[id]={native_matrix_storage.data()+id*matrix_width,matrix_width};
+            }
+            native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());
+            native_layout_valid=true;
+        }
         sequence_postorder(tree,native_order);const auto& order=native_order;keys(tree,order);
         for(auto id:order) {
             const auto& node=tree.nodes[id];
             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
                 timing_count(TimingCounter::native_matrices);
-                native_matrices[id].clear();for(double rate:substitution.rates) {auto m=substitution.transition(node.length.value_or(.1)*rate);native_matrices[id].insert(native_matrices[id].end(),m.begin(),m.end());}
+                std::size_t offset=0;
+                for(double rate:substitution.rates) {const auto m=substitution.transition(node.length.value_or(.1)*rate);std::copy(m.begin(),m.end(),native_matrices[id].begin()+static_cast<std::ptrdiff_t>(offset));offset+=m.size();}
                 native_lengths[id]=node.length.value_or(.1);
             }
             if(incremental&&native_keys[id]==node_tokens[id]) continue;
             timing_count(TimingCounter::native_partials);
-            auto& values=native_partials[id];auto& scales=native_scales[id];values.assign(sites*cats*4,0);scales.assign(sites*cats,0);
+            auto values=native_partials[id];auto scales=native_scales[id];std::fill(values.begin(),values.end(),0);std::fill(scales.begin(),scales.end(),0);
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*4;
                 if(node.leaf()) {auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<4;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
@@ -374,6 +398,7 @@ struct SequenceLikelihood::Impl {
         } catch(...) {beagleFinalizeInstance(handle);handle=-1;throw;}
     }
     void release_workspace() noexcept {
+        native_layout_valid=false;
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
         drop(matrix_lengths);drop(native_lengths);drop(dependencies);drop(node_tokens);
@@ -381,6 +406,7 @@ struct SequenceLikelihood::Impl {
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);
         drop(native_partials);drop(native_scales);drop(native_matrices);
+        drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
         drop(incoming);drop(outgoing);
     }
     ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}

@@ -1,6 +1,6 @@
 {
   "schema": "aioi-five-method-suite-1",
-  "description": "Frozen 112-input/20-family regression after full10k ML metadata, retained sequence scratch, stable tip keys, certified-solve overwrite and early workspace release; all search/model contracts unchanged. Large convergence attempts reported separately.",
+  "description": "Frozen 112-input/20-family regression after full10k ML metadata, retained sequence scratch, stable tip keys, certified-solve overwrite and early workspace release; all search/model contracts unchanged. Large convergence attempts reported separately. Fixed-width native node rows share owned slabs; local frozen source 1964aedc, RSS and convergence reported separately.",
   "sources": [
     {
       "directory": "benchmarks/results/ml-gradient-heldout",
