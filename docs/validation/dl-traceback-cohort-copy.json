@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "original_directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/ml-gradient-heldout",
+  "copied_files": 427,
+  "hashes_checked": true,
+  "inputs": 112,
+  "families": 20,
+  "selection": "all original five-datasets.json rows; no outcome selection"
+}

@@ -1,0 +1,488 @@
+Start testing: Oct 14 17:46 JST
+----------------------------------------------------------
+1/24 Testing: lu_batch_correctness
+1/24 Test: lu_batch_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_lu_batch_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"lu_batch_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+54391 LU batch checks; maximum scalar score difference=0; pivots/empty/single/tails/zeros/extreme RHS/independent residual/scratch/X1/counts/independence verified
+<end of output>
+Test time =   0.57 sec
+----------------------------------------------------------
+Test Passed.
+"lu_batch_correctness" end time: Oct 14 17:46 JST
+"lu_batch_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/24 Testing: solver_layout_correctness
+3/24 Test: solver_layout_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_solver_layout_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"solver_layout_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+22085 solver layout checks: dense oracle, zeros, highly uneven mass, retained results, interleaved calls/rates, instrumentation
+<end of output>
+Test time =   0.26 sec
+----------------------------------------------------------
+Test Passed.
+"solver_layout_correctness" end time: Oct 14 17:46 JST
+"solver_layout_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/24 Testing: root_stream_correctness
+4/24 Test: root_stream_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_root_stream_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"root_stream_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+Root stream checks=706119, ordered roots=18471, 2000 NNI/SPR/root/reparse sequences; exact legacy layout/lengths/dedup and bounded prefix generation verified
+<end of output>
+Test time =   0.29 sec
+----------------------------------------------------------
+Test Passed.
+"root_stream_correctness" end time: Oct 14 17:46 JST
+"root_stream_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/24 Testing: inside_reuse_correctness
+5/24 Test: inside_reuse_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_inside_reuse_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"inside_reuse_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+Inside reuse checks=160300, 10000 move/rollback sequences; topology builds=29313, reuses=10787, clears=64; exact legacy arithmetic/eviction and independent dense replay verified
+<end of output>
+Test time =   0.84 sec
+----------------------------------------------------------
+Test Passed.
+"inside_reuse_correctness" end time: Oct 14 17:46 JST
+"inside_reuse_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/24 Testing: positive_recipients_correctness
+2/24 Test: positive_recipients_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_positive_recipients_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"positive_recipients_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+93715 positive recipient checks; maximum dense score difference=1.42109e-14; counts/zeros/extreme mass/1000species/rates/eta/root/NNI/independence/timing verified
+<end of output>
+Test time =   2.10 sec
+----------------------------------------------------------
+Test Passed.
+"positive_recipients_correctness" end time: Oct 14 17:46 JST
+"positive_recipients_correctness" time elapsed: 00:00:02
+----------------------------------------------------------
+
+6/24 Testing: directional_root_correctness
+6/24 Test: directional_root_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_directional_root_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"directional_root_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+Directional root checks=31644, retained hits=1366972; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified
+<end of output>
+Test time =   4.45 sec
+----------------------------------------------------------
+Test Passed.
+"directional_root_correctness" end time: Oct 14 17:47 JST
+"directional_root_correctness" time elapsed: 00:00:04
+----------------------------------------------------------
+
+7/24 Testing: recipient_nni_correctness
+7/24 Test: recipient_nni_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_recipient_nni_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"recipient_nni_correctness" start time: Oct 14 17:46 JST
+Output:
+----------------------------------------------------------
+Recipient/NNI checks=348584; ordered streams, dedup, bounded prefix, dense root replay and rate isolation verified
+<end of output>
+Test time =   6.78 sec
+----------------------------------------------------------
+Test Passed.
+"recipient_nni_correctness" end time: Oct 14 17:47 JST
+"recipient_nni_correctness" time elapsed: 00:00:06
+----------------------------------------------------------
+
+9/24 Testing: spr_stream_correctness
+9/24 Test: spr_stream_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_spr_stream_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"spr_stream_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+SPR stream checks=1001926; legacy layouts/order/dedup/lengths and search states verified
+<end of output>
+Test time =   0.34 sec
+----------------------------------------------------------
+Test Passed.
+"spr_stream_correctness" end time: Oct 14 17:47 JST
+"spr_stream_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/24 Testing: reconciliation_gradient
+10/24 Test: reconciliation_gradient
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_reconciliation_gradient_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"reconciliation_gradient" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+gradient/cache checks=548, maximum scaled finite-difference error=1.73873e-05
+<end of output>
+Test time =   0.84 sec
+----------------------------------------------------------
+Test Passed.
+"reconciliation_gradient" end time: Oct 14 17:47 JST
+"reconciliation_gradient" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/24 Testing: rate_reuse_correctness
+11/24 Test: rate_reuse_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_rate_reuse_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"rate_reuse_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+Rate reuse checks=1026, score hits=109, backend hits=24, evictions=9779; exact fit/budget/incumbent and independent dense/lazy fallback verified
+<end of output>
+Test time =   0.90 sec
+----------------------------------------------------------
+Test Passed.
+"rate_reuse_correctness" end time: Oct 14 17:47 JST
+"rate_reuse_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/24 Testing: timing_correctness
+12/24 Test: timing_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_timing_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"timing_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+Disabled instrumentation, nested exclusive partition, unwind, all-generation counts and unchanged likelihood verified
+<end of output>
+Test time =   0.20 sec
+----------------------------------------------------------
+Test Passed.
+"timing_correctness" end time: Oct 14 17:47 JST
+"timing_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/24 Testing: timing_contract
+13/24 Test: timing_contract
+Command: "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake" "-DAIOI_EXECUTABLE=/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "-P" "/opt/benchmark/user/worktrees/snapshot/aioi/tests/integration/timing_contract.cmake"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"timing_contract" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.36 sec
+----------------------------------------------------------
+Test Passed.
+"timing_contract" end time: Oct 14 17:47 JST
+"timing_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/24 Testing: reconciliation_reuse_correctness
+14/24 Test: reconciliation_reuse_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_reconciliation_reuse_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"reconciliation_reuse_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+Reconciliation reuse checked across rates, eta, roots, topology, rollback, copies, detection, origin, parent destruction and eviction; raw hits=104405, clears=54
+<end of output>
+Test time =   0.96 sec
+----------------------------------------------------------
+Test Passed.
+"reconciliation_reuse_correctness" end time: Oct 14 17:47 JST
+"reconciliation_reuse_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+15/24 Testing: msc_eta_contract
+15/24 Test: msc_eta_contract
+Command: "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake" "-DAIOI_EXECUTABLE=/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "-P" "/opt/benchmark/user/worktrees/snapshot/aioi/tests/integration/msc_eta_contract.cmake"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"msc_eta_contract" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"msc_eta_contract" end time: Oct 14 17:47 JST
+"msc_eta_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+16/24 Testing: local_msc_correctness
+16/24 Test: local_msc_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_local_msc_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"local_msc_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+MSC prior, independent sequence pruning, input invariance, ranking and budget checks passed
+<end of output>
+Test time =   0.24 sec
+----------------------------------------------------------
+Test Passed.
+"local_msc_correctness" end time: Oct 14 17:47 JST
+"local_msc_correctness" time elapsed: 00:00:00
+----------------------------------------------------------
+
+17/24 Testing: local_msc_contract
+17/24 Test: local_msc_contract
+Command: "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake" "-DAIOI_EXECUTABLE=/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "-P" "/opt/benchmark/user/worktrees/snapshot/aioi/tests/integration/local_msc_contract.cmake"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"local_msc_contract" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+-- Diagnostic invariance, true DTLX score, shared budget and unsupported-selection checks passed
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"local_msc_contract" end time: Oct 14 17:47 JST
+"local_msc_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+18/24 Testing: model_correctness
+18/24 Test: model_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_model_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"model_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+model checks: 86434 passed
+<end of output>
+Test time =   2.42 sec
+----------------------------------------------------------
+Test Passed.
+"model_correctness" end time: Oct 14 17:47 JST
+"model_correctness" time elapsed: 00:00:02
+----------------------------------------------------------
+
+19/24 Testing: input_contract
+19/24 Test: input_contract
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_input_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"input_contract" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+83 input-contract checks passed; 0 failed
+<end of output>
+Test time =   0.30 sec
+----------------------------------------------------------
+Test Passed.
+"input_contract" end time: Oct 14 17:47 JST
+"input_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+20/24 Testing: validate_dna
+20/24 Test: validate_dna
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "validate" "--species-tree" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.dna.fasta" "--mapping" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species_quality.tsv" "--datatype" "dna" "--model" "GTR+G4" "--species-units" "time"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"validate_dna" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:GTR+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "dna",
+  "model": "GTR+G4",
+  "resolved_frequency_mode": "",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 36,
+  "sites": 36,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"validate_dna" end time: Oct 14 17:47 JST
+"validate_dna" time elapsed: 00:00:00
+----------------------------------------------------------
+
+21/24 Testing: validate_aa
+21/24 Test: validate_aa
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "validate" "--species-tree" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.aa.fasta" "--mapping" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species_quality.tsv" "--datatype" "aa" "--model" "LG+G4" "--species-units" "time"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"validate_aa" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:LG+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "aa",
+  "model": "LG+G4",
+  "resolved_frequency_mode": "",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 12,
+  "sites": 12,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"validate_aa" end time: Oct 14 17:47 JST
+"validate_aa" time elapsed: 00:00:00
+----------------------------------------------------------
+
+22/24 Testing: validate_codon
+22/24 Test: validate_codon
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "validate" "--species-tree" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk" "--gene-tree" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk" "--alignment" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.codon.fasta" "--mapping" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv" "--species-quality" "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species_quality.tsv" "--datatype" "codon" "--model" "GY94+F3X4+G4" "--species-units" "time"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"validate_codon" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+{
+  "software_name": "aioi",
+  "software_version": "0.1.0-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:GY94+F3X4+G4:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "codon",
+  "model": "GY94+F3X4+G4",
+  "resolved_frequency_mode": "F3X4",
+  "species_count": 4,
+  "sequence_count": 5,
+  "alignment_columns": 36,
+  "sites": 12,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 2,
+  "stem_length": 2,
+  "observation_mode": "species-bernoulli",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.97999999999999998, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.98","detection_prob":"NA","source":"genome","species":"A"}},
+    {"species": "B", "detection_prob": 0.71999999999999997, "selected_from": "completeness", "source": "transcriptome", "supplied": {"completeness":"0.72","detection_prob":"NA","source":"transcriptome","species":"B"}},
+    {"species": "C", "detection_prob": 0.59999999999999998, "selected_from": "detection_prob", "source": "transcriptome", "supplied": {"completeness":"NA","detection_prob":"0.60","source":"transcriptome","species":"C"}},
+    {"species": "D", "detection_prob": 0.94999999999999996, "selected_from": "completeness", "source": "genome", "supplied": {"completeness":"0.95","detection_prob":"NA","source":"genome","species":"D"}}
+  ],
+  "warnings": [
+    "A: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "B: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "D: completeness is an uncalibrated copy-detection proxy; species Bernoulli sampling is an approximation",
+    "Root stem defaults to crown height; this is a computational assumption, not an estimated age",
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}
+<end of output>
+Test time =   0.00 sec
+----------------------------------------------------------
+Test Passed.
+"validate_codon" end time: Oct 14 17:47 JST
+"validate_codon" time elapsed: 00:00:00
+----------------------------------------------------------
+
+23/24 Testing: cli_contract
+23/24 Test: cli_contract
+Command: "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake" "-DAIOI_EXECUTABLE=/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "-DAIOI_SOURCE_DIR=/opt/benchmark/user/worktrees/snapshot/aioi" "-P" "/opt/benchmark/user/worktrees/snapshot/aioi/tests/integration/cli_contract.cmake"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"cli_contract" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.04 sec
+----------------------------------------------------------
+Test Passed.
+"cli_contract" end time: Oct 14 17:47 JST
+"cli_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+24/24 Testing: analysis_contract
+24/24 Test: analysis_contract
+Command: "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake" "-DAIOI_EXECUTABLE=/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi" "-DAIOI_SOURCE_DIR=/opt/benchmark/user/worktrees/snapshot/aioi" "-P" "/opt/benchmark/user/worktrees/snapshot/aioi/tests/integration/analysis_contract.cmake"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"analysis_contract" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.19 sec
+----------------------------------------------------------
+Test Passed.
+"analysis_contract" end time: Oct 14 17:47 JST
+"analysis_contract" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/24 Testing: tree_transfer_correctness
+8/24 Test: tree_transfer_correctness
+Command: "/opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native/aioi_tree_transfer_tests"
+Directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-native
+"tree_transfer_correctness" start time: Oct 14 17:47 JST
+Output:
+----------------------------------------------------------
+Tree transfer checks=15775; maximum scaled matrix error=1.98882e-15; maximum score error=3.41061e-13
+<end of output>
+Test time =  10.80 sec
+----------------------------------------------------------
+Test Passed.
+"tree_transfer_correctness" end time: Oct 14 17:47 JST
+"tree_transfer_correctness" time elapsed: 00:00:10
+----------------------------------------------------------
+
+End testing: Oct 14 17:47 JST

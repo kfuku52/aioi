@@ -1,0 +1,180 @@
+#include "aioi/progress.hpp"
+#include "aioi/error.hpp"
+#include <chrono>
+#include <cerrno>
+#include <cmath>
+#include <condition_variable>
+#include <cstdio>
+#include <cstring>
+#include <ctime>
+#include <exception>
+#include <fcntl.h>
+#include <fstream>
+#include <iomanip>
+#include <mutex>
+#include <sstream>
+#include <thread>
+#include <unistd.h>
+#include <sys/resource.h>
+#include <sys/stat.h>
+#ifdef __APPLE__
+#include <mach/mach.h>
+#endif
+
+namespace aioi {
+namespace {
+using Clock=std::chrono::steady_clock;
+thread_local ProgressSession* active=nullptr;
+struct Snapshot {
+    std::string scope="analysis",stage="initialization",phase="initialization",action="analysis_start",kind="unknown",stop_reason;
+    std::size_t search_id=0,round=0,evaluations=0,total=0,accepted=0,branch_updates=0;
+    JointScore score;
+    bool has_score=false,has_round_delta=false,budget_exhausted=false;
+    double round_delta=0;
+    int exit_code=-1;
+    Clock::time_point observed=Clock::now();
+};
+std::string num(double value) {if(!std::isfinite(value)) return "null";std::ostringstream out;out<<std::setprecision(17)<<value;return out.str();}
+std::optional<std::uint64_t> resident_bytes() {
+#ifdef __APPLE__
+    mach_task_basic_info_data_t info{};mach_msg_type_number_t count=MACH_TASK_BASIC_INFO_COUNT;
+    if(task_info(mach_task_self(),MACH_TASK_BASIC_INFO,reinterpret_cast<task_info_t>(&info),&count)!=KERN_SUCCESS) return {};
+    return info.resident_size;
+#elif defined(__linux__)
+    std::ifstream in("/proc/self/statm");std::uint64_t size=0,pages=0;const auto page_size=sysconf(_SC_PAGESIZE);
+    if(!(in>>size>>pages)||page_size<=0) return {};
+    return pages*static_cast<std::uint64_t>(page_size);
+#else
+    return {};
+#endif
+}
+std::optional<std::uint64_t> peak_bytes() {
+    rusage usage{};if(getrusage(RUSAGE_SELF,&usage)!=0) return {};
+    auto value=static_cast<std::uint64_t>(usage.ru_maxrss);
+#ifndef __APPLE__
+    value*=1024;
+#endif
+    return value;
+}
+std::string timestamp() {
+    const auto now=std::chrono::system_clock::now();const auto seconds=std::chrono::system_clock::to_time_t(now);
+    std::tm utc{};gmtime_r(&seconds,&utc);char buffer[32];std::strftime(buffer,sizeof(buffer),"%Y-%m-%dT%H:%M:%SZ",&utc);return buffer;
+}
+}
+struct ProgressSession::Impl {
+    std::unique_ptr<std::FILE,decltype(&std::fclose)> file{nullptr,&std::fclose};
+    std::mutex mutex;std::condition_variable changed;std::thread worker;
+    Snapshot state,previous_record;bool stopping=false,failed=false,finished=false,have_previous=false;
+    std::size_t cap,sequence=0;double interval;Clock::time_point start=Clock::now(),next_poll=start;
+    int exceptions=std::uncaught_exceptions();
+    Impl(const std::filesystem::path& path,double seconds,std::size_t evaluation_cap,bool force):cap(evaluation_cap),interval(seconds) {
+        if(!std::isfinite(seconds)||seconds<.001||seconds>86400) invalid("progress-interval must be in [0.001,86400] seconds");
+        int flags=O_WRONLY|O_CREAT|O_NONBLOCK|(force?O_TRUNC:O_EXCL);
+#ifdef O_NOFOLLOW
+        flags|=O_NOFOLLOW;
+#endif
+        const int fd=::open(path.c_str(),flags,0666);
+        if(fd<0) {if(errno==EEXIST) invalid("Progress output exists (use --force): "+path.string());throw Error(ExitCode::resource,"Cannot open progress log: "+path.string()+": "+std::strerror(errno));}
+        struct stat info{};
+        if(fstat(fd,&info)!=0||!S_ISREG(info.st_mode)) {::close(fd);invalid("Progress log must be a regular file");}
+        auto* stream=fdopen(fd,"w");if(!stream) {::close(fd);throw Error(ExitCode::resource,"Cannot open progress stream");}file.reset(stream);
+        write(state,"analysis_start");
+        worker=std::thread([this] {
+            try {
+            std::unique_lock lock(mutex);
+            while(!changed.wait_for(lock,std::chrono::duration<double>(interval),[this]{return stopping;})) write(state,"periodic");
+            } catch(...) {disable();}
+        });
+    }
+    void failure() noexcept {
+        if(!failed) std::fputs("aioi: progress logging failed; inference continues without further progress records\n",stderr);
+        failed=true;
+    }
+    void disable() noexcept {
+        try {std::lock_guard lock(mutex);failure();} catch(...) {/* A broken observer must not terminate inference. */}
+    }
+    void write(const Snapshot& value,std::string_view event) noexcept {
+        if(failed) return;
+        try {
+            const auto now=Clock::now();const bool same=have_previous&&value.scope==previous_record.scope&&value.search_id==previous_record.search_id&&value.stage==previous_record.stage;
+            const double ll=value.score.sequence+value.score.reconciliation;
+            std::ostringstream out;out<<std::setprecision(17);
+            out<<"{\"schema_version\":\"0.1.0\",\"kind\":\"aioi_inference_progress\",\"record\":"<<++sequence
+               <<",\"timestamp_utc\":"<<json_string(timestamp())<<",\"elapsed_seconds\":"<<std::chrono::duration<double>(now-start).count()
+               <<",\"snapshot_age_seconds\":"<<std::chrono::duration<double>(now-value.observed).count()
+               <<",\"event\":"<<json_string(event)<<",\"scope\":"<<json_string(value.scope)<<",\"stage\":"<<json_string(value.stage)
+               <<",\"phase\":"<<json_string(value.phase)<<",\"action\":"<<json_string(value.action)
+               <<",\"search_id\":"<<(value.search_id?std::to_string(value.search_id):"null")<<",\"round\":"<<value.round
+               <<",\"evaluations\":"<<value.evaluations<<",\"total_evaluations\":"<<value.total<<",\"evaluation_cap\":"<<cap
+               <<",\"score_semantics\":\"committed_incumbent_at_last_safe_checkpoint\",\"objective_kind\":"<<json_string(value.kind)
+               <<",\"log_sequence\":"<<(value.has_score?num(value.score.sequence):"null")
+               <<",\"log_reconciliation\":"<<(value.has_score?num(value.score.reconciliation):"null")
+               <<",\"log_parameter_prior\":"<<(value.has_score?num(value.score.parameter_prior):"null")
+               <<",\"log_likelihood\":"<<(value.has_score?num(ll):"null")<<",\"objective\":"<<(value.has_score?num(value.score.objective):"null")
+               <<",\"objective_delta_since_previous\":"<<(same&&value.has_score&&previous_record.has_score?num(value.score.objective-previous_record.score.objective):"null")
+               <<",\"log_likelihood_delta_since_previous\":"<<(same&&value.has_score&&previous_record.has_score?num(ll-(previous_record.score.sequence+previous_record.score.reconciliation)):"null")
+               <<",\"round_objective_improvement\":"<<(value.has_round_delta?num(value.round_delta):"null")
+               <<",\"accepted_moves\":"<<value.accepted<<",\"branch_updates\":"<<value.branch_updates
+               <<",\"budget_exhausted\":"<<(value.budget_exhausted?"true":"false")<<",\"stop_reason\":"<<json_string(value.stop_reason)
+               <<",\"exit_code\":"<<(value.exit_code<0?"null":std::to_string(value.exit_code));
+            const auto rss=resident_bytes(),peak=peak_bytes();
+            out<<",\"rss_bytes\":"<<(rss?std::to_string(*rss):"null")<<",\"peak_rss_bytes\":"<<(peak?std::to_string(*peak):"null")<<"}\n";
+            const auto line=out.str();if(std::fwrite(line.data(),1,line.size(),file.get())!=line.size()||std::fflush(file.get())!=0) {failure();return;}
+            previous_record=value;have_previous=true;
+        } catch(...) {failure();}
+    }
+    void store(Snapshot value,bool force) noexcept {
+        try {std::lock_guard lock(mutex);state=std::move(value);if(force) write(state,"update");} catch(...) {disable();}
+    }
+    ~Impl() {
+        {std::lock_guard lock(mutex);stopping=true;if(!finished) {state.action=std::uncaught_exceptions()>exceptions?"exception":"session_closed";write(state,"aborted");}}
+        changed.notify_all();if(worker.joinable()) worker.join();
+    }
+};
+ProgressSession::ProgressSession(const std::filesystem::path& path,double interval,std::size_t cap,bool force)
+    :impl_(std::make_unique<Impl>(path,interval,cap,force)),previous_(active) {active=this;}
+ProgressSession::~ProgressSession() {active=previous_;}
+void ProgressSession::publish(std::string_view action,bool force) noexcept {
+    try {
+        const auto now=Clock::now();if(!force&&now<impl_->next_poll) return;impl_->next_poll=now+std::chrono::milliseconds(100);
+        Snapshot value;value.stage=stage_;value.phase=phase_;value.action=action;value.observed=now;value.total=completed_evaluations_+auxiliary_;
+        if(search_) {
+            const auto& result=search_->result_;value.scope="search";value.search_id=search_->id_;value.round=result.rounds;
+            value.evaluations=result.evaluations;value.total+=result.evaluations;value.score=result.score;value.has_score=true;
+            value.kind=search_->objective_kind_;value.accepted=result.accepted_moves;value.branch_updates=result.branch_updates;
+            value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
+            value.has_round_delta=search_->round_started_;value.round_delta=result.score.objective-search_->round_start_;
+        }
+        impl_->store(std::move(value),force);
+    } catch(...) {impl_->disable();}
+}
+void ProgressSession::auxiliary_evaluations(std::size_t n) noexcept {auxiliary_=n;publish("auxiliary_evaluations",true);}
+void ProgressSession::analysis_state(std::string_view phase,const SearchResult& result) noexcept {
+    try {
+    Snapshot value;value.stage="finalization";value.phase=phase;value.action="phase_start";value.kind="returned_result_objective";
+    value.round=result.rounds;value.evaluations=value.total=result.evaluations;value.score=result.score;value.has_score=true;
+    value.accepted=result.accepted_moves;value.branch_updates=result.branch_updates;value.budget_exhausted=result.budget_exhausted;value.stop_reason=result.stop_reason;
+    impl_->store(std::move(value),true);
+    } catch(...) {impl_->disable();}
+}
+void ProgressSession::finish(const SearchResult& result,int code) noexcept {
+    try {
+    analysis_state("complete",result);
+    {std::lock_guard lock(impl_->mutex);impl_->state.action="complete";impl_->state.exit_code=code;impl_->state.observed=Clock::now();impl_->write(impl_->state,"complete");impl_->finished=true;impl_->stopping=true;}
+    impl_->changed.notify_all();
+    } catch(...) {impl_->disable();}
+}
+ProgressSearch::ProgressSearch(const SearchResult& result,std::string_view kind) noexcept:session_(active),result_(result),objective_kind_(kind) {
+    if(session_) {previous_=session_->search_;session_->search_=this;id_=++session_->next_search_;session_->publish("search_start",true);}
+}
+ProgressSearch::~ProgressSearch() {
+    if(session_) {session_->publish("search_end",true);session_->completed_evaluations_+=result_.evaluations;session_->search_=previous_;}
+}
+ProgressPhase::ProgressPhase(std::string_view phase) noexcept:session_(active) {if(session_) {previous_=session_->phase_;session_->phase_=phase;session_->publish("checkpoint",false);}}
+ProgressPhase::~ProgressPhase() {if(session_) {session_->phase_=previous_;session_->publish("checkpoint",false);}}
+ProgressStage::ProgressStage(std::string_view stage) noexcept:session_(active) {if(session_) {previous_=session_->stage_;session_->stage_=stage;}}
+ProgressStage::~ProgressStage() {if(session_) session_->stage_=previous_;}
+void progress_poll() noexcept {if(active) active->publish("checkpoint",false);}
+void progress_mark(std::string_view action) noexcept {if(active) active->publish(action,true);}
+void progress_round_start() noexcept {if(active&&active->search_) {active->search_->round_start_=active->search_->result_.score.objective;active->search_->round_started_=true;active->publish("round_start",true);}}
+}

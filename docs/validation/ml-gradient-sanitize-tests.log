@@ -1,0 +1,54 @@
+Internal ctest changing into directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient-sanitize
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient-sanitize
+      Start  1: lu_batch_correctness
+      Start  2: positive_recipients_correctness
+      Start  3: solver_layout_correctness
+      Start  4: root_stream_correctness
+      Start  5: inside_reuse_correctness
+      Start  6: directional_root_correctness
+ 1/24 Test  #3: solver_layout_correctness ..........   Passed    1.49 sec
+      Start  7: recipient_nni_correctness
+ 2/24 Test  #4: root_stream_correctness ............   Passed    4.96 sec
+      Start  8: tree_transfer_correctness
+ 3/24 Test  #1: lu_batch_correctness ...............   Passed    6.45 sec
+      Start  9: spr_stream_correctness
+ 4/24 Test  #9: spr_stream_correctness .............   Passed    7.52 sec
+      Start 10: reconciliation_gradient
+ 5/24 Test  #5: inside_reuse_correctness ...........   Passed   27.07 sec
+      Start 11: rate_reuse_correctness
+ 6/24 Test #10: reconciliation_gradient ............   Passed   28.74 sec
+      Start 12: timing_correctness
+ 7/24 Test #12: timing_correctness .................   Passed    0.28 sec
+      Start 13: timing_contract
+ 8/24 Test #13: timing_contract ....................   Passed    1.30 sec
+      Start 14: reconciliation_reuse_correctness
+ 9/24 Test  #2: positive_recipients_correctness ....   Passed   51.51 sec
+      Start 15: msc_eta_contract
+10/24 Test #15: msc_eta_contract ...................   Passed    0.32 sec
+      Start 16: local_msc_correctness
+11/24 Test #16: local_msc_correctness ..............   Passed    0.40 sec
+      Start 17: local_msc_contract
+12/24 Test #17: local_msc_contract .................   Passed    1.09 sec
+      Start 18: model_correctness
+13/24 Test #11: rate_reuse_correctness .............   Passed   32.23 sec
+      Start 19: input_contract
+14/24 Test #19: input_contract .....................   Passed    0.28 sec
+      Start 20: validate_dna
+15/24 Test #20: validate_dna .......................   Passed    0.02 sec
+      Start 21: validate_aa
+16/24 Test #21: validate_aa ........................   Passed    0.02 sec
+      Start 22: validate_codon
+17/24 Test #22: validate_codon .....................   Passed    0.02 sec
+      Start 23: cli_contract
+18/24 Test #23: cli_contract .......................   Passed    0.28 sec
+      Start 24: analysis_contract
+19/24 Test #24: analysis_contract ..................   Passed    2.99 sec
+20/24 Test #14: reconciliation_reuse_correctness ...   Passed   28.81 sec
+21/24 Test #18: model_correctness ..................   Passed   76.08 sec
+22/24 Test  #6: directional_root_correctness .......   Passed  154.17 sec
+23/24 Test  #7: recipient_nni_correctness ..........   Passed  196.75 sec
+24/24 Test  #8: tree_transfer_correctness ..........   Passed  311.38 sec
+
+100% tests passed, 0 tests failed out of 24
+
+Total Test time (real) = 316.34 sec

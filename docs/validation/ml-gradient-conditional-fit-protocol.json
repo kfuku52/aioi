@@ -1,0 +1,18 @@
+{
+  "kind": "development fixed-tree conditional fits, not all-ML convergence",
+  "engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient/aioi_rate_gradient_profile",
+    "executable_sha256": "efd2fcd4f5ebc2aab1ed9ef1bbbc7103eb0618d9b1834f28f1f4783051abc112",
+    "libraries": {
+      "/opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient/lib/libhmsbeagle-cpu.41.so": "0d999f8a2539e1abe5bc72e78151b348ad28d72241dfea36a04fa1031007d172",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+    }
+  },
+  "cap": 200,
+  "wall": 60,
+  "eta": 0.3,
+  "seed": 2026122501,
+  "no_deployment_selection": true,
+  "logical_gradient_trial": "one score+gradient point; derivative solves separately counted; one additional mandatory verifier"
+}

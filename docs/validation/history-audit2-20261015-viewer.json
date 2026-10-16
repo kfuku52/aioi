@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "comparison_manifests": 112,
+  "verified_source_documents": 560,
+  "history_statuses": {
+    "available": 336,
+    "missing": 224
+  },
+  "nwkit_implementation_commit": "0eacbdd8",
+  "checks": [
+    "source byte SHA-256",
+    "shared context provenance",
+    "document schema and transformation semantics",
+    "view compatibility"
+  ]
+}

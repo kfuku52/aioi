@@ -1,0 +1,3578 @@
+{
+  "status": "verified",
+  "date_jst": "2026-10-17 08:06 JST",
+  "version": "0.1.1-dev",
+  "pre_push_base": "09848596f7ec21943987c53031d6771fc2687e84",
+  "main_parent": "f7a7dac",
+  "implementation_parent": "f0bac81",
+  "engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-main-delivery-native/aioi",
+    "executable_sha256": "2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-main-delivery-native/lib/libhmsbeagle-cpu.41.so": "cc48ca6ec1a3329dd66d2a08c34eb4cc84d876ceac8389a179fa7991779e07c7",
+      "/opt/benchmark/user/repos/aioi/build-main-delivery-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+    }
+  },
+  "core_sha256": "a7cec02e7e6c7d24637f8547c3d51e4e29f4f997409febcd08e3aa847304b90f",
+  "tests": {
+    "native": 45,
+    "asan_ubsan": 40,
+    "asan_options": "detect_leaks=0; no LSan claim",
+    "final_cli_contract_rechecks": 10,
+    "reference": 12,
+    "reference_details": "57-case reference-enabled run passed53, four NumPy CPython3.12/3.14 ABI import failures rerun successfully with compatible3.14 package path; no checks relaxed",
+    "policy_check": "scripts/check_repository.py --base5ec95c9fea47a64845f0da844588b902b61bd838 passed; generated aioi policy/skills sync --check passed"
+  },
+  "cli": {
+    "status": "verified",
+    "cases": [
+      {
+        "case": "evaluate-fixed-DL-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DL-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DL-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DL-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTL-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTL-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTL-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTL-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTLX-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTLX-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTLX-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-fixed-DTLX-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DL-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 12978,
+            "after": 12978
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DL-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 12978,
+            "after": 12978
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DL-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 12978,
+            "after": 12978
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DL-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 12978,
+            "after": 12978
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTL-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 15306,
+            "after": 15306
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTL-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 15306,
+            "after": 15306
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTL-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 15306,
+            "after": 15306
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTL-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 15306,
+            "after": 15306
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTLX-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 21936,
+            "after": 21936
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTLX-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 21936,
+            "after": 21936
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTLX-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 21936,
+            "after": 21936
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "evaluate-ml-DTLX-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 21936,
+            "after": 21936
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DL-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DL-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DL-uniform-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DL-uniform-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTL-crown-at-least-one.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTL-crown-none.new.off.json",
+        "exit_code": 0,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTL-uniform-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTL-uniform-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTLX-crown-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTLX-crown-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTLX-uniform-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-fixed-DTLX-uniform-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DL-crown-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DL-crown-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DL-uniform-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DL-uniform-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTL-crown-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTL-crown-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTL-uniform-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTL-uniform-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTL:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTL:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTLX-crown-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTLX-crown-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTLX-uniform-at-least-one.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      },
+      {
+        "case": "infer-ml-DTLX-uniform-none.new.off.json",
+        "exit_code": 6,
+        "explicit_metadata_changes": [
+          {
+            "field": "parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes",
+            "before": 0,
+            "after": 0
+          },
+          {
+            "field": "model_id",
+            "before": "baseline:DNA:JC+G4:DTLX:undated:X1",
+            "after": "baseline:DNA:JC+G4:DTLX:undated:constant:X1"
+          }
+        ]
+      }
+    ],
+    "scientific_groups": 816,
+    "baseline": "Frozen actual2310 binary output at f0bac81; version bump and existing main model_id metadata retained",
+    "engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/build-main-delivery-native/aioi",
+      "executable_sha256": "2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/build-main-delivery-native/lib/libhmsbeagle-cpu.41.so": "cc48ca6ec1a3329dd66d2a08c34eb4cc84d876ceac8389a179fa7991779e07c7",
+        "/opt/benchmark/user/repos/aioi/build-main-delivery-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    }
+  },
+  "oracle": {
+    "status": "passed",
+    "paired_cases": 48,
+    "wire_Decimal80_replays": 48,
+    "fixed_state_restorations": 48,
+    "max_absolute_wire_replay_error": 3.552713678800501e-15,
+    "baseline_sha256": "2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce",
+    "aioi_sha256": "2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce",
+    "cases": [
+      {
+        "id": "evaluate-fixed-DL-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-fixed-DL-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-fixed-DL-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "evaluate-fixed-DL-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "evaluate-fixed-DTL-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "evaluate-fixed-DTL-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "evaluate-fixed-DTL-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-fixed-DTL-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-fixed-DTLX-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "evaluate-fixed-DTLX-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "evaluate-fixed-DTLX-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-fixed-DTLX-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DL-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DL-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 3.552713678800501e-15
+      },
+      {
+        "id": "evaluate-ml-DL-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DL-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 3.552713678800501e-15
+      },
+      {
+        "id": "evaluate-ml-DTL-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DTL-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "evaluate-ml-DTL-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "evaluate-ml-DTL-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DTLX-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DTLX-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "evaluate-ml-DTLX-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "evaluate-ml-DTLX-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "infer-fixed-DL-uniform-none",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-fixed-DL-uniform-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-fixed-DL-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-fixed-DL-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-fixed-DTL-uniform-none",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-fixed-DTL-uniform-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "infer-fixed-DTL-crown-none",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-fixed-DTL-crown-at-least-one",
+        "exit_code": 0,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-fixed-DTLX-uniform-none",
+        "exit_code": 6,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-fixed-DTLX-uniform-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-fixed-DTLX-crown-none",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-fixed-DTLX-crown-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-ml-DL-uniform-none",
+        "exit_code": 6,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-ml-DL-uniform-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "infer-ml-DL-crown-none",
+        "exit_code": 6,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "infer-ml-DL-crown-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-ml-DTL-uniform-none",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-ml-DTL-uniform-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "infer-ml-DTL-crown-none",
+        "exit_code": 6,
+        "wire_replay_error": 8.881784197001252e-16
+      },
+      {
+        "id": "infer-ml-DTL-crown-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-ml-DTLX-uniform-none",
+        "exit_code": 6,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-ml-DTLX-uniform-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 0.0
+      },
+      {
+        "id": "infer-ml-DTLX-crown-none",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      },
+      {
+        "id": "infer-ml-DTLX-crown-at-least-one",
+        "exit_code": 6,
+        "wire_replay_error": 1.7763568394002505e-15
+      }
+    ],
+    "limits": "One four-copy fixture. Default scientific scores, solver and search counters are exact; new state/document fields are intentional additive output."
+  },
+  "five": [
+    {
+      "status": "verified",
+      "rows": 560,
+      "statuses": {
+        "success": 560
+      },
+      "native_fresh": 336,
+      "generax_exact_reused": 224,
+      "metadata": "Only explicit model_id constant-branch segment and software_version trace bump; parameter memory bytes recorded separately. All other scientific groups/tree/trace exact.",
+      "accounting": [
+        {
+          "dataset": "fresh:pure-00-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-00-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-00-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-00-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-00-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-00-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 277557,
+          "after": 277557
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31131,
+          "after": 31131
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48195,
+          "after": 48195
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31131,
+          "after": 31131
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48195,
+          "after": 48195
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 277557,
+          "after": 277557
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31131,
+          "after": 31131
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48195,
+          "after": 48195
+        },
+        {
+          "dataset": "fresh:pure-00-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 277557,
+          "after": 277557
+        },
+        {
+          "dataset": "fresh:pure-01-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-01-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 535515,
+          "after": 535515
+        },
+        {
+          "dataset": "fresh:pure-01-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-01-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 535515,
+          "after": 535515
+        },
+        {
+          "dataset": "fresh:pure-01-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-01-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 578306,
+          "after": 578306
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76731,
+          "after": 76731
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78219,
+          "after": 78219
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 1693615,
+          "after": 1693615
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 1138799,
+          "after": 1138799
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 101499,
+          "after": 101499
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 805755,
+          "after": 805755
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76635,
+          "after": 76635
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 837326,
+          "after": 837326
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76731,
+          "after": 76731
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78219,
+          "after": 78219
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76731,
+          "after": 76731
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78219,
+          "after": 78219
+        },
+        {
+          "dataset": "fresh:pure-01-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 1693615,
+          "after": 1693615
+        },
+        {
+          "dataset": "fresh:pure-02-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-02-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-02-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-02-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-02-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-02-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 277557,
+          "after": 277557
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31131,
+          "after": 31131
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48195,
+          "after": 48195
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31131,
+          "after": 31131
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48195,
+          "after": 48195
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 277557,
+          "after": 277557
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48195,
+          "after": 48195
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 277557,
+          "after": 277557
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48219,
+          "after": 48219
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 576677,
+          "after": 576677
+        },
+        {
+          "dataset": "fresh:pure-02-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31155,
+          "after": 31155
+        },
+        {
+          "dataset": "fresh:pure-03-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 535515,
+          "after": 535515
+        },
+        {
+          "dataset": "fresh:pure-03-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-03-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-03-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-03-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-03-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 535515,
+          "after": 535515
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 535515,
+          "after": 535515
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 535515,
+          "after": 535515
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78171,
+          "after": 78171
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 1692831,
+          "after": 1692831
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76683,
+          "after": 76683
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 1041581,
+          "after": 1041581
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76227,
+          "after": 76227
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 77715,
+          "after": 77715
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76635,
+          "after": 76635
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78123,
+          "after": 78123
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 972048,
+          "after": 972048
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76371,
+          "after": 76371
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 77859,
+          "after": 77859
+        },
+        {
+          "dataset": "fresh:pure-03-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 1544189,
+          "after": 1544189
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 140944,
+          "after": 140944
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-00-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46251,
+          "after": 46251
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47739,
+          "after": 47739
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 250538,
+          "after": 250538
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46251,
+          "after": 46251
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47739,
+          "after": 47739
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 250538,
+          "after": 250538
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46251,
+          "after": 46251
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47739,
+          "after": 47739
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 250538,
+          "after": 250538
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47691,
+          "after": 47691
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 219373,
+          "after": 219373
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46203,
+          "after": 46203
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 205422,
+          "after": 205422
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46251,
+          "after": 46251
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47715,
+          "after": 47715
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46203,
+          "after": 46203
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47691,
+          "after": 47691
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 205422,
+          "after": 205422
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46179,
+          "after": 46179
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47667,
+          "after": 47667
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 261098,
+          "after": 261098
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46179,
+          "after": 46179
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 47643,
+          "after": 47643
+        },
+        {
+          "dataset": "fresh:dtlx-01-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 267099,
+          "after": 267099
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52332,
+          "after": 52332
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 263332,
+          "after": 263332
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 35364,
+          "after": 35364
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 263332,
+          "after": 263332
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 35244,
+          "after": 35244
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52332,
+          "after": 52332
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 35364,
+          "after": 35364
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52332,
+          "after": 52332
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 264220,
+          "after": 264220
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 35268,
+          "after": 35268
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52284,
+          "after": 52284
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 253324,
+          "after": 253324
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 35268,
+          "after": 35268
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52308,
+          "after": 52308
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 253444,
+          "after": 253444
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52308,
+          "after": 52308
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 253444,
+          "after": 253444
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 35268,
+          "after": 35268
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 243615,
+          "after": 243615
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33687,
+          "after": 33687
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50799,
+          "after": 50799
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33687,
+          "after": 33687
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50799,
+          "after": 50799
+        },
+        {
+          "dataset": "fresh:dtlx-02-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 247759,
+          "after": 247759
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49614,
+          "after": 49614
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 299694,
+          "after": 299694
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49566,
+          "after": 49566
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 302430,
+          "after": 302430
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 319711,
+          "after": 319711
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49662,
+          "after": 49662
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 302430,
+          "after": 302430
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49590,
+          "after": 49590
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49614,
+          "after": 49614
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 299694,
+          "after": 299694
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49590,
+          "after": 49590
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 214657,
+          "after": 214657
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49638,
+          "after": 49638
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51414,
+          "after": 51414
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 319711,
+          "after": 319711
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51462,
+          "after": 51462
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 261723,
+          "after": 261723
+        },
+        {
+          "dataset": "fresh:dtlx-03-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 49566,
+          "after": 49566
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 148976,
+          "after": 148976
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33312,
+          "after": 33312
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50424,
+          "after": 50424
+        },
+        {
+          "dataset": "fresh:dtlx-04-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 173624,
+          "after": 173624
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51300,
+          "after": 51300
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52788,
+          "after": 52788
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 365126,
+          "after": 365126
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76236,
+          "after": 76236
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 365126,
+          "after": 365126
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51300,
+          "after": 51300
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 365126,
+          "after": 365126
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51300,
+          "after": 51300
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52788,
+          "after": 52788
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51300,
+          "after": 51300
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76236,
+          "after": 76236
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 365126,
+          "after": 365126
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51300,
+          "after": 51300
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52788,
+          "after": 52788
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 365126,
+          "after": 365126
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 53217,
+          "after": 53217
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 54705,
+          "after": 54705
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 276821,
+          "after": 276821
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 52836,
+          "after": 52836
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 340926,
+          "after": 340926
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 51228,
+          "after": 51228
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 283189,
+          "after": 283189
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 53337,
+          "after": 53337
+        },
+        {
+          "dataset": "fresh:dtlx-05-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 54825,
+          "after": 54825
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 25899,
+          "after": 25899
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 42867,
+          "after": 42867
+        },
+        {
+          "dataset": "fresh:dtlx-06-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 134003,
+          "after": 134003
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 60867,
+          "after": 60867
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 419895,
+          "after": 419895
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59259,
+          "after": 59259
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 419895,
+          "after": 419895
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59739,
+          "after": 59739
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 60867,
+          "after": 60867
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.15-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59259,
+          "after": 59259
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.15-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 60771,
+          "after": 60771
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.15-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 324327,
+          "after": 324327
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.15-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59451,
+          "after": 59451
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.15-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 60771,
+          "after": 60771
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.15-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 282271,
+          "after": 282271
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.3-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59379,
+          "after": 59379
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.3-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 60939,
+          "after": 60939
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.3-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 307107,
+          "after": 307107
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.3-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 60939,
+          "after": 60939
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.3-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 307107,
+          "after": 307107
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.3-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59859,
+          "after": 59859
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.6-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 387843,
+          "after": 387843
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.6-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59403,
+          "after": 59403
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.6-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 84123,
+          "after": 84123
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.6-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 59787,
+          "after": 59787
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.6-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 61011,
+          "after": 61011
+        },
+        {
+          "dataset": "fresh:dtlx-07-eta0.6-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 428871,
+          "after": 428871
+        },
+        {
+          "dataset": "fresh:msc-00-etaNone-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:msc-00-etaNone-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:msc-00-etaNone-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:msc-00-etaNone-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:msc-00-etaNone-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:msc-00-etaNone-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:msc-01-etaNone-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:msc-01-etaNone-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 208308,
+          "after": 208308
+        },
+        {
+          "dataset": "fresh:msc-01-etaNone-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:msc-01-etaNone-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 567618,
+          "after": 567618
+        },
+        {
+          "dataset": "fresh:msc-01-etaNone-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76779,
+          "after": 76779
+        },
+        {
+          "dataset": "fresh:msc-01-etaNone-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 78267,
+          "after": 78267
+        },
+        {
+          "dataset": "fresh:msc-02-etaNone-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:msc-02-etaNone-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48099,
+          "after": 48099
+        },
+        {
+          "dataset": "fresh:msc-02-etaNone-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 178115,
+          "after": 178115
+        },
+        {
+          "dataset": "fresh:msc-02-etaNone-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31131,
+          "after": 31131
+        },
+        {
+          "dataset": "fresh:msc-02-etaNone-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48099,
+          "after": 48099
+        },
+        {
+          "dataset": "fresh:msc-02-etaNone-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 143750,
+          "after": 143750
+        },
+        {
+          "dataset": "fresh:msc-03-etaNone-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76131,
+          "after": 76131
+        },
+        {
+          "dataset": "fresh:msc-03-etaNone-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 100947,
+          "after": 100947
+        },
+        {
+          "dataset": "fresh:msc-03-etaNone-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 564242,
+          "after": 564242
+        },
+        {
+          "dataset": "fresh:msc-03-etaNone-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 100947,
+          "after": 100947
+        },
+        {
+          "dataset": "fresh:msc-03-etaNone-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 559538,
+          "after": 559538
+        },
+        {
+          "dataset": "fresh:msc-03-etaNone-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 76011,
+          "after": 76011
+        },
+        {
+          "dataset": "fresh:dl-00-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dl-00-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dl-00-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dl-00-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 33264,
+          "after": 33264
+        },
+        {
+          "dataset": "fresh:dl-00-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 50232,
+          "after": 50232
+        },
+        {
+          "dataset": "fresh:dl-00-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 186208,
+          "after": 186208
+        },
+        {
+          "dataset": "fresh:dl-01-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 44916,
+          "after": 44916
+        },
+        {
+          "dataset": "fresh:dl-01-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46404,
+          "after": 46404
+        },
+        {
+          "dataset": "fresh:dl-01-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 231924,
+          "after": 231924
+        },
+        {
+          "dataset": "fresh:dl-01-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 44916,
+          "after": 44916
+        },
+        {
+          "dataset": "fresh:dl-01-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 46404,
+          "after": 46404
+        },
+        {
+          "dataset": "fresh:dl-01-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 231924,
+          "after": 231924
+        },
+        {
+          "dataset": "fresh:dl-02-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:dl-02-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:dl-02-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:dl-02-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 86244,
+          "after": 86244
+        },
+        {
+          "dataset": "fresh:dl-02-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 31107,
+          "after": 31107
+        },
+        {
+          "dataset": "fresh:dl-02-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 48075,
+          "after": 48075
+        },
+        {
+          "dataset": "fresh:dl-03-n100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 79212,
+          "after": 79212
+        },
+        {
+          "dataset": "fresh:dl-03-n100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 80700,
+          "after": 80700
+        },
+        {
+          "dataset": "fresh:dl-03-n100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 684783,
+          "after": 684783
+        },
+        {
+          "dataset": "fresh:dl-03-n500",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 79212,
+          "after": 79212
+        },
+        {
+          "dataset": "fresh:dl-03-n500",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 80700,
+          "after": 80700
+        },
+        {
+          "dataset": "fresh:dl-03-n500",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 671103,
+          "after": 671103
+        }
+      ],
+      "accounting_delta_range_bytes": [
+        0,
+        0
+      ]
+    },
+    {
+      "status": "verified",
+      "rows": 5,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "native_fresh": 3,
+      "generax_exact_reused": 2,
+      "metadata": "Only explicit model_id constant-branch segment and software_version trace bump; parameter memory bytes recorded separately. All other scientific groups/tree/trace exact.",
+      "accounting": [
+        {
+          "dataset": "scale10k:s1000-g10000-jc100",
+          "method": "aioi_DL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "dataset": "scale10k:s1000-g10000-jc100",
+          "method": "aioi_DTL",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 0,
+          "after": 0
+        },
+        {
+          "dataset": "scale10k:s1000-g10000-jc100",
+          "method": "aioi_DTLX",
+          "field": "DTL_rate_cache_peak_accounted_bytes",
+          "before": 0,
+          "after": 0
+        }
+      ],
+      "accounting_delta_range_bytes": [
+        0,
+        0
+      ]
+    }
+  ],
+  "five_audits": [
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "10b7deba7610a8473bdb4f7f0e7ac37f8e124f6650e7fcfa215fe5dcbf388fb4"
+    },
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 5,
+        "exact_process_peak_rss": 5,
+        "command_contracts": 5,
+        "native_schema_budget_trace": 3,
+        "independent_RF": 6,
+        "independent_family_means": 5
+      },
+      "rows": 5,
+      "datasets": 1,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "reused": 2,
+      "protocol_sha256": "eb895c4d43b5b1e0e65d36d978db3402814f52b121882981722e700925f03e23"
+    }
+  ],
+  "integrated_schema_checks": 339,
+  "preservation": {
+    "original_bundle_files": 21,
+    "full_input_files": 6,
+    "current_c824_binary_core_libraries_unchanged": true,
+    "historical_b787_unchanged": true,
+    "main_README_asset_files": 4,
+    "untracked_assets": "assets/readme/candidates/ left untouched",
+    "no_current_ML_signals_or_restart": true,
+    "no_recurring_automation_created_or_resumed": true
+  },
+  "merge_notes": [
+    "Generic dated/scaled backend and concrete undated ownership both supported; no dummy fallback",
+    "Existing SPR pimpl/copy/move/moved-from and fingerprint-collision API retained around exact interned traversal",
+    "Inverse NNI rollback and certified frontier combined; constructor/source mismatch detected by initial native failures and corrected to the one owned restored candidate",
+    "Dated CLI options/metadata retained; constant undated saved states and optional history restored; dated/scaled traceback and analytic gradients explicitly unsupported",
+    "Software version bumped; model_id constant-branch segment and software_version trace differences explicit, memory byte differences separately recorded"
+  ],
+  "limits": "No new causal performance claim. Prior large-prefix RSS regression is unresolved. Scale statuses remain timeout/partial; full1000x10000 ML convergence/final fitted-state replay is not established by these checks. Linux/GitHub CI awaits push. No branch/protection/settings bypass.",
+  "policy": {
+    "source_repository": "kfuku52/kf-agent-policy",
+    "source_commit": "f2728a7",
+    "version": "10",
+    "managed_skills": [
+      "benchmark-performance@3",
+      "optimize-github-actions@2",
+      "prepare-github-push@4"
+    ]
+  },
+  "source_sha256": {
+    "src/cli/analysis.cpp": "7844a51e3161fa0e409f478028ddd12d7136cde373f99cffb87df855f722a0d7",
+    "src/cli/history_io.cpp": "dcfebd7a0f49cb7b92c5c1533158b8478185eab6eee56bf2aebfbb9d78995077",
+    "src/cli/main.cpp": "81ba553658ce16ba4a546fdbecfc685a65e925de787d9dd43eb34687fe27bc84",
+    "src/io/input.cpp": "3a645efdaa56e0f3f88739e1cb438baf92172bf234f7ad09e4b90b0eb6351271",
+    "src/io/json.cpp": "200845be5dd52eb7af3b403de0bfd791375a8877c2d8d69a3f7977811fc00de0",
+    "src/io/sha256.cpp": "4ac21965cf041dc6340b83fc80d2947629d8c85ef4bd9f788178bf24321370a4",
+    "src/io/validation.cpp": "fa4f5504ddd1d22695a32667f77c2993f215f3f91b1e2cfa57a0ace0d9e2a933",
+    "src/numerics/dense_lu.cpp": "aebf306cfc295dccdd3c223e68d1a5c0215126d16fc706ed0d6dc07324a022ec",
+    "src/numerics/progress.cpp": "9037a456ed4b95b8adb6d44b5eb01884e1875b16be49bb88e1bd733d00287e9a",
+    "src/numerics/timing.cpp": "b99512ac4fbedea6299cea9186c28c7a908e6326969783db94aa5f2d006be195",
+    "src/numerics/tree_transfer_solve.cpp": "7bf9f927a3a7faa0533dcbce48f1a26d661d1f7f3e1e12197ef5a2f66d241332",
+    "src/observation/quality.cpp": "08f8ef693732ef592dc21ceb9f2a8fdcce08fd71355225dd357871857fa8acea",
+    "src/reconciliation/dated.cpp": "3b351951e460ad8ba3abf236189143992bf03293a5b020b2d218f9e3bc959886",
+    "src/reconciliation/dl_derivation.cpp": "5efe3f4a11d856aeeb6dc2991722b02d01836a0f9eaa06f72855ef7e13ba6fd3",
+    "src/reconciliation/dl_replay.cpp": "44351dcd2dca56694d9d4d19c0bdd3007b11e5f2ec38708621b7c93af43605ff",
+    "src/reconciliation/history.cpp": "a952103e2ac74e95515621d03d0a1504bc57ef89101e92b7b8b4111a15057537",
+    "src/reconciliation/history_document.cpp": "83657762d2d67cc1d776077330c83ce076d97f8b5fec2e08c1c1084d3faa46d4",
+    "src/reconciliation/history_replay.cpp": "644688bc4305de4cd7d7a2826c28cf7e1f7bc1368fc2a6a1297869b244f1907d",
+    "src/reconciliation/paired_recipients.cpp": "c050b61f4c6b3e20d2743be3a65f891e2a7deb8ab188e85607e41c82d58ec086",
+    "src/reconciliation/positive_recipients.cpp": "e4d235431feaf596b6456f1045c11d0716aa148fef5686a21ff8730debcae8aa",
+    "src/reconciliation/undated.cpp": "ae01c9a2a928fe955b267ffb8462dc0857e990dbbe5c3c96b61aa7d58bf6d709",
+    "src/research/coalescent.cpp": "d48db4d6847a81342cc18f343a59f60dadaa5bb9f1591682266f14a782060160",
+    "src/research/local_msc.cpp": "6cad9de19c683b58282f464f718ede606417e22cab2a73954c17065b7dafd65f",
+    "src/research/locus_coalescent.cpp": "fe9ea2c8e55466f88a9301376f136a28db43427c862052375574b381c1de7490",
+    "src/search/nni.cpp": "08c96f0b70e9f7d5133b8c9769135b7d665243cd4f140deb1e317af0fea3b2c1",
+    "src/search/nni_candidates.cpp": "a56fe081ebd633aabb4783d5fea660378cdf13e7e3d6da8ea5ed7bbec3de66f3",
+    "src/search/optimize.cpp": "810ebe8d07bad88485bacd1fbe4524419d76afeaedee61929f093833787ff7f6",
+    "src/search/parameters.cpp": "27f44161547ffd8272892d56c9eaa2d7ed00e6e700242f839a3fb748c585c464",
+    "src/search/root_candidates.cpp": "b8e840764a2f0522aec054c650dcc75982f7614090e3bedc10b008b10491eb39",
+    "src/search/spr_candidates.cpp": "ebbde4a93ecb10d8229125fc8dbe8d5251872be481b56229cc0cf0e44d736405",
+    "src/search/tree_update.cpp": "ac97d624079a9edafc777c0c201dbbf1cbc07f8b8ae12aa4f2168512c3a5230e",
+    "src/sequence/likelihood.cpp": "11889120c4cd7ef238e2675898b3d178e0e81eee8bdfebe1919984c54b1fafa9",
+    "src/tree/newick.cpp": "9384e62ab8e1c816a66fc64a77012c3a6ddad8c25a141a6767fbbd6ff9dc4287",
+    "include/aioi/analysis.hpp": "a3cf369fd8640f30b87630616f2158d649e7c0051f01a02b93eef9ebf243f8df",
+    "include/aioi/dated.hpp": "e70ec0a7bd91f8e90b7245972730c60769cecade4449a388fe4ad0c0c875dc6f",
+    "include/aioi/derivation.hpp": "e1b6f4fda6d008ae4f1e55f025f1deeed815cbf67a7d35bc4ffdd8027f79c555",
+    "include/aioi/detail/dense_lu.hpp": "a7d6ec5dd700b89785d2853d453e850e5654a4def70183a8fcf556ddf58d581f",
+    "include/aioi/detail/paired_recipients.hpp": "b10aeed3bb3ba4ab939595525cbbb8845a872fee898170ac89cf9d8857be1843",
+    "include/aioi/detail/positive_recipients.hpp": "d6afe60603632d704766905783c6a6b1f2cd8cdc2fc4b732c1022c28ff3620d6",
+    "include/aioi/detail/tree_transfer_solve.hpp": "d4ddbda6eda9b4ea6b0bd963ebaffd538bceb637e49241dd0e422f76015defe7",
+    "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+    "include/aioi/history.hpp": "00b32d72fbedd61deb37f02008bcf7a5cee12a676a5497703e316d510a11990a",
+    "include/aioi/history_io.hpp": "b805c6402a85b0ef65391c325a9b9092dfc35a01d097bdd7e2d78272f5e478cf",
+    "include/aioi/input.hpp": "e9b37a08b2cb8344d930986b1d7861f15c581758c05ca1ef68fb20e82ff9f498",
+    "include/aioi/json.hpp": "05e855604a982d4d90564c26f2b0a63709c21cf4b57fe6722b417b42b8e2b3a3",
+    "include/aioi/likelihood.hpp": "ab59dc66c2be68dfedca7dbe2a16525bbef10719b302b9b1e2e534b2ea1925cd",
+    "include/aioi/local_msc.hpp": "305f100d7d7587ebb7e59cbaa002a22d50e4756c9d5ea5e08d2646a6bce8f02b",
+    "include/aioi/optimize.hpp": "2d6820055025fe30e1837d2bcf1ae65ce90c838d0a2eb78d660be28b41a7c4ec",
+    "include/aioi/parameters.hpp": "8370f617551e0707235571152cadc27202bf7be5ee4ea9e0ea08d445913dcdbc",
+    "include/aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+    "include/aioi/reconciliation.hpp": "158a34ff0a2a028ea6283941afe432e21d613e3a6e3e816eee674e7b854f8e78",
+    "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+    "include/aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+    "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+    "include/aioi/search.hpp": "b967add52577aa7ae8f85002ea39b2bfc7ab3896aeee7a86624aad762335e34e",
+    "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+    "include/aioi/timing.hpp": "159e7224f879f4d902c408a262ca4600f46f89fa28c991407f3fa4942ebbb23c",
+    "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+    "include/aioi/tree_update.hpp": "2b70722b493a4f102b2ff28a0996e925ef266b0f344fb5f8723c80b733311b35",
+    ".agents/skills/benchmark-performance/.kf-agent-policy.json": "fa30a6c3c5fc3b9690c6faa9fef0ef30e9fad92acee8ce2b6f1dbd91fbbcd68e",
+    ".agents/skills/benchmark-performance/SKILL.md": "6db6f49b3a6114eb4ed143781d83fe19b325ec2c7325b6b3b046965ba79b2de0",
+    ".agents/skills/optimize-github-actions/.kf-agent-policy.json": "fb8743fc900ae9f8b17211e86de034e30e83119a3390d240d3ce2e1a925acf40",
+    ".agents/skills/optimize-github-actions/SKILL.md": "892f4a2ae8db638a4e6a29bce0aaea94e91b6ff041eb1f2f96a00ccad10a9b12",
+    ".agents/skills/prepare-github-push/.kf-agent-policy.json": "a6003b5325c42662d5b6ed81cfef82ba285bfb4e1684a029a362d2a2c37b7013",
+    ".agents/skills/prepare-github-push/SKILL.md": "9e8acb3a046746a805cc9a0f2fd200548d49ad6dfaf5260c3ad9ab6443be7c68",
+    "CMakeLists.txt": "4cc02ff634036956adc067abc38ec0ad9525bf43b4d9f7c2b57e2316984b4812",
+    "AGENTS.md": "d10329b233cfa0fc87c15a59ac30677cbb2c472da26d25a51289b916fde104c2",
+    "README.md": "e7361b62788e5eb2cc1ae0ac6df5c86675e96c251288454b492bdf99fb06bf0d",
+    "tests/unit/spr_compatibility_tests.cpp": "ca32121f7aae568b27d48e5050bae6eeee77d8457eb62bbfc9ad90b5d01c658b",
+    ".github/workflows/ci.yml": "ebeb804352f1ff1ab4c4ab5e51ccb5b02560dd0734e6e03deb8a018bbe629f29"
+  },
+  "artifact_sha256": {
+    "five-standing-audit.log": "4f5c69b75f57f1e194e2612cda9bca5e5deadd0d507974aaeda8f159a73e8b80",
+    "five-scale-exact.json": "106127fb15362c675feaf0ebcb93a1eb52bfb2f274a478782dff4097209491ec",
+    "five-path-initial-failure.log": "bb356818b8195048bd4c6914470fdcae2a51393e4c8d898a0ebd988582f2766c",
+    "five-standing-path-initial-failure.log": "ac9977cec6d4e083818ea24d9bd7392151d52f037683f242211eb158bab6d5b6",
+    "reference-initial.log": "644485a42683baca70f3c4fb1484ecd6db5837684c2ab82c2ff21b9f0aa0551b",
+    "five-scale-audit.json": "1d487486df42b5be2c352cfb5e7f1fe4217de2f3c5590c132e3afb682ec3384a",
+    "correctness.log": "68feb5c89a5f383a21f2f4d92b138d8ee535f4ea48d25f47478f664b03618d6d",
+    "native-initial.log": "6eebe1b01ea1aecc7de9e375771348503877cbeda46ab4e760cd971446fb2901",
+    "correctness.py": "529c66ba49106d07a59c8f26e4f2fc3d29b923254ff2b49897fba43bc2f283a2",
+    "five-standing-audit.json": "b4f41d59fdfdaa190bbbc775397a8c54ea8d72f27d199bfd72262cfa63748c4f",
+    "reference-configure.log": "ff147a8f6a8c3dcc96fbf2c80bd3b737ad404728a9888ca8e6237760c82123cc",
+    "configure.log": "b9fe209ba3b447f7979a0f6d7c2c0d1061285edc2046f59865fd66dc46daf400",
+    "build-delivery.log": "f641bb48860758f012391ada9d5d1116a57821ddd1213b4507e294b13e6e2866",
+    "policy-check.log": "7e528d3780cc1860a34cef95cd574823b9bbbc0e6f9301a5e397bff36f17d2ef",
+    "five-summary.json": "4761fff2ae7efaceb9c375c595f449dba81cf61e201203c4f3da68af419a61f3",
+    "native-final-details.log": "3cd66fcd0a780e36d939c6b86e9d442855b63490751c91e45049dd1856829cb7",
+    "five-scale-command.json": "4c122094ac741b4ea59e77265600ceffeaec80199304a39aff85dcca7fecbd50",
+    "engine.json": "e265b33cd75fd19bd6effd592e366d271b9fa8840cb47b237bee6b5073c07ddd",
+    "five-standing-exact.json": "7cb10fccf83f7a008aa17551ce1d62a9152ff423947dff05215ec18d1ae12c38",
+    "five.log": "3fec0e38ddb9399f9377cec0c4d5a79f66fe2cb5cd871fd3f820a5da0a674492",
+    "finalize.py": "a85f7c71493d6f2e846fae9dd049d1d46dbaeb8c1857a10978e27e3b587597b0",
+    "five.py": "6aa139943fc30a98e9c582630331cb0d7104b5113d27c6fbaec82a9222f512a3",
+    "resolve_initial.py": "cf028ab64886fe01f01647be272e919df4383133cd656e99d15040f53ab53a34",
+    "reference-retry.log": "0b7f917375c4594cc41dcf93ec959aaa2f29340f3021fc1c0fac3245fa299d87",
+    "merge-crash-backtrace.log": "173907768d4da5472eb4cd486a4273c45c9ec25465c0bc85089b663ce6037b8b",
+    "build-repair.log": "e2098ca6ff9972078740051fb52dbe2f0972b431770f0663bdd14e308d6d2dc7",
+    "build-final.log": "ef435eab6bf1ef70e1886d4c100bab662417cd05533afa2289d807cdaf28b00e",
+    "five-scale-audit.log": "94e20da47e88f07bf2ce24242baedd10ad2aec4a487e8b6743d4a4939afd6597",
+    "workflow-audit.json": "17938c52f96ce7f56ad11b0ace8877e84da40db3c1cf9eb744cc29f477e58b81",
+    "sanitize.log": "52c437b0df01e1477426a72a1e6506a9de9d6493b32e1d5065ef248786e9af06",
+    "integrate_backends.py": "116a72b5885b0c638210f6753bc37f69e7539db5e8837073a740ecb56c252937",
+    "oracle.log": "471f516dcc94afdacc548b296501718911bea48003a9119ea7c7cb11691aed89",
+    "oracle-summary.json": "0d7027bacc0e54f09bad504f3584bd3985d041236fc41f200977b25116882a2f",
+    "native.log": "8d0d2bf5327a7645b5c564e8d60aeaeb4e17f6ec61a049aabe20e6217e488e06",
+    "prepare_version.py": "f9d15c2a8334eb527d51a81bd0caa3aa9ea5afb568c88c5d68b84901f6393ec9",
+    "sanitize-final-details.log": "dbce9bfd1d5249191e8d5b8bab62418667c7884dc94ea34d8296a75f10b1d8bf",
+    "reference.log": "644485a42683baca70f3c4fb1484ecd6db5837684c2ab82c2ff21b9f0aa0551b",
+    "sanitize-configure.log": "8fea9727c66b675771c1f5c170a31999f340c013d3db0ce217a288823c1d18ff",
+    "five-scale.log": "542a953efc7fdc104b9bb09bb9f893a19af557e95a85b6dd6ae06ca92fb73c3c",
+    "five-standing.log": "02e4545f0d64febc68a171efb8fe62e23600e438cf25e3029e1efb1a1bda39bf",
+    "cli-summary.json": "abd170f5f35ad83f800498d1e2e11bbb044e0c60d73bd91e9703006c7b920998",
+    "five-standing-command.json": "8a68b5e0a17ebe3c2fa188cdeab57a796f01e6d38da3fe1ec4346a16929e9242",
+    "spr_compat.py": "83edcdd88026693927344f41c4ec185f1cae380e0daceae2e8c461c1466a43cb",
+    "install.log": "0ca75807e3c5edda009f821851bc80915929a46e04c93aa1b03caab4d69e222f",
+    "sanitize-build-metadata.log": "718e5043c24f98eb013513c776e5c30c404718ea91308518a8baaf87486695e7",
+    "sanitize-build.log": "472d1164ea938d6d965f7d6e0d80c432280bda616699eb9656d2641f4a6c39f2",
+    "sanitize-contract-final.log": "454bc29ca18d039d899e9149d323176c167062cc717ab7c05c367eb6e9acd0a5",
+    "actionlint.log": "8702c7f2ebdf2b45f80fbb64b8a6d434fc4db5b1542bc5112ce2276275d1b812",
+    "initial-resolution.json": "2d03368aba9a42bf4737b9ca16c5ab1075d8b3772a9c0ed67a01fa83a17da06a",
+    "native-initial-details.log": "cb0ffd019f34c901c76b84223004ff6c89c5f63e7716adc4dde35cd85b465d91",
+    "build.log": "eca9c16c19a9c382beee4662c94b4bd8dc21ad42c4a82dd6540fc844bb316270"
+  },
+  "workflow": {
+    "status": "verified",
+    "events": [
+      "push",
+      "pull_request"
+    ],
+    "preserved_jobs": [
+      "native",
+      "safety",
+      "reference"
+    ],
+    "native_matrix": {
+      "os": [
+        "ubuntu-latest",
+        "macos-latest"
+      ]
+    },
+    "only_added_reference_dependency_step": {
+      "run": "python -m pip install -r reference/requirements-dev.txt -r reference/requirements-dated-dev.txt"
+    },
+    "coverage_runner_permissions_unchanged": true,
+    "remote_resolver_CI": "not executed locally",
+    "optional_actionlint": "unavailable: existing x86_64 executable on arm64 host; exit127, original log retained; parsed YAML/event audit passed"
+  },
+  "runtime_python": {
+    "version": "3.14.7 | packaged by conda-forge | (main, Sep  2 2026, 21:04:32) [Clang 20.1.8 ]",
+    "packages": {
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "jsonschema": "4.26.0",
+      "PyYAML": "6.0.3"
+    }
+  }
+}

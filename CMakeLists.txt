@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.0 LANGUAGES CXX)
+project(aioi VERSION 0.1.1 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -7,6 +7,7 @@ option(AIOI_ENABLE_REFERENCE_TESTS "Run development-only Python mathematical ora
 option(AIOI_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(AIOI_BUILD_BENCHMARKS "Build development-only deterministic CPU benchmark" OFF)
 include(cmake/Beagle.cmake)
+find_package(Threads REQUIRED)
 
 add_library(aioi_core
     src/tree/newick.cpp
@@ -16,20 +17,31 @@ add_library(aioi_core
     src/sequence/likelihood.cpp
     src/reconciliation/dated.cpp
     src/reconciliation/undated.cpp
+    src/io/json.cpp
+    src/cli/history_io.cpp
+    src/reconciliation/history.cpp
+    src/reconciliation/history_replay.cpp
+    src/reconciliation/history_document.cpp
+    src/reconciliation/dl_derivation.cpp
+    src/reconciliation/dl_replay.cpp
     src/reconciliation/positive_recipients.cpp
+    src/reconciliation/paired_recipients.cpp
     src/research/local_msc.cpp
     src/search/nni.cpp
     src/search/nni_candidates.cpp
     src/search/spr_candidates.cpp
     src/search/root_candidates.cpp
+    src/search/tree_update.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
     src/io/sha256.cpp
     src/numerics/timing.cpp
+    src/numerics/progress.cpp
     src/numerics/dense_lu.cpp
+    src/numerics/tree_transfer_solve.cpp
     src/cli/analysis.cpp
 )
-target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS})
+target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads)
 add_dependencies(aioi_core aioi_beagle_cpu)
 target_compile_features(aioi_core PUBLIC cxx_std_20)
 set_target_properties(aioi_core PROPERTIES CXX_EXTENSIONS OFF)
@@ -40,12 +52,21 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.1-dev")
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
     add_executable(aioi_efficiency_benchmark benchmarks/efficiency.cpp)
     target_link_libraries(aioi_efficiency_benchmark PRIVATE aioi_core)
+    add_executable(aioi_candidate_dp_benchmark benchmarks/candidate_dp.cpp)
+    target_compile_definitions(aioi_candidate_dp_benchmark PRIVATE AIOI_CANDIDATE_VIEWS)
+    target_link_libraries(aioi_candidate_dp_benchmark PRIVATE aioi_core)
+    add_executable(aioi_history_speed_benchmark benchmarks/history_speed.cpp)
+    target_link_libraries(aioi_history_speed_benchmark PRIVATE aioi_core)
+    add_executable(aioi_fixed_topology_ml benchmarks/fixed_topology_ml.cpp)
+    target_link_libraries(aioi_fixed_topology_ml PRIVATE aioi_core)
+    add_executable(aioi_rate_gradient_profile benchmarks/rate_gradient_profile.cpp)
+    target_link_libraries(aioi_rate_gradient_profile PRIVATE aioi_core)
     add_executable(aioi_nni_stream_benchmark benchmarks/nni_stream.cpp)
     target_link_libraries(aioi_nni_stream_benchmark PRIVATE aioi_core)
     add_executable(aioi_recipient_nni_benchmark benchmarks/recipient_nni.cpp)
@@ -61,6 +82,8 @@ if(AIOI_BUILD_BENCHMARKS)
     target_link_libraries(aioi_root_stream_benchmark PRIVATE aioi_core)
     add_executable(aioi_timing_benchmark benchmarks/timing_scaling.cpp)
     target_link_libraries(aioi_timing_benchmark PRIVATE aioi_core)
+    add_executable(aioi_large_root_benchmark benchmarks/large_root_scaling.cpp)
+    target_link_libraries(aioi_large_root_benchmark PRIVATE aioi_core)
     add_executable(aioi_dtlx_reuse_benchmark benchmarks/dtlx_reuse.cpp)
     target_compile_definitions(aioi_dtlx_reuse_benchmark PRIVATE AIOI_REUSE_CONTEXT)
     target_link_libraries(aioi_dtlx_reuse_benchmark PRIVATE aioi_core)
@@ -121,15 +144,51 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
-    add_executable(aioi_spr_stream_tests tests/unit/spr_stream_tests.cpp)
-    target_link_libraries(aioi_spr_stream_tests PRIVATE aioi_core)
-    add_test(NAME spr_stream_correctness COMMAND aioi_spr_stream_tests)
     add_executable(aioi_sequence_preparation_tests tests/unit/sequence_preparation_tests.cpp)
     target_link_libraries(aioi_sequence_preparation_tests PRIVATE aioi_core)
     add_test(NAME sequence_preparation_correctness COMMAND aioi_sequence_preparation_tests)
     add_executable(aioi_dated_tests tests/unit/dated_tests.cpp)
     target_link_libraries(aioi_dated_tests PRIVATE aioi_core)
     add_test(NAME dated_correctness COMMAND aioi_dated_tests)
+    add_executable(aioi_sequence_branch_tests tests/unit/sequence_branch_tests.cpp)
+    target_link_libraries(aioi_sequence_branch_tests PRIVATE aioi_core)
+    add_test(NAME sequence_branch_correctness COMMAND aioi_sequence_branch_tests)
+    add_executable(aioi_paired_recipients_tests tests/unit/paired_recipients_tests.cpp)
+    target_link_libraries(aioi_paired_recipients_tests PRIVATE aioi_core)
+    add_test(NAME paired_recipients_correctness COMMAND aioi_paired_recipients_tests)
+    add_executable(aioi_tree_workspace_tests tests/unit/tree_workspace_tests.cpp tests/reference/legacy_tree_transfer_solve.cpp)
+    target_link_libraries(aioi_tree_workspace_tests PRIVATE aioi_core)
+    add_test(NAME tree_workspace_correctness COMMAND aioi_tree_workspace_tests)
+    add_executable(aioi_candidate_dp_tests tests/unit/candidate_dp_tests.cpp)
+    target_link_libraries(aioi_candidate_dp_tests PRIVATE aioi_core)
+    add_test(NAME candidate_dp_correctness COMMAND aioi_candidate_dp_tests)
+    add_executable(aioi_progress_tests tests/unit/progress_tests.cpp)
+    target_link_libraries(aioi_progress_tests PRIVATE aioi_core)
+    add_test(NAME progress_correctness COMMAND aioi_progress_tests)
+    add_test(NAME progress_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/progress_contract.cmake")
+    add_executable(aioi_json_tests tests/unit/json_tests.cpp)
+    target_link_libraries(aioi_json_tests PRIVATE aioi_core)
+    add_test(NAME json_transport_correctness COMMAND aioi_json_tests)
+    add_test(NAME history_restoration_contract COMMAND "${CMAKE_COMMAND}" -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi> -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/history_restoration_contract.cmake")
+    if(APPLE)
+        add_library(aioi_history_fs_faults SHARED tests/integration/history_fs_faults.cpp)
+        target_compile_features(aioi_history_fs_faults PRIVATE cxx_std_20)
+        add_test(NAME history_transaction_faults COMMAND ${CMAKE_COMMAND}
+            -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>
+            -DFAULT_LIBRARY=$<TARGET_FILE:aioi_history_fs_faults>
+            -P ${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/history_transaction_faults.cmake)
+    endif()
+    add_executable(aioi_history_tests tests/unit/history_tests.cpp)
+    target_link_libraries(aioi_history_tests PRIVATE aioi_core)
+    add_test(NAME history_correctness COMMAND aioi_history_tests)
+    add_executable(aioi_dl_derivation_tests tests/unit/dl_derivation_tests.cpp)
+    target_link_libraries(aioi_dl_derivation_tests PRIVATE aioi_core)
+    add_test(NAME dl_derivation_correctness COMMAND aioi_dl_derivation_tests)
+    add_test(NAME dl_traceback_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/dl_traceback_contract.cmake")
     add_executable(aioi_lu_batch_tests tests/unit/lu_batch_tests.cpp)
     target_link_libraries(aioi_lu_batch_tests PRIVATE aioi_core)
     add_test(NAME lu_batch_correctness COMMAND aioi_lu_batch_tests)
@@ -151,7 +210,16 @@ if(BUILD_TESTING)
     add_executable(aioi_recipient_nni_tests tests/unit/recipient_nni_tests.cpp)
     target_link_libraries(aioi_recipient_nni_tests PRIVATE aioi_core)
     add_test(NAME recipient_nni_correctness COMMAND aioi_recipient_nni_tests)
+    add_executable(aioi_tree_transfer_tests tests/unit/tree_transfer_tests.cpp)
+    target_link_libraries(aioi_tree_transfer_tests PRIVATE aioi_core)
+    add_test(NAME tree_transfer_correctness COMMAND aioi_tree_transfer_tests)
+    add_executable(aioi_spr_stream_tests tests/unit/spr_stream_tests.cpp)
+    target_link_libraries(aioi_spr_stream_tests PRIVATE aioi_core)
+    add_test(NAME spr_stream_correctness COMMAND aioi_spr_stream_tests)
     add_executable(aioi_rate_reuse_tests tests/unit/rate_reuse_tests.cpp)
+    add_executable(aioi_reconciliation_gradient_tests tests/unit/reconciliation_gradient_tests.cpp)
+    target_link_libraries(aioi_reconciliation_gradient_tests PRIVATE aioi_core)
+    add_test(NAME reconciliation_gradient COMMAND aioi_reconciliation_gradient_tests)
     target_link_libraries(aioi_rate_reuse_tests PRIVATE aioi_core)
     add_test(NAME rate_reuse_correctness COMMAND aioi_rate_reuse_tests)
     add_executable(aioi_timing_tests tests/unit/timing_tests.cpp)
@@ -205,6 +273,7 @@ if(BUILD_TESTING)
     add_test(NAME analysis_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"
+        "-DAIOI_POINTER_BYTES=${CMAKE_SIZEOF_VOID_P}"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/analysis_contract.cmake")
 endif()
 
@@ -216,6 +285,15 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME dated_independent_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/dated_ode_verify.py"
         --executable "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/dated-oracle")
+    add_test(NAME document_contract_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_document_contract.py"
+        --output "${CMAKE_CURRENT_BINARY_DIR}/document_contract_result.json")
+    add_test(NAME native_history_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_native_history.py"
+        --binary "$<TARGET_FILE:aioi_history_tests>" --output "${CMAKE_CURRENT_BINARY_DIR}/native_history_reference.json" --replace-build-output)
+    add_test(NAME representative_derivation_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_representative_derivation.py"
+        --max-leaves 5 --output "${CMAKE_CURRENT_BINARY_DIR}/representative_derivation_result.json")
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
@@ -250,3 +328,9 @@ install(FILES LICENSE THIRD_PARTY_NOTICES dependencies.lock.json
     DESTINATION "${CMAKE_INSTALL_DATADIR}/aioi")
 install(FILES docs/dependencies/beagle-LICENSE.txt
     DESTINATION "${CMAKE_INSTALL_DATADIR}/aioi/licenses")
+
+if(BUILD_TESTING)
+    add_executable(aioi_spr_compatibility_tests tests/unit/spr_compatibility_tests.cpp)
+    target_link_libraries(aioi_spr_compatibility_tests PRIVATE aioi_core)
+    add_test(NAME spr_public_compatibility COMMAND aioi_spr_compatibility_tests)
+endif()

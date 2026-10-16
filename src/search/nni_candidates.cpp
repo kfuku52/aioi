@@ -20,18 +20,20 @@ NniCandidates::NniCandidates(const Tree& tree):candidate_(tree),order_(postorder
 }
 bool NniCandidates::next() {
     TimingScope timing(TimingPhase::nni_generation);
-    // Exchanging the same child slot twice is an exact inverse: parent links,
-    // child order, labels and optional branch lengths all survive rollback.
-    // Only four nodes change; no full-tree copy is needed between proposals.
-    if(applied_) {apply_nni(candidate_,move_);applied_=false;}
+    traversal_.begin();
+    auto edit=[&] {traversal_.touch(move_.child);traversal_.touch(*candidate_.nodes[move_.child].parent);apply_nni(candidate_,move_);};
     while(index_<order_.size()) {
+        if(active_) {edit();active_=false;}
         const auto id=order_[index_];const auto& node=candidate_.nodes[id];
         if(node.leaf()||!node.parent) {++index_;which_=0;continue;}
         move_={id,which_++};if(which_==2) {++index_;which_=0;}
-        apply_nni(candidate_,move_);applied_=true;
-        if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) {apply_nni(candidate_,move_);applied_=false;continue;}
+        edit();active_=true;
+        if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) continue;
+        traversal_.prepare(candidate_);
         timing_count(TimingCounter::nni_candidates);return true;
     }
+    if(active_) {edit();active_=false;}
+    traversal_.invalidate();
     return false;
 }
 }

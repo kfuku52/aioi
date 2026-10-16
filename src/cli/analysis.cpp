@@ -1,10 +1,13 @@
 #include "aioi/analysis.hpp"
 #include "aioi/dated.hpp"
+#include "aioi/history.hpp"
+#include "aioi/history_io.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
 #include "aioi/sha256.hpp"
 #include "aioi/parameters.hpp"
+#include "aioi/progress.hpp"
 #include <chrono>
 #include <algorithm>
 #include <cctype>
@@ -76,6 +79,26 @@ void atomic_write(const std::filesystem::path& path,const std::string& content) 
 }
 }
 int run_analysis(const AnalysisOptions& options,bool infer) {
+    const bool interval_supplied=std::find(options.arguments.begin(),options.arguments.end(),"--progress-interval")!=options.arguments.end();
+    if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
+    if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
+    if(options.progress_log) {
+        if(options.progress_log->empty()) invalid("progress-log requires a nonempty path");
+        if(!std::isfinite(options.progress_interval)||options.progress_interval<.001||options.progress_interval>86400) invalid("progress-interval must be in [0.001,86400] seconds");
+        std::vector<std::filesystem::path> protected_paths{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
+        for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters}) if(p) protected_paths.push_back(*p);
+        if(options.prefix) for(const std::string suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl",".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv"}) {
+            protected_paths.emplace_back(options.prefix->string()+suffix);protected_paths.emplace_back(options.prefix->string()+suffix+".tmp");
+        }
+        if(options.profile_timing) {protected_paths.push_back(*options.profile_timing);protected_paths.emplace_back(options.profile_timing->string()+".tmp");}
+        const auto target=std::filesystem::weakly_canonical(*options.progress_log);
+        for(const auto& p:protected_paths) if(target==std::filesystem::weakly_canonical(p)||(std::filesystem::exists(*options.progress_log)&&std::filesystem::exists(p)&&std::filesystem::equivalent(*options.progress_log,p))) invalid("Progress log cannot overwrite an input, normal output or timing sidecar");
+        if(std::filesystem::is_symlink(std::filesystem::symlink_status(*options.progress_log))) invalid("Progress log cannot be a symlink");
+        if(std::filesystem::exists(*options.progress_log)) {
+            if(!std::filesystem::is_regular_file(*options.progress_log)) invalid("Progress log must be a regular file");
+            if(!options.force) invalid("Progress output exists (use --force): "+options.progress_log->string());
+        }
+    }
     TimingSession timing_session(options.profile_timing.has_value());
     TimingScope run_timing(TimingPhase::run);
     if(options.profile_timing) {
@@ -90,11 +113,19 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     const auto start=std::chrono::steady_clock::now();
     if(options.parameter_mode!="fixed"&&options.parameter_mode!="ml") unsupported("Parameter mode must be fixed or ml; MAP priors are not implemented");
     const bool ml=options.parameter_mode=="ml";
+    if(options.rate_optimizer!="legacy"&&options.rate_optimizer!="analytic") unsupported("rate-optimizer must be legacy or analytic");
+    if(options.rate_optimizer!="legacy"&&(!ml||!infer)) unsupported("analytic rate optimizer requires ML inference");
     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
     const auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input);}();
+    if(options.traceback_mode!="off"&&options.traceback_mode!="viterbi_derivation") unsupported("traceback-mode must be off or viterbi_derivation");
+    if(options.traceback_mode!="off"&&(report.dtl_mode=="dated"||report.undated_branch_model=="scaled")) unsupported("Saved-state traceback currently supports constant undated reconciliation only");
+    if(options.traceback_mode!="off"&&report.reconciliation=="none") unsupported("Traceback requires an explicit undated reconciliation model");
+    if(options.rate_optimizer=="analytic"&&report.reconciliation=="none") unsupported("analytic rate optimizer requires DL, DTL or DTLX");
     auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
+    for(const std::string name:{"--root-cache-mib","--inside-cache-mib"})
+        if(supplied(name)&&report.reconciliation=="none") unsupported(name+" requires DL, DTL or DTLX");
     if(!infer) {
-        for(const std::string name:{"--max-evaluations","--max-rounds","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed"}) if(supplied(name)) unsupported(name+" is an infer option");
+        for(const std::string name:{"--max-evaluations","--max-rounds","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-cache-mib","--inside-cache-mib"}) if(supplied(name)) unsupported(name+" is an infer option");
         if(supplied("--root-search")&&options.root_search!="fixed") unsupported("evaluate does not implement root search");
         if(supplied("--branch-optimization")&&options.search.optimize_branches) unsupported("evaluate does not implement explicit branch optimization yet");
     }
@@ -122,6 +153,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     if(options.local_msc=="select"&&(!infer||!options.search.optimize_branches||!options.search.candidate_refinements||options.search.max_evaluations<30)) unsupported("local MSC selection requires branch-refining inference and at least 30 evaluations");
     auto substitution_parameters=options.substitution;
     auto substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
+    InsideCacheBudget analysis_cache(options.search.inside_cache);
     DtlParameters parameters{};std::unique_ptr<ReconciliationBackend> dtl;double eta=0;
     if(report.reconciliation!="none") {
         if(!options.dtl_parameters&&!ml) invalid("Fixed reconciliation requires --dtl-parameters JSON_FILE");
@@ -149,13 +181,18 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     }
     if(supplied("--sequence-seed")&&!ml) unsupported("sequence-seed applies to ML inference only");
     const Tree initial_tree=tree;const auto initial_rates=parameters;const double initial_eta=eta;
+    std::unique_ptr<ProgressSession> progress;
+    if(options.progress_log) {
+        if(!options.progress_log->parent_path().empty()) std::filesystem::create_directories(options.progress_log->parent_path());
+        progress=std::make_unique<ProgressSession>(*options.progress_log,options.progress_interval,options.search.max_evaluations,options.force);
+    }
     SequenceLikelihood sequence(report.alignment,substitution);SearchResult result;std::string seed_diagnostics="null",dtlx_initialization="null";
     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
     search_model.eta_penalty=options.x_penalty;
     search_model.profile_root_eta=options.root_eta_profile&&ml&&report.reconciliation=="DTLX"&&options.input.x_rate=="auto";
     std::unique_ptr<ParameterEstimator> estimator;
     if(ml) {
-        estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",report.reconciliation=="DTLX"&&options.input.x_rate=="auto",substitution_parameters,parameters,dtl,search_model);
+        estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",report.reconciliation=="DTLX"&&options.input.x_rate=="auto",substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
         if(report.model.base!="JC"||report.model.asrv=="gamma"||report.model.invariant) search_model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {return estimator->fit_sequence(t,s,n,budget);};
         search_model.fit_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {return estimator->fit(t,s,n,budget);};
     }
@@ -171,6 +208,10 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     LocalMscEtaHint eta_hint;
     if(eta_guided) {prepare_guide();eta_hint=local_guide->eta_hint();search_model.eta_hint=eta_hint.anchor;search_model.eta_center=eta_hint.anchor;if(eta_regularized) search_model.eta_precision=options.msc_eta_strength*eta_hint.precision_factor();}
     const auto guide_evaluations=options.local_msc=="select"||eta_guided?local_guide->evaluations():0;
+    if(progress) progress->auxiliary_evaluations(guide_evaluations);
+    auto tracked_search=[](Tree candidate,SearchModel& model,SearchOptions controls,std::string_view stage) {
+        ProgressStage scope(stage);return search_joint(std::move(candidate),model,std::move(controls));
+    };
     const auto search_cap=options.search.max_evaluations-guide_evaluations;
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
     auto run_sequence_seed=[&](SearchResult& result,const SearchOptions& stage_search,double seed_initial_eta,bool fit_eta) {
@@ -191,7 +232,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
             seed_options.candidate_refinements=4;seed_options.max_evaluations=std::min<std::size_t>(10000,remaining/3);
             auto rooted_initial=initial_tree;
             if(initial_tree.unrooted) {RootCandidates roots(initial_tree);if(!roots.next()) invalid("No root candidates");rooted_initial=roots.tree();}
-            const auto seed=search_nni(rooted_initial,sequence,nullptr,0,seed_options);seed_evaluations=seed.evaluations;
+            const auto seed=[&] {ProgressStage stage("sequence_seed");return search_nni(rooted_initial,sequence,nullptr,0,seed_options);}();seed_evaluations=seed.evaluations;
             auto key=[](const Tree& t) {std::string best;RootCandidates roots(t);while(roots.next()) {auto s=canonical_newick(roots.tree(),false);if(best.empty()||s<best) best=std::move(s);}return best;};
             distinct=key(seed.tree)!=key(result.tree);
             if(distinct&&remaining>seed_evaluations+100) {
@@ -201,7 +242,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                 probe_options.max_evaluations=std::min<std::size_t>(10000,(remaining-seed_evaluations)/3);
                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
                 probe_model.eta_hint=search_model.eta_hint;probe_model.eta_precision=search_model.eta_precision;probe_model.eta_center=search_model.eta_center;
-                const auto probe=search_joint(seed.tree,probe_model,probe_options);probe_evaluations=probe.evaluations;
+                const auto probe=tracked_search(seed.tree,probe_model,probe_options,"sequence_seed_probe");probe_evaluations=probe.evaluations;
                 result.accepted_moves+=probe.accepted_moves;result.branch_updates+=probe.branch_updates;result.rounds+=probe.rounds;result.root_moves+=probe.root_moves;result.spr_moves+=probe.spr_moves;result.root_candidates+=probe.root_candidates;result.topology_candidates+=probe.topology_candidates;result.rescue_candidates+=probe.rescue_candidates;result.root_eta_evaluations+=probe.root_eta_evaluations;result.local_msc_selected+=probe.local_msc_selected;result.local_msc_selection_rounds+=probe.local_msc_selection_rounds;
                 probe_returns_primary=key(probe.tree)==key(result.tree);
                 if(probe.score.objective>result.score.objective+1e-8) {result.tree=probe.tree;result.score=probe.score;probe_improved=true;}
@@ -213,9 +254,9 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
             budget_skipped=distinct&&!probe_returns_primary&&!probe_improved&&remaining-seed_evaluations-probe_evaluations<std::min<std::size_t>(10000,result.evaluations);
             if(distinct&&!probe_returns_primary&&!budget_skipped&&remaining>seed_evaluations+probe_evaluations) {
                 restore(first_substitution,initial_rates,seed_initial_eta);
-                estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",fit_eta,substitution_parameters,parameters,dtl,search_model);
+                estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",fit_eta,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
                 auto alternate_options=stage_search;alternate_options.root_search=options.root_search;alternate_options.max_evaluations=remaining-seed_evaluations-probe_evaluations;
-                const auto alternate=search_joint(seed.tree,search_model,alternate_options);alternate_evaluations=alternate.evaluations;
+                const auto alternate=tracked_search(seed.tree,search_model,alternate_options,"alternate_seed");alternate_evaluations=alternate.evaluations;
                 result.evaluations+=seed_evaluations+probe_evaluations+alternate_evaluations;result.accepted_moves+=alternate.accepted_moves;result.branch_updates+=alternate.branch_updates;
                 result.rounds+=alternate.rounds;result.rescue_candidates+=alternate.rescue_candidates;result.root_moves+=alternate.root_moves;result.spr_moves+=alternate.spr_moves;result.root_candidates+=alternate.root_candidates;result.topology_candidates+=alternate.topology_candidates;result.root_eta_evaluations+=alternate.root_eta_evaluations;result.local_msc_selected+=alternate.local_msc_selected;result.local_msc_selection_rounds+=alternate.local_msc_selection_rounds;
                 if(alternate.score.objective>result.score.objective+1e-8) {result.tree=alternate.tree;result.score=alternate.score;improved=true;}
@@ -224,7 +265,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
         }
         if(!improved) {restore(first_substitution,first_rates,first_eta);estimator=std::move(first_estimator);}
         std::ostringstream seed_record;seed_record<<std::setprecision(17)<<"{\"enabled\":true,\"sequence_seed_evaluations\":"<<seed_evaluations<<",\"joint_probe_evaluations\":"<<probe_evaluations<<",\"optional_joint_start_skipped_for_budget_estimate\":"<<(budget_skipped?"true":"false")<<",\"probe_returns_primary_topology\":"<<(probe_returns_primary?"true":"false")<<",\"allocation\":\"fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot\",\"alternate_joint_evaluations\":"<<alternate_evaluations<<",\"distinct_unrooted_topology\":"<<(distinct?"true":"false")<<",\"improved_joint_objective\":"<<((improved||probe_improved)?"true":"false")<<",\"input_seed_objective\":"<<number(first_objective)<<",\"returned_objective\":"<<number(result.score.objective)<<",\"shared_evaluation_cap\":"<<stage_search.max_evaluations<<",\"joint_round_cap_per_start\":"<<stage_search.max_rounds<<",\"sequence_round_cap\":3}";seed_diagnostics=seed_record.str();
-        std::ostringstream trace;trace<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"sequence-seed-best\",\"evaluation\":"<<result.evaluations<<",\"objective\":"<<number(result.score.objective)<<"}";result.trace.push_back(trace.str());
+        std::ostringstream trace;trace<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.1-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"sequence-seed-best\",\"evaluation\":"<<result.evaluations<<",\"objective\":"<<number(result.score.objective)<<"}";result.trace.push_back(trace.str());
         };
     if(infer) {
         auto search=effective_search;search.root_search=options.root_search;
@@ -233,16 +274,16 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
             // incumbent first, within the same total trial budget. The final
             // model remains DTLX, including when the fitted eta is zero.
             search_model.eta=0;search_model.profile_root_eta=false;
-            estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model);
+            estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
             auto boundary_options=search;boundary_options.max_evaluations=search.max_evaluations*3/4;
-            auto incumbent=search_joint(std::move(tree),search_model,boundary_options);
+            auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
             run_sequence_seed(incumbent,boundary_options,0,false);
             const auto boundary_seed_diagnostics=seed_diagnostics;seed_diagnostics="null";
             search_model.profile_root_eta=options.root_eta_profile;
             const double incumbent_objective=incumbent.score.objective;
             search.max_evaluations-=incumbent.evaluations;
-            estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model);
-            result=search_joint(incumbent.tree,search_model,search);
+            estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
+            result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
             if(result.score.objective<incumbent_objective-1e-8) throw Error(ExitCode::numerical,"DTLX search lost its eta=0 incumbent");
             for(auto& entry:result.trace) {
                 const auto begin=entry.find("\"evaluation\":")+13,end=entry.find(',',begin);
@@ -261,9 +302,9 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                 auto kept_estimator=std::move(estimator);
                 parameters=initial_rates;search_model.eta=.2;
                 dtl=make_reconciliation(report,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one");search_model.reconciliation=dtl.get();
-                estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model);
+                estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
                 auto positive_options=options.search;positive_options.root_search=options.root_search;positive_options.max_evaluations=remaining;
-                const auto positive=search_joint(initial_tree,search_model,positive_options);positive_evaluations=positive.evaluations;
+                const auto positive=tracked_search(initial_tree,search_model,positive_options,"dtlx_positive_start");positive_evaluations=positive.evaluations;
                 result.evaluations+=positive.evaluations;result.accepted_moves+=positive.accepted_moves;result.branch_updates+=positive.branch_updates;result.rounds+=positive.rounds;
                 result.rescue_candidates+=positive.rescue_candidates;result.root_moves+=positive.root_moves;result.spr_moves+=positive.spr_moves;result.root_candidates+=positive.root_candidates;result.topology_candidates+=positive.topology_candidates;result.root_eta_evaluations+=positive.root_eta_evaluations;result.local_msc_selected+=positive.local_msc_selected;result.local_msc_selection_rounds+=positive.local_msc_selection_rounds;
                 positive_improved=positive.score.objective>result.score.objective+1e-8;
@@ -274,10 +315,10 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                     dtl=make_reconciliation(report,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one");search_model.reconciliation=dtl.get();estimator=std::move(kept_estimator);
                 }
                 if(positive.budget_exhausted) {result.budget_exhausted=true;result.stop_reason="positive-eta-start-"+positive.stop_reason;}
-                result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
+                result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.1-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
             }
             dtlx_initialization="{\"policy\":\"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX\",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)+",\"positive_start_improved\":"+(positive_improved?"true":"false")+",\"positive_start_skip_policy\":\"skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost\",\"shared_evaluation_cap\":"+std::to_string(options.search.max_evaluations)+",\"accuracy_guaranteed\":false}";
-        } else result=search_joint(std::move(tree),search_model,search);
+        } else result=tracked_search(std::move(tree),search_model,search,"primary_search");
     }
     else {
         result.tree=std::move(tree);result.score=score_tree(result.tree,sequence,dtl.get(),eta,options.x_penalty,search_model.eta_precision,search_model.eta_center);result.evaluations=1;result.stop_reason="fixed-tree-evaluation";
@@ -291,11 +332,16 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     eta=search_model.eta;substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
     // A fresh final pruning pass validates the best state after all trial model
     // changes. This is a verification evaluation, separate from the search cap.
+    if(progress) progress->analysis_state("final_verification",result);
     TimingScope verification_timing(TimingPhase::final_verification);
+    // Search has finished. Keep metadata for the report, but release its large
+    // private pruning/outside buffers before constructing the independent pass.
+    sequence.release_workspace();
+    std::unique_ptr<ReconciliationBackend> final_dtl;double final_difference=0;
+    { // The fresh sequence backend is needed only by final score verification.
     TimingScope verification_sequence_timing(TimingPhase::verification_sequence_setup);
     SequenceLikelihood final_sequence(report.alignment,substitution,false);
     verification_sequence_timing.finish();
-    std::unique_ptr<ReconciliationBackend> final_dtl;
     {TimingScope phase(TimingPhase::verification_reconciliation_setup);
     if(dtl) final_dtl=make_reconciliation(report,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",true);}
     TimingScope verification_score_timing(TimingPhase::verification_scoring);
@@ -303,18 +349,46 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     verification_score_timing.finish();
     if(std::isfinite(verified.objective)!=std::isfinite(result.score.objective)) throw Error(ExitCode::numerical,"Cached and full final score disagree on feasibility");
     if(std::isfinite(verified.objective)&&std::isfinite(result.score.objective)&&std::abs(verified.objective-result.score.objective)>1e-7) throw Error(ExitCode::numerical,"Returned search state failed final score verification (dated: reduce --dated-max-step)");
-    const double final_difference=verified.reconciliation-result.score.reconciliation;
+    final_difference=verified.reconciliation-result.score.reconciliation;
     result.score=verified;
+    }
     verification_timing.finish();
     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
-    const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
     const bool feasible=std::isfinite(result.score.objective);
+    if(progress) progress->analysis_state("root_support",result);
     const auto root_support=options.root_support&&final_dtl&&feasible?conditional_roots(result.tree,*final_dtl,eta):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
     const auto eta_diagnostics=eta_guided?eta_hint.json(options.msc_eta,options.msc_eta_strength):"null";
+    std::string representative="null",latent="null",traceback="",document="null";
+    if(options.traceback_mode!="off"&&feasible) {
+        const auto trace_start=std::chrono::steady_clock::now();
+        const auto mapping=parse_mapping(read_text(options.input.mapping));
+        const auto history=traceback_history(report.species_tree,report.quality,mapping,parameters,
+            options.input.origin,options.input.ascertainment=="at-least-one",result.tree,eta);
+        const auto replay=replay_history(report.species_tree,report.quality,mapping,parameters,
+            options.input.origin,options.input.ascertainment=="at-least-one",result.tree,eta,history);
+        const double difference=std::max({std::abs(replay.log_unconditional-history.log_unconditional),
+            std::abs(replay.log_ascertainment_correction-history.log_correction),std::abs(replay.log_weight-history.log_weight)});
+        const double tolerance=1e-10*std::max(1.0,std::abs(history.log_weight));
+        if(difference>tolerance||history.log_weight>result.score.reconciliation+tolerance)
+            throw Error(ExitCode::numerical,"Representative failed independent replay or summed-weight bound");
+        document=history_document_json(report.species_tree,result.tree,history,parameters,options.input.origin,
+            options.input.ascertainment=="at-least-one",eta,report.reconciliation);
+        {auto wire=parse_json(document);auto& trees=std::get<Json::Array>(std::get<Json::Object>(wire.value).at("trees").value);std::get<Json::Object>(trees[0].value)["branch_length_unit"]=report.species_units;document=wire.dump();}
+        representative=report.reconciliation=="DL"?dl_derivation_json(dynamic_cast<const UndatedDtl&>(*final_dtl).traceback_dl(result.tree),report.species_tree):document;
+        latent=json_string(canonical_newick(history.latent_tree,false));
+        const double duration=std::chrono::duration<double>(std::chrono::steady_clock::now()-trace_start).count();
+        traceback=",\"traceback\":{\"mode\":\"viterbi_derivation\",\"state\":\"returned_tree_and_fixed_final_fitted_parameters\",\"independent_verifier\":\"independent_polynomial_extinction_ordered_events_and_X1_replay\",\"replayed_log_weight\":"+number(replay.log_weight)+",\"max_absolute_replay_difference\":"+number(difference)+",\"verification_tolerance\":"+number(tolerance)+",\"seconds\":"+number(duration)+",\"is_posterior_support\":false}";
+    }
+    // Root support and DL traceback are the last users of the independent
+    // dense verifier. Release it before allocating perturbed rate diagnostics;
+    // keep those diagnostics on the original optimized backend as before.
+    final_dtl.reset();
+    if(progress) progress->analysis_state("parameter_diagnostics",result);
+    const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     TimingScope output_timing(TimingPhase::output);
     struct rusage usage{};getrusage(RUSAGE_SELF,&usage);
@@ -326,18 +400,19 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     struct utsname machine{};uname(&machine);
     std::ostringstream out;out<<std::setprecision(17);
     const std::string model_id="baseline:DNA:"+report.model.text+":"+report.reconciliation+":"+report.dtl_mode+":"+report.undated_branch_model+":X1";
-    out<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":{\"species_tree\":"<<file_record(options.input.species_tree)<<",\"gene_tree\":"<<file_record(options.input.gene_tree)<<",\"alignment\":"<<file_record(options.input.alignment)<<",\"mapping\":"<<file_record(options.input.mapping)<<",\"species_quality\":"<<(options.input.species_quality?file_record(*options.input.species_quality):"null");
+    out<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.1-dev\",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":{\"species_tree\":"<<file_record(options.input.species_tree)<<",\"gene_tree\":"<<file_record(options.input.gene_tree)<<",\"alignment\":"<<file_record(options.input.alignment)<<",\"mapping\":"<<file_record(options.input.mapping)<<",\"species_quality\":"<<(options.input.species_quality?file_record(*options.input.species_quality):"null");
     if(options.input.species_metadata) out<<",\"species_metadata\":"<<file_record(*options.input.species_metadata);
     if(options.dtl_parameters) out<<",\"dtl_parameters\":"<<file_record(*options.dtl_parameters);
-    out<<"},\"model\":{\"datatype\":\"dna\",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(substitution_parameters.exchangeabilities)<<",\"kappa\":"<<number(substitution_parameters.kappa)<<",\"gamma_shape\":"<<number(substitution_parameters.gamma_shape)<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(report.reconciliation=="DTLX"?"X1":"none")<<",\"eta\":"<<(report.reconciliation=="DTLX"?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":\"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE\",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":\"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml\",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":1,\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"certified_tree_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":4096,\"accounting_limit_bytes\":67108864},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":"<<cache_stats.directional_hits<<",\"stores\":"<<cache_stats.directional_stores<<",\"evictions\":"<<cache_stats.directional_evictions<<",\"peak_accounted_bytes\":"<<cache_stats.directional_peak_bytes<<",\"entry_limit\":8192,\"accounting_limit_bytes\":134217728},\"ascertainment_probability\":"<<(dtl?number(dtl->ascertainment_probability()):"null")<<"},\"arguments\":[";
+    out<<"},\"model\":{\"datatype\":\"dna\",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(substitution_parameters.exchangeabilities)<<",\"kappa\":"<<number(substitution_parameters.kappa)<<",\"gamma_shape\":"<<number(substitution_parameters.gamma_shape)<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(report.reconciliation=="DTLX"?"X1":"none")<<",\"eta\":"<<(report.reconciliation=="DTLX"?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_dimensionless_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":\"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE\",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":\"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml\",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":1,\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"structured\":"<<solver_stats.structured<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"lru_evictions\":"<<cache_stats.lru_evictions<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":"<<options.search.inside_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.inside_cache.bytes<<"},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":"<<cache_stats.directional_hits<<",\"stores\":"<<cache_stats.directional_stores<<",\"evictions\":"<<cache_stats.directional_evictions<<",\"peak_accounted_bytes\":"<<cache_stats.directional_peak_bytes<<",\"entry_limit\":"<<options.search.root_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.root_cache.bytes<<"},\"ascertainment_probability\":"<<(dtl?number(dtl->ascertainment_probability()):"null")<<"},\"arguments\":[";
     for(std::size_t i=0;i<options.arguments.size();++i) {if(i) out<<",";out<<json_string(options.arguments[i]);}
     out<<"],\"time_metadata\":"<<(report.time?time_metadata_json(*report.time,report.species_tree):"null")<<",\"undated_branch_model\":"<<json_string(report.undated_branch_model)<<",\"numerical_reconciliation\":"<<(dtl?dtl->numerical_diagnostics():"null")<<",\"final_reconciliation_log_difference\":"<<number(final_difference);
     if(report.undated_branch_model=="scaled") out<<",\"species_branch_weights\":"<<array(substitution_branch_weights(report.species_tree));
-    out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":"<<root_support<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Representative traceback, checkpoint/resume and the full output contract are pending; no completed marker is emitted.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
+    out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":"<<root_support<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
     if(eta_guided) out<<","<<json_string("Local MSC eta anchor is a single-edge surrogate, not an exact X1 projection or ILS rate. Regularization is an explicit data-dependent empirical penalty, not a posterior or independent likelihood.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);
-    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":null,\"representative_reconciliation\":null}}\n";
-    const auto record=out.str();
+    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<representative<<",\"reconciliation_document\":"<<document<<"}"<<traceback<<"}\n";
+    auto record=out.str();
+    if(dtl&&feasible&&report.dtl_mode=="undated"&&report.undated_branch_model=="constant") {auto state=fixed_history_state(report.species_tree,result.tree,report.quality,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",eta,report.reconciliation,result.score.reconciliation,report.species_units);record.erase(record.size()-2);record+=",\"reconciliation_state\":"+state.dump()+",\"reconciliation_state_sha256\":"+json_string(sha256(state.dump()))+"}\n";}
     if(options.prefix) {
         const auto base=options.prefix->string();atomic_write(base+".gene_tree.nwk",canonical_newick(result.tree)+"\n");atomic_write(base+".diagnostics.json",record);
         std::string quality_text="species\tsource\tdetection_prob\tselected_from\n";for(const auto& [label,item]:report.quality.species) quality_text+=label+"\t"+item.source+"\t"+number(item.detection)+"\t"+item.selected_from+"\n";
@@ -347,6 +422,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     if(options.profile_timing) std::cout.flush();
     output_timing.finish();run_timing.finish();
     if(options.profile_timing) atomic_write(*options.profile_timing,timing_session.json());
+    if(progress) progress->finish(result,code);
     return code;
 }
 }

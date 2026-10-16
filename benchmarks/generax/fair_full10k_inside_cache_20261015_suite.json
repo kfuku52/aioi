@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Frozen112-input/20-family regression after explicit inside/raw and root cache controls and larger-budget weak-metadata cleanup; actual209a4c0a executable, default64/128MiB unchanged. Explicit1024/7168MiB full1000/10000 ML convergence reported separately. Same scientific search/timing epoch as prior7aa/196 readouts.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/ml-gradient-heldout",
+      "select": "all",
+      "namespace": "fresh",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-ml-20261015-metadata-lifetime-default-off",
+  "fresh_family_seed": 2026122401,
+  "admission": "DL/DTLX count6..24 and observed_species>=4 only; MSC no eta truth; sites/eta/repetitions share family, no independent recount.",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately."
+}

@@ -10,6 +10,10 @@ namespace {
 std::size_t checks=0;
 void expect(bool ok,const char* message) {++checks;if(!ok) throw std::runtime_error(message);}
 aioi::QualityResult quality(const aioi::Tree& s,double rho) {aioi::QualityResult q;for(const auto& x:s.leaf_labels()) q.species[x].detection=rho;return q;}
+std::string balanced(unsigned begin,unsigned end) {
+    if(end-begin==1) return "g"+std::to_string(begin);
+    const auto mid=(begin+end)/2;return "("+balanced(begin,mid)+","+balanced(mid,end)+")";
+}
 void compare(const aioi::UndatedDtl& a,const aioi::UndatedDtl& b,const aioi::Tree& t,double eta) {
     auto x=a.evaluate(t,eta),y=b.evaluate(t,eta);
     expect(x.log_unconditional==y.log_unconditional&&x.log_likelihood==y.log_likelihood&&x.log_ascertainment_correction==y.log_ascertainment_correction,"Compact inside changed exact likelihood");
@@ -63,5 +67,69 @@ int main() {try {
     aioi::UndatedDtl a(species,quality(species,.8),escaped,{.1,.04,.3});
     aioi::UndatedDtl b(species,quality(species,.8),escaped,{.1,.04,.3},"uniform",true,true,false);
     for(const auto& t:aioi::root_candidates(initial)) for(double eta:{0.,.3,1.}) compare(a,b,t,eta);
-    std::cout<<"Inside reuse checks="<<checks<<", 10000 move/rollback sequences; topology builds="<<builds<<", reuses="<<reuses<<", clears="<<clears<<"; exact legacy arithmetic/eviction and independent dense replay verified\n";
+    for(unsigned species_count:{4,64}) {
+        const auto s=aioi::parse_newick(balanced(0,species_count)+";",true);
+        const auto t=aioi::parse_newick(balanced(0,80)+";",false);
+        std::map<std::string,std::string> map;for(unsigned i=0;i<80;++i) map["g"+std::to_string(i)]="g"+std::to_string(i%species_count);
+        const auto q=quality(s,.8);aioi::UndatedDtl oracle(s,q,map,{.1,.04,.3},"uniform",true,false,false);
+        for(const auto limits:std::vector<aioi::InsideCacheLimits>{{0,0},{8192,3},{256*1024*1024,65536}}) {
+            aioi::UndatedDtl cached(s,q,map,{.1,.04,.3}),ordinary(s,q,map,{.1,.04,.3});
+            {
+                aioi::InsideCacheBudget budget(limits);
+                auto generation=cached.with_parameters({.1,.04,.3});
+                expect(generation->cache_statistics().entries==0,"Rate generation borrowed inside values");
+                aioi::SprCandidates candidates(t,3);unsigned count=0;
+                while(count<4&&candidates.next()) {
+                    for(double eta:{0.,.3,1.}) {
+                        const auto score=cached.evaluate(candidates.tree(),eta).log_likelihood;
+                        const auto fresh=oracle.evaluate(candidates.tree(),eta).log_likelihood;
+                        expect(score==fresh||std::abs(score-fresh)<1e-9,"Inside budget differs from uncached dense score");
+                        if(limits.bytes>64*1024*1024) {
+                            aioi::InsideCacheBudget historical({});
+                            expect(score==ordinary.evaluate(candidates.tree(),eta).log_likelihood,"Eta-invariant cherry reuse changed exact score");
+                        }
+                        const auto stats=cached.cache_statistics();
+                        expect(stats.bytes<=limits.bytes&&stats.entries<=limits.entries,"Configured inside budget exceeded");
+                    }
+                    ++count;
+                }
+                const auto stats=cached.cache_statistics();
+                if(limits.entries==3) expect(species_count==64?stats.lru_evictions>0:stats.clears>0,"Tight budget eviction untested");
+                if(limits.bytes>64*1024*1024) {
+                    expect(stats.joins<ordinary.cache_statistics().joins,"Constant cherry raw-join reuse untested");
+                    aioi::JointScore baseline;std::size_t a=0,b=0;
+                    const auto fast=aioi::profile_root_eta(t,cached,baseline,0,0,a,1000);
+                    aioi::RootEtaProfile old;
+                    {aioi::InsideCacheBudget historical({});old=aioi::profile_root_eta(t,ordinary,baseline,0,0,b,1000);}
+                    expect(fast.eta==old.eta&&fast.score.objective==old.score.objective&&a==b,"Constant cherries changed eta optimization");
+                    aioi::NniCandidates changed(t);expect(changed.next(),"Missing rollback candidate");
+                    auto broken=changed.tree();
+                    const auto visit=aioi::postorder(broken);
+                    for(auto it=visit.rbegin();it!=visit.rend();++it) if(broken.nodes[*it].leaf()) {broken.nodes[*it].label="unmapped-late-tip";break;}
+                    const auto before_failure=cached.cache_statistics();bool unmapped=false;
+                    try {cached.evaluate(broken,.3);}catch(const std::out_of_range&) {unmapped=true;}
+                    expect(unmapped,"Late unmapped input unexpectedly scored");
+                    expect(cached.cache_statistics().topology_builds==before_failure.topology_builds,"Failed plan counted as built");
+                    const auto recovered=cached.evaluate(t,.3).log_likelihood;
+                    expect(cached.cache_statistics().topology_reuses==before_failure.topology_reuses+1,"Failed update did not preserve the old topology plan");
+                    expect(std::abs(recovered-oracle.evaluate(t,.3).log_likelihood)<1e-9,"Plan rollback changed the recovered score");
+                }
+                const auto score=generation->evaluate(t,.3).log_likelihood;
+                expect(std::abs(score-oracle.evaluate(t,.3).log_likelihood)<1e-9,"New rate generation changed budgeted score");
+                expect(generation->cache_statistics().bytes<=limits.bytes,"New rate generation escaped budget");
+                {aioi::InsideCacheBudget disabled({0,0});cached.evaluate(t,.3);
+                 expect(cached.cache_statistics().entries==0&&cached.cache_statistics().bytes==0,"Shrinking scope retained inside values");}
+                expect(aioi::InsideCacheBudget::current().bytes==limits.bytes,"Nested inside budget did not restore");
+            }
+            expect(aioi::InsideCacheBudget::current().bytes==64*1024*1024,"Inside budget escaped its scope");
+        }
+    }
+    {
+        auto first=std::make_unique<aioi::InsideCacheBudget>(aioi::InsideCacheLimits{1024,2});
+        auto second=std::make_unique<aioi::InsideCacheBudget>(aioi::InsideCacheLimits{2048,4});first.reset();
+        expect(aioi::InsideCacheBudget::current().bytes==2048,"Independent inside budget destruction corrupted scope");second.reset();
+        try {aioi::InsideCacheBudget budget({0,0});throw std::runtime_error("test unwind");}catch(const std::runtime_error&) {}
+        expect(aioi::InsideCacheBudget::current().bytes==64*1024*1024,"Inside budget survived exception unwinding");
+    }
+    std::cout<<"Inside reuse checks="<<checks<<", 10000 move/rollback sequences; topology builds="<<builds<<", reuses="<<reuses<<", clears="<<clears<<"; exact legacy arithmetic/eviction, configured capacities and independent dense replay verified\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

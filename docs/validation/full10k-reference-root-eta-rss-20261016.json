@@ -1,0 +1,49 @@
+{
+  "kind": "nonstopping_reference_root_eta_rss_observation",
+  "status": "verified_sample_inventory",
+  "role": "old100million_reference_only",
+  "window_minutes": {
+    "60": {
+      "samples": 64,
+      "first_utc": "2026-10-16T03:25:42.929335+00:00",
+      "last_utc": "2026-10-16T04:24:47.929291+00:00",
+      "first_rss_bytes": 1697366016,
+      "last_rss_bytes": 6223151104,
+      "min_rss_bytes": 1577730048,
+      "max_rss_bytes": 6930939904,
+      "root_eta_profile_samples": 30
+    },
+    "30": {
+      "samples": 32,
+      "first_utc": "2026-10-16T03:55:43.676595+00:00",
+      "last_utc": "2026-10-16T04:24:47.929291+00:00",
+      "first_rss_bytes": 1951219712,
+      "last_rss_bytes": 6223151104,
+      "min_rss_bytes": 1951219712,
+      "max_rss_bytes": 6930939904,
+      "root_eta_profile_samples": 30
+    },
+    "10": {
+      "samples": 11,
+      "first_utc": "2026-10-16T04:15:25.098940+00:00",
+      "last_utc": "2026-10-16T04:24:47.929291+00:00",
+      "first_rss_bytes": 6781517824,
+      "last_rss_bytes": 6223151104,
+      "min_rss_bytes": 6222970880,
+      "max_rss_bytes": 6781517824,
+      "root_eta_profile_samples": 11
+    },
+    "5": {
+      "samples": 6,
+      "first_utc": "2026-10-16T04:20:06.662529+00:00",
+      "last_utc": "2026-10-16T04:24:47.929291+00:00",
+      "first_rss_bytes": 6222970880,
+      "last_rss_bytes": 6223151104,
+      "min_rss_bytes": 6222970880,
+      "max_rss_bytes": 6223151104,
+      "root_eta_profile_samples": 6
+    }
+  },
+  "system_memory_pressure_readout": "The system has 68719476736 (4194304 pages with a page size of 16384).\nSystem-wide memory free percentage: 71%\n",
+  "limitations": "Sampled process RSS, not live allocation/cache counters or a leak-free proof. Root eta profile coincides with growth. Root7168MiB and inside1024MiB cache accounting are not process RSS limits. No target suspension, attachment, signals, restart, product/binary/settings changes or repeated tests/five-method comparison."
+}

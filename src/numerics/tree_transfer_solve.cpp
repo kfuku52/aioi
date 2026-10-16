@@ -1,0 +1,186 @@
+#include "aioi/detail/tree_transfer_solve.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <limits>
+
+namespace aioi::detail {
+namespace {
+void finite(long double value) {
+    if(!std::isfinite(value)) throw Error(ExitCode::numerical,"Nonfinite tree-transfer elimination value");
+}
+}
+TreeTransferSolve::TreeTransferSolve(const Tree& tree,std::vector<double> diagonal,
+    std::vector<double> left,std::vector<double> right,std::vector<double> recipient,bool process_certificate):
+    size_(tree.nodes.size()),root_(tree.root),
+    diagonal_(std::move(diagonal)),left_(std::move(left)),right_(std::move(right)),recipient_(std::move(recipient)),
+    total_gain_(size_),node_gain_(size_),left_gain_(size_),right_gain_(size_),denominator_(size_,1) {
+    if(!size_||root_>=size_||diagonal_.size()!=size_||left_.size()!=size_||right_.size()!=size_||recipient_.size()!=size_)
+        throw Error(ExitCode::numerical,"Tree-transfer system shape mismatch");
+    // Validation/certification need the checked node layout only during setup.
+    // Retain compact branch-free leaf/fork sweeps for repeated RHS solves.
+    std::vector<NodeId> order_,left_child_(size_,size_),right_child_(size_,size_);
+    std::vector<NodeId> stack{root_};std::vector<bool> seen(size_,false);
+    while(!stack.empty()) {
+        const auto id=stack.back();stack.pop_back();
+        if(id>=size_||seen[id]) throw Error(ExitCode::numerical,"Tree-transfer system requires a connected tree");
+        seen[id]=true;order_.push_back(id);const auto& children=tree.nodes[id].children;
+        if(!children.empty()) {
+            if(children.size()!=2) unsupported("Tree-transfer elimination requires a binary species tree");
+            left_child_[id]=children[0];right_child_[id]=children[1];
+            stack.push_back(children[1]);stack.push_back(children[0]);
+        }
+    }
+    if(order_.size()!=size_) throw Error(ExitCode::numerical,"Tree-transfer system contains unreachable nodes");
+    std::reverse(order_.begin(),order_.end());
+    for(auto id:order_) {
+        const auto a=static_cast<long double>(diagonal_[id]);
+        if(process_certificate&&a<=0) invalid("Undated DTL mean-progeny system is not subcritical (nonpositive diagonal)");
+        if(!(a>1e-14)) throw Error(ExitCode::numerical,"Nonpositive tree-transfer elimination diagonal");
+        for(auto value:{a,static_cast<long double>(left_[id]),static_cast<long double>(right_[id]),static_cast<long double>(recipient_[id])}) finite(value);
+        if(left_[id]<0||right_[id]<0||recipient_[id]<0) throw Error(ExitCode::numerical,"Tree-transfer elimination requires nonnegative couplings");
+        if(left_child_[id]==size_) node_gain_[id]=total_gain_[id]=recipient_[id]/a;
+        else {
+            const auto l=left_child_[id],r=right_child_[id];
+            const auto denominator=1-total_gain_[l]*total_gain_[r];
+            if(process_certificate&&denominator<=-1e-12&&provably_non_m_matrix(order_,left_child_,right_child_)) invalid("Undated DTL mean-progeny system is not subcritical (interval-certified negative sibling pivot)");
+            if(!(denominator>1e-14)) throw Error(ExitCode::numerical,"Nonpositive tree-transfer sibling pivot");
+            denominator_[id]=denominator;
+            left_gain_[id]=total_gain_[l]*(1+total_gain_[r])/denominator;
+            right_gain_[id]=total_gain_[r]*(1+total_gain_[l])/denominator;
+            node_gain_[id]=(recipient_[id]+left_[id]*node_gain_[l]*(1+right_gain_[id])+
+                right_[id]*node_gain_[r]*(1+left_gain_[id]))/a;
+            total_gain_[id]=node_gain_[id]+left_gain_[id]+right_gain_[id];
+        }
+        finite(total_gain_[id]);finite(node_gain_[id]);
+    }
+    leaves_.reserve((size_+1)/2);forks_.reserve(size_/2);
+    for(auto id:order_) {
+        if(left_child_[id]==size_) leaves_.push_back(id);
+        else {
+            forks_.push_back({id,left_child_[id],right_child_[id]});
+            // These immutable multipliers are only used in the incoming pass
+            // after factorization. Perform the same rounded addition once.
+            left_gain_[id]=1+left_gain_[id];right_gain_[id]=1+right_gain_[id];
+        }
+    }
+}
+bool TreeTransferSolve::provably_non_m_matrix(const std::vector<NodeId>& order_,const std::vector<NodeId>& left_child_,const std::vector<NodeId>& right_child_) const {
+    // Outward-rounded positive interval elimination. A certified nonpositive
+    // sibling Schur pivot disproves the nonsingular M-matrix property. Borderline
+    // or overflowing intervals remain inconclusive and use the dense oracle.
+    struct Interval {long double lo,hi;};
+    const auto down=[](long double x){return std::nextafter(x,-std::numeric_limits<long double>::infinity());};
+    const auto up=[](long double x){return std::nextafter(x,std::numeric_limits<long double>::infinity());};
+    const auto add=[&](Interval x,Interval y){return Interval{std::max(0.L,down(x.lo+y.lo)),up(x.hi+y.hi)};};
+    const auto mul=[&](Interval x,Interval y){return Interval{std::max(0.L,down(x.lo*y.lo)),up(x.hi*y.hi)};};
+    const auto div=[&](Interval x,Interval y){return Interval{std::max(0.L,down(x.lo/y.hi)),up(x.hi/y.lo)};};
+    std::vector<Interval> total(size_),node(size_);const Interval one{1,1};
+    for(auto id:order_) {
+        if(!(diagonal_[id]>0)||left_[id]<0||right_[id]<0||recipient_[id]<0) return false;
+        const Interval a{diagonal_[id],diagonal_[id]},c{recipient_[id],recipient_[id]};
+        if(left_child_[id]==size_) node[id]=total[id]=div(c,a);
+        else {
+            const auto l=left_child_[id],r=right_child_[id];const auto product=mul(total[l],total[r]);
+            const Interval denominator{down(1-product.hi),up(1-product.lo)};
+            if(denominator.hi<=0) return true;
+            if(!(denominator.lo>0)) return false;
+            const auto lg=div(mul(total[l],add(one,total[r])),denominator),rg=div(mul(total[r],add(one,total[l])),denominator);
+            const Interval left{left_[id],left_[id]},right{right_[id],right_[id]};
+            node[id]=div(add(add(c,mul(mul(left,node[l]),add(one,rg))),mul(mul(right,node[r]),add(one,lg))),a);
+            total[id]=add(add(node[id],lg),rg);
+        }
+        if(!std::isfinite(total[id].hi)) return false;
+    }
+    return false;
+}
+std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,double tolerance) const {
+    if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
+        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
+    auto result=source;solve_inplace(result,tolerance);return result;
+}
+void TreeTransferSolve::solve_inplace(std::vector<double>& result,double tolerance) const {
+    const auto& source=result;
+    if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
+        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
+    // Every source entry is written in postorder before it is read. Every
+    // non-root incoming entry is written by its parent in preorder. Retain
+    // capacity without clearing values that these passes fully overwrite;
+    // only the root boundary is an input to the pass, never a warm start.
+    node_source_.resize(size_);total_source_.resize(size_);
+    left_source_.resize(size_);right_source_.resize(size_);incoming_.resize(size_);incoming_[root_]=0;
+    double norm=0;bool valid=true;
+    for(auto id:leaves_) {
+        valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
+        node_source_[id]=total_source_[id]=source[id]/static_cast<long double>(diagonal_[id]);
+        valid&=std::isfinite(total_source_[id]);
+    }
+    for(const auto& fork:forks_) {
+        const auto id=fork.id,l=fork.left,r=fork.right;
+        valid&=std::isfinite(source[id]);norm=std::max(norm,std::abs(source[id]));
+        left_source_[id]=(total_source_[l]+total_gain_[l]*total_source_[r])/denominator_[id];
+        right_source_[id]=(total_source_[r]+total_gain_[r]*total_source_[l])/denominator_[id];
+        node_source_[id]=(source[id]+left_[id]*(node_gain_[l]*right_source_[id]+node_source_[l])+
+            right_[id]*(node_gain_[r]*left_source_[id]+node_source_[r]))/diagonal_[id];
+        total_source_[id]=node_source_[id]+left_source_[id]+right_source_[id];
+        valid&=std::isfinite(total_source_[id]);
+    }
+    if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer RHS elimination value");
+    // Total-source elimination values are dead after this postorder. Borrow
+    // their existing storage for an exact contiguous snapshot of the RHS.
+    // Keep the original scalar passes and returned-double residual independent.
+    total_source_.assign(source.begin(),source.end());
+    struct Restore {
+        std::vector<double>& rhs;const std::vector<long double>& originals;bool committed=false;
+        ~Restore() {if(!committed) std::copy(originals.begin(),originals.end(),rhs.begin());}
+    } restore{result,total_source_};
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id;
+        result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
+        incoming_[it->left]=right_gain_[id]*incoming_[id]+right_source_[id];
+        incoming_[it->right]=left_gain_[id]*incoming_[id]+left_source_[id];
+    }
+    for(auto id:leaves_) {
+        result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
+    }
+    if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
+    // Recompute recipient sums from the returned doubles, independently of the
+    // elimination's incoming values. No total-minus-path subtraction or clipping.
+    // Node/left elimination sources are dead after the solution pass. Reuse
+    // that storage for a fresh residual calculation from returned doubles.
+    auto& subtree_=node_source_;auto& incomparable_=left_source_;
+    subtree_.assign(result.begin(),result.end());
+    // The independent residual pass likewise assigns every non-root sum.
+    incomparable_.resize(size_);incomparable_[root_]=0;
+    for(const auto& fork:forks_) {
+        subtree_[fork.id]+=subtree_[fork.left];subtree_[fork.id]+=subtree_[fork.right];
+    }
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto id=it->id,l=it->left,r=it->right;
+        incomparable_[l]=incomparable_[id]+subtree_[r];incomparable_[r]=incomparable_[id]+subtree_[l];
+    }
+    long double residual=0;
+    for(auto id:leaves_) {
+        const long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incomparable_[id];
+        valid&=std::isfinite(value);
+        residual=std::max(residual,std::abs(value-total_source_[id]));
+    }
+    for(const auto& fork:forks_) {
+        const auto id=fork.id;
+        long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incomparable_[id];
+        value-=static_cast<long double>(left_[id])*result[fork.left];value-=static_cast<long double>(right_[id])*result[fork.right];
+        valid&=std::isfinite(value);
+        residual=std::max(residual,std::abs(value-total_source_[id]));
+    }
+    if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer residual value");
+    if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
+    restore.committed=true;
+}
+std::size_t TreeTransferSolve::working_memory_bytes() const {
+    std::size_t bytes=sizeof(*this)+leaves_.capacity()*sizeof(NodeId)+forks_.capacity()*sizeof(Fork);
+    for(const auto* vector:std::array<const std::vector<double>*,4>{&diagonal_,&left_,&right_,&recipient_}) bytes+=vector->capacity()*sizeof(double);
+    for(const auto* vector:std::array<const std::vector<long double>*,10>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&total_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
+    return bytes;
+}
+}

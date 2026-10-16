@@ -51,7 +51,9 @@ int main() {try {
     expect(c[static_cast<std::size_t>(aioi::TimingCounter::dtl_iterative_iterations)]>0,"Iteration counter missing");
     expect(c[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_explicit_rows)]>0,"Cancellation fallback not exercised");
     expect(c[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_explicit_terms)]>=c[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_explicit_rows)],"Explicit recipient accounting inconsistent");
-    expect(c[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_calls)]==p[static_cast<std::size_t>(aioi::TimingPhase::dtl_recipient_aggregation)].calls,"Aggregation call count differs from scopes");
+    const auto paired=c[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_paired_calls)];
+    expect(paired>0,"Paired aggregation counter missing");
+    expect(c[static_cast<std::size_t>(aioi::TimingCounter::dtl_recipient_calls)]==p[static_cast<std::size_t>(aioi::TimingPhase::dtl_recipient_aggregation)].calls+paired,"Logical aggregation count differs from scalar/paired kernel scopes");
     std::uint64_t sum=0;for(const auto& metric:p) sum+=metric.exclusive_ns;
     expect(sum==p[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Fine solver timings fail exclusive partition");
     std::cout<<checks<<" solver layout checks: dense oracle, zeros, highly uneven mass, retained results, interleaved calls/rates, instrumentation\n";

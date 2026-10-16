@@ -61,7 +61,7 @@ int main() {try {
         auto r=report;r.species_tree=aioi::parse_newick(balanced(names,0,names.size())+";",true);r.quality=quality(r.species_tree,1e-6);r.reconciliation="DTLX";
         const std::map<std::string,std::string> m{{"a","S0"},{"b","S8"},{"c","S16"},{"d","S24"},{"e","S31"},{"f","S0"}};
         aioi::SubstitutionParameters sub;aioi::DtlParameters p{.1,.04,.2};aioi::SequenceLikelihood seq(r.alignment,aioi::make_substitution(r.model,aioi::Datatype::dna));
-        std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,m,p);auto inside=dtl->evaluate(tree,.3);
+        std::unique_ptr<aioi::ReconciliationBackend> dtl=std::make_unique<aioi::UndatedDtl>(r.species_tree,r.quality,m,p,"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy);auto inside=dtl->evaluate(tree,.3);
         expect(dtl->working_memory_bytes()>4194304/3,"Byte-eviction fixture does not allocate large dense state");
         aioi::SearchModel model{seq,dtl.get(),.3,{}};auto score=aioi::score_tree(tree,seq,dtl.get(),model.eta);std::size_t used=1;
         aioi::ParameterEstimator fit(r,m,"uniform",true,true,sub,p,dtl,model);fit.fit(tree,score,used,20);const auto diag=fit.diagnostics(tree);
@@ -73,7 +73,7 @@ int main() {try {
     const auto species=aioi::parse_newick(balanced(labels,0,labels.size())+";",true);
     const std::map<std::string,std::string> large_map{{"a","S0"},{"b","S8"},{"c","S16"},{"d","S24"},{"e","S31"},{"f","S0"}};
     {
-        aioi::TimingSession timer(true);aioi::UndatedDtl fast(species,quality(species,.8),large_map,{.02,.01,.3});
+        aioi::TimingSession timer(true);aioi::UndatedDtl fast(species,quality(species,.8),large_map,{.02,.01,.3},"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy);
         const auto initial=fast.working_memory_bytes();
         expect(timer.counters()[static_cast<std::size_t>(aioi::TimingCounter::dtl_dense_systems)]==0,"Iterative backend eagerly allocated dense hidden matrix");
         aioi::UndatedDtl dense(species,quality(species,.8),large_map,{.02,.01,.3},"uniform",true,false);
@@ -83,7 +83,7 @@ int main() {try {
         expect(fast.working_memory_bytes()>=initial,"Memory accounting omitted numerical/cache growth");
     }
     {
-        aioi::TimingSession timer(true);aioi::UndatedDtl fallback(species,quality(species,1e-6),large_map,{.9,.001,1});
+        aioi::TimingSession timer(true);aioi::UndatedDtl fallback(species,quality(species,1e-6),large_map,{.9,.001,1},"uniform",true,true,true,aioi::RecipientAggregation::explicit_sum,aioi::ReferenceSolve::scalar,aioi::OptimizedRecipients::positive_exceptions,aioi::OptimizedSolve::legacy);
         aioi::UndatedDtl dense(species,quality(species,1e-6),large_map,{.9,.001,1},"uniform",true,false);
         close(fallback.evaluate(tree,.5).log_likelihood,dense.evaluate(tree,.5).log_likelihood);
         expect(fallback.linear_solver_statistics().dense>0,"Dense numerical fallback was lost");

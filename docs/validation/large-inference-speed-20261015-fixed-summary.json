@@ -1,0 +1,316 @@
+{
+  "measured_processes": 108,
+  "warmups": 36,
+  "statuses": {
+    "partial": 108
+  },
+  "exact_returned_pairs": 54,
+  "cells": [
+    {
+      "species": 50,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.06317662494257092,
+      "after_wall": 0.06219933298416436,
+      "median_wall_ratio": 0.9857245465307269,
+      "before_cpu": 0.05,
+      "after_cpu": 0.05,
+      "before_peak_rss": 35831808,
+      "after_peak_rss": 34832384
+    },
+    {
+      "species": 50,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DTL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.06400799995753914,
+      "after_wall": 0.06234004197176546,
+      "median_wall_ratio": 0.9739414137782754,
+      "before_cpu": 0.05,
+      "after_cpu": 0.05,
+      "before_peak_rss": 35323904,
+      "after_peak_rss": 35405824
+    },
+    {
+      "species": 50,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.08687050000298768,
+      "after_wall": 0.0826473330380395,
+      "median_wall_ratio": 0.9513854879987691,
+      "before_cpu": 0.07,
+      "after_cpu": 0.07,
+      "before_peak_rss": 37388288,
+      "after_peak_rss": 37830656
+    },
+    {
+      "species": 128,
+      "genes": 128,
+      "shape": "balanced",
+      "model": "DL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.029180917073972523,
+      "after_wall": 0.024891957989893854,
+      "median_wall_ratio": 0.8454151657479758,
+      "before_cpu": 0.02,
+      "after_cpu": 0.01,
+      "before_peak_rss": 12386304,
+      "after_peak_rss": 12156928
+    },
+    {
+      "species": 128,
+      "genes": 128,
+      "shape": "balanced",
+      "model": "DTL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.030234958045184612,
+      "after_wall": 0.025273500010371208,
+      "median_wall_ratio": 0.8358045806225602,
+      "before_cpu": 0.02,
+      "after_cpu": 0.01,
+      "before_peak_rss": 12386304,
+      "after_peak_rss": 12288000
+    },
+    {
+      "species": 128,
+      "genes": 128,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.04920479201246053,
+      "after_wall": 0.040506624965928495,
+      "median_wall_ratio": 0.8232252044815203,
+      "before_cpu": 0.04,
+      "after_cpu": 0.03,
+      "before_peak_rss": 15630336,
+      "after_peak_rss": 15515648
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "balanced",
+      "model": "DL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.12453329109121114,
+      "after_wall": 0.08686662500258535,
+      "median_wall_ratio": 0.7032612564712021,
+      "before_cpu": 0.11,
+      "after_cpu": 0.07,
+      "before_peak_rss": 32555008,
+      "after_peak_rss": 28426240
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "balanced",
+      "model": "DTL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.13232329103630036,
+      "after_wall": 0.09188374993391335,
+      "median_wall_ratio": 0.7071707006218504,
+      "before_cpu": 0.11,
+      "after_cpu": 0.08,
+      "before_peak_rss": 32686080,
+      "after_peak_rss": 32538624
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.2396773329237476,
+      "after_wall": 0.1717509590089321,
+      "median_wall_ratio": 0.7159716925100426,
+      "before_cpu": 0.22,
+      "after_cpu": 0.15,
+      "before_peak_rss": 38322176,
+      "after_peak_rss": 42303488
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "ladder",
+      "model": "DL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.2126727499999106,
+      "after_wall": 0.18334133399184793,
+      "median_wall_ratio": 0.8537984463596946,
+      "before_cpu": 0.2,
+      "after_cpu": 0.17,
+      "before_peak_rss": 27459584,
+      "after_peak_rss": 27492352
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "ladder",
+      "model": "DTL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.21560637501534075,
+      "after_wall": 0.1866260829847306,
+      "median_wall_ratio": 0.8574770029074147,
+      "before_cpu": 0.2,
+      "after_cpu": 0.17,
+      "before_peak_rss": 27541504,
+      "after_peak_rss": 27738112
+    },
+    {
+      "species": 256,
+      "genes": 256,
+      "shape": "ladder",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.46162349998485297,
+      "after_wall": 0.32011383306235075,
+      "median_wall_ratio": 0.6934522030894321,
+      "before_cpu": 0.44,
+      "after_cpu": 0.3,
+      "before_peak_rss": 36601856,
+      "after_peak_rss": 40697856
+    },
+    {
+      "species": 512,
+      "genes": 512,
+      "shape": "balanced",
+      "model": "DL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.7932481670286506,
+      "after_wall": 0.4887900409521535,
+      "median_wall_ratio": 0.6154882125726818,
+      "before_cpu": 0.77,
+      "after_cpu": 0.48,
+      "before_peak_rss": 84443136,
+      "after_peak_rss": 84361216
+    },
+    {
+      "species": 512,
+      "genes": 512,
+      "shape": "balanced",
+      "model": "DTL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 0.8278255419572815,
+      "after_wall": 0.50795337499585,
+      "median_wall_ratio": 0.6175805501515501,
+      "before_cpu": 0.81,
+      "after_cpu": 0.49,
+      "before_peak_rss": 84508672,
+      "after_peak_rss": 84328448
+    },
+    {
+      "species": 512,
+      "genes": 512,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 1.596112750004977,
+      "after_wall": 1.0487012080848217,
+      "median_wall_ratio": 0.6516596979170022,
+      "before_cpu": 1.58,
+      "after_cpu": 1.04,
+      "before_peak_rss": 116768768,
+      "after_peak_rss": 116604928
+    },
+    {
+      "species": 1000,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 5.332485166029073,
+      "after_wall": 3.107088042073883,
+      "median_wall_ratio": 0.5869902639375713,
+      "before_cpu": 5.31,
+      "after_cpu": 3.08,
+      "before_peak_rss": 281133056,
+      "after_peak_rss": 280690688
+    },
+    {
+      "species": 1000,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DTL",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 5.4633146659471095,
+      "after_wall": 3.216906875022687,
+      "median_wall_ratio": 0.5884577306358457,
+      "before_cpu": 5.43,
+      "after_cpu": 3.18,
+      "before_peak_rss": 281444352,
+      "after_peak_rss": 281264128
+    },
+    {
+      "species": 1000,
+      "genes": 1000,
+      "shape": "balanced",
+      "model": "DTLX",
+      "pairs": 3,
+      "statuses": {
+        "partial": 6
+      },
+      "before_wall": 11.300423666019924,
+      "after_wall": 7.242563708918169,
+      "median_wall_ratio": 0.6409108121048919,
+      "before_cpu": 11.25,
+      "after_cpu": 7.220000000000001,
+      "before_peak_rss": 318373888,
+      "after_peak_rss": 309428224
+    }
+  ]
+}

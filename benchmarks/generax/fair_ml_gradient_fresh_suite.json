@@ -1,0 +1,14 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Fresh ML-gradient/cache cohort seed2026122401 after source/binary freeze:112 inputs/20 families; all five methods on every input. Native default legacy optimizer; analytic experiment separately reported.",
+  "sources": [{"directory": "benchmarks/results/ml-gradient-heldout", "select": "all", "namespace": "fresh", "manifest": "five-datasets.json"}],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 3,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "ml-gradient-fresh-2026122401",
+  "fresh_family_seed": 2026122401,
+  "admission": "Metadata-only DL/DTLX6..24 copies and at least4 observed species; MSC has no eta truth. Conditions/repetitions share families. No accuracy admission or model choice. Large1000/1000 separate.",
+  "datasets_manifest": "five-datasets.json"
+}

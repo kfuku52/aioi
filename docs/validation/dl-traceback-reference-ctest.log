@@ -1,0 +1,9 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-reference
+    Start 27: document_contract_reference
+1/2 Test #27: document_contract_reference ...........   Passed    0.14 sec
+    Start 28: representative_derivation_reference
+2/2 Test #28: representative_derivation_reference ...   Passed    2.24 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   2.39 sec

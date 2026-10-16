@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Compact branch-free leaf/fork sweeps and dead-scratch reuse with independent returned-double residual and unchanged row arithmetic/acceptance. Actual binary ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363. Frozen inputs/science/budgets/timing epoch from prior759dda suite unchanged. Fresh native while one existing c824 full ML + finite sampler continue without signals/restart. No causal speed claim from this panel. Historical GeneRax reused only with exact verified execution keys/output inventories. Prior suite metadata: Transactional owned-RHS solve with original residual passes, paired two-input recipient traversal and overwritten scratch refresh. Actual binary 759dda57b666f7cdc531a1bcf9e77f18bb9a6706e41698c43313959381857b56. Frozen inputs/science/budgets/timing epoch from prior afa66 suite unchanged. Fresh native while one existing c824 full ML + finite sampler continue without signals/restart. No causal speed claim from this panel. Historical GeneRax reused only with exact verified execution keys/output inventories. Prior suite metadata: Certified candidate frontier DP reuse refresh, actual binary afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217. Frozen inputs/science/budgets/timing epoch from prior c824 suite unchanged. Native runs fresh while one existing full ML and finite sampler continue without signals/restart; no causal speed claim from this panel. Historical GeneRax reused only with exact verified execution keys/output inventories. Prior suite metadata: Native progress logging refresh, actual c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a. Optional logging disabled for standing inference. All frozen inputs/science/budgets/timing epoch preserved; new native durations observed while two existing full ML jobs/monitors continued, without pause/restart. Historical GeneRax reused only with exact verified execution keys/inventories. No causal timing claim. Frozen1000-species/10000-gene compatible safe-label JC100/seed2026101505, one family. Actualb787699c binary; inside-plan optimization only above64MiB. Common generated balanced start,60s ceiling,complete observation/default rates/native60000 total cap/ordinary64+128MiB caches unchanged. All statuses/denominators preserved. Separate from full ML7168+1024MiB and1e12 cap.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/full10k-scale-compatible-20261015-source",
+      "select": "all",
+      "namespace": "scale10k",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 60000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-scale-compatible-20261015-default-off",
+  "admission": "Exactly the frozen deterministic1000species/10000genes JC100 input, no accuracy-based filtering",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately.",
+  "initial_tree_description": "\u751f\u6210balanced\u521d\u671f\u6728\uff08\u51685\u624b\u6cd5\u5171\u901a\uff09"
+}

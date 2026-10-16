@@ -1,0 +1,15 @@
+{
+  "status": "verified",
+  "measured_processes": 600,
+  "warmups": 120,
+  "exact_pairs": 300,
+  "checks": {
+    "schema_budget_command_score_inventory_rss": 720
+  },
+  "all_112_frozen_input_inventories_verified": true,
+  "exploratory_family_ratio": 0.9273288359825208,
+  "exploratory_95_interval": [
+    0.9222283985246211,
+    0.9323361493318227
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Frozen1000-species/10000-gene compatible safe-label JC100/seed2026101505, one family. Actualb787699c binary; inside-plan optimization only above64MiB. Common generated balanced start,60s ceiling,complete observation/default rates/native60000 total cap/ordinary64+128MiB caches unchanged. All statuses/denominators preserved. Separate from full ML7168+1024MiB and1e12 cap.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/full10k-scale-compatible-20261015-source",
+      "select": "all",
+      "namespace": "scale10k",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 60000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-scale-compatible-20261015-default-off",
+  "admission": "Exactly the frozen deterministic1000species/10000genes JC100 input, no accuracy-based filtering",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately.",
+  "initial_tree_description": "\u751f\u6210balanced\u521d\u671f\u6728\uff08\u51685\u624b\u6cd5\u5171\u901a\uff09"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "verified",
+  "source_files": 53,
+  "source_commit": "7a9a539c63a90907556ab3ea1aeee37a54fec38e",
+  "before_sha256": "6358fb8615cebeba2b679d8184b28724c380506b588922623e2f002755ac15ac",
+  "after_sha256": "4ffc29f4c56168d7fd13d56a497751bb1770aa71e5a6cdfee109cd13f29aed4e",
+  "original_files": 21,
+  "original_manifest_unchanged": true,
+  "other_checkouts": {
+    "aioi_main": "?? assets/readme/candidates/\n",
+    "nwkit_main": "",
+    "nwkit_worktree": ""
+  },
+  "local_report_links_verified": 27,
+  "limits": "No push/publication; host idle state not assumed; ML prefixes do not prove convergence; RSS observed increase unresolved"
+}

@@ -1,0 +1,12 @@
+{
+  "scope": "Supplementary matched1997-root test of large eta=.3 elimination/cache path.\n\nSame frozen1000/1000 modulo7 data and binaries as the full-ML study. This is fixed\nrate/eta, branch-off correctness/timing evidence, never an all-parameter ML claim.\nRun serially after other timing, then preserve an exact inventory.\n",
+  "parent_protocol_sha256": "8c9601f3db08342a553c89b7f12ec875cc1299f2a2ee7ae4d0b75ee5d36a5e29",
+  "source_sha256": "8ce84e47a2465454498c9e7524c43218d26eca77033b6e187c8f34d01f2315af",
+  "rates_sha256": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0",
+  "eta": 0.3,
+  "root_candidates": 1997,
+  "counted_evaluations": 1999,
+  "wall_seconds": 60.0,
+  "repetitions": 3,
+  "policy": "Same full root order, objective thresholds, verifier; one fixed-topology/quality/mapping with3 alignment seeds; no outcome selection or timing reuse."
+}

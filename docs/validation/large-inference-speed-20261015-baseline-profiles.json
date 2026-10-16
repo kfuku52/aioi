@@ -1,0 +1,152 @@
+[
+  {
+    "case": {
+      "species": 50,
+      "genes": 1000,
+      "shape": "balanced"
+    },
+    "inventory": {
+      "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96",
+      "species.nwk": "1182c91dc74b84ec89bc0644468b0d0179e12087b76424c44c4c8bde3c6e148f",
+      "mapping.tsv": "daf301b595ab9da3ee69e69cbcd8b566fc0ca719bb81af9a5285f48a9ee0f681",
+      "alignment.fasta": "1848fe2668295d38560b012b3c5c906ce78ce982baa8505fcb1e6edd6a582308",
+      "quality.tsv": "71d04b1603dd112d2d21a59a5f40a26ac5028bf0c7eb29c2af10e09374e96ec5",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-before/s50-g1000-balanced",
+      "exit_code": 6,
+      "status": "partial",
+      "wall_seconds": 0.40289479098282754,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.09,
+      "process_peak_rss_bytes": 37814272
+    }
+  },
+  {
+    "case": {
+      "species": 128,
+      "genes": 128,
+      "shape": "balanced"
+    },
+    "inventory": {
+      "gene.nwk": "a43bfc5f458a5f2ddc91c575c1bbac928100172409d7f3b463ccb8e8918d640c",
+      "species.nwk": "f405fc8e03ff6bc8e2b4d53977826d1b231763666ddb709d859c5b0e6e07658a",
+      "mapping.tsv": "f573ab69691957bb6f771cf398327670a778b01949792cc3b9479f327616ef1a",
+      "alignment.fasta": "cea8b3fa8b4c380ae051e4a97b9863e4515cd72f5043b8cfcaa39160cb1ccd3e",
+      "quality.tsv": "d665fbe2b22433eb77967023f9ae5b841585edf03be0f8e15cd0a3a1fb552d94",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-before/s128-g128-balanced",
+      "exit_code": 6,
+      "status": "partial",
+      "wall_seconds": 0.05602949997410178,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 15630336
+    }
+  },
+  {
+    "case": {
+      "species": 256,
+      "genes": 256,
+      "shape": "balanced"
+    },
+    "inventory": {
+      "gene.nwk": "85d6b837e0abbaea648f8718e2abd266a97b8b2400fb77b1dd3bd15599db9aca",
+      "species.nwk": "e71b93cfd8e973591582a6140da6626e9e310bcafa9ab2b828b99b5404acae52",
+      "mapping.tsv": "a95aaaa9ffb1c35ca6346a99d4ddd5fa8d54c0758b3cbef8cfd8c64ea8a3adc3",
+      "alignment.fasta": "ea8b0696ac006e2f7b6e3a227532347f36b542fa444f269b6c77a2a5e33cec51",
+      "quality.tsv": "e855466457b49cea16c82e73dc9ed798afaf55d81b5ac874a17432c225531e9b",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-before/s256-g256-balanced",
+      "exit_code": 6,
+      "status": "partial",
+      "wall_seconds": 0.2650181249482557,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.25,
+      "process_peak_rss_bytes": 42401792
+    }
+  },
+  {
+    "case": {
+      "species": 512,
+      "genes": 512,
+      "shape": "balanced"
+    },
+    "inventory": {
+      "gene.nwk": "94b4eb87b4c045be9b6a04fbb8a5c8eeccf82c0699d4280924b9faa323b30591",
+      "species.nwk": "858908b44fbf6d1aaf058322789c4ca1b4fade603d4bf7458832ce783b7b07b4",
+      "mapping.tsv": "732bf9238146f6cc26382c2f7c323ebf9347cf8518c78d6520d995a2ae4d7e0d",
+      "alignment.fasta": "102b5e13c290218e56c845945f684b1b396ad098ee11b90a4ddf978c513cae56",
+      "quality.tsv": "9d871e2056ace6d2be381bec4afb6c825900f3e28cbd38494893129dd2d33606",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-before/s512-g512-balanced",
+      "exit_code": 6,
+      "status": "partial",
+      "wall_seconds": 1.7683442080160603,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.71,
+      "process_peak_rss_bytes": 116867072
+    }
+  },
+  {
+    "case": {
+      "species": 1000,
+      "genes": 1000,
+      "shape": "balanced"
+    },
+    "inventory": {
+      "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96",
+      "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+      "mapping.tsv": "1ee27965b565792b46c1855f40c3f19d03055033c3af1472229b40d9f1150472",
+      "alignment.fasta": "1848fe2668295d38560b012b3c5c906ce78ce982baa8505fcb1e6edd6a582308",
+      "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-before/s1000-g1000-balanced",
+      "exit_code": 6,
+      "status": "partial",
+      "wall_seconds": 12.066966874990612,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 11.93,
+      "process_peak_rss_bytes": 318750720
+    }
+  },
+  {
+    "case": {
+      "species": 256,
+      "genes": 256,
+      "shape": "ladder"
+    },
+    "inventory": {
+      "gene.nwk": "ca0802eda8f58af837381c442a5b2608d860f4d43d616c141985fabd8c08cbd3",
+      "species.nwk": "cc5ebb8410c428a52026657502c7165eb42c475c2be928505d54aab161ccee6a",
+      "mapping.tsv": "a95aaaa9ffb1c35ca6346a99d4ddd5fa8d54c0758b3cbef8cfd8c64ea8a3adc3",
+      "alignment.fasta": "9dc60a3aa55b81677889c544edfbe218b87e7179e14051438197f63090b3d25d",
+      "quality.tsv": "e855466457b49cea16c82e73dc9ed798afaf55d81b5ac874a17432c225531e9b",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-before/s256-g256-ladder",
+      "exit_code": 6,
+      "status": "partial",
+      "wall_seconds": 0.47089200001209974,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.46,
+      "process_peak_rss_bytes": 40910848
+    }
+  }
+]

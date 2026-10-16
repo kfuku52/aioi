@@ -1,0 +1,90 @@
+#include "aioi/search.hpp"
+#include "aioi/error.hpp"
+#include "aioi/timing.hpp"
+#include <algorithm>
+#include <bit>
+#include <cmath>
+#include <iostream>
+#include <limits>
+#include <random>
+#include <stdexcept>
+
+namespace {
+std::size_t checks=0;std::uint64_t saved_rows=0;
+void expect(bool good,const char* message) {++checks;if(!good) throw std::runtime_error(message);}
+bool bits(const std::vector<double>& a,const std::vector<double>& b) {
+    if(a.size()!=b.size()) return false;
+    for(std::size_t i=0;i<a.size();++i) if(std::bit_cast<std::uint64_t>(a[i])!=std::bit_cast<std::uint64_t>(b[i])) return false;
+    return true;
+}
+// Frozen scalar transition expression from cbc6d42. The new implementation
+// shares only identical libm exp results, without factoring any matrix sums.
+std::vector<double> legacy_transition(const aioi::Substitution& s,double length) {
+    std::vector<double> result(s.states*s.states,0);
+    if(length==0) {for(std::size_t i=0;i<s.states;++i) result[i*s.states+i]=1;return result;}
+    for(std::size_t i=0;i<s.states;++i) for(std::size_t j=0;j<s.states;++j) {
+        double value=0;
+        for(std::size_t k=0;k<s.states;++k) value+=s.eigenvectors[i*s.states+k]*std::exp(s.eigenvalues[k]*length)*s.eigenvectors[j*s.states+k];
+        value*=std::sqrt(s.frequencies[j]/s.frequencies[i]);result[i*s.states+j]=std::max(0.,value);
+    }
+    return result;
+}
+std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+shape(a,m,ladder)+","+shape(m,b,ladder)+")";}
+}
+int main() {try {
+    aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
+    std::mt19937_64 rng(2026101612);
+    for(const auto* name:{"JC","HKY","GTR+G4+I"}) {
+        aioi::SubstitutionParameters parameters;if(std::string(name)!="JC") parameters.frequencies={.17,.23,.29,.31};
+        parameters.exchangeabilities={.4,1.2,.6,1.7,.8,1};parameters.kappa=3.1;
+        auto sub=aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::dna),aioi::Datatype::dna,parameters);
+        for(double length:{0.,-0.,1e-200,1e-12,.001,.05,.7,10.}) for(double rate:sub.rates)
+            expect(bits(sub.transition(length*rate),legacy_transition(sub,length*rate)),"Transition shared exponent changed scalar bits");
+        for(double bad:{-1.,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
+            bool caught=false;try {sub.transition(bad);}catch(const aioi::Error&) {caught=true;}expect(caught,"Invalid transition length accepted");
+        }
+        aioi::Alignment alignment;alignment.sites=alignment.columns=32;
+        for(unsigned i=0;i<16;++i) {auto& row=alignment.masks["g"+std::to_string(i)];for(unsigned j=0;j<32;++j) row.push_back(std::uint64_t{1}<<(rng()%4));}
+        const auto patterns=aioi::compress_patterns(alignment);
+        for(bool ladder:{false,true}) for(std::size_t budget:{1U,13U,2000U}) {
+            auto tree=aioi::parse_newick(shape(0,16,ladder)+";",false);
+            for(auto id:aioi::postorder(tree)) if(id!=tree.root) tree.nodes[id].length=.05;
+            aioi::SequenceLikelihood sequence(alignment,sub);aioi::SearchModel model{sequence};
+            aioi::SearchOptions options;options.max_evaluations=budget;options.max_rounds=1;options.candidate_refinements=2;
+            const auto before_checked=session.counters()[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)];
+            const auto before_frontier=session.counters()[static_cast<std::size_t>(aioi::TimingCounter::sequence_branch_rows)];
+            const auto before_calls=session.phases()[static_cast<std::size_t>(aioi::TimingPhase::sequence_evaluate)].calls+session.phases()[static_cast<std::size_t>(aioi::TimingPhase::native_prepare)].calls;
+            auto result=aioi::search_joint(tree,model,options);
+            const auto checked=session.counters()[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)]-before_checked;
+            const auto frontier=session.counters()[static_cast<std::size_t>(aioi::TimingCounter::sequence_branch_rows)]-before_frontier;
+            const auto calls=session.phases()[static_cast<std::size_t>(aioi::TimingPhase::sequence_evaluate)].calls+session.phases()[static_cast<std::size_t>(aioi::TimingPhase::native_prepare)].calls-before_calls;
+            expect(std::abs(result.score.sequence-aioi::reference_sequence_log_likelihood(result.tree,patterns,sub))<1e-7,"Branch search/budget exit failed independent pruning");
+            if(budget==2000) {expect(frontier>0&&checked+frontier<calls*tree.nodes.size(),"Private branch scope did not reduce preparation rows");saved_rows+=calls*tree.nodes.size()-checked-frontier;}
+            // The ended private scope must never certify arbitrary public edits.
+            auto& changed=result.tree;auto order=aioi::postorder(changed);const auto edge=*std::find_if(order.begin(),order.end(),[&](auto id) {return id!=changed.root;});
+            changed.nodes[edge].length=.123;
+            expect(std::abs(sequence.evaluate(changed)-aioi::reference_sequence_log_likelihood(changed,patterns,sub))<1e-7,"Public length update used stale branch certificate");
+            const auto late_tip=*std::find_if(order.rbegin(),order.rend(),[&](auto id) {return changed.nodes[id].leaf();});
+            const auto label=changed.nodes[late_tip].label;changed.nodes[late_tip].label="missing";
+            aioi::EdgeLikelihood profile;bool caught=false;
+            try {sequence.prepare_edge_likelihood(changed,edge,profile);}catch(const std::out_of_range&) {caught=true;}
+            expect(caught,"Late invalid public tip bypassed validation");changed.nodes[late_tip].label=label;
+            sequence.release_workspace();
+            expect(std::abs(sequence.evaluate(changed)-aioi::reference_sequence_log_likelihood(changed,patterns,sub))<1e-7,"Released branch workspace was not recreated");
+            sequence.prepare_edge_likelihood(changed,edge,profile);
+            expect(std::abs(profile.evaluate(*changed.nodes[edge].length)-aioi::reference_sequence_log_likelihood(changed,patterns,sub))<1e-7,"Released native branch workspace was not recreated");
+            if(std::string(name)=="JC") {
+                const auto updated=aioi::make_substitution(aioi::parse_model("HKY",aioi::Datatype::dna),aioi::Datatype::dna,parameters);
+                sequence.set_substitution(updated);
+                expect(std::abs(sequence.evaluate(changed)-aioi::reference_sequence_log_likelihood(changed,patterns,updated))<1e-7,"Model change reused stale branch layout");
+            }
+        }
+    }
+    // Public algebra helper dimensions beyond the DNA stack-storage fast path.
+    aioi::Substitution wide;wide.states=6;wide.frequencies.assign(6,1./6);wide.eigenvalues={-1,-2,-3,-4,-5,-6};wide.eigenvectors.assign(36,0);
+    for(unsigned i=0;i<6;++i) wide.eigenvectors[i*6+i]=1;
+    expect(bits(wide.transition(.2),legacy_transition(wide,.2)),"Wide transition storage changed scalar bits");
+    all.finish();std::uint64_t exclusive=0;for(const auto& p:session.phases()) exclusive+=p.exclusive_ns;
+    expect(exclusive==session.phases()[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Branch timing exclusive partition failed");
+    std::cout<<"Sequence branch checks="<<checks<<"; saved preparation rows="<<saved_rows<<"; frozen transition bits, independent pruning, budgets, public mutation/model/release and private frontier verified\n";
+}catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

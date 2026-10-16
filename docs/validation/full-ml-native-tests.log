@@ -1,0 +1,52 @@
+Internal ctest changing into directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-tree-transfer-native
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-tree-transfer-native
+      Start  1: lu_batch_correctness
+      Start  2: positive_recipients_correctness
+      Start  3: solver_layout_correctness
+      Start  4: root_stream_correctness
+ 1/23 Test  #3: solver_layout_correctness ..........   Passed    0.41 sec
+      Start  5: inside_reuse_correctness
+ 2/23 Test  #4: root_stream_correctness ............   Passed    0.48 sec
+      Start  6: directional_root_correctness
+ 3/23 Test  #1: lu_batch_correctness ...............   Passed    0.51 sec
+      Start  7: recipient_nni_correctness
+ 4/23 Test  #5: inside_reuse_correctness ...........   Passed    0.91 sec
+      Start  8: tree_transfer_correctness
+ 5/23 Test  #2: positive_recipients_correctness ....   Passed    2.09 sec
+      Start  9: spr_stream_correctness
+ 6/23 Test  #9: spr_stream_correctness .............   Passed    0.55 sec
+      Start 10: rate_reuse_correctness
+ 7/23 Test #10: rate_reuse_correctness .............   Passed    0.95 sec
+      Start 11: timing_correctness
+ 8/23 Test #11: timing_correctness .................   Passed    0.30 sec
+      Start 12: timing_contract
+ 9/23 Test #12: timing_contract ....................   Passed    0.30 sec
+      Start 13: reconciliation_reuse_correctness
+10/23 Test #13: reconciliation_reuse_correctness ...   Passed    1.01 sec
+      Start 14: msc_eta_contract
+11/23 Test  #6: directional_root_correctness .......   Passed    4.74 sec
+      Start 15: local_msc_correctness
+12/23 Test #14: msc_eta_contract ...................   Passed    0.05 sec
+      Start 16: local_msc_contract
+13/23 Test #16: local_msc_contract .................   Passed    0.07 sec
+      Start 17: model_correctness
+14/23 Test #15: local_msc_correctness ..............   Passed    0.21 sec
+      Start 18: input_contract
+15/23 Test #18: input_contract .....................   Passed    0.22 sec
+      Start 19: validate_dna
+16/23 Test #19: validate_dna .......................   Passed    0.00 sec
+      Start 20: validate_aa
+17/23 Test #20: validate_aa ........................   Passed    0.01 sec
+      Start 21: validate_codon
+18/23 Test #21: validate_codon .....................   Passed    0.00 sec
+      Start 22: cli_contract
+19/23 Test #22: cli_contract .......................   Passed    0.08 sec
+      Start 23: analysis_contract
+20/23 Test #23: analysis_contract ..................   Passed    0.25 sec
+21/23 Test  #7: recipient_nni_correctness ..........   Passed    6.84 sec
+22/23 Test #17: model_correctness ..................   Passed    2.55 sec
+23/23 Test  #8: tree_transfer_correctness ..........   Passed   11.76 sec
+
+100% tests passed, 0 tests failed out of 23
+
+Total Test time (real) =  13.08 sec

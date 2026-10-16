@@ -1,0 +1,17 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-sanitize
+    Start  2: history_restoration_contract
+1/6 Test  #2: history_restoration_contract .....   Passed    1.09 sec
+    Start 15: spr_stream_correctness
+2/6 Test #15: spr_stream_correctness ...........   Passed    5.41 sec
+    Start 18: timing_correctness
+3/6 Test #18: timing_correctness ...............   Passed    0.34 sec
+    Start 19: timing_contract
+4/6 Test #19: timing_contract ..................   Passed    0.84 sec
+    Start 24: model_correctness
+5/6 Test #24: model_correctness ................   Passed   70.64 sec
+    Start 30: analysis_contract
+6/6 Test #30: analysis_contract ................   Passed    2.77 sec
+
+100% tests passed out of 6
+
+Total Test time (real) =  81.09 sec

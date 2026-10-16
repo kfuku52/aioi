@@ -1,0 +1,13 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-sanitize
+    Start 1: json_transport_correctness
+1/4 Test #1: json_transport_correctness .......   Passed    0.44 sec
+    Start 2: history_restoration_contract
+2/4 Test #2: history_restoration_contract .....   Passed    1.12 sec
+    Start 3: history_correctness
+3/4 Test #3: history_correctness ..............   Passed   25.64 sec
+    Start 5: dl_traceback_contract
+4/4 Test #5: dl_traceback_contract ............   Passed    0.78 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  27.98 sec

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare_verify.py", line 16, in <module>
+    import jsonschema
+  File "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python/jsonschema/__init__.py", line 13, in <module>
+    from jsonschema._format import FormatChecker
+  File "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python/jsonschema/_format.py", line 11, in <module>
+    from jsonschema.exceptions import FormatError
+  File "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python/jsonschema/exceptions.py", line 15, in <module>
+    from referencing.exceptions import Unresolvable as _Unresolvable
+  File "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python/referencing/__init__.py", line 5, in <module>
+    from referencing._core import Anchor, Registry, Resource, Specification
+  File "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python/referencing/_core.py", line 9, in <module>
+    from rpds import HashTrieMap, HashTrieSet, List
+  File "/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python/rpds/__init__.py", line 1, in <module>
+    from .rpds import *
+ModuleNotFoundError: No module named 'rpds.rpds'

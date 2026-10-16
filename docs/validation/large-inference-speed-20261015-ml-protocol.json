@@ -1,0 +1,95 @@
+{
+  "schema": "aioi-large-paired-inference-speed-1",
+  "source_sha256": "5459aa4decf42829d267544d2ac791af90b852198c4ca37a089c8f7d4c982c2a",
+  "datasets": [
+    {
+      "case": {
+        "species": 256,
+        "genes": 256,
+        "shape": "balanced"
+      },
+      "inventory": {
+        "gene.nwk": "85d6b837e0abbaea648f8718e2abd266a97b8b2400fb77b1dd3bd15599db9aca",
+        "species.nwk": "e71b93cfd8e973591582a6140da6626e9e310bcafa9ab2b828b99b5404acae52",
+        "mapping.tsv": "a95aaaa9ffb1c35ca6346a99d4ddd5fa8d54c0758b3cbef8cfd8c64ea8a3adc3",
+        "alignment.fasta": "ea8b0696ac006e2f7b6e3a227532347f36b542fa444f269b6c77a2a5e33cec51",
+        "quality.tsv": "e855466457b49cea16c82e73dc9ed798afaf55d81b5ac874a17432c225531e9b",
+        "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+      },
+      "measurement": {
+        "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-ml-before/s256-g256",
+        "exit_code": 6,
+        "status": "partial",
+        "wall_seconds": 7.298211082932539,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 7.2,
+        "process_peak_rss_bytes": 85721088
+      }
+    },
+    {
+      "case": {
+        "species": 1000,
+        "genes": 1000,
+        "shape": "balanced"
+      },
+      "inventory": {
+        "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96",
+        "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+        "mapping.tsv": "1ee27965b565792b46c1855f40c3f19d03055033c3af1472229b40d9f1150472",
+        "alignment.fasta": "1848fe2668295d38560b012b3c5c906ce78ce982baa8505fcb1e6edd6a582308",
+        "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+        "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+      },
+      "measurement": {
+        "folder": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/profile-ml-before/s1000-g1000",
+        "exit_code": 6,
+        "status": "partial",
+        "wall_seconds": 8.63623112498317,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 8.610000000000001,
+        "process_peak_rss_bytes": 356073472
+      }
+    }
+  ],
+  "models": [
+    "DTLX"
+  ],
+  "repetitions": 3,
+  "engines": {
+    "before": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/large-inference-speed-20261015/before/aioi",
+      "executable_sha256": "6358fb8615cebeba2b679d8184b28724c380506b588922623e2f002755ac15ac",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native/lib/libhmsbeagle-cpu.41.so": "e3c47bd84deffd425bc33a89c7d66160e8ca379a9b3dcb22b5d96a135a08af4a",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "after": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native/aioi",
+      "executable_sha256": "4ffc29f4c56168d7fd13d56a497751bb1770aa71e5a6cdfee109cd13f29aed4e",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native/lib/libhmsbeagle-cpu.41.so": "e3c47bd84deffd425bc33a89c7d66160e8ca379a9b3dcb22b5d96a135a08af4a",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "af62c19bbdf4326d9b63b50929697ffeca2de73c82661ae44acd1355212d5190"
+  },
+  "helper_sha256": "a8afd6149512ca76e29af343f0583fbbca0a2c009c288af7869ca9feb7bbdc80",
+  "ordering": "serial, alternate by case/model/repetition; one warmup per engine/case/model",
+  "wall_seconds": 60,
+  "scope": "Frozen source commands; profiling disabled; binary/model/zero DL transfer varied. Partial is not convergence"
+}

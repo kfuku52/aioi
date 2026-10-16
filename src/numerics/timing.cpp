@@ -22,7 +22,7 @@ constexpr std::array phase_names{
     "verification_sequence_setup","verification_reconciliation_setup","verification_scoring",
     "dtl_lu_factorization","dtl_lu_pivots","dtl_lu_forward","dtl_lu_backward","dtl_lu_residual",
     "reference_lu_factorization","reference_lu_pivots","reference_lu_forward","reference_lu_backward","reference_lu_residual",
-    "reference_recipient_explicit","reference_recipient_positive","reference_lu_batch_pack","optimized_recipient_positive"};
+    "reference_recipient_explicit","reference_recipient_positive","reference_lu_batch_pack","optimized_recipient_positive","dtl_tree_factorization","dtl_tree_solve"};
 constexpr std::array counter_names{
     "dtl_backends_completed","dtl_iterative_solves","dtl_dense_solves","dtl_triangular_solves",
     "dtl_max_iterations","dtl_subtree_hits","dtl_raw_hits","dtl_joins","dtl_cache_clears",
@@ -31,7 +31,8 @@ constexpr std::array counter_names{
     "outside_messages","outside_reused","dtl_dense_systems","dtl_rate_backend_hits","dtl_rate_score_hits","dtl_rate_cache_evictions","dtl_inside_plan_builds","dtl_inside_plan_reuses",
     "dtl_iterative_iterations","dtl_iterative_fallbacks","dtl_residual_rejections","dtl_recipient_calls","dtl_recipient_explicit_rows","dtl_recipient_explicit_terms",
     "reference_lu_batches","reference_lu_batched_rhs","reference_lu_max_batch_width",
-    "dtl_directional_hits","dtl_directional_evictions","dtl_recipient_positive_calls","dtl_recipient_positive_rows"};
+    "dtl_directional_hits","dtl_directional_evictions","dtl_recipient_positive_calls","dtl_recipient_positive_rows","dtl_tree_solves","dtl_tree_fallbacks","dtl_tree_certificates","dtl_recipient_paired_calls",
+    "sequence_checked_rows","sequence_branch_rows","sequence_branch_scopes"};
 static_assert(phase_names.size()==static_cast<std::size_t>(TimingPhase::count));
 static_assert(counter_names.size()==static_cast<std::size_t>(TimingCounter::count));
 }

@@ -70,11 +70,17 @@ ScalarMaximum maximize_bounded(double a,double b,double initial,double value,
 }
 VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
     const std::vector<double>& lower,const std::vector<double>& upper,
-    const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations) {
+    const std::function<bool(const std::vector<double>&,double&)>& evaluate,std::size_t iterations,
+    const std::function<bool(const std::vector<double>&,double&,std::vector<double>&)>& analytic_gradient) {
     VectorMaximum best{x,value};const auto n=x.size();if(!n) return best;
     auto dot=[](const auto& a,const auto& b) {double sum=0;for(std::size_t i=0;i<a.size();++i) sum+=a[i]*b[i];return sum;};
     auto trial=[&](const auto& point,double& f) {if(!evaluate(point,f)) {best.complete=false;return false;}if(std::isfinite(f)&&f>best.value) {best.x=point;best.value=f;}return true;};
     auto gradient=[&](const auto& point,std::vector<double>& g) {
+        if(analytic_gradient) {
+            double f=0;if(!analytic_gradient(point,f,g)) {best.complete=false;return false;}
+            if(std::isfinite(f)&&f>best.value) {best.x=point;best.value=f;}
+            return g.size()==n&&std::isfinite(f)&&std::all_of(g.begin(),g.end(),[](double v) {return std::isfinite(v);});
+        }
         g.resize(n);
         for(std::size_t i=0;i<n;++i) {
             const double step=1e-4*(1+std::abs(point[i]));auto a=point,b=point;

@@ -1,0 +1,284 @@
+{
+  "status": "recovery_started_not_converged",
+  "boot_time_unix": 1792135895,
+  "boot_time_utc": "2026-10-16T07:31:35+00:00",
+  "reset_report_excerpt": [
+    "Reset count: 0",
+    "Boot failure count: 1",
+    "Boot faults: btn_rst,finger_reset force_off",
+    "Boot stage: 0x40"
+  ],
+  "interrupted_runs": {
+    "full-convergence-8g-diagnostic": {
+      "status": "interrupted_by_host_reboot",
+      "converged": false,
+      "exit_code": null,
+      "termination_observed_utc": "2026-10-16T07:37:23.728338+00:00",
+      "last_completed_sample": {
+        "time": 1792135763.164931,
+        "before": {
+          "pid": 30107,
+          "parent": 30106,
+          "state": "R",
+          "cpu_time": "1392:56.54",
+          "rss_kib": 1322800
+        },
+        "event": "sample",
+        "returncode": 0,
+        "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-convergence-8g-diagnostic-samples/01502.txt",
+        "after": {
+          "pid": 30107,
+          "parent": 30106,
+          "state": "R",
+          "cpu_time": "1392:57.63",
+          "rss_kib": 1323264
+        },
+        "sampler_message": "Sampling process 30107 for 1 second with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 30107 written to file /opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-convergence-8g-diagnostic-samples/01502.txt\n",
+        "sha256": "5a7196db421eb6852a2916b6ecea36cc02ac145172cf849af4b804a79d71cd67"
+      },
+      "last_sample_time_utc": "2026-10-16T07:29:23.164931+00:00",
+      "process": {
+        "wrapper_pid": 30106,
+        "runner_pid": 30104,
+        "started_utc": 1792051241.858859,
+        "binary": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/convergence/aioi",
+        "executable_sha256": "b787699c97761be6e3a1e66b42735144cc44323a14c46e552e1a1bef459841c0"
+      },
+      "inventory": {
+        "stderr.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command.json": {
+          "size": 1747,
+          "sha256": "db6d56bac8458f983e6fef9598d5725827307449d7e88f2eddd7d2fcc89f72fe"
+        },
+        "process.json": {
+          "size": 298,
+          "sha256": "8568e6d8ec0a3404dcafb2057affaa2666fc4b7ad4849412de6817e008911568"
+        }
+      },
+      "missing_outputs": [
+        "result.json",
+        "aioi.run.json",
+        "aioi.gene_tree.nwk",
+        "aioi.search.jsonl",
+        "timing.json"
+      ]
+    },
+    "full-postorder-8g-diagnostic": {
+      "status": "interrupted_by_host_reboot",
+      "converged": false,
+      "exit_code": null,
+      "termination_observed_utc": "2026-10-16T07:37:23.739341+00:00",
+      "last_completed_sample": {
+        "time": 1792135776.285833,
+        "before": {
+          "pid": 46875,
+          "parent": 46874,
+          "state": "R",
+          "cpu_time": "1517:27.70",
+          "rss_kib": 5864112
+        },
+        "event": "sample",
+        "returncode": 0,
+        "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-postorder-8g-diagnostic-samples/01656.txt",
+        "after": {
+          "pid": 46875,
+          "parent": 46874,
+          "state": "R",
+          "cpu_time": "1517:28.83",
+          "rss_kib": 5864112
+        },
+        "sampler_message": "Sampling process 46875 for 1 second with 1 millisecond of run time between samples\nSampling completed, processing symbols...\nSample analysis of process 46875 written to file /opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-postorder-8g-diagnostic-samples/01656.txt\n",
+        "sha256": "915ea80c3d2c5945184b629a658fda19aee1f6656cd8b095f715c511128bf02f"
+      },
+      "last_sample_time_utc": "2026-10-16T07:29:36.285833+00:00",
+      "process": {
+        "wrapper_pid": 46874,
+        "runner_pid": 46816,
+        "started_utc": 1792039965.5220218,
+        "binary": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/postorder/aioi",
+        "executable_sha256": "f4a1dc806336847bf2250df20ed49b482cbfb3249b217b394a39601e1c821aee"
+      },
+      "inventory": {
+        "stderr.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout.log": {
+          "size": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "command.json": {
+          "size": 1737,
+          "sha256": "a535e15cd954152c59638bbd47b60be6d9e5da97d6d72efde6782b86c7f23bec"
+        },
+        "process.json": {
+          "size": 297,
+          "sha256": "7c93f5ba3acdcfcf2b891d4a9bceaf3b17f9f8e1d33d490001b1fecaafdb43ba"
+        }
+      },
+      "missing_outputs": [
+        "result.json",
+        "aioi.run.json",
+        "aioi.gene_tree.nwk",
+        "aioi.search.jsonl",
+        "timing.json"
+      ]
+    }
+  },
+  "target_label": "full-convergence-progress-20261016",
+  "new_binary": {
+    "available": true,
+    "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/binary/aioi",
+    "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+    "libraries": {
+      "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle-cpu.41.so": "f69fbdd2434a3ff429a7b98c0e1fc2049c72939ce870597508fb19afb8e8dfb0",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+    }
+  },
+  "inputs": {
+    "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+    "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+    "mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+    "alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+    "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+    "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+  },
+  "original_bundle_files": 21,
+  "new_command": [
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/binary/aioi",
+    "infer",
+    "--species-tree",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/species.nwk",
+    "--gene-tree",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/gene.nwk",
+    "--alignment",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/alignment.fasta",
+    "--mapping",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/mapping.tsv",
+    "--species-quality",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/quality.tsv",
+    "--dtl-parameters",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/rates.json",
+    "--datatype",
+    "dna",
+    "--model",
+    "JC",
+    "--root-cache-mib",
+    "7168",
+    "--inside-cache-mib",
+    "1024",
+    "--parameter-mode",
+    "ml",
+    "--reconciliation",
+    "DTLX",
+    "--x-rate",
+    "auto",
+    "--root-search",
+    "all",
+    "--root-support",
+    "off",
+    "--topology-moves",
+    "spr",
+    "--spr-radius",
+    "5",
+    "--candidate-refinements",
+    "24",
+    "--max-evaluations",
+    "1000000000000",
+    "--max-rounds",
+    "100000",
+    "--threads",
+    "1",
+    "--seed",
+    "0",
+    "--prefix",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-convergence-progress-20261016/aioi",
+    "--profile-timing",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-convergence-progress-20261016/timing.json",
+    "--progress-log",
+    "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-convergence-progress-20261016/progress.jsonl",
+    "--progress-interval",
+    "30"
+  ],
+  "new_process": {
+    "wrapper_pid": 7912,
+    "runner_pid": 7908,
+    "started_utc": 1792136243.8713422,
+    "boot_time_unix": 1792135895,
+    "binary": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/binary/aioi",
+    "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+    "progress_log": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-convergence-progress-20261016/progress.jsonl"
+  },
+  "latest_progress": {
+    "schema_version": "0.1.0",
+    "kind": "aioi_inference_progress",
+    "record": 11,
+    "timestamp_utc": "2026-10-16T07:39:54Z",
+    "elapsed_seconds": 150.018911292,
+    "snapshot_age_seconds": 0.0998375,
+    "event": "periodic",
+    "scope": "search",
+    "stage": "dtlx_eta0_boundary",
+    "phase": "spr_scan",
+    "action": "checkpoint",
+    "search_id": 1,
+    "round": 1,
+    "evaluations": 580079,
+    "total_evaluations": 580079,
+    "evaluation_cap": 1000000000000,
+    "score_semantics": "committed_incumbent_at_last_safe_checkpoint",
+    "objective_kind": "joint_tree_ml",
+    "log_sequence": -463085.52445215126,
+    "log_reconciliation": -54308.46975247902,
+    "log_parameter_prior": 0,
+    "log_likelihood": -517393.99420463026,
+    "objective": -517393.99420463026,
+    "objective_delta_since_previous": 0,
+    "log_likelihood_delta_since_previous": 0,
+    "round_objective_improvement": 0,
+    "accepted_moves": 0,
+    "branch_updates": 39598,
+    "budget_exhausted": false,
+    "stop_reason": "",
+    "exit_code": null,
+    "rss_bytes": 1138196480,
+    "peak_rss_bytes": 1187905536
+  },
+  "current_target": {
+    "target": "full-convergence-progress-20261016",
+    "historical": [
+      "full-convergence-8g-diagnostic",
+      "full-postorder-8g-diagnostic"
+    ],
+    "binary": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/binary/aioi",
+    "sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+    "reason": "Prior host reboot interruption, fresh same-science run with validated native progress",
+    "runner_pid": 7908
+  },
+  "automation": {
+    "id": "1000-1-ml",
+    "status": "ACTIVE",
+    "target_label_updated": true
+  },
+  "checkpoint_resume": false,
+  "prior_exit_codes_and_final_scores": "Unavailable; not inferred",
+  "prior_peak_rss": "Unavailable; last RSS is a sample, not process peak",
+  "preservation_inventory_reverified": true,
+  "binary_core_library_reverified": true,
+  "science_arguments_exact_except_binary_and_output_logging": true,
+  "no_product_change_since_c824_validation": true,
+  "independent_final_rescore": "Pending actual convergence; do not treat partial prefix diagnostics as final",
+  "raw_helper_hashes": {
+    "recover_reboot_20261016.py": "76777360a74a77d685fabcfaebbee2880a315cbb06535644bc37d777ee3bc762",
+    "run_full_progress_20261016.py": "6b42405e38012e36431084bb66d993b7728d4191b86b81471541d36ab4bb31a9",
+    "live_status.py": "d59c69516bb4fea647846891ede6194695f072213c827c38a4ea3d0baa5f76f8",
+    "reboot-interruption-20261016/live_status.before.py": "04684e97ec0be7275dd9ba600b62c8dfba4e6ffbff67dcf71faae150eb2425b0"
+  }
+}

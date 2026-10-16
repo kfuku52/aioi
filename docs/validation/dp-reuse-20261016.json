@@ -1,0 +1,1174 @@
+{
+  "status": "verified",
+  "feature": "Certified candidate traversal frontiers, incremental reroot and SPR shape updates, sparse evaluation memo; unchanged numeric DP arithmetic/caches",
+  "date_utc": "2026-10-16T08:58:54.358597+00:00",
+  "raw_root": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016",
+  "baseline": {
+    "date_utc": "2026-10-16T08:19:19.339531+00:00",
+    "head": "ff76639b180495f1c2c8031e5dbc3314cc5c0836",
+    "engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/before/aioi",
+      "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle-cpu.41.so": "f69fbdd2434a3ff429a7b98c0e1fc2049c72939ce870597508fb19afb8e8dfb0",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "core_sha256": "290f0ef70c08a3c94a6ad723742dfbc59cd12a5447155c060fa346dc67e09b5e",
+    "input_manifest": {
+      "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+      "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+      "mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+      "alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+      "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "plan": "Preserve running c824/linked libs. Separate build-root-dp-native and build-root-dp-sanitize. Same candidates/order/arithmetic/tolerances. Immutable candidate-produced traversal hints, dirty-ancestor metadata update, sparse per-evaluation DP memo, incremental root orientation and SPR shape canonical traversal. Benchmark 1 warmup+3 alternating serial before/after pairs, CPU/wall/wait4 RSS, concurrent full ML kept active, cache defaults and7GiB+1GiB separate. Independent oracle/native/ASan/17-field CLI/tree/trace and actual-new-binary standing+scale five-method refresh. No stop/restart/push/publication; do not claim whole-ML causal speed or full convergence from bounded prefixes."
+  },
+  "frozen": {
+    "head": "ff76639b180495f1c2c8031e5dbc3314cc5c0836",
+    "engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/after/aioi",
+      "executable_sha256": "afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-root-dp-native/lib/libhmsbeagle-cpu.41.so": "005af04d6fa043b8290e4b7bad81114b42a989a72cf2e0497c77ee6191ec2394",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-root-dp-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "core_sha256": "22b0f082f39b3ebb8edf1e2bb184101caf2c930cf1f687abc4c152b4dd94a1e9",
+    "helper_sha256": "aa6508b5f1a12c33d339c4ec1ad230e96368ee2b1cc5f1e8cf4d5afe7fb113cd",
+    "source": {
+      "CMakeLists.txt": "96c014e0d98a134419b68ef6009ace1370f2c52f26372722074a876caf2874d0",
+      "include/aioi/reconciliation.hpp": "93dec232aa33a7fc0617dbd762edb6408007c62c2b7689e012b2c8c4dcb4fab6",
+      "include/aioi/search.hpp": "e2e78e48af8fe40fdbed2b22cb1ca84b356e040b5c8deeafe6740ab4cacc77cc",
+      "src/reconciliation/undated.cpp": "d8c24ce3611f48016f7c06c7e8534870c32f7e45f5fe60f1d72468168913d9e7",
+      "src/search/nni.cpp": "4efebbf572adabf5393cfe962e17a2dba5399fced2f545501816ff0347128a80",
+      "src/search/nni_candidates.cpp": "7ae37577f96f5dd395e14ed0750c7d240cbb260f6a324c188c82087c5bd1b1da",
+      "src/search/root_candidates.cpp": "b8e840764a2f0522aec054c650dcc75982f7614090e3bedc10b008b10491eb39",
+      "src/search/spr_candidates.cpp": "e17497f0a9a0b75313047f13bcb57e439a02369c2df699bc83d953518a818f83",
+      "include/aioi/tree_update.hpp": "2b70722b493a4f102b2ff28a0996e925ef266b0f344fb5f8723c80b733311b35",
+      "src/search/tree_update.cpp": "ac97d624079a9edafc777c0c201dbbf1cbc07f8b8ae12aa4f2168512c3a5230e",
+      "tests/unit/candidate_dp_tests.cpp": "d9d69b3623752f5b26b997ba4fddd8b5cd9726feb8658694dd2059c4b8345aa2",
+      "benchmarks/candidate_dp.cpp": "22cca355be3bcf9b98002460d30355633295517f32cad993e7fa9dfa4b64486a"
+    },
+    "diff_sha256": "79ba4ebed6f11b05b442e9a6058a58e4093daa44f18af9ff21cd947d87033d7d",
+    "before_engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/before/aioi",
+      "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle-cpu.41.so": "f69fbdd2434a3ff429a7b98c0e1fc2049c72939ce870597508fb19afb8e8dfb0",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "baseline_headers": {
+      "aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+      "aioi/timing.hpp": "223dbfee1fa4b966855552fb935a6a6906968abd3dd5638e694ca59ecdafc65f",
+      "aioi/json.hpp": "05e855604a982d4d90564c26f2b0a63709c21cf4b57fe6722b417b42b8e2b3a3",
+      "aioi/local_msc.hpp": "305f100d7d7587ebb7e59cbaa002a22d50e4756c9d5ea5e08d2646a6bce8f02b",
+      "aioi/search.hpp": "fb8d7aa53557b3506350687c07cc128ded89e8b286b0744aa150ea16c17b82de",
+      "aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+      "aioi/derivation.hpp": "e1b6f4fda6d008ae4f1e55f025f1deeed815cbf67a7d35bc4ffdd8027f79c555",
+      "aioi/reconciliation.hpp": "f39831949cc06013d78d2105551b8e6a6b1c9df61bdcf8b5439afedb943f6fa8",
+      "aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+      "aioi/history.hpp": "00b32d72fbedd61deb37f02008bcf7a5cee12a676a5497703e316d510a11990a",
+      "aioi/likelihood.hpp": "b4b790530b5015ccaddeda08ed15b95cc317bf81f4a111fcedafd150b8d288dd",
+      "aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+      "aioi/parameters.hpp": "0564eae98c9c34e903fab08d16882590f9c81f99637ee61e82f67f2baee05ad9",
+      "aioi/optimize.hpp": "2d6820055025fe30e1837d2bcf1ae65ce90c838d0a2eb78d660be28b41a7c4ec",
+      "aioi/history_io.hpp": "b805c6402a85b0ef65391c325a9b9092dfc35a01d097bdd7e2d78272f5e478cf",
+      "aioi/input.hpp": "40b5f329acd391129ae4bce06cd8853258fdee98a82920f1c6ccff30f03c4052",
+      "aioi/analysis.hpp": "a3cf369fd8640f30b87630616f2158d649e7c0051f01a02b93eef9ebf243f8df",
+      "aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+      "aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+      "aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+      "aioi/detail/dense_lu.hpp": "a7d6ec5dd700b89785d2853d453e850e5654a4def70183a8fcf556ddf58d581f",
+      "aioi/detail/tree_transfer_solve.hpp": "4e65d5e6bffe8dd526fdb16b547601c09b49322778921138275d88e997c596cb",
+      "aioi/detail/positive_recipients.hpp": "d6afe60603632d704766905783c6a6b1f2cd8cdc2fc4b732c1022c28ff3620d6"
+    }
+  },
+  "tests": {
+    "release_native": 33,
+    "asan_ubsan_native": 33,
+    "asan_options": "detect_leaks=0; no LSan claim",
+    "candidate_frontier_checks": 7843,
+    "optional_benchmark_cmake_target": "built"
+  },
+  "cli": {
+    "status": "verified",
+    "cases": 48,
+    "scientific_fields": 816,
+    "exception": "Only parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes; all other fields including cache eviction counts exact",
+    "reference": "Actual frozen c824 off records",
+    "binary": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/after/aioi",
+      "executable_sha256": "afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-root-dp-native/lib/libhmsbeagle-cpu.41.so": "005af04d6fa043b8290e4b7bad81114b42a989a72cf2e0497c77ee6191ec2394",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-root-dp-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "accounted_working_memory_differences": 12
+  },
+  "independent_decimal_replay": {
+    "status": "passed",
+    "paired_cases": 48,
+    "wire_Decimal80_replays": 48,
+    "fixed_state_restorations": 48,
+    "max_absolute_wire_replay_error": 3.552713678800501e-15,
+    "baseline_sha256": "afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217",
+    "aioi_sha256": "afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217",
+    "limits": "One four-copy fixture. Default scientific scores, solver and search counters are exact; new state/document fields are intentional additive output."
+  },
+  "primary_protocol": {
+    "schema": "aioi-certified-dp-pairs-1",
+    "workloads": [
+      {
+        "id": "roots-all-default",
+        "kind": "roots",
+        "count": 19997,
+        "eta": "0",
+        "root": 128,
+        "inside": 64
+      },
+      {
+        "id": "roots-all-8g",
+        "kind": "roots",
+        "count": 19997,
+        "eta": "0",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "nni-1024-8g",
+        "kind": "nni",
+        "count": 1024,
+        "eta": "0",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "spr-1024-8g",
+        "kind": "spr",
+        "count": 1024,
+        "eta": "0",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "roots4-positive-8g",
+        "kind": "roots",
+        "count": 4,
+        "eta": "0.3",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "nni8-positive-8g",
+        "kind": "nni",
+        "count": 8,
+        "eta": "0.3",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "spr8-positive-8g",
+        "kind": "spr",
+        "count": 8,
+        "eta": "0.3",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "roots2-eta-profile-8g",
+        "kind": "roots",
+        "count": 2,
+        "eta": "profile",
+        "root": 7168,
+        "inside": 1024
+      }
+    ],
+    "inputs": {
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd"
+    },
+    "helpers": {
+      "before": {
+        "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/before/candidate_dp",
+        "sha256": "8dee4dcb6a7235f5b783bc3ae19ba4a1ecfa76950c0fe193f3d43fbd15bddb94",
+        "core_sha256": "290f0ef70c08a3c94a6ad723742dfbc59cd12a5447155c060fa346dc67e09b5e",
+        "engine": {
+          "available": true,
+          "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/before/aioi",
+          "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+          "libraries": {
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle-cpu.41.so": "f69fbdd2434a3ff429a7b98c0e1fc2049c72939ce870597508fb19afb8e8dfb0",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+          }
+        }
+      },
+      "after": {
+        "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/after/candidate_dp",
+        "sha256": "aa6508b5f1a12c33d339c4ec1ad230e96368ee2b1cc5f1e8cf4d5afe7fb113cd",
+        "core_sha256": "22b0f082f39b3ebb8edf1e2bb184101caf2c930cf1f687abc4c152b4dd94a1e9",
+        "engine": {
+          "available": true,
+          "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/dp-reuse-20261016/after/aioi",
+          "executable_sha256": "afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217",
+          "libraries": {
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-root-dp-native/lib/libhmsbeagle-cpu.41.so": "005af04d6fa043b8290e4b7bad81114b42a989a72cf2e0497c77ee6191ec2394",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-root-dp-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+          }
+        }
+      }
+    },
+    "host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "af62c19bbdf4326d9b63b50929697ffeca2de73c82661ae44acd1355212d5190"
+    },
+    "repetitions": 3,
+    "internal_warmup": 1,
+    "internal_measured": 1,
+    "order": "Serial alternating before/after pairs by workload/repetition; all tests/oracles finished before measurements",
+    "timeout_per_process_seconds": 1800,
+    "scope": "Fixed candidate reconciliation and actual eta profiles, not complete ML. Full c824 ML and finite sampler continue without any signals; host shared. Primary profiling off. RSS exact time -l wait4 includes warmup and input loading.",
+    "runner_sha256": "d9cd25a25c8d488e19173a691f0b8516f8d45194542af7966ca01ae84eb13ad7"
+  },
+  "primary_summary": [
+    {
+      "workload": "roots-all-default",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 33.989412708000145,
+          "min": 33.93688779200056,
+          "max": 34.035231042000305
+        },
+        "cpu_seconds": {
+          "median": 33.64,
+          "min": 33.5,
+          "max": 33.769999999999996
+        },
+        "process_peak_rss_bytes": {
+          "median": 232161280,
+          "min": 223756288,
+          "max": 232603648
+        },
+        "peak_working_bytes": {
+          "median": 205531757,
+          "min": 205531757,
+          "max": 205531757
+        },
+        "released_working_bytes": {
+          "median": 70930421,
+          "min": 70930421,
+          "max": 70930421
+        },
+        "dp_seconds": {
+          "median": 16.920957875,
+          "min": 16.90514,
+          "max": 17.082916625
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 11.018767083000057,
+          "min": 10.961015125000358,
+          "max": 11.134899749999931
+        },
+        "cpu_seconds": {
+          "median": 10.770000000000001,
+          "min": 10.69,
+          "max": 11.01
+        },
+        "process_peak_rss_bytes": {
+          "median": 227721216,
+          "min": 211992576,
+          "max": 228196352
+        },
+        "peak_working_bytes": {
+          "median": 205982885,
+          "min": 205982885,
+          "max": 205982885
+        },
+        "released_working_bytes": {
+          "median": 71381549,
+          "min": 71381549,
+          "max": 71381549
+        },
+        "dp_seconds": {
+          "median": 5.418278333,
+          "min": 5.262466625,
+          "max": 5.665004541
+        }
+      },
+      "paired_wall_ratio": 0.32418233223566556,
+      "paired_cpu_ratio": 0.32149253731343286,
+      "paired_rss_ratio": 0.9790096499260407
+    },
+    {
+      "workload": "roots-all-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 26.87435395800003,
+          "min": 26.8565603750003,
+          "max": 27.456181416999243
+        },
+        "cpu_seconds": {
+          "median": 26.82,
+          "min": 26.8,
+          "max": 27.240000000000002
+        },
+        "process_peak_rss_bytes": {
+          "median": 729808896,
+          "min": 728350720,
+          "max": 730480640
+        },
+        "peak_working_bytes": {
+          "median": 1892144947,
+          "min": 1892144947,
+          "max": 1892144947
+        },
+        "released_working_bytes": {
+          "median": 1079386867,
+          "min": 1079386867,
+          "max": 1079386867
+        },
+        "dp_seconds": {
+          "median": 13.399755583,
+          "min": 13.206609416,
+          "max": 13.736496334
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 6.5660286670008645,
+          "min": 6.512678374999268,
+          "max": 6.857168790999822
+        },
+        "cpu_seconds": {
+          "median": 6.53,
+          "min": 6.48,
+          "max": 6.73
+        },
+        "process_peak_rss_bytes": {
+          "median": 726712320,
+          "min": 726089728,
+          "max": 728039424
+        },
+        "peak_working_bytes": {
+          "median": 1892530539,
+          "min": 1892530539,
+          "max": 1892530539
+        },
+        "released_working_bytes": {
+          "median": 1079772459,
+          "min": 1079772459,
+          "max": 1079772459
+        },
+        "dp_seconds": {
+          "median": 3.203024208,
+          "min": 3.196602333,
+          "max": 3.336379625
+        }
+      },
+      "paired_wall_ratio": 0.2423380441136356,
+      "paired_cpu_ratio": 0.24161073825503357,
+      "paired_rss_ratio": 0.996658068857239
+    },
+    {
+      "workload": "nni-1024-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 2.700856708000174,
+          "min": 2.697648167000807,
+          "max": 2.7111279159998958
+        },
+        "cpu_seconds": {
+          "median": 2.68,
+          "min": 2.68,
+          "max": 2.69
+        },
+        "process_peak_rss_bytes": {
+          "median": 429359104,
+          "min": 429129728,
+          "max": 430030848
+        },
+        "peak_working_bytes": {
+          "median": 533872580,
+          "min": 533872580,
+          "max": 533872580
+        },
+        "released_working_bytes": {
+          "median": 533872580,
+          "min": 533872580,
+          "max": 533872580
+        },
+        "dp_seconds": {
+          "median": 1.279084084,
+          "min": 1.278475833,
+          "max": 1.279781875
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 2.266060915999333,
+          "min": 2.2641527919995497,
+          "max": 2.37655254099991
+        },
+        "cpu_seconds": {
+          "median": 2.25,
+          "min": 2.2399999999999998,
+          "max": 2.31
+        },
+        "process_peak_rss_bytes": {
+          "median": 424787968,
+          "min": 423247872,
+          "max": 429326336
+        },
+        "peak_working_bytes": {
+          "median": 534258172,
+          "min": 534258172,
+          "max": 534258172
+        },
+        "released_working_bytes": {
+          "median": 534258172,
+          "min": 534258172,
+          "max": 534258172
+        },
+        "dp_seconds": {
+          "median": 1.074918375,
+          "min": 1.071961417,
+          "max": 1.081772834
+        }
+      },
+      "paired_wall_ratio": 0.8393061851786221,
+      "paired_cpu_ratio": 0.8364312267657993,
+      "paired_rss_ratio": 0.9878081304530042
+    },
+    {
+      "workload": "spr-1024-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 2.995475582999461,
+          "min": 2.931743666999864,
+          "max": 3.025014249999913
+        },
+        "cpu_seconds": {
+          "median": 2.97,
+          "min": 2.91,
+          "max": 3.0
+        },
+        "process_peak_rss_bytes": {
+          "median": 423903232,
+          "min": 421101568,
+          "max": 424378368
+        },
+        "peak_working_bytes": {
+          "median": 523618764,
+          "min": 523618764,
+          "max": 523618764
+        },
+        "released_working_bytes": {
+          "median": 523618764,
+          "min": 523618764,
+          "max": 523618764
+        },
+        "dp_seconds": {
+          "median": 1.42955575,
+          "min": 1.403845125,
+          "max": 1.446981458
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 2.255622957999549,
+          "min": 2.224100417000045,
+          "max": 2.262681541999882
+        },
+        "cpu_seconds": {
+          "median": 2.23,
+          "min": 2.21,
+          "max": 2.24
+        },
+        "process_peak_rss_bytes": {
+          "median": 419741696,
+          "min": 416399360,
+          "max": 423149568
+        },
+        "peak_working_bytes": {
+          "median": 524004356,
+          "min": 524004356,
+          "max": 524004356
+        },
+        "released_working_bytes": {
+          "median": 524004356,
+          "min": 524004356,
+          "max": 524004356
+        },
+        "dp_seconds": {
+          "median": 1.062271042,
+          "min": 1.054677917,
+          "max": 1.068656916
+        }
+      },
+      "paired_wall_ratio": 0.7530099630259462,
+      "paired_cpu_ratio": 0.7508417508417508,
+      "paired_rss_ratio": 0.9901828160630773
+    },
+    {
+      "workload": "roots4-positive-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 2.802958999999646,
+          "min": 2.7968462080007157,
+          "max": 2.854993041999478
+        },
+        "cpu_seconds": {
+          "median": 2.78,
+          "min": 2.77,
+          "max": 2.83
+        },
+        "process_peak_rss_bytes": {
+          "median": 607109120,
+          "min": 604553216,
+          "max": 607649792
+        },
+        "peak_working_bytes": {
+          "median": 705166993,
+          "min": 705166993,
+          "max": 705166993
+        },
+        "released_working_bytes": {
+          "median": 524782409,
+          "min": 524782409,
+          "max": 524782409
+        },
+        "dp_seconds": {
+          "median": 1.310635917,
+          "min": 1.30666925,
+          "max": 1.349040708
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 2.8243917499994495,
+          "min": 2.7718282079995333,
+          "max": 2.8609218749998035
+        },
+        "cpu_seconds": {
+          "median": 2.8,
+          "min": 2.75,
+          "max": 2.84
+        },
+        "process_peak_rss_bytes": {
+          "median": 606633984,
+          "min": 606011392,
+          "max": 607272960
+        },
+        "peak_working_bytes": {
+          "median": 705618121,
+          "min": 705618121,
+          "max": 705618121
+        },
+        "released_working_bytes": {
+          "median": 525233537,
+          "min": 525233537,
+          "max": 525233537
+        },
+        "dp_seconds": {
+          "median": 1.336028667,
+          "min": 1.312280166,
+          "max": 1.36138025
+        }
+      },
+      "paired_wall_ratio": 1.0098487867941885,
+      "paired_cpu_ratio": 1.0108303249097472,
+      "paired_rss_ratio": 1.00026986911348
+    },
+    {
+      "workload": "nni8-positive-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 2.8792095409999092,
+          "min": 2.8236555000003136,
+          "max": 2.884308333000263
+        },
+        "cpu_seconds": {
+          "median": 2.86,
+          "min": 2.81,
+          "max": 2.86
+        },
+        "process_peak_rss_bytes": {
+          "median": 622886912,
+          "min": 620347392,
+          "max": 624017408
+        },
+        "peak_working_bytes": {
+          "median": 541464648,
+          "min": 541464648,
+          "max": 541464648
+        },
+        "released_working_bytes": {
+          "median": 541464648,
+          "min": 541464648,
+          "max": 541464648
+        },
+        "dp_seconds": {
+          "median": 1.34295475,
+          "min": 1.318410166,
+          "max": 1.352379292
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 2.8899664580003446,
+          "min": 2.8605992500006323,
+          "max": 2.9569594160002453
+        },
+        "cpu_seconds": {
+          "median": 2.86,
+          "min": 2.83,
+          "max": 2.93
+        },
+        "process_peak_rss_bytes": {
+          "median": 619298816,
+          "min": 618332160,
+          "max": 620527616
+        },
+        "peak_working_bytes": {
+          "median": 541915776,
+          "min": 541915776,
+          "max": 541915776
+        },
+        "released_working_bytes": {
+          "median": 541915776,
+          "min": 541915776,
+          "max": 541915776
+        },
+        "dp_seconds": {
+          "median": 1.370190833,
+          "min": 1.345509833,
+          "max": 1.3946855
+        }
+      },
+      "paired_wall_ratio": 1.0130836605245628,
+      "paired_cpu_ratio": 1.00711743772242,
+      "paired_rss_ratio": 0.9926876742595613
+    },
+    {
+      "workload": "spr8-positive-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 2.8820813330003148,
+          "min": 2.8513268329998027,
+          "max": 3.1173017920000348
+        },
+        "cpu_seconds": {
+          "median": 2.86,
+          "min": 2.8200000000000003,
+          "max": 3.09
+        },
+        "process_peak_rss_bytes": {
+          "median": 626556928,
+          "min": 620462080,
+          "max": 626851840
+        },
+        "peak_working_bytes": {
+          "median": 542114350,
+          "min": 542114350,
+          "max": 542114350
+        },
+        "released_working_bytes": {
+          "median": 542114350,
+          "min": 542114350,
+          "max": 542114350
+        },
+        "dp_seconds": {
+          "median": 1.335612167,
+          "min": 1.33191475,
+          "max": 1.469839458
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 2.883142165999743,
+          "min": 2.8267764590000297,
+          "max": 2.890080458999364
+        },
+        "cpu_seconds": {
+          "median": 2.84,
+          "min": 2.79,
+          "max": 2.85
+        },
+        "process_peak_rss_bytes": {
+          "median": 625475584,
+          "min": 620888064,
+          "max": 626900992
+        },
+        "peak_working_bytes": {
+          "median": 542565478,
+          "min": 542565478,
+          "max": 542565478
+        },
+        "released_working_bytes": {
+          "median": 542565478,
+          "min": 542565478,
+          "max": 542565478
+        },
+        "dp_seconds": {
+          "median": 1.330965458,
+          "min": 1.32525975,
+          "max": 1.389414917
+        }
+      },
+      "paired_wall_ratio": 0.9913898421900852,
+      "paired_cpu_ratio": 0.9893617021276595,
+      "paired_rss_ratio": 0.9982741488415878
+    },
+    {
+      "workload": "roots2-eta-profile-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 24.749473624999155,
+          "min": 24.698677708000105,
+          "max": 24.898074958000507
+        },
+        "cpu_seconds": {
+          "median": 24.64,
+          "min": 24.59,
+          "max": 24.84
+        },
+        "process_peak_rss_bytes": {
+          "median": 1879048192,
+          "min": 1875345408,
+          "max": 1879080960
+        },
+        "peak_working_bytes": {
+          "median": 2274259973,
+          "min": 2274259973,
+          "max": 2274259973
+        },
+        "released_working_bytes": {
+          "median": 1076873861,
+          "min": 1076873861,
+          "max": 1076873861
+        },
+        "dp_seconds": {
+          "median": 12.295664458,
+          "min": 12.153116833,
+          "max": 12.421920708
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 25.133791958000074,
+          "min": 24.470339250000507,
+          "max": 25.38279062499987
+        },
+        "cpu_seconds": {
+          "median": 25.049999999999997,
+          "min": 24.430000000000003,
+          "max": 25.13
+        },
+        "process_peak_rss_bytes": {
+          "median": 1876606976,
+          "min": 1875984384,
+          "max": 1878999040
+        },
+        "peak_working_bytes": {
+          "median": 2274711101,
+          "min": 2274711101,
+          "max": 2274711101
+        },
+        "released_working_bytes": {
+          "median": 1077324989,
+          "min": 1077324989,
+          "max": 1077324989
+        },
+        "dp_seconds": {
+          "median": 12.473370792,
+          "min": 12.153002542,
+          "max": 12.54846425
+        }
+      },
+      "paired_wall_ratio": 1.0176169046434025,
+      "paired_cpu_ratio": 1.0116747181964574,
+      "paired_rss_ratio": 0.9986834074461592
+    }
+  ],
+  "measurement_audit": {
+    "status": "verified",
+    "primary_processes": 48,
+    "primary_statuses": {
+      "success": 48
+    },
+    "exact_primary_pairs": 24,
+    "scalar_score_and_eta_comparisons": 126198,
+    "logical_evaluations_per_engine_measured": 126264,
+    "internal_warmup": "Each process also independently checks same scores/evaluation counts against its fresh-backend internal warmup",
+    "phase_pairs": 5,
+    "large_cli_processes": 6,
+    "large_cli_statuses": {
+      "partial": 6
+    },
+    "independent_large_final_dense_verifications": 6,
+    "scope": "Independent reconstruction of commands/input/helper/core/library identities, exact time -l peak RSS and CPU, phase-exclusive sums, native verifier and real partial reasons. No full ML convergence or whole-ML speed claim."
+  },
+  "large_cli": [
+    {
+      "id": "eta0-fixed-roots-nni-spr",
+      "evaluations": 25000,
+      "root_candidates": 0,
+      "topology_candidates": 25000,
+      "stop_reason": "max-evaluations",
+      "objective": -527818.975299794,
+      "feasible": true,
+      "verifier": "fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"
+    },
+    {
+      "id": "eta0-all-roots-nni-spr",
+      "evaluations": 45000,
+      "root_candidates": 19997,
+      "topology_candidates": 25003,
+      "stop_reason": "max-evaluations",
+      "objective": -527818.975299794,
+      "feasible": true,
+      "verifier": "fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"
+    },
+    {
+      "id": "positive-eta-all-roots-prefix",
+      "evaluations": 64,
+      "root_candidates": 64,
+      "topology_candidates": 0,
+      "stop_reason": "max-evaluations",
+      "objective": -523947.65663695964,
+      "feasible": true,
+      "verifier": "fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"
+    }
+  ],
+  "five_methods": [
+    {
+      "status": "verified",
+      "rows": 560,
+      "statuses": {
+        "success": 560
+      },
+      "native_fresh": 336,
+      "generax_exact_reused": 224,
+      "scientific_fields_compared": 5712,
+      "exception": "Only parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes; other fields including cache eviction counts exact",
+      "exact_trees_and_traces": 336,
+      "reference": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-progress-20261016",
+      "new_timing_conditions": "One frozen c824 full ML + finite sampler continued, no pause/restart, no causal timing claim",
+      "working_memory_byte_differences": 336,
+      "working_memory_delta_range_bytes": [
+        216,
+        216
+      ]
+    },
+    {
+      "status": "verified",
+      "rows": 5,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "native_fresh": 3,
+      "generax_exact_reused": 2,
+      "scientific_fields_compared": 51,
+      "exception": "Only parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes; other fields including cache eviction counts exact",
+      "exact_trees_and_traces": 3,
+      "reference": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-progress-scale-20261016",
+      "new_timing_conditions": "One frozen c824 full ML + finite sampler continued, no pause/restart, no causal timing claim",
+      "working_memory_byte_differences": 0,
+      "working_memory_delta_range_bytes": [
+        0,
+        0
+      ]
+    }
+  ],
+  "five_independent_audits": [
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "fe04cb4e1153c4c1e9755b6c0d7c969c245561efc58d82fcfc8e304e35957b8a"
+    },
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 5,
+        "exact_process_peak_rss": 5,
+        "command_contracts": 5,
+        "native_schema_budget_trace": 3,
+        "independent_RF": 6,
+        "independent_family_means": 5
+      },
+      "rows": 5,
+      "datasets": 1,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "reused": 2,
+      "protocol_sha256": "50ba50761d3e24686c13284ee92732caecb0e84b3b835ef1df619f58bb34eb83"
+    }
+  ],
+  "preservation": {
+    "original_bundle_files": 21,
+    "full_ml_input_hashes": {
+      "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+      "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+      "mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+      "alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+      "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "frozen_current_full_executable_core_libraries_unchanged": true,
+    "all_measured_source_hashes_unchanged": true,
+    "no_existing_job_signals_or_restart": true,
+    "no_push_publication_new_remote": true
+  },
+  "live_before": {
+    "utc": "2026-10-16T08:38:28.542687+00:00",
+    "boot_time_utc": "2026-10-16T07:31:35+00:00",
+    "target": "full-convergence-progress-20261016",
+    "runs": {
+      "full-convergence-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792051241.858859,
+        "latest_sample": "01503.txt",
+        "caller_offset": 57380
+      },
+      "full-postorder-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792039965.5220218,
+        "latest_sample": "01656.txt",
+        "caller_offset": 58360
+      },
+      "full-convergence-progress-20261016": {
+        "pid": 7913,
+        "state": "R",
+        "elapsed": "01:01:05",
+        "cpu": "60:29.60",
+        "rss_bytes": 1549271040,
+        "latest_sample": "00064.txt",
+        "caller_offset": 62532,
+        "progress": {
+          "timestamp_utc": "2026-10-16T08:38:24Z",
+          "elapsed_seconds": 3660.496228334,
+          "event": "periodic",
+          "scope": "search",
+          "stage": "dtlx_eta0_boundary",
+          "phase": "candidate_root_refinement",
+          "search_id": 1,
+          "round": 3,
+          "evaluations": 4726039,
+          "total_evaluations": 4726039,
+          "log_likelihood": -517376.6666489807,
+          "objective": -517376.6666489807,
+          "objective_delta_since_previous": 0,
+          "round_objective_improvement": 0,
+          "rss_bytes": 1549271040,
+          "peak_rss_bytes": 1641250816,
+          "snapshot_age_seconds": 0.028117375,
+          "stop_reason": "",
+          "exit_code": null
+        }
+      }
+    },
+    "reviewed_phase_offsets": [
+      57380,
+      58360
+    ]
+  },
+  "live_final": {
+    "utc": "2026-10-16T08:58:54.217336+00:00",
+    "boot_time_utc": "2026-10-16T07:31:35+00:00",
+    "target": "full-convergence-progress-20261016",
+    "runs": {
+      "full-convergence-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792051241.858859,
+        "latest_sample": "01503.txt",
+        "caller_offset": 57380
+      },
+      "full-postorder-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792039965.5220218,
+        "latest_sample": "01656.txt",
+        "caller_offset": 58360
+      },
+      "full-convergence-progress-20261016": {
+        "pid": 7913,
+        "state": "R",
+        "elapsed": "01:21:31",
+        "cpu": "80:47.99",
+        "rss_bytes": 1525612544,
+        "latest_sample": "00086.txt",
+        "caller_offset": 62532,
+        "progress": {
+          "timestamp_utc": "2026-10-16T08:58:24Z",
+          "elapsed_seconds": 4860.782593042,
+          "event": "periodic",
+          "scope": "search",
+          "stage": "dtlx_eta0_boundary",
+          "phase": "candidate_root_refinement",
+          "search_id": 1,
+          "round": 4,
+          "evaluations": 6187247,
+          "total_evaluations": 6187247,
+          "log_likelihood": -517369.06270321744,
+          "objective": -517369.06270321744,
+          "objective_delta_since_previous": 0,
+          "round_objective_improvement": 0,
+          "rss_bytes": 1687863296,
+          "peak_rss_bytes": 1687863296,
+          "snapshot_age_seconds": 0.098193042,
+          "stop_reason": "",
+          "exit_code": null
+        }
+      }
+    },
+    "reviewed_phase_offsets": [
+      57380,
+      58360
+    ]
+  },
+  "limits": "Fixed balanced synthetic workloads; shared host with c824 full ML/sampler; no whole-ML causal speed/RSS/ETA claim. Positive eta/profile speed improvement unconfirmed, RSS broadly unchanged. Full ML convergence and final fitted-state independent rescoring pending.",
+  "evidence_sha256": {
+    "benchmark-target-build.log": "343981af9838fe6d7e54ab7b82252d7cad3abe01ed8e695bbfaad0dd8937bf35",
+    "primary-protocol.json": "caf364323dc057e54d4057b0365682515d51240802b0cb4c6495f6667ce88aa2",
+    "five-standing-audit.log": "4f5c69b75f57f1e194e2612cda9bca5e5deadd0d507974aaeda8f159a73e8b80",
+    "large-cli-positive-eta-all-roots-prefix-exact.json": "bc82134e8a3ae97544fb15a0285b5f16562e1443639cf90972edfdbc71a75c98",
+    "build-tests.log": "d1fde9680c32e298d208d0c2714c348f47c3461a5e2739ed9693fbc704287bde",
+    "compile-after-final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "primary-results.json": "3cc57ecee0ce3b346747e727366b52a03930475168b42b474edba474f873ab79",
+    "five-scale-exact.json": "073cb67733bd612b07bc2591d94b606cee1156e4d1fe01c0020375bd8bde00a9",
+    "oracle-only.py": "581dd6159a46d66aeb341c8a58ac2313734aafc96a5407fc012ffaad8c73e7b0",
+    "large-cli-protocol.json": "1f61934495a112af38a3aaf6577e4eaacccb192544a14835f3bd8235900e037f",
+    "profile.py.log": "852bbac4e68975ae99fca951dd33964ac03d1dc48a069b3b4575cc18abc2f154",
+    "audit.py": "8ce5b4a330d0b3feeb08e384734165b6537067e1afca35b209b2b970fade2d2e",
+    "native-first.log": "1d8ce94e2aa2fd3fe2742d64cdd9afbc8b12bf133df1a1edcc9c8e72f0fcdc92",
+    "five.py.log": "b737a1d63d71b048cc08e13a19b94464bbe1b89584aa640f322b310b8660f71c",
+    "five-scale-audit.json": "7f5e7002899bceadff70256e0caba75bebde9a84ceffa25bd5e1b08eb2d6acf4",
+    "correctness.log": "f9b84bd2c83e22c095b6704b99f8a73fed37145a7c13e4b1798d7d87f80049b6",
+    "build-dp-first.log": "03ab193c70e3cdbf42f99c916120387781a98fecebd3ae37447ba182fa21f544",
+    "large_cli.py.log": "03336a01fa3bc33de828f5e1c0188ae4262c527c4254995a0696d1027dbafd73",
+    "correctness.py": "1d4aa341d1d2676d58cd6b57eeec0b92aa8fe934165911440f73f2720e0756f6",
+    "live-before-five.json": "bcec2fcea3db89ab56e561f8b60b4052d1a80604d8fed8fb1aa12d6aa78bc9b1",
+    "compile-after-helper.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "five-standing-audit.json": "50a1e1254526fed27ca13e62c81b49860d58327dc0332cbd8adbc94bcc2fb41e",
+    "configure.log": "30a3cd7e5caaa64a79c2fb6546f26022431786965cc5df77bcf0d6279301db56",
+    "primary-summary.json": "865fb0cf9a46dc437d00a27d8fb3bef39ffbdc0ae9d46c9c875796deccc54a5c",
+    "profile.py": "1aeee32b8397a3eeaf9c8adf7b610d9018c7ca261bf5a8639521d1e8105b8fd5",
+    "five-summary.json": "7c24afc82647b3af1176dffa6f6588eb441892a0032860ceb5c35e65e2c6c053",
+    "correctness-v1.failed.py": "5388ee2bc9af916a59de886b3a9960f0121461cecd0e04da399312da30479bfb",
+    "five-standing-run.log": "5405158ff8a1519a547ec4b2d75e32b4cff540029221d9cb57a45a410716773e",
+    "five-scale-command.json": "a926502176a5830e5ee6bd7d9a1a09abe88fb183422e5bb094d018f583ab4d8c",
+    "five-standing-exact.json": "25a771ab98afc1093cf4a34548842c302c9657745e9ad4b967aba9907ade372b",
+    "secondary.py": "493ed2152f4cd5492684e8a81e1f23ac355e26fae5417a17e9a5c50d6008038e",
+    "large-cli-eta0-fixed-roots-nni-spr-exact.json": "c54ff4c2ccf64080c7053ff05816d95a83d517c571b6ac0748c7f179e0f9e9f8",
+    "benchmark-target-configure.log": "b684fa0ac9cf717afb670fb416f9532b55fd0af3c680da3d698804447f104484",
+    "five.py": "e38c265dac270c05d40138c7ac5d84b497ea1182be216dc140a50b2d81ffb38c",
+    "profile-results.json": "bf4bf7698a9f47456cdbef4c898df9eb575372a170fbd553c48842c58b13154e",
+    "primary.log": "b89a20f51f09f209aa08250c5bedce23fe793eff840b65ce90646080121a1ab3",
+    "oracle-self.log": "e709e9c61468eb5e7980a5ad0c8b8b13810b8a5d970ef49921cafba4c08ac2f5",
+    "build-streams-first.log": "308d14a9dfeb5a990d157a833c35aeb1e2cd4e8ebd487c873cb3b88bc2c47d1d",
+    "build-final.log": "611540e32a703b5ee1c2dde8be4cbca2be423510c1f92763e2db05f585d9ae08",
+    "five-scale-audit.log": "94e20da47e88f07bf2ce24242baedd10ad2aec4a487e8b6743d4a4939afd6597",
+    "sanitize.log": "bacb1ad68658bea13304878db6a6f1b44434c6d3a0a720d37b2b33042e3e78bd",
+    "audit.log": "2d4985a7b96e73b860f1595d639a6c6cb66efd775de11c473bee289fed70482f",
+    "live-final.json": "07ab75b19e5cbb78ef790805445c7439c15e55b89e79ffcee34bdb515de48b1b",
+    "oracle.log": "6c25315868ffd44365a3ed17659104f88d418d67e0e1740bf7ecb09bde9fdfe3",
+    "baseline.json": "1f3bada519536b4c8ea24adcde5021b2a26b93924ecd355c446b00672ffae1c9",
+    "profile-protocol.json": "96d8d65b3cc6854adc8fba507153765658dd68f00514bf253b9d9e96c6a13f57",
+    "oracle-summary.json": "71ed60cc18ebfcc29d322f182e12435341343ab467d52539ced8aba547d572c2",
+    "five-scale-run.log": "dfd5c9bda02a356335f6e85a3f7e80a9252ce37efc85fb8b1dec445b60fdacaa",
+    "secondary.log": "d85457b3f8ec4b9e6111ab28d0f62369fee0dfebdfe929c47214c75c54ae3d4b",
+    "sanitize-configure.log": "dfa156411f8da353bb924b9e42117ed547d649e755dc57445aad7349d67c22d0",
+    "live-before-primary.json": "2ff632619491e0ccb8dc74c623b8bd9cd361cf9b78131937ba58a14e398e2375",
+    "large-cli-results.json": "f7747194f82badd2b0740d6bcacaf730e2c1913e948730aa5d97c47ea3333d8b",
+    "large-cli-eta0-all-roots-nni-spr-exact.json": "7ada05aed44ba047d440e7cefdaf9439cb8ad6ed836ab435d4066e40597da342",
+    "native-final.log": "36754683ea2944a0c923afe84cedace4b4f0d27aeff8b7f671ca0f3e9c05baf6",
+    "live-after-primary.json": "74f7cf271aae391d3aa6e0d7a30acd5dff9a0c5f60d961d434b289e8cde4f4bc",
+    "live-after-five.json": "8485f74f26f44d8737c1f67dda2d638281750efa376edbf2e2fbbbbc1728e181",
+    "cli-summary.json": "97157c9ff4c1e45755dcb24f2a6ee7fb46a8d21ab815c9a1f2ec5f05a900a653",
+    "five-standing-command.json": "f4d3be3366364d2e62b793d5548da310edc01ec2e104e4fffa53473eacff3e10",
+    "primary.py": "d9cd25a25c8d488e19173a691f0b8516f8d45194542af7966ca01ae84eb13ad7",
+    "compile-baseline-helper.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "correctness-v1.failed.log": "6ea460c3ea2a37be9d73fd80ae2ae1689253c36a9cee86570be166f2e3e824b3",
+    "measurement-audit.json": "2e424ef7708ee0e48086a53a0b0fed34bcbfc44dc8bfa979a6826f5b0cc97b24",
+    "sanitize-build.log": "2fad223d6c669c883cd58440d60d7fdb03f035bcb4a451cd9d02d959911011ba",
+    "streams-first.log": "4958a4dce9aee482b4f0adaeb98ff295f62524b1ea6290ba742d39b0ba5b8cb5",
+    "large-cli-summary.json": "59fd62213c1ad0a733424d577d47aa0d7d107a521d3c1beeaa003b1a13d322d5",
+    "large_cli.py": "b430ec2839624d46ca9d72f24b424b14988f9a362392bd2a5143f21697f63ef4"
+  }
+}

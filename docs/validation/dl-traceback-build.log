@@ -1,0 +1,256 @@
+[  1%] Building CXX object CMakeFiles/aioi_beagle.dir/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/Plugin.cpp.o
+[  4%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  6%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  6%] Built target aioi_beagle
+[  7%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/CPU/BeagleCPUPlugin.cpp.o
+[  9%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[  9%] Built target aioi_beagle_cpu
+[ 10%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[ 12%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 14%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[ 15%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[ 18%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 20%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dl_derivation.cpp.o
+[ 21%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dl_replay.cpp.o
+/opt/benchmark/user/worktrees/snapshot/aioi/src/sequence/likelihood.cpp:407:26: warning: declaration shadows a local variable [-Wshadow]
+  407 |             for(unsigned k=0;k<4;++k) {
+      |                          ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/sequence/likelihood.cpp:387:24: note: previous declaration is here
+  387 |             const auto k=site*categories+cat,offset=k*4;
+      |                        ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/reconciliation/undated.cpp:816:113: warning: implicit conversion from 'const value_type' (aka 'const unsigned long') to 'value_type' (aka 'long double') may lose precision [-Wimplicit-int-float-conversion]
+  816 |         for(std::size_t i=0;i<p.n;++i) if(p.context->recipient_count[i]) result[i]=static_cast<double>(other[i]/p.context->recipient_count[i]);
+      |                                                                                                                ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[ 23%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/positive_recipients.cpp.o
+1 warning generated.
+[ 25%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+[ 26%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni_candidates.cpp.o
+/opt/benchmark/user/worktrees/snapshot/aioi/src/search/nni.cpp:131:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  131 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/search/nni.cpp:247:61: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  247 |         Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
+      |                                                             ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/search/nni.cpp:263:139: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  263 |         auto retain_root=[&](const Tree& t,const JointScore& s,double eta) {if(s.objective>best.score.objective+1e-8) best={t,s,"root",eta};};
+      |                                                                                                                                           ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/search/nni.cpp:283:60: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  283 |                 Candidate c{std::move(t),s,action,model.eta};retain(c);ranked.push_back(std::move(c));
+      |                                                            ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/search/nni.cpp:293:67: warning: missing field 'spr_move' initializer [-Wmissing-field-initializers]
+  293 |                 Candidate c{{},s,"nni",model.eta,candidates.move()};retain(c);ranked.push_back(std::move(c));
+      |                                                                   ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/search/nni.cpp:357:60: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  357 |             best={result.tree,result.score,"none",model.eta};
+      |                                                            ^
+1 warning generated.
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/search/spr_candidates.cpp.o
+[ 31%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+[ 32%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+6 warnings generated.
+[ 34%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 35%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 37%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 39%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/dense_lu.cpp.o
+[ 40%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/tree_transfer_solve.cpp.o
+[ 42%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/worktrees/snapshot/aioi/src/cli/analysis.cpp:155:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  155 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/worktrees/snapshot/aioi/src/cli/analysis.cpp:204:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  204 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+2 warnings generated.
+[ 43%] Linking CXX static library libaioi_core.a
+[ 43%] Built target aioi_core
+[ 45%] Building CXX object CMakeFiles/aioi_dl_derivation_tests.dir/tests/unit/dl_derivation_tests.cpp.o
+[ 46%] Building CXX object CMakeFiles/aioi_positive_recipients_tests.dir/tests/unit/positive_recipients_tests.cpp.o
+[ 48%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[ 50%] Building CXX object CMakeFiles/aioi_lu_batch_tests.dir/tests/unit/lu_batch_tests.cpp.o
+[ 51%] Linking CXX executable aioi
+[ 51%] Built target aioi
+[ 53%] Building CXX object CMakeFiles/aioi_solver_layout_tests.dir/tests/unit/solver_layout_tests.cpp.o
+[ 54%] Linking CXX executable aioi_lu_batch_tests
+[ 56%] Linking CXX executable aioi_positive_recipients_tests
+[ 56%] Built target aioi_lu_batch_tests
+[ 57%] Building CXX object CMakeFiles/aioi_root_stream_tests.dir/tests/unit/root_stream_tests.cpp.o
+[ 59%] Linking CXX executable aioi_dl_derivation_tests
+[ 59%] Built target aioi_positive_recipients_tests
+[ 60%] Building CXX object CMakeFiles/aioi_inside_reuse_tests.dir/tests/unit/inside_reuse_tests.cpp.o
+[ 60%] Built target aioi_dl_derivation_tests
+[ 62%] Building CXX object CMakeFiles/aioi_directional_root_tests.dir/tests/unit/directional_root_tests.cpp.o
+[ 64%] Linking CXX executable aioi_solver_layout_tests
+[ 64%] Built target aioi_solver_layout_tests
+[ 65%] Building CXX object CMakeFiles/aioi_recipient_nni_tests.dir/tests/unit/recipient_nni_tests.cpp.o
+[ 67%] Linking CXX executable aioi_root_stream_tests
+[ 67%] Built target aioi_root_stream_tests
+[ 68%] Linking CXX executable aioi_directional_root_tests
+[ 70%] Building CXX object CMakeFiles/aioi_tree_transfer_tests.dir/tests/unit/tree_transfer_tests.cpp.o
+[ 70%] Built target aioi_directional_root_tests
+[ 71%] Linking CXX executable aioi_inside_reuse_tests
+[ 73%] Building CXX object CMakeFiles/aioi_spr_stream_tests.dir/tests/unit/spr_stream_tests.cpp.o
+[ 73%] Built target aioi_inside_reuse_tests
+[ 75%] Building CXX object CMakeFiles/aioi_rate_reuse_tests.dir/tests/unit/rate_reuse_tests.cpp.o
+[ 76%] Linking CXX executable aioi_recipient_nni_tests
+[ 76%] Built target aioi_recipient_nni_tests
+[ 78%] Linking CXX executable aioi_spr_stream_tests
+[ 79%] Linking CXX executable aioi_tree_transfer_tests
+[ 81%] Building CXX object CMakeFiles/aioi_reconciliation_gradient_tests.dir/tests/unit/reconciliation_gradient_tests.cpp.o
+[ 81%] Built target aioi_spr_stream_tests
+[ 81%] Built target aioi_tree_transfer_tests
+[ 82%] Building CXX object CMakeFiles/aioi_timing_tests.dir/tests/unit/timing_tests.cpp.o
+[ 84%] Building CXX object CMakeFiles/aioi_reconciliation_reuse_tests.dir/tests/unit/reconciliation_reuse_tests.cpp.o
+[ 85%] Linking CXX executable aioi_timing_tests
+[ 87%] Linking CXX executable aioi_rate_reuse_tests
+[ 87%] Built target aioi_timing_tests
+[ 87%] Built target aioi_rate_reuse_tests
+[ 89%] Building CXX object CMakeFiles/aioi_local_msc_tests.dir/tests/unit/local_msc_tests.cpp.o
+[ 90%] Building CXX object CMakeFiles/aioi_model_tests.dir/tests/unit/model_tests.cpp.o
+[ 92%] Linking CXX executable aioi_reconciliation_gradient_tests
+[ 93%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 93%] Built target aioi_reconciliation_gradient_tests
+[ 93%] Built target aioi_reconciliation_reuse_tests
+[ 95%] Building CXX object CMakeFiles/aioi_input_tests.dir/tests/unit/input_tests.cpp.o
+[ 96%] Linking CXX executable aioi_local_msc_tests
+[ 96%] Built target aioi_local_msc_tests
+[ 98%] Linking CXX executable aioi_input_tests
+[ 98%] Built target aioi_input_tests
+[100%] Linking CXX executable aioi_model_tests
+[100%] Built target aioi_model_tests
+-- Configuring done (0.1s)
+-- Generating done (0.1s)
+-- Build files have been written to: /opt/benchmark/user/worktrees/snapshot/aioi/build-dl-traceback-native
+[  1%] Building CXX object CMakeFiles/aioi_beagle.dir/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  3%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  4%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  6%] Built target aioi_beagle
+[  7%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[  9%] Built target aioi_beagle_cpu
+[ 43%] Built target aioi_core
+[ 45%] Linking CXX executable aioi
+[ 46%] Linking CXX executable aioi_dl_derivation_tests
+[ 48%] Linking CXX executable aioi_lu_batch_tests
+[ 50%] Linking CXX executable aioi_positive_recipients_tests
+[ 51%] Built target aioi
+[ 54%] Built target aioi_dl_derivation_tests
+[ 54%] Built target aioi_lu_batch_tests
+[ 56%] Built target aioi_positive_recipients_tests
+[ 57%] Linking CXX executable aioi_solver_layout_tests
+[ 59%] Linking CXX executable aioi_directional_root_tests
+[ 60%] Linking CXX executable aioi_inside_reuse_tests
+[ 62%] Linking CXX executable aioi_root_stream_tests
+[ 64%] Built target aioi_solver_layout_tests
+[ 65%] Built target aioi_inside_reuse_tests
+[ 67%] Built target aioi_directional_root_tests
+[ 68%] Built target aioi_root_stream_tests
+[ 70%] Linking CXX executable aioi_recipient_nni_tests
+[ 71%] Linking CXX executable aioi_tree_transfer_tests
+[ 75%] Linking CXX executable aioi_spr_stream_tests
+[ 75%] Linking CXX executable aioi_rate_reuse_tests
+[ 76%] Built target aioi_recipient_nni_tests
+[ 78%] Built target aioi_tree_transfer_tests
+[ 79%] Built target aioi_rate_reuse_tests
+[ 81%] Built target aioi_spr_stream_tests
+[ 82%] Linking CXX executable aioi_reconciliation_gradient_tests
+[ 84%] Linking CXX executable aioi_timing_tests
+[ 85%] Linking CXX executable aioi_local_msc_tests
+[ 87%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 89%] Built target aioi_timing_tests
+[ 92%] Built target aioi_reconciliation_gradient_tests
+[ 92%] Built target aioi_local_msc_tests
+[ 93%] Built target aioi_reconciliation_reuse_tests
+[ 96%] Linking CXX executable aioi_model_tests
+[ 96%] Linking CXX executable aioi_input_tests
+[100%] Built target aioi_input_tests
+[100%] Built target aioi_model_tests
+[  6%] Built target aioi_beagle
+[  9%] Built target aioi_beagle_cpu
+[ 10%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+/opt/benchmark/user/worktrees/snapshot/aioi/src/reconciliation/undated.cpp:816:113: warning: implicit conversion from 'const value_type' (aka 'const unsigned long') to 'value_type' (aka 'long double') may lose precision [-Wimplicit-int-float-conversion]
+  816 |         for(std::size_t i=0;i<p.n;++i) if(p.context->recipient_count[i]) result[i]=static_cast<double>(other[i]/p.context->recipient_count[i]);
+      |                                                                                                                ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 12%] Linking CXX static library libaioi_core.a
+[ 43%] Built target aioi_core
+[ 46%] Building CXX object CMakeFiles/aioi_dl_derivation_tests.dir/tests/unit/dl_derivation_tests.cpp.o
+[ 46%] Linking CXX executable aioi
+[ 48%] Linking CXX executable aioi_positive_recipients_tests
+[ 50%] Linking CXX executable aioi_lu_batch_tests
+[ 51%] Built target aioi_positive_recipients_tests
+[ 53%] Built target aioi_lu_batch_tests
+[ 54%] Built target aioi
+[ 57%] Linking CXX executable aioi_inside_reuse_tests
+[ 57%] Linking CXX executable aioi_solver_layout_tests
+[ 59%] Linking CXX executable aioi_root_stream_tests
+[ 64%] Built target aioi_root_stream_tests
+[ 64%] Built target aioi_inside_reuse_tests
+[ 64%] Built target aioi_solver_layout_tests
+[ 68%] Linking CXX executable aioi_recipient_nni_tests
+[ 68%] Linking CXX executable aioi_directional_root_tests
+[ 68%] Linking CXX executable aioi_tree_transfer_tests
+[ 70%] Built target aioi_tree_transfer_tests
+[ 71%] Built target aioi_recipient_nni_tests
+[ 73%] Built target aioi_directional_root_tests
+[ 76%] Linking CXX executable aioi_reconciliation_gradient_tests
+[ 78%] Linking CXX executable aioi_spr_stream_tests
+[ 78%] Linking CXX executable aioi_rate_reuse_tests
+[ 79%] Built target aioi_reconciliation_gradient_tests
+[ 81%] Built target aioi_spr_stream_tests
+[ 82%] Built target aioi_rate_reuse_tests
+[ 84%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 85%] Linking CXX executable aioi_timing_tests
+[ 87%] Linking CXX executable aioi_local_msc_tests
+[ 89%] Built target aioi_timing_tests
+[ 90%] Built target aioi_local_msc_tests
+[ 92%] Built target aioi_reconciliation_reuse_tests
+[ 93%] Linking CXX executable aioi_input_tests
+[ 95%] Linking CXX executable aioi_model_tests
+[ 96%] Built target aioi_input_tests
+[ 98%] Built target aioi_model_tests
+[100%] Linking CXX executable aioi_dl_derivation_tests
+[100%] Built target aioi_dl_derivation_tests
+[  6%] Built target aioi_beagle
+[  9%] Built target aioi_beagle_cpu
+[ 10%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dl_replay.cpp.o
+[ 12%] Linking CXX static library libaioi_core.a
+[ 43%] Built target aioi_core
+[ 45%] Linking CXX executable aioi_positive_recipients_tests
+[ 46%] Linking CXX executable aioi_lu_batch_tests
+[ 48%] Linking CXX executable aioi
+[ 50%] Building CXX object CMakeFiles/aioi_dl_derivation_tests.dir/tests/unit/dl_derivation_tests.cpp.o
+[ 51%] Built target aioi_positive_recipients_tests
+[ 53%] Built target aioi_lu_batch_tests
+[ 54%] Built target aioi
+[ 56%] Linking CXX executable aioi_root_stream_tests
+[ 57%] Linking CXX executable aioi_solver_layout_tests
+[ 59%] Linking CXX executable aioi_inside_reuse_tests
+[ 60%] Built target aioi_solver_layout_tests
+[ 62%] Built target aioi_root_stream_tests
+[ 64%] Built target aioi_inside_reuse_tests
+[ 65%] Linking CXX executable aioi_recipient_nni_tests
+[ 67%] Linking CXX executable aioi_tree_transfer_tests
+[ 68%] Linking CXX executable aioi_directional_root_tests
+[ 71%] Built target aioi_directional_root_tests
+[ 71%] Built target aioi_tree_transfer_tests
+[ 73%] Built target aioi_recipient_nni_tests
+[ 78%] Linking CXX executable aioi_rate_reuse_tests
+[ 78%] Linking CXX executable aioi_spr_stream_tests
+[ 78%] Linking CXX executable aioi_reconciliation_gradient_tests
+[ 79%] Built target aioi_reconciliation_gradient_tests
+[ 81%] Built target aioi_rate_reuse_tests
+[ 82%] Built target aioi_spr_stream_tests
+[ 84%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 85%] Linking CXX executable aioi_local_msc_tests
+[ 87%] Linking CXX executable aioi_timing_tests
+[ 89%] Built target aioi_local_msc_tests
+[ 90%] Built target aioi_reconciliation_reuse_tests
+[ 92%] Built target aioi_timing_tests
+[ 93%] Linking CXX executable aioi_input_tests
+[ 95%] Linking CXX executable aioi_model_tests
+[ 96%] Built target aioi_input_tests
+[ 98%] Built target aioi_model_tests
+[100%] Linking CXX executable aioi_dl_derivation_tests
+[100%] Built target aioi_dl_derivation_tests

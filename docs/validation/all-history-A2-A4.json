@@ -1,0 +1,23 @@
+{
+  "datasets": 112,
+  "history_rows": 560,
+  "statuses": {
+    "GeneRax_DL": {
+      "missing": 112
+    },
+    "GeneRax_DTL": {
+      "missing": 112
+    },
+    "aioi_DL": {
+      "available": 112
+    },
+    "aioi_DTL": {
+      "available": 112
+    },
+    "aioi_DTLX": {
+      "available": 112
+    }
+  },
+  "errors": [],
+  "limits": "Inferred GeneRax trees present, histories unavailable from do-not-reconcile runs. New restoration wall times are separate from inference measurements; no matched consumed-time claim."
+}

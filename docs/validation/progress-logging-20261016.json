@@ -1,0 +1,261 @@
+{
+  "status": "verified",
+  "feature": "optional native inference progress JSONL",
+  "raw_root": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016",
+  "release_native_tests": 32,
+  "asan_ubsan_tests": 7,
+  "asan_options": "detect_leaks=0; LSan not claimed",
+  "frozen_binary": {
+    "head": "a34a8943ee9dc61d74e4e4bc09cd60a8e8bc25e2",
+    "engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/binary/aioi",
+      "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle-cpu.41.so": "f69fbdd2434a3ff429a7b98c0e1fc2049c72939ce870597508fb19afb8e8dfb0",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "core_sha256": "290f0ef70c08a3c94a6ad723742dfbc59cd12a5447155c060fa346dc67e09b5e",
+    "source": {
+      "CMakeLists.txt": "020764d074c40b7f38ad10417744de18ae9bd29f2cb1ec0ff778fabd63596418",
+      "include/aioi/analysis.hpp": "a3cf369fd8640f30b87630616f2158d649e7c0051f01a02b93eef9ebf243f8df",
+      "src/cli/analysis.cpp": "77200a669f3963da46533030a34a82a52eff3f75e0e6f108d8a295d9ce8d66bf",
+      "src/cli/main.cpp": "13dc826e82f9b4eb76f734a2c89397100ca04b2b997172cddbd42c9ab6d43d25",
+      "src/search/nni.cpp": "609897e346fb4406d16b153cdaf69b14cd73902384dd6d82cfc1b6eac70cb184",
+      "src/search/parameters.cpp": "f36a29017079021c46c882781e23dc52ea5fa66724df1cebb39e47bc6a51a3ec",
+      "include/aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+      "src/numerics/progress.cpp": "9037a456ed4b95b8adb6d44b5eb01884e1875b16be49bb88e1bd733d00287e9a",
+      "tests/unit/progress_tests.cpp": "e6706adc837d18a9beef6b7e01998d4578bb46dcc2b848602d7d06a554f809ba",
+      "tests/integration/progress_contract.cmake": "abbdf3886de70e85fc9f28bd51aaf6e502d9fb81ba873bcae85676d3fb7f387f"
+    },
+    "source_diff": "f6f9e2b24fb0a716d8cb6476a18da0571226c520f0692ed2e46ad74d22ddbdf7",
+    "no_signals_or_restart": true,
+    "concurrent_full_native_pids": [
+      30107,
+      46875
+    ]
+  },
+  "cli": {
+    "status": "verified",
+    "frozen_cli_cases": 48,
+    "logged_infer_cases": 24,
+    "exact_scientific_fields": 1224,
+    "periodic_records": 101,
+    "stages": {
+      "primary_search": 24,
+      "initialization": 24,
+      "finalization": 24
+    },
+    "original_bundle_files": 21,
+    "binary": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/binary/aioi",
+      "executable_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle-cpu.41.so": "f69fbdd2434a3ff429a7b98c0e1fc2049c72939ce870597508fb19afb8e8dfb0",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-progress-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    }
+  },
+  "independent_replay": {
+    "status": "passed",
+    "paired_cases": 48,
+    "wire_Decimal80_replays": 48,
+    "fixed_state_restorations": 48,
+    "max_absolute_wire_replay_error": 3.552713678800501e-15,
+    "baseline_sha256": "b787699c97761be6e3a1e66b42735144cc44323a14c46e552e1a1bef459841c0",
+    "aioi_sha256": "c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a",
+    "limits": "One four-copy fixture. Default scientific scores, solver and search counters are exact; new state/document fields are intentional additive output."
+  },
+  "five_method": [
+    {
+      "status": "verified",
+      "rows": 560,
+      "statuses": {
+        "success": 560
+      },
+      "native_fresh": 336,
+      "generax_exact_reused": 224,
+      "exact_scientific_fields": 5712,
+      "exact_trees_and_traces": 336,
+      "reference": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-convergence-20261015",
+      "new_timing_conditions": "Two existing full ML jobs and finite sample monitors continued; no pause/restart; no causal timing ratios"
+    },
+    {
+      "status": "verified",
+      "rows": 5,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "native_fresh": 3,
+      "generax_exact_reused": 2,
+      "exact_scientific_fields": 51,
+      "exact_trees_and_traces": 3,
+      "reference": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-full10k-scale-convergence-20261015",
+      "new_timing_conditions": "Two existing full ML jobs and finite sample monitors continued; no pause/restart; no causal timing ratios"
+    }
+  ],
+  "five_independent_audits": [
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "eba7f2fda64096948e19ad824f96ee6ad7852d00d053cf2aa4823dc987370486"
+    },
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 5,
+        "exact_process_peak_rss": 5,
+        "command_contracts": 5,
+        "native_schema_budget_trace": 3,
+        "independent_RF": 6,
+        "independent_family_means": 5
+      },
+      "rows": 5,
+      "datasets": 1,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "reused": 2,
+      "protocol_sha256": "af84534ce0aee0c04daaf52f5ddd61da776611d5a5f71d7491a13e18bd460dde"
+    }
+  ],
+  "large_logged_partial": {
+    "status": "verified",
+    "scope": "Separate 20000-evaluation partial diagnostic on frozen full1000/10000 JC100 inputs with7GiB root+1GiB inside; no change to ongoing full runs; shared host; no causal timing comparison",
+    "measurements": {
+      "before": {
+        "folder": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/large-prefix/before",
+        "exit_code": 6,
+        "status": "partial",
+        "wall_seconds": 28.89637891703751,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 28.03,
+        "process_peak_rss_bytes": 1743585280
+      },
+      "logged": {
+        "folder": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/progress-logging-20261016/large-prefix/logged",
+        "exit_code": 6,
+        "status": "partial",
+        "wall_seconds": 27.518969999975525,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 27.26,
+        "process_peak_rss_bytes": 1910718464
+      }
+    },
+    "records": 122,
+    "periodic": 107,
+    "max_snapshot_age_seconds": 18.879457625,
+    "stages": [
+      "dtlx_eta0_boundary",
+      "dtlx_main",
+      "finalization",
+      "initialization"
+    ],
+    "final_evaluations": 20000,
+    "final_round": 0,
+    "final_log_likelihood": -527202.1629975081,
+    "final_stop_reason": "max-evaluations",
+    "sampled_peak_rss_bytes": 1910636544,
+    "exact_scientific_fields": 17,
+    "exact_tree_and_trace": true
+  },
+  "full_ml_inputs": {
+    "status": "verified",
+    "full_ml_inputs": {
+      "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+      "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+      "mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+      "alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+      "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+    },
+    "count": 6
+  },
+  "existing_full_binary_core_and_libraries_unchanged": true,
+  "original_bundle_files": 21,
+  "live_before": {
+    "full-postorder-8g-diagnostic": {
+      "pid": 46875,
+      "state": "R",
+      "elapsed": "20:17:05",
+      "cpu": "1144:11.51",
+      "rss_bytes": 1559314432,
+      "latest_sample": "01251.txt",
+      "caller_offset": 57380
+    },
+    "full-convergence-8g-diagnostic": {
+      "pid": 30107,
+      "state": "R",
+      "elapsed": "17:09:09",
+      "cpu": "1019:59.75",
+      "rss_bytes": 1595179008,
+      "latest_sample": "01097.txt",
+      "caller_offset": 57380
+    }
+  },
+  "live_final": {
+    "full-postorder-8g-diagnostic": {
+      "pid": 46875,
+      "state": "R",
+      "elapsed": "20:24:06",
+      "cpu": "1150:56.58",
+      "rss_bytes": 1528414208,
+      "latest_sample": "01258.txt",
+      "caller_offset": 57380
+    },
+    "full-convergence-8g-diagnostic": {
+      "pid": 30107,
+      "state": "R",
+      "elapsed": "17:16:10",
+      "cpu": "1026:44.64",
+      "rss_bytes": 1497022464,
+      "latest_sample": "01104.txt",
+      "caller_offset": 57380
+    }
+  },
+  "no_existing_job_signals_or_restart": true,
+  "no_push_publication_or_new_remote": true,
+  "raw_files_sha256": {
+    "large-log-check.log": "75c89b2c0e540b7cbcfe0839f8ade3dced89a57cacc0cd812988f135517f08dc",
+    "build-second.log": "47d5b0f359ef84cb16b0b1930f8801ef9c715163d751b4f8f4d7c9ad5173a871",
+    "configure.log": "c1036b1fbb4f7deb9572673e1f601e47444eedbb88ab7d95912d8e9bd2286bd9",
+    "sanitize-final-build.log": "a6d74429fbee06b3e0d3271000c94b5448f6478eea30b78e8fc789a5b24c7b84",
+    "five.log": "68145054aff82d1626f04710e73ab6ddd8e2fbd32d080ffcfc9ce20b78eb5847",
+    "build-final.log": "febd030cc804ca2d75d0e85f39cbba1907952c5c788bf297fd4b8bce3af7218c",
+    "five-scale-audit.log": "94e20da47e88f07bf2ce24242baedd10ad2aec4a487e8b6743d4a4939afd6597",
+    "sanitize.log": "f57823ae96cc060b22fecc6d6b7ec15032ee4b0c8e0f910775981a9660314e45",
+    "oracle.log": "44f96efa5703c60ce692484245c980292d3dd33901dd879c10a69d493181ba3e",
+    "five-scale-run.log": "4f143e87a8085957d4684fab87b67cebe8ba629768f8ee30aed53253788d1139",
+    "native.log": "7f910d675d504dc7625fd233d83a2096586b102036cc51b13871b5b1d22d3746",
+    "progress-first.log": "5e66dae1a8b4a5cb3371cc414a7c043ce6e294767ddda0d98ea20c52e00492d0",
+    "sanitize-configure.log": "8976c7a48a168571536822b68c93857cd22f90df32e14da5fe0b8ff1b7db144e",
+    "cli.log": "aaeb63f78947e7f03f06d95915dd2d986e1b7d1fa6a1703bb31ad15cad67a4ee",
+    "progress-third.log": "52a1126d56dd7c23ba4f1949fa0fbf7ba701649d3b6c748a51678f3afc4f0c7e",
+    "native-final.log": "8f13476f43f5a1fc95acbc8b7316c8b8391dfea56b673d9a79ff8c475310ce62",
+    "five-run.log": "ab062c9d184587a3a42b55d8af4655d7d896c7b3e9f2cdf29fc3bbf6b1af4e31",
+    "progress-second.log": "ad73de3bad81fbf4f79ec48b08d709162b351af6d5a74d436210adb3d7396b71",
+    "sanitize-build.log": "4171097a4e02a5e5dd564233bec9fed3d63e4c9c9393237f081be67a918a162f",
+    "build.log": "2d9c491f4face59c16a3eb7ddbd4e3ce07efbcceef84439a6805e2942602fe4f",
+    "five-audit.log": "4f5c69b75f57f1e194e2612cda9bca5e5deadd0d507974aaeda8f159a73e8b80"
+  }
+}

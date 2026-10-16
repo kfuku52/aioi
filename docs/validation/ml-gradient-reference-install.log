@@ -1,0 +1,9 @@
+Collecting scipy
+  Using cached scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl.metadata (62 kB)
+Collecting numpy<2.8,>=2.0.0 (from scipy)
+  Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl.metadata (6.6 kB)
+Using cached scipy-1.18.1-cp312-cp312-macosx_14_0_arm64.whl (20.5 MB)
+Using cached numpy-2.5.4-cp312-cp312-macosx_14_0_arm64.whl (5.5 MB)
+Installing collected packages: numpy, scipy
+
+Successfully installed numpy-2.5.4 scipy-1.18.1

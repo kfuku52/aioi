@@ -1,0 +1,514 @@
+{
+  "stage": "A0",
+  "status": "passed",
+  "arithmetic": "exact fractions.Fraction",
+  "max_leaves": 5,
+  "cases": 60,
+  "topology_cases": 1500,
+  "records": [
+    {
+      "process": "one_species_DL",
+      "leaves": 1,
+      "eta": "0",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 1,
+      "eta": "1/4",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 1,
+      "eta": "2/3",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 1,
+      "eta": "1",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 2,
+      "eta": "0",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 2,
+      "eta": "1/4",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 2,
+      "eta": "2/3",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 2,
+      "eta": "1",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 3,
+      "eta": "0",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 3,
+      "eta": "1/4",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 3,
+      "eta": "2/3",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 3,
+      "eta": "1",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 4,
+      "eta": "0",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 4,
+      "eta": "1/4",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 4,
+      "eta": "2/3",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 4,
+      "eta": "1",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 5,
+      "eta": "0",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 5,
+      "eta": "1/4",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 5,
+      "eta": "2/3",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "one_species_DL",
+      "leaves": 5,
+      "eta": "1",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 1,
+      "eta": "0",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 1,
+      "eta": "1/4",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 1,
+      "eta": "2/3",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 1,
+      "eta": "1",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 2,
+      "eta": "0",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 2,
+      "eta": "1/4",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 2,
+      "eta": "2/3",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 2,
+      "eta": "1",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 3,
+      "eta": "0",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 3,
+      "eta": "1/4",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 3,
+      "eta": "2/3",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 3,
+      "eta": "1",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 4,
+      "eta": "0",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 4,
+      "eta": "1/4",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 4,
+      "eta": "2/3",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 4,
+      "eta": "1",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 5,
+      "eta": "0",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 5,
+      "eta": "1/4",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 5,
+      "eta": "2/3",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_DL",
+      "leaves": 5,
+      "eta": "1",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 1,
+      "eta": "0",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 1,
+      "eta": "1/4",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 1,
+      "eta": "2/3",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 1,
+      "eta": "1",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 2,
+      "eta": "0",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 2,
+      "eta": "1/4",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 2,
+      "eta": "2/3",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 2,
+      "eta": "1",
+      "topologies": 1,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 3,
+      "eta": "0",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 3,
+      "eta": "1/4",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 3,
+      "eta": "2/3",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 3,
+      "eta": "1",
+      "topologies": 3,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 4,
+      "eta": "0",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 4,
+      "eta": "1/4",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 4,
+      "eta": "2/3",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 4,
+      "eta": "1",
+      "topologies": 15,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 5,
+      "eta": "0",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 5,
+      "eta": "1/4",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 5,
+      "eta": "2/3",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    },
+    {
+      "process": "two_species_sampled_DTL",
+      "leaves": 5,
+      "eta": "1",
+      "topologies": 105,
+      "summed": "exact_pass",
+      "maximum_derivation": "exact_pass"
+    }
+  ],
+  "process_certificates": [
+    {
+      "name": "one_species_DL",
+      "offspring_bound": "1/5",
+      "hidden_bound": "1/20"
+    },
+    {
+      "name": "two_species_DL",
+      "offspring_bound": "49/65",
+      "hidden_bound": "0"
+    },
+    {
+      "name": "two_species_sampled_DTL",
+      "offspring_bound": "10/13",
+      "hidden_bound": "5/9"
+    }
+  ],
+  "limitations": [
+    "Development reference only; native representative traceback is not implemented.",
+    "Nonobserved side histories are marginalized in E; this is not full R MAP or marginal H MAP.",
+    "Only three rational undated configurations and at most five leaves are exercised.",
+    "Dated histories, posterior samples/expectations, numerical production precision and large-scale runtime are not validated."
+  ],
+  "seconds": 2.220741666969843
+}

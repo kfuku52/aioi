@@ -1,0 +1,6 @@
+{
+  "pure_observation_log_reconciliation": 0,
+  "nontrivial_tiny_normalizer_exit": 4,
+  "nontrivial_error": "aioi: At-least-one normalization cannot be verified at extinction precision",
+  "before_log_reconciliation": 0.000799597430194865
+}

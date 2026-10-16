@@ -1,0 +1,21 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Fresh full-ML optimization cohort, seed2026122301 after product/source freeze:112 inputs/20 families; DL/pure-X1/DTLX/MSC; all five methods on every input.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/full-ml-heldout",
+      "select": "all",
+      "namespace": "fresh",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 3,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full-ml-heldout-2026122301",
+  "fresh_family_seed": 2026122301,
+  "admission": "DL/DTLX count6..24 and observed_species>=4 only; MSC eta truth undefined; conditions/repetitions share family; no outcome selection. Large1000/1000 panel is separate.",
+  "datasets_manifest": "five-datasets.json"
+}

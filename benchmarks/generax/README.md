@@ -248,6 +248,32 @@ python3 benchmarks/generax/dated_expanded_cross_audit.py \
   --registration docs/validation/dated-expanded-chronology-registration.json \
   --aioi build-dated/aioi
 ```
+The separate `fair_full10k_scale_20261015_suite.json` records one fixed
+1000-species/10000-gene JC100 stress input (seed2026101505), using the same
+generated balanced starting tree and lengths for all five methods. It uses
+complete observation/default initial rates, a shared60s wall ceiling and60000
+native total trials. It is separate from the quality/rate settings and uncapped
+wall of the full-convergence diagnostics, and from the112-input regression
+cohort. Its single synthetic family cannot establish general biological accuracy.
+Use `fair_compare.py --aioi <actual-new-binary> --suite
+benchmarks/generax/fair_full10k_scale_20261015_suite.json` with a fresh output/cache;
+the source inventory is in `benchmarks/results/full10k-scale-20261015-source/`.
+
+Large-tree report metrics use bitset RF and binary-lifting distances for the
+same20000 sampled quartets/seed20261023. They do not build all-pairs distance
+tables. `python3 benchmarks/generax/conditions_metrics_tests.py` checks exact
+equality with the old BFS/tuple calculations on small balanced/ladder trees and
+10000-tip self/cross-root-swap cases. This is development-only report code.
+
+The current compatible large-input refresh is explicitly recorded by
+`fair_full10k_scale_convergence_20261015_suite.json`; it uses a separate,
+losslessly unquoted safe-label source. Preserve the original quoted-source
+failures and both source inventories. The current ordinary112-input executable
+refresh is `fair_full10k_convergence_20261015_suite.json`. Explicit large-run
+cache settings (`--inside-cache-mib 1024 --root-cache-mib 7168`) and full ML
+convergence are separate from those default-budget suites. Fixed-SPR and root
+capacity experiments, exact score checks, ASan/UBSan, raw source/commands and RSS
+limits are recorded in [the full10k investigation](../../docs/full10k_ml_20261015.md).
 
 ## Reusable five-method report
 
@@ -257,7 +283,7 @@ Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
 
 ```sh
-python3 benchmarks/generax/fair_compare.py --aioi build-recipient-nni/aioi
+python3 benchmarks/generax/fair_compare.py --aioi build-tree-transfer/aioi
 ```
 
 Replace that binary path with the actual new build when changing inference.
@@ -813,3 +839,73 @@ PYTHONPATH="$PWD/.bench-deps/dtlx-python:$PWD/.bench-deps/python" "$BENCH_PYTHON
 
 Run verification only after primary measurement completes. Model definitions and
 mathematical test scope are in `docs/dated_and_exposure_models.md`.
+### Full ML scalability increment (2026-10-14)
+
+`full_ml_study.py` freezes the actual `build-tree-transfer/aioi`, the SHA-verified
+3939dc0 baseline and libraries before generating seed2026122301. It records20
+fresh families/112 inputs and3 balanced1000/1000 modulo7 alignment replicates.
+The paired fresh panel has shared60s/500000-trial ceilings and verifies actual
+counts and emitted scientific states. The large panel separates60000-trial
+prefixes from auto-eta/rates/branches/root-all/SPR5/K24 full ML with a5million
+safety ceiling. Only exit0/no-improving-tested-move plus independent final
+verification counts as convergence; partials and timeouts remain explicit.
+
+```sh
+PYTHONPATH=.bench-deps/dtlx-python:.bench-deps/python "$BENCH_PYTHON" \
+  benchmarks/generax/fair_compare.py --aioi build-tree-transfer/aioi \
+  --suite benchmarks/generax/fair_full_ml_fresh_suite.json \
+  --directory benchmarks/results/fair-full-ml-fresh \
+  --cache benchmarks/results/fair-full-ml-cache --no-import
+```
+
+All five methods run on every input with3 fresh cyclic repetitions. Source/input
+and output inventories, statuses and family-weighted denominators are preserved.
+Do not overwrite old cohort directories or reuse timings without exact verified
+execution keys. This host-specific development study uses the preserved baseline
+in the primary checkout while product changes are isolated in a managed worktree.
+See [full ML evidence](../../docs/full_ml_scaling.md) for the exact source/binary
+freeze, numerical tests, supplemental matched-root check and limitations. It does
+not establish1000/1000 complete ML convergence within60seconds.
+
+## Fixed-topology diagnosis and analytic-gradient/cache increment
+
+The frozen default-optimizer fresh suite is
+`fair_ml_gradient_fresh_suite.json` (seed2026122401,20families/112inputs,3serial
+cyclic repetitions,60s ceilings, dedicated cache, no historical timing import).
+Use the actual new binary:
+
+```sh
+"$BENCH_PYTHON" benchmarks/generax/fair_compare.py --aioi build-ml-gradient/aioi \
+  --suite benchmarks/generax/fair_ml_gradient_fresh_suite.json \
+  --directory benchmarks/results/fair-ml-gradient-fresh \
+  --cache benchmarks/results/fair-ml-gradient-cache --no-import
+```
+
+`ml_gradient_study.py` records baseline055c7a7 vs new-default and explicit
+`--rate-optimizer analytic` on all fresh inputs, plus separate1000/1000 modulo7
+equal-work/full-ML panels. Actual trials, trees/states and score agreement are
+checked for the default pair. Analytic score+gradient trials count once; signed
+solves have separate physical counters, so equal trials do not imply equal work.
+The defaults stay legacy, fixed before fresh generation; the analytic experiment
+is not chosen by heldout accuracy. `fixed_topology_diagnosis.py` uses the former
+2026122301 cohort as development data: identical branch/root/rate/eta fitting
+rules on truth and estimated trees without topology changes. See
+[diagnosis/scaling](../../docs/ml_gradient_scaling.md) for actual evidence,
+explicit partial/timeouts, model limitations and reproduction.
+
+## File-only history comparison wrapper (A2–A4)
+
+`export_history_comparison.py` takes an explicit dataset/repetition from a saved
+five-method `results.json` and verifies each exact cache execution key and output
+inventory. It invokes native `aioi reconcile` on fixed aioi saved states, and
+writes an arbitrary-panel common comparison manifest. It keeps every method,
+its inference/history status, original inference timing date/conditions and
+new separate reconstruction timing/binary hash. It does not refit or search.
+GeneRax `--do-not-reconcile` rows retain inferred trees with missing histories;
+optional explicit common history JSONs preserve their own model/selection.
+
+The generic renderer is `nwkit draw --comparison MANIFEST --outfile FIGURE.pdf`
+or `.html`. The wrapper is development Python, with no native aioi dependency
+on nwkit. See `docs/history_restoration.md` for commands, transaction semantics
+and validation. The final-source inference regression uses
+`fair_history_A2_A4_suite.json`; all historical benchmark artifacts stay intact.

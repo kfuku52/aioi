@@ -1,0 +1,9 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-reconciliation-reference
+    Start 25: document_contract_reference
+1/2 Test #25: document_contract_reference ...........   Passed    0.11 sec
+    Start 26: representative_derivation_reference
+2/2 Test #26: representative_derivation_reference ...   Passed    2.36 sec
+
+100% tests passed out of 2
+
+Total Test time (real) =   2.48 sec

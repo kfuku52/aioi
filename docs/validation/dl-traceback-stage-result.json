@@ -1,0 +1,66 @@
+{
+  "status": "passed",
+  "exact_family_RF": {
+    "GeneRax_DL": {
+      "new": 0.08101313923005099,
+      "old": 0.08101313923005099
+    },
+    "GeneRax_DTL": {
+      "new": 0.04609727384543561,
+      "old": 0.04609727384543561
+    },
+    "aioi_DL": {
+      "new": 0.07529198538389716,
+      "old": 0.07529198538389716
+    },
+    "aioi_DTL": {
+      "new": 0.04876726010917187,
+      "old": 0.04876726010917187
+    },
+    "aioi_DTLX": {
+      "new": 0.03880389014580191,
+      "old": 0.03880389014580191
+    }
+  },
+  "source_binary_freeze_files_checked": 87,
+  "native": {
+    "status": "passed",
+    "cases": 13500,
+    "checks": 69673,
+    "enumerated_cycle_free_histories": 29700,
+    "max_absolute_replay_difference": 9.237055564881302e-14,
+    "max_absolute_oracle_difference": 7.460698725481052e-14,
+    "long_double_mantissa_bits": 53,
+    "underflow_copy_count": 1000
+  },
+  "old_new_pairs": 48,
+  "emitted_JSON_replays": 16,
+  "native_CTest": "26/26",
+  "ASan_UBSan_CTest": "26/26",
+  "A0_contract_reference_CTest": "2/2",
+  "five_method_audit": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "595a809caf49523257d5d1b2215b8ee4b8c1608263c92315164da0346f45b368"
+  },
+  "publication": "none",
+  "limits": [
+    "DL/undated only",
+    "A2 DTL, A3 X1, A4 saved-state and full standalone output pending",
+    "1000-copy single-species underflow checked; dense multi-species scalability uncertified"
+  ]
+}

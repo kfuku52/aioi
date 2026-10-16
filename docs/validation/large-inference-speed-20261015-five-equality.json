@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "tree_bytes_and_metrics_exact": 560,
+  "native_scientific_records_fixed_states_trace_bytes_exact": 336,
+  "native_fields_compared": [
+    "scores",
+    "model",
+    "search",
+    "solver",
+    "parameter_diagnostics",
+    "outputs",
+    "reconciliation_state",
+    "reconciliation_state_sha256",
+    "dtlx_initialization",
+    "root_support",
+    "seed_diagnostics",
+    "substitution_Q",
+    "msc_eta",
+    "model_id",
+    "status",
+    "exit_code",
+    "warnings"
+  ],
+  "statuses": {
+    "success": 560
+  },
+  "reused": 0
+}

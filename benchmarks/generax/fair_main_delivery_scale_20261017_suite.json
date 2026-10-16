@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Main integration of f0bac81 with f7a7dac; actual0.1.1-dev binary 2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce. Same frozen inputs/science/budgets/timing epoch. Identical collector/independent auditor run in the original validated data checkout (hash equality checked) with actual new main binary. Canonical input paths and exact cached commands preserved. Fresh aioi, exact-key inventory-verified historical GeneRax only. No causal performance or large-ML convergence claim.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/full10k-scale-compatible-20261015-source",
+      "select": "all",
+      "namespace": "scale10k",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 60000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-scale-compatible-20261015-default-off",
+  "admission": "Exactly the frozen deterministic1000species/10000genes JC100 input, no accuracy-based filtering",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately.",
+  "initial_tree_description": "\u751f\u6210balanced\u521d\u671f\u6728\uff08\u51685\u624b\u6cd5\u5171\u901a\uff09"
+}

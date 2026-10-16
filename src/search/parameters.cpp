@@ -1,5 +1,6 @@
 #include "aioi/parameters.hpp"
 #include "aioi/dated.hpp"
+#include "aioi/progress.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
@@ -17,11 +18,29 @@ namespace {
 constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
 }
+ParameterEstimator::BackendOwner& ParameterEstimator::BackendOwner::operator=(std::unique_ptr<ReconciliationBackend> value) {
+    if(generic_) *generic_=std::move(value);
+    else {
+        auto* typed=dynamic_cast<UndatedDtl*>(value.get());
+        if(value&&!typed) unsupported("Concrete undated ownership cannot receive another backend type");
+        value.release();undated_->reset(typed);
+    }
+    return *this;
+}
 ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::string,std::string> m,
     std::string origin,bool ascertainment,bool estimate_eta,SubstitutionParameters& s,
-    DtlParameters& p,std::unique_ptr<ReconciliationBackend>& d,SearchModel& model,bool reuse_rate_trials):
+    DtlParameters& p,std::unique_ptr<ReconciliationBackend>& d,SearchModel& model,bool reuse,bool analytic):
+    ParameterEstimator(r,std::move(m),std::move(origin),ascertainment,estimate_eta,s,p,BackendOwner(d),model,reuse,analytic) {}
+ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::string,std::string> m,
+    std::string origin,bool ascertainment,bool estimate_eta,SubstitutionParameters& s,
+    DtlParameters& p,std::unique_ptr<UndatedDtl>& d,SearchModel& model,bool reuse,bool analytic):
+    ParameterEstimator(r,std::move(m),std::move(origin),ascertainment,estimate_eta,s,p,BackendOwner(d),model,reuse,analytic) {}
+ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::string,std::string> m,
+    std::string origin,bool ascertainment,bool estimate_eta,SubstitutionParameters& s,
+    DtlParameters& p,BackendOwner d,SearchModel& model,bool reuse_rate_trials,bool analytic_rates):
     report_(r),mapping_(std::move(m)),origin_(std::move(origin)),ascertainment_(ascertainment),
-    estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model),reuse_rate_trials_(reuse_rate_trials) {
+    estimate_eta_(estimate_eta),substitution_(s),rates_(p),dtl_(d),model_(model),reuse_rate_trials_(reuse_rate_trials),analytic_rates_(analytic_rates) {
+    if(analytic_rates_&&(report_.dtl_mode=="dated"||report_.undated_branch_model=="scaled")) unsupported("Analytic rate optimization currently supports constant undated reconciliation only");
     const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
     if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting rates exceed recorded bounds");
     if(s.kappa<.01||s.kappa>100||s.invariant_fraction>.99) invalid("ML starting DNA parameters exceed recorded optimization bounds");
@@ -38,7 +57,7 @@ std::unique_ptr<ReconciliationBackend> ParameterEstimator::make_dtl(DtlParameter
 bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     const double rate_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
     const double rate_upper=report_.dtl_mode=="dated"?100:20;
-    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
+    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
     // Every parameter trial uses the actual likelihood; infeasible processes are
     // rejected. Numerical failures propagate, rather than becoming dummy scores.
     if(dtl_) {
@@ -75,7 +94,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             }
             rate_peak_bytes_=std::max(rate_peak_bytes_,bytes);
         };
-        auto evaluate=[&](DtlParameters p,double eta,JointScore& out) {
+        auto evaluate=[&](DtlParameters p,double eta,JointScore& out,std::array<double,4>* gradient=nullptr) {
             if(!consume()) return false;
             out=score;
             const auto rk=key(p);const ScoreKey sk{rk[0],rk[1],rk[2],std::bit_cast<std::uint64_t>(eta)};
@@ -84,7 +103,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             // topology scans. Keep its original evaluation path (and floating
             // operand provenance); memoize only cold non-incumbent rate trials.
             const bool memoize=reuse_rate_trials_&&!same(p,rates_);
-            if(memoize) {
+            if(memoize&&!gradient) {
                 const auto hit=memo.find(sk);
                 if(hit!=memo.end()) {value=hit->second;found=true;++rate_score_hits_;timing_count(TimingCounter::dtl_rate_score_hits);}
             }
@@ -112,7 +131,8 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
                         }
                         backend=cached.get();
                     }
-                    const auto r=backend->evaluate(tree,eta);value={r.log_likelihood,r.log_ascertainment_correction,false};
+                    if(gradient) {const auto g=backend->evaluate_gradient(tree,eta,estimate_eta_);*gradient=g.gradient;++gradient_trials_;value={g.score.log_likelihood,g.score.log_ascertainment_correction,false};}
+                    else {const auto r=backend->evaluate(tree,eta);value={r.log_likelihood,r.log_ascertainment_correction,false};}
                 }
                 if(value.infeasible) {++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;}
                 else {
@@ -122,6 +142,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             } catch(const Error& e) {
                 if(e.code()!=ExitCode::input) throw;
                 ++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;value={0,0,true};
+                if(gradient) gradient->fill(std::numeric_limits<double>::quiet_NaN());
             }
             if(reuse_rate_trials_) {
                 if(memoize&&!found) {if(memo.size()>=memo_entries) memo.clear();memo.emplace(sk,value);}
@@ -148,10 +169,21 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             const double eta_scale=std::log1p(rate_upper);
             if(estimate_eta_) simplex_start.push_back(eta*eta_scale);
             JointScore simplex_score=local;
-            const auto simplex=maximize_simplex(simplex_start,local.objective,0,std::log1p(rate_upper),[&](const auto& x,double& f) {
+            auto objective=[&](const auto& x,double& f) {
                 auto q=p;for(std::size_t i=0;i<dimensions.size();++i) rate(q,dimensions[i])=std::expm1(x[i])/rate_scale;JointScore s;
                 if(!evaluate(q,estimate_eta_?x.back()/eta_scale:eta,s)) return false;f=s.objective;if(f>simplex_score.objective) simplex_score=s;return true;
-            });
+            };
+            auto gradient=[&](const auto& x,double& f,std::vector<double>& g) {
+                auto q=p;for(std::size_t i=0;i<dimensions.size();++i) rate(q,dimensions[i])=std::expm1(x[i])/rate_scale;JointScore s;std::array<double,4> raw{};
+                const double trial_eta=estimate_eta_?x.back()/eta_scale:eta;
+                if(!evaluate(q,trial_eta,s,&raw)) return false;f=s.objective;if(f>simplex_score.objective) simplex_score=s;
+                g.clear();for(auto axis:dimensions) g.push_back(raw[axis]*(1+rate(q,axis)));
+                if(estimate_eta_) g.push_back((raw[3]-model_.eta_penalty-2*model_.eta_precision*(trial_eta-model_.eta_center))/eta_scale);
+                return true;
+            };
+            const auto simplex=analytic_rates_?maximize_quasi_newton(simplex_start,local.objective,
+                std::vector<double>(simplex_start.size(),0),std::vector<double>(simplex_start.size(),std::log1p(rate_upper)),objective,60,gradient)
+                :maximize_simplex(simplex_start,local.objective,0,std::log1p(rate_upper),objective);
             for(std::size_t i=0;i<dimensions.size();++i) rate(p,dimensions[i])=std::expm1(simplex.x[i])/rate_scale;
             if(estimate_eta_) eta=simplex.x.back()/eta_scale;local=simplex_score;
             if(!simplex.complete) {complete=false;break;}
@@ -191,7 +223,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
-    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
+    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
     struct Coordinate {std::string name;double low,high;std::function<double(const SubstitutionParameters&)> get;std::function<void(SubstitutionParameters&,double)> set;};
@@ -267,7 +299,12 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
     if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) boundary("exchangeability_"+std::to_string(i),std::log(substitution_.exchangeabilities[i]),std::log(1e-4),std::log(1e4));
     if(report_.model.asrv=="gamma") boundary("gamma_shape",std::log(substitution_.gamma_shape),std::log(.01),std::log(100));
     if(report_.model.invariant) boundary("invariant_fraction",substitution_.invariant_fraction,0,.99);
-    out<<"],\"diagnostic_evaluations\":"<<profiles_<<",\"slice_kind\":\"other_parameters_and_tree_fixed_not_profile_likelihood_or_confidence_intervals\"}";
-    return out.str();
+    out<<"],\"diagnostic_evaluations\":"<<profiles_<<",\"slice_kind\":\"other_parameters_and_tree_fixed_not_profile_likelihood_or_confidence_intervals\",\"analytic_rate_optimizer\":"<<(analytic_rates_?"true":"false")<<",\"analytic_gradient_trials\":"<<gradient_trials_<<"}";
+    auto result=out.str();
+    if(analytic_rates_) {
+        const std::string legacy="coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS";
+        result.replace(result.find(legacy),legacy.size(),"coupled_rates_eta_analytic_BFGS_brent_and_projected_DNA_BFGS");
+    }
+    return result;
 }
 }

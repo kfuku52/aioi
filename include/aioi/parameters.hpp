@@ -9,20 +9,38 @@ public:
     ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
         std::string origin,bool ascertainment,bool estimate_eta,
         SubstitutionParameters&,DtlParameters&,std::unique_ptr<ReconciliationBackend>&,SearchModel&,
-        bool reuse_rate_trials=true);
+        bool reuse_rate_trials=true,bool analytic_rates=false);
+    ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
+        std::string,bool,bool,SubstitutionParameters&,DtlParameters&,
+        std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     std::string diagnostics(const Tree&);
 private:
+    class BackendOwner {
+    public:
+        explicit BackendOwner(std::unique_ptr<ReconciliationBackend>& v):generic_(&v) {}
+        explicit BackendOwner(std::unique_ptr<UndatedDtl>& v):undated_(&v) {}
+        ReconciliationBackend* get() const {return generic_?generic_->get():undated_->get();}
+        explicit operator bool() const {return get()!=nullptr;}
+        ReconciliationBackend* operator->() const {return get();}
+        BackendOwner& operator=(std::unique_ptr<ReconciliationBackend>);
+    private:
+        std::unique_ptr<ReconciliationBackend>* generic_=nullptr;
+        std::unique_ptr<UndatedDtl>* undated_=nullptr;
+    };
+    ParameterEstimator(const ValidationReport&,std::map<std::string,std::string>,
+        std::string,bool,bool,SubstitutionParameters&,DtlParameters&,BackendOwner,SearchModel&,bool,bool);
     const ValidationReport& report_;
     std::map<std::string,std::string> mapping_;
     std::string origin_;bool ascertainment_,estimate_eta_,first_=true;
     SubstitutionParameters& substitution_;DtlParameters& rates_;
-    std::unique_ptr<ReconciliationBackend>& dtl_;SearchModel& model_;
+    BackendOwner dtl_;SearchModel& model_;
     std::size_t trials_=0,infeasible_=0,updates_=0,profiles_=0;
     std::size_t backend_builds_=0,backend_reuses_=0;
     std::size_t eta_hint_starts_=0;
-    bool reuse_rate_trials_;
+    bool reuse_rate_trials_,analytic_rates_;
+    std::size_t gradient_trials_=0;
     std::size_t rate_score_hits_=0,rate_backend_hits_=0,rate_evictions_=0,rate_peak_bytes_=0;
     struct RateMemo {double likelihood,correction;bool infeasible;};
     std::map<std::array<std::uint64_t,4>,RateMemo> rate_memo_;

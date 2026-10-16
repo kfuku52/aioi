@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "emitted_records_checked": 16,
+  "schema": "dl_derivation.schema.json",
+  "common_contract_unchanged": true
+}

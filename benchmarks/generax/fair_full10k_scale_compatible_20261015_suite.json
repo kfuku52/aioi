@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "One frozen 1000-species/10000-gene JC100 scaling fixture, seed2026101505. Shared generated balanced initial tree/lengths, complete observation and default initial rates; not NJ or a biological accuracy/generalization claim. All five methods at common60s ceiling; partial/timeout remain explicit; full convergence runs are separate. Lossless ASCII-label unquoting for GeneRax compatibility; preserve the first quoted-input failure panel separately.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/full10k-scale-compatible-20261015-source",
+      "select": "all",
+      "namespace": "scale10k",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 60000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "full10k-scale-compatible-20261015-default-off",
+  "admission": "Exactly the frozen deterministic1000species/10000genes JC100 input, no accuracy-based filtering",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately.",
+  "initial_tree_description": "\u751f\u6210balanced\u521d\u671f\u6728\uff08\u51685\u624b\u6cd5\u5171\u901a\uff09"
+}

@@ -4,6 +4,7 @@
 #include <array>
 
 namespace aioi {
+struct SearchModel;struct SearchOptions;struct SearchResult;
 struct SubstitutionParameters {
     std::vector<double> frequencies{.25,.25,.25,.25};
     std::vector<double> exchangeabilities{1,1,1,1,1,1}; // AC, AG, AT, CG, CT, GT
@@ -42,10 +43,28 @@ public:
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
     double evaluate(const Tree&);
     void set_substitution(Substitution);
+    // Drop numeric caches and the BEAGLE instance while retaining input/model
+    // metadata. A subsequent evaluation recreates its private workspace.
+    void release_workspace() noexcept;
     EdgeLikelihood edge_likelihood(const Tree&,NodeId) const;
+    // Overwrite an owned profile while retaining its vector capacities. The
+    // original returning method still produces an independent snapshot.
+    void prepare_edge_likelihood(const Tree&,NodeId,EdgeLikelihood&) const;
     std::size_t pattern_count() const;
     std::string backend() const;
 private:
+    friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
+    class BranchScope {
+        friend class SequenceLikelihood;
+        explicit BranchScope(SequenceLikelihood& owner,const Tree&);
+        SequenceLikelihood& owner_;
+    public:
+        ~BranchScope();
+        BranchScope(const BranchScope&)=delete;
+        BranchScope& operator=(const BranchScope&)=delete;
+    };
+    BranchScope branch_scope(const Tree& tree) {return BranchScope(*this,tree);}
+    void set_branch_length(Tree&,NodeId,std::optional<double>);
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };

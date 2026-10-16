@@ -27,6 +27,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python -m pip install -r reference/requirements-dev.txt -r reference/requirements-dated-dev.txt
       - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAIOI_ENABLE_REFERENCE_TESTS=ON
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure

@@ -1,0 +1,55 @@
+{
+  "schema": "aioi-history-speed-1",
+  "host": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "machine": "arm64",
+  "started_utc": "2026-10-14T23:42:50.600361+00:00",
+  "binary_sha256": {
+    "before": "2b8bbaea3da55520c7b8d2fbe52c85e3df00333e851f28c88e62ca94e8b6e52f",
+    "after": "b2d710c5ebe85f173ac8fd145491a16624ceb97b106cb9fe3ac0c16ab6c01fb1"
+  },
+  "benchmark_source_sha256": "b51f773d19a39a8a7ede9e7443b859cea746144d1192d890aad8c1c0255fca64",
+  "runner_sha256": "b89f57cf34968da57475dd3123438031045042ceebd164340a8b3c9f96acb1ac",
+  "threads": 1,
+  "sizes": [
+    [
+      8,
+      16
+    ],
+    [
+      32,
+      32
+    ],
+    [
+      50,
+      100
+    ]
+  ],
+  "shapes": [
+    "balanced",
+    "ladder"
+  ],
+  "models": [
+    "DL",
+    "DTL",
+    "DTLX"
+  ],
+  "modes": [
+    "history",
+    "summed"
+  ],
+  "rates": {
+    "D": 0.08,
+    "T": 0.04,
+    "L": 0.15
+  },
+  "eta_DTLX": 0.3,
+  "mapping": "species[(gene_index*7)%species_count]",
+  "detection": ".7+.03*(species_index%8)",
+  "origin": "uniform",
+  "ascertainment": "at-least-one",
+  "repetitions": 5,
+  "warmups_per_process": 1,
+  "order": "serial paired processes; before/after order alternates by case and repetition",
+  "process_timeout_seconds": 60,
+  "limits": "fixed operations exclude process startup and document serialization; peak RSS includes both warmup and serialization; no full inference or worst-case performance claim"
+}

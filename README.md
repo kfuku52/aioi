@@ -3,7 +3,7 @@
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.0-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.1-dev
 provides a **DNA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -119,6 +119,11 @@ Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
 50-species/100-sequence workload and separates sequence/DTL/DTLX timings.
 Optional `--profile-timing JSON_PATH` on `infer`/`evaluate` records all-generation
 process wall times and counters in a separate sidecar; it is disabled by default.
+For future inference runs, `infer --progress-log run.progress.jsonl
+--progress-interval 30` writes flushed periodic JSONL with search stage/round,
+local and cumulative evaluations, incumbent likelihood/gains and process RSS.
+Long evaluations report the age of the last safe numerical snapshot.
+See [progress fields and limits](docs/inference_progress.md).
 Inclusive phase times overlap, while exclusive times partition the measured
 window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretation,
 overhead controls and the separate fixed-work `aioi_timing_benchmark`.

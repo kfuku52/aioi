@@ -453,7 +453,7 @@ def render(cfg, result, session):
     def number(v):
         return '—' if v is None else f'{v:.4f}'
     lines = ['# 5手法の共通比較', '', f"{result['datasets']}入力 / {result['families']}独立family。各入力 {cfg['budget_seconds']:g}秒上限、CPU 1 worker。",
-             '同じ種樹・配列・対応表・NJ初期木、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。',
+             '同じ種樹・配列・対応表・'+cfg.get('initial_tree_description','NJ初期木')+'、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。',
              f"aioiは全尤度計算の上限{cfg['aioi_total_cap']}（探索は29回分を予約）、100 rounds/K24。GeneRaxは固有の停止規則。",
              '共通wall上限での結果比較であり、同じ評価回数・同じ実消費時間の比較ではない。', '',
              'GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度・DTL率のML探索は継続）。aioiの根supportもoff。', '',

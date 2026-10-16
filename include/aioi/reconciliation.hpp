@@ -1,23 +1,49 @@
 #pragma once
 #include "aioi/input.hpp"
+#include "aioi/derivation.hpp"
 #include <cstdint>
+#include <array>
 #include <memory>
 
 namespace aioi {
+class CandidateTreeView;
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
 enum class ReferenceSolve {scalar,batched};
 enum class OptimizedRecipients {legacy,positive_exceptions};
+enum class OptimizedSolve {legacy,tree_elimination};
 struct Inside {
     std::vector<double> values;
     std::vector<unsigned> counts;
     double log_scale = 0;
 };
-struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_iterations=0;double contraction_bound=1;};
+struct LinearSolverStatistics {std::size_t iterative=0,dense=0,triangular=0,max_iterations=0;double contraction_bound=1;std::size_t structured=0;};
 struct ReconciliationCacheStatistics {
     std::size_t subtree_hits=0,raw_join_hits=0,joins=0,clears=0,entries=0,bytes=0;
     std::size_t topology_builds=0,topology_reuses=0,metadata_entries=0;
     std::size_t directional_hits=0,directional_stores=0,directional_evictions=0,directional_peak_bytes=0;
+    std::size_t lru_evictions=0;
+};
+struct RootCacheLimits {
+    std::size_t bytes=128*1024*1024,entries=8192;
+};
+struct InsideCacheLimits {
+    std::size_t bytes=64*1024*1024,entries=4096;
+};
+// An execution budget for optimized inside/raw caches on this thread. Rate
+// generations receive the same limit, but never share cached numeric values.
+// Independent uncached/batched verifiers do not use this storage.
+class InsideCacheBudget {
+public:
+    explicit InsideCacheBudget(InsideCacheLimits) noexcept;
+    ~InsideCacheBudget();
+    InsideCacheBudget(const InsideCacheBudget&)=delete;
+    InsideCacheBudget& operator=(const InsideCacheBudget&)=delete;
+    static InsideCacheLimits current() noexcept;
+private:
+    InsideCacheLimits limits_;
+    InsideCacheBudget* previous_;
+    static thread_local InsideCacheBudget* current_;
 };
 struct ReconciliationScore {
     double log_unconditional = 0;
@@ -25,10 +51,17 @@ struct ReconciliationScore {
     double log_likelihood = 0;
     std::size_t bilinear_operations = 0;
 };
+struct ReconciliationGradient {
+    ReconciliationScore score;
+    // Derivatives in raw duplication/transfer/loss propensity and eta units.
+    std::array<double,4> gradient{};
+};
 class ReconciliationBackend {
 public:
     virtual ~ReconciliationBackend()=default;
     virtual ReconciliationScore evaluate(const Tree&,double eta=0) const=0;
+    virtual ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const;
+    virtual ReconciliationGradient evaluate_gradient(const Tree&,double eta=0,bool differentiate_eta=true) const;
     virtual std::unique_ptr<ReconciliationBackend> clone_parameters(DtlParameters) const=0;
     virtual double ascertainment_probability() const=0;
     virtual double extinction_residual() const {return 0;}
@@ -47,7 +80,10 @@ public:
                bool reuse_inside=true,RecipientAggregation reference_aggregation=RecipientAggregation::explicit_sum,
                ReferenceSolve reference_solve=ReferenceSolve::scalar,
                OptimizedRecipients optimized_recipients=OptimizedRecipients::positive_exceptions,
-               std::vector<double> branch_weights={});
+               OptimizedSolve optimized_solve=OptimizedSolve::tree_elimination,std::vector<double> branch_weights={});
+    // Preserve the existing branch-exposure constructor.
+    UndatedDtl(const Tree&,const QualityResult&,const std::map<std::string,std::string>&,
+        DtlParameters,std::string,bool,bool,bool,RecipientAggregation,ReferenceSolve,OptimizedRecipients,std::vector<double>);
     ~UndatedDtl();
     UndatedDtl(const UndatedDtl&) = delete;
     UndatedDtl& operator=(const UndatedDtl&) = delete;
@@ -55,6 +91,13 @@ public:
     Inside join(const Inside&, const Inside&) const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const override;
+    ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const override;
+    // A1: undated zero-transfer DL only, final fixed state, no effect on summed
+    // inference. The default cell ceiling bounds diagnostic working memory.
+    DlDerivation traceback_dl(const Tree&,std::size_t max_cells=8000000) const;
+    // Forward derivatives of the same summed likelihood, including implicit
+    // extinction/hidden-system derivatives and ascertainment. No finite differences.
+    ReconciliationGradient evaluate_gradient(const Tree&,double eta=0,bool differentiate_eta=true) const override;
     const std::vector<double>& extinction() const;
     const std::vector<double>& biological_extinction() const;
     double ascertainment_probability() const override;
@@ -77,6 +120,7 @@ private:
     void end_root_reuse() const;
     struct Impl;
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
+    ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
@@ -93,5 +137,21 @@ public:
     RootInsideReuse& operator=(const RootInsideReuse&)=delete;
 private:
     const ReconciliationBackend* model_;
+};
+// A thread-local, model-specific search scope. Keep it outside RootInsideReuse
+// so scan destruction releases values before the configured budget ends.
+// It changes cache retention only, and never applies to another rate backend.
+class RootCacheBudget {
+public:
+    RootCacheBudget(const ReconciliationBackend*,RootCacheLimits) noexcept;
+    ~RootCacheBudget();
+    RootCacheBudget(const RootCacheBudget&)=delete;
+    RootCacheBudget& operator=(const RootCacheBudget&)=delete;
+    static RootCacheLimits current_for(const UndatedDtl*) noexcept;
+private:
+    const UndatedDtl* model_;
+    RootCacheLimits limits_;
+    RootCacheBudget* previous_;
+    static thread_local RootCacheBudget* current_;
 };
 }

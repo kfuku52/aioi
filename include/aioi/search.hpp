@@ -1,9 +1,12 @@
 #pragma once
 #include "aioi/likelihood.hpp"
 #include "aioi/reconciliation.hpp"
+#include "aioi/tree_update.hpp"
 #include <functional>
+#include <array>
 #include <set>
-#include <cstdint>
+#include <unordered_map>
+#include <unordered_set>
 
 namespace aioi {
 class LocalMscGuide;
@@ -16,8 +19,9 @@ struct SearchOptions {
     bool optimize_branches=true;
     std::string topology_moves="nni",root_search="fixed";
     std::size_t spr_radius=0,candidate_refinements=8,branch_iterations=30;
-    bool stream_nni=true;
-    bool stream_spr=true;
+    bool stream_nni=true,stream_spr=true;
+    RootCacheLimits root_cache;
+    InsideCacheLimits inside_cache;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
@@ -48,6 +52,9 @@ struct RootEtaProfile {JointScore score;double eta=0;bool complete=true;std::siz
 RootEtaProfile profile_root_eta(const Tree&,const ReconciliationBackend&,const JointScore&,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision=0,double center=0,std::optional<double> hint={});
+RootEtaProfile profile_root_eta(const CandidateTreeView&,const ReconciliationBackend&,const JointScore&,
+    double eta,double penalty,std::size_t& evaluations,std::size_t budget,
+    double precision=0,double center=0,std::optional<double> hint={});
 std::vector<Tree> nni_neighbors(const Tree&);
 std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
 std::vector<Tree> root_candidates(const Tree&);
@@ -62,25 +69,24 @@ public:
     bool next();
     const Tree& tree() const {return candidate_;}
     NniMove move() const {return move_;}
+    CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:
+    detail::CandidateTraversal traversal_;
     Tree candidate_;
     std::vector<NodeId> order_;
     std::set<std::string> keys_;
     std::size_t index_=0;
     unsigned which_=0;
-    bool deduplicate_=false,applied_=false;
+    bool deduplicate_=false,active_=false;
     NniMove move_;
 };
 struct SprMove {NodeId pruned=0,target=0;};
 void apply_spr(Tree&,SprMove);
-// One owned tree and compact moves, in exactly the legacy SPR order. tree() is
-// borrowed after a successful next(), until the following call. No unvisited
-// suffix is generated. fingerprint_mask can force collisions in native tests;
-// exact clade differences resolve every hit, regardless of fingerprint width.
+// One candidate, bounded node rollback, and exact interned canonical topologies.
+// Hash collisions resolve by full integer-key equality, not a fingerprint.
 class SprCandidates {
 public:
-    explicit SprCandidates(const Tree&,std::size_t radius=0,
-        std::uint64_t fingerprint_mask=~std::uint64_t{0});
+    explicit SprCandidates(const Tree&,std::size_t radius=0,std::uint64_t fingerprint_mask=~std::uint64_t{0});
     ~SprCandidates();
     SprCandidates(const SprCandidates&);
     SprCandidates& operator=(const SprCandidates&);
@@ -89,6 +95,7 @@ public:
     bool next();
     const Tree& tree() const;
     SprMove move() const;
+    CandidateTreeView view() const;
 private:
     struct Impl;
     std::unique_ptr<Impl> impl_;
@@ -101,7 +108,9 @@ public:
     explicit RootCandidates(const Tree&);
     bool next();
     const Tree& tree() const {return candidate_;}
+    CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:
+    detail::CandidateTraversal traversal_{true};
     using Edge=std::pair<NodeId,double>;
     Tree candidate_;
     std::vector<std::vector<Edge>> adjacent_;
@@ -110,7 +119,7 @@ private:
     std::set<std::string> keys_;
     NodeId root_=0,a_=0;
     std::size_t edge_=0;
-    bool singleton_=false,deduplicate_=false;
+    bool singleton_=false,deduplicate_=false,initialized_=false;
 };
 SearchResult search_nni(Tree,SequenceLikelihood&,const ReconciliationBackend*,double eta,SearchOptions={});
 SearchResult search_joint(Tree,SearchModel&,SearchOptions={});

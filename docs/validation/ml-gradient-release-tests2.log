@@ -1,0 +1,103 @@
+Internal ctest changing into directory: /opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-ml-gradient
+      Start 31: local_msc_independent_reference
+      Start 32: msc_eta_independent_reference
+      Start 33: coalescent_dense_reference
+      Start 13: tree_transfer_correctness
+      Start 12: recipient_nni_correctness
+      Start 11: directional_root_correctness
+ 1/37 Test #31: local_msc_independent_reference ....***Failed    0.08 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/local_msc_verify.py", line 5, in <module>
+    from scipy.integrate import quad
+ModuleNotFoundError: No module named 'scipy'
+
+      Start 23: model_correctness
+ 2/37 Test #33: coalescent_dense_reference .........***Failed    0.08 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/coalescent_verify.py", line 11, in <module>
+    from scipy.linalg import expm
+ModuleNotFoundError: No module named 'scipy'
+
+      Start 30: x1_exact_reference
+ 3/37 Test #32: msc_eta_independent_reference ......***Failed    0.08 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/msc_eta_verify.py", line 6, in <module>
+    from local_msc_verify import check_regions
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/local_msc_verify.py", line 5, in <module>
+    from scipy.integrate import quad
+ModuleNotFoundError: No module named 'scipy'
+
+      Start  7: positive_recipients_correctness
+ 4/37 Test #30: x1_exact_reference .................   Passed    2.14 sec
+      Start 16: rate_reuse_correctness
+ 5/37 Test  #7: positive_recipients_correctness ....   Passed    2.17 sec
+      Start 10: inside_reuse_correctness
+ 6/37 Test #23: model_correctness ..................   Passed    2.41 sec
+      Start 19: reconciliation_reuse_correctness
+ 7/37 Test #10: inside_reuse_correctness ...........   Passed    0.82 sec
+      Start  4: locus_msc_contract
+ 8/37 Test #16: rate_reuse_correctness .............   Passed    0.91 sec
+      Start 15: reconciliation_gradient
+ 9/37 Test  #4: locus_msc_contract .................   Passed    0.28 sec
+      Start  3: msc_search_contract
+10/37 Test #19: reconciliation_reuse_correctness ...   Passed    0.95 sec
+      Start  5: msc_unknown_contract
+11/37 Test  #3: msc_search_contract ................   Passed    0.23 sec
+      Start  6: lu_batch_correctness
+12/37 Test  #5: msc_unknown_contract ...............   Passed    0.23 sec
+      Start 14: spr_stream_correctness
+13/37 Test #15: reconciliation_gradient ............   Passed    0.84 sec
+      Start  1: coalescent_correctness
+14/37 Test  #6: lu_batch_correctness ...............   Passed    0.40 sec
+      Start  2: locus_coalescent_correctness
+15/37 Test #14: spr_stream_correctness .............   Passed    0.33 sec
+      Start  9: root_stream_correctness
+16/37 Test  #1: coalescent_correctness .............   Passed    0.03 sec
+      Start 21: local_msc_correctness
+17/37 Test  #2: locus_coalescent_correctness .......   Passed    0.03 sec
+      Start 18: timing_contract
+18/37 Test #21: local_msc_correctness ..............   Passed    0.03 sec
+      Start 17: timing_correctness
+19/37 Test #17: timing_correctness .................   Passed    0.20 sec
+      Start  8: solver_layout_correctness
+20/37 Test #18: timing_contract ....................   Passed    0.25 sec
+      Start 24: input_contract
+21/37 Test  #9: root_stream_correctness ............   Passed    0.28 sec
+      Start 29: analysis_contract
+22/37 Test #24: input_contract .....................   Passed    0.04 sec
+      Start 36: DTLMSC_lattice_reference
+23/37 Test #29: analysis_contract ..................   Passed    0.16 sec
+      Start 37: DTLMSC_continuous_reference
+24/37 Test  #8: solver_layout_correctness ..........   Passed    0.21 sec
+      Start 35: DLMSC_continuous_reference
+25/37 Test #36: DTLMSC_lattice_reference ...........   Passed    0.15 sec
+      Start 34: DLMSC_lattice_reference
+26/37 Test #11: directional_root_correctness .......   Passed    4.48 sec
+      Start 22: local_msc_contract
+27/37 Test #22: local_msc_contract .................   Passed    0.06 sec
+      Start 28: cli_contract
+28/37 Test #35: DLMSC_continuous_reference .........   Passed    0.12 sec
+      Start 20: msc_eta_contract
+29/37 Test #34: DLMSC_lattice_reference ............   Passed    0.11 sec
+      Start 25: validate_dna
+30/37 Test #25: validate_dna .......................   Passed    0.00 sec
+      Start 27: validate_codon
+31/37 Test #27: validate_codon .....................   Passed    0.00 sec
+      Start 26: validate_aa
+32/37 Test #26: validate_aa ........................   Passed    0.00 sec
+33/37 Test #37: DTLMSC_continuous_reference ........   Passed    0.14 sec
+34/37 Test #28: cli_contract .......................   Passed    0.04 sec
+35/37 Test #20: msc_eta_contract ...................   Passed    0.04 sec
+36/37 Test #12: recipient_nni_correctness ..........   Passed    6.59 sec
+37/37 Test #13: tree_transfer_correctness ..........   Passed   10.59 sec
+
+92% tests passed, 3 tests failed out of 37
+
+Total Test time (real) =  10.59 sec
+
+The following tests FAILED:
+	 31 - local_msc_independent_reference (Failed)
+	 32 - msc_eta_independent_reference (Failed)
+	 33 - coalescent_dense_reference (Failed)
+Errors while running CTest

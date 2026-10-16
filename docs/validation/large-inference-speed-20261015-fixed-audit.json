@@ -1,0 +1,11 @@
+{
+  "status": "verified",
+  "checks": {
+    "returned_schema_score_budget_hash": 144,
+    "command_input_inventory_rss_status": 144
+  },
+  "exact_measured_pairs": 54,
+  "processes": 144,
+  "conditions": 18,
+  "limits": "fixed-work prefixes; all status/denominators retained; no inference convergence or biological accuracy claim"
+}

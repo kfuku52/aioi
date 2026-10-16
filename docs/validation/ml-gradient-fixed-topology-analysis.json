@@ -1,0 +1,290 @@
+[
+  {
+    "dataset": "pure-00-eta0-n100",
+    "family": "pure-00",
+    "suite": "pure-X1",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.1732822713383939e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "pure-00-eta0-n500",
+    "family": "pure-00",
+    "suite": "pure-X1",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.7506863514427096e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "pure-00-eta0.3-n100",
+    "family": "pure-00",
+    "suite": "pure-X1",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.35042341753433e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "pure-00-eta0.3-n500",
+    "family": "pure-00",
+    "suite": "pure-X1",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.9087565306108445e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "dtlx-00-eta0-n100",
+    "family": "dtlx-00",
+    "suite": "DTLX",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 3.3395849641237874e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "dtlx-00-eta0-n500",
+    "family": "dtlx-00",
+    "suite": "DTLX",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 2.6302132027922198e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "dtlx-00-eta0.3-n100",
+    "family": "dtlx-00",
+    "suite": "DTLX",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 3.390232450328767e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "dtlx-00-eta0.3-n500",
+    "family": "dtlx-00",
+    "suite": "DTLX",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.463195076212287e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-00-etaNone-n100",
+    "family": "msc-00",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -1.4594547792512458e-10,
+      "sequence": -1.4591705621569417e-10,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 8.795410622042255e-09,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-00-etaNone-n500",
+    "family": "msc-00",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 2.1145751816220582e-10,
+      "sequence": 2.1145751816220582e-10,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 2.616161509649828e-09,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-01-etaNone-n100",
+    "family": "msc-01",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -12.679220290488956,
+      "sequence": 6.560540474607819,
+      "reconciliation": -19.239760765096733
+    },
+    "estimate_refit_gain": 1.847308794822311e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-01-etaNone-n500",
+    "family": "msc-01",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -4.026338822193338,
+      "sequence": -3.3706006254724343,
+      "reconciliation": -0.6557381967193692
+    },
+    "estimate_refit_gain": 2.614478944451548e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-02-etaNone-n100",
+    "family": "msc-02",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -0.3590601272485401,
+      "sequence": -0.24476416078107377,
+      "reconciliation": -0.11429596646739526
+    },
+    "estimate_refit_gain": 4.855678525927942e-09,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-02-etaNone-n500",
+    "family": "msc-02",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -2.6556335171956107,
+      "sequence": -2.6454755694906,
+      "reconciliation": -0.010157947704731995
+    },
+    "estimate_refit_gain": 3.061404640902765e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-03-etaNone-n100",
+    "family": "msc-03",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -26.15403413103536,
+      "sequence": 11.501128632878022,
+      "reconciliation": -37.65516276391335
+    },
+    "estimate_refit_gain": 2.921888153650798e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "msc-03-etaNone-n500",
+    "family": "msc-03",
+    "suite": "MSC",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": -9.283730641407601,
+      "sequence": 11.79337320697232,
+      "reconciliation": -21.077103848379046
+    },
+    "estimate_refit_gain": 2.7302121452521533e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "dl-00-n100",
+    "family": "dl-00",
+    "suite": "DL",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.2645841707126237e-08,
+    "both_stationary": true
+  },
+  {
+    "dataset": "dl-00-n500",
+    "family": "dl-00",
+    "suite": "DL",
+    "statuses": {
+      "truth": "success",
+      "estimate": "success"
+    },
+    "truth_minus_estimate": {
+      "objective": 0.0,
+      "sequence": 0.0,
+      "reconciliation": 0.0
+    },
+    "estimate_refit_gain": 1.0044004739029333e-08,
+    "both_stationary": true
+  }
+]

@@ -13,7 +13,15 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
         std::size_t pivot=k;for(std::size_t i=k+1;i<n_;++i) if(std::abs(a_[i*n_+k])>std::abs(a_[pivot*n_+k])) pivot=i;
         if(std::abs(a_[pivot*n_+k])<1e-14) throw Error(ExitCode::numerical,"Singular branching-process linear system");
         pivots_[k]=pivot;if(pivot!=k) for(std::size_t j=0;j<n_;++j) std::swap(a_[k*n_+j],a_[pivot*n_+j]);
-        for(std::size_t i=k+1;i<n_;++i) {a_[i*n_+k]/=a_[k*n_+k];for(std::size_t j=k+1;j<n_;++j) a_[i*n_+j]-=a_[i*n_+k]*a_[k*n_+j];}
+        // Each trailing element keeps its original k order. Explicitly keep
+        // the fixed multiplier outside the contiguous update to avoid alias
+        // reloads without changing pivot selection or floating-point rules.
+        const auto* pivot_row=a_.data()+k*n_;
+        for(std::size_t i=k+1;i<n_;++i) {
+            auto* row=a_.data()+i*n_;
+            const double multiplier=row[k]/=pivot_row[k];
+            for(std::size_t j=k+1;j<n_;++j) row[j]-=multiplier*pivot_row[j];
+        }
     }
 }
 std::vector<double> DenseLu::solve(std::vector<double> b) const {
@@ -51,26 +59,53 @@ std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vect
         {TimingScope phase(TimingPhase::reference_lu_pivots);
         for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile_[k*tile_width+r],tile_[pivots_[k]*tile_width+r]);}
         {TimingScope phase(TimingPhase::reference_lu_forward);
-        for(std::size_t i=0;i<n_;++i) for(std::size_t j=0;j<i;++j) {
-            const auto coefficient=a_[i*n_+j];
-            for(std::size_t r=0;r<tile_width;++r) tile_[i*tile_width+r]-=coefficient*tile_[j*tile_width+r];
+        // Independent rows share completed RHS loads over their common prefix.
+        // Within each row j still increases exactly as in scalar substitution.
+        // Finish the intra-block dependencies before publishing each row.
+        constexpr std::size_t forward_rows=4;
+        for(std::size_t begin=0;begin<n_;begin+=forward_rows) {
+            const auto count=std::min(forward_rows,n_-begin);
+            std::array<std::array<double,tile_width>,forward_rows> rows;
+            for(std::size_t row=0;row<count;++row) std::copy_n(tile_.data()+(begin+row)*tile_width,tile_width,rows[row].begin());
+            for(std::size_t j=0;j<begin;++j) for(std::size_t row=0;row<count;++row) {
+                const auto coefficient=a_[(begin+row)*n_+j];
+                for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
+            }
+            for(std::size_t row=0;row<count;++row) {
+                const auto i=begin+row;
+                for(std::size_t j=begin;j<i;++j) {
+                    const auto coefficient=a_[i*n_+j];
+                    for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
+                }
+                std::copy(rows[row].begin(),rows[row].end(),tile_.data()+i*tile_width);
+            }
         }}
         {TimingScope phase(TimingPhase::reference_lu_backward);
         for(std::size_t i=n_;i-->0;) {
+            std::array<double,tile_width> row;
+            std::copy_n(tile_.data()+i*tile_width,tile_width,row.begin());
             for(std::size_t j=i+1;j<n_;++j) {
                 const auto coefficient=a_[i*n_+j];
-                for(std::size_t r=0;r<tile_width;++r) tile_[i*tile_width+r]-=coefficient*tile_[j*tile_width+r];
+                for(std::size_t r=0;r<tile_width;++r) row[r]-=coefficient*tile_[j*tile_width+r];
             }
-            for(std::size_t r=0;r<tile_width;++r) tile_[i*tile_width+r]/=a_[i*n_+i];
+            for(std::size_t r=0;r<tile_width;++r) row[r]/=a_[i*n_+i];
+            std::copy(row.begin(),row.end(),tile_.data()+i*tile_width);
         }}
         {TimingScope phase(TimingPhase::reference_lu_residual);
-        for(std::size_t i=0;i<n_;++i) {
-            std::array<double,tile_width> value{};
+        // Retain the j order of each dot product; adjacent rows share RHS
+        // loads, while their independent accumulators remain in local storage.
+        constexpr std::size_t residual_rows=4;
+        for(std::size_t begin=0;begin<n_;begin+=residual_rows) {
+            const auto count=std::min(residual_rows,n_-begin);
+            std::array<std::array<double,tile_width>,residual_rows> value{};
             for(std::size_t j=0;j<n_;++j) {
-                const auto coefficient=original_[i*n_+j];
-                for(std::size_t r=0;r<tile_width;++r) value[r]+=coefficient*tile_[j*tile_width+r];
+                for(std::size_t row=0;row<count;++row) {
+                    const auto coefficient=original_[(begin+row)*n_+j];
+                    for(std::size_t r=0;r<tile_width;++r) value[row][r]+=coefficient*tile_[j*tile_width+r];
+                }
             }
-            for(std::size_t r=0;r<width;++r) residual[r]=std::max(residual[r],std::abs(value[r]-source_[i*tile_width+r]));
+            for(std::size_t row=0;row<count;++row) for(std::size_t r=0;r<width;++r)
+                residual[r]=std::max(residual[r],std::abs(value[row][r]-source_[(begin+row)*tile_width+r]));
         }
         // Never replace per-column relative residuals with a pooled/global norm.
         for(std::size_t r=0;r<width;++r) if(residual[r]>1e-10*std::max(norm[r],1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}

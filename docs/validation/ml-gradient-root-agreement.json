@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "large-0",
+    "both_returned": true,
+    "score_difference": 0
+  },
+  {
+    "dataset": "large-1",
+    "both_returned": true,
+    "score_difference": 0
+  },
+  {
+    "dataset": "large-2",
+    "both_returned": true,
+    "score_difference": 0
+  }
+]

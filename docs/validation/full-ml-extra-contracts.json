@@ -1,0 +1,44 @@
+[
+  {
+    "model": "JC",
+    "reconciliation": "DL",
+    "maximum_score_difference": 0,
+    "actual_evaluations": 2397,
+    "stop_reason": "no-improving-tested-move"
+  },
+  {
+    "model": "JC",
+    "reconciliation": "DTL",
+    "maximum_score_difference": 0,
+    "actual_evaluations": 2612,
+    "stop_reason": "no-improving-tested-move"
+  },
+  {
+    "model": "JC",
+    "reconciliation": "DTLX",
+    "maximum_score_difference": 0,
+    "actual_evaluations": 8246,
+    "stop_reason": "no-improving-tested-move"
+  },
+  {
+    "model": "GTR+G4",
+    "reconciliation": "DL",
+    "maximum_score_difference": 0,
+    "actual_evaluations": 19740,
+    "stop_reason": "no-improving-tested-move"
+  },
+  {
+    "model": "GTR+G4",
+    "reconciliation": "DTL",
+    "maximum_score_difference": 0,
+    "actual_evaluations": 20371,
+    "stop_reason": "no-improving-tested-move"
+  },
+  {
+    "model": "GTR+G4",
+    "reconciliation": "DTLX",
+    "maximum_score_difference": 0,
+    "actual_evaluations": 31248,
+    "stop_reason": "no-improving-tested-move"
+  }
+]
