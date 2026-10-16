@@ -1,0 +1,103 @@
+{
+  "status": "verified_sampled_phase_transition",
+  "role": "old100million_reference_only",
+  "binary_sha256": "f4a1dc806336847bf2250df20ed49b482cbfb3249b217b394a39601e1c821aee",
+  "symbolization_object_sha256": "11ce40e10f9e11ace4592b25f97ef1c38faa060f4601cef6a5534afb44578ae0",
+  "prior_text_identity": [
+    {
+      "binary": "postorder",
+      "archive_sha256": "0f25473dd172ffa07c51ca3941c4798f81ff8943570dc7a43f7d745a14092ace",
+      "text_sha256": "fe18a7f3807cee816c0fbe4a07d6afcbb3f588ce8d51013d0b76e0712031c263",
+      "text_bytes": 127848,
+      "same_as_debug_object": true
+    },
+    {
+      "binary": "cherry",
+      "archive_sha256": "278b7958fff9f528dca7a2a2683a7b2ff9b9ca2cb7ede53980e1a1a529cbe94e",
+      "text_sha256": "fe18a7f3807cee816c0fbe4a07d6afcbb3f588ce8d51013d0b76e0712031c263",
+      "text_bytes": 127848,
+      "same_as_debug_object": true
+    },
+    {
+      "binary": "plan",
+      "archive_sha256": "52f47f0824e54f4ca40971ee9f73864127d1fdfa33afd337bb2be87f6a08ad44",
+      "text_sha256": "fe18a7f3807cee816c0fbe4a07d6afcbb3f588ce8d51013d0b76e0712031c263",
+      "text_bytes": 127848,
+      "same_as_debug_object": true
+    }
+  ],
+  "symbolized": "aioi::run_analysis(aioi::AnalysisOptions const&, bool) (in analysis.debug.o) (analysis.cpp:245)\naioi::run_analysis(aioi::AnalysisOptions const&, bool) (in analysis.debug.o) (analysis.cpp:252)\n",
+  "source_commit": "b14136f",
+  "last_previous_and_first_new_and_latest": [
+    {
+      "sample": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-postorder-8g-diagnostic-samples/01273.txt",
+      "sha256": "c8c718880e370a66db8891dffb912ca96144f1b21c8fe2f2f4c9059807957769",
+      "caller_offset": 57380,
+      "time_utc": "2026-10-16T01:30:23.349166+00:00",
+      "before": {
+        "pid": 46875,
+        "parent": 46874,
+        "state": "R",
+        "cpu_time": "1164:07.66",
+        "rss_kib": 1489424
+      },
+      "after": {
+        "pid": 46875,
+        "parent": 46874,
+        "state": "R",
+        "cpu_time": "1164:08.71",
+        "rss_kib": 1489424
+      }
+    },
+    {
+      "sample": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-postorder-8g-diagnostic-samples/01274.txt",
+      "sha256": "4e84e4727419a70e9418cb7bc66cc3d4968234d691519ccf839fb1806958acba",
+      "caller_offset": 58360,
+      "time_utc": "2026-10-16T01:31:19.589233+00:00",
+      "before": {
+        "pid": 46875,
+        "parent": 46874,
+        "state": "R",
+        "cpu_time": "1165:02.88",
+        "rss_kib": 1414416
+      },
+      "after": {
+        "pid": 46875,
+        "parent": 46874,
+        "state": "R",
+        "cpu_time": "1165:03.86",
+        "rss_kib": 1414416
+      }
+    },
+    {
+      "sample": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/full-postorder-8g-diagnostic-samples/01332.txt",
+      "sha256": "0fb52729272d404a0e11b61fc5d07c6361632217e0b8d7f9effd1241e2c7a3b5",
+      "caller_offset": 58360,
+      "time_utc": "2026-10-16T02:25:42.519086+00:00",
+      "before": {
+        "pid": 46875,
+        "parent": 46874,
+        "state": "R",
+        "cpu_time": "1218:32.42",
+        "rss_kib": 1607328
+      },
+      "after": {
+        "pid": 46875,
+        "parent": 46874,
+        "state": "R",
+        "cpu_time": "1218:33.51",
+        "rss_kib": 1607424
+      }
+    }
+  ],
+  "observed_offset_counts": {
+    "58360": 59,
+    "57380": 12
+  },
+  "interpretation": "57380 -> analysis.cpp:245 eta0 boundary; 58360 -> analysis.cpp:252 main DTLX. Sampled caller evidence only. Boundary stop reason/evaluation count/objective still unavailable; transition does not prove boundary convergence. Main1trillion run remains at57380. No signals, attach, changes to running executables or input, or restart.",
+  "reverified_text_identity": {
+    "bytes": 127848,
+    "sha256": "fe18a7f3807cee816c0fbe4a07d6afcbb3f588ce8d51013d0b76e0712031c263",
+    "exact": true
+  }
+}

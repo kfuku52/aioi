@@ -57,6 +57,17 @@ it cannot retrofit exact scores/counters into those existing processes.
 
 ## 1000-species/10000-gene full ML investigation (in progress, 2026-10-15)
 
+2026-10-16 11:25 JST: old100million-cap f4 reference moved from eta0 boundary
+to main DTLX between10:30:23 and10:31:19 sampled timestamps. Caller+58360 maps
+to analysis.cpp:252 using an independently rechecked exact127848-byte code
+section. Boundary/current sample hashes match the event inventory. A stage
+transition does not prove boundary convergence: its75000000-trial allocation
+can stop at the cap. Actual counters/reason/objective await output. The target
+b7871e12 run still samples eta0-boundary caller+57380 (CPU1093:54.19,
+RSS1721974784 bytes). Both remain active without stop/restart. Evidence:
+[reference phase transition](validation/full10k-reference-phase-transition-20261016.json).
+No product change; prior tests/five-method audits remain applicable.
+
 Frozen b787699c is running the immutable1000-species/10000-gene JC100 input
 with DTLX ML/all roots/SPR5/K24/threads1,7168MiB root+1024MiB inside, explicit
 1e12 evaluation cap/100000 rounds, no external deadline. **Full convergence is
