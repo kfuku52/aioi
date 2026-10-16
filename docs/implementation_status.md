@@ -1,5 +1,45 @@
 # Implementation status
 
+## Full ML recovery after host reboot (2026-10-16 16:31 JST)
+
+The host rebooted at07:31:35 UTC, after the last complete native samples at
+07:29:23/07:29:36 UTC. Both old b787 target and f4 reference, their time wrappers,
+controllers and finite sample monitors disappeared. No result.json/run JSON,
+final tree/trace/timing or wait4 resources were left. They are **interrupted,
+not converged**; exit codes/final scores/process peak RSS are unknown. Last
+sample CPU/RSS are retained as observations, not final resources. The local
+ResetCounter report contains `btn_rst,finger_reset force_off`; this records a
+reset fault, not an established software/RSS cause. Original run bytes and
+binary/core/libraries are preserved and reverified.
+
+The current target is resolved from evidence-root/current-target.json:
+`full-convergence-progress-20261016/`, started16:37:23 JST, using frozen c824
+SHA-256 `c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a`.
+This is a fresh run from the same6 frozen inputs, with exactly the same science
+arguments as b787:JC100/DTLX ML/eta auto/all roots/SPR5/K24/threads1/seed0,
+root7168MiB/inside1024MiB,1e12 trials/100000 rounds, no external deadline.
+Only the executable, output locations and30s progress JSONL differ. No old
+counters/parameters/work are carried over; checkpoint/resume remains unimplemented.
+The old reference is preserved without launching another duplicate.
+
+At16:39:54 JST, new progress reports round1/evaluations580079, eta0-boundary
+SPR scan, incumbent log likelihood-517393.99420463026; current RSS1138196480,
+peak so far1187905536 bytes, snapshot age0.100s. This is current progress,
+not convergence. Native7913 has wrapper7912/runner7908; identity checks also
+validate binary hash/prefix/boot, not PID alone. A finite monitor is active.
+live_status.py now distinguishes reboot interruption from finishing, reads
+current-target.json and tails only complete progress records. Its prior source
+is preserved. The hourly heartbeat was updated to this target and kept ACTIVE.
+
+Original21-file bundle, all6 inputs, old inventories and binary/core/libraries,
+new binary/core/libraries and unchanged science arguments are reverified.
+No product change or rebuild: existing c82432/32 native,7/7 ASan/UBSan,
+48+24 CLI,48 Decimal80/restoration and audited560success/scale2timeout3partial
+evidence remains applicable; tests/five methods were not rerun for this recovery.
+[Recovery evidence](validation/full10k-reboot-recovery-20261016.json), raw
+`reboot-interruption-20261016/` and `full-convergence-recovery-design-20261016.json`.
+Independent final rescoring and full convergence remain pending.
+
 ## Optional live inference progress (2026-10-16)
 
 `infer --progress-log PATH --progress-interval 30` adds flushed JSONL with
@@ -51,9 +91,9 @@ are1743585280 bytes (old) and1910718464 (logged); this single shared-host pair
 does not establish logger memory overhead or a performance/RSS improvement.
 Summary evidence: [progress-logging-20261016.json](validation/progress-logging-20261016.json).
 
-The existing b787 full ML and f4 reference continue with the same native
-processes and frozen libraries. New progress logging applies to future runs;
-it cannot retrofit exact scores/counters into those existing processes.
+During logging validation the b787 full ML and f4 reference continued with the
+same processes and frozen libraries. They were later interrupted by the host
+reboot above. New progress logging cannot retrofit their old scores/counters.
 
 ## 1000-species/10000-gene full ML investigation (in progress, 2026-10-15)
 
@@ -78,7 +118,7 @@ the existing cache settings and both active runs without stop/restart.
 Evidence: [reference root-eta RSS](validation/full10k-reference-root-eta-rss-20261016.json).
 This is an observation update only; no repeated test or benchmark runs.
 
-Frozen b787699c is running the immutable1000-species/10000-gene JC100 input
+The pre-reboot frozen b787699c run used the immutable1000-species/10000-gene JC100 input
 with DTLX ML/all roots/SPR5/K24/threads1,7168MiB root+1024MiB inside, explicit
 1e12 evaluation cap/100000 rounds, no external deadline. **Full convergence is
 still unverified.** The advanced f4 reference retains its old100million cap;

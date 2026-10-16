@@ -56,4 +56,6 @@ peakはgetrusageをbytesへ正規化する。cacheのaccounting上限やシス�
 以後のログを無効にして推定を続ける。途中で途切れたログを正常終了とは扱わない。
 
 この機能は新binaryで開始した推定に適用する。実行中の旧binaryへの追加はできない。
-1000種・10000配列の既存full MLと参考runは旧binaryのまま継続し、停止も再起動もしていない。
+本機能の検証中は1000種・10000配列の既存full MLと参考runを停止・再起動せず維持した。
+その後2026-10-16 16:31 JSTのhost rebootで両runが中断したため、同じ科学条件の新規run
+`full-convergence-progress-20261016/`を本機能付きで開始した。旧runからのcheckpoint再開ではない。

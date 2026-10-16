@@ -10,7 +10,9 @@
 既存full ML2本と有限sample monitorを止めずに測定した。新nativeと旧GeneRaxの測定日・負荷は異なる。
 以下のwall/RSSはその条件の実測値であり、今回の時間差を因果的速度比へ流用しない。
 通常inside64MiB/root128MiB、500000/60000評価の別panel条件を維持した。
-完全MLの実行中binaryは引き続きb787で、検出確率入力・root7168MiB/inside1024MiB・1兆回上限。
+完全MLの旧b787 runは2026-10-16 16:31 JSTのhost rebootで結果なく中断した。
+現対象は同じ検出確率入力・root7168MiB/inside1024MiB・1兆回上限のc824新規run（native進捗付き）。
+既検証の同binaryを使い、入力・科学条件を変更していないため本比較を再実行していない。
 完全収束は未確認。旧readoutを`validation/full10k-ml-convergence-five-method-comparison.md`へ保全した。
 ログ有効時の不変性は別の24 CLI推定と5 integration条件、1万配列の20000評価診断で確認した。
 
