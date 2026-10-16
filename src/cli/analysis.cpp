@@ -6,6 +6,7 @@
 #include "aioi/error.hpp"
 #include "aioi/sha256.hpp"
 #include "aioi/parameters.hpp"
+#include "aioi/progress.hpp"
 #include <chrono>
 #include <algorithm>
 #include <cctype>
@@ -77,6 +78,26 @@ void atomic_write(const std::filesystem::path& path,const std::string& content) 
 }
 }
 int run_analysis(const AnalysisOptions& options,bool infer) {
+    const bool interval_supplied=std::find(options.arguments.begin(),options.arguments.end(),"--progress-interval")!=options.arguments.end();
+    if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
+    if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
+    if(options.progress_log) {
+        if(options.progress_log->empty()) invalid("progress-log requires a nonempty path");
+        if(!std::isfinite(options.progress_interval)||options.progress_interval<.001||options.progress_interval>86400) invalid("progress-interval must be in [0.001,86400] seconds");
+        std::vector<std::filesystem::path> protected_paths{options.input.species_tree,options.input.gene_tree,options.input.alignment,options.input.mapping};
+        for(const auto& p:{options.input.species_quality,options.input.species_metadata,options.dtl_parameters}) if(p) protected_paths.push_back(*p);
+        if(options.prefix) for(const std::string suffix:{".gene_tree.nwk",".run.json",".diagnostics.json",".species_quality.used.tsv",".search.jsonl",".completed.json",".latent_tree.nwk",".reconciliation.json",".events.tsv"}) {
+            protected_paths.emplace_back(options.prefix->string()+suffix);protected_paths.emplace_back(options.prefix->string()+suffix+".tmp");
+        }
+        if(options.profile_timing) {protected_paths.push_back(*options.profile_timing);protected_paths.emplace_back(options.profile_timing->string()+".tmp");}
+        const auto target=std::filesystem::weakly_canonical(*options.progress_log);
+        for(const auto& p:protected_paths) if(target==std::filesystem::weakly_canonical(p)||(std::filesystem::exists(*options.progress_log)&&std::filesystem::exists(p)&&std::filesystem::equivalent(*options.progress_log,p))) invalid("Progress log cannot overwrite an input, normal output or timing sidecar");
+        if(std::filesystem::is_symlink(std::filesystem::symlink_status(*options.progress_log))) invalid("Progress log cannot be a symlink");
+        if(std::filesystem::exists(*options.progress_log)) {
+            if(!std::filesystem::is_regular_file(*options.progress_log)) invalid("Progress log must be a regular file");
+            if(!options.force) invalid("Progress output exists (use --force): "+options.progress_log->string());
+        }
+    }
     TimingSession timing_session(options.profile_timing.has_value());
     TimingScope run_timing(TimingPhase::run);
     if(options.profile_timing) {
@@ -156,6 +177,11 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     }
     if(supplied("--sequence-seed")&&!ml) unsupported("sequence-seed applies to ML inference only");
     const Tree initial_tree=tree;const auto initial_rates=parameters;const double initial_eta=eta;
+    std::unique_ptr<ProgressSession> progress;
+    if(options.progress_log) {
+        if(!options.progress_log->parent_path().empty()) std::filesystem::create_directories(options.progress_log->parent_path());
+        progress=std::make_unique<ProgressSession>(*options.progress_log,options.progress_interval,options.search.max_evaluations,options.force);
+    }
     SequenceLikelihood sequence(report.alignment,substitution);SearchResult result;std::string seed_diagnostics="null",dtlx_initialization="null";
     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
     search_model.eta_penalty=options.x_penalty;
@@ -178,6 +204,10 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     LocalMscEtaHint eta_hint;
     if(eta_guided) {prepare_guide();eta_hint=local_guide->eta_hint();search_model.eta_hint=eta_hint.anchor;search_model.eta_center=eta_hint.anchor;if(eta_regularized) search_model.eta_precision=options.msc_eta_strength*eta_hint.precision_factor();}
     const auto guide_evaluations=options.local_msc=="select"||eta_guided?local_guide->evaluations():0;
+    if(progress) progress->auxiliary_evaluations(guide_evaluations);
+    auto tracked_search=[](Tree candidate,SearchModel& model,SearchOptions controls,std::string_view stage) {
+        ProgressStage scope(stage);return search_joint(std::move(candidate),model,std::move(controls));
+    };
     const auto search_cap=options.search.max_evaluations-guide_evaluations;
     auto effective_search=options.search;effective_search.max_evaluations=search_cap;
     auto run_sequence_seed=[&](SearchResult& result,const SearchOptions& stage_search,double seed_initial_eta,bool fit_eta) {
@@ -198,7 +228,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
             seed_options.candidate_refinements=4;seed_options.max_evaluations=std::min<std::size_t>(10000,remaining/3);
             auto rooted_initial=initial_tree;
             if(initial_tree.unrooted) {RootCandidates roots(initial_tree);if(!roots.next()) invalid("No root candidates");rooted_initial=roots.tree();}
-            const auto seed=search_nni(rooted_initial,sequence,nullptr,0,seed_options);seed_evaluations=seed.evaluations;
+            const auto seed=[&] {ProgressStage stage("sequence_seed");return search_nni(rooted_initial,sequence,nullptr,0,seed_options);}();seed_evaluations=seed.evaluations;
             auto key=[](const Tree& t) {std::string best;RootCandidates roots(t);while(roots.next()) {auto s=canonical_newick(roots.tree(),false);if(best.empty()||s<best) best=std::move(s);}return best;};
             distinct=key(seed.tree)!=key(result.tree);
             if(distinct&&remaining>seed_evaluations+100) {
@@ -208,7 +238,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                 probe_options.max_evaluations=std::min<std::size_t>(10000,(remaining-seed_evaluations)/3);
                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
                 probe_model.eta_hint=search_model.eta_hint;probe_model.eta_precision=search_model.eta_precision;probe_model.eta_center=search_model.eta_center;
-                const auto probe=search_joint(seed.tree,probe_model,probe_options);probe_evaluations=probe.evaluations;
+                const auto probe=tracked_search(seed.tree,probe_model,probe_options,"sequence_seed_probe");probe_evaluations=probe.evaluations;
                 result.accepted_moves+=probe.accepted_moves;result.branch_updates+=probe.branch_updates;result.rounds+=probe.rounds;result.root_moves+=probe.root_moves;result.spr_moves+=probe.spr_moves;result.root_candidates+=probe.root_candidates;result.topology_candidates+=probe.topology_candidates;result.rescue_candidates+=probe.rescue_candidates;result.root_eta_evaluations+=probe.root_eta_evaluations;result.local_msc_selected+=probe.local_msc_selected;result.local_msc_selection_rounds+=probe.local_msc_selection_rounds;
                 probe_returns_primary=key(probe.tree)==key(result.tree);
                 if(probe.score.objective>result.score.objective+1e-8) {result.tree=probe.tree;result.score=probe.score;probe_improved=true;}
@@ -222,7 +252,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                 restore(first_substitution,initial_rates,seed_initial_eta);
                 estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",fit_eta,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
                 auto alternate_options=stage_search;alternate_options.root_search=options.root_search;alternate_options.max_evaluations=remaining-seed_evaluations-probe_evaluations;
-                const auto alternate=search_joint(seed.tree,search_model,alternate_options);alternate_evaluations=alternate.evaluations;
+                const auto alternate=tracked_search(seed.tree,search_model,alternate_options,"alternate_seed");alternate_evaluations=alternate.evaluations;
                 result.evaluations+=seed_evaluations+probe_evaluations+alternate_evaluations;result.accepted_moves+=alternate.accepted_moves;result.branch_updates+=alternate.branch_updates;
                 result.rounds+=alternate.rounds;result.rescue_candidates+=alternate.rescue_candidates;result.root_moves+=alternate.root_moves;result.spr_moves+=alternate.spr_moves;result.root_candidates+=alternate.root_candidates;result.topology_candidates+=alternate.topology_candidates;result.root_eta_evaluations+=alternate.root_eta_evaluations;result.local_msc_selected+=alternate.local_msc_selected;result.local_msc_selection_rounds+=alternate.local_msc_selection_rounds;
                 if(alternate.score.objective>result.score.objective+1e-8) {result.tree=alternate.tree;result.score=alternate.score;improved=true;}
@@ -242,14 +272,14 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
             search_model.eta=0;search_model.profile_root_eta=false;
             estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",false,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
             auto boundary_options=search;boundary_options.max_evaluations=search.max_evaluations*3/4;
-            auto incumbent=search_joint(std::move(tree),search_model,boundary_options);
+            auto incumbent=tracked_search(std::move(tree),search_model,boundary_options,"dtlx_eta0_boundary");
             run_sequence_seed(incumbent,boundary_options,0,false);
             const auto boundary_seed_diagnostics=seed_diagnostics;seed_diagnostics="null";
             search_model.profile_root_eta=options.root_eta_profile;
             const double incumbent_objective=incumbent.score.objective;
             search.max_evaluations-=incumbent.evaluations;
             estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
-            result=search_joint(incumbent.tree,search_model,search);
+            result=tracked_search(incumbent.tree,search_model,search,"dtlx_main");
             if(result.score.objective<incumbent_objective-1e-8) throw Error(ExitCode::numerical,"DTLX search lost its eta=0 incumbent");
             for(auto& entry:result.trace) {
                 const auto begin=entry.find("\"evaluation\":")+13,end=entry.find(',',begin);
@@ -270,7 +300,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                 dtl=std::make_unique<UndatedDtl>(report.species_tree,report.quality,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one");search_model.reconciliation=dtl.get();
                 estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",true,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
                 auto positive_options=options.search;positive_options.root_search=options.root_search;positive_options.max_evaluations=remaining;
-                const auto positive=search_joint(initial_tree,search_model,positive_options);positive_evaluations=positive.evaluations;
+                const auto positive=tracked_search(initial_tree,search_model,positive_options,"dtlx_positive_start");positive_evaluations=positive.evaluations;
                 result.evaluations+=positive.evaluations;result.accepted_moves+=positive.accepted_moves;result.branch_updates+=positive.branch_updates;result.rounds+=positive.rounds;
                 result.rescue_candidates+=positive.rescue_candidates;result.root_moves+=positive.root_moves;result.spr_moves+=positive.spr_moves;result.root_candidates+=positive.root_candidates;result.topology_candidates+=positive.topology_candidates;result.root_eta_evaluations+=positive.root_eta_evaluations;result.local_msc_selected+=positive.local_msc_selected;result.local_msc_selection_rounds+=positive.local_msc_selection_rounds;
                 positive_improved=positive.score.objective>result.score.objective+1e-8;
@@ -284,7 +314,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
                 result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.0-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
             }
             dtlx_initialization="{\"policy\":\"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX\",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)+",\"positive_start_improved\":"+(positive_improved?"true":"false")+",\"positive_start_skip_policy\":\"skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost\",\"shared_evaluation_cap\":"+std::to_string(options.search.max_evaluations)+",\"accuracy_guaranteed\":false}";
-        } else result=search_joint(std::move(tree),search_model,search);
+        } else result=tracked_search(std::move(tree),search_model,search,"primary_search");
     }
     else {
         result.tree=std::move(tree);result.score=score_tree(result.tree,sequence,dtl.get(),eta,options.x_penalty,search_model.eta_precision,search_model.eta_center);result.evaluations=1;result.stop_reason="fixed-tree-evaluation";
@@ -298,6 +328,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     eta=search_model.eta;substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
     // A fresh final pruning pass validates the best state after all trial model
     // changes. This is a verification evaluation, separate from the search cap.
+    if(progress) progress->analysis_state("final_verification",result);
     TimingScope verification_timing(TimingPhase::final_verification);
     // Search has finished. Keep metadata for the report, but release its large
     // private pruning/outside buffers before constructing the independent pass.
@@ -320,6 +351,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
     const bool feasible=std::isfinite(result.score.objective);
+    if(progress) progress->analysis_state("root_support",result);
     const auto root_support=options.root_support&&final_dtl&&feasible?conditional_roots(result.tree,*final_dtl,eta):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
@@ -350,6 +382,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     // dense verifier. Release it before allocating perturbed rate diagnostics;
     // keep those diagnostics on the original optimized backend as before.
     final_dtl.reset();
+    if(progress) progress->analysis_state("parameter_diagnostics",result);
     const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
     TimingScope output_timing(TimingPhase::output);
@@ -381,6 +414,7 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     if(options.profile_timing) std::cout.flush();
     output_timing.finish();run_timing.finish();
     if(options.profile_timing) atomic_write(*options.profile_timing,timing_session.json());
+    if(progress) progress->finish(result,code);
     return code;
 }
 }

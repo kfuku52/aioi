@@ -1,4 +1,5 @@
 #include "aioi/parameters.hpp"
+#include "aioi/progress.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
@@ -34,7 +35,7 @@ std::unique_ptr<UndatedDtl> ParameterEstimator::make_dtl(DtlParameters p) const 
     return std::make_unique<UndatedDtl>(report_.species_tree,report_.quality,mapping_,p,origin_,ascertainment_);
 }
 bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
-    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
+    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
     // Every parameter trial uses the actual likelihood; infeasible processes are
     // rejected. Numerical failures propagate, rather than becoming dummy scores.
     if(dtl_) {
@@ -199,7 +200,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
-    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;return true;};
+    auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
     struct Coordinate {std::string name;double low,high;std::function<double(const SubstitutionParameters&)> get;std::function<void(SubstitutionParameters&,double)> set;};

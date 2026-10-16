@@ -7,6 +7,7 @@ option(AIOI_ENABLE_REFERENCE_TESTS "Run development-only Python mathematical ora
 option(AIOI_ENABLE_SANITIZERS "Enable AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
 option(AIOI_BUILD_BENCHMARKS "Build development-only deterministic CPU benchmark" OFF)
 include(cmake/Beagle.cmake)
+find_package(Threads REQUIRED)
 
 add_library(aioi_core
     src/tree/newick.cpp
@@ -32,11 +33,12 @@ add_library(aioi_core
     src/search/parameters.cpp
     src/io/sha256.cpp
     src/numerics/timing.cpp
+    src/numerics/progress.cpp
     src/numerics/dense_lu.cpp
     src/numerics/tree_transfer_solve.cpp
     src/cli/analysis.cpp
 )
-target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS})
+target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads)
 add_dependencies(aioi_core aioi_beagle_cpu)
 target_compile_features(aioi_core PUBLIC cxx_std_20)
 set_target_properties(aioi_core PROPERTIES CXX_EXTENSIONS OFF)
@@ -132,6 +134,12 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_progress_tests tests/unit/progress_tests.cpp)
+    target_link_libraries(aioi_progress_tests PRIVATE aioi_core)
+    add_test(NAME progress_correctness COMMAND aioi_progress_tests)
+    add_test(NAME progress_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/progress_contract.cmake")
     add_executable(aioi_json_tests tests/unit/json_tests.cpp)
     target_link_libraries(aioi_json_tests PRIVATE aioi_core)
     add_test(NAME json_transport_correctness COMMAND aioi_json_tests)

@@ -1,0 +1,76 @@
+#pragma once
+#include "aioi/search.hpp"
+#include <filesystem>
+#include <memory>
+#include <string_view>
+
+namespace aioi {
+// Optional observation only. The writer thread receives owned snapshots and
+// never reads a tree, model, search counter reference or numerical workspace.
+class ProgressSearch;
+class ProgressPhase;
+class ProgressStage;
+class ProgressSession {
+public:
+    ProgressSession(const std::filesystem::path&,double interval_seconds,
+                    std::size_t evaluation_cap,bool force=false);
+    ~ProgressSession();
+    ProgressSession(const ProgressSession&)=delete;
+    ProgressSession& operator=(const ProgressSession&)=delete;
+    void auxiliary_evaluations(std::size_t) noexcept;
+    void analysis_state(std::string_view phase,const SearchResult&) noexcept;
+    void finish(const SearchResult&,int exit_code) noexcept;
+private:
+    friend class ProgressSearch;friend class ProgressPhase;friend class ProgressStage;
+    friend void progress_poll() noexcept;
+    friend void progress_mark(std::string_view) noexcept;
+    friend void progress_round_start() noexcept;
+    struct Impl;
+    std::unique_ptr<Impl> impl_;
+    ProgressSession* previous_=nullptr;
+    ProgressSearch* search_=nullptr;
+    std::string_view stage_="initialization",phase_="initialization";
+    std::size_t completed_evaluations_=0,auxiliary_=0,next_search_=0;
+    void publish(std::string_view,bool force) noexcept;
+};
+class ProgressSearch {
+public:
+    ProgressSearch(const SearchResult&,std::string_view objective_kind) noexcept;
+    ~ProgressSearch();
+    ProgressSearch(const ProgressSearch&)=delete;
+    ProgressSearch& operator=(const ProgressSearch&)=delete;
+private:
+    friend class ProgressSession;
+    friend void progress_round_start() noexcept;
+    ProgressSession* session_=nullptr;
+    ProgressSearch* previous_=nullptr;
+    const SearchResult& result_;
+    std::string_view objective_kind_;
+    std::size_t id_=0;
+    double round_start_=0;
+    bool round_started_=false;
+};
+class ProgressPhase {
+public:
+    explicit ProgressPhase(std::string_view) noexcept;
+    ~ProgressPhase();
+    ProgressPhase(const ProgressPhase&)=delete;
+    ProgressPhase& operator=(const ProgressPhase&)=delete;
+private:
+    ProgressSession* session_=nullptr;
+    std::string_view previous_;
+};
+class ProgressStage {
+public:
+    explicit ProgressStage(std::string_view) noexcept;
+    ~ProgressStage();
+    ProgressStage(const ProgressStage&)=delete;
+    ProgressStage& operator=(const ProgressStage&)=delete;
+private:
+    ProgressSession* session_=nullptr;
+    std::string_view previous_;
+};
+void progress_poll() noexcept;
+void progress_mark(std::string_view action) noexcept;
+void progress_round_start() noexcept;
+}

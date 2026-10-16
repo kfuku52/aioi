@@ -1,8 +1,63 @@
 # Implementation status
 
+## Optional live inference progress (2026-10-16)
+
+`infer --progress-log PATH --progress-interval 30` adds flushed JSONL with
+stage/search ID, local round/evaluations, cumulative search evaluations,
+committed incumbent likelihood/objective, within-scope gains and current/peak
+process RSS. A separate writer owns snapshots; long numerical evaluations
+continue emitting time/RSS with an explicit snapshot age. Logging is opt-in,
+does not change normal outputs/trace or convergence rules, and write failure
+warns once and disables the observer while inference continues. See
+[field semantics and limits](inference_progress.md).
+
+The frozen new binary SHA-256 is
+`c824efd87a08610c64d05b37c2809f7133d3beca1b0696a04bbd7edaab39a04a`.
+Separate Release/ASan build directories preserve the libraries of both ongoing
+full ML runs. Release32/32 and ASan/UBSan7/7 passed (detect_leaks=0; no LSan
+claim). Tests cover live flushing during an idle/long evaluation, snapshot
+age, scoped gains/totals, nested observer restoration, completion/unwind,
+injected write failure, invalid options and protected output/input paths.
+Five real inference conditions compare on/off scientific fields, trees and
+search traces exactly, including DTLX eta0/main, sequence seed, guide counts
+and partial exit6. An additional48 frozen CLI cases plus24 logged infer cases
+preserve17 scientific fields each (1224 checks); logged final scores/counters
+match returned results. Independent48 Decimal80 wire replays and48 saved-state
+restorations passed; maximum replay difference3.552713678800501e-15.
+
+Raw evidence is under
+`validation/full10k-ml-20261015/progress-logging-20261016/` in the viewer worktree,
+including the actual binary/core/library hashes, sources, commands and initial
+test failures. Initial test assumptions used an unsupported `nni+spr` spelling,
+an absent report field and treated repeated periodic actions as unique events;
+these tests were corrected before the final passing runs.
+The original21-file bundle and fixed6 full-ML input hashes remain intact.
+The actual new binary also passed the standing five-method refresh:560/560
+success,336 fresh native/224 exact-reused GeneRax (2026-10-15 10:58 timings).
+All5712 native scientific fields/trees/traces and560 metrics match b787.
+The separate1000/10000 panel retains2 GeneRax timeout/3 native partial,
+common0/1; its51 native fields/trees/traces/metrics also match. Both independent
+cache/inventory/resource/command/schema/RF audits passed. Full jobs and monitors
+continued during measurements, so these new timings are not causal speed ratios.
+All statuses, denominators, actual suites and timing dates appear in
+[the five-method readout](five_method_comparison.md).
+
+A distinct full-input20000-trial diagnostic (not a checkpoint of the ongoing
+ML) emits122 flushed records including107 periodic rows at0.25s. Its17 fields,
+tree and trace match frozen b787; final evaluation count20000/round0/exit6 and
+objective-527202.1629975081 agree with the returned result. Long finalization
+work keeps emitting RSS with snapshot age up to18.879s. Recorded process peaks
+are1743585280 bytes (old) and1910718464 (logged); this single shared-host pair
+does not establish logger memory overhead or a performance/RSS improvement.
+Summary evidence: [progress-logging-20261016.json](validation/progress-logging-20261016.json).
+
+The existing b787 full ML and f4 reference continue with the same native
+processes and frozen libraries. New progress logging applies to future runs;
+it cannot retrofit exact scores/counters into those existing processes.
+
 ## 1000-species/10000-gene full ML investigation (in progress, 2026-10-15)
 
-Latest b787699c is running the immutable1000-species/10000-gene JC100 input
+Frozen b787699c is running the immutable1000-species/10000-gene JC100 input
 with DTLX ML/all roots/SPR5/K24/threads1,7168MiB root+1024MiB inside, explicit
 1e12 evaluation cap/100000 rounds, no external deadline. **Full convergence is
 still unverified.** The advanced f4 reference retains its old100million cap;
