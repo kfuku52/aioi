@@ -1,5 +1,86 @@
 # Implementation status
 
+## Whole-inference sequence/branch/rate profiling and optimization (2026-10-16 23:46 JST)
+
+Actual new executable is
+`2310db79b83c2cd33870d69440566497d70bf09da2cf45bc48dd1b8fde12b064`, compared with actualed7472
+fromcbc6d42 in separate Release/sanitizer builds. Branch-only updates inside
+search_joint use a private RAII certificate, first full validation and dirty
+edge-to-root postorder frontiers for native preparation/BEAGLE evaluation.
+All accepted/rejected/budget rollback writes use the same private setter.
+Public/mutated/interleaved trees, model/root/size changes and workspace release
+invalidate the certificate. Transition exp is evaluated once per eigenvalue
+per call while preserving element summation order. Independent fresh LU8
+verification shares completed RHS loads across4 forward rows without changing
+per-row j order, pivots, backward solve, independently recomputed residual or
+tolerances. No objective/optimizer/candidate/acceptance/stopping-rule changes.
+BEAGLE full scale accumulation and other whole-tree work remain.
+
+Release41/41 (36 ordinary native+5 research benchmark tests), ASan/UBSan36/36
+(detect_leaks=0/no LSan claim),48 frozen old/new CLI/816 scientific field groups,
+48 new-binary Decimal80 wire replays and48 saved-state restorations passed.
+The169 new checks include frozen transition bits, independent scaled pruning,
+budgets1/13/2000, rollback, in-place public mutation/nonlocal invalid late tip,
+model changes and post-release native/BEAGLE recreation. Saved preparation
+rows48443. Existing LU scalar/legacy/residual tests retain exact old/new digest
+3111526775499759017. after-v1 correctness used the byte-identical executable,
+core and libraries to after-v2; v2 only expanded tests, then both full suites reran.
+
+Actual whole-CLI measurements use5 serial alternating pairs plus1 full-process
+warmup/engine/case; primary profiling/progress off, no concurrent own tests or
+builds. Existing c824 full ML+finite sampler continue on the shared host.
+Three fixed development cases complete the configured tested neighborhood,
+including DTL rate fits and one GTR+G4 substitution fit; this is not a global ML
+proof. The original1000x10000 case is20000-evaluation partial/max-evaluations
+in initial branch fitting, before rate fits. It is not complete full-sized ML.
+Medians (CPU, ranges and all paired ratios are in the detailed readout):
+
+- 16species/32genes JC/DTLX: whole wall0.7489→0.7322s, median paired after/before0.9776, peak RSS9.66→10.12MiB
+- 8species/16genes GTR+G4/DTLX: whole wall0.7343→0.6608s, median paired after/before0.9013, peak RSS7.83→7.94MiB
+- 64species/256genes JC/DTL: whole wall0.7738→0.6619s, median paired after/before0.8565, peak RSS21.42→21.39MiB
+- 1000species/10000genes JC/DTLX: whole wall24.6470→19.7520s, median paired after/before0.7953, peak RSS1617.75→1778.47MiB
+
+All40 measured processes (30success/10partial) and8 warmups preserve all17
+scientific field groups, fitted parameters, tree and trace in24 exact pairs.
+All48 pass fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums.
+Independent audit reconstructs commands/settings/input/engine, CPU/wait4 peak
+RSS and output. Profiling separately confirms all preexisting counters exact.
+DTL rate-fit additional savings are small; sequence/branch preparation and
+independent final verification dominate this change. Inclusive phases overlap
+and are never summed as exclusive total. New workspace is O(nodes), released
+explicitly; its row counts exclude scale accumulation. Cache defaults128/64MiB
+and large7168/1024MiB are unchanged and are not process RSS ceilings.
+The large prefix RSS increase is reported explicitly; see the supplementary
+RSS phase diagnosis and limitations in the readout rather than assuming that
+row-count reduction reduces memory. No full-ML speed/convergence ETA extrapolation.
+The approximately9.9% peak RSS regression remains unresolved at allocation level;
+six supplementary runs locate its main growth after fresh verification during
+parameter diagnostics. This change does not establish an RSS reduction.
+
+Standing five-method comparison uses actual new binary:560/560success,
+336 fresh aioi DL/DTL/DTLX +224 exact-reused GeneRax DL/DTL (2026-10-15 10:58
+measurements). Scale remains2 GeneRax timeout/3 native partial, common0/1.
+All metrics/scientific output/tree/trace match ed7472. Separately recorded
+rate-cache peak accounting bytes also match in every native case; no differences
+were discarded. Both independent inventory/RSS/command/schema/budget/RF audits
+pass. Historical GeneRax timing dates/conditions are explicit, no causal method
+speed ratio. Original21 bundle files,6 full inputs, old/new sources/headers/
+core/libraries and current c824/historical b787 artifacts are verified unchanged.
+
+At 2026-10-16 23:46:00 JST, unchanged c824 remains in
+dtlx_eta0_boundary/candidate_root_refinement, search1/round20,
+31063380 total evaluations, incumbent likelihood-513193.15297572373,
+current sampled RSS1564295168bytes, native observed peak so far
+1730314240bytes, snapshot age0.006335041s.
+These are intermediate observations, not final score/process peak/convergence.
+Full-sized ML completion/final fitted-state independent rescore remain pending.
+No existing ML stop/restart/signals, no push/publication/new remote; recurring
+automation remains deleted and was not resumed.
+
+Details: [whole inference performance](joint_inference_performance.md),
+[frozen evidence](validation/joint-inference-20261016.json),
+[all five methods/statuses](five_method_comparison.md).
+
 ## Compact structured-solver traversals and dead scratch reuse (2026-10-16 22:57 JST)
 
 The actual frozen executable is

@@ -171,6 +171,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
         TimingScope timing(TimingPhase::branch_optimization);
         ProgressPhase progress_phase("branch_optimization");
+        auto branch_scope=seq.branch_scope(current);
         EdgeLikelihood profile;
         for(unsigned pass=0;pass<passes;++pass) {
             const double before=current_score.objective;
@@ -209,11 +210,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 double endpoint=0;if(complete&&(!trial(0,endpoint)||!trial(10,endpoint))) complete=false;
                 const auto maximum=complete&&!stationary?maximize_bounded(0,10,best_length,best_objective,trial,1e-7,options.branch_iterations):ScalarMaximum{best_length,best_objective,complete};
                 if(best_length!=original) {
-                    current.nodes[id].length=best_length;JointScore verified;
-                    if(!evaluate(current,verified,&current_score)) {current.nodes[id].length=original;return false;}
+                    seq.set_branch_length(current,id,best_length);JointScore verified;
+                    if(!evaluate(current,verified,&current_score)) {seq.set_branch_length(current,id,original);return false;}
                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
                     if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
-                    else current.nodes[id].length=original;
+                    else seq.set_branch_length(current,id,original);
                 }
                 if(!maximum.complete) return false;
             }

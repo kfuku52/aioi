@@ -59,16 +59,26 @@ std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vect
         {TimingScope phase(TimingPhase::reference_lu_pivots);
         for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile_[k*tile_width+r],tile_[pivots_[k]*tile_width+r]);}
         {TimingScope phase(TimingPhase::reference_lu_forward);
-        // The active RHS row does not alias previously completed rows. Keep
-        // its accumulators local and store once, in the same j order.
-        for(std::size_t i=0;i<n_;++i) {
-            std::array<double,tile_width> row;
-            std::copy_n(tile_.data()+i*tile_width,tile_width,row.begin());
-            for(std::size_t j=0;j<i;++j) {
-                const auto coefficient=a_[i*n_+j];
-                for(std::size_t r=0;r<tile_width;++r) row[r]-=coefficient*tile_[j*tile_width+r];
+        // Independent rows share completed RHS loads over their common prefix.
+        // Within each row j still increases exactly as in scalar substitution.
+        // Finish the intra-block dependencies before publishing each row.
+        constexpr std::size_t forward_rows=4;
+        for(std::size_t begin=0;begin<n_;begin+=forward_rows) {
+            const auto count=std::min(forward_rows,n_-begin);
+            std::array<std::array<double,tile_width>,forward_rows> rows;
+            for(std::size_t row=0;row<count;++row) std::copy_n(tile_.data()+(begin+row)*tile_width,tile_width,rows[row].begin());
+            for(std::size_t j=0;j<begin;++j) for(std::size_t row=0;row<count;++row) {
+                const auto coefficient=a_[(begin+row)*n_+j];
+                for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
             }
-            std::copy(row.begin(),row.end(),tile_.data()+i*tile_width);
+            for(std::size_t row=0;row<count;++row) {
+                const auto i=begin+row;
+                for(std::size_t j=begin;j<i;++j) {
+                    const auto coefficient=a_[i*n_+j];
+                    for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
+                }
+                std::copy(rows[row].begin(),rows[row].end(),tile_.data()+i*tile_width);
+            }
         }}
         {TimingScope phase(TimingPhase::reference_lu_backward);
         for(std::size_t i=n_;i-->0;) {

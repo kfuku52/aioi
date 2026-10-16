@@ -4,6 +4,7 @@
 #include <array>
 
 namespace aioi {
+struct SearchModel;struct SearchOptions;struct SearchResult;
 struct SubstitutionParameters {
     std::vector<double> frequencies{.25,.25,.25,.25};
     std::vector<double> exchangeabilities{1,1,1,1,1,1}; // AC, AG, AT, CG, CT, GT
@@ -52,6 +53,18 @@ public:
     std::size_t pattern_count() const;
     std::string backend() const;
 private:
+    friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
+    class BranchScope {
+        friend class SequenceLikelihood;
+        explicit BranchScope(SequenceLikelihood& owner,const Tree&);
+        SequenceLikelihood& owner_;
+    public:
+        ~BranchScope();
+        BranchScope(const BranchScope&)=delete;
+        BranchScope& operator=(const BranchScope&)=delete;
+    };
+    BranchScope branch_scope(const Tree& tree) {return BranchScope(*this,tree);}
+    void set_branch_length(Tree&,NodeId,std::optional<double>);
     struct Impl;
     std::unique_ptr<Impl> impl_;
 };
