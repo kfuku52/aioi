@@ -1,5 +1,81 @@
 # Implementation status
 
+## Compact structured-solver traversals and dead scratch reuse (2026-10-16 22:57 JST)
+
+The actual frozen executable is
+`ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363`, compared with actual759dda57
+from2b31e14. Setup validation/certification still uses the original checked order;
+repeated solves use compact leaf IDs/postorder internal forks, once-rounded
+immutable incoming multipliers and two fewer long-double scratch arrays.
+Each row's arithmetic and left/right sum order remain unchanged. Norm/residual
+max and finite checks cover all rows; residual sums are recomputed from returned
+doubles independently of elimination incoming values. Failure restores the
+original RHS before the same-equation fallback. No reciprocal approximation,
+score/cache/search/acceptance/tolerance/stopping-rule change.
+
+Final Release40/40 (35 ordinary native+5 research benchmark tests), ASan/UBSan35/35
+(detect_leaks=0/no LSan claim), 48 old/new CLI cases/816 scientific field groups,
+48 new-binary Decimal80 wire replays and48 saved-state restorations passed.
+7226 archived-solver comparisons include665 actual residual failures, bit-exact
+RHS restoration/retry, invalid shape, signed/extreme/nonfinite RHS, balanced and
+ladder selected sizes1..1000 and reversed node IDs. A first deep-ladder test
+incorrectly exceeded the512-level CLI parser limit; preserved v1 failure/source
+is fixed by directly constructing native Tree parent/child links, without
+relaxing the parser. v2 is pre-hoist; v3 contains the final exactness evidence.
+
+Unchanged1000-species/10000-gene fixed input,8 conditions×3 serial alternating
+pairs, fresh-backend warmup1+measured1:48 processes success/24 exact pairs,
+68067 scalar score/eta comparisons and
+68133 measured logical evaluations/engine.
+Primary covers reconciliation candidate DP/actual eta profiling and input
+validation; sequence/branch/rate-fitting performance is outside this scope.
+Whole-process wall includes input+warmup:
+two-root eta profiling 21.402→19.863s (median paired after/before0.9281);
+positive eta.3 roots64 2.494→2.342s (median paired after/before0.9401);
+NNI256 5.021→4.715s (median paired after/before0.9382);
+SPR256 4.944→4.593s (median paired after/before0.9314);
+ordinary-cache positive roots64 30.595→28.090s (median paired after/before0.9212).
+See the readout for all ranges, eta0 controls, CPU and RSS. These are shared-host
+fixed-work observations; no whole-ML speed/convergence ETA extrapolation.
+Profiling is off for primary; no build/test/oracle overlaps primary.
+The existing c824 full ML and finite sampler continue without signals/restart.
+
+Solver retained bytes fall304712→256264 per1000-species backend (48448bytes,
+15.90%); allocation-only counts remain128/2046976bytes per128 owned solves,
+with identical checksum10360012523844502915. This is not another allocation
+reduction or a process-RSS percentage. Constructor temporary layouts and
+allocator/host variability remain; process peaks are reported separately.
+Root128/inside64MiB defaults, large7168/1024MiB and rate-backend accounting cap
+are maintained and are not process RSS limits. Old/new numeric-cache operations
+and all preexisting counters are exact across the measured workloads.
+
+All6 full-sized fixed-parameter CLI diagnostics are feasible exit6 partial/
+max-evaluations, preserving scientific output/tree/search trace and passing
+fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums. Caps are not
+convergence. The final executable's standing five-method panel is560/560 success,
+336 fresh aioi DL/DTL/DTLX plus224 exact-reused GeneRax DL/DTL (2026-10-15 10:58
+timings); all scores/accuracy/tree/trace/counters match759dda57, with only
+explicitly recorded memory-accounting bytes allowed separately. Scale remains
+2 GeneRax timeout/3 native partial, common0/1. Independent inventory/RSS/command/
+schema/budget/RF audits pass for both panels. Dates/conditions differ, so these
+method tables do not establish a causal speed ratio.
+The separately checked rate-cache peak byte field also matches in every CLI and
+five-method native case; no observed field differences were discarded.
+
+At 2026-10-16 22:56:59 JST the unchanged c824 full ML is in dtlx_eta0_boundary/spr_scan,
+search1/round18/27719530 total evaluations,
+incumbent likelihood-513201.70929140813, current RSS1717829632bytes,
+native observed peak so far1725546496bytes, snapshot age0.006745292s.
+These intermediate observations are not convergence/final score/final process
+peak. Current/historical binary/core/library,6 frozen inputs, original21 bundle
+files and baseline headers are reverified unchanged. No push/publication/new
+remote creation. Recurring automation remains deleted at the user's request.
+Full ML completion/final fitted-state independent rescoring remain pending.
+
+Details: [solver performance](solver_traversal_performance.md),
+[frozen evidence](validation/solver-traversal-20261016.json),
+[all five methods/statuses](five_method_comparison.md).
+
 ## Owned numeric RHS and paired recipient aggregation (2026-10-16)
 
 The adopted executable is

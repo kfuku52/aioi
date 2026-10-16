@@ -17,12 +17,18 @@ public:
     void solve_inplace(std::vector<double>&, double tolerance=1e-10) const;
     std::size_t working_memory_bytes() const;
 private:
+    struct Fork {NodeId id,left,right;};
     std::size_t size_; NodeId root_;
-    std::vector<NodeId> order_,left_child_,right_child_;
+    std::vector<NodeId> leaves_;
+    std::vector<Fork> forks_;
     std::vector<double> diagonal_,left_,right_,recipient_;
+    // After factorization left/right gains store the rounded (1+sibling gain)
+    // incoming multipliers. Setup and residual equations are unchanged.
     std::vector<long double> total_gain_,node_gain_,left_gain_,right_gain_,denominator_;
     mutable std::vector<long double> node_source_,total_source_,left_source_,right_source_,
-        incoming_,subtree_,incomparable_;
-    bool provably_non_m_matrix() const;
+        incoming_;
+    bool provably_non_m_matrix(const std::vector<NodeId>& order,
+                              const std::vector<NodeId>& left,
+                              const std::vector<NodeId>& right) const;
 };
 }

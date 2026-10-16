@@ -1,0 +1,1444 @@
+{
+  "status": "verified",
+  "date_utc": "2026-10-16T13:57:12.987321+00:00",
+  "feature": "Compact leaf/fork sweeps; independent residual reuses dead node/left source arrays; once-rounded immutable incoming multipliers; unchanged row equations/tolerance/fallback",
+  "raw_root": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016",
+  "final_evidence": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/v3",
+  "baseline": {
+    "head": "2b31e14d1cf24806d079a51ad679970453a9ddfb",
+    "engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/numeric-workspace-20261016/after-v3/aioi",
+      "executable_sha256": "759dda57b666f7cdc531a1bcf9e77f18bb9a6706e41698c43313959381857b56",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-numeric-workspace-native/lib/libhmsbeagle-cpu.41.so": "2b82d216be9a99385c44fd1b7d59b605d1985f43ead8741f98586f104f843d74",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-numeric-workspace-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "core_sha256": "24dfc6a5cfcea70b3b42e5833b9d61a15be42b1ca880de7de6940c5635cdecf0",
+    "helper_sha256": "883b10e4976b885c59088b24c3f540e71e7f019920d09ce4b2a5f61c730cb2b1",
+    "source": {
+      "CMakeLists.txt": "faff9b18cfc23db3085793a7e90288ceefc7eb4380b186dab67949e6066b2e5b",
+      "include/aioi/detail/tree_transfer_solve.hpp": "d7d818343ee10030e12d2cea0f1f7a9c929f15224ecf192263807e174b7a4114",
+      "src/numerics/tree_transfer_solve.cpp": "0bbe1cdab8f3a75ec3adcd1a17c113fa0c5f3cbd08e24b2abe2325cd43ae4c02",
+      "tests/unit/tree_workspace_tests.cpp": "abde1d7f43b77983a76094b099d696c2f5a89a424bd582b1a19319d6615af645"
+    },
+    "host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "af62c19bbdf4326d9b63b50929697ffeca2de73c82661ae44acd1355212d5190"
+    },
+    "input_manifest": {
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd"
+    },
+    "plan": "Reuse dead elimination scratch for independently recomputed returned-double residual; compact fork/leaf sweeps, unchanged row arithmetic, tolerances, candidate/search/cache operations. Preserve c824 execution without signals or restart. Freeze baseline actual759dda, correctness before paired measurements. Three alternating pairs/8 workloads after warmups, separate profiles and full CLI. Standing all5 with exact-key GeneRax reuse; preserve failed prototypes."
+  },
+  "frozen": {
+    "head": "2b31e14d1cf24806d079a51ad679970453a9ddfb",
+    "engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/after-v3/aioi",
+      "executable_sha256": "ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle-cpu.41.so": "5e62a752517dd666351a0cfa735deabd4465090ccd093f81bf0ba6d397c26a53",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "core_sha256": "90d11ee2c3694b33ad361c5dea31301017433f30cf4c37c8b5a6832925f15e9a",
+    "helper_sha256": "fc8a641b500bf3102d475eea9e7a4d3c5d04d6c6912c9fea3ea657345ea99a96",
+    "helper_engine": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/after-v3/candidate_dp",
+      "executable_sha256": "fc8a641b500bf3102d475eea9e7a4d3c5d04d6c6912c9fea3ea657345ea99a96",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle-cpu.41.so": "5e62a752517dd666351a0cfa735deabd4465090ccd093f81bf0ba6d397c26a53",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "source": {
+      "CMakeLists.txt": "faff9b18cfc23db3085793a7e90288ceefc7eb4380b186dab67949e6066b2e5b",
+      "include/aioi/detail/tree_transfer_solve.hpp": "d4ddbda6eda9b4ea6b0bd963ebaffd538bceb637e49241dd0e422f76015defe7",
+      "src/numerics/tree_transfer_solve.cpp": "7bf9f927a3a7faa0533dcbce48f1a26d661d1f7f3e1e12197ef5a2f66d241332",
+      "tests/unit/tree_workspace_tests.cpp": "131aa86ff6b6652a1fb5233ece09619ccfbaa46656fd99cc48eb11422e3a4623"
+    },
+    "source_diff_sha256": "1547115ce8fbb3b8d1282941b922be0986e1d25463a0cdac85a0444e4373d1ee",
+    "before_header_sha256": {
+      "include/aioi/analysis.hpp": "a3cf369fd8640f30b87630616f2158d649e7c0051f01a02b93eef9ebf243f8df",
+      "include/aioi/derivation.hpp": "e1b6f4fda6d008ae4f1e55f025f1deeed815cbf67a7d35bc4ffdd8027f79c555",
+      "include/aioi/detail/dense_lu.hpp": "a7d6ec5dd700b89785d2853d453e850e5654a4def70183a8fcf556ddf58d581f",
+      "include/aioi/detail/paired_recipients.hpp": "b10aeed3bb3ba4ab939595525cbbb8845a872fee898170ac89cf9d8857be1843",
+      "include/aioi/detail/positive_recipients.hpp": "d6afe60603632d704766905783c6a6b1f2cd8cdc2fc4b732c1022c28ff3620d6",
+      "include/aioi/detail/tree_transfer_solve.hpp": "d7d818343ee10030e12d2cea0f1f7a9c929f15224ecf192263807e174b7a4114",
+      "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+      "include/aioi/history.hpp": "00b32d72fbedd61deb37f02008bcf7a5cee12a676a5497703e316d510a11990a",
+      "include/aioi/history_io.hpp": "b805c6402a85b0ef65391c325a9b9092dfc35a01d097bdd7e2d78272f5e478cf",
+      "include/aioi/input.hpp": "40b5f329acd391129ae4bce06cd8853258fdee98a82920f1c6ccff30f03c4052",
+      "include/aioi/json.hpp": "05e855604a982d4d90564c26f2b0a63709c21cf4b57fe6722b417b42b8e2b3a3",
+      "include/aioi/likelihood.hpp": "b4b790530b5015ccaddeda08ed15b95cc317bf81f4a111fcedafd150b8d288dd",
+      "include/aioi/local_msc.hpp": "305f100d7d7587ebb7e59cbaa002a22d50e4756c9d5ea5e08d2646a6bce8f02b",
+      "include/aioi/optimize.hpp": "2d6820055025fe30e1837d2bcf1ae65ce90c838d0a2eb78d660be28b41a7c4ec",
+      "include/aioi/parameters.hpp": "0564eae98c9c34e903fab08d16882590f9c81f99637ee61e82f67f2baee05ad9",
+      "include/aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+      "include/aioi/reconciliation.hpp": "93dec232aa33a7fc0617dbd762edb6408007c62c2b7689e012b2c8c4dcb4fab6",
+      "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+      "include/aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+      "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+      "include/aioi/search.hpp": "e2e78e48af8fe40fdbed2b22cb1ca84b356e040b5c8deeafe6740ab4cacc77cc",
+      "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+      "include/aioi/timing.hpp": "1b2bc7f21f17d2092d72c55888ce35596ea2692c3b09ca0068145c4ae8cfe6f5",
+      "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+      "include/aioi/tree_update.hpp": "2b70722b493a4f102b2ff28a0996e925ef266b0f344fb5f8723c80b733311b35"
+    }
+  },
+  "tests": {
+    "release_tests": 40,
+    "ordinary_native": 35,
+    "research_benchmark_tests": 5,
+    "asan_ubsan_tests": 35,
+    "asan_options": "detect_leaks=0; no LSan claim",
+    "tree_workspace_checks": 7226,
+    "restored_actual_residual_failures": 665,
+    "native_tree_shapes": "balanced and ladder selected sizes1..1000 with original/reversed node IDs;1000 ladder directly constructed native Tree, CLI Newick nesting512 limit unchanged"
+  },
+  "cli": {
+    "status": "verified",
+    "cases": 48,
+    "exact_scientific_fields": 816,
+    "reference": "Frozen actual759dda CLI output; only recorded byte accounting differs",
+    "binary": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/after-v3/aioi",
+      "executable_sha256": "ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle-cpu.41.so": "5e62a752517dd666351a0cfa735deabd4465090ccd093f81bf0ba6d397c26a53",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+      }
+    },
+    "working_memory_byte_differences": 0,
+    "working_memory_delta_range_bytes": [
+      0,
+      0
+    ]
+  },
+  "independent_wire_replay": {
+    "status": "passed",
+    "paired_cases": 48,
+    "wire_Decimal80_replays": 48,
+    "fixed_state_restorations": 48,
+    "max_absolute_wire_replay_error": 3.552713678800501e-15,
+    "baseline_sha256": "ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363",
+    "aioi_sha256": "ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363",
+    "limits": "One four-copy fixture. Default scientific scores, solver and search counters are exact; new state/document fields are intentional additive output."
+  },
+  "primary_protocol": {
+    "schema": "aioi-solver-traversal-pairs-1",
+    "workloads": [
+      {
+        "id": "roots2-eta-profile-8g",
+        "kind": "roots",
+        "count": 2,
+        "eta": "profile",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "roots64-positive-8g",
+        "kind": "roots",
+        "count": 64,
+        "eta": "0.3",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "nni256-positive-8g",
+        "kind": "nni",
+        "count": 256,
+        "eta": "0.3",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "spr256-positive-8g",
+        "kind": "spr",
+        "count": 256,
+        "eta": "0.3",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "roots64-positive-default",
+        "kind": "roots",
+        "count": 64,
+        "eta": "0.3",
+        "root": 128,
+        "inside": 64
+      },
+      {
+        "id": "roots-all-eta0-8g",
+        "kind": "roots",
+        "count": 19997,
+        "eta": "0",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "nni1024-eta0-8g",
+        "kind": "nni",
+        "count": 1024,
+        "eta": "0",
+        "root": 7168,
+        "inside": 1024
+      },
+      {
+        "id": "spr1024-eta0-8g",
+        "kind": "spr",
+        "count": 1024,
+        "eta": "0",
+        "root": 7168,
+        "inside": 1024
+      }
+    ],
+    "inputs": {
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0",
+      "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000/species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd"
+    },
+    "helpers": {
+      "before": {
+        "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/v3/before/candidate_dp",
+        "sha256": "883b10e4976b885c59088b24c3f540e71e7f019920d09ce4b2a5f61c730cb2b1",
+        "core_sha256": "24dfc6a5cfcea70b3b42e5833b9d61a15be42b1ca880de7de6940c5635cdecf0",
+        "engine": {
+          "available": true,
+          "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/numeric-workspace-20261016/after-v3/aioi",
+          "executable_sha256": "759dda57b666f7cdc531a1bcf9e77f18bb9a6706e41698c43313959381857b56",
+          "libraries": {
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-numeric-workspace-native/lib/libhmsbeagle-cpu.41.so": "2b82d216be9a99385c44fd1b7d59b605d1985f43ead8741f98586f104f843d74",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-numeric-workspace-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+          }
+        }
+      },
+      "after": {
+        "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/v3/after/candidate_dp",
+        "sha256": "fc8a641b500bf3102d475eea9e7a4d3c5d04d6c6912c9fea3ea657345ea99a96",
+        "core_sha256": "90d11ee2c3694b33ad361c5dea31301017433f30cf4c37c8b5a6832925f15e9a",
+        "engine": {
+          "available": true,
+          "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/after-v3/aioi",
+          "executable_sha256": "ed7472df0639af44a667147c45752fe25119bd780e90a4ebc8a3f4deb629e363",
+          "libraries": {
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle-cpu.41.so": "5e62a752517dd666351a0cfa735deabd4465090ccd093f81bf0ba6d397c26a53",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/build-solver-traversal-native/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+          }
+        }
+      }
+    },
+    "host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "af62c19bbdf4326d9b63b50929697ffeca2de73c82661ae44acd1355212d5190"
+    },
+    "repetitions": 3,
+    "internal_warmup": 1,
+    "internal_measured": 1,
+    "order": "Serial alternating before/after pairs by workload/repetition; all tests/oracles finished before measurements",
+    "timeout_per_process_seconds": 1800,
+    "scope": "Fixed candidate reconciliation and actual eta profiles, not complete ML. Full c824 ML and finite sampler continue without any signals; host shared. Primary profiling off. RSS exact time -l wait4 includes warmup and input loading.",
+    "runner_sha256": "a098c77dd14e28ee98779e06ef9a8975c10c1bf206d41acb663593f0e2989c1f"
+  },
+  "primary_summary": [
+    {
+      "workload": "roots2-eta-profile-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 21.40229558399733,
+          "min": 21.29152675000296,
+          "max": 23.8385125829991
+        },
+        "cpu_seconds": {
+          "median": 21.36,
+          "min": 21.27,
+          "max": 23.81
+        },
+        "process_peak_rss_bytes": {
+          "median": 1878999040,
+          "min": 1874214912,
+          "max": 1879408640
+        },
+        "peak_working_bytes": {
+          "median": 2274807597,
+          "min": 2274807597,
+          "max": 2274807597
+        },
+        "released_working_bytes": {
+          "median": 1077421485,
+          "min": 1077421485,
+          "max": 1077421485
+        },
+        "dp_seconds": {
+          "median": 10.770831292,
+          "min": 10.612704792,
+          "max": 11.937323667
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 19.863012416997663,
+          "min": 19.8525729590001,
+          "max": 20.17417920799926
+        },
+        "cpu_seconds": {
+          "median": 19.83,
+          "min": 19.82,
+          "max": 19.93
+        },
+        "process_peak_rss_bytes": {
+          "median": 1877393408,
+          "min": 1876770816,
+          "max": 1877508096
+        },
+        "peak_working_bytes": {
+          "median": 2274759149,
+          "min": 2274759149,
+          "max": 2274759149
+        },
+        "released_working_bytes": {
+          "median": 1077373037,
+          "min": 1077373037,
+          "max": 1077373037
+        },
+        "dp_seconds": {
+          "median": 9.867936583,
+          "min": 9.807086375,
+          "max": 9.895424125
+        }
+      },
+      "paired_wall_ratio": 0.9280785950760067,
+      "paired_cpu_ratio": 0.9283707865168539,
+      "paired_rss_ratio": 0.9989887542498475
+    },
+    {
+      "workload": "roots64-positive-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 2.4939972089996445,
+          "min": 2.48814024999956,
+          "max": 2.507013457998255
+        },
+        "cpu_seconds": {
+          "median": 2.47,
+          "min": 2.4699999999999998,
+          "max": 2.4899999999999998
+        },
+        "process_peak_rss_bytes": {
+          "median": 622870528,
+          "min": 621068288,
+          "max": 626540544
+        },
+        "peak_working_bytes": {
+          "median": 737653858,
+          "min": 737653858,
+          "max": 737653858
+        },
+        "released_working_bytes": {
+          "median": 554588090,
+          "min": 554588090,
+          "max": 554588090
+        },
+        "dp_seconds": {
+          "median": 1.191585875,
+          "min": 1.18253375,
+          "max": 1.202838917
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 2.3417365000022983,
+          "min": 2.3256133329996374,
+          "max": 2.3444885419994534
+        },
+        "cpu_seconds": {
+          "median": 2.32,
+          "min": 2.31,
+          "max": 2.3299999999999996
+        },
+        "process_peak_rss_bytes": {
+          "median": 620511232,
+          "min": 619823104,
+          "max": 625917952
+        },
+        "peak_working_bytes": {
+          "median": 737605410,
+          "min": 737605410,
+          "max": 737605410
+        },
+        "released_working_bytes": {
+          "median": 554539642,
+          "min": 554539642,
+          "max": 554539642
+        },
+        "dp_seconds": {
+          "median": 1.10038375,
+          "min": 1.09917675,
+          "max": 1.106828458
+        }
+      },
+      "paired_wall_ratio": 0.9400525924966212,
+      "paired_cpu_ratio": 0.9392712550607287,
+      "paired_rss_ratio": 0.9991030680349275
+    },
+    {
+      "workload": "nni256-positive-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 5.020703624999442,
+          "min": 4.991750624998531,
+          "max": 5.062835333999828
+        },
+        "cpu_seconds": {
+          "median": 5.0,
+          "min": 4.97,
+          "max": 5.04
+        },
+        "process_peak_rss_bytes": {
+          "median": 1131249664,
+          "min": 1127399424,
+          "max": 1133101056
+        },
+        "peak_working_bytes": {
+          "median": 1077345003,
+          "min": 1077345003,
+          "max": 1077345003
+        },
+        "released_working_bytes": {
+          "median": 1077345003,
+          "min": 1077345003,
+          "max": 1077345003
+        },
+        "dp_seconds": {
+          "median": 2.441860584,
+          "min": 2.432951417,
+          "max": 2.448995625
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 4.714712000000873,
+          "min": 4.68055670800095,
+          "max": 4.75019012499979
+        },
+        "cpu_seconds": {
+          "median": 4.699999999999999,
+          "min": 4.67,
+          "max": 4.73
+        },
+        "process_peak_rss_bytes": {
+          "median": 1132314624,
+          "min": 1131446272,
+          "max": 1132462080
+        },
+        "peak_working_bytes": {
+          "median": 1077296555,
+          "min": 1077296555,
+          "max": 1077296555
+        },
+        "released_working_bytes": {
+          "median": 1077296555,
+          "min": 1077296555,
+          "max": 1077296555
+        },
+        "dp_seconds": {
+          "median": 2.285403209,
+          "min": 2.273617667,
+          "max": 2.290745916
+        }
+      },
+      "paired_wall_ratio": 0.9382470121237309,
+      "paired_cpu_ratio": 0.9396378269617707,
+      "paired_rss_ratio": 1.000941401384584
+    },
+    {
+      "workload": "spr256-positive-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 4.9444621250004275,
+          "min": 4.930307791000814,
+          "max": 5.151362374999735
+        },
+        "cpu_seconds": {
+          "median": 4.93,
+          "min": 4.909999999999999,
+          "max": 5.13
+        },
+        "process_peak_rss_bytes": {
+          "median": 1134706688,
+          "min": 1131839488,
+          "max": 1135542272
+        },
+        "peak_working_bytes": {
+          "median": 1077322284,
+          "min": 1077322284,
+          "max": 1077322284
+        },
+        "released_working_bytes": {
+          "median": 1077322284,
+          "min": 1077322284,
+          "max": 1077322284
+        },
+        "dp_seconds": {
+          "median": 2.410592208,
+          "min": 2.389966583,
+          "max": 2.52154525
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 4.592663458999596,
+          "min": 4.572354500000074,
+          "max": 4.605090666998876
+        },
+        "cpu_seconds": {
+          "median": 4.57,
+          "min": 4.56,
+          "max": 4.59
+        },
+        "process_peak_rss_bytes": {
+          "median": 1134264320,
+          "min": 1127841792,
+          "max": 1134657536
+        },
+        "peak_working_bytes": {
+          "median": 1077273836,
+          "min": 1077273836,
+          "max": 1077273836
+        },
+        "released_working_bytes": {
+          "median": 1077273836,
+          "min": 1077273836,
+          "max": 1077273836
+        },
+        "dp_seconds": {
+          "median": 2.234544542,
+          "min": 2.224506584,
+          "max": 2.241072209
+        }
+      },
+      "paired_wall_ratio": 0.9313633213437706,
+      "paired_cpu_ratio": 0.9307535641547864,
+      "paired_rss_ratio": 0.9996101477107007
+    },
+    {
+      "workload": "roots64-positive-default",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 30.59498112499932,
+          "min": 30.475237250000646,
+          "max": 30.638334708997718
+        },
+        "cpu_seconds": {
+          "median": 30.580000000000002,
+          "min": 30.43,
+          "max": 30.6
+        },
+        "process_peak_rss_bytes": {
+          "median": 534282240,
+          "min": 530120704,
+          "max": 535117824
+        },
+        "peak_working_bytes": {
+          "median": 205539688,
+          "min": 205539688,
+          "max": 205539688
+        },
+        "released_working_bytes": {
+          "median": 70938352,
+          "min": 70938352,
+          "max": 70938352
+        },
+        "dp_seconds": {
+          "median": 15.286129167,
+          "min": 15.238129292,
+          "max": 15.476430625
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 28.089522666003177,
+          "min": 28.072771084000124,
+          "max": 28.3284706250015
+        },
+        "cpu_seconds": {
+          "median": 28.060000000000002,
+          "min": 28.05,
+          "max": 28.29
+        },
+        "process_peak_rss_bytes": {
+          "median": 531922944,
+          "min": 529170432,
+          "max": 532332544
+        },
+        "peak_working_bytes": {
+          "median": 205491240,
+          "min": 205491240,
+          "max": 205491240
+        },
+        "released_working_bytes": {
+          "median": 70889904,
+          "min": 70889904,
+          "max": 70889904
+        },
+        "dp_seconds": {
+          "median": 14.075891292,
+          "min": 13.94184825,
+          "max": 14.107901875
+        }
+      },
+      "paired_wall_ratio": 0.9211666131983772,
+      "paired_cpu_ratio": 0.9217877094972068,
+      "paired_rss_ratio": 0.9955841766329346
+    },
+    {
+      "workload": "roots-all-eta0-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 5.783746458000678,
+          "min": 5.712091125002189,
+          "max": 5.839447416001349
+        },
+        "cpu_seconds": {
+          "median": 5.75,
+          "min": 5.69,
+          "max": 5.8100000000000005
+        },
+        "process_peak_rss_bytes": {
+          "median": 728530944,
+          "min": 727400448,
+          "max": 729268224
+        },
+        "peak_working_bytes": {
+          "median": 1892627035,
+          "min": 1892627035,
+          "max": 1892627035
+        },
+        "released_working_bytes": {
+          "median": 1079868955,
+          "min": 1079868955,
+          "max": 1079868955
+        },
+        "dp_seconds": {
+          "median": 2.810953,
+          "min": 2.794965459,
+          "max": 2.882869292
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 5.467968166998617,
+          "min": 5.4321215839991055,
+          "max": 5.532890917002078
+        },
+        "cpu_seconds": {
+          "median": 5.44,
+          "min": 5.41,
+          "max": 5.5
+        },
+        "process_peak_rss_bytes": {
+          "median": 727597056,
+          "min": 726925312,
+          "max": 728236032
+        },
+        "peak_working_bytes": {
+          "median": 1892578587,
+          "min": 1892578587,
+          "max": 1892578587
+        },
+        "released_working_bytes": {
+          "median": 1079820507,
+          "min": 1079820507,
+          "max": 1079820507
+        },
+        "dp_seconds": {
+          "median": 2.666977666,
+          "min": 2.659446541,
+          "max": 2.701758166
+        }
+      },
+      "paired_wall_ratio": 0.9475024814575366,
+      "paired_cpu_ratio": 0.946643717728055,
+      "paired_rss_ratio": 0.9993468027118949
+    },
+    {
+      "workload": "nni1024-eta0-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 1.998840582997218,
+          "min": 1.9955221249983879,
+          "max": 2.01212624999971
+        },
+        "cpu_seconds": {
+          "median": 1.98,
+          "min": 1.98,
+          "max": 1.99
+        },
+        "process_peak_rss_bytes": {
+          "median": 427573248,
+          "min": 422150144,
+          "max": 427687936
+        },
+        "peak_working_bytes": {
+          "median": 534354668,
+          "min": 534354668,
+          "max": 534354668
+        },
+        "released_working_bytes": {
+          "median": 534354668,
+          "min": 534354668,
+          "max": 534354668
+        },
+        "dp_seconds": {
+          "median": 0.95541375,
+          "min": 0.952693959,
+          "max": 0.963574792
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 1.8892952080022951,
+          "min": 1.8770661249982368,
+          "max": 1.903712125000311
+        },
+        "cpu_seconds": {
+          "median": 1.87,
+          "min": 1.86,
+          "max": 1.8800000000000001
+        },
+        "process_peak_rss_bytes": {
+          "median": 421658624,
+          "min": 421642240,
+          "max": 427425792
+        },
+        "peak_working_bytes": {
+          "median": 534306220,
+          "min": 534306220,
+          "max": 534306220
+        },
+        "released_working_bytes": {
+          "median": 534306220,
+          "min": 534306220,
+          "max": 534306220
+        },
+        "dp_seconds": {
+          "median": 0.895873583,
+          "min": 0.882884083,
+          "max": 0.896846792
+        }
+      },
+      "paired_wall_ratio": 0.9390774536824827,
+      "paired_cpu_ratio": 0.9396984924623116,
+      "paired_rss_ratio": 0.9988356749204378
+    },
+    {
+      "workload": "spr1024-eta0-8g",
+      "statuses": {
+        "success": 6
+      },
+      "exact_pairs": 3,
+      "before": {
+        "wall_seconds": {
+          "median": 1.98364600000059,
+          "min": 1.9666212090014596,
+          "max": 2.0527524999997695
+        },
+        "cpu_seconds": {
+          "median": 1.96,
+          "min": 1.94,
+          "max": 2.02
+        },
+        "process_peak_rss_bytes": {
+          "median": 422854656,
+          "min": 422608896,
+          "max": 422969344
+        },
+        "peak_working_bytes": {
+          "median": 524100852,
+          "min": 524100852,
+          "max": 524100852
+        },
+        "released_working_bytes": {
+          "median": 524100852,
+          "min": 524100852,
+          "max": 524100852
+        },
+        "dp_seconds": {
+          "median": 0.931781292,
+          "min": 0.930995166,
+          "max": 0.952085833
+        }
+      },
+      "after": {
+        "wall_seconds": {
+          "median": 1.847274040999764,
+          "min": 1.8469767499991576,
+          "max": 1.865184499998577
+        },
+        "cpu_seconds": {
+          "median": 1.83,
+          "min": 1.83,
+          "max": 1.84
+        },
+        "process_peak_rss_bytes": {
+          "median": 414924800,
+          "min": 414466048,
+          "max": 421085184
+        },
+        "peak_working_bytes": {
+          "median": 524052404,
+          "min": 524052404,
+          "max": 524052404
+        },
+        "released_working_bytes": {
+          "median": 524052404,
+          "min": 524052404,
+          "max": 524052404
+        },
+        "dp_seconds": {
+          "median": 0.877013083,
+          "min": 0.866147458,
+          "max": 0.8775455
+        }
+      },
+      "paired_wall_ratio": 0.9312518670161988,
+      "paired_cpu_ratio": 0.9336734693877552,
+      "paired_rss_ratio": 0.98181747693262
+    }
+  ],
+  "measurement_audit": {
+    "status": "verified",
+    "primary_processes": 48,
+    "primary_statuses": {
+      "success": 48
+    },
+    "exact_primary_pairs": 24,
+    "scalar_score_and_eta_comparisons": 68067,
+    "logical_evaluations_per_engine_measured": 68133,
+    "internal_warmup": "Each process also independently checks same scores/evaluation counts against its fresh-backend internal warmup",
+    "phase_pairs": 4,
+    "large_cli_processes": 6,
+    "large_cli_statuses": {
+      "partial": 6
+    },
+    "independent_large_final_dense_verifications": 6,
+    "allocation_diagnostic": [
+      {
+        "kind": "instrumented_allocation_counts_not_timing",
+        "species": 1000,
+        "nodes": 1999,
+        "solves": 128,
+        "allocations": 128,
+        "allocated_bytes": 2046976,
+        "checksum": 10360012523844502915,
+        "working_bytes": 304712
+      },
+      {
+        "kind": "instrumented_allocation_counts_not_timing",
+        "species": 1000,
+        "nodes": 1999,
+        "solves": 128,
+        "allocations": 128,
+        "allocated_bytes": 2046976,
+        "checksum": 10360012523844502915,
+        "working_bytes": 256264
+      }
+    ],
+    "existing_timing_counters": "All preexisting counters exact across4 phase pairs; paired kernel calls separately reconciled to logical input counts",
+    "scope": "Independent reconstruction of commands/input/helper/core/library identities, exact time -l peak RSS and CPU, phase-exclusive sums, native verifier and real partial reasons. No full ML convergence or whole-ML speed claim."
+  },
+  "large_cli": [
+    {
+      "status": "verified",
+      "science_fields": 17,
+      "accounted_working_memory": [],
+      "scores": {
+        "feasible": true,
+        "log_sequence": -473518.1092858494,
+        "log_reconciliation": -54300.866013944586,
+        "log_ascertainment_correction": 0.38800031732447976,
+        "log_parameter_prior": 0,
+        "objective_value": -527818.975299794,
+        "objective_kind": "joint_tree_ml"
+      },
+      "search": {
+        "seed": 0,
+        "exhaustive": false,
+        "stop_reason": "max-evaluations",
+        "evaluations": 25000,
+        "accepted_moves": 1,
+        "branch_updates": 0,
+        "rounds": 1,
+        "root_search_mode": "fixed",
+        "root_scan": "all_edges_when_enabled",
+        "topology_moves": "spr",
+        "spr_radius": 5,
+        "candidate_refinements": 24,
+        "root_moves": 0,
+        "spr_moves": 0,
+        "root_candidates": 0,
+        "root_eta_profile_enabled": false,
+        "root_eta_evaluations": 0,
+        "topology_candidates": 25000,
+        "stall_rescue_candidates": 0,
+        "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+        "local_msc_selected_extra": 0,
+        "local_msc_selection_rounds": 0,
+        "local_msc_profile_evaluations_charged": 0,
+        "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+        "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+        "parameter_warmup_round_cap": 5,
+        "final_verification_evaluations": 1,
+        "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+        "branch_trial_bounds": [
+          0,
+          10
+        ],
+        "initialized_branches": 0
+      },
+      "solver": {
+        "extinction_residual": 7.771561172376096e-16,
+        "mean_progeny_spectral_radius_upper_bound": 0.9960292379677098,
+        "final_reconciliation_verifier": "fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums",
+        "optimized_recipient_policy": "legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species",
+        "nni_candidate_policy": "ordered_stream_lazy_move_materialization",
+        "linear_solver_policy": "tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder",
+        "current_parameter_generation_solves": {
+          "iterative": 0,
+          "dense": 0,
+          "triangular": 0,
+          "structured": 317423,
+          "max_iterations": 0
+        },
+        "current_parameter_generation_cache": {
+          "subtree_hits": 335493,
+          "raw_join_hits": 0,
+          "joins": 313958,
+          "clears": 0,
+          "lru_evictions": 286221,
+          "entries": 31202,
+          "accounted_bytes": 1073728027,
+          "entry_limit": 65536,
+          "accounting_limit_bytes": 1073741824
+        },
+        "root_directional_cache": {
+          "policy": "scoped_lazy_directed_edges_exact_eta_generation",
+          "hits": 0,
+          "stores": 0,
+          "evictions": 0,
+          "peak_accounted_bytes": 0,
+          "entry_limit": 458752,
+          "accounting_limit_bytes": 7516192768
+        },
+        "ascertainment_probability": 0.6784121279872943
+      },
+      "tree_and_trace_exact": true
+    },
+    {
+      "status": "verified",
+      "science_fields": 17,
+      "accounted_working_memory": [],
+      "scores": {
+        "feasible": true,
+        "log_sequence": -473518.1092858494,
+        "log_reconciliation": -54300.866013944586,
+        "log_ascertainment_correction": 0.38800031732447976,
+        "log_parameter_prior": 0,
+        "objective_value": -527818.975299794,
+        "objective_kind": "joint_tree_ml"
+      },
+      "search": {
+        "seed": 0,
+        "exhaustive": false,
+        "stop_reason": "max-evaluations",
+        "evaluations": 45000,
+        "accepted_moves": 1,
+        "branch_updates": 0,
+        "rounds": 1,
+        "root_search_mode": "all",
+        "root_scan": "all_edges_when_enabled",
+        "topology_moves": "spr",
+        "spr_radius": 5,
+        "candidate_refinements": 24,
+        "root_moves": 0,
+        "spr_moves": 0,
+        "root_candidates": 19997,
+        "root_eta_profile_enabled": false,
+        "root_eta_evaluations": 0,
+        "topology_candidates": 25003,
+        "stall_rescue_candidates": 0,
+        "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+        "local_msc_selected_extra": 0,
+        "local_msc_selection_rounds": 0,
+        "local_msc_profile_evaluations_charged": 0,
+        "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+        "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+        "parameter_warmup_round_cap": 5,
+        "final_verification_evaluations": 1,
+        "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+        "branch_trial_bounds": [
+          0,
+          10
+        ],
+        "initialized_branches": 0
+      },
+      "solver": {
+        "extinction_residual": 7.771561172376096e-16,
+        "mean_progeny_spectral_radius_upper_bound": 0.9960292379677098,
+        "final_reconciliation_verifier": "fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums",
+        "optimized_recipient_policy": "legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species",
+        "nni_candidate_policy": "ordered_stream_lazy_move_materialization",
+        "linear_solver_policy": "tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder",
+        "current_parameter_generation_solves": {
+          "iterative": 0,
+          "dense": 0,
+          "triangular": 0,
+          "structured": 363907,
+          "max_iterations": 0
+        },
+        "current_parameter_generation_cache": {
+          "subtree_hits": 401210,
+          "raw_join_hits": 0,
+          "joins": 360363,
+          "clears": 0,
+          "lru_evictions": 332707,
+          "entries": 31200,
+          "accounted_bytes": 1073687638,
+          "entry_limit": 65536,
+          "accounting_limit_bytes": 1073741824
+        },
+        "root_directional_cache": {
+          "policy": "scoped_lazy_directed_edges_exact_eta_generation",
+          "hits": 609,
+          "stores": 39994,
+          "evictions": 0,
+          "peak_accounted_bytes": 812358128,
+          "entry_limit": 458752,
+          "accounting_limit_bytes": 7516192768
+        },
+        "ascertainment_probability": 0.6784121279872943
+      },
+      "tree_and_trace_exact": true
+    },
+    {
+      "status": "verified",
+      "science_fields": 17,
+      "accounted_working_memory": [],
+      "scores": {
+        "feasible": true,
+        "log_sequence": -473519.13749564055,
+        "log_reconciliation": -50428.519141319106,
+        "log_ascertainment_correction": 0.38800031732447976,
+        "log_parameter_prior": 0,
+        "objective_value": -523947.65663695964,
+        "objective_kind": "joint_tree_ml"
+      },
+      "search": {
+        "seed": 0,
+        "exhaustive": false,
+        "stop_reason": "max-evaluations",
+        "evaluations": 64,
+        "accepted_moves": 1,
+        "branch_updates": 0,
+        "rounds": 1,
+        "root_search_mode": "all",
+        "root_scan": "all_edges_when_enabled",
+        "topology_moves": "spr",
+        "spr_radius": 5,
+        "candidate_refinements": 24,
+        "root_moves": 1,
+        "spr_moves": 0,
+        "root_candidates": 64,
+        "root_eta_profile_enabled": false,
+        "root_eta_evaluations": 0,
+        "topology_candidates": 0,
+        "stall_rescue_candidates": 0,
+        "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+        "local_msc_selected_extra": 0,
+        "local_msc_selection_rounds": 0,
+        "local_msc_profile_evaluations_charged": 0,
+        "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+        "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+        "parameter_warmup_round_cap": 5,
+        "final_verification_evaluations": 1,
+        "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+        "branch_trial_bounds": [
+          0,
+          10
+        ],
+        "initialized_branches": 0
+      },
+      "solver": {
+        "extinction_residual": 7.771561172376096e-16,
+        "mean_progeny_spectral_radius_upper_bound": 0.9960292379677098,
+        "final_reconciliation_verifier": "fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums",
+        "optimized_recipient_policy": "legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species",
+        "nni_candidate_policy": "ordered_stream_lazy_move_materialization",
+        "linear_solver_policy": "tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder",
+        "current_parameter_generation_solves": {
+          "iterative": 0,
+          "dense": 0,
+          "triangular": 0,
+          "structured": 22953,
+          "max_iterations": 0
+        },
+        "current_parameter_generation_cache": {
+          "subtree_hits": 4802,
+          "raw_join_hits": 203,
+          "joins": 21953,
+          "clears": 0,
+          "lru_evictions": 0,
+          "entries": 26597,
+          "accounted_bytes": 550477792,
+          "entry_limit": 65536,
+          "accounting_limit_bytes": 1073741824
+        },
+        "root_directional_cache": {
+          "policy": "scoped_lazy_directed_edges_exact_eta_generation",
+          "hits": 0,
+          "stores": 147,
+          "evictions": 0,
+          "peak_accounted_bytes": 2985864,
+          "entry_limit": 458752,
+          "accounting_limit_bytes": 7516192768
+        },
+        "ascertainment_probability": 0.6784121279872943
+      },
+      "tree_and_trace_exact": true
+    }
+  ],
+  "five_methods": [
+    {
+      "status": "verified",
+      "rows": 560,
+      "statuses": {
+        "success": 560
+      },
+      "native_fresh": 336,
+      "generax_exact_reused": 224,
+      "exact_scientific_fields": 5712,
+      "exceptions": "Only explicitly recorded parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes; other fields exact",
+      "exact_trees_and_traces": 336,
+      "reference": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-numeric-workspace-20261016",
+      "new_timing_conditions": "One frozen c824 full ML + finite sampler continued, no pause/restart, no causal timing claim",
+      "working_memory_byte_differences": 0,
+      "working_memory_delta_range_bytes": [
+        0,
+        0
+      ]
+    },
+    {
+      "status": "verified",
+      "rows": 5,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "native_fresh": 3,
+      "generax_exact_reused": 2,
+      "exact_scientific_fields": 51,
+      "exceptions": "Only explicitly recorded parameter_diagnostics.DTL_rate_cache_peak_accounted_bytes; other fields exact",
+      "exact_trees_and_traces": 3,
+      "reference": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/fair-numeric-workspace-scale-20261016",
+      "new_timing_conditions": "One frozen c824 full ML + finite sampler continued, no pause/restart, no causal timing claim",
+      "working_memory_byte_differences": 0,
+      "working_memory_delta_range_bytes": [
+        0,
+        0
+      ]
+    }
+  ],
+  "five_independent_audits": [
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "d55d8b15eb635d6d7867a1bc850be5935c86b6ff2f936d741ebd62a2c9890e2c"
+    },
+    {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 5,
+        "exact_process_peak_rss": 5,
+        "command_contracts": 5,
+        "native_schema_budget_trace": 3,
+        "independent_RF": 6,
+        "independent_family_means": 5
+      },
+      "rows": 5,
+      "datasets": 1,
+      "statuses": {
+        "timeout": 2,
+        "partial": 3
+      },
+      "reused": 2,
+      "protocol_sha256": "cfd43fcbf01cb8f8620dc75f6ee7aad55f3a13899cc553a83bfd4558087f21b0"
+    }
+  ],
+  "archival_versions": [
+    {
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/after-v1",
+      "provenance_sha256": "371e52a813e6e74a83c80dcd6f22acbcde2400c2969453e36ff4571eb157b0fb",
+      "binary_sha256": "8ab78b6bca2e31d56e959b9f42162eb2e7a4b85b385ec274d4f4380dafbfbed0"
+    },
+    {
+      "path": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/solver-traversal-20261016/after-v2",
+      "provenance_sha256": "cd1decd3b5d7b64c8412223e2f94f2621a45e1f204cf963b9ec08473c4629fbf",
+      "binary_sha256": "8ab78b6bca2e31d56e959b9f42162eb2e7a4b85b385ec274d4f4380dafbfbed0"
+    }
+  ],
+  "preservation": {
+    "original_bundle_files": 21,
+    "fixed_full_inputs": 6,
+    "current_c824_executable_core_libraries_unchanged": true,
+    "historical_b787_and_libraries_unchanged": true,
+    "baseline_and_final_sources_verified": true,
+    "no_existing_job_signals_or_restart": true,
+    "no_push_publication_or_new_remote": true,
+    "heartbeat": "Deleted at user request before this task; no recurring automation created or resumed"
+  },
+  "live_before": {
+    "utc": "2026-10-16T13:25:56.497419+00:00",
+    "boot_time_utc": "2026-10-16T07:31:35+00:00",
+    "target": "full-convergence-progress-20261016",
+    "runs": {
+      "full-convergence-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792051241.858859,
+        "latest_sample": "01503.txt",
+        "caller_offset": 57380
+      },
+      "full-postorder-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792039965.5220218,
+        "latest_sample": "01656.txt",
+        "caller_offset": 58360
+      },
+      "full-convergence-progress-20261016": {
+        "pid": 7913,
+        "state": "R",
+        "elapsed": "05:48:33",
+        "cpu": "347:07.25",
+        "rss_bytes": 1503592448,
+        "latest_sample": "00371.txt",
+        "caller_offset": 62532,
+        "progress": {
+          "timestamp_utc": "2026-10-16T13:25:29Z",
+          "elapsed_seconds": 20885.128046875,
+          "event": "periodic",
+          "scope": "search",
+          "stage": "dtlx_eta0_boundary",
+          "phase": "spr_scan",
+          "search_id": 1,
+          "round": 17,
+          "evaluations": 25973194,
+          "total_evaluations": 25973194,
+          "log_likelihood": -513206.03667722293,
+          "objective": -513206.03667722293,
+          "objective_delta_since_previous": 0,
+          "round_objective_improvement": 0,
+          "rss_bytes": 1494089728,
+          "peak_rss_bytes": 1725546496,
+          "snapshot_age_seconds": 0.036914625,
+          "stop_reason": "",
+          "exit_code": null
+        }
+      }
+    },
+    "reviewed_phase_offsets": [
+      57380,
+      58360
+    ]
+  },
+  "live_final": {
+    "utc": "2026-10-16T13:57:12.966705+00:00",
+    "boot_time_utc": "2026-10-16T07:31:35+00:00",
+    "target": "full-convergence-progress-20261016",
+    "runs": {
+      "full-convergence-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792051241.858859,
+        "latest_sample": "01503.txt",
+        "caller_offset": 57380
+      },
+      "full-postorder-8g-diagnostic": {
+        "state": "interrupted_by_host_reboot",
+        "converged": false,
+        "exit_code": null,
+        "last_run_started_utc": 1792039965.5220218,
+        "latest_sample": "01656.txt",
+        "caller_offset": 58360
+      },
+      "full-convergence-progress-20261016": {
+        "pid": 7913,
+        "state": "R",
+        "elapsed": "06:19:49",
+        "cpu": "378:17.44",
+        "rss_bytes": 1719173120,
+        "latest_sample": "00405.txt",
+        "caller_offset": 62532,
+        "progress": {
+          "timestamp_utc": "2026-10-16T13:56:59Z",
+          "elapsed_seconds": 22775.679877334,
+          "event": "periodic",
+          "scope": "search",
+          "stage": "dtlx_eta0_boundary",
+          "phase": "spr_scan",
+          "search_id": 1,
+          "round": 18,
+          "evaluations": 27719530,
+          "total_evaluations": 27719530,
+          "log_likelihood": -513201.70929140813,
+          "objective": -513201.70929140813,
+          "objective_delta_since_previous": 0,
+          "round_objective_improvement": 0,
+          "rss_bytes": 1717829632,
+          "peak_rss_bytes": 1725546496,
+          "snapshot_age_seconds": 0.006745292,
+          "stop_reason": "",
+          "exit_code": null
+        }
+      }
+    },
+    "reviewed_phase_offsets": [
+      57380,
+      58360
+    ]
+  },
+  "limits": "Single shared-host balanced synthetic1000x10000 fixed input,3 alternating pairs/condition. Fixed-work performance is not complete ML speed or convergence ETA. Finite/infinite input checks unchanged. Memory accounting savings are not process RSS savings; constructor temporary layouts remain. Full ML convergence/final fitted-state rescore pending.",
+  "evidence_sha256": {
+    "allocations-after-command.json": "37a3f98eca7b716e0cd2bdf9a3a63ee1e23c0a79f9289df7ebdd0e899a587a2e",
+    "allocations-after.json": "970029daa5015493aa7b3130ee727c2af0e7bc7fe8317e121a4495d986b00341",
+    "allocations-before-command.json": "883eb383d786693d8013e656c2389da5e90ff9ae42c14c073887aac52438bc80",
+    "allocations-before.json": "4d258878eddd70da55e0bf9901e1ed3d159318b9c28a31dc8aad16f4acb31d7e",
+    "audit.py": "f8a61e961258f01b86428ae522197149db61bbfcf983b945f8b1eaaa0bf98080",
+    "audit.py.log": "604e92b27f072603934a74170c7bde07e4d9424c9f327459956da18efe505e3f",
+    "build.log": "336143f955dd6833f6472d3a374035ab10fa5d4ea7907c04857b62a4a3969f31",
+    "cli-summary.json": "abd5167e4fc207f277153f8302c1c772ee71beaeecbae445e76f227fda1f87de",
+    "correctness.log": "fc7533c2760dcfc90b65d86828f849cbc26af202d0cb02b2ff669c61e288bd79",
+    "correctness.py": "316628f4a11026218ef25fbddbb4e403f7e98837bf603866c6b7ec2667814cf7",
+    "finalize.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "finalize.py": "329897839f8a8c85c4ec72ebfbcfce815fcdfffef97760ebd9df6c95e617e6b8",
+    "five-scale-audit.json": "72a997023f45862830810c6e0612adedf5e5f33e59fb51cd9253f50508d36a94",
+    "five-scale-audit.log": "94e20da47e88f07bf2ce24242baedd10ad2aec4a487e8b6743d4a4939afd6597",
+    "five-scale-command.json": "4e0d3a274a0f491807609ea7146c6b2ee9e3d098c65417f0a742d0ec9af9f076",
+    "five-scale-exact.json": "283b3cc3cf13ab5d0256bfe4571fb4691ad5cdd44ea3e35b31241aa99eb1747b",
+    "five-scale-run.log": "7627342909eba5114f6431d520f1d5ac1a277dfdc0a5ebb726d377c347c801b9",
+    "five-standing-audit.json": "57b2e668b8b37f71e8929ad1852293c9ce14ec0c98397064beb7e5b9891681df",
+    "five-standing-audit.log": "4f5c69b75f57f1e194e2612cda9bca5e5deadd0d507974aaeda8f159a73e8b80",
+    "five-standing-command.json": "4156ef629a7cb7e3d4406be751dbac3e9464af98ea16bff221536f1d7a3c5dcd",
+    "five-standing-exact.json": "b35e4fd4ce975665664efae5d8422b71b136505fe6778b5c6fbbb74a8b8893e0",
+    "five-standing-run.log": "b2dcad8db99faa8ffa09a47d0e1cbfbd8e1e460b83c3e8db38b500a825501fcd",
+    "five-summary.json": "240bb2857b2995d8174857d78c1b816b19929a93e48514685cdfd48509f6cb13",
+    "five.py": "fffca3613edd139f45a7a4c7d9068be37cd5b8648be277eeac9cac3bcfd051b4",
+    "five.py.log": "5a10aa9760f97e2da838cf508e188b0d25a0e145758e9d33953ae56674d4d321",
+    "large-cli-eta0-all-roots-nni-spr-exact.json": "7ada05aed44ba047d440e7cefdaf9439cb8ad6ed836ab435d4066e40597da342",
+    "large-cli-eta0-fixed-roots-nni-spr-exact.json": "c54ff4c2ccf64080c7053ff05816d95a83d517c571b6ac0748c7f179e0f9e9f8",
+    "large-cli-positive-eta-all-roots-prefix-exact.json": "bc82134e8a3ae97544fb15a0285b5f16562e1443639cf90972edfdbc71a75c98",
+    "large-cli-protocol.json": "1f5b1c8b6e74525edc78f3e4ce511515e52f18bd2fdd032c43c551e36acbf161",
+    "large-cli-results.json": "81cbb9963d7654fb18d70de1373eee12cbc43db81c53d048553e0059260f82b4",
+    "large-cli-summary.json": "10634cc94b1841c3a0bc79f7877d230b3c334ac657e1114dfa8cfa675859babd",
+    "large_cli.py": "23483557ff0873e8bbee35bdb600a4496e316025a1ba622badc25673788eca85",
+    "large_cli.py.log": "03336a01fa3bc33de828f5e1c0188ae4262c527c4254995a0696d1027dbafd73",
+    "live-after-five.json": "a21663ecf7276c73774e8922489ea8a48035e38e1166b3a1da9340c0f64f9b9e",
+    "live-after-primary.json": "20fb28b42ff73090820043daaf20d53e8f4bc89dbe63a3f8fc3f946448922219",
+    "live-before-five.json": "b884966119ff4b30b8b863c6440b69b1bcb531fef0db1931c365712bfc73f95b",
+    "live-before-primary.json": "0905d90233d19ad8039e2a7c2f697f12e9b9e1a91d7fa1bbe0e23c3046be2574",
+    "live-final.json": "39eb07a0dd016666fda4a2adf69b9777b2f3d8c12361ed1454c7d3c95bd97b19",
+    "measurement-audit.json": "0ddc52c3b1cff3eb851b3bf1b84727bf801e69f077f5adb90584551032306536",
+    "native-details.log": "37afa4597942feefa987ab007e3dffac0393def12e203795d768fcc64bcc8e59",
+    "native.log": "0e477c4a106ad6a8623917dbb6f1d2a7112aa7b4942714dbe0828c9dddd1d675",
+    "oracle-summary.json": "0f091fdaa30b68494e199ffdc28b33af8f23262e54c457ceeaab2a9ccb59dfab",
+    "oracle.log": "1b0d9632cda2b1e86a4e59608d0cab76883de7d191b3b6c4768d65f57d2187c5",
+    "primary-protocol.json": "347b21ad284b76858988fa832eae41942fcc08fbc7ad214ee56956eacb7708ff",
+    "primary-results.json": "e1a57c0460859c87f3fd220cf24d2cd89adb2db85e6c689f1d3b82bd93aded5d",
+    "primary-summary.json": "79df70c3039233cd86d6b37d121d58db6b33b1b132b07708cfe17233da9b0312",
+    "primary.py": "a098c77dd14e28ee98779e06ef9a8975c10c1bf206d41acb663593f0e2989c1f",
+    "primary.py.log": "a6bcae18ddc552e4a72611c74b10bbdf0e79b7a8520aaf2342517d1f6671129a",
+    "profile-protocol.json": "739e3f09e1354e28ef2f71c2c7d2e608d4663bf023d6271a4086573de75bccec",
+    "profile-results.json": "4a897b3075815240c1e2dec040dd4776d06d5ea6e9968e8745946cdac7d70b47",
+    "profile.py": "c7c6018a2cdb5dc3345d24374789cb8557f4573dd2e84c8d9231fa29b82dd392",
+    "profile.py.log": "3689e73bd1a5582c1adf90bb002a9d279be28dd51e6822966521950be2135011",
+    "run_all.log": "0633badeea57ac7e5db012d67aeb2aec69c44c3c17971deb472bcf0b9723078b",
+    "run_all.py": "9c63a0452f89f5425a5019b1118a2bd8b8bdeb780d513e0d845760980f8068c8",
+    "sanitize-build.log": "881d7653b5bc25a460baf9751448f5db5c0b1e6c891f3360a3be8f0b281c9861",
+    "sanitize-details.log": "93b3a0d6673e57d02c26d366904e89da6e0c9be835ab6208d65b4d2d0bcd87d0",
+    "sanitize.log": "4299abdb326dc3ec8d34fb0916ecb7921b4277238bee6bb00e7fdb4ad3d8e442",
+    "secondary.py": "73a05a5eca053ada0549327792988f7f52a965ca57435e359cb530b9f00049e7",
+    "secondary.py.log": "d85457b3f8ec4b9e6111ab28d0f62369fee0dfebdfe929c47214c75c54ae3d4b",
+    "update_status.py": "a5a8b573cf3bb23a9ce936094df536e702998e5a5a7bb64a32f100f8f20ce363"
+  }
+}

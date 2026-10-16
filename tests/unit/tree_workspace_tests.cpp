@@ -21,12 +21,33 @@ bool exact(const std::vector<double>& a,const std::vector<double>& b) {
     return true;
 }
 std::string tree(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "s"+std::to_string(a);const auto m=ladder?b-1:(a+b)/2;return "("+tree(a,m,ladder)+","+tree(m,b,ladder)+")";}
+// Exercise the native solver on a deep layout without changing the CLI's
+// intentional Newick nesting limit. Construct parent/child links directly.
+aioi::Tree native_ladder(unsigned leaves) {
+    aioi::Tree result;result.nodes.push_back({"s0",{},{},{}});
+    for(unsigned i=1;i<leaves;++i) {
+        const auto child=result.nodes.size();result.nodes.push_back({"s"+std::to_string(i),{},{},{}});
+        const auto parent=result.nodes.size();result.nodes.push_back({{}, {}, {result.root,child}, {}});
+        result.nodes[result.root].parent=parent;result.nodes[child].parent=parent;result.root=parent;
+    }
+    return result;
+}
+aioi::Tree reversed_ids(const aioi::Tree& source) {
+    auto result=source;const auto n=source.nodes.size();result.root=n-1-source.root;
+    for(std::size_t i=0;i<n;++i) {
+        auto node=source.nodes[i];
+        if(node.parent) node.parent=n-1-*node.parent;
+        for(auto& child:node.children) child=n-1-child;
+        result.nodes[n-1-i]=std::move(node);
+    }
+    return result;
+}
 }
 int main() {try {
     std::mt19937_64 rng(2026101607);std::uniform_real_distribution<double> uniform(0,1);
-    for(unsigned leaves:{1U,2U,4U,8U,32U,64U,128U,1000U}) for(bool ladder:{false,true}) {
-        if(ladder&&leaves>128) continue;
-        const auto species=aioi::parse_newick(tree(0,leaves,ladder)+";",true);const auto n=species.nodes.size();
+    for(unsigned leaves:{1U,2U,4U,8U,32U,64U,128U,1000U}) for(bool ladder:{false,true}) for(bool reverse:{false,true}) {
+        const auto parsed=ladder&&leaves>128?native_ladder(leaves):aioi::parse_newick(tree(0,leaves,ladder)+";",true);
+        const auto species=reverse?reversed_ids(parsed):parsed;const auto n=species.nodes.size();
         std::vector<double> a(n),l(n),r(n),c(n);
         for(std::size_t i=0;i<n;++i) {a[i]=1+uniform(rng);c[i]=.1*uniform(rng)/static_cast<double>(n);if(!species.nodes[i].leaf()) {l[i]=.1*uniform(rng);r[i]=.1*uniform(rng);}}
         aioi::detail::TreeTransferSolve model(species,a,l,r,c);
@@ -51,7 +72,10 @@ int main() {try {
         std::vector<double> source(n,1);const auto original=source;bool caught=false;
         try {model.solve_inplace(source,0);}catch(const aioi::Error&) {caught=true;}
         expect(caught&&exact(source,original),"Invalid tolerance changed RHS");
-        expect(model.working_memory_bytes()==legacy.working_memory_bytes(),"Workspace added retained bytes");
+        source.push_back(0);const auto wrong_shape=source;caught=false;
+        try {model.solve_inplace(source);}catch(const aioi::Error&) {caught=true;}
+        expect(caught&&exact(source,wrong_shape),"Invalid RHS shape changed input");
+        expect(model.working_memory_bytes()<legacy.working_memory_bytes(),"Compact sweeps/dead scratch reuse did not reduce retained bytes");
     }
     expect(restored>100,"Insufficient genuine residual failures for restoration test");
     std::cout<<"Tree workspace checks="<<checks<<"; restored residual failures="<<restored<<"; archived bits and post-failure retries exact\n";
