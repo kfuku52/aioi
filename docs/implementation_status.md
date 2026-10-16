@@ -68,6 +68,16 @@ RSS1721974784 bytes). Both remain active without stop/restart. Evidence:
 [reference phase transition](validation/full10k-reference-phase-transition-20261016.json).
 No product change; prior tests/five-method audits remain applicable.
 
+2026-10-16 13:24 JST: target b787 remains at eta0 boundary, RSS1582907392
+bytes. Reference f4 now samples root eta profiling/Brent/DTL evaluation.
+Its last60min64 hash-verified snapshots span RSS1577730048..6930939904 bytes;
+latest6223151104. Last5min6 samples stay6222970880..6223151104 bytes.
+Growth coincides with root-eta work; no live cache/allocation decomposition or
+leak-free claim is available. Host memory_pressure reports71% free. Retain
+the existing cache settings and both active runs without stop/restart.
+Evidence: [reference root-eta RSS](validation/full10k-reference-root-eta-rss-20261016.json).
+This is an observation update only; no repeated test or benchmark runs.
+
 Frozen b787699c is running the immutable1000-species/10000-gene JC100 input
 with DTLX ML/all roots/SPR5/K24/threads1,7168MiB root+1024MiB inside, explicit
 1e12 evaluation cap/100000 rounds, no external deadline. **Full convergence is
