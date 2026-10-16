@@ -30,6 +30,19 @@ results are retained. Their stable additional accuracy benefit has not been
 established; [conclusions and restart conditions](docs/dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14)
 record the decision and the work required before another broad comparison.
 
+The figures below use fixed illustrative inputs and selected representative
+histories. X1 leaves the biological cause of discordance unspecified.
+
+Duplication, transfer, loss and topological discordance
+([PDF](assets/readme/four-scenarios-compact.pdf)):
+
+![Illustrative duplication, transfer, loss and X1 discordance histories](assets/readme/four-scenarios-compact.png)
+
+The same observed species and gene trees explained by DL, DTL and DTLX
+([PDF](assets/readme/discordance-dl-dtl-dtlx-compact.pdf)):
+
+![The same observed S and G under DL, DTL and DTLX](assets/readme/discordance-dl-dtl-dtlx-compact.png)
+
 Build with a C++20 compiler and CMake >=3.20:
 
 ```sh

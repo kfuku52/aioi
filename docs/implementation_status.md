@@ -1,5 +1,18 @@
 # Implementation status
 
+## README reconciliation illustrations (2026-10-16)
+
+Documentation only: README now displays the four event scenarios and the
+fixed-input DL/DTL/DTLX comparison, with links to both original vector PDFs in
+`assets/readme/` and PNG previews. The scenario sheet omits a standalone species
+tree; the comparison shows the shared S and G once each. X1 remains
+cause-unspecified (RQ-06); the figures add no inference or CLI support claim.
+All four copied assets match their finalized source SHA-256 hashes, README
+asset links resolve, and both PDFs retain one page with Helvetica 8 pt.
+Native builds, CTest and five-method benchmarks were not rerun: no native,
+optimizer, model or performance code changed. The original specification bundle
+is untouched.
+
 ## Streaming SPR generation and compact ranked candidates (2026-10-15)
 
 M4/M6 progress, RQ-10/12/17/18/20/21: `SprCandidates` generates the exact legacy
