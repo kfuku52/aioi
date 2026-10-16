@@ -85,6 +85,12 @@ bool TreeTransferSolve::provably_non_m_matrix() const {
 std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,double tolerance) const {
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
+    auto result=source;solve_inplace(result,tolerance);return result;
+}
+void TreeTransferSolve::solve_inplace(std::vector<double>& result,double tolerance) const {
+    const auto& source=result;
+    if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
+        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
     // Every source entry is written in postorder before it is read. Every
     // non-root incoming entry is written by its parent in preorder. Retain
     // capacity without clearing values that these passes fully overwrite;
@@ -106,7 +112,14 @@ std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,d
         valid&=std::isfinite(total_source_[id]);
     }
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer RHS elimination value");
-    std::vector<double> result(size_);
+    // Total-source elimination values are dead after this postorder. Borrow
+    // their existing storage for an exact contiguous snapshot of the RHS.
+    // Keep the original scalar passes and returned-double residual independent.
+    total_source_.assign(source.begin(),source.end());
+    struct Restore {
+        std::vector<double>& rhs;const std::vector<long double>& originals;bool committed=false;
+        ~Restore() {if(!committed) std::copy(originals.begin(),originals.end(),rhs.begin());}
+    } restore{result,total_source_};
     for(auto it=order_.rbegin();it!=order_.rend();++it) {
         const auto id=*it;
         result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
@@ -133,11 +146,11 @@ std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,d
         long double value=static_cast<long double>(diagonal_[id])*result[id]-recipient_[id]*incomparable_[id];
         if(left_child_[id]!=size_) {value-=static_cast<long double>(left_[id])*result[left_child_[id]];value-=static_cast<long double>(right_[id])*result[right_child_[id]];}
         valid&=std::isfinite(value);
-        residual=std::max(residual,std::abs(value-source[id]));
+        residual=std::max(residual,std::abs(value-total_source_[id]));
     }
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer residual value");
     if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
-    return result;
+    restore.committed=true;
 }
 std::size_t TreeTransferSolve::working_memory_bytes() const {
     std::size_t bytes=sizeof(*this)+(order_.capacity()+left_child_.capacity()+right_child_.capacity())*sizeof(NodeId);

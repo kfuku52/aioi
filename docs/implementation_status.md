@@ -1,5 +1,81 @@
 # Implementation status
 
+## Owned numeric RHS and paired recipient aggregation (2026-10-16)
+
+The adopted executable is
+`759dda57b666f7cdc531a1bcf9e77f18bb9a6706e41698c43313959381857b56`,
+measured against the frozen actual afa66 executable/core/headers/libraries from
+7d2b66e. Separate builds preserve the running c824 ML and all historical work.
+Leaf/join transfers its owned RHS into the structured solver and returns that
+buffer as the solution. Dead postorder scratch holds an exact contiguous RHS
+snapshot; failure restores it before the same-equation Neumann/LU fallback.
+Original scalar passes, arithmetic order, returned-double positive-sibling
+residual checks and tolerances remain unchanged. Large optimized joins process
+two independent recipient lanes over shared immutable layout, preserving each
+lane's scalar sum/cancellation/positive-exception order. Scratch is overwritten
+between calls and fully included in backend memory accounting. Original logical
+timing counters remain exact; an additive paired-call counter distinguishes
+shared kernels. No cache, search, acceptance or stopping condition is relaxed.
+
+Release40/40 (35 ordinary native +5 research benchmark tests) and ASan/UBSan35/35
+passed, detect_leaks=0/no LSan claim. Frozen legacy-solver comparisons make3367
+checks including306 actual residual failures with bit-exact RHS restoration;
+paired-recipient tests make71151 checks against frozen scalar and independent
+positive-sum oracles. 48 old/new CLI cases have816 exact scientific field groups,
+excluding only the recorded byte-accounting field (12 cases, +24bytes). Separate
+new-binary Decimal80 wire replay48 and saved-state restoration48 passed, maximum
+error3.552713678800501e-15. These small fixtures are not a full10000-gene traceback.
+
+Eight unchanged1000-species/10000-gene fixed workloads, three serial alternating
+pairs each, fresh-backend warmup1+measured1, produce48 success/24 exact pairs,
+68067 scalar score/eta comparisons and68133 measured logical evaluations per
+engine. Existing numeric-cache and timing counters are exact. Positive eta.3
+whole-process wall medians (input+warmup included) improve:64 roots2.734→2.505s,
+NNI2565.530→4.967s, SPR2565.383→4.956s; ordinary-cache64 roots33.867→31.158s.
+Median paired ratios are.9177/.8981/.9206/.9167 respectively. All three pairs
+improve in these conditions. Actual two-root eta profiling23.623→22.584s has
+median paired ratio.9560 but one slower pair; a stable universal multiplier is
+not established. Separate profiling shows recipient aggregation34..37% shorter;
+tree solve changes little and remains the largest positive-eta numerical cost.
+An allocation-only diagnostic counts384→128 allocations/128 solves (input
+creation included), with exact checksum and unchanged304712-byte solver scratch.
+This does not measure whole-ML allocations or a threefold RSS reduction.
+
+Large-backend scratch increases96496bytes (about94.23KiB); observed process peak
+RSS medians remain broadly similar, with increases as well as decreases of a
+few MiB. Root128/inside64MiB defaults, large7168/1024MiB cache configuration and
+the rate-backend accounting cap are unchanged; these are not process RSS limits.
+Primary measurements have profiling off and no overlapping build/test/oracle;
+the existing full ML/sampler continue on the shared host. No full-ML speed/RSS
+or convergence-time extrapolation follows. A slower initial fused-residual
+prototype and an intermediate timing-test failure are preserved and rejected.
+
+Six full-size old/new fixed-parameter CLI processes preserve17 field groups,
+tree and search trace exactly. All are feasible exit6 partial/max-evaluations;
+all6 pass `fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums`.
+The actual final executable's standing five-method refresh has560/560 success,
+336 fresh aioi DL/DTL/DTLX and224 exact-reused GeneRax DL/DTL (2026-10-15 10:58
+timings). All accuracy/likelihood/search/tree/trace/counters match afa66; native
+rate-cache peak accounting rises24bytes and is recorded separately. Scale keeps
+2 GeneRax timeout/3 native partial, common0/1, all51 native field groups and byte
+accounting exact. Both independent inventory/RSS/command/schema/budget/RF audits
+pass. Historical GeneRax/shared-host native times are not causal speed ratios.
+
+At2026-10-16 21:39:28 JST the unchanged c824 full ML is in
+dtlx_eta0_boundary/candidate_root_refinement, search1/round14/evaluations22175924,
+incumbent likelihood-513219.26471963694, current RSS1563688960bytes and sampled
+native peak so far1723170816bytes, snapshot age.0306s. It remains unconverged;
+these are intermediate observations, not final values or process-termination
+resources. Executable/core/libraries, six inputs and original21-file bundle
+hashes are verified unchanged; no existing job is stopped/restarted or replaced.
+No push/publication/new remote creation. Full ML completion and independent
+rescoring of its actual fitted state remain pending, as do general public/
+fallback/sequence full traversals and further structured-solve optimization.
+
+Details: [numeric workspace performance](numeric_workspace_performance.md),
+[frozen evidence](validation/numeric-workspace-20261016.json),
+[five methods including every status](five_method_comparison.md).
+
 
 ## Candidate/root DP frontier reuse (2026-10-16)
 

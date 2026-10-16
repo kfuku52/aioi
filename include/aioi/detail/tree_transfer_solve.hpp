@@ -12,6 +12,9 @@ public:
                       std::vector<double> left, std::vector<double> right,
                       std::vector<double> recipient_coefficient, bool process_certificate=false);
     std::vector<double> solve(const std::vector<double>&, double tolerance=1e-10) const;
+    // Reuse an owned RHS as the result. On failure its original bytes are
+    // restored so the caller can retry the same equation with another solver.
+    void solve_inplace(std::vector<double>&, double tolerance=1e-10) const;
     std::size_t working_memory_bytes() const;
 private:
     std::size_t size_; NodeId root_;

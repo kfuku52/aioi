@@ -4,6 +4,7 @@
 #include "aioi/error.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/detail/positive_recipients.hpp"
+#include "aioi/detail/paired_recipients.hpp"
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/detail/dense_lu.hpp"
 #include <algorithm>
@@ -62,7 +63,7 @@ struct UndatedDtl::Impl {
         // Immutable layout shared by rate generations. Internal forks retain
         // postorder and the original child order; no floating-point operands
         // are reordered. Native inference accepts binary species trees.
-        struct Fork {NodeId id,left,right;};
+        using Fork=detail::RecipientFork;
         std::vector<Fork> forks;
         std::vector<NodeId> left_child,right_child;
         std::vector<std::size_t> recipient_count;
@@ -376,17 +377,19 @@ struct UndatedDtl::Impl {
     ReferenceSolve reference_solve;
     OptimizedRecipients optimized_recipients;
     std::unique_ptr<detail::PositiveRecipients> positive_recipients;
+    mutable std::unique_ptr<detail::PairedRecipients> paired_recipients;
     bool reference_ready=false;
     void recipient_means(const std::vector<double>& values,std::vector<double>& means) const {
         TimingScope timing(TimingPhase::dtl_recipient_aggregation);
         timing_count(TimingCounter::dtl_recipient_calls);
-        means.assign(n,0);
         if(!optimized) {
+            means.assign(n,0);
             if(positive_recipients&&reference_ready) {TimingScope phase(TimingPhase::reference_recipient_positive);positive_recipients->means(values,means);return;}
             TimingScope phase(TimingPhase::reference_recipient_explicit);
             for(std::size_t i=0;i<n;++i) {for(auto j:recipients[i]) means[i]+=values[j];if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return;
         }
-        subtree.assign(values.begin(),values.end());ancestors.assign(n,0);
+        means.resize(n);
+        subtree.assign(values.begin(),values.end());ancestors.resize(n);ancestors[species.root]=0;
         for(const auto& fork:context->forks) {subtree[fork.id]+=subtree[fork.left];subtree[fork.id]+=subtree[fork.right];}
         for(auto it=context->forks.rbegin();it!=context->forks.rend();++it) {
             const auto value=ancestors[it->id]+values[it->id];ancestors[it->left]=value;ancestors[it->right]=value;
@@ -406,10 +409,10 @@ struct UndatedDtl::Impl {
                 sum=0;for(auto j:recipients[i]) sum+=values[j];++explicit_rows;explicit_terms+=context->recipient_count[i];
             }
             means[i]=static_cast<double>(sum/static_cast<long double>(context->recipient_count[i]));
-        }
+        } else means[i]=0;
         if(!exception_rows.empty()) {
             TimingScope phase(TimingPhase::optimized_recipient_positive);
-            incomparable.assign(n,0);
+            incomparable.resize(n);incomparable[species.root]=0;
             for(auto it=context->forks.rbegin();it!=context->forks.rend();++it) {
                 incomparable[it->left]=incomparable[it->id]+subtree[it->right];
                 incomparable[it->right]=incomparable[it->id]+subtree[it->left];
@@ -422,6 +425,17 @@ struct UndatedDtl::Impl {
         timing_count(TimingCounter::dtl_recipient_explicit_terms,explicit_terms);
     }
     std::vector<double> recipient_means(const std::vector<double>& values) const {std::vector<double> means;recipient_means(values,means);return means;}
+    void recipient_pair_means(const std::vector<double>& u,const std::vector<double>& v,std::vector<double>& um,std::vector<double>& vm) const {
+        if(!optimized||!reference_ready||n<63||optimized_recipients!=OptimizedRecipients::positive_exceptions) {
+            recipient_means(u,um);recipient_means(v,vm);return;
+        }
+        TimingScope phase(TimingPhase::dtl_recipient_aggregation);timing_count(TimingCounter::dtl_recipient_calls,2);
+        timing_count(TimingCounter::dtl_recipient_paired_calls);
+        if(!paired_recipients) paired_recipients=std::make_unique<detail::PairedRecipients>(context->forks,context->recipient_count,species.root);
+        const auto stats=paired_recipients->means(u,v,um,vm);
+        timing_count(TimingCounter::dtl_recipient_positive_calls,stats.positive_calls);
+        timing_count(TimingCounter::dtl_recipient_positive_rows,stats.positive_rows);
+    }
     void prepare_dense_system() const {
         if(!dense_system.empty()) return;
         TimingScope timing(TimingPhase::dtl_dense_setup);
@@ -440,8 +454,8 @@ struct UndatedDtl::Impl {
             if(tree_solver) {
                 try {
                     TimingScope phase(TimingPhase::dtl_tree_solve);
-                    auto value=tree_solver->solve(source,1e-12);
-                    ++statistics.structured;timing_count(TimingCounter::dtl_tree_solves);return value;
+                    tree_solver->solve_inplace(source,1e-12);
+                    ++statistics.structured;timing_count(TimingCounter::dtl_tree_solves);return source;
                 } catch(const Error& error) {
                     if(error.code()!=ExitCode::numerical) throw;
                     timing_count(TimingCounter::dtl_tree_fallbacks);
@@ -692,6 +706,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     for(const auto* v:std::array<const std::vector<double>*,15>{&p.ps,&p.pd,&p.pt,&p.pl,&p.e,&p.e_ext,&p.certificate,&p.dense_system,&p.diagonal,&p.left,&p.right,&p.solve_next,&p.solve_means,&p.join_means_left,&p.join_means_right}) bytes+=v->capacity()*sizeof(double);
     bytes+=(p.subtree.capacity()+p.ancestors.capacity()+p.incomparable.capacity())*sizeof(long double)+p.exception_rows.capacity()*sizeof(std::size_t);
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
+    if(p.paired_recipients) bytes+=p.paired_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
     if(p.tree_solver) bytes+=p.tree_solver->working_memory_bytes();
     bytes+=p.evaluation_values.capacity()*sizeof(Impl::Value)+p.evaluation_touched.capacity()*sizeof(NodeId);
@@ -709,7 +724,7 @@ Inside UndatedDtl::leaf(const std::string& gene) const {
     const auto& p=*impl_;Inside result;result.counts.assign(p.leaf_index.size(),0);
     const auto& species=p.mapping.at(gene);result.counts[p.leaf_index.at(species)]=1;
     std::vector<double> source(p.n,0);for(std::size_t i=0;i<p.n;++i) if(p.species.nodes[i].leaf()&&p.species.nodes[i].label==species) source[i]=p.ps[i]*p.rho[i];
-    result.values=p.solve(source);normalize(result);return result;
+    result.values=p.solve(std::move(source));normalize(result);return result;
 }
 Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
@@ -728,14 +743,14 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     result.log_scale=u.log_scale+v.log_scale+label_scale;
     std::vector<double> source(p.n,0),um_storage,vm_storage;
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
-    p.recipient_means(u.values,um);p.recipient_means(v.values,vm);
+    p.recipient_pair_means(u.values,v.values,um,vm);
     for(std::size_t i=0;i<p.n;++i) {
         const double wu=um[i],wv=vm[i];
         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
         const auto& c=p.species.nodes[i].children;
         if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
     }
-    result.values=p.solve(source);normalize(result);return result;
+    result.values=p.solve(std::move(source));normalize(result);return result;
 }
 double UndatedDtl::log_probability(const Inside& inside) const {
     double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
