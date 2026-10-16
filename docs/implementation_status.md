@@ -33,6 +33,25 @@ will inspect completion/errors and finish independent rescoring/documentation;
 native jobs and finite sample monitors remain active. This is pending work,
 not convergence evidence. The continuation is stopped after verified completion.
 
+2026-10-16 09:34 JST non-stopping progress review:1061 hash-verified snapshots
+show at least42 distinct scan-to-candidate-root-refinement round entries and41
+completed refinement phases. Validated10000 unique tips/19996 enumerated NNIs/
+19997 root edges/K24 imply a conservative21356755 logical-evaluation lower bound,
+excluding all SPR/branch/rate trials. These are code-derived observation lower
+bounds, not live SearchResult counters. Median observed cycle cost1397.90CPU s;
+last6h sampled stack occupancy58.85% NNI/SPR and35.87% candidate-root refinement.
+The process remains in full eta0-boundary ML, after the5-round fixed-rate warmup;
+main DTLX eta profiling is pending. Exact current objective/gain and counters
+are unavailable because trace is buffered until exit; a non-suspending,
+non-attaching, non-writing Mach read probe failed with KERN_FAILURE. No target was paused.
+RSS medians4–8/8–12/12–16h are1.4538/1.4560/1.4547GiB; sampled peak1.6183GiB,
+latest1.44GiB. No monotone RSS growth observed; not a leak-free proof.
+Unknown remaining rounds/gains prevent a convergence ETA. Conditional further
+10/50 eta0 rounds cost about3.9/19.4CPU h at the observed median, before the
+main DTLX stage; these are scenarios, not remaining-time predictions. Details
+and reproducible diagnostics: docs/full10k_ml_20261015.md and raw
+progress-observation-20261016/. Product code/binary/settings remain unchanged.
+
 A fresh JC100-site input/seed2026101505 is frozen before measurement. Earlier archived
 old/new binaries ran full configured DTLX ML (all roots/SPR5/K24/rates/eta/
 branches,100million existing CLI cap,100000 rounds). **Convergence is not yet
