@@ -6,6 +6,7 @@
 #include <memory>
 
 namespace aioi {
+class CandidateTreeView;
 struct DtlParameters { double duplication=.1, transfer=.1, loss=.1; };
 enum class RecipientAggregation {explicit_sum,positive_subtrees};
 enum class ReferenceSolve {scalar,batched};
@@ -70,6 +71,7 @@ public:
     Inside join(const Inside&, const Inside&) const;
     double log_probability(const Inside&) const;
     ReconciliationScore evaluate(const Tree&, double eta=0) const;
+    ReconciliationScore evaluate(const CandidateTreeView&,double eta=0) const;
     // A1: undated zero-transfer DL only, final fixed state, no effect on summed
     // inference. The default cell ceiling bounds diagnostic working memory.
     DlDerivation traceback_dl(const Tree&,std::size_t max_cells=8000000) const;
@@ -95,6 +97,7 @@ private:
     void end_root_reuse() const;
     struct Impl;
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
+    ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);

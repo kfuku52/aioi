@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/likelihood.hpp"
 #include "aioi/reconciliation.hpp"
+#include "aioi/tree_update.hpp"
 #include <functional>
 #include <array>
 #include <set>
@@ -51,6 +52,9 @@ struct RootEtaProfile {JointScore score;double eta=0;bool complete=true;std::siz
 RootEtaProfile profile_root_eta(const Tree&,const UndatedDtl&,const JointScore&,
     double eta,double penalty,std::size_t& evaluations,std::size_t budget,
     double precision=0,double center=0,std::optional<double> hint={});
+RootEtaProfile profile_root_eta(const CandidateTreeView&,const UndatedDtl&,const JointScore&,
+    double eta,double penalty,std::size_t& evaluations,std::size_t budget,
+    double precision=0,double center=0,std::optional<double> hint={});
 std::vector<Tree> nni_neighbors(const Tree&);
 std::vector<Tree> spr_neighbors(const Tree&,std::size_t radius=0);
 std::vector<Tree> root_candidates(const Tree&);
@@ -65,7 +69,9 @@ public:
     bool next();
     const Tree& tree() const {return candidate_;}
     NniMove move() const {return move_;}
+    CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:
+    detail::CandidateTraversal traversal_;
     Tree source_,candidate_;
     std::vector<NodeId> order_;
     std::set<std::string> keys_;
@@ -84,7 +90,9 @@ public:
     bool next();
     const Tree& tree() const {return candidate_;}
     SprMove move() const {return move_;}
+    CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:
+    detail::CandidateTraversal traversal_;
     using ShapeKey=std::array<std::uint64_t,3>;
     struct ShapeHash {std::size_t operator()(const ShapeKey&) const noexcept;};
     Tree source_,candidate_;
@@ -111,7 +119,9 @@ public:
     explicit RootCandidates(const Tree&);
     bool next();
     const Tree& tree() const {return candidate_;}
+    CandidateTreeView view() const {return traversal_.view(candidate_);}
 private:
+    detail::CandidateTraversal traversal_{true};
     using Edge=std::pair<NodeId,double>;
     Tree candidate_;
     std::vector<std::vector<Edge>> adjacent_;
@@ -120,7 +130,7 @@ private:
     std::set<std::string> keys_;
     NodeId root_=0,a_=0;
     std::size_t edge_=0;
-    bool singleton_=false,deduplicate_=false;
+    bool singleton_=false,deduplicate_=false,initialized_=false;
 };
 SearchResult search_nni(Tree,SequenceLikelihood&,const UndatedDtl*,double eta,SearchOptions={});
 SearchResult search_joint(Tree,SearchModel&,SearchOptions={});

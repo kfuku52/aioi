@@ -29,6 +29,7 @@ add_library(aioi_core
     src/search/nni_candidates.cpp
     src/search/spr_candidates.cpp
     src/search/root_candidates.cpp
+    src/search/tree_update.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
     src/io/sha256.cpp
@@ -51,6 +52,9 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.0-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_candidate_dp_benchmark benchmarks/candidate_dp.cpp)
+    target_compile_definitions(aioi_candidate_dp_benchmark PRIVATE AIOI_CANDIDATE_VIEWS)
+    target_link_libraries(aioi_candidate_dp_benchmark PRIVATE aioi_core)
     add_executable(aioi_history_speed_benchmark benchmarks/history_speed.cpp)
     target_link_libraries(aioi_history_speed_benchmark PRIVATE aioi_core)
     add_executable(aioi_fixed_topology_ml benchmarks/fixed_topology_ml.cpp)
@@ -134,6 +138,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_candidate_dp_tests tests/unit/candidate_dp_tests.cpp)
+    target_link_libraries(aioi_candidate_dp_tests PRIVATE aioi_core)
+    add_test(NAME candidate_dp_correctness COMMAND aioi_candidate_dp_tests)
     add_executable(aioi_progress_tests tests/unit/progress_tests.cpp)
     target_link_libraries(aioi_progress_tests PRIVATE aioi_core)
     add_test(NAME progress_correctness COMMAND aioi_progress_tests)

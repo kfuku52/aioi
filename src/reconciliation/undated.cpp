@@ -2,6 +2,7 @@
 #include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
+#include "aioi/tree_update.hpp"
 #include "aioi/detail/positive_recipients.hpp"
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/detail/dense_lu.hpp"
@@ -109,6 +110,10 @@ struct UndatedDtl::Impl {
     mutable std::map<std::string,CachedInside> cache;
     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,CachedInside> raw_cache;
     using Value=std::shared_ptr<const CachedInside>;
+    mutable std::weak_ptr<const detail::CandidateEpoch> prepared_owner;
+    mutable std::uint64_t prepared_revision=0;
+    mutable std::vector<Value> evaluation_values;
+    mutable std::vector<NodeId> evaluation_touched;
     struct Shape {
         std::uint64_t token;std::size_t text_bytes;
         std::shared_ptr<const Shape> left,right;
@@ -227,11 +232,11 @@ struct UndatedDtl::Impl {
         if(cache_stats.bytes>limits.bytes||cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>limits.entries)
             reserve_cache(0,limits);
     }
-    bool update_inside_plan(const Tree& tree,const std::vector<NodeId>& order_now) const {
-        if(InsideCacheBudget::current().bytes<=64*1024*1024||plan.size()!=tree.nodes.size()||
-            dependencies.size()!=plan.size()||plan_order.size()!=plan.size()||order_now.size()!=plan.size()||
+    bool update_inside_plan(const Tree& tree,std::span<const NodeId> order_now,bool certified=false) const {
+        if((!certified&&InsideCacheBudget::current().bytes<=64*1024*1024)||plan.size()!=tree.nodes.size()||
+            dependencies.size()!=plan.size()||plan_order.size()!=plan.size()||(!certified&&order_now.size()!=plan.size())||
             plan_root>=plan.size()||tree.nodes[tree.root].parent||
-            std::any_of(plan.begin(),plan.end(),[](const auto& p){return !p;})) return false;
+            (!certified&&std::any_of(plan.begin(),plan.end(),[](const auto& p){return !p;}))) return false;
         // Keep permissive handling of malformed public Tree objects on the
         // original path. Native candidates have reciprocal binary edges.
         for(auto id:order_now) {
@@ -286,6 +291,25 @@ struct UndatedDtl::Impl {
     static std::size_t inside_bytes(const Inside& value) {
         return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
     }
+    void finish_inside_build() const {
+        ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
+        const bool collect=InsideCacheBudget::current().bytes<=64*1024*1024||cache_stats.topology_builds%64==0;
+        if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
+    }
+    bool prepare_frontier(const Tree& tree,std::span<const NodeId> changed) const {
+        TimingScope timing(TimingPhase::dtl_inside_prepare);
+        if(plan.size()!=tree.nodes.size()||dependencies.size()!=plan.size()||plan_root!=tree.root) return false;
+        bool same=true;
+        for(auto id:changed) {
+            const auto& node=tree.nodes[id];const auto& old=dependencies[id];
+            if(node.leaf()!=old.leaf||(!node.leaf()&&(node.children.size()!=2||node.children[0]!=old.left||node.children[1]!=old.right))) {same=false;break;}
+        }
+        if(same) {++cache_stats.topology_reuses;timing_count(TimingCounter::dtl_inside_plan_reuses);return true;}
+        if(!update_inside_plan(tree,changed,true)) return false;
+        // Only the large lazy evaluator uses frontiers. Its traversal starts
+        // at the root and requests descendants on demand, not plan_order.
+        finish_inside_build();return true;
+    }
     void prepare_inside(const Tree& tree) const {
         TimingScope timing(TimingPhase::dtl_inside_prepare);
         bool same=plan.size()==tree.nodes.size()&&plan_root==tree.root;
@@ -334,14 +358,12 @@ struct UndatedDtl::Impl {
             dependencies=std::move(next_dependencies);plan=std::move(next_plan);
         }
         plan_order=std::move(order_now);plan_root=tree.root;
-        ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
         // A large numeric cache keeps most shape owners live. Scanning every
         // weak entry after each SPR edit can dominate scoring. Amortize only
         // the explicit larger-budget mode; default accounting stays identical.
         // Expired weak entries never keep numeric values/shapes alive: lock()
         // still fails, so token creation and operand provenance are unchanged.
-        const bool collect=InsideCacheBudget::current().bytes<=64*1024*1024||cache_stats.topology_builds%64==0;
-        if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
+        finish_inside_build();
     }
     mutable LinearSolverStatistics statistics;
     // Per-backend scratch. No shared globals or warm starts; every invocation
@@ -654,11 +676,11 @@ DlDerivation UndatedDtl::traceback_dl(const Tree& tree,std::size_t max_cells) co
 UndatedDtl::UndatedDtl(std::unique_ptr<Impl> impl):impl_(std::move(impl)) {}
 UndatedDtl::~UndatedDtl()=default;
 void UndatedDtl::begin_root_reuse(const Tree& tree) const {
-    auto& p=*impl_;if(!p.optimized||!p.reuse_inside||tree.unrooted) return;
+    auto& p=*impl_;p.prepared_owner.reset();if(!p.optimized||!p.reuse_inside||tree.unrooted) return;
     if(p.root_reuse) invalid("Nested directional inside root scans are unsupported");
     p.clear_directions();p.root_reuse=p.root_graph(tree,p.root_layout,p.root_species);
 }
-void UndatedDtl::end_root_reuse() const {impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
+void UndatedDtl::end_root_reuse() const {impl_->prepared_owner.reset();impl_->clear_directions();impl_->root_layout.clear();impl_->root_species.clear();impl_->root_reuse=false;}
 std::unique_ptr<UndatedDtl> UndatedDtl::with_parameters(DtlParameters p) const {
     return std::unique_ptr<UndatedDtl>(new UndatedDtl(std::make_unique<Impl>(impl_->context,p,impl_->ascertainment,impl_->optimized,impl_->reuse_inside,impl_->reference_aggregation,impl_->reference_solve,impl_->optimized_recipients,impl_->optimized_solve)));
 }
@@ -672,6 +694,7 @@ std::size_t UndatedDtl::working_memory_bytes() const {
     if(p.positive_recipients) bytes+=p.positive_recipients->working_memory_bytes();
     if(p.solver) bytes+=p.solver->working_memory_bytes();
     if(p.tree_solver) bytes+=p.tree_solver->working_memory_bytes();
+    bytes+=p.evaluation_values.capacity()*sizeof(Impl::Value)+p.evaluation_touched.capacity()*sizeof(NodeId);
     bytes+=p.dependencies.capacity()*sizeof(Impl::Dependency)+p.plan.capacity()*sizeof(Impl::ShapePtr)+p.plan_order.capacity()*sizeof(NodeId)+p.leaf_shapes.capacity()*sizeof(Impl::ShapePtr);
     bytes+=p.leaf_shapes.size()*(sizeof(Impl::Shape)+32)+p.shapes.size()*(sizeof(Impl::Shape)+128);
     return bytes;
@@ -814,6 +837,12 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     return score;
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    return evaluate_optimized(tree,eta,nullptr);
+}
+ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
+    return evaluate_optimized(view.tree(),eta,&view);
+}
+ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,const CandidateTreeView* view) const {
     if(impl_->reference_solve==ReferenceSolve::batched) return evaluate_batched(tree,eta);
     if(!impl_->reuse_inside) return evaluate_legacy(tree,eta);
     TimingScope timing(TimingPhase::reconciliation_evaluate);
@@ -825,15 +854,32 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
         impl_->compact_cache.clear();impl_->compact_raw.clear();impl_->cache_stats.bytes=0;impl_->use_lru=true;
     }
     const auto inside_limits=InsideCacheBudget::current();impl_->constrain_cache(inside_limits);
-    impl_->prepare_inside(tree);TimingScope recur(TimingPhase::dtl_inside_recur);
+    const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&impl_->n>=63&&tree.nodes.size()>=127;
+    const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
+    const bool same_producer=owner&&impl_->prepared_owner.lock()==owner;
+    const bool consecutive=same_producer&&(view->revision_==impl_->prepared_revision||view->revision_==impl_->prepared_revision+1);
+    impl_->prepared_owner.reset();
+    const bool prepared=lazy&&consecutive&&impl_->prepare_frontier(tree,view->revision_==impl_->prepared_revision?std::span<const NodeId>{}:view->changed_);
+    if(!prepared) impl_->prepare_inside(tree);
+    impl_->prepared_owner=owner;if(view) impl_->prepared_revision=view->revision_;
+    TimingScope recur(TimingPhase::dtl_inside_recur);
     if(impl_->root_reuse) {
-        if(!impl_->same_root_graph(tree)) {
+        if(!(prepared&&owner->roots)&&!impl_->same_root_graph(tree)) {
             // A topology or mapped-tip edit is not another root of this layout.
             // Continue normal scoring, with every borrowed direction discarded.
             impl_->clear_directions();impl_->root_reuse=false;
         }
     }
-    ReconciliationScore score;std::vector<Impl::Value> f(tree.nodes.size());
+    ReconciliationScore score;
+    // Reuse only empty memo slots. Every visited owner is released at return
+    // or unwind, exactly within this evaluation; no new numeric retention.
+    std::vector<Impl::Value> local_values;
+    if(lazy) impl_->evaluation_values.resize(tree.nodes.size());else local_values.resize(tree.nodes.size());
+    auto& f=lazy?impl_->evaluation_values:local_values;
+    struct MemoReset {
+        Impl* model;bool active;
+        ~MemoReset() {if(active) {for(auto id:model->evaluation_touched) model->evaluation_values[id].reset();model->evaluation_touched.clear();}}
+    } reset{impl_.get(),lazy};
     const auto root_limits=RootCacheBudget::current_for(this);
     const auto bits=std::bit_cast<std::uint64_t>(eta);
     const auto eta_text_bytes=std::to_string(bits).size()+1;
@@ -853,9 +899,9 @@ ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
     // its descendants. X1 explicitly requests its grandchildren when needed;
     // raw B and channel-applied F retain separate identities. Small models keep
     // the historical traversal/cache provenance for the regression cohort.
-    const bool lazy=impl_->optimized_solve==OptimizedSolve::tree_elimination&&impl_->n>=63&&tree.nodes.size()>=127;
     auto value=[&](auto&& self,NodeId id)->void {
         if(f[id]) return;
+        if(lazy) impl_->evaluation_touched.push_back(id);
         const auto& node=tree.nodes[id];const auto shape=impl_->plan[id];
         // A cherry has no eligible internal child, hence no X1 term. Keeping
         // its F token across eta trials also reuses raw joins of constant

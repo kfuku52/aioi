@@ -20,16 +20,20 @@ NniCandidates::NniCandidates(const Tree& tree):source_(tree),candidate_(tree),or
 }
 bool NniCandidates::next() {
     TimingScope timing(TimingPhase::nni_generation);
+    traversal_.begin();
+    auto edit=[&] {traversal_.touch(move_.child);traversal_.touch(*candidate_.nodes[move_.child].parent);apply_nni(candidate_,move_);};
     while(index_<order_.size()) {
-        if(active_) {apply_nni(candidate_,move_);active_=false;}
+        if(active_) {edit();active_=false;}
         const auto id=order_[index_];const auto& node=source_.nodes[id];
         if(node.leaf()||!node.parent) {++index_;which_=0;continue;}
         move_={id,which_++};if(which_==2) {++index_;which_=0;}
-        apply_nni(candidate_,move_);active_=true;
+        edit();active_=true;
         if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) continue;
+        traversal_.prepare(candidate_);
         timing_count(TimingCounter::nni_candidates);return true;
     }
-    if(active_) {apply_nni(candidate_,move_);active_=false;}
+    if(active_) {edit();active_=false;}
+    traversal_.invalidate();
     return false;
 }
 }

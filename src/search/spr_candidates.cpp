@@ -40,7 +40,14 @@ SprCandidates::SprCandidates(const Tree& tree,std::size_t radius):source_(tree),
     visited_.insert(shape());
 }
 std::uint64_t SprCandidates::shape() {
-    for(auto id:postorder(candidate_)) {
+    // After initial interning, only edited nodes and their current ancestors
+    // can have different shapes. The frontier follows exact postorder, so new
+    // intern tokens and visited-candidate ordering stay identical.
+    std::vector<NodeId> initial;
+    std::span<const NodeId> order;
+    if(!tokens_[candidate_.root]) {initial=postorder(candidate_);order=initial;}
+    else {traversal_.prepare(candidate_);order=traversal_.changed_;}
+    for(auto id:order) {
         const auto& node=candidate_.nodes[id];
         if(node.leaf()) {tokens_[id]=leaves_[id];continue;}
         if(node.children.size()>3) unsupported("SPR canonical topology requires binary tree or degree-three root");
@@ -56,11 +63,12 @@ std::uint64_t SprCandidates::shape() {
     return tokens_[candidate_.root];
 }
 void SprCandidates::rollback() {
-    for(auto& [id,node]:undo_) candidate_.nodes[id]=std::move(node);
+    for(auto& [id,node]:undo_) {traversal_.touch(id);candidate_.nodes[id]=std::move(node);}
     undo_.clear();
 }
 bool SprCandidates::next() {
     TimingScope timing(TimingPhase::spr_generation);
+    traversal_.begin();
     while(cut_<order_.size()) {
         rollback();const auto u=order_[cut_];
         if(u==source_.root||*source_.nodes[u].parent==source_.root) {++cut_;ready_=false;continue;}
@@ -83,13 +91,13 @@ bool SprCandidates::next() {
             rollback();const auto w=order_[target_++];
             if(w==source_.root||w==p||pruned_[w]||(radius_&&distance_[w]>radius_)) continue;
             const auto parent=w==v?g:*source_.nodes[w].parent;
-            for(auto id:{u,p,g,v,w,parent}) if(std::none_of(undo_.begin(),undo_.end(),[&](const auto& item){return item.first==id;})) undo_.emplace_back(id,candidate_.nodes[id]);
+            for(auto id:{u,p,g,v,w,parent}) if(std::none_of(undo_.begin(),undo_.end(),[&](const auto& item){return item.first==id;})) {undo_.emplace_back(id,candidate_.nodes[id]);traversal_.touch(id);}
             move_={u,w};apply_spr(candidate_,move_);
             if(!visited_.insert(shape()).second) continue;
             timing_count(TimingCounter::spr_candidates);return true;
         }
         ++cut_;ready_=false;
     }
-    rollback();return false;
+    rollback();traversal_.invalidate();return false;
 }
 }

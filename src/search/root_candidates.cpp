@@ -32,26 +32,57 @@ RootCandidates::RootCandidates(const Tree& tree):candidate_(tree),root_(tree.roo
 }
 bool RootCandidates::next() {
     TimingScope timing(TimingPhase::root_generation);
-    if(singleton_) {singleton_=false;timing_count(TimingCounter::root_candidates);return true;}
+    traversal_.begin();
+    if(singleton_) {singleton_=false;traversal_.prepare(candidate_);timing_count(TimingCounter::root_candidates);return true;}
     while(a_<adjacent_.size()) {
         if(edge_==adjacent_[a_].size()) {++a_;edge_=0;continue;}
         const auto [b,length]=adjacent_[a_][edge_++];
         if(a_>=b) continue;
-        for(auto& node:candidate_.nodes) {node.children.clear();node.parent.reset();node.length.reset();}
-        candidate_.nodes[root_].label.clear();candidate_.nodes[root_].children={a_,b};
-        pending_.clear();pending_.push_back({b,a_,root_,length*.5});pending_.push_back({a_,b,root_,length*.5});
-        while(!pending_.empty()) {
-            const auto p=pending_.back();pending_.pop_back();auto& node=candidate_.nodes[p.id];
-            node.parent=p.parent;node.length=p.length;
-            for(const auto& [next,d]:adjacent_[p.id]) if(next!=p.previous) node.children.push_back(next);
-            // Stack orientation has the same traversal and ordered children as
-            // the legacy recursive construction, including the suppressed root.
-            for(auto i=adjacent_[p.id].rbegin();i!=adjacent_[p.id].rend();++i)
-                if(i->first!=p.previous) pending_.push_back({i->first,p.id,p.id,i->second});
+        if(!initialized_) {
+            for(auto& node:candidate_.nodes) {node.children.clear();node.parent.reset();node.length.reset();}
+            candidate_.nodes[root_].label.clear();candidate_.nodes[root_].children={a_,b};
+            pending_.clear();pending_.push_back({b,a_,root_,length*.5});pending_.push_back({a_,b,root_,length*.5});
+            while(!pending_.empty()) {
+                const auto p=pending_.back();pending_.pop_back();auto& node=candidate_.nodes[p.id];
+                node.parent=p.parent;node.length=p.length;
+                for(const auto& [next,d]:adjacent_[p.id]) if(next!=p.previous) node.children.push_back(next);
+                for(auto i=adjacent_[p.id].rbegin();i!=adjacent_[p.id].rend();++i)
+                    if(i->first!=p.previous) pending_.push_back({i->first,p.id,p.id,i->second});
+            }
+            initialized_=true;
+        } else {
+            const auto old=candidate_.nodes[root_].children;
+            // Reroot only the old-root path. All off-path subtrees keep their
+            // orientation. Immutable adjacency supplies exact legacy ordering
+            // and the joined old-root edge length without reversed arithmetic.
+            auto orient=[&](NodeId id,NodeId excluded,NodeId parent,double edge_length) {
+                traversal_.touch(id);auto& node=candidate_.nodes[id];node.parent=parent;node.length=edge_length;node.children.clear();
+                for(const auto& [next,d]:adjacent_[id]) if(next!=excluded) node.children.push_back(next);
+            };
+            if((a_==old[0]&&b==old[1])||(a_==old[1]&&b==old[0])) {
+                orient(a_,b,root_,length*.5);orient(b,a_,root_,length*.5);
+            } else {
+                const auto down=candidate_.nodes[a_].parent==b?a_:b;
+                auto up=down==a_?b:a_;auto previous=down,parent=root_;double edge_length=length*.5;
+                orient(down,up,root_,length*.5);
+                while(true) {
+                    const auto old_parent=*candidate_.nodes[up].parent;const auto old_length=*candidate_.nodes[up].length;
+                    orient(up,previous,parent,edge_length);
+                    if(old_parent==root_) {
+                        const auto other=old[0]==up?old[1]:old[0];
+                        const auto edge=std::find_if(adjacent_[up].begin(),adjacent_[up].end(),[&](const auto& item){return item.first==other;});
+                        if(edge==adjacent_[up].end()) invalid("Root path lost its suppressed edge");
+                        orient(other,up,up,edge->second);break;
+                    }
+                    previous=up;parent=up;up=old_parent;edge_length=old_length;
+                }
+            }
+            candidate_.nodes[root_].children={a_,b};traversal_.touch(root_);
         }
         if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) continue;
+        traversal_.prepare(candidate_);
         timing_count(TimingCounter::root_candidates);return true;
     }
-    return false;
+    traversal_.invalidate();return false;
 }
 }

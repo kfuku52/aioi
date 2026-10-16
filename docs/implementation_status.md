@@ -1,5 +1,72 @@
 # Implementation status
 
+
+## Candidate/root DP frontier reuse (2026-10-16)
+
+The frozen new executable is
+`afa66a207a70413a2e197c854f7cb55e9386485f79250bc2cf87b2ab735bc217`.
+Separate Release/ASan builds preserve the running c824 binary/core/libraries.
+Native producers certify an immutable, revision-scoped edit frontier; large lazy
+inside plans update changed ancestors, repeated eta trials reuse metadata, root
+orientation follows only the old-root path, SPR shape interning follows the same
+changed postorder, and per-call memo resets only visited owners. Public/first/
+skipped/interleaved inputs keep the checked path. Numeric equations, summation
+order, cache tokens/eviction/GC cadence, candidates and acceptance rules are unchanged.
+
+Release33/33 and ASan/UBSan33/33 passed (detect_leaks=0, no LSan claim).
+The new native test makes7843 checks including independent uncached batched dense
+LU replay, cache off/tiny/default/large, eta0/.3/1, skipped/repeated views, late
+invalid public tips, rate clones, degree-three roots and copy/move/destruction.
+48 old/new CLI cases preserve scientific output except the explicitly recorded
+working-memory byte field (12 cases). Independent Decimal80 replay48 and saved
+state restoration48 passed, maximum error3.552713678800501e-15; this oracle uses
+the new binary for trace on/off and old/new output is checked separately.
+
+On the unchanged1000-species/10000-gene JC100 quality/rate input, eight fixed
+workloads with3 serial alternating pairs, each process fresh-backend warmup1+
+measured1, yielded48 success/24 exact pairs/126198 scalar score+eta comparisons.
+Numeric cache counters and evaluations are exact. Whole-process wall medians
+include input+warmup: all19997 roots eta0 ordinary128/64MiB33.989→11.019s,
+7168/1024MiB26.874→6.566s; NNI10242.701→2.266s, SPR10242.995→2.256s.
+CPU agrees with the wall improvement. Positive eta short prefixes and two-root
+actual eta profiling show no clear gain (profile24.749→25.134s). RSS is broadly
+unchanged; all-root medians221.41→217.17MiB/696.00→693.05MiB, with allocator
+variation. Backend memo scratch accounting increases about.37..43MiB; numeric
+cache byte use remains exact. These are fixed workloads on a shared host with
+one full ML/sampler continuing; no complete-ML speed/RSS/ETA claim follows.
+
+Six additional real full-sized fixed-parameter CLI processes are all feasible
+exit6 partial:25000 fixed-root NNI/SPR,45000 all-root+NNI/SPR and64 positive-eta
+root evaluations, one old/new pair each. All17 field groups/tree/trace are exact;
+all6 confirm `fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums`.
+Caps are not convergence. An independent measurement audit reconstructs commands,
+input/helper/core/library hashes, wait4 RSS/CPU and phase-exclusive sums.
+The optional CMake benchmark target also builds successfully.
+
+The actual new executable passed the standing five-method refresh:560/560
+success,336 fresh aioi DL/DTL/DTLX and224 exact-reused GeneRax DL/DTL (2026-10-15
+10:58 timings). All metrics/scores/search/tree/trace/counters match c824; each
+native rate-cache peak accounting value increases216bytes and is reported
+separately. Scale remains2 GeneRax timeout/3 native partial, common0/1,51 native
+field groups/tree/trace/metrics exact including that byte field. Both independent
+inventory/resource/command/schema/budget/RF audits passed. Shared-host new native
+timings and historical GeneRax timings are not causal speed ratios.
+
+The existing c824 full ML continues unchanged. At17:58:24 JST its flushed progress
+is eta0-boundary/candidate-root-refinement, round4/evaluations6187247,
+incumbent likelihood-517369.06270321744, current/peak so far1687863296bytes;
+ps30s later observes1525612544bytes. These are distinct observations, not final
+RSS/likelihood or convergence. Parent/executable hash/output prefix, current
+binary/core/libraries, all6 inputs and original21-file bundle are reverified.
+No existing job signals/restart, push/publication or new remote creation.
+
+Remaining: positive-eta numerical solve/aggregation, sequence/public/fallback
+full traversals, tree-shape generalization, full ML convergence and independent
+rescoring of its actual final fitted state. Details and reproducible helper:
+[DP performance](dp_reuse_performance.md),
+[validation](validation/dp-reuse-20261016.json),
+[five methods and all statuses](five_method_comparison.md).
+
 ## Full ML recovery after host reboot (2026-10-16 16:31 JST)
 
 The host rebooted at07:31:35 UTC, after the last complete native samples at
