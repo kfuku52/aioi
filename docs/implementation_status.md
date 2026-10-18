@@ -1,5 +1,19 @@
 # Implementation status
 
+## CI efficiency and Linux ownership fixes — 0.1.2-dev (2026-10-18)
+
+Preserved all native/macOS, sanitizer and mathematical reference coverage while
+adding bounded two-test scheduling, role/compiler-scoped ccache and explicit
+job timeouts. Fixed the Linux long-double workspace assertion, missing-plugin
+ownership and two BEAGLE pointer-array leaks in audited generated overlays,
+missing reference DendroPy and the eta verifier's hardcoded replay binary.
+Native/reference tests pass58/58; focused Linux LSan/ASan/UBSan pass4/4 with
+leak detection and halt-on-error retained. The same58 checks in three alternating
+trials per mode took median47.23s serial versus26.68s at concurrency2 (43.5%).
+These are local test scheduling measurements; the GitHub matrix is separate.
+No scientific equation, model, search setting, saved schema or original bundle
+changed. [Commands, ownership regressions and measurement limits](ci-efficiency.md).
+
 ## Main integration, policy enrollment and0.1.1-dev delivery (2026-10-17 08:06 JST)
 
 Merged f0bac81 into existing main f7a7dac, preserving README figures, dated/scaled

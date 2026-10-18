@@ -22,7 +22,8 @@
         "libhmsbeagle/CPU/EigenDecomposition.h": "8cc0f04cd66b93db113f673237283759917f8149333ee887cda7831c5be3f993",
         "libhmsbeagle/CPU/EigenDecompositionSquare.hpp": "f462a3494cd85bb619bdf651bdc48be71ad96f1ba43f75531407c87bd9a92898",
         "libhmsbeagle/CPU/EigenDecompositionCube.hpp": "662f02d1289887b49229702207adcf39355e7e8b4c83d3c6cddf7b2d51e7c3e3",
-        "libhmsbeagle/CPU/sse2neon.h": "cffb2d55d881f7afe0bbfce30c4d6049f10e87901f9a0b9fdca8a4865d68e52d"
+        "libhmsbeagle/CPU/sse2neon.h": "cffb2d55d881f7afe0bbfce30c4d6049f10e87901f9a0b9fdca8a4865d68e52d",
+        "libhmsbeagle/plugin/Plugin.cpp": "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af"
       },
       "required_runtime_flags": [
         "BEAGLE_FLAG_PROCESSOR_CPU",
@@ -32,7 +33,9 @@
       "source_overlays": [
         "resource-benchmark API/source exclusion",
         "plugin discovery relative to loaded core library",
-        "unsigned scoreFlags mask to avoid signed-shift undefined behavior"
+        "unsigned scoreFlags mask to avoid signed-shift undefined behavior",
+        "exception-safe ownership of PluginInfo during optional plugin discovery",
+        "release CPU category-weight and state-frequency pointer arrays after their rows"
       ],
       "excluded_provenance_source": "benchmark/linalg.cpp: MrBayes/PAUP notes; not compiled or shipped",
       "build_file_manifest": "docs/validation/beagle-search-built-files.json"

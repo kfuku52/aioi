@@ -19,8 +19,12 @@ endif()
 file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/beagle.h" beagle_api_hash)
 file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/beagle.cpp" beagle_core_hash)
 file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/LICENSE" beagle_license_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/plugin/Plugin.cpp" beagle_plugin_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/CPU/BeagleCPUImpl.hpp" beagle_cpu_hash)
 if(NOT beagle_api_hash STREQUAL "e52cf212c6fa4e5861b6f5ec57e69b0abb2a69ee3e2b04de22c6bb81ec5c0282"
    OR NOT beagle_core_hash STREQUAL "8fec5227cd7fc2960bc435f37d8dbfff38dc08cb8f717c9893aa1741f2dde01a"
+   OR NOT beagle_cpu_hash STREQUAL "8a007e95060b1def0f63a348ee555ec68db771a78d9ea5e6291e4391457bbbe5"
+   OR NOT beagle_plugin_hash STREQUAL "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af"
    OR NOT beagle_license_hash STREQUAL "4228537b0e6176fb6b868cc6a2c8e404d7b0618e0319fa306e9b7d7a52b7033f")
     message(FATAL_ERROR "BEAGLE API/core/license differs from audited commit")
 endif()
@@ -52,11 +56,40 @@ endif()
 string(SUBSTRING "${core_source}" 0 ${benchmark_begin} core_prefix)
 string(SUBSTRING "${core_source}" ${benchmark_end} -1 core_suffix)
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp" CONTENT "${core_prefix}\n// Resource benchmarking API excluded in the aioi CPU subset.\n${core_suffix}" @ONLY)
+# findPlugin allocates PluginInfo before dlopen. Optional absent plugins throw,
+# so retain ownership until successful map insertion rather than leaking each
+# failed probe. The pinned upstream tree remains unchanged.
+file(READ "${beagle_src}/plugin/Plugin.cpp" plugin_source)
+string(REPLACE "PluginInfo* pi = new PluginInfo;" "std::unique_ptr<PluginInfo> pi(new PluginInfo);" plugin_source "${plugin_source}")
+string(REPLACE "    delete pi;" "    // The unique owner releases failed initialization." plugin_source "${plugin_source}")
+string(REPLACE "m_plugin_map[name]=pi;\n    return pi->m_plugin;" "m_plugin_map[name]=pi.get();\n    return pi.release()->m_plugin;" plugin_source "${plugin_source}")
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp" CONTENT "${plugin_source}" @ONLY)
+# The pinned CPU destructor frees each frequency/weight row but omits the
+# two owning pointer arrays. Free those arrays after the rows, without changing
+# any numerical operation or source archive.
+file(READ "${beagle_src}/CPU/BeagleCPUImpl.hpp" cpu_source)
+string(REPLACE "    for(unsigned int i=0; i<kMatrixCount; i++) {" "    free(gCategoryWeights);\n    free(gStateFrequencies);\n\n    for(unsigned int i=0; i<kMatrixCount; i++) {" cpu_source "${cpu_source}")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED
     "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp"
-    "${beagle_src}/plugin/Plugin.cpp"
+    "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp"
     "${beagle_src}/plugin/UnixSharedLibrary.cpp")
 add_library(aioi_beagle_cpu SHARED "${beagle_src}/CPU/BeagleCPUPlugin.cpp")
+# A newly introduced include overlay is not in an existing Ninja/Make depfile.
+# Explicitly invalidate the CPU object when the generated header changes.
+set_property(SOURCE "${beagle_src}/CPU/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
+    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
+if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "(^|/)ccache$")
+    # A direct-mode manifest from before this include overlay existed can still
+    # point at the upstream header. Bind the generated input explicitly too.
+    set(beagle_ccache_inputs "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
+    if(DEFINED ENV{CCACHE_EXTRAFILES} AND NOT "$ENV{CCACHE_EXTRAFILES}" STREQUAL "")
+        string(APPEND beagle_ccache_inputs ":$ENV{CCACHE_EXTRAFILES}")
+    endif()
+    set_property(TARGET aioi_beagle_cpu PROPERTY CXX_COMPILER_LAUNCHER
+        "${CMAKE_COMMAND};-E;env;CCACHE_EXTRAFILES=${beagle_ccache_inputs};${CMAKE_CXX_COMPILER_LAUNCHER}")
+endif()
 foreach(target IN ITEMS aioi_beagle aioi_beagle_cpu)
     target_include_directories(${target} PRIVATE "${CMAKE_BINARY_DIR}/beagle-overlay" "${AIOI_BEAGLE_SOURCE_DIR}" "${beagle_src}")
     target_compile_features(${target} PRIVATE cxx_std_11)
