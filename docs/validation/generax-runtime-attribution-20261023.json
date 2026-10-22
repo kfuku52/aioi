@@ -1,0 +1,951 @@
+{
+  "schema": "aioi-generax-stage-diagnosis-1",
+  "date_jst": "2026-10-23",
+  "publication_commit": "a4b1f1716b4c9018c3a625b0c479c955c8e23ead",
+  "scope": "Existing HBG284212_sim, 36 species/36 sequences,246 sites/119 global patterns; same inputs/initial tree, full DTL inference SPR5. Each method retains its own search/likelihood/rate/branch bounds/stopping semantics.",
+  "processes": 36,
+  "status": "all successful; within-tool output equivalence passed",
+  "platforms": {
+    "Mac": {
+      "host": {
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "processor": "Apple M2 Max",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+      },
+      "engines": {
+        "aioi": {
+          "available": true,
+          "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-engine/aioi",
+          "executable_sha256": "e39a5ea14cb762e1b914ed8435cb8c9bcb246d1f5a8396fb5ec8b74076b5d431",
+          "libraries": {
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/final-reference/lib/libhmsbeagle-cpu.41.so": "fac21a62fe3a51a1f8d1a0fe51e1be7f2e695feffa9bc28139625fb374b328cd",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/final-reference/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+          },
+          "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+        },
+        "GeneRax": {
+          "available": true,
+          "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+          "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+          "libraries": {},
+          "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+        }
+      },
+      "summary": [
+        {
+          "model": "LG+G4+I",
+          "method": "GeneRax",
+          "wall_median": 75.84776254196186,
+          "cpu_median": 77.78
+        },
+        {
+          "model": "LG+G4+I",
+          "method": "aioi",
+          "wall_median": 132.63424575002864,
+          "cpu_median": 132.53
+        },
+        {
+          "model": "WAG",
+          "method": "GeneRax",
+          "wall_median": 22.24001725006383,
+          "cpu_median": 22.810000000000002
+        },
+        {
+          "model": "WAG",
+          "method": "aioi",
+          "wall_median": 28.072126541053876,
+          "cpu_median": 28.060000000000002
+        }
+      ],
+      "ratios": {
+        "LG+G4+I": 1.7486902883476667,
+        "WAG": 1.262234926592663
+      },
+      "phase_rows": [
+        {
+          "model": "LG+G4+I",
+          "method": "GeneRax",
+          "profile_wall": 78.27173366700299,
+          "sequence_evaluation": 44.534054143999995,
+          "branch_additional_no_overlap": 32.28595005499999,
+          "parameter_additional_no_overlap": 0.51351029,
+          "sequence_owned_total": 77.33351448899998,
+          "sequence_owned_fraction": 0.9880133078181896,
+          "reconciliation": 0.4755475870000003,
+          "beagle_pruning": 0,
+          "beagle_root": 0,
+          "beagle_scale_accumulation": 0,
+          "sequence_calls": 97417,
+          "sequence_parameter_fit_calls": 10,
+          "counts": {
+            "candidate_cache_misses": 6177,
+            "candidate_hash_hits": 8749,
+            "partition_categories_sum": 20,
+            "partition_pattern_sum": 595,
+            "partitions": 5,
+            "partitions_with_avx2": 0,
+            "partitions_with_site_repeats": 5
+          }
+        },
+        {
+          "model": "LG+G4+I",
+          "method": "aioi",
+          "profile_wall": 134.5347741249716,
+          "sequence_evaluation": 99.0972738059998,
+          "branch_additional_no_overlap": 30.98532479599968,
+          "parameter_additional_no_overlap": 0.7713018120000003,
+          "sequence_owned_total": 130.85390041399947,
+          "sequence_owned_fraction": 0.9726399829715929,
+          "reconciliation": 3.0428383599999997,
+          "beagle_pruning": 94.34561928599877,
+          "beagle_root": 0.3518160640000544,
+          "beagle_scale_accumulation": 0.07965524099999345,
+          "sequence_calls": 91198,
+          "sequence_parameter_fit_calls": 57,
+          "counts": {}
+        },
+        {
+          "model": "WAG",
+          "method": "GeneRax",
+          "profile_wall": 22.78729533299338,
+          "sequence_evaluation": 12.798531784000033,
+          "branch_additional_no_overlap": 9.371385606999986,
+          "parameter_additional_no_overlap": 8.082000000002136e-06,
+          "sequence_owned_total": 22.16992547300002,
+          "sequence_owned_fraction": 0.9729072778944731,
+          "reconciliation": 0.4964840140000003,
+          "beagle_pruning": 0,
+          "beagle_root": 0,
+          "beagle_scale_accumulation": 0,
+          "sequence_calls": 103821,
+          "sequence_parameter_fit_calls": 8,
+          "counts": {
+            "candidate_cache_misses": 6981,
+            "candidate_hash_hits": 6779,
+            "partition_categories_sum": 5,
+            "partition_pattern_sum": 595,
+            "partitions": 5,
+            "partitions_with_avx2": 0,
+            "partitions_with_site_repeats": 5
+          }
+        },
+        {
+          "model": "WAG",
+          "method": "aioi",
+          "profile_wall": 27.661877917009406,
+          "sequence_evaluation": 15.754950074999973,
+          "branch_additional_no_overlap": 8.959056739000017,
+          "parameter_additional_no_overlap": 3.287499999999999e-05,
+          "sequence_owned_total": 24.71403968899999,
+          "sequence_owned_fraction": 0.8934331849466814,
+          "reconciliation": 2.739745129,
+          "beagle_pruning": 14.831794207999918,
+          "beagle_root": 0.14968780799997947,
+          "beagle_scale_accumulation": 0.07663299699997952,
+          "sequence_calls": 91260,
+          "sequence_parameter_fit_calls": 45,
+          "counts": {}
+        }
+      ],
+      "statuses": {
+        "success": 24
+      },
+      "original_output_equivalence": true,
+      "profile_output_equivalence": true,
+      "uninstrumented_repetitions": 3,
+      "warmups": 1
+    },
+    "NIG": {
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a026"
+      },
+      "engines": {
+        "aioi": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/invariant3-build/aioi",
+          "executable_sha256": "e07b7c2eca81f825397931c9885e5a116b7814a81979ff541d0edc0bdd882966",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/invariant3-build/lib/libhmsbeagle-cpu.so.41.0.0": "438de85c80b7000131928df6984bf15592735a7ef1d07127428aa9193747dc29",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/invariant3-build/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "GeneRax": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/build-generax-x86v3-20261021/bin/generax",
+          "executable_sha256": "9ef54bb54db9bba5e912d73f23683a4ebe0807cd00b4274497d7c338c9b7ae9d",
+          "libraries": {
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "summary": [
+        {
+          "model": "LG+G4+I",
+          "method": "GeneRax",
+          "wall_median": 23.65280096977949,
+          "cpu_median": 23.37
+        },
+        {
+          "model": "LG+G4+I",
+          "method": "aioi",
+          "wall_median": 195.82019571214914,
+          "cpu_median": 195.72
+        }
+      ],
+      "ratios": {
+        "LG+G4+I": 8.27894319841202
+      },
+      "phase_rows": [
+        {
+          "model": "LG+G4+I",
+          "method": "GeneRax",
+          "profile_wall": 23.717639848589897,
+          "sequence_evaluation": 13.458959916000012,
+          "branch_additional_no_overlap": 9.004438888000012,
+          "parameter_additional_no_overlap": 0.148056417,
+          "sequence_owned_total": 22.61145522100002,
+          "sequence_owned_fraction": 0.9533602569795475,
+          "reconciliation": 0.6301682529999999,
+          "beagle_pruning": 0,
+          "beagle_root": 0,
+          "beagle_scale_accumulation": 0,
+          "sequence_calls": 97010,
+          "sequence_parameter_fit_calls": 10,
+          "counts": {
+            "candidate_cache_misses": 6149,
+            "candidate_hash_hits": 8759,
+            "partition_categories_sum": 20,
+            "partition_pattern_sum": 595,
+            "partitions": 5,
+            "partitions_with_avx2": 5,
+            "partitions_with_site_repeats": 5
+          }
+        },
+        {
+          "model": "LG+G4+I",
+          "method": "aioi",
+          "profile_wall": 197.96008912473917,
+          "sequence_evaluation": 143.65222849400013,
+          "branch_additional_no_overlap": 44.82846071900001,
+          "parameter_additional_no_overlap": 0.6915037390000001,
+          "sequence_owned_total": 189.17219295200016,
+          "sequence_owned_fraction": 0.9556077378445634,
+          "reconciliation": 7.867939600000001,
+          "beagle_pruning": 135.24562044800007,
+          "beagle_root": 0.48450963900004973,
+          "beagle_scale_accumulation": 0.12779321699999688,
+          "sequence_calls": 91198,
+          "sequence_parameter_fit_calls": 57,
+          "counts": {}
+        }
+      ],
+      "statuses": {
+        "success": 12
+      },
+      "original_output_equivalence": true,
+      "profile_output_equivalence": true,
+      "uninstrumented_repetitions": 3,
+      "warmups": 1
+    }
+  },
+  "standing_five_methods": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-five-published/sessions/20261022T222459-7476a7e6/summary.json",
+    "sha256": "8c26c7d35bfb7d6cb192f9dc1553698ee339aeacee67efcff3fc7b05933d5a66",
+    "scope": "Previously refreshed 112-input/20-family DNA JC cohort, one repetition per input, family-weighted means; new AA diagnosis is not a replacement five-method accuracy suite",
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08101313923005099,
+        "quartet_error": 0.03531276665371093,
+        "root_correct": 0.6,
+        "wall_seconds": 0.1662233541443129,
+        "process_peak_rss_bytes": 11991756.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.08101313923005099
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.04609727384543561,
+        "quartet_error": 0.019243419334363607,
+        "root_correct": 0.6625,
+        "wall_seconds": 0.17485879946470959,
+        "process_peak_rss_bytes": 12037017.6,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.04609727384543561
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.07529198538389716,
+        "quartet_error": 0.03303754187848615,
+        "root_correct": 0.6,
+        "wall_seconds": 0.2374350344223785,
+        "process_peak_rss_bytes": 6788198.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.07529198538389716
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.04876726010917187,
+        "quartet_error": 0.02171168024012451,
+        "root_correct": 0.64375,
+        "wall_seconds": 0.2700595164038532,
+        "process_peak_rss_bytes": 6778880,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.04876726010917187
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.03880389014580191,
+        "quartet_error": 0.017002327093271367,
+        "root_correct": 0.64375,
+        "wall_seconds": 0.7863165421760641,
+        "process_peak_rss_bytes": 8654848,
+        "eta_absolute_error": 0.17876721051973746,
+        "complete_only_rf": 0.03880389014580191
+      }
+    ]
+  },
+  "aa_untimed_methods": [
+    {
+      "method": "GeneRax_DL",
+      "status": "not-run in this two-tool DTL stage diagnosis"
+    },
+    {
+      "method": "aioi_DL",
+      "status": "not-run in this two-tool DTL stage diagnosis"
+    },
+    {
+      "method": "aioi_DTLX",
+      "status": "not-run in this two-tool DTL stage diagnosis"
+    }
+  ],
+  "sampling": {
+    "main_thread_samples": 108643,
+    "sampling_interval_ms": 1,
+    "kind": "nonoverlapping_leaf_PC_sample_counts_not_elapsed_wall",
+    "top": [
+      {
+        "symbol": "beagle::cpu::BeagleCPUImpl<double, 1, 0>::calcPartialsPartials(double*, double const*, double const*, double const*, double const*, int, int)  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 65438,
+        "fraction": 0.6023213644689488
+      },
+      {
+        "symbol": "beagle::cpu::BeagleCPUImpl<double, 1, 0>::rescalePartials(double*, double*, double*, int)  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 10425,
+        "fraction": 0.09595648131955119
+      },
+      {
+        "symbol": "aioi::SequenceLikelihood::Impl::prepare_native(aioi::Tree const&)  (in aioi)",
+        "leaf_samples": 9909,
+        "fraction": 0.0912069806614324
+      },
+      {
+        "symbol": "aioi::EdgeLikelihood::evaluate(double) const  (in aioi)",
+        "leaf_samples": 4124,
+        "fraction": 0.037959187430391284
+      },
+      {
+        "symbol": "aioi::SequenceLikelihood::prepare_edge_likelihood(aioi::Tree const&, unsigned long, aioi::EdgeLikelihood&) const  (in aioi)",
+        "leaf_samples": 3603,
+        "fraction": 0.033163664479073665
+      },
+      {
+        "symbol": "aioi::Substitution::transition(double) const  (in aioi)",
+        "leaf_samples": 3141,
+        "fraction": 0.028911204587502185
+      },
+      {
+        "symbol": "aioi::EdgeLikelihood::derivatives(double) const  (in aioi)",
+        "leaf_samples": 2911,
+        "fraction": 0.026794179100356214
+      },
+      {
+        "symbol": "aioi::SequenceLikelihood::Impl::sibling_message(aioi::Tree const&, unsigned long)  (in aioi)",
+        "leaf_samples": 1687,
+        "fraction": 0.015527921725283727
+      },
+      {
+        "symbol": "aioi::SequenceLikelihood::Impl::propagated_message(aioi::Tree const&, unsigned long)  (in aioi)",
+        "leaf_samples": 1534,
+        "fraction": 0.014119639553399666
+      },
+      {
+        "symbol": "log  (in libsystem_m.dylib)",
+        "leaf_samples": 1250,
+        "fraction": 0.011505573299706378
+      },
+      {
+        "symbol": "aioi::detail::TreeTransferSolve::solve_inplace(std::vector<double>&, double) const  (in aioi)",
+        "leaf_samples": 546,
+        "fraction": 0.005025634417311746
+      },
+      {
+        "symbol": "aioi::make_substitution(aioi::Model const&, aioi::Datatype, aioi::SubstitutionParameters const&)  (in aioi)",
+        "leaf_samples": 527,
+        "fraction": 0.004850749703156209
+      },
+      {
+        "symbol": "_ZZNK4aioi10UndatedDtl18evaluate_optimizedERKNS_4TreeEdPKNS_17CandidateTreeViewEENK3$_1clIRS7_EEvOT_m  (in aioi)",
+        "leaf_samples": 346,
+        "fraction": 0.0031847426893587254
+      },
+      {
+        "symbol": "aioi::detail::PairedRecipients::means(std::vector<double> const&, std::vector<double> const&, std::vector<double>&, std::vector<double>&) const  (in aioi)",
+        "leaf_samples": 269,
+        "fraction": 0.0024759993740968126
+      },
+      {
+        "symbol": "beagle::cpu::BeagleCPUImpl<double, 1, 0>::calcRootLogLikelihoods(int, int, int, int, double*)  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 243,
+        "fraction": 0.0022366834494629197
+      },
+      {
+        "symbol": "aioi::UndatedDtl::Impl::prepare_inside(aioi::Tree const&) const  (in aioi)",
+        "leaf_samples": 191,
+        "fraction": 0.0017580516001951345
+      },
+      {
+        "symbol": "exp  (in libsystem_m.dylib)",
+        "leaf_samples": 177,
+        "fraction": 0.001629189179238423
+      },
+      {
+        "symbol": "_platform_memmove  (in libsystem_platform.dylib)",
+        "leaf_samples": 175,
+        "fraction": 0.001610780261958893
+      },
+      {
+        "symbol": "<deduplicated_symbol>  (in aioi)",
+        "leaf_samples": 174,
+        "fraction": 0.0016015758033191278
+      },
+      {
+        "symbol": "mach_continuous_time  (in libsystem_kernel.dylib)",
+        "leaf_samples": 132,
+        "fraction": 0.0012149885404489935
+      },
+      {
+        "symbol": "aioi::UndatedDtl::join(aioi::Inside const&, aioi::Inside const&) const  (in aioi)",
+        "leaf_samples": 128,
+        "fraction": 0.0011781707058899332
+      },
+      {
+        "symbol": "aioi::(anonymous namespace)::normalize(aioi::Inside&)  (in aioi)",
+        "leaf_samples": 115,
+        "fraction": 0.0010585127435729868
+      },
+      {
+        "symbol": "_xzm_free_main  (in libsystem_malloc.dylib)",
+        "leaf_samples": 114,
+        "fraction": 0.0010493082849332216
+      },
+      {
+        "symbol": "_platform_memset  (in libsystem_platform.dylib)",
+        "leaf_samples": 110,
+        "fraction": 0.0010124904503741611
+      },
+      {
+        "symbol": "_xzm_xzone_malloc_tiny  (in libsystem_malloc.dylib)",
+        "leaf_samples": 102,
+        "fraction": 0.0009388547812560405
+      },
+      {
+        "symbol": "mach_absolute_time  (in libsystem_kernel.dylib)",
+        "leaf_samples": 97,
+        "fraction": 0.000892832488057215
+      },
+      {
+        "symbol": "beagle::cpu::BeagleCPUImpl<double, 1, 0>::accumulateScaleFactors(int const*, int, int)  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 78,
+        "fraction": 0.000717947773901678
+      },
+      {
+        "symbol": "__bzero  (in libsystem_platform.dylib)",
+        "leaf_samples": 62,
+        "fraction": 0.0005706764356654363
+      },
+      {
+        "symbol": "beagle::cpu::BeagleCPUImpl<double, 1, 0>::setTransitionMatrix(int, double const*, double)  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 52,
+        "fraction": 0.0004786318492677853
+      },
+      {
+        "symbol": "std::__tree_balance_after_insert[abi:nqe220106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in aioi)",
+        "leaf_samples": 49,
+        "fraction": 0.00045101847334849
+      },
+      {
+        "symbol": "_platform_memcmp  (in libsystem_platform.dylib)",
+        "leaf_samples": 48,
+        "fraction": 0.0004418140147087249
+      },
+      {
+        "symbol": "aioi::UndatedDtl::Impl::recipient_means(std::vector<double> const&, std::vector<double>&) const  (in aioi)",
+        "leaf_samples": 39,
+        "fraction": 0.000358973886950839
+      },
+      {
+        "symbol": "DYLD-STUB$$log  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 38,
+        "fraction": 0.0003497694283110739
+      },
+      {
+        "symbol": "std::__hash_table<std::__hash_value_type<std::array<unsigned long long, 3ul>, unsigned long long>>::__emplace_unique[abi:nqe220106]<std::array<unsigned long long, 3ul>&, unsigned long long&>(std::array<unsigned long long, 3ul>&, unsigned long long&)::'lambda'(std::array<unsigned long long, 3ul> const&, std::array<unsigned long long, 3ul>&, unsigned long long&)::operator()(std::array<unsigned long long, 3ul> const&, std::array<unsigned long long, 3ul>&, unsigned long long&) const  (in aioi)",
+        "leaf_samples": 35,
+        "fraction": 0.00032215605239177856
+      },
+      {
+        "symbol": "aioi::SequenceLikelihood::evaluate(aioi::Tree const&)  (in aioi)",
+        "leaf_samples": 33,
+        "fraction": 0.00030374713511224837
+      },
+      {
+        "symbol": "<deduplicated_symbol>  (in libsystem_malloc.dylib)",
+        "leaf_samples": 31,
+        "fraction": 0.00028533821783271817
+      },
+      {
+        "symbol": "aioi::EdgeLikelihood::prepare_mixture()  (in aioi)",
+        "leaf_samples": 30,
+        "fraction": 0.00027613375919295304
+      },
+      {
+        "symbol": "aioi::UndatedDtl::Impl::solve(std::vector<double>) const  (in aioi)",
+        "leaf_samples": 30,
+        "fraction": 0.00027613375919295304
+      },
+      {
+        "symbol": "DYLD-STUB$$log  (in aioi)",
+        "leaf_samples": 27,
+        "fraction": 0.0002485203832736578
+      },
+      {
+        "symbol": "aioi::TimingScope::finish()  (in aioi)",
+        "leaf_samples": 24,
+        "fraction": 0.00022090700735436246
+      },
+      {
+        "symbol": "DYLD-STUB$$exp  (in aioi)",
+        "leaf_samples": 23,
+        "fraction": 0.00021170254871459736
+      },
+      {
+        "symbol": "_free  (in libsystem_malloc.dylib)",
+        "leaf_samples": 23,
+        "fraction": 0.00021170254871459736
+      },
+      {
+        "symbol": "aioi::UndatedDtl::Impl::same_root_graph(aioi::Tree const&) const  (in aioi)",
+        "leaf_samples": 22,
+        "fraction": 0.00020249809007483226
+      },
+      {
+        "symbol": "aioi::(anonymous namespace)::gamma_cdf(double, double)  (in aioi)",
+        "leaf_samples": 19,
+        "fraction": 0.00017488471415553694
+      },
+      {
+        "symbol": "_tlv_get_addr  (in libdyld.dylib)",
+        "leaf_samples": 18,
+        "fraction": 0.00016568025551577184
+      },
+      {
+        "symbol": "atan2  (in libsystem_m.dylib)",
+        "leaf_samples": 18,
+        "fraction": 0.00016568025551577184
+      },
+      {
+        "symbol": "aioi::UndatedDtl::Impl::Impl(std::shared_ptr<aioi::UndatedDtl::Impl::Context const>, aioi::DtlParameters, bool, bool, bool, aioi::RecipientAggregation, aioi::ReferenceSolve, aioi::OptimizedRecipients, aioi::OptimizedSolve)::'lambda'(bool)::operator()(bool) const  (in aioi)",
+        "leaf_samples": 17,
+        "fraction": 0.00015647579687600675
+      },
+      {
+        "symbol": "aioi::detail::CandidateTraversal::prepare(aioi::Tree const&)  (in aioi)",
+        "leaf_samples": 17,
+        "fraction": 0.00015647579687600675
+      },
+      {
+        "symbol": "DYLD-STUB$$memcmp  (in aioi)",
+        "leaf_samples": 15,
+        "fraction": 0.00013806687959647652
+      },
+      {
+        "symbol": "aioi::UndatedDtl::evaluate_optimized(aioi::Tree const&, double, aioi::CandidateTreeView const*) const  (in aioi)",
+        "leaf_samples": 15,
+        "fraction": 0.00013806687959647652
+      },
+      {
+        "symbol": "lgamma_r  (in libsystem_m.dylib)",
+        "leaf_samples": 15,
+        "fraction": 0.00013806687959647652
+      },
+      {
+        "symbol": "DYLD-STUB$$memcpy  (in libhmsbeagle-cpu.41.so)",
+        "leaf_samples": 14,
+        "fraction": 0.00012886242095671142
+      },
+      {
+        "symbol": "_xzm_reclaim_mark_used  (in libsystem_malloc.dylib)",
+        "leaf_samples": 14,
+        "fraction": 0.00012886242095671142
+      },
+      {
+        "symbol": "aioi::timing_count(aioi::TimingCounter, unsigned long long)  (in aioi)",
+        "leaf_samples": 14,
+        "fraction": 0.00012886242095671142
+      },
+      {
+        "symbol": "clock_gettime  (in libsystem_c.dylib)",
+        "leaf_samples": 14,
+        "fraction": 0.00012886242095671142
+      },
+      {
+        "symbol": "std::__introsort<std::_ClassicAlgPolicy, std::ranges::less, unsigned long*, true>(unsigned long*, unsigned long*, std::ranges::less, std::iterator_traits<unsigned long*>::difference_type, bool)  (in libc++.1.dylib)",
+        "leaf_samples": 14,
+        "fraction": 0.00012886242095671142
+      },
+      {
+        "symbol": "operator new(unsigned long)  (in libc++abi.dylib)",
+        "leaf_samples": 13,
+        "fraction": 0.00011965796231694633
+      },
+      {
+        "symbol": "aioi::SequenceLikelihood::Impl::keys(aioi::Tree const&, std::vector<unsigned long> const&)  (in aioi)",
+        "leaf_samples": 11,
+        "fraction": 0.00010124904503741613
+      },
+      {
+        "symbol": "clock_gettime_nsec_np  (in libsystem_c.dylib)",
+        "leaf_samples": 11,
+        "fraction": 0.00010124904503741613
+      },
+      {
+        "symbol": "malloc_type_malloc  (in libsystem_malloc.dylib)",
+        "leaf_samples": 11,
+        "fraction": 0.00010124904503741613
+      },
+      {
+        "symbol": "???  (in <unknown binary>)  [0x197ba84f8]",
+        "leaf_samples": 10,
+        "fraction": 9.204458639765102e-05
+      },
+      {
+        "symbol": "std::__stable_sort<std::_ClassicAlgPolicy, aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)::$_15&, std::__wrap_iter<unsigned long*>>(std::__wrap_iter<unsigned long*>, std::__wrap_iter<unsigned long*>, aioi::search_joint(aioi::Tree, aioi::SearchModel&, aioi::SearchOptions)::$_15&, std::iterator_traits<std::__wrap_iter<unsigned long*>>::difference_type, std::iterator_traits<std::__wrap_iter<unsigned long*>>::value_type*, long)  (in aioi)",
+        "leaf_samples": 10,
+        "fraction": 9.204458639765102e-05
+      },
+      {
+        "symbol": "aioi::RootCandidates::next()  (in aioi)",
+        "leaf_samples": 8,
+        "fraction": 7.363566911812082e-05
+      },
+      {
+        "symbol": "std::__tree<std::__value_type<std::pair<unsigned long long, unsigned long long>, aioi::UndatedDtl::Impl::CompactEntry>, std::__map_value_compare<std::pair<unsigned long long, unsigned long long>, std::pair<std::pair<unsigned long long, unsigned long long> const, aioi::UndatedDtl::Impl::CompactEntry>>>::__tree_deleter::operator()[abi:nqe220106](std::__tree_node<std::__value_type<std::pair<unsigned long long, unsigned long long>, aioi::UndatedDtl::Impl::CompactEntry>, void*>*)  (in aioi)",
+        "leaf_samples": 8,
+        "fraction": 7.363566911812082e-05
+      },
+      {
+        "symbol": "std::__tree_remove[abi:nqe220106]<std::__tree_node_base<void*>*>(std::__tree_node_base<void*>*, std::__tree_node_base<void*>*)  (in aioi)",
+        "leaf_samples": 8,
+        "fraction": 7.363566911812082e-05
+      },
+      {
+        "symbol": "???  (in <unknown binary>)  [0x197ba83d8]",
+        "leaf_samples": 7,
+        "fraction": 6.443121047835571e-05
+      },
+      {
+        "symbol": "DYLD-STUB$$operator new(unsigned long)  (in aioi)",
+        "leaf_samples": 7,
+        "fraction": 6.443121047835571e-05
+      },
+      {
+        "symbol": "aioi::UndatedDtl::leaf(std::basic_string<char> const&) const  (in aioi)",
+        "leaf_samples": 7,
+        "fraction": 6.443121047835571e-05
+      },
+      {
+        "symbol": "aioi::detail::TreeTransferSolve::TreeTransferSolve(aioi::Tree const&, std::vector<double>, std::vector<double>, std::vector<double>, std::vector<double>, bool)  (in aioi)",
+        "leaf_samples": 7,
+        "fraction": 6.443121047835571e-05
+      },
+      {
+        "symbol": "aioi::SprCandidates::Impl::next()  (in aioi)",
+        "leaf_samples": 6,
+        "fraction": 5.5226751838590614e-05
+      },
+      {
+        "symbol": "aioi::UndatedDtl::Impl::finish_inside_build() const  (in aioi)",
+        "leaf_samples": 6,
+        "fraction": 5.5226751838590614e-05
+      },
+      {
+        "symbol": "aioi::UndatedDtl::evaluate_optimized(aioi::Tree const&, double, aioi::CandidateTreeView const*) const::$_0::operator()(std::shared_ptr<aioi::UndatedDtl::Impl::CachedInside const> const&, std::shared_ptr<aioi::UndatedDtl::Impl::CachedInside const> const&) const  (in aioi)",
+        "leaf_samples": 6,
+        "fraction": 5.5226751838590614e-05
+      },
+      {
+        "symbol": "DYLD-STUB$$bzero  (in aioi)",
+        "leaf_samples": 5,
+        "fraction": 4.602229319882551e-05
+      },
+      {
+        "symbol": "DYLD-STUB$$operator delete(void*)  (in aioi)",
+        "leaf_samples": 5,
+        "fraction": 4.602229319882551e-05
+      },
+      {
+        "symbol": "aioi::TimingScope::TimingScope(aioi::TimingPhase)  (in aioi)",
+        "leaf_samples": 5,
+        "fraction": 4.602229319882551e-05
+      },
+      {
+        "symbol": "std::__shared_ptr_emplace<aioi::UndatedDtl::Impl::Shape>::__on_zero_shared()  (in aioi)",
+        "leaf_samples": 5,
+        "fraction": 4.602229319882551e-05
+      },
+      {
+        "symbol": "std::__try_key_extraction_impl[abi:nqe220106]<std::tuple<unsigned long long, unsigned long, unsigned long>, std::pair<std::__tree_iterator<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__tree_node<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, void*>*, long>, bool>, std::pair<std::__tree_iterator<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__tree_node<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, void*>*, long>, bool> std::__tree<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__map_value_compare<std::tuple<unsigned long long, unsigned long, unsigned long>, std::pair<std::tuple<unsigned long long, unsigned long, unsigned long> const, aioi::UndatedDtl::Impl::DirectionEntry>>>::__emplace_unique[abi:nqe220106]<std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry>(std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&)::'lambda'(std::tuple<unsigned long long, unsigned long, unsigned long> const&, std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&), std::pair<std::__tree_iterator<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__tree_node<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, void*>*, long>, bool> std::__tree<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__map_value_compare<std::tuple<unsigned long long, unsigned long, unsigned long>, std::pair<std::tuple<unsigned long long, unsigned long, unsigned long> const, aioi::UndatedDtl::Impl::DirectionEntry>>>::__emplace_unique[abi:nqe220106]<std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry>(std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&)::'lambda'(std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&), std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry, 0>(std::__priority_tag<1ul>, std::pair<std::__tree_iterator<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__tree_node<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, void*>*, long>, bool> std::__tree<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__map_value_compare<std::tuple<unsigned long long, unsigned long, unsigned long>, std::pair<std::tuple<unsigned long long, unsigned long, unsigned long> const, aioi::UndatedDtl::Impl::DirectionEntry>>>::__emplace_unique[abi:nqe220106]<std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry>(std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&)::'lambda'(std::tuple<unsigned long long, unsigned long, unsigned long> const&, std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&), std::pair<std::__tree_iterator<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__tree_node<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, void*>*, long>, bool> std::__tree<std::__value_type<std::tuple<unsigned long long, unsigned long, unsigned long>, aioi::UndatedDtl::Impl::DirectionEntry>, std::__map_value_compare<std::tuple<unsigned long long, unsigned long, unsigned long>, std::pair<std::tuple<unsigned long long, unsigned long, unsigned long> const, aioi::UndatedDtl::Impl::DirectionEntry>>>::__emplace_unique[abi:nqe220106]<std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry>(std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&)::'lambda'(std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&), std::tuple<unsigned long long, unsigned long, unsigned long> const&, aioi::UndatedDtl::Impl::DirectionEntry&&)  (in aioi)",
+        "leaf_samples": 5,
+        "fraction": 4.602229319882551e-05
+      },
+      {
+        "symbol": "std::vector<unsigned int>::resize(unsigned long)  (in aioi)",
+        "leaf_samples": 5,
+        "fraction": 4.602229319882551e-05
+      }
+    ]
+  },
+  "limits": [
+    "Single pre-existing family, model/CPU-specific diagnostic; not general 100-family ratio",
+    "Three uninstrumented pairs per model/platform; 600 s external watchdog, all full completions; very large native evaluation/round bounds",
+    "One extra opt-in profile run and isolated nested phase build runs; no profile timing mixed into repeated speed estimates",
+    "Inclusive phases overlap; branch/parameter additional values exclude nested phases; GeneRax internal Corax branch/model evaluators bypass explicit likelihood wrapper",
+    "Difference between whole-tool phase times includes both amount of work and kernel/backend implementation. AVX2/site repeats/category representation shares are not individually causally measured",
+    "Initial Mac GeneRax parent-only stack sampling excluded worker CPU; preserved but rejected for attribution; phase counters cover all worker PIDs",
+    "First NIG harness job failed on an unavailable helper import before inference; corrected before timings. An own profile-node submission was rejected; successful job moved to epyc/a026. All records retained",
+    "No production source/binary change, no compiler/likelihood test suite rerun; original engine/library/source hashes checked and inference output equivalence verified",
+    "This family ends at aioi D=L=T=0; reconciliation cost share is not established for positive-transfer families or DTLX."
+  ],
+  "checkpoint_equivalence": [
+    {
+      "host": "Mac",
+      "model": "LG+G4+I",
+      "repetition": -1,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "LG+G4+I",
+      "repetition": 0,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "LG+G4+I",
+      "repetition": 1,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "LG+G4+I",
+      "repetition": 2,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "LG+G4+I",
+      "repetition": "profile",
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "LG+G4+I",
+      "repetition": "phase",
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "WAG",
+      "repetition": -1,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "WAG",
+      "repetition": 0,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "WAG",
+      "repetition": 1,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "WAG",
+      "repetition": 2,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "WAG",
+      "repetition": "profile",
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "Mac",
+      "model": "WAG",
+      "repetition": "phase",
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "NIG",
+      "model": "LG+G4+I",
+      "repetition": -1,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "NIG",
+      "model": "LG+G4+I",
+      "repetition": 0,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "NIG",
+      "model": "LG+G4+I",
+      "repetition": 1,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "NIG",
+      "model": "LG+G4+I",
+      "repetition": 2,
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "NIG",
+      "model": "LG+G4+I",
+      "repetition": "profile",
+      "files": 12,
+      "equivalent": true
+    },
+    {
+      "host": "NIG",
+      "model": "LG+G4+I",
+      "repetition": "phase",
+      "files": 12,
+      "equivalent": true
+    }
+  ],
+  "checkpoint_file_comparisons": 216,
+  "gaps": {
+    "Mac": {
+      "profile_wall_gap": 56.2630404579686,
+      "sequence_evaluation_gap": 54.56321966199981,
+      "sequence_owned_gap_fraction": 0.9512529982268196
+    },
+    "NIG": {
+      "profile_wall_gap": 174.24244927614927,
+      "sequence_evaluation_gap": 130.19326857800013,
+      "sequence_owned_gap_fraction": 0.9559136618139777
+    }
+  },
+  "rates_example": {
+    "aioi": {
+      "semantics": "undated_dimensionless_propensities",
+      "duplication": 0,
+      "transfer": 0,
+      "loss": 0
+    },
+    "generax_stats": "-5013.96 -31.8021\nReconciliation rates = 1e-07 1e-07 0.0714187 "
+  }
+}

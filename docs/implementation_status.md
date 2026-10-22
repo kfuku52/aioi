@@ -1,5 +1,27 @@
 # Implementation status
 
+## GeneRax runtime attribution, unchanged0.1.3-dev (2026-10-23)
+
+A diagnostic of the existing HBG284212_sim AA family compares the frozen A3 engine
+with GeneRax on the same inputs and CPU, one warmup plus three alternating pairs.
+NIG/a026 (one CPU/2 GiB) LG+G4+I DTL wall medians are195.820s versus23.653s;
+Mac LG+G4+I132.634s versus75.848s and WAG28.072s versus22.240s.
+These are one-family, method-native search/stopping comparisons, not a refreshed
+100-family accuracy result or equal likelihood-evaluation work.
+All36 baseline/profile/diagnostic inference processes complete normally with
+within-tool scientific output equivalence;216 GeneRax checkpoint/rate/result
+file comparisons also pass. Original source/engine/library hashes are unchanged.
+Separate nested phase counters locate95.6% of the NIG wall difference in sequence
+and branch work: sequence evaluation143.652s versus13.459s and additional branch
+work44.828s versus9.004s. BEAGLE partial updates alone cost135.246s.
+The generic-only BEAGLE build, GeneRax AVX2/site-repeat runtime flags, five versus
+four gamma/invariant categories and different candidate work are recorded; their
+individual causal speedups have not been measured. No production implementation
+changed or broad CTest suite was rerun. The report also retains the previously
+refreshed all-five-method DNA112-input comparison and marks unrun AA methods.
+See [runtime attribution](generax_runtime_attribution_20261023.md) and
+[structured evidence](validation/generax-runtime-attribution-20261023.json).
+
 ## Delivery0.1.3-dev: audited invariant-category optimization (2026-10-23)
 
 A3 alone passes the prospectively registered full-CMake comparison:96/96 normal
