@@ -59,10 +59,12 @@ and inside equations must use minimal nonnegative/residual-checked solutions.
 Dated rates use the declared time scale and finite stem; contemporaneous recipient
 constraints and integration convergence require separate verification in M5.
 
-DNA: JC/HKY/GTR. AA: LG/WAG/JTT, +F/+FO. CODON: GY94/MG94, standard genetic code,
-specified codon-frequency combinations. ASRV: conditional-mean Gamma, FreeRate,
-and invariant component with overall weighted rate one. DNA and Gamma/+I are
-computed; AA/codon and FreeRate likelihoods remain pending.
+The input grammar recognizes DNA JC/HKY/GTR, AA LG/WAG/JTT with +F/+FO,
+and CODON GY94/MG94 with specified codon-frequency combinations. Numerical
+likelihoods implement DNA JC/HKY/GTR and AA LG/WAG, with conditional-mean Gamma
+and an invariant component retaining overall weighted rate one. LG/WAG empirical
+frequencies and exchangeabilities stay fixed during ML fitting. JTT, AA +F/+FO,
+codon and FreeRate likelihoods reject explicitly with exit 3.
 Sequence branches have expected-substitution units, separate from species time.
 
 References: Morel et al. (2020), DOI 10.1093/molbev/msaa141;
