@@ -31,6 +31,8 @@ for model in ["LG+G4+I", "WAG"]:
                    "--max-rounds", "100", "--prefix", str(prefix), "--force"]
         if reconciliation == "DTLX":
             command += ["--x-rate", "auto"]
+        if reconciliation == "DL":
+            command += ["--traceback-mode", "viterbi_derivation"]
         process = subprocess.run(command, capture_output=True, text=True, timeout=90)
         assert process.returncode == 0, (command, process.returncode, process.stderr)
         record = json.loads(process.stdout)
@@ -62,8 +64,19 @@ for model in ["LG+G4+I", "WAG"]:
         fresh = json.loads(subprocess.check_output(replay, text=True, timeout=90))
         for field in ["log_sequence", "log_reconciliation", "objective_value"]:
             assert abs(fresh["scores"][field] - record["scores"][field]) < 1e-7
-        records.append(dict(command=command, replay=replay, independent_AA_error=error))
-result = dict(status="pass", inference_commands=6, fixed_state_replays=6,
+        restoration = None
+        if reconciliation == "DL":
+            restoration = [str(args.executable), "reconcile", "--run", str(prefix) + ".run.json",
+                           "--prefix", str(prefix) + ".restored", "--force"]
+            restored = json.loads(subprocess.check_output(restoration, text=True, timeout=90))
+            assert not restored["refitted"]
+            document = json.loads(Path(str(prefix) + ".restored.reconciliation.json").read_text())
+            original = record["outputs"]["reconciliation_document"]
+            for field in ["trees", "reconciliations", "transformations"]:
+                assert document[field] == original[field]
+        records.append(dict(command=command, replay=replay, history_restoration=restoration,
+                            independent_AA_error=error))
+result = dict(status="pass", inference_commands=6, fixed_state_replays=6, history_restorations=2,
               maximum_independent_AA_error=maximum, records=records)
 (args.output / "verification.json").write_text(json.dumps(result, indent=2) + "\n")
 print(json.dumps(result, indent=2))
