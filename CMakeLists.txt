@@ -305,6 +305,10 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME representative_derivation_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_representative_derivation.py"
         --max-leaves 5 --output "${CMAKE_CURRENT_BINARY_DIR}/representative_derivation_result.json")
+    add_test(NAME aa_cli_independent_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_aa_cli.py"
+        --executable "$<TARGET_FILE:aioi>" --source "${CMAKE_CURRENT_SOURCE_DIR}"
+        --output "${CMAKE_CURRENT_BINARY_DIR}/aa-cli-oracle")
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
