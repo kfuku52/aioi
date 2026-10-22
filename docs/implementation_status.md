@@ -1,5 +1,17 @@
 # Implementation status
 
+## Serial LG/WAG likelihood prerequisites (2026-10-22)
+
+The previously developed AA implementation is isolated from experimental search,
+recipient and threading changes for publication. Fixed empirical LG/WAG Q,
+Gamma/I fitting, 20-state native/BEAGLE pruning and edge likelihood derivatives
+are implemented; JTT/+F/+FO/codon likelihoods still reject explicitly. Numerical
+data provenance and the BSD-2-Clause notice are installed. The model catalogue
+now lists the implemented LG/WAG likelihoods. The focused AA regression contains
+3,720 checks against independent uniformization/pruning, finite differences,
+model fitting, zero branches and workspace recreation. Final integrated checks
+and the required five-method refresh are recorded below when complete.
+
 ## CI efficiency and Linux ownership fixes — 0.1.2-dev (2026-10-18)
 
 Preserved all native/macOS, sanitizer and mathematical reference coverage while

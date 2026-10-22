@@ -13,3 +13,11 @@ cmake/Beagle.cmake for the exact build boundary.
 Other linked dependencies are the C++ standard library and OS runtime.
 CMake and optional development-only Python oracles are not runtime dependencies.
 No nwkit, binding, Rust or GPL/AGPL product source is linked in the final subset.
+
+LG and WAG empirical amino-acid numerical tables are redistributed from
+Pyvolve, commit 6145db82049941d559c9d7ba9756525fa6419ea1,
+src/empirical_matrices.py. Copyright (c) 2015 Stephanie J. Spielman.
+BSD-2-Clause license; see share/aioi/licenses/Pyvolve-BSD-2-Clause.txt.
+Only numerical data (permuted to ARNDCQEGHILKMFPSTWYV), no Pyvolve code, is used.
+Scientific sources: Le & Gascuel (2008), doi:10.1093/molbev/msn067;
+Whelan & Goldman (2001), doi:10.1093/oxfordjournals.molbev.a003851.

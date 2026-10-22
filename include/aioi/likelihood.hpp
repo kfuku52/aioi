@@ -15,6 +15,7 @@ struct SubstitutionParameters {
 struct Substitution {
     std::size_t states = 4;
     std::vector<double> frequencies, q, rates, weights;
+    std::vector<double> empirical_exchangeabilities; // AA fixed table, upper triangle
     std::vector<double> eigenvalues, eigenvectors;
     std::vector<double> transition(double length) const;
 };
