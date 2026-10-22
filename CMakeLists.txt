@@ -357,11 +357,13 @@ if(BUILD_TESTING)
 endif()
 
 
-
 if(BUILD_TESTING)
     add_executable(aioi_sequence_allocation_tests tests/unit/sequence_allocation_tests.cpp)
     target_link_libraries(aioi_sequence_allocation_tests PRIVATE aioi_core)
     add_test(NAME sequence_allocation_recovery COMMAND aioi_sequence_allocation_tests)
+    add_executable(aioi_edge_exact_tests tests/unit/edge_exact_tests.cpp tests/unit/legacy_edge_reference.cpp)
+    target_link_libraries(aioi_edge_exact_tests PRIVATE aioi_core)
+    add_test(NAME edge_exact_regression COMMAND aioi_edge_exact_tests)
 endif()
 
 if(BUILD_TESTING)
