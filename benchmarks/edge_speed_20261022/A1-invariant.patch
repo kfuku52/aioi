@@ -1,0 +1,28 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -590,7 +590,12 @@
+             for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
+             // Cancellation at very short edges can obscure a genuinely zero
+             // probability. Recompute as a sum of positive transition products.
+-            if(probability<1e-9||length*s.rates[cat]==0) {
++            if(s.rates[cat]==0) {
++                // A zero-rate category has an exact identity transition. Its
++                // positive diagonal sum preserves the nonzero addition order.
++                probability=0;
++                for(std::size_t i=0;i<s.states;++i) probability+=outside[offset+i]*inside[offset+i];
++            } else if(probability<1e-9||length*s.rates[cat]==0) {
+                 if(fallback[cat].empty()) fallback[cat]=s.transition(length*s.rates[cat]);probability=0;
+                 for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) probability+=outside[offset+i]*fallback[cat][i*n+j]*inside[offset+j];
+             }
+@@ -623,7 +628,10 @@
+         for(std::size_t cat=0;cat<cats;++cat) {
+             if(s.weights[cat]==0) continue;const auto offset=(site*cats+cat)*n;double p=0,a=0,b=0;
+             for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+-            if(p<1e-9||length*s.rates[cat]==0) {
++            if(s.rates[cat]==0) {
++                p=a=b=0;
++                for(std::size_t i=0;i<s.states;++i) p+=outside[offset+i]*inside[offset+i];
++            } else if(p<1e-9||length*s.rates[cat]==0) {
+                 if(matrix[cat].empty()) {
+                     matrix[cat]=s.transition(length*s.rates[cat]);first[cat].assign((n*n),0);second[cat].assign((n*n),0);
+                     for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) first[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*matrix[cat][k*n+j];

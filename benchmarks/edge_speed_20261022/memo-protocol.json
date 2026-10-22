@@ -1,0 +1,7 @@
+{
+  "motivation": "New complete Fig5 profiles attribute sequence evaluation 44.2/73.7 and117.4/179.4 seconds; transition matrix reconstruction repeats on rollback/native/BEAGLE paths",
+  "candidate": "Eight exact effective-branch-length matrices per SequenceLikelihood, shared between its native and BEAGLE assembly; clear on model update/release, construct before publishing cache key",
+  "memory_bound": "8*states^2 doubles plus vector metadata, max25KiB at20states",
+  "parent": "invariant-category candidate",
+  "gates": "same registered bit-exact/whole-inference/time/RSS/completion gates; compare against invariant-only source separately; no search/stopping/budget changes"
+}

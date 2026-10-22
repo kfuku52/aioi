@@ -1,0 +1,30 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -20,0 +21,12 @@
++// Typical DNA/AA Gamma mixtures fit on the stack. Larger valid mixtures
++// retain the dynamic path; scratch remains private to each const call.
++template<class T,std::size_t Capacity> class EdgeScratch {
++    std::array<T,Capacity> local_;
++    std::vector<T> dynamic_;
++    T* values_;
++public:
++    explicit EdgeScratch(std::size_t size):values_(local_.data()) {
++        if(size>Capacity) {dynamic_.resize(size);values_=dynamic_.data();}
++    }
++    T& operator[](std::size_t index) {return values_[index];}
++};
+@@ -581 +593 @@
+-    const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();std::vector<double> decay(categories*n);
++    const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();EdgeScratch<double,180> decay(categories*n);
+@@ -583 +595 @@
+-    std::vector<std::vector<double>> fallback(categories);double result=0;
++    EdgeScratch<std::vector<double>,9> fallback(categories);double result=0;
+@@ -585 +597 @@
+-    std::vector<double> probabilities(categories);
++    EdgeScratch<double,9> probabilities(categories);
+@@ -618 +630 @@
+-    const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
++    const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();EdgeScratch<double,180> decay(cats*n);
+@@ -620 +632 @@
+-    std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
++    EdgeScratch<std::vector<double>,9> matrix(cats),first(cats),second(cats);std::array<double,3> result{};

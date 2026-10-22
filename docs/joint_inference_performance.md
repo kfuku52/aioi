@@ -1,5 +1,70 @@
 # 配列・枝長・率推定を含む全推定の計測（2026-10-16）
 
+## AA枝長尤度の追加検証（2026-10-22）
+
+Fig.5既存入力から事前に選んだ最初の2family（36/35遺伝子、246/51sites）、
+LG+G4+IとWAG、ML evaluate / full DTL SPR5/K24/root-allを比較した。
+1 CPU、1 warmup対＋5交互反復、外側watchdog600秒、実質的に到達しない評価・round上限。
+同じ対内ではCPU・compiler設定とBEAGLEの固定ソースを揃え、scores/parameters/tree/trace/探索量をexact照合する。
+小さい固定DP kernelの時間を、推定完了までの速度と混同しない。
+
+| 候補 | 全推定のwall幾何平均比（小さい方が速い） | 科学出力 | 判定 |
+|---|---:|---|---|
+| A1: 不変categoryのedge式だけを簡略化 | 0.9790 | exact | 不採用：3%短縮基準に未達、短いevaluateの回帰基準も未達 |
+| B: 小さい一時vectorをstackへ移す（A1比） | 1.0016 | exact | 不採用：全推定の短縮なし |
+| C: 8個の完全一致遷移行列memo（A1比） | 0.9905 | exact | 不採用：3%短縮基準に未達、短いevaluateの回帰基準も未達 |
+
+計画288/288実行success、推定時間の比はwarmupを除く各候補20対から計算した。
+failure/partial/timeout/missingは各0。初期arrayの1件は推定12実行完了後のCPU比集計が
+0.00秒の丸めで失敗した。生出力を保全し、再集計で修正した。pending array20要素は
+schedulerの並列制限が解放されなかったため取り消し、同じ条件を4依存laneへ再投入した。
+このscheduler attemptと推定実行の母数は区別する。
+短いCPU測定は一方でも0.00秒なら比をnullとし、0秒の計算や100%短縮とは扱わない。
+
+NIG EPYC9654、GCC13.3、同一対内は同じnode/library、1 CPU/2GiB、同時4セル以下。
+複数nodeのsystem C++ libraryはhashが異なるため、library照合は測定nodeごとに行う。
+共有ホスト負荷と2familyの範囲を超えた普遍的な速度改善を主張しない。
+MacのC再確認も96/96success/exactだが、LG family2のmedian wall比1.0664で基準に未達。
+旧20-state lane案のFMA/非融合演算の診断もbit gateを満たさず、製品へ入れない。
+
+A2は旧layoutの5反復では全推定wall比0.9699966と閾値近傍で通ったが、
+実際の0.1.3-dev CMakeバイナリの追加2反復では0.9724779だった。
+48/48の科学出力はexact、メモリ基準も通ったものの、短いWAG評価のmedian対比は
+1.0578/2.0323で回帰基準を満たさなかった。全48件と生のCPU/wallを保持し、A2を採用しない。
+A3はゼロcategory判定をstate loopの外へ出し、通常categoryのscalar loopを保つ。
+初回の手動object control対CMake candidateでは96/96success/exact、全推定wall比0.9498だったが、
+短いWAG評価のmedian比1.0931/2.0987が回帰基準に未達だった。この失敗は保全する。
+
+切り分けの同一ソース対照でも短いWAG条件に1.0570の差が出たため、controlの構成を是正した。
+これは構成差が全悪化の原因だと証明する結果ではない。診断96実行を採用統計から除外し、
+実行前に[構成を揃えたprotocol](../benchmarks/edge_speed_20261022/invariant3-matched-protocol.json)を登録した。
+両側とも同じGCC13.3/CMake Release/BEAGLE設定で、runtimeソース差はlikelihood.cppだけ。
+同じEPYC a026、1CPU/2GiB、元の全8条件・1warmup対＋5交互反復・600秒watchdogと元のgateを使った。
+4件canary成功後に全セルを投入した。
+
+最終比較は96/96success、failed/partial/timeout/missingは各0。科学出力・樹・trace・評価数はexact。
+全推定20対のwall幾何平均比は**0.9654373（3.46%短縮）**で、事前基準0.97以下を満たした。
+LG+G4+I推定のmedian対比は2familyで0.9252/0.9277、WAG推定は1.0042/1.0034。
+全8条件のmedian wall比は最大1.0216、median RSS比は最大1.00011で、1.05/1.1のgateも通った。
+共有ホストの2familyから一般的な速度倍率は主張しない。A3だけを採用し、他4案は取り込まない。
+
+全96行を独立Pade尤度/schema/Gamma/+Iと最終reconciliationで検証し、最大AA尤度差1.82e-11。
+実行後16engineと両sourceを照合し、回収1883ファイルとセル内888hashを確認した。
+過去528＋最終96＝624 native実行はすべてsuccess。診断96件、MacのC確認96件、canaryは別枠で保持する。
+12,966,720のnative/profile/微分bit比較はMacとGNUの両方で不一致0。
+常設C++回帰テストも48,384件を照合する。
+
+別の1回の計時ON実行は科学出力とcounterが一致した。edge微分10.75→3.87秒、枝長最適化63.51→47.83秒に
+対し、BEAGLE配列評価は100.98→101.77秒で依然大きい。これらは包含時間であり加算しない。
+この1回の内訳を反復した全推定の速度効果とは扱わず、次の制約が配列全体の評価にあることの診断とする。
+
+[機械可読の全結果](validation/edge-speed-readout.json)、
+[診断用calibration](validation/edge-speed-calibration.json)、
+[別計測の内訳](validation/edge-speed-profile.json)と
+[初回protocol](../benchmarks/edge_speed_20261022/protocol.json)に負の結果も保存する。
+
+## 以下は2026-10-16の測定
+
 前版cbc6d42の凍結実行ファイルed7472を基準に、実CLIの入力読込、配列尤度、枝長、
 置換・DTL率のML推定、樹探索、独立最終検証、出力を含めて計測した。
 従来の固定reconciliation DP測定とは別の範囲である。現在の1000種・10000配列の

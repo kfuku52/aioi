@@ -1,0 +1,31 @@
+{
+  "required_protocol": "benchmarks/generax/README.md Reusable five-method report explicitly defines fair_suite.json:104inside-reuse inputs plus8DL inputs/20families",
+  "required_panel": "five",
+  "required_planned_rows": 560,
+  "required_statuses": {
+    "success": 560,
+    "missing": 0
+  },
+  "last_published_report": "Different later ml-gradient-heldout cohort, also112inputs/20families. Its RF values are not directly comparable to the required default suite.",
+  "optional_same_as_last_report_refresh": {
+    "suite": "fair_edge_speed_current_20261022_suite.json",
+    "stage": "input preflight",
+    "actual_inference_executions": 0,
+    "planned_rows": 560,
+    "statuses": {
+      "missing_inputs": 560
+    },
+    "error": "benchmarks/results/ml-gradient-heldout/five-datasets.json is absent from this checkout. Earlier cached paths point at the archived reconciliation-contract worktree. No substitute/recreated cohort claimed."
+  },
+  "correction": "The first clarification treated the most recent report as defining the required default, and called the inside panel legacy. Rereading the explicit reusable protocol confirms that the completed inside/DL panel is the required standing suite. Preserve both clarification records and the failed optional preflight; make source scope explicit in the refreshed report.",
+  "recovered_followup": {
+    "status": "pass",
+    "source": "speed-return-20261017-v2/main-inputs",
+    "input_role_hashes_verified": 560,
+    "inference_rows": 560,
+    "statuses": {
+      "success": 560
+    },
+    "note": "Existing relocation recovered using its saved proof; this supersedes the absent-original-path limitation without altering either previous preflight record or initial default panel."
+  }
+}

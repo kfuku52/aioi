@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-10-22T22:03:16.704721",
+  "purpose": "Final candidate only: hoist invariant-category checks outside state loops so ordinary categories keep their legacy scalar loops. A2 primary barely passed0.97, actual-version2-repeat confirmation failed short-WAG regression gate and whole-inference ratio was0.97248; A2 adoption suspended. Preserve all prior data.",
+  "source_sha256": "3aac2ef821830fc7a8781fcf9803eaa4512c0f07c886f6a969193be1315fa46f",
+  "conditions": "Unchanged first2Fig5families xLG+G4+I/WAG xevaluate/infer",
+  "warmups": 1,
+  "repetitions": 5,
+  "workers": 1,
+  "watchdog_seconds": 600,
+  "gates": {
+    "exact_all_scientific_fields_tree_trace_work": true,
+    "whole_inference_wall_geomean_max": 0.97,
+    "every_condition_median_wall_ratio_max": 1.05,
+    "every_condition_median_RSS_ratio_max": 1.1
+  },
+  "decision": "One final prospectively registered candidate; if it fails, reject performance integration rather than rerun selectively or loosen gates. Software/numerical fixes may still publish after final-source checks."
+}

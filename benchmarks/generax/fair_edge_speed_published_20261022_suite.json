@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Published ml-gradient112-input/20-family cohort, byte-identical input relocation independently rechecked against the20261017proof. Actual0.1.3-dev binary, all5methods, fresh timing, no import/reuse; distinct from the README default inside/DL panel.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/speed-return-20261017-v2/main-inputs",
+      "select": "all",
+      "namespace": "fresh",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "edge-likelihood-published-panel-20261022-v1",
+  "fresh_family_seed": 2026122401,
+  "admission": "DL/DTLX count6..24 and observed_species>=4 only; MSC no eta truth; sites/eta/repetitions share family, no independent recount.",
+  "datasets_manifest": "five-datasets.json",
+  "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately."
+}

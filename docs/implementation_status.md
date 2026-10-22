@@ -1,5 +1,43 @@
 # Implementation status
 
+## Delivery0.1.3-dev: audited invariant-category optimization (2026-10-23)
+
+A3 alone passes the prospectively registered full-CMake comparison:96/96 normal
+completions, exact scientific records/tree/trace/evaluation counts, inference wall
+geometric ratio0.9654373, maximum condition median wall/RSS ratios1.0216/1.00011
+(rounded), within the registered1.05/1.1 limits.
+Both builds use the same compiler/flags/BEAGLE source; only likelihood.cpp differs.
+Earlier mixed-construction failures, the diagnostic calibration and all four
+unadopted proposals remain in the [performance report](joint_inference_performance.md).
+This is a shared-host two-family AA result, not a universal speed or accuracy claim.
+
+The final runtime source matches the audited A3 engine: Release with benchmarks
+and independent references64/64, Debug ASan/UBSan51/51 (macOS detect_leaks=0),
+and GNU13.3 Release native51/51. The two permanent scalar regression fixtures
+are byte-identical to those compiled in that snapshot, and their final native
+CTest target is rerun after integration. Broad native/profile/derivative checks
+compare12,966,720 floating-point results on each of Mac/GNU with zero mismatches;
+the permanent regression contains48,384 checks. AA correctness has3,752 checks,
+including legacy aggregate initializers. Fault injection exercises421 real
+allocation failures with zero incorrect recoveries. The AA CLI oracle passes
+six joint inferences, six fixed-state replays and two history restorations on
+both Mac and GNU; maximum independent Pade error1.42e-14. Native-only relocated
+installation runs LG/WAG without Python/Rust/nwkit/compiler on PATH and explicitly
+rejects JTT/codon. The original bundle's21 file hashes remain unchanged.
+[Final-source checks](validation/edge-speed-final-checks.json) distinguish executed
+local/GNU checks from the subsequent GitHub CI result.
+
+The published and README-default112-input/20-family cohorts are distinct. Both
+are refreshed with actual final enginee39a5ea1 and all five methods:1120/1120success,
+no imports or timing reuse. Each panel audits560keys/inventories/commands,1120RF,
+336native independent sequence/schema/trace/final-DTL checks and336fixed replays.
+All per-row accuracy metrics match the separately frozen fix-only engine.
+See [the comparison](five_method_comparison.md). CLI/saved metadata report0.1.3-dev;
+specification0.3.0 and schema0.1.0 remain unchanged. Missing original input paths
+are handled only through the verified byte-identical relocation, without new
+simulations or result-based selection. Windows and maximum-scale AA inference
+were not tested by this study; macOS sanitizer results do not claim Linux LSan.
+
 ## Consistent0.1.3-dev metadata and catalogue contracts (2026-10-22)
 
 Publishing requires a software version increment. CLI/help, models/resources,
@@ -8,7 +46,7 @@ validation, inference, search traces and reconciliation documents now report
 checks seven CLI surfaces, saved traces/history/documents and LG/WAG catalogue entries.
 The first integrated reference run passed60/61; its old three-model catalogue
 expectation was updated to the five actually implemented models, retaining exact
-name/order checks. Final versioned-binary evidence follows below.
+name/order checks. Final versioned-binary evidence is recorded above.
 
 ## Sequence allocation-failure recovery (2026-10-22)
 
@@ -39,10 +77,10 @@ Gamma/I fitting, 20-state native/BEAGLE pruning and edge likelihood derivatives
 are implemented; JTT/+F/+FO/codon likelihoods still reject explicitly. Numerical
 data provenance and the BSD-2-Clause notice are installed. The added empirical-table metadata is appended after the legacy aggregate
 fields, preserving existing positional C++ initializers. The model catalogue
-now lists the implemented LG/WAG likelihoods. The focused AA regression contains
+now lists the implemented LG/WAG likelihoods. The initial focused AA regression contained
 3,720 checks against independent uniformization/pruning, finite differences,
 model fitting, zero branches and workspace recreation. Final integrated checks
-and the required five-method refresh are recorded below when complete.
+and the required five-method refresh are recorded above.
 
 ## CI efficiency and Linux ownership fixes — 0.1.2-dev (2026-10-18)
 

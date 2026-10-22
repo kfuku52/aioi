@@ -1,0 +1,124 @@
+{
+  "status": "pass",
+  "scientific_records_tree_trace_work_exact": true,
+  "counters_equal": true,
+  "scope": "Single instrumented LG+G4+I full-inference condition, not a causal end-to-end repeated speed estimate",
+  "total_profile_seconds": {
+    "before": 153.39813345800002,
+    "after": 138.31822925
+  },
+  "phases": {
+    "sequence_evaluate": {
+      "before": {
+        "calls": 91198,
+        "inclusive_seconds": 100.98369994000001,
+        "exclusive_seconds": 100.98369994000001,
+        "max_seconds": 0.006549416000000001,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 91198,
+        "inclusive_seconds": 101.76994819100001,
+        "exclusive_seconds": 101.76994819100001,
+        "max_seconds": 0.040824209,
+        "unwound_calls": 0
+      }
+    },
+    "native_prepare": {
+      "before": {
+        "calls": 37583,
+        "inclusive_seconds": 16.189039202,
+        "exclusive_seconds": 16.189039202,
+        "max_seconds": 0.0054059170000000005,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 37583,
+        "inclusive_seconds": 13.585325371000001,
+        "exclusive_seconds": 13.585325371000001,
+        "max_seconds": 0.035957875,
+        "unwound_calls": 0
+      }
+    },
+    "edge_prepare": {
+      "before": {
+        "calls": 37583,
+        "inclusive_seconds": 26.007183817,
+        "exclusive_seconds": 0.207154735,
+        "max_seconds": 0.006914292000000001,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 37583,
+        "inclusive_seconds": 22.746681739000003,
+        "exclusive_seconds": 0.208983347,
+        "max_seconds": 0.036094625000000005,
+        "unwound_calls": 0
+      }
+    },
+    "edge_outside": {
+      "before": {
+        "calls": 37583,
+        "inclusive_seconds": 9.61098988,
+        "exclusive_seconds": 9.61098988,
+        "max_seconds": 0.0035935000000000003,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 37583,
+        "inclusive_seconds": 8.952373021000001,
+        "exclusive_seconds": 8.952373021000001,
+        "max_seconds": 0.0037430830000000003,
+        "unwound_calls": 0
+      }
+    },
+    "edge_evaluate": {
+      "before": {
+        "calls": 139229,
+        "inclusive_seconds": 11.316106778,
+        "exclusive_seconds": 11.316106778,
+        "max_seconds": 0.000290125,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 139229,
+        "inclusive_seconds": 5.516245042,
+        "exclusive_seconds": 5.516245042,
+        "max_seconds": 0.010747291,
+        "unwound_calls": 0
+      }
+    },
+    "edge_derivatives": {
+      "before": {
+        "calls": 107238,
+        "inclusive_seconds": 10.752337718000001,
+        "exclusive_seconds": 10.752337718000001,
+        "max_seconds": 0.00039562500000000003,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 107238,
+        "inclusive_seconds": 3.8748973760000003,
+        "exclusive_seconds": 3.8748973760000003,
+        "max_seconds": 0.004330292,
+        "unwound_calls": 0
+      }
+    },
+    "branch_optimization": {
+      "before": {
+        "calls": 1924,
+        "inclusive_seconds": 63.50993209200001,
+        "exclusive_seconds": 0.017556406,
+        "max_seconds": 0.73252375,
+        "unwound_calls": 0
+      },
+      "after": {
+        "calls": 1924,
+        "inclusive_seconds": 47.833008874,
+        "exclusive_seconds": 0.015941125,
+        "max_seconds": 0.636084042,
+        "unwound_calls": 0
+      }
+    }
+  }
+}
