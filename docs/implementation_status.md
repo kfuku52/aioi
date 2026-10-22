@@ -1,5 +1,15 @@
 # Implementation status
 
+## Dense subcritical certificate repair (2026-10-22)
+
+Large positive certificate vectors can fail a cancellation-sensitive absolute
+unit-RHS LU residual while still certifying the original subcritical domain.
+DenseLu now proposes h and verifies the positive weighted inequality with
+outward rounding; ordinary likelihood residuals and final independent scoring
+checks stay unchanged. The 307-check regression includes both formerly rejected
+fits, dense/structured/batched equivalence and critical/supercritical rejection.
+The earlier NIG reruns both completed; final integrated validation follows below.
+
 ## Serial LG/WAG likelihood prerequisites (2026-10-22)
 
 The previously developed AA implementation is isolated from experimental search,

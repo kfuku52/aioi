@@ -1,0 +1,88 @@
+#include "aioi/detail/dense_lu.hpp"
+#include "aioi/reconciliation.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <limits>
+#include <stdexcept>
+
+namespace {
+unsigned checks=0;
+void expect(bool value,const char* message) {++checks;if(!value) throw std::runtime_error(message);}
+bool ancestor(const aioi::Tree& tree,aioi::NodeId a,aioi::NodeId b) {
+    while(tree.nodes[b].parent) {b=*tree.nodes[b].parent;if(a==b) return true;}
+    return false;
+}
+}
+int main() {try {
+    // Relabelled topology of HBG512335_sim, the two Fig.5 final-verifier failures.
+    // Branch lengths are irrelevant for constant undated propensities.
+    const auto species=aioi::parse_newick("((((((S0,S1),S2),S3),((((S4,S5),(S6,S7)),S8),S9)),((S10,S11),S12)),(((S13,(((S14,S15),((S16,S17),((S18,S19),((S20,(S21,(S22,S23))),(S24,S25))))),((S26,S27),(S28,(S29,S30))))),(S31,S32)),((S33,S34),S35)));",true);
+    const auto gene=aioi::parse_newick("(((g0,g1),(g2,g3)),((g4,g5),(g6,g7)));",false);
+    const auto n=species.nodes.size();aioi::QualityResult quality;std::map<std::string,std::string> mapping;
+    for(const auto& name:species.leaf_labels()) quality.species[name].detection=1;
+    for(unsigned i=0;i<8;++i) mapping["g"+std::to_string(i)]="S"+std::to_string(i*4);
+    double largest_witness=0,largest_score_difference=0;
+    unsigned strict_unit_rhs_rejections=0;
+    for(auto rates:{aioi::DtlParameters{0,.23027626472498691,0},
+                    aioi::DtlParameters{4.3438615818252658e-9,.2994137494212098,.087581334804353733}}) {
+        std::vector<double> mean(n*n,0),matrix(n*n,0);
+        for(std::size_t i=0;i<n;++i) {
+            std::vector<std::size_t> recipients;
+            for(std::size_t j=0;j<n;++j) if(i!=j&&!ancestor(species,i,j)&&!ancestor(species,j,i)) recipients.push_back(j);
+            const auto transfer=recipients.empty()?0:rates.transfer;
+            const auto denominator=1+rates.duplication+transfer+rates.loss;
+            mean[i*n+i]=(2*rates.duplication+transfer)/denominator;
+            for(auto j:recipients) mean[i*n+j]+=transfer/denominator/static_cast<double>(recipients.size());
+            for(auto j:species.nodes[i].children) mean[i*n+j]+=1/denominator;
+        }
+        for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) matrix[i*n+j]=(i==j?1.:0)-mean[i*n+j];
+        const aioi::detail::DenseLu factor(matrix,true);
+        try {factor.solve(std::vector<double>(n,1));}
+        catch(const aioi::Error& error) {if(error.code()!=aioi::ExitCode::numerical) throw;++strict_unit_rhs_rejections;}
+        const auto h=factor.positive_witness(1e-12);
+        for(std::size_t i=0;i<n;++i) {
+            expect(h[i]>0&&std::isfinite(h[i]),"Certificate has a nonpositive/nonfinite component");
+            long double mh=0;
+            for(std::size_t j=0;j<n;++j) mh+=static_cast<long double>(mean[i*n+j])*h[j];
+            expect(mh/h[i]<1-1e-12L,"Independent positive-witness inequality fails");
+            largest_witness=std::max(largest_witness,h[i]);
+        }
+        // Both independent dense policies must now construct and agree with
+        // structured search at the formerly rejected fitted rates.
+        aioi::UndatedDtl fast(species,quality,mapping,rates),
+            scalar(species,quality,mapping,rates,"uniform",true,false,false,aioi::RecipientAggregation::positive_subtrees),
+            batch(species,quality,mapping,rates,"uniform",true,false,false,aioi::RecipientAggregation::positive_subtrees,aioi::ReferenceSolve::batched);
+        for(double eta:{0.,.3,1.}) {
+            const auto a=fast.evaluate(gene,eta).log_likelihood,b=scalar.evaluate(gene,eta).log_likelihood,
+                c=batch.evaluate(gene,eta).log_likelihood;
+            expect(std::isfinite(a)&&std::isfinite(b)&&std::isfinite(c),"Regression likelihood is nonfinite");
+            const double difference=std::max(std::abs(a-b),std::abs(a-c));
+            expect(difference<1e-8,"Final dense score differs from structured search");
+            largest_score_difference=std::max(largest_score_difference,difference);
+        }
+    }
+    // Actual critical/supercritical processes and an insufficient numerical
+    // margin remain rejected, regardless of an algebraic LU solution.
+    for(const auto& matrix:std::vector<std::vector<double>>{{.6,-.6,-.6,.6},{.6,-.61,-.61,.6},{5e-13},{1,.1,.1,1},{std::numeric_limits<double>::quiet_NaN()}}) {
+        bool rejected=false;
+        try {aioi::detail::DenseLu(matrix).positive_witness(1e-12);}
+        catch(const aioi::Error& error) {rejected=error.code()==aioi::ExitCode::numerical;}
+        expect(rejected,"Invalid/uncertified mean-progeny system accepted");
+    }
+    for(bool optimized:{false,true}) {
+        bool rejected=false;
+        try {aioi::UndatedDtl invalid(species,quality,mapping,{0,1,0},"uniform",true,optimized);}
+        catch(const aioi::Error& error) {rejected=error.code()==aioi::ExitCode::input;}
+        expect(rejected,"Supercritical DTL rate accepted");
+    }
+    for(double margin:{0.,-1.,1.,std::numeric_limits<double>::quiet_NaN()}) {
+        bool rejected=false;
+        try {aioi::detail::DenseLu({.5}).positive_witness(margin);}
+        catch(const aioi::Error&) {rejected=true;}
+        expect(rejected,"Invalid certificate margin accepted");
+    }
+    std::cout<<"Subcritical certificate checks="<<checks<<"; largest witness="<<largest_witness
+        <<"; strict unit-RHS rejections="<<strict_unit_rhs_rejections<<"; maximum score difference="<<largest_score_difference<<'\n';
+}catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

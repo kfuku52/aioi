@@ -76,7 +76,11 @@ latent labelled trees for 1–6 leaves, with paralogs and species sampling.
 
 Undated implementation: minimal E by monotone iteration from zero, residual-checked
 pivoted LU for (I-A_E), and a positive weighted-norm certificate for spectral
-radius(M)<1. The certificate is an upper bound, not an eigenvalue estimate. Every
+radius(M)<1. Dense LU proposes a finite positive h, then outward-rounded
+products, sums and division certify M*h < (1-1e-12)*h, including uncertainty in
+the stored I-M diagonal. This certificate does not require an absolute residual
+against the auxiliary unit RHS; ordinary likelihood scalar/batched LU residual
+checks remain unchanged. The certificate is an upper bound, not an eigenvalue estimate. Every
 raw join applies the inverse copy-count binomial factor, including virtual X1
 clades. Vectors carry log scales. Production does not enumerate latent trees or
 truncate hidden histories. Dense species matrices and explicit recipient lists

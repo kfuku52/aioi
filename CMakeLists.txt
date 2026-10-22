@@ -197,6 +197,9 @@ if(BUILD_TESTING)
     add_test(NAME dl_traceback_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/dl_traceback_contract.cmake")
+    add_executable(aioi_subcritical_certificate_tests tests/unit/subcritical_certificate_tests.cpp)
+    target_link_libraries(aioi_subcritical_certificate_tests PRIVATE aioi_core)
+    add_test(NAME subcritical_certificate_correctness COMMAND aioi_subcritical_certificate_tests)
     add_executable(aioi_lu_batch_tests tests/unit/lu_batch_tests.cpp)
     target_link_libraries(aioi_lu_batch_tests PRIVATE aioi_core)
     add_test(NAME lu_batch_correctness COMMAND aioi_lu_batch_tests)
