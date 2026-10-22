@@ -352,6 +352,8 @@ struct SequenceLikelihood::Impl {
             if(!node_tokens[id]||dependencies[id]!=key) {dependencies[id]=key;node_tokens[id]=fresh_token();}
         }
     }
+    // Zero-rate categories have identity transitions, with unchanged positive
+    // state products, normalization and log-scale addition order.
     void prepare_native(const Tree& tree) {
         TimingScope timing(TimingPhase::native_prepare);
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
@@ -397,7 +399,11 @@ struct SequenceLikelihood::Impl {
                     if(node.children.size()!=2) unsupported("Edge likelihood requires binary tree");
                     const auto a=node.children[0],b=node.children[1];scales[k]=native_scales[a][k]+native_scales[b][k];
                     double maximum=0;
-                    for(unsigned i=0;i<substitution.states;++i) {double x=0,y=0;for(unsigned j=0;j<substitution.states;++j) {x+=native_matrices[a][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[a][offset+j];y+=native_matrices[b][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[b][offset+j];}values[offset+i]=x*y;maximum=std::max(maximum,x*y);}
+                    if(substitution.rates[cat]==0) {
+                        for(unsigned i=0;i<substitution.states;++i) {const double value=native_partials[a][offset+i]*native_partials[b][offset+i];values[offset+i]=value;maximum=std::max(maximum,value);}
+                    } else {
+                        for(unsigned i=0;i<substitution.states;++i) {double x=0,y=0;for(unsigned j=0;j<substitution.states;++j) {x+=native_matrices[a][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[a][offset+j];y+=native_matrices[b][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[b][offset+j];}values[offset+i]=x*y;maximum=std::max(maximum,x*y);}
+                    }
                     if(maximum>0) {for(unsigned i=0;i<substitution.states;++i) values[offset+i]/=maximum;scales[k]+=std::log(maximum);}else scales[k]=-std::numeric_limits<double>::infinity();
                 }
             }
@@ -429,9 +435,13 @@ struct SequenceLikelihood::Impl {
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
         for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
             const auto k=site*cats+cat,offset=k*substitution.states;
-            for(unsigned i=0;i<substitution.states;++i) {
-                double value=0;for(unsigned j=0;j<substitution.states;++j) value+=native_matrices[sibling][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[sibling][offset+j];
-                m.values[offset+i]=source.values[offset+i]*value;
+            if(substitution.rates[cat]==0) {
+                for(unsigned i=0;i<substitution.states;++i) m.values[offset+i]=source.values[offset+i]*native_partials[sibling][offset+i];
+            } else {
+                for(unsigned i=0;i<substitution.states;++i) {
+                    double value=0;for(unsigned j=0;j<substitution.states;++j) value+=native_matrices[sibling][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[sibling][offset+j];
+                    m.values[offset+i]=source.values[offset+i]*value;
+                }
             }
             // Preserve the original two additions and normalization order.
             m.scales[k]=source.scales[k];m.scales[k]+=native_scales[sibling][k]+normalize(m.values.data()+offset);
@@ -446,7 +456,8 @@ struct SequenceLikelihood::Impl {
         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
         for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
             const auto k=site*cats+cat,offset=k*substitution.states;
-            for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
+            if(substitution.rates[cat]==0) std::copy_n(source.values.data()+offset,substitution.states,m.values.data()+offset);
+            else for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
             m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
@@ -595,10 +606,13 @@ double EdgeLikelihood::evaluate(double length) const {
         double mixture=-std::numeric_limits<double>::infinity(),total=0;
         for(std::size_t cat=0;cat<categories;++cat) {
             if(s.weights[cat]==0) continue;const auto offset=(site*categories+cat)*n;double probability=0;
-            for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
+            if(s.rates[cat]!=0) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
             // Cancellation at very short edges can obscure a genuinely zero
             // probability. Recompute as a sum of positive transition products.
-            if(probability<1e-9||length*s.rates[cat]==0) {
+            if(s.rates[cat]==0) {
+                probability=0;
+                for(std::size_t i=0;i<s.states;++i) probability+=outside[offset+i]*inside[offset+i];
+            } else if(probability<1e-9||length*s.rates[cat]==0) {
                 if(fallback[cat].empty()) fallback[cat]=s.transition(length*s.rates[cat]);probability=0;
                 for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) probability+=outside[offset+i]*fallback[cat][i*n+j]*inside[offset+j];
             }
@@ -630,8 +644,11 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
         double total=0,d1=0,d2=0;
         for(std::size_t cat=0;cat<cats;++cat) {
             if(s.weights[cat]==0) continue;const auto offset=(site*cats+cat)*n;double p=0,a=0,b=0;
-            for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
-            if(p<1e-9||length*s.rates[cat]==0) {
+            if(s.rates[cat]!=0) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+            if(s.rates[cat]==0) {
+                p=a=b=0;
+                for(std::size_t i=0;i<s.states;++i) p+=outside[offset+i]*inside[offset+i];
+            } else if(p<1e-9||length*s.rates[cat]==0) {
                 if(matrix[cat].empty()) {
                     matrix[cat]=s.transition(length*s.rates[cat]);first[cat].assign((n*n),0);second[cat].assign((n*n),0);
                     for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) first[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*matrix[cat][k*n+j];
