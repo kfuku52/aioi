@@ -7,6 +7,7 @@
 #include <bit>
 #include <cmath>
 #include <functional>
+#include <exception>
 #include <iomanip>
 #include <limits>
 #include <map>
@@ -248,6 +249,11 @@ void sequence_postorder(const Tree& tree,std::vector<NodeId>& order) {
 }
 }
 struct SequenceLikelihood::Impl {
+    struct FailureGuard {
+        Impl& owner;
+        int exceptions=std::uncaught_exceptions();
+        ~FailureGuard() {if(std::uncaught_exceptions()>exceptions) owner.release_workspace();}
+    };
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     bool incremental;
     std::vector<double> matrix_lengths,native_lengths;
@@ -500,6 +506,7 @@ void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace(
 void SequenceLikelihood::set_substitution(Substitution s) {
     if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
         unsupported("Updating a substitution model cannot change its state/category count");
+    Impl::FailureGuard recovery{*impl_};
     impl_->end_branch();impl_->initialize_backend();
     checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
     checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
@@ -512,6 +519,7 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
 void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,EdgeLikelihood& profile) const {
     TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
+    Impl::FailureGuard recovery{*impl_};
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     profile.substitution=s;profile.pattern_weights=patterns.weights;
     const auto n=s.states,categories=s.rates.size(),count=patterns.masks.size();
@@ -642,6 +650,7 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
 double SequenceLikelihood::evaluate(const Tree& tree) {
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
+    Impl::FailureGuard recovery{*impl_};
     impl_->initialize_backend();
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     const bool frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;

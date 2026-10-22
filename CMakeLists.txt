@@ -351,3 +351,10 @@ if(BUILD_TESTING)
     target_link_libraries(aioi_spr_compatibility_tests PRIVATE aioi_core)
     add_test(NAME spr_public_compatibility COMMAND aioi_spr_compatibility_tests)
 endif()
+
+
+if(BUILD_TESTING)
+    add_executable(aioi_sequence_allocation_tests tests/unit/sequence_allocation_tests.cpp)
+    target_link_libraries(aioi_sequence_allocation_tests PRIVATE aioi_core)
+    add_test(NAME sequence_allocation_recovery COMMAND aioi_sequence_allocation_tests)
+endif()

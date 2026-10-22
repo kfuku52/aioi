@@ -1,5 +1,16 @@
 # Implementation status
 
+## Sequence allocation-failure recovery (2026-10-22)
+
+Fault injection found premature BEAGLE dependency-key publication: retrying the
+interrupted tree after bad_alloc could reuse stale partials. The unmodified
+serial baseline returned incorrect scores in168 of421 injected retries. An
+unwinding guard now releases numeric workspaces on evaluate, edge preparation
+and model-update errors. The same421 retries pass; the provisional transition
+cache variant also passes393/393. Normal arithmetic, search and verification
+are unchanged. The regression retries the interrupted tree before restoring the
+old tree, which otherwise hides the stale-key defect.
+
 ## Dense subcritical certificate repair (2026-10-22)
 
 Large positive certificate vectors can fail a cancellation-sensitive absolute
