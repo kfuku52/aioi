@@ -12,7 +12,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.1-dev — native scientific baseline
+    std::cout << R"(aioi 0.1.3-dev — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -47,9 +47,10 @@ Usage:
              [--profile-timing JSON_PATH] [--progress-log JSONL_PATH]
              [--progress-interval 30] [--prefix PATH] [--force]
 
-Numerical baseline: DNA JC/HKY/GTR, +Gk conditional means and +I;
+Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means and +I;
 CPU BEAGLE double, dated and undated DL/DTL/DTLX with sampling and ascertainment.
-Default ml estimates DNA/ASRV and shared DTL parameters; fixed preserves supplied values.
+Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
+Fixed mode preserves supplied parameters.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
 DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
@@ -79,7 +80,7 @@ infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
 --progress-interval accepts 0.001..86400 seconds and requires --progress-log.
 Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
-AA/codon likelihoods, +R, MAP priors,
+JTT/codon likelihoods, AA +F/+FO, +R, MAP priors,
 resume is pending (exit 3). Undated DL/DTL/DTLX traceback is
 opt-in with --traceback-mode viterbi_derivation and independently re-scored.
 Output contract is baseline-partial:
@@ -190,7 +191,7 @@ int run(int argc, char** argv) {
     if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer"||command=="reconcile")) { help(); return 0; }
     if (command == "--version") {
         if (argc != 2) aioi::invalid("--version takes no arguments");
-        std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-undated-baseline\n";
+        std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline\n";
     } else if (command == "validate") {
         std::cout << aioi::validation_json(aioi::validate_inputs(arguments(argc,argv)));
     } else if(command=="evaluate"||command=="infer") {
@@ -200,7 +201,7 @@ int run(int argc, char** argv) {
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.1-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1","dated_DL","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.3-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1","dated_DL","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

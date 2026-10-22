@@ -15,6 +15,15 @@ void close(double a,double b,double tolerance,const char* name) {
         throw std::runtime_error(std::string(name)+": "+std::to_string(a)+" vs "+std::to_string(b));
 }
 void run() {
+    const auto baseline=aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna);
+    const aioi::Substitution legacy{baseline.states,baseline.frequencies,baseline.q,
+        baseline.rates,baseline.weights,baseline.eigenvalues,baseline.eigenvectors};
+    if(legacy.eigenvalues!=baseline.eigenvalues||legacy.eigenvectors!=baseline.eigenvectors||
+       !legacy.empirical_exchangeabilities.empty()) throw std::runtime_error("Legacy Substitution aggregate initialization changed");
+    for(double length:{0.,.4}) {
+        const auto old_transition=legacy.transition(length),new_transition=baseline.transition(length);
+        for(std::size_t i=0;i<old_transition.size();++i) close(old_transition[i],new_transition[i],0,"Legacy aggregate transition bits");
+    }
     const auto a=aioi::parse_fasta(">a\nARNDCQEGHILKMFPSTWYVBZJX?-AAAA\n>b\nARNDCQEGHILKMFPSTWYVDQIX?-RRRR\n>c\nVRNDCQEGHILKMFPSTWYVNELX?-AAAA\n>d\nVRNDCQEGHILKMFPSTWYVDQIX?-RRRR\n","aa");
     const auto tree=aioi::parse_newick("((a:0.13,b:0.27):0.19,(c:0.31,d:0.12):0.22);",false);
     for(const std::string name:{"LG","WAG","LG+G4+I","WAG+G8+I"}) {

@@ -15,8 +15,10 @@ struct SubstitutionParameters {
 struct Substitution {
     std::size_t states = 4;
     std::vector<double> frequencies, q, rates, weights;
-    std::vector<double> empirical_exchangeabilities; // AA fixed table, upper triangle
     std::vector<double> eigenvalues, eigenvectors;
+    // Append metadata after the legacy aggregate fields to preserve positional
+    // source initializers used by existing C++ callers.
+    std::vector<double> empirical_exchangeabilities{}; // AA fixed table, upper triangle
     std::vector<double> transition(double length) const;
 };
 Substitution make_substitution(const Model&, Datatype, const SubstitutionParameters& = {});

@@ -3,19 +3,19 @@
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.2-dev
-provides a **DNA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.3-dev
+provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
 It is not the completed specification.
 
-Numerical models: JC/HKY/GTR, conditional-mean Gamma and invariant sites;
+Numerical models: DNA JC/HKY/GTR and AA LG/WAG, conditional-mean Gamma and invariant sites;
 dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
-Default ML estimates DNA/ASRV and shared DTL/X1 parameters; explicit fixed
+Default ML estimates applicable substitution/ASRV and shared DTL/X1 parameters; explicit fixed
 mode preserves supplied values. Numerical evaluation uses CPU BEAGLE and double
-precision. AA/codon syntax validation is available; their likelihoods, FreeRate,
-MAP priors, traceback and resume
-remain unsupported (exit 3).
+precision. LG/WAG AA likelihoods use fixed empirical Q with Gamma/+I fitting. JTT/codon likelihoods, FreeRate,
+MAP priors and resume remain unsupported (exit 3). Undated representative
+traceback is opt-in and independently re-scored.
 Experimental time inputs use `--species-units time` and optionally an age table, time-unit
 label and finite stem. Rates are per original time unit. The independent
 experimental `--species-units substitutions --undated-branch-model scaled`

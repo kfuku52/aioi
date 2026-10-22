@@ -9,7 +9,7 @@ in dependencies/beagle-LICENSE.txt and installed with the binary.
 Compiled subset: beagle.cpp, plugin/Plugin.cpp, plugin/UnixSharedLibrary.cpp,
 CPU/BeagleCPUPlugin.cpp and generic CPU headers. No CUDA/OpenCL/JNI/OpenMP/SSE/AVX
 plugin target, libtool, third-party Eigen, Python or Rust dependency is compiled.
-CPU eigen headers consume supplied eigensystems; aioi defines its own DNA Q.
+CPU eigen headers consume supplied eigensystems; aioi defines its own DNA Q and constructs AA Q from audited numerical tables.
 
 Further review found MrBayes/PAUP provenance notes in upstream benchmark/linalg.cpp.
 **That file, BeagleBenchmark.cpp, its include and the resource-benchmark API
@@ -74,3 +74,13 @@ independent DTL+ILS benchmark. Its GPL code remains external and unchanged;
 the zero-DTL MSC limit is independently audited, with full joint normalization
 explicitly not certified. Native product runtime dependencies remain
 BEAGLE's audited CPU subset, the C++ standard library and OS libraries.
+
+## Empirical AA numerical data
+
+LG/WAG frequencies and190 exchangeabilities are embedded from Pyvolve commit
+6145db82049941d559c9d7ba9756525fa6419ea1, empirical_matrices.py SHA-256
+0b87d6735b5d5e344fe98de3f5c8ab33430aa62a8cb26e0b7a54b154aeaa0ab2.
+Only numerical arrays, permuted to ARNDCQEGHILKMFPSTWYV, enter the C++ header.
+No Pyvolve code or Python runtime is linked. Its BSD-2-Clause notice is installed;
+trailing whitespace in the source license copy is normalized without changing
+the terms. Independent uniformization/pruning tests cover both models.

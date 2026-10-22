@@ -1,5 +1,15 @@
 # Implementation status
 
+## Consistent0.1.3-dev metadata and catalogue contracts (2026-10-22)
+
+Publishing requires a software version increment. CLI/help, models/resources,
+validation, inference, search traces and reconciliation documents now report
+0.1.3-dev; specification0.3.0 and schema0.1.0 are unchanged. A native contract
+checks seven CLI surfaces, saved traces/history/documents and LG/WAG catalogue entries.
+The first integrated reference run passed60/61; its old three-model catalogue
+expectation was updated to the five actually implemented models, retaining exact
+name/order checks. Final versioned-binary evidence follows below.
+
 ## Sequence allocation-failure recovery (2026-10-22)
 
 Fault injection found premature BEAGLE dependency-key publication: retrying the
@@ -27,7 +37,8 @@ The previously developed AA implementation is isolated from experimental search,
 recipient and threading changes for publication. Fixed empirical LG/WAG Q,
 Gamma/I fitting, 20-state native/BEAGLE pruning and edge likelihood derivatives
 are implemented; JTT/+F/+FO/codon likelihoods still reject explicitly. Numerical
-data provenance and the BSD-2-Clause notice are installed. The model catalogue
+data provenance and the BSD-2-Clause notice are installed. The added empirical-table metadata is appended after the legacy aggregate
+fields, preserving existing positional C++ initializers. The model catalogue
 now lists the implemented LG/WAG likelihoods. The focused AA regression contains
 3,720 checks against independent uniformization/pruning, finite differences,
 model fitting, zero branches and workspace recreation. Final integrated checks

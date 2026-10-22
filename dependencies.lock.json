@@ -102,5 +102,20 @@
       "binary_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
       "build_configuration": "C and C++ -O3, assertions enabled, MPI disabled, no OpenMP"
     }
+  ],
+  "product_embedded_data": [
+    {
+      "name": "LG/WAG empirical AA numerical tables",
+      "source": "https://github.com/sjspielman/pyvolve",
+      "commit": "6145db82049941d559c9d7ba9756525fa6419ea1",
+      "source_file": "src/empirical_matrices.py",
+      "source_sha256": "0b87d6735b5d5e344fe98de3f5c8ab33430aa62a8cb26e0b7a54b154aeaa0ab2",
+      "license": "BSD-2-Clause",
+      "data_only": true,
+      "python_runtime_required": false,
+      "shipped": true,
+      "header": "include/aioi/detail/empirical_aa.hpp",
+      "license_file": "licenses/Pyvolve-BSD-2-Clause.txt"
+    }
   ]
 }
