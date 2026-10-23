@@ -1,5 +1,32 @@
 # Implementation status
 
+<!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
+## Performance round2 delivery, 0.1.6-dev (2026-10-23)
+
+The three selected improvements and regression test are integrated with remote
+main `41d856ada6c819c54025641c26eb06ae231f63c2`. The upstream broader exception
+recovery guard supersedes the local inner key-clearing catch. All unrelated
+uncommitted work remains outside the published commit.
+
+Actual merged-source checks: native Release **55/55**, Release with
+reference oracles **68/68**, full Debug ASan+UBSan **55/55**,
+and installed version/JSON/history/trace contracts all pass. These are macOS
+checks with leak detection off; hosted Linux checks follow the push.
+
+Fresh five-method panels use the actual 0.1.6-dev binary: standing 560
+rows / 112 inputs / 20 families, statuses
+`{"success": 560}`; AA 10 rows / 2 inputs / 2
+families, statuses `{"success": 9, "timeout": 1}`. Reused/imported rows are zero. Every scheduled
+method, missing/failure/timeout count, common-set denominator and observed
+resource metric is retained in the [delivery report](performance_round2_20261023/push_report.md)
+and [evidence](performance_round2_20261023/push_evidence.json).
+
+The 60-second wall ceiling and 500,000-counted-evaluation native ceiling are
+separate limits; one fresh repetition is descriptive. This integrated source
+includes newer remote optimizations and is not a controlled before/after timing
+comparison. Kernel savings do not establish whole-inference speedup.
+<!-- END PERFORMANCE ROUND2 PUSH 20261023 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 20261023 -->
 ## Ten-proposal performance selection (2026-10-23)
 
@@ -21,6 +48,276 @@ The original 21-file specification bundle and the 500-file baseline snapshot rem
 
 [Ten decisions and validation limits](performance_round2_20261023/report.md) · [Durable evidence](performance_round2_20261023/evidence.json) · [Five-method readout](five_method_comparison.md)
 <!-- END PERFORMANCE ROUND2 20261023 -->
+
+## Contextual shared root/edge workspace: final integration (2026-10-23)
+
+The CLI opts into one native scaled root/edge workspace only for cached,
+branch-optimized inference with at least1000 alignment taxa. Standalone evaluate,
+nonbranching inference and the original three-argument C++ constructor retain
+BEAGLE whole-tree evaluation. An additive opt-in constructor preserves the old
+constructor symbols and public-data layout. Backend/branch-verifier labels reflect
+the actual selection. Fresh uncached full BEAGLE final verification remains
+mandatory with the same absolute1e-7 bound; no model/on-error fallback is added.
+
+The actual final0.1.5-dev GNU executable9975feddf14916e7236732f0d836524ffc475750f21a8ed61b6747a206d56440
+passes four1,000-species/10,000-sequence inference-prefix conditions:32/32 partial
+exits6 plus8/8 canary partials, zero failed/timeout/missing. All sampled final
+verified objectives, rooted topologies and evaluation counts agree. Wall
+geometric ratio0.426066 (57.4% shorter), worst cell median0.650636, maximum cell
+median peak-RSS ratio0.645833. These are two tree seeds and fixed-parameter,
+sequence-only prefixes, not completed giant-family ML/DTL inference. The long
+AA1000 cell retains its registered15000 cap; the other cells retain60000.
+
+The size-only prototype's16/16 successful standalone evaluations exposed AA
+wall ratio1.234407, so that route is superseded. Context selection restores
+standalone DNA/AA ratios0.996945/0.991670 with16/16 successes and exact scientific
+output. Same-work final replay completes12/12 processes, preserves all16-edit/
+root/profile/derivative schedules, and gives median marginal sharing ratios
+0.548780 DNA/0.600035 AA versus the primitive-combined control. Maximum numeric
+differences are1.70e-8/1.63e-9, below the unchanged full-score bound. No speed is
+attributed merely to fewer search evaluations.
+
+Final Mac Release+references67/67,7/7 affected ASan/UBSan checks after the parent
+arithmetic snapshot's full54/54; final GNU Release+references66/66, full strict
+ASan/UBSan/LeakSanitizer53/53 and SIMD-OFF48/48 pass. Mac does not claim LSan.
+The boundary/API regression has40 independent comparisons; both platforms retain
+3360 small native-profile/48phase hashes. Native-only build/install, actual Mac
+relocation and empty-tool-PATH DNA/AA plus10,000-tip shared inference pass.
+132 runtime/header/test/reference/CMake files match the frozen tested source.
+905 exported remote evidence files match their independent SHA-256 manifest.
+
+Final Mac binaryec631eaf8c61b34ee43d76511ccfb8e5706b1d17fc38fd25dcd9d0cc57447872
+freshly completes both distinct112-input/20-family standing all-five DNA panels:
+1120/1120 success, no partial/failed/timeout/missing/cache-error, reuse/import0.
+Every per-row RF/quartet/root metric agrees with the prior primitive candidate,
+which agrees with0.1.4-dev. Each560-row independent inventory/RF/schema/sequence/
+reconciliation/replay audit passes; original bundle21 hashes match. The same
+two-family AA inputs are relocated byte-for-byte to Mac:64/64 complete runs,
+exact scientific/tree/trace/work equality after version normalization, inference
+ratio0.993711, worst inference cell1.020708 and max RSS1.011461. All64 independent
+AA Pade/schema checks pass, maximum error2.00e-11. Historical GNU small timings
+are separate, not pooled across architectures or dates.
+
+The external coraxlib experiment is never linked/copied into the product.
+Threshold1000 is not a calibrated crossover; intermediate-size throughput,
+ARM giant-AA throughput and completed maximum-size ML/DTL remain uncertified.
+No new whole-AA GeneRax speed/accuracy claim is made. See
+[performance, negative prototypes and limits](native_workspace_performance_20261023.md),
+[structured evidence](validation/native-workspace-20261023-results.json), and
+[the final all-five comparison](five_method_comparison.md).
+
+## Exact subtree repeat reuse: individual integration (2026-10-23)
+
+AA alignments with at least64 global patterns reuse exact descendant-pattern
+classes. Structural keys depend on tip masks and child-class generations, so
+branch-length changes reuse the table; numeric partials/scales still invalidate
+on their original model/branch/tree keys. Hash collisions use full-key equality.
+DNA and shorter alignments retain the original arithmetic. Original first-site
+representatives copy values/scales exactly; this is not approximate clustering.
+
+The table-reuse candidate gives64/64 complete small-cohort successes with exact
+scientific records/tree/trace and32/32 huge partial exits6 with no failed/timeout/
+missing rows. Huge wall geometric ratio0.938955, max cell median1.032700, peak RSS
+ratio1.004619. Thus one AA cell is3.27% slower while the aggregate is6.1% shorter.
+Combined with branch-row kernels, ratio0.841496 (15.9% shorter), max cell median
+0.962978 and peak RSS ratio1.004604; every sampled scientific output/work matches.
+The first repeat-table prototype regressed DNA and remains unadopted.
+
+The permanent216-check regression compares independent scaled pruning and finite
+differences through repeated descendant patterns, branch/model changes, NNI,
+rollback, release, relabeling and NodeId reuse. Allocation-failure AA inputs now
+retain160 global patterns to exercise repeat-map failures. Combined candidate
+Mac Release+references66/66, full ASan/UBSan53/53 (no macOS LSan), GNU Release+
+references65/65, full strict ASan/UBSan/LSan52/52 and SIMD-OFF native47/47 pass.
+Both platforms match3,360 native profiles/48phase hashes. Software version and
+standing-five audit evidence are finalized separately before publication.
+
+## Native branch-row kernels: individual integration (2026-10-23)
+
+The x86 fixed4/20-state inside/outside kernels reorder independent output-state
+work while retaining each input-state sum, scaling and normalization order.
+ARM retains the original arithmetic because the initial ARM20-state prototype
+changed floating-point bits. Generic custom-state behavior remains available.
+GNU native51/51 and3,360 profile/48phase hashes match baseline exactly; the
+portable ARM path also matches the frozen baseline hashes. Two complete AA
+families/model pairs give64/64 successful native processes with exact records,
+trees and traces. Four huge inference-prefix conditions give32/32 partial exits6,
+zero failed/timeout/missing, wall geometric ratio0.887865, each cell median<=0.980232
+and peak RSS ratio<=1.000092. These are two tree seeds/three AA conditions, not
+four independent biological families or converged maximum-scale ML inference.
+The registered AA1000 condition uses15000 evaluations, other conditions60000;
+work is identical within each pair. Public integration delivery checks continue
+separately on the combined0.1.5-dev candidate; no push is claimed at this stage.
+
+## Delivery0.1.4-dev: sequence kernels and huge-data confirmation (2026-10-23)
+
+The guarded20-state AVX kernel and exact identity-category shortcut are integrated
+in separate commits f813e28/b5e3049. CPU dispatch preserves the baseline ISA and
+scalar sum order; ARM and SIMD-OFF retain the generic path. Allocation-recovery
+initialization and a pinned BEAGLE partition-scratch leak are fixed at the root
+cause. No likelihood, model, optimizer/search work, public format or schema changes.
+Software metadata advances to0.1.4-dev; specification0.3.0/schema0.1.0 stay fixed.
+Final runtime source is821330a, Mac binary9bd98ddf/GNU8d6138f8.
+
+The user's maximum-scale priority is prospectively registered:1,000species/
+10,000gene sequences, DNA JC100 and independently simulated LG+G4+I256sites.
+Actual-final one-warmup/three alternating-pair confirmation completes32/32
+processes:16 evaluations succeed,16 inference prefixes are partial at the same
+60,000evaluation cap (exit6); failed/timeout/missing0. Scientific records, tree,
+trace and evaluation work match after only software_version normalization.
+AA inference paired median ratio0.732090 (26.8% shorter); combined DNA/AA
+inference geometric ratio0.850130 (15.0% shorter), max added RSS1.05MiB. Auxiliary
+DNA fixed evaluation ratio1.065615 (~0.02s slower) is retained. This is a
+sequence-only fixed-parameter prefix, not completed giant-family ML/DTL inference.
+The small two-family complete-DTL panel has96/96success and ratio0.589758
+(41.0% shorter), measured before the unused cold partition fix; final canaries
+and numeric/source equivalence cover the active path. Projection-cache reuse
+misses the large-data rescue gate and is not adopted.
+
+Final Mac Release+benchmarks+independent references65/65, full ASan/UBSan52/52
+(macOS detect_leaks=0); GNU Release+references64/64, SIMD-OFF native46/46,
+and four affected strict ASan/UBSan/LeakSanitizer tests pass. Original GNU full
+sanitizer50/51 exposed792,288 leaked bytes/96allocations in setPatternPartitions;
+all18,864,000 kernel values still matched. The scratch-ownership fix and repeated
+partition changes pass the affected checks; a fresh full GNU51/51 is not claimed.
+Native profile/derivative hashes match3,360 profiles/48phases on each platform.
+Independent AA audit96rows passes (max error1.82e-11). ISA audit, native-only
+build/relocated installation and compiler/Python/Rust/nwkit-free runtime PATH
+checks pass on Mac/GNU. Original bundle21 hashes match. No physical pre-AVX host,
+Windows or fresh OS image was tested; fallback and ISA checks are explicit evidence.
+
+Both standing112-input/20-family all-five DNA panels are freshly measured using
+the actual post-fix binary:1120/1120success, no partial/failed/timeout/missing/
+cache errors, reuse/import0. Each560-row independent audit passes execution keys,
+inventories/commands,1120 RF checks,336 native sequence/schema/trace/final-DTL
+checks and336 fixed-state replays. These single-repetition panel times are
+separate from paired kernel performance. See [the comparison](five_method_comparison.md).
+A fresh one-family GeneRax LG+G4+I DTL comparison remains89.709s versus23.544s
+(3.81x slower aioi; tool-native work). Final diagnostic sequence evaluation36.415s
+and edge preparation36.312s remain the main bottlenecks. No new100-family accuracy
+or giant-family GeneRax speed claim is made.
+
+[Protocol, results, commands, failures and limits](sequence_kernel_performance_20261023.md)
+and [structured final-source evidence](validation/sequence-kernels-20261023-results.json)
+distinguish local/NIG checks from subsequent GitHub CI.
+
+## GeneRax runtime attribution, unchanged0.1.3-dev (2026-10-23)
+
+A diagnostic of the existing HBG284212_sim AA family compares the frozen A3 engine
+with GeneRax on the same inputs and CPU, one warmup plus three alternating pairs.
+NIG/a026 (one CPU/2 GiB) LG+G4+I DTL wall medians are195.820s versus23.653s;
+Mac LG+G4+I132.634s versus75.848s and WAG28.072s versus22.240s.
+These are one-family, method-native search/stopping comparisons, not a refreshed
+100-family accuracy result or equal likelihood-evaluation work.
+All36 baseline/profile/diagnostic inference processes complete normally with
+within-tool scientific output equivalence;216 GeneRax checkpoint/rate/result
+file comparisons also pass. Original source/engine/library hashes are unchanged.
+Separate nested phase counters locate95.6% of the NIG wall difference in sequence
+and branch work: sequence evaluation143.652s versus13.459s and additional branch
+work44.828s versus9.004s. BEAGLE partial updates alone cost135.246s.
+The generic-only BEAGLE build, GeneRax AVX2/site-repeat runtime flags, five versus
+four gamma/invariant categories and different candidate work are recorded; their
+individual causal speedups have not been measured. No production implementation
+changed or broad CTest suite was rerun. The report also retains the previously
+refreshed all-five-method DNA112-input comparison and marks unrun AA methods.
+See [runtime attribution](generax_runtime_attribution_20261023.md) and
+[structured evidence](validation/generax-runtime-attribution-20261023.json).
+
+## Delivery0.1.3-dev: audited invariant-category optimization (2026-10-23)
+
+A3 alone passes the prospectively registered full-CMake comparison:96/96 normal
+completions, exact scientific records/tree/trace/evaluation counts, inference wall
+geometric ratio0.9654373, maximum condition median wall/RSS ratios1.0216/1.00011
+(rounded), within the registered1.05/1.1 limits.
+Both builds use the same compiler/flags/BEAGLE source; only likelihood.cpp differs.
+Earlier mixed-construction failures, the diagnostic calibration and all four
+unadopted proposals remain in the [performance report](joint_inference_performance.md).
+This is a shared-host two-family AA result, not a universal speed or accuracy claim.
+
+The final runtime source matches the audited A3 engine: Release with benchmarks
+and independent references64/64, Debug ASan/UBSan51/51 (macOS detect_leaks=0),
+and GNU13.3 Release native51/51. The two permanent scalar regression fixtures
+are byte-identical to those compiled in that snapshot, and their final native
+CTest target is rerun after integration. Broad native/profile/derivative checks
+compare12,966,720 floating-point results on each of Mac/GNU with zero mismatches;
+the permanent regression contains48,384 checks. AA correctness has3,752 checks,
+including legacy aggregate initializers. Fault injection exercises421 real
+allocation failures with zero incorrect recoveries. The AA CLI oracle passes
+six joint inferences, six fixed-state replays and two history restorations on
+both Mac and GNU; maximum independent Pade error1.42e-14. Native-only relocated
+installation runs LG/WAG without Python/Rust/nwkit/compiler on PATH and explicitly
+rejects JTT/codon. The original bundle's21 file hashes remain unchanged.
+[Final-source checks](validation/edge-speed-final-checks.json) distinguish executed
+local/GNU checks from the subsequent GitHub CI result.
+
+The published and README-default112-input/20-family cohorts are distinct. Both
+are refreshed with actual final enginee39a5ea1 and all five methods:1120/1120success,
+no imports or timing reuse. Each panel audits560keys/inventories/commands,1120RF,
+336native independent sequence/schema/trace/final-DTL checks and336fixed replays.
+All per-row accuracy metrics match the separately frozen fix-only engine.
+See [the comparison](five_method_comparison.md). CLI/saved metadata report0.1.3-dev;
+specification0.3.0 and schema0.1.0 remain unchanged. Missing original input paths
+are handled only through the verified byte-identical relocation, without new
+simulations or result-based selection. Windows and maximum-scale AA inference
+were not tested by this study; macOS sanitizer results do not claim Linux LSan.
+
+## Consistent0.1.3-dev metadata and catalogue contracts (2026-10-22)
+
+Publishing requires a software version increment. CLI/help, models/resources,
+validation, inference, search traces and reconciliation documents now report
+0.1.3-dev; specification0.3.0 and schema0.1.0 are unchanged. A native contract
+checks seven CLI surfaces, saved traces/history/documents and LG/WAG catalogue entries.
+The first integrated reference run passed60/61; its old three-model catalogue
+expectation was updated to the five actually implemented models, retaining exact
+name/order checks. Final versioned-binary evidence is recorded above.
+
+## Sequence allocation-failure recovery (2026-10-22)
+
+Fault injection found premature BEAGLE dependency-key publication: retrying the
+interrupted tree after bad_alloc could reuse stale partials. The unmodified
+serial baseline returned incorrect scores in168 of421 injected retries. An
+unwinding guard now releases numeric workspaces on evaluate, edge preparation
+and model-update errors. The same421 retries pass; the provisional transition
+cache variant also passes393/393. Normal arithmetic, search and verification
+are unchanged. The regression retries the interrupted tree before restoring the
+old tree, which otherwise hides the stale-key defect.
+
+## Dense subcritical certificate repair (2026-10-22)
+
+Large positive certificate vectors can fail a cancellation-sensitive absolute
+unit-RHS LU residual while still certifying the original subcritical domain.
+DenseLu now proposes h and verifies the positive weighted inequality with
+outward rounding; ordinary likelihood residuals and final independent scoring
+checks stay unchanged. The 307-check regression includes both formerly rejected
+fits, dense/structured/batched equivalence and critical/supercritical rejection.
+The earlier NIG reruns both completed; final integrated validation follows below.
+
+## Serial LG/WAG likelihood prerequisites (2026-10-22)
+
+The previously developed AA implementation is isolated from experimental search,
+recipient and threading changes for publication. Fixed empirical LG/WAG Q,
+Gamma/I fitting, 20-state native/BEAGLE pruning and edge likelihood derivatives
+are implemented; JTT/+F/+FO/codon likelihoods still reject explicitly. Numerical
+data provenance and the BSD-2-Clause notice are installed. The added empirical-table metadata is appended after the legacy aggregate
+fields, preserving existing positional C++ initializers. The model catalogue
+now lists the implemented LG/WAG likelihoods. The initial focused AA regression contained
+3,720 checks against independent uniformization/pruning, finite differences,
+model fitting, zero branches and workspace recreation. Final integrated checks
+and the required five-method refresh are recorded above.
+
+## CI efficiency and Linux ownership fixes — 0.1.2-dev (2026-10-18)
+
+Preserved all native/macOS, sanitizer and mathematical reference coverage while
+adding bounded two-test scheduling, role/compiler-scoped ccache and explicit
+job timeouts. Fixed the Linux long-double workspace assertion, missing-plugin
+ownership and two BEAGLE pointer-array leaks in audited generated overlays,
+missing reference DendroPy and the eta verifier's hardcoded replay binary.
+Native/reference tests pass58/58; focused Linux LSan/ASan/UBSan pass4/4 with
+leak detection and halt-on-error retained. The same58 checks in three alternating
+trials per mode took median47.23s serial versus26.68s at concurrency2 (43.5%).
+These are local test scheduling measurements; the GitHub matrix is separate.
+No scientific equation, model, search setting, saved schema or original bundle
+changed. [Commands, ownership regressions and measurement limits](ci-efficiency.md).
 
 ## Main integration, policy enrollment and0.1.1-dev delivery (2026-10-17 08:06 JST)
 

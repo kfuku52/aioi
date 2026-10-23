@@ -45,7 +45,8 @@ the supplied stem; --stem-length overrides it, otherwise crown height is the rec
 computational default. A zero-height dated tree needs positive stem.
 
 `validate` resolves model syntax rather than evaluating a likelihood. Its syntax
-catalogue is broader than the numerical DNA dated/undated baseline in evaluate/infer.
+catalogue is broader than the numerical DNA JC/HKY/GTR and AA LG/WAG support
+in evaluate/infer. See [implemented models](substitution_models.md).
 See implementation_status.md for supported analysis models and limits.
 All unused/unknown CLI options return 3 rather than being silently ignored.
 `validation_json` is a separate report type from schemas/run.schema.json.
@@ -104,8 +105,9 @@ the alternate start's lower intermediate values. Model diagnostics describe the
 selected parameter fit; search evaluations include work from both fits.
 
 All optimization is local, without hidden priors: bounded simplex plus coordinate
-Brent for correlated DTL rates, coordinate Brent for DNA/ASRV, several initial
-rate vectors and eta values, and exact zero/one axes. Trial propensities are [0,20]
+Brent for correlated DTL rates, projected quasi-Newton and coordinate Brent for
+applicable substitution/ASRV parameters, several initial rate vectors and eta
+values, and exact zero/one axes. Trial propensities are [0,20]
 with the subcritical finite-process condition taking priority. DNA bounds are
 frequency logratios to T [-11.5,11.5], five GTR rates relative to fixed GT=1
 [1e-4,1e4], HKY kappa [.01,100], Gamma shape [.01,100], +I fraction [0,.99].
@@ -116,8 +118,12 @@ they are not optimized profile likelihoods or confidence intervals. Search budge
 count parameter and spectral-edge likelihood trials, including infeasible rate
 proposals. One final full-score verification and separately counted diagnostic
 slice evaluations are outside the search cap. Budget interruption retains a
-matching best parameter/tree/score state. MAP, AA/codon numerical models,
-FreeRate, traceback and resume explicitly return 3. Prefix
+matching best parameter/tree/score state. AA LG/WAG keep empirical frequencies
+and exchangeabilities fixed while fitting applicable Gamma/+I parameters.
+Legacy diagnostic names containing `DNA` are retained for compatibility; with
+AA input their fitted substitution axes are Gamma/+I only. MAP, JTT, AA +F/+FO,
+codon, FreeRate and resume explicitly return 3. Undated representative traceback
+is opt-in and independently re-scored. Prefix
 outputs remain baseline-partial, without a full-contract completed marker.
 
 Dated rates, full validated node ages, original/internal time units, finite stem,

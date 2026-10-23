@@ -224,10 +224,12 @@ expect_exit(0 evaluate ${result_inputs} --reconciliation none --gene-tree "${wor
 foreach(datatype IN ITEMS aa codon)
     if(datatype STREQUAL "aa")
         set(model LG+G4)
+        set(expected 0)
     else()
         set(model GY94+F3X4+G4)
+        set(expected 3)
     endif()
-    expect_exit(3 evaluate --species-tree "${AIOI_SOURCE_DIR}/examples/species.nwk"
+    expect_exit(${expected} evaluate --species-tree "${AIOI_SOURCE_DIR}/examples/species.nwk"
         --gene-tree "${AIOI_SOURCE_DIR}/examples/initial_gene.nwk"
         --alignment "${AIOI_SOURCE_DIR}/examples/family.${datatype}.fasta"
         --mapping "${AIOI_SOURCE_DIR}/examples/gene_to_species.tsv"

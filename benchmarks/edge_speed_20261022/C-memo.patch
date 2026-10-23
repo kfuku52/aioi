@@ -1,0 +1,61 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -267,6 +267,24 @@
+     std::vector<int> evaluation_buffer,scale_indices;
+     std::vector<BeagleOperation> operations;
+     std::vector<double> transition_buffer;
++    struct TransitionMemo {std::uint64_t bits=0;std::vector<double> values;};
++    std::array<TransitionMemo,8> transition_memo;
++    std::size_t next_transition_memo=0;
++    void clear_transition_memo() noexcept {
++        for(auto& entry:transition_memo) {std::vector<double> empty;entry.values.swap(empty);}
++        next_transition_memo=0;
++    }
++    const std::vector<double>& transition(double length) {
++        const auto bits=std::bit_cast<std::uint64_t>(length);
++        for(const auto& entry:transition_memo) if(!entry.values.empty()&&entry.bits==bits) return entry.values;
++        // Publish only a fully constructed matrix. Allocation/numerical errors
++        // leave every retained value and its key intact.
++        auto matrix=substitution.transition(length);
++        auto& entry=transition_memo[next_transition_memo];
++        entry.values=std::move(matrix);entry.bits=bits;
++        next_transition_memo=(next_transition_memo+1)%transition_memo.size();
++        return entry.values;
++    }
+     // Fixed-width node rows share three owned slabs. This avoids thousands of
+     // separately retained allocator blocks when the search workspace is freed.
+     std::vector<double> native_partial_storage,native_scale_storage,native_matrix_storage;
+@@ -378,7 +396,7 @@
+             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
+                 timing_count(TimingCounter::native_matrices);
+                 std::size_t offset=0;
+-                for(double rate:substitution.rates) {const auto m=substitution.transition(node.length.value_or(.1)*rate);std::copy(m.begin(),m.end(),native_matrices[id].begin()+static_cast<std::ptrdiff_t>(offset));offset+=m.size();}
++                for(double rate:substitution.rates) {const auto& m=transition(node.length.value_or(.1)*rate);std::copy(m.begin(),m.end(),native_matrices[id].begin()+static_cast<std::ptrdiff_t>(offset));offset+=m.size();}
+                 native_lengths[id]=node.length.value_or(.1);
+             }
+             if(incremental&&native_keys[id]==node_tokens[id]) continue;
+@@ -473,6 +491,7 @@
+     }
+     void release_workspace() noexcept {
+         end_branch();
++        clear_transition_memo();
+         native_layout_valid=false;
+         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
+         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
+@@ -503,6 +522,7 @@
+     impl_->end_branch();impl_->initialize_backend();
+     checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
+     checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
++    impl_->clear_transition_memo();
+     impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();impl_->native_keys.clear();
+     impl_->model_token=impl_->fresh_token();impl_->incoming.clear();impl_->outgoing.clear();impl_->node_tokens.clear();
+ }
+@@ -681,7 +701,7 @@
+         }
+         if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
+             auto& matrices=impl_->transition_buffer;matrices.clear();
+-            for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
++            for(double rate:s.rates) {const auto& matrix=impl_->transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
+             timing_count(TimingCounter::sequence_matrices);
+             checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");
+             impl_->matrix_lengths[id]=node.length.value_or(.1);

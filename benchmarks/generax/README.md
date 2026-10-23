@@ -1,5 +1,67 @@
 # Development-only GeneRax accuracy comparison
 
+## Exact AA edge-likelihood follow-up (2026-10-22)
+
+The [measured candidates](../../docs/joint_inference_performance.md) retain all
+five proposals, their original controls and a construction-matched confirmation.
+Protocols and reviewable patches are in `benchmarks/edge_speed_20261022/`.
+PatchB uses zero context (`git apply --unidiff-zero`) against its exact frozen parent snapshot.
+The two prespecified Fig.5 families, LG+G4+I/WAG and evaluate/full-DTL inference
+use1 CPU, one warmup pair and5 alternating pairs, with600s process watchdogs.
+A separate2-repeat run checks the actual0.1.3-dev CMake binary/header layout.
+Scores, parameters, trees, traces and work must match exactly; warmups are excluded
+from timing ratios. Whole-inference geometric wall ratio must be at most.97,
+every condition's median wall ratio at most1.05 and median peak-RSS ratio at most1.1.
+Short CPU values rounded to0.00s on either side yield undefined ratios, not speed gains.
+`edge_speed_analyze.py` reconstructs all288/96/48 planned rows, retaining missing,
+failed, partial and timeout statuses. Its tests exercise tampering and denominators.
+`edge_speed_aa_verify.py` separately audits schema, Pade pruning and Gamma/I bins.
+
+The final A3 confirmation uses full CMake builds on both sides with identical
+Release/compiler/BEAGLE settings; only `src/sequence/likelihood.cpp` differs.
+Its [prospective protocol](../edge_speed_20261022/invariant3-matched-protocol.json)
+and [construction audit](../edge_speed_20261022/invariant3-matched-construction-audit.json)
+preserve all eight conditions and the original gates. The separate96-run
+evaluate-only calibration is diagnostic and excluded from adoption statistics.
+Earlier manual-object/CMake comparisons and their failed gates remain recorded.
+Use distinct immutable build directories; never rebuild a historical control in place:
+
+```sh
+for condition in 0 1 2 3 4 5 6 7; do
+  python3 benchmarks/generax/edge_speed_followup.py \
+    --base "NEW_PAIRED_RUN/invariant3-matched-pair-$condition" \
+    --before BEFORE_CMAKE_BUILD/aioi --after AFTER_CMAKE_BUILD/aioi \
+    --condition-index "$condition"
+done
+python3 benchmarks/generax/edge_speed_analyze.py --base NEW_PAIRED_RUN \
+  --single-comparison-prefix invariant3-matched-pair- --output matched-readout.json
+```
+
+`edge_exact_regression` is a permanent native CTest against frozen scalar edge
+arithmetic. Broader native/profile bit checks and independent pruning supplement
+it; passing a legacy arithmetic comparison alone does not certify a likelihood model.
+
+Refresh both the README default cohort and the formerly published ml-gradient
+cohort explicitly; equal112-input/20-family counts do not identify equal inputs:
+
+```sh
+python3 benchmarks/generax/fair_compare.py --aioi build/aioi \
+  --suite benchmarks/generax/fair_edge_speed_20261022_suite.json \
+  --directory NEW_DEFAULT --cache NEW_DEFAULT_CACHE --no-import
+python3 benchmarks/generax/fair_compare.py --aioi build/aioi \
+  --suite benchmarks/generax/fair_edge_speed_published_20261022_suite.json \
+  --directory NEW_PUBLISHED --cache NEW_PUBLISHED_CACHE --no-import
+```
+
+The latter uses an already saved byte-identical input relocation, rechecked
+against the preserved560 input-role hashes. The original-path preflight failure
+is retained; no missing input was replaced by a new simulation.
+`edge_speed_verify.py` audits each complete560-row panel after timing ends.
+Use the actual data checkout containing the frozen local cohorts; do not overlap
+local timing with builds/tests/audits. Remote CPU/library inventories are checked
+on their own measurement nodes; different nodes may have different system C++ libraries.
+
+
 ## Streaming SPR (2026-10-15)
 
 The [SPR implementation and exactness proof](../../docs/spr_streaming.md) cover

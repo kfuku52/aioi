@@ -9,7 +9,7 @@ in dependencies/beagle-LICENSE.txt and installed with the binary.
 Compiled subset: beagle.cpp, plugin/Plugin.cpp, plugin/UnixSharedLibrary.cpp,
 CPU/BeagleCPUPlugin.cpp and generic CPU headers. No CUDA/OpenCL/JNI/OpenMP/SSE/AVX
 plugin target, libtool, third-party Eigen, Python or Rust dependency is compiled.
-CPU eigen headers consume supplied eigensystems; aioi defines its own DNA Q.
+CPU eigen headers consume supplied eigensystems; aioi defines its own DNA Q and constructs AA Q from audited numerical tables.
 
 Further review found MrBayes/PAUP provenance notes in upstream benchmark/linalg.cpp.
 **That file, BeagleBenchmark.cpp, its include and the resource-benchmark API
@@ -74,3 +74,69 @@ independent DTL+ILS benchmark. Its GPL code remains external and unchanged;
 the zero-DTL MSC limit is independently audited, with full joint normalization
 explicitly not certified. Native product runtime dependencies remain
 BEAGLE's audited CPU subset, the C++ standard library and OS libraries.
+
+## Empirical AA numerical data
+
+LG/WAG frequencies and190 exchangeabilities are embedded from Pyvolve commit
+6145db82049941d559c9d7ba9756525fa6419ea1, empirical_matrices.py SHA-256
+0b87d6735b5d5e344fe98de3f5c8ab33430aa62a8cb26e0b7a54b154aeaa0ab2.
+Only numerical arrays, permuted to ARNDCQEGHILKMFPSTWYV, enter the C++ header.
+No Pyvolve code or Python runtime is linked. Its BSD-2-Clause notice is installed;
+trailing whitespace in the source license copy is normalized without changing
+the terms. Independent uniformization/pruning tests cover both models.
+
+## Runtime guarded AA kernel (2026-10-23)
+
+The existing CPU plugin additionally registers aioi's MIT-licensed20-state
+AVX implementation on x86-64 GCC/Clang when both compiler and runtime CPU
+support are present. Only its partial/partial override has an AVX function
+target; generic code retains the baseline ISA. AIOI_ENABLE_CPU_SIMD=OFF keeps
+the generic build. ARM excludes this translation unit. The kernel preserves
+the pinned scalar even/odd accumulation order and delegates aliased buffers
+to that implementation. Pinned class and dispatch hashes are configure guards.
+No upstream AVX/SSE target or external GeneRax implementation is imported.
+
+The SIMD-only prototype passed45/45 Linux native tests and15,091,200 scalar/AVX
+bit comparisons. Allocation-recovery and object ISA audits pass after fixing
+value initialization and restricting the function target. All96 small-data
+processes completed with exact scientific records/tree/trace; paired inference
+wall ratio0.610411 on NIG EPYC9654. Large-data and final delivery verification
+remain pending; this result does not establish a universal speedup.
+
+The second shortcut detects exact identity transition pairs and computes the
+partial product directly, preserving the original positive-zero result and
+all category integration/scaling. It retains scalar behavior for aliases and
+nonidentity matrices. The generated generic header and own AVX override both
+apply it; +I is still a separate likelihood category with unchanged weights.
+The combined Linux prototype passes46/46 native tests and18,864,000 exact
+scalar/AVX comparisons, including near identity matrices, signed zero, both
+aliases and partition ranges. Final delivery evidence is recorded separately.
+
+## Final0.1.4 ownership and closure verification (2026-10-23)
+
+The generated CPU header also repairs pinned setPatternPartitions ownership:
+four replacement derivative buffers use scoped owners, allocation is checked,
+then old buffers are freed and replacements committed. Original upstream files
+remain immutable. The full GNU sanitizer run exposed792,288 leaked bytes in96
+allocations despite18,864,000 matching numerical values; repeated partition
+configuration now passes the affected strict LeakSanitizer/ASan/UBSan tests.
+This cold API is unused by normal native THREADING_NONE inference.
+
+Actual-final Mac Release+references65/65 and full ASan/UBSan52/52 pass (no macOS
+LSan claim). GNU Release+references64/64, full SIMD-OFF native46/46 and four
+affected strict sanitizer tests pass; original50/51 full sanitizer and failed
+logs are preserved. No fresh full GNU51/51 is claimed.3,360 native profile hashes
+and48 phase hashes match the same-platform scalar baseline on both platforms;
+GNU object auditing confines AVX to the guarded hot function. ARM excludes that
+translation unit, with identical active numeric source/dispatch and effective
+compiler SDK to the independently timed identity-only prototype. Earlier whole
+library text equality applies only before the cold ownership fix.
+
+The final [source/overlay/library manifest](validation/beagle-sequence-kernels-built-files-20261023.json)
+replaces the historical build-manifest pointer in dependencies.lock.json. Runtime
+installed binaries pass DNA/AA analyses with unusable tool PATH and no loader
+overrides on Mac/GNU; this is not a fresh-OS test. No Python/Rust/nwkit runtime,
+new external license boundary, upstream SIMD target or GeneRax product source is
+introduced. [Final performance and delivery evidence](sequence_kernel_performance_20261023.md)
+records successful huge-data confirmation and both refreshed five-method panels;
+previous pending paragraphs describe their earlier snapshots.

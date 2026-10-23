@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <limits>
 
 namespace aioi::detail {
 DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::size_t>(std::sqrt(matrix.size()))),original_(matrix),a_(std::move(matrix)),pivots_(n_),reference_(reference) {
@@ -24,21 +25,57 @@ DenseLu::DenseLu(std::vector<double> matrix,bool reference):n_(static_cast<std::
         }
     }
 }
-std::vector<double> DenseLu::solve(std::vector<double> b) const {
-    TimingScope timing(TimingPhase::dtl_dense_solve);
+std::vector<double> DenseLu::substitute(std::vector<double> b) const {
     if(b.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
-    const auto source=b;
     {TimingScope phase(reference_?TimingPhase::reference_lu_pivots:TimingPhase::dtl_lu_pivots);
     for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) std::swap(b[k],b[pivots_[k]]);}
     {TimingScope phase(reference_?TimingPhase::reference_lu_forward:TimingPhase::dtl_lu_forward);
     for(std::size_t i=0;i<n_;++i) for(std::size_t j=0;j<i;++j) b[i]-=a_[i*n_+j]*b[j];}
     {TimingScope phase(reference_?TimingPhase::reference_lu_backward:TimingPhase::dtl_lu_backward);
     for(std::size_t i=n_;i-->0;) {for(std::size_t j=i+1;j<n_;++j) b[i]-=a_[i*n_+j]*b[j];b[i]/=a_[i*n_+i];}}
+    return b;
+}
+std::vector<double> DenseLu::solve(std::vector<double> b) const {
+    TimingScope timing(TimingPhase::dtl_dense_solve);
+    const auto source=b;
+    b=substitute(std::move(b));
     double norm=0,solve_residual=0;
     {TimingScope phase(reference_?TimingPhase::reference_lu_residual:TimingPhase::dtl_lu_residual);
     for(std::size_t i=0;i<n_;++i) {double value=0;for(std::size_t j=0;j<n_;++j) value+=original_[i*n_+j]*b[j];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
     if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
     return b;
+}
+std::vector<double> DenseLu::positive_witness(double margin) const {
+    TimingScope timing(TimingPhase::dtl_dense_solve);
+    if(!(margin>0&&margin<1&&std::isfinite(margin)))
+        throw Error(ExitCode::numerical,"Invalid mean-progeny certificate margin");
+    auto h=substitute(std::vector<double>(n_,1));
+    for(double value:h) if(!(value>0&&std::isfinite(value)))
+        throw Error(ExitCode::numerical,"Mean-progeny solve has no finite positive witness");
+    TimingScope residual(reference_?TimingPhase::reference_lu_residual:TimingPhase::dtl_lu_residual);
+    const auto upper=[](double value) {return std::nextafter(value,std::numeric_limits<double>::infinity());};
+    const double limit=std::nextafter(1-margin,-std::numeric_limits<double>::infinity());
+    for(std::size_t i=0;i<n_;++i) {
+        const double diagonal=original_[i*n_+i];
+        if(!(diagonal>0&&diagonal<=1))
+            throw Error(ExitCode::numerical,"Mean-progeny certificate requires A=I-M with M nonnegative");
+        // Recover an upper enclosure of M_ii from the rounded A_ii=1-M_ii.
+        // The absolute epsilon covers that stored subtraction's rounding;
+        // directed bounds also cover each subsequent positive operation.
+        double mh=upper(upper(upper(1-diagonal)+std::numeric_limits<double>::epsilon())*h[i]);
+        for(std::size_t j=0;j<n_;++j) if(j!=i) {
+            const double coefficient=-original_[i*n_+j];
+            if(!(coefficient>=0&&std::isfinite(coefficient)))
+                throw Error(ExitCode::numerical,"Mean-progeny certificate requires nonnegative couplings");
+            if(coefficient>0) mh=upper(mh+upper(coefficient*h[j]));
+        }
+        // Collatz's positive-vector criterion suffices for rho(M)<1.
+        // A large valid h need not satisfy a unit-RHS absolute residual:
+        // cancellation there was falsely rejecting subcritical final fits.
+        if(!(upper(mh/h[i])<limit))
+            throw Error(ExitCode::numerical,"Mean-progeny positive witness cannot certify the subcritical margin");
+    }
+    return h;
 }
 std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vector<double>>& rhs) const {
     if(!reference_) unsupported("Batched LU is an independent reference-only policy");

@@ -1,33 +1,95 @@
 name: native-build-and-reference
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-ci-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  CCACHE_BASEDIR: ${{ github.workspace }}
+  CCACHE_DIR: ${{ github.workspace }}/.ccache
+  CCACHE_MAXSIZE: 500M
+
 jobs:
   native:
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest]
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install compiler cache
+        run: |
+          if [ "$RUNNER_OS" = "macOS" ]; then brew install ccache; else sudo apt-get update && sudo apt-get install -y ccache; fi
+      - name: Identify compiler cache inputs
+        id: compiler
+        shell: bash
+        run: echo "digest=$(c++ --version | shasum -a 256 | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: aioi-native-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            aioi-native-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
       - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure
+      - run: ctest --test-dir build --output-on-failure --parallel 2
       - run: cmake --install build --prefix "$PWD/install"
       - run: install/bin/aioi --version
   safety:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ASAN_OPTIONS: detect_leaks=1:halt_on_error=1
+      UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
     steps:
-      - uses: actions/checkout@v4
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install compiler cache
+        run: sudo apt-get update && sudo apt-get install -y ccache
+      - name: Identify compiler cache inputs
+        id: compiler
+        run: echo "digest=$(c++ --version | sha256sum | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: aioi-safety-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            aioi-safety-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
       - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure
+      - run: ctest --test-dir build --output-on-failure --parallel 2
   reference:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
           python-version: '3.12'
-      - run: python -m pip install -r reference/requirements-dev.txt -r reference/requirements-dated-dev.txt
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAIOI_ENABLE_REFERENCE_TESTS=ON
+          cache: pip
+          cache-dependency-path: reference/requirements*.txt
+      - run: python -m pip install -r reference/requirements-ci.txt
+      - name: Install compiler cache
+        run: sudo apt-get update && sudo apt-get install -y ccache
+      - name: Identify compiler cache inputs
+        id: compiler
+        run: echo "digest=$(c++ --version | sha256sum | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ccache
+          key: aioi-reference-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            aioi-reference-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DAIOI_ENABLE_REFERENCE_TESTS=ON -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
       - run: cmake --build build --parallel 2
-      - run: ctest --test-dir build --output-on-failure
+      - run: ctest --test-dir build --output-on-failure --parallel 2

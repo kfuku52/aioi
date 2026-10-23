@@ -1,0 +1,62 @@
+// Frozen-order regression for the pinned MIT BEAGLE PP kernel.
+// Reference arithmetic follows pinned BEAGLE's even/odd scalar accumulation.
+#include <libhmsbeagle/beagle.h>
+#include <bit>
+#include <cmath>
+#include <cstdint>
+#include <iostream>
+#include <vector>
+#include <stdexcept>
+#include <string>
+#include <algorithm>
+#include <cstring>
+std::uint64_t rng=0x613846932714ac89ULL;
+double random_value(){rng^=rng<<13;rng^=rng>>7;rng^=rng<<17;return static_cast<double>(rng%1000001)/1000000.;}
+void check(int code){if(code<0)throw std::runtime_error("BEAGLE error "+std::to_string(code));}
+void reference(double* out,const double* p1,const double* m1,const double* p2,const double* m2,int patterns,int cats,int start,int end){
+ for(int c=0;c<cats;++c)for(int s=start;s<end;++s)for(int i=0;i<20;++i){
+  const auto v=(c*patterns+s)*20;double a1=0,a2=0,b1=0,b2=0;
+  for(int j=0;j<20;j+=4){a1+=m1[c*400+i*20+j]*p1[v+j];a2+=m2[c*400+i*20+j]*p2[v+j];b1+=m1[c*400+i*20+j+1]*p1[v+j+1];b2+=m2[c*400+i*20+j+1]*p2[v+j+1];a1+=m1[c*400+i*20+j+2]*p1[v+j+2];a2+=m2[c*400+i*20+j+2]*p2[v+j+2];b1+=m1[c*400+i*20+j+3]*p1[v+j+3];b2+=m2[c*400+i*20+j+3]*p2[v+j+3];}
+  out[v+i]=(a1+b1)*(a2+b2);
+ }
+}
+int main(int argc,char** argv){
+ std::uint64_t checks=0,mismatches=0;bool vector_seen=false;bool require_vector=argc>1&&std::string(argv[1])=="--require-vector";
+#if AIOI_TEST_AVX20_ENABLED && (defined(__x86_64__) || defined(_M_X64)) && (defined(__GNUC__) || defined(__clang__))
+ __builtin_cpu_init();require_vector|=__builtin_cpu_supports("avx");
+#endif
+ try{for(bool vector:{false,true})for(int patterns:{1,17,119,256})for(int cats:{1,5,9}){
+  const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG|(vector?BEAGLE_FLAG_VECTOR_AVX:BEAGLE_FLAG_VECTOR_NONE);
+  BeagleInstanceDetails details{};int instance=beagleCreateInstance(2,3,0,20,patterns,1,2,cats,1,nullptr,0,flags,flags,&details);
+  if(instance<0&&vector){if(require_vector)throw std::runtime_error("Required vector resource unavailable");continue;}check(instance);
+  vector_seen|=vector;if(patterns==1&&cats==1)std::cout<<"Backend "<<details.implName<<'\n';
+  const auto width=static_cast<std::size_t>(patterns)*cats*20;std::vector<double> p1(width),p2(width),m1(cats*400),m2(cats*400),out(width),expected(width),weights(patterns,1),tips(patterns*20,1);
+  check(beagleSetTipPartials(instance,0,tips.data()));check(beagleSetTipPartials(instance,1,tips.data()));check(beagleSetPatternWeights(instance,weights.data()));
+  const int cut=patterns/3;std::vector<int> partitions(patterns,0);if(cut>0)for(int s=cut;s<patterns;++s)partitions[s]=1;check(beagleSetPatternPartitions(instance,cut>0?2:1,partitions.data()));
+  // Reconfiguration must release the preceding scratch allocation, including
+  // switching down and back up without losing partition boundaries.
+  std::vector<int> single_partition(patterns,0);check(beagleSetPatternPartitions(instance,1,single_partition.data()));
+  check(beagleSetPatternPartitions(instance,cut>0?2:1,partitions.data()));
+  for(int trial=0;trial<16;++trial){
+   for(std::size_t k=0;k<width;++k){p1[k]=trial%4==3?std::ldexp(random_value(),-int(k%510)):random_value();p2[k]=trial%4==3?std::ldexp(random_value(),-int(k%510)):random_value();if(k%17==0)p1[k]=0;if(k%23==0)p2[k]=0;if(k%29==0)p2[k]=-0.0;}
+   for(int c=0;c<cats;++c)for(int i=0;i<20;++i){double sum1=0,sum2=0;for(int j=0;j<20;++j){m1[c*400+i*20+j]=random_value();sum1+=m1[c*400+i*20+j];m2[c*400+i*20+j]=random_value();sum2+=m2[c*400+i*20+j];}for(int j=0;j<20;++j){m1[c*400+i*20+j]/=sum1;m2[c*400+i*20+j]/=sum2;}}
+   if(trial%4<3)for(int c=0;c<cats;++c)if(c==0||trial%4==2)for(int i=0;i<20;++i)for(int j=0;j<20;++j){m1[c*400+i*20+j]=i==j?1:0;if(trial%4!=1)m2[c*400+i*20+j]=i==j?1:0;}
+   // A nearly identity matrix must retain its small off-diagonal contribution.
+   if(trial==14)for(int c=0;c<cats;++c){for(int i=0;i<20;++i)for(int j=0;j<20;++j)m1[c*400+i*20+j]=m2[c*400+i*20+j]=i==j?1:0;m1[c*400+1]=1e-18;}
+   check(beagleSetTransitionMatrix(instance,0,m1.data(),1));check(beagleSetTransitionMatrix(instance,1,m2.data(),1));
+   for(int mode=0;mode<5;++mode){
+    check(beagleSetPartials(instance,0,p1.data()));check(beagleSetPartials(instance,1,p2.data()));std::fill(expected.begin(),expected.end(),1.125);check(beagleSetPartials(instance,2,expected.data()));
+    int dest=mode==3?0:mode==4?1:2;
+    if(mode==3){expected=p1;reference(expected.data(),expected.data(),m1.data(),p2.data(),m2.data(),patterns,cats,0,patterns);}
+    else if(mode==4){expected=p2;reference(expected.data(),p1.data(),m1.data(),expected.data(),m2.data(),patterns,cats,0,patterns);}
+    else reference(expected.data(),p1.data(),m1.data(),p2.data(),m2.data(),patterns,cats,mode==2&&cut>0?cut:0,mode==1&&cut>0?cut:patterns);
+    if((mode==1||mode==2)&&cut>0){BeagleOperationByPartition op{dest,BEAGLE_OP_NONE,BEAGLE_OP_NONE,0,0,1,1,mode==1?0:1,BEAGLE_OP_NONE};check(beagleUpdatePartialsByPartition(instance,&op,1));}
+    else{BeagleOperation op{dest,BEAGLE_OP_NONE,BEAGLE_OP_NONE,0,0,1,1};check(beagleUpdatePartials(instance,&op,1,BEAGLE_OP_NONE));}
+    check(beagleGetPartials(instance,dest,BEAGLE_OP_NONE,out.data()));for(std::size_t k=0;k<width;++k){++checks;if(std::bit_cast<std::uint64_t>(expected[k])!=std::bit_cast<std::uint64_t>(out[k])){if(++mismatches<5)std::cerr<<"Mismatch vector="<<vector<<" patterns="<<patterns<<" cats="<<cats<<" trial="<<trial<<" mode="<<mode<<" index="<<k<<'\n';}}
+   }
+  }
+  check(beagleFinalizeInstance(instance));
+ }
+ if(require_vector&&!vector_seen)throw std::runtime_error("Vector tests did not run");std::cout<<"Bit comparisons="<<checks<<" mismatches="<<mismatches<<" vector="<<vector_seen<<'\n';return mismatches?1:0;
+ }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}
+}

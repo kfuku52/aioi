@@ -1,5 +1,32 @@
 # 5手法の共通比較
 
+<!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
+## Performance round2 delivery, 0.1.6-dev (2026-10-23)
+
+The three selected improvements and regression test are integrated with remote
+main `41d856ada6c819c54025641c26eb06ae231f63c2`. The upstream broader exception
+recovery guard supersedes the local inner key-clearing catch. All unrelated
+uncommitted work remains outside the published commit.
+
+Actual merged-source checks: native Release **55/55**, Release with
+reference oracles **68/68**, full Debug ASan+UBSan **55/55**,
+and installed version/JSON/history/trace contracts all pass. These are macOS
+checks with leak detection off; hosted Linux checks follow the push.
+
+Fresh five-method panels use the actual 0.1.6-dev binary: standing 560
+rows / 112 inputs / 20 families, statuses
+`{"success": 560}`; AA 10 rows / 2 inputs / 2
+families, statuses `{"success": 9, "timeout": 1}`. Reused/imported rows are zero. Every scheduled
+method, missing/failure/timeout count, common-set denominator and observed
+resource metric is retained in the [delivery report](performance_round2_20261023/push_report.md)
+and [evidence](performance_round2_20261023/push_evidence.json).
+
+The 60-second wall ceiling and 500,000-counted-evaluation native ceiling are
+separate limits; one fresh repetition is descriptive. This integrated source
+includes newer remote optimizations and is not a controlled before/after timing
+comparison. Kernel savings do not establish whole-inference speedup.
+<!-- END PERFORMANCE ROUND2 PUSH 20261023 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 20261023 -->
 ## 性能改善10案の最終比較（2026-10-23）
 
@@ -50,85 +77,56 @@ fresh最終状態の最大絶対差は `1.819e-12`。
 AAの検証は既存dirty working-source scope、commit単独の検証は別のclean exportとして分けている。
 <!-- END PERFORMANCE ROUND2 20261023 -->
 
-main統合版0.1.1-devの実binaryは`2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce`。
-既存mainのdated/scaledモデルとSPR公開API、f0bac81までの履歴復元・DP/配列最適化を統合した。
-通常比較560/560success、336 fresh nativeと224 exact-key/inventory確認済みGeneRax再利用。
-旧f0bac81との尤度・率・探索counter・樹・traceは、明示したmodel_idのconstant区分と
-software_version更新、および別記したメモリ計上bytesを除きexact。
-GeneRaxのtimingは2026-10-15 10:58の旧測定で、今回のnativeとの因果速度比は作らない。
-同じ科学条件・予算・112入力/20familyを保持。独立inventory/RSS/command/budget/RF監査と
-統合後のrun schema検証を通過。partial/failed/timeout/missing/cache-errorは通常panelで0件。
+2026-10-23、最終0.1.5-dev実バイナリ
+`ec631eaf8c61b34ee43d76511ccfb8e5706b1d17fc38fd25dcd9d0cc57447872`で再測定。
+掲載用とREADME既定の異なる2panelを、各112入力・20独立family・全5手法で更新した。
+各560/560、計1120/1120がsuccess。partial/failed/timeout/missing/cache-errorは全て0、
+旧実行の再利用・importも0。手法を精度で選別していない。
 
-旧main/f0のreadoutは`validation/main-before-integration-five-method-20261017.md`と
-`validation/joint-inference-before-main-delivery-five-method-20261017.md`へ保全した。
-[main統合の証拠](main_delivery_20261017.md)と[過去の性能測定](joint_inference_performance.md)を参照。
+各入力はwall60秒、CPU1、DNA JC、ML、同じ種樹・配列・mapping・初期木。
+SPR5/K24、native総評価500000（探索用は29回分を予約）/100rounds。
+初期D=.1/L=.2/T=.1（DLはT=0）、GeneRax履歴復元とaioi根supportはoff。
+率・origin/ascertainment・停止規則はツール間で異なり、消費時間・評価回数は揃わない。
+時間は共有M2 Max上の各入力1反復で、今回の高速化の因果効果は別の対応付き試験で判定する。
 
-112入力 / 20独立family。各入力 60秒上限、CPU 1 worker。
-同じ種樹・配列・対応表・NJ初期木、DNA JC、ML、初期D=.1/L=.2/T=.1（DLはT=0）、SPR半径5。
-aioiは全尤度計算の上限500000（探索は29回分を予約）、100 rounds/K24。GeneRaxは固有の停止規則。
-共通wall上限での結果比較であり、同じ評価回数・同じ実消費時間の比較ではない。
+## 掲載panel
 
-GeneRaxは --do-not-reconcile で探索後の履歴復元を無効化（尤度・DTL率のML探索は継続）。aioiの根supportもoff。
+全5手法が揃う共通組112、全手法successの組112。family内を平均してから20familyを等しく重み付け。
 
-5手法の出力が揃った共通組 112、全手法successの組 112。
-平均は入力・反復をfamily内で平均し、familyを等しく重み付け。partialは予算内の検証済み出力として明記。
+| 手法 | success / partial / その他 | RF ↓ | quartet誤り ↓ | 時間 s | peak MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0.0810 | 0.0353 | 0.1698 | 11.4383 |
+| GeneRax_DTL | 112 / 0 / 0 | 0.0461 | 0.0192 | 0.1747 | 11.4836 |
+| aioi_DL | 112 / 0 / 0 | 0.0753 | 0.0330 | 0.2397 | 6.5444 |
+| aioi_DTL | 112 / 0 / 0 | 0.0488 | 0.0217 | 0.2714 | 6.5318 |
+| aioi_DTLX | 112 / 0 / 0 | 0.0388 | 0.0170 | 0.8010 | 8.3126 |
 
-| 手法 | success / partial / その他 | cache再利用（legacy import） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0.0810 | 0.0353 | 0.1596 | 11.4367 | — |
-| GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0.0461 | 0.0192 | 0.1683 | 11.4816 | — |
-| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.0753 | 0.0330 | 0.1885 | 6.4400 | — |
-| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.0488 | 0.0217 | 0.2183 | 6.4188 | — |
-| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0388 | 0.0170 | 0.6778 | 8.1966 | 0.1788 |
+[独立監査](validation/native-workspace-five-published-verification.json)。
 
-各条件の共通組RF（全体と同じfamily重み）:
+## README既定panel
 
-| 条件 | 共通組 | GeneRax_DL | GeneRax_DTL | aioi_DL | aioi_DTL | aioi_DTLX |
-|---|---:|---:|---:|---:|---:|---:|
-| DL | 8 | 0.0147 | 0.0147 | 0.0147 | 0.0147 | 0.0147 |
-| DTLX | 64 | 0.1094 | 0.0574 | 0.1078 | 0.0511 | 0.0322 |
-| MSC | 8 | 0.0885 | 0.0288 | 0.0692 | 0.0635 | 0.0635 |
-| pure-X1 | 32 | 0.0832 | 0.0721 | 0.0769 | 0.0635 | 0.0514 |
+全5手法が揃う共通組112、全手法successの組112。family内を平均してから20familyを等しく重み付け。
 
-対応付きRF差（左−右、family bootstrap探索的95%区間、5000再標本、多重比較補正なし）:
+| 手法 | success / partial / その他 | RF ↓ | quartet誤り ↓ | 時間 s | peak MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0.1300 | 0.0628 | 0.1741 | 11.2555 |
+| GeneRax_DTL | 112 / 0 / 0 | 0.0981 | 0.0466 | 0.1818 | 11.3039 |
+| aioi_DL | 112 / 0 / 0 | 0.1336 | 0.0667 | 0.3130 | 6.7056 |
+| aioi_DTL | 112 / 0 / 0 | 0.1046 | 0.0510 | 0.3153 | 6.7252 |
+| aioi_DTLX | 112 / 0 / 0 | 0.0866 | 0.0426 | 0.9352 | 8.4053 |
 
-- aioi_DL − GeneRax_DL: -0.0057, [-0.0140, 0.0000] (20 families)
-- aioi_DTL − GeneRax_DTL: 0.0027, [-0.0085, 0.0157] (20 families)
-- aioi_DTLX − aioi_DTL: -0.0100, [-0.0177, -0.0034] (20 families)
+[独立監査](validation/native-workspace-five-default-verification.json)。
 
-入力suite: Main integration of f0bac81 with f7a7dac; actual0.1.1-dev binary 2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce. Same frozen inputs/science/budgets/timing epoch. Identical collector/independent auditor run in the original validated data checkout (hash equality checked) with actual new main binary. Canonical input paths and exact cached commands preserved. Fresh aioi, exact-key inventory-verified historical GeneRax only. No causal performance or large-ML convergence claim.
-測定は各入力1反復。共通組は入力×反復の数であり、独立family数とは異なる。
-転送先、率の意味、origin/ascertainment、探索・停止規則はツール間で異なる。生のjoint尤度をツール間の順位に使わない。
-ηはDTLXだけを評価し、MSCでの真値は未定義。DL生成のη真値は0。
-終了6、失敗、タイムアウト、未実行、欠損、期限後出力を別statusで保存し、RF=0やsuccessへ置換しない。
-時間は起動・適合・探索・最終検証・診断・出力を含む。中断した仕事も時間/RSSに含み、出力を採用しない。
-旧測定は記録されたOS/CPU/1 worker/collector/設定が一致したもの。測定日の負荷、熱状態は一致を保証できない。
-旧測定を含む速度差は参考値。厳密な新規の同時期測定には新しい --timing-epoch と --repetitions 5 を使う。
-実行順は入力・反復ごとに5手法を循環。再利用は新規実行を省くため、既存測定の位置を変更・均衡化できない。
-JSONには全status/母数、全手法success組のRF、根精度、条件別、全コマンド、ハッシュ、測定元を保存。
+各panelで560の実行key/inventory/command、1120のRF、336のnative schema/trace/独立JC尤度と
+336の新規固定状態replayを監査し、全て通過した。原仕様bundle21ファイルのSHA-256も一致。
+全1120行のRF/quartet/root指標は共有前候補と一致し、共有前候補も0.1.4-devと一致する。
+このDNA比較は1000配列未満の従来経路を使う。巨大データの共有経路の数学・精度をこれだけで認定しない。
+XはX1不一致モデルでありMSCと同一視しない。
 
-保存session: `/opt/benchmark/user/repos/aioi/benchmarks/results/fair-main-delivery-20261017/sessions/20261017T080122-98ebe92e`
-
-## 別枠：1000種・10000配列の上限付きstress比較
-
-seed2026101505/JC100、同じbalanced初期樹・mapping、complete observation、初期D=.1/T=.1/L=.2
-（DL T=0）、1worker/seed0、SPR5/K24、共通wall60秒、native総評価60000/100rounds、通常cache128/64MiB。
-継続中full MLのquality .75..96、初期.02/.01/.3、大容量cacheとは別scope。
-GeneRax2件は2026-10-15 12:14/12:15のexact-key/inventory確認済み旧測定、native3件は実新版でfresh。
-共通0/1、全success0/1。timeout/partialをsuccessやRF0へ置換せず、accuracy順位を作らない。
-共通wall上限は同じ実消費時間・尤度評価回数ではない。
-
-| 手法 | status | wall s | CPU s | process peak MiB | 再利用 |
-|---|---|---:|---:|---:|---|
-| GeneRax_DL | timeout | 60.033 | 58.35 | 2638.52 | 2026-10-15旧測定 |
-| GeneRax_DTL | timeout | 60.173 | 59.06 | 5149.64 | 2026-10-15旧測定 |
-| aioi_DL | partial | 16.341 | 16.32 | 826.53 | 今回新規 |
-| aioi_DTL | partial | 16.804 | 16.78 | 820.55 | 今回新規 |
-| aioi_DTLX | partial | 28.046 | 28.02 | 922.62 | 今回新規 |
-
-全status・metrics・尤度・推定率・樹・探索traceは旧f0bac81と同じ（上記の表示metadata更新を除く）。
-独立監査と統合schema検証を通過。failed/missing/cache-errorは0件。safe ASCII labelのlossless
-unquote、同じ20000quartets/seed20261023、全node/parent/label/length同一性を維持する。
-
-suiteは`benchmarks/generax/fair_main_delivery_20261017_suite.json`とscale版、実コマンドと
-collector/engine/input/output provenanceは[集約証拠](validation/main-delivery-20261017.json)に保存。
+入力・suite・上限・全statusは[登録protocol](validation/native-workspace-20261023-protocol.json)と
+[共有経路の適用protocol](validation/native-workspace-final-20261023-protocol.json)、
+個別の高速化・巨大データ・未採用実験は[性能検証](native_workspace_performance_20261023.md)を参照。
+[0.1.4-devの従前表](validation/native-workspace-before-0.1.5-five-method-20261023.md)を全文保存した。
+共有前0.1.5候補の別1120件も保存しており、最終候補の1120件に混ぜない。
+未採用の全サイズ共有候補は5手法測定前に置き換え、計画1120件をnot-run-supersededとして別記した。
+旧時間を新規対応付き測定として扱わない。

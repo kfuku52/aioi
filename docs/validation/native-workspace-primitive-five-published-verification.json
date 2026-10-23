@@ -1,0 +1,1610 @@
+{
+  "status": "pass",
+  "planned": 560,
+  "rows": 560,
+  "statuses": {
+    "success": 560
+  },
+  "checks": {
+    "exact_execution_keys_inventories_commands": 560,
+    "independent_rf": 1120,
+    "external_model_rate_contracts": 224,
+    "native_schema_trace_independent_pruning_final_DTL": 336,
+    "fresh_fixed_state_replays": 336,
+    "original_bundle_files": 21
+  },
+  "maximum_differences": {
+    "independent_JC_pruning": 9.094947017729282e-12,
+    "final_DTL_difference": 6.039613253960852e-14,
+    "fresh_fixed_state_difference": 9.094947017729282e-13
+  },
+  "failures": [],
+  "summary": {
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08101313923005099,
+        "quartet_error": 0.03531276665371093,
+        "root_correct": 0.6,
+        "wall_seconds": 0.36760440838406794,
+        "process_peak_rss_bytes": 12017049.6,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.08101313923005099
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.04609727384543561,
+        "quartet_error": 0.019243419334363607,
+        "root_correct": 0.6625,
+        "wall_seconds": 0.364087560227199,
+        "process_peak_rss_bytes": 12065280,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.04609727384543561
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.07529198538389716,
+        "quartet_error": 0.03303754187848615,
+        "root_correct": 0.6,
+        "wall_seconds": 0.7497835124238919,
+        "process_peak_rss_bytes": 6937600,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.07529198538389716
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.04876726010917187,
+        "quartet_error": 0.02171168024012451,
+        "root_correct": 0.64375,
+        "wall_seconds": 0.7968954999290873,
+        "process_peak_rss_bytes": 6909132.8,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.04876726010917187
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.03880389014580191,
+        "quartet_error": 0.017002327093271367,
+        "root_correct": 0.64375,
+        "wall_seconds": 2.4919699944883176,
+        "process_peak_rss_bytes": 8571187.2,
+        "eta_absolute_error": 0.17876721051973746,
+        "complete_only_rf": 0.03880389014580191
+      }
+    ],
+    "comparisons": [
+      {
+        "first": "aioi_DL",
+        "second": "GeneRax_DL",
+        "families": 20,
+        "rf_delta": -0.005721153846153845,
+        "exploratory_95_ci": [
+          -0.014038461538461538,
+          0.0
+        ]
+      },
+      {
+        "first": "aioi_DTL",
+        "second": "GeneRax_DTL",
+        "families": 20,
+        "rf_delta": 0.0026699862637362647,
+        "exploratory_95_ci": [
+          -0.008456387362637362,
+          0.01569883241758242
+        ]
+      },
+      {
+        "first": "aioi_DTLX",
+        "second": "aioi_DTL",
+        "families": 20,
+        "rf_delta": -0.009963369963369963,
+        "exploratory_95_ci": [
+          -0.017692307692307695,
+          -0.0033928571428571428
+        ]
+      }
+    ],
+    "datasets": 112,
+    "families": 20,
+    "common_pairs": 112,
+    "complete_pairs": 112,
+    "common_pair_ids": [
+      [
+        "fresh:dl-00-n100",
+        0
+      ],
+      [
+        "fresh:dl-00-n500",
+        0
+      ],
+      [
+        "fresh:dl-01-n100",
+        0
+      ],
+      [
+        "fresh:dl-01-n500",
+        0
+      ],
+      [
+        "fresh:dl-02-n100",
+        0
+      ],
+      [
+        "fresh:dl-02-n500",
+        0
+      ],
+      [
+        "fresh:dl-03-n100",
+        0
+      ],
+      [
+        "fresh:dl-03-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-00-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-01-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-02-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-03-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-04-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-05-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-06-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:dtlx-07-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:msc-00-etaNone-n100",
+        0
+      ],
+      [
+        "fresh:msc-00-etaNone-n500",
+        0
+      ],
+      [
+        "fresh:msc-01-etaNone-n100",
+        0
+      ],
+      [
+        "fresh:msc-01-etaNone-n500",
+        0
+      ],
+      [
+        "fresh:msc-02-etaNone-n100",
+        0
+      ],
+      [
+        "fresh:msc-02-etaNone-n500",
+        0
+      ],
+      [
+        "fresh:msc-03-etaNone-n100",
+        0
+      ],
+      [
+        "fresh:msc-03-etaNone-n500",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0-n100",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0-n500",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:pure-00-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0-n100",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0-n500",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:pure-01-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0-n100",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0-n500",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:pure-02-eta0.6-n500",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0-n100",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0-n500",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0.15-n100",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0.15-n500",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0.3-n100",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0.3-n500",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0.6-n100",
+        0
+      ],
+      [
+        "fresh:pure-03-eta0.6-n500",
+        0
+      ]
+    ],
+    "strata": {
+      "DL": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.014705882352941176,
+            "quartet_error": 0.004463364293085656,
+            "root_correct": 1,
+            "wall_seconds": 0.37227103651093785,
+            "process_peak_rss_bytes": 12060672,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.014705882352941176
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.014705882352941176,
+            "quartet_error": 0.004463364293085656,
+            "root_correct": 1,
+            "wall_seconds": 0.33269203660893254,
+            "process_peak_rss_bytes": 12122112,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.014705882352941176
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.014705882352941176,
+            "quartet_error": 0.004463364293085656,
+            "root_correct": 1,
+            "wall_seconds": 0.35313296847743914,
+            "process_peak_rss_bytes": 6879232,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.014705882352941176
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.014705882352941176,
+            "quartet_error": 0.004463364293085656,
+            "root_correct": 1,
+            "wall_seconds": 0.36827523924876004,
+            "process_peak_rss_bytes": 6987776,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.014705882352941176
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.014705882352941176,
+            "quartet_error": 0.004463364293085656,
+            "root_correct": 1,
+            "wall_seconds": 1.164945359225385,
+            "process_peak_rss_bytes": 8857600,
+            "eta_absolute_error": 0,
+            "complete_only_rf": 0.014705882352941176
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 8,
+        "families": 4,
+        "common_pairs": 8,
+        "complete_pairs": 8,
+        "common_pair_ids": [
+          [
+            "fresh:dl-00-n100",
+            0
+          ],
+          [
+            "fresh:dl-00-n500",
+            0
+          ],
+          [
+            "fresh:dl-01-n100",
+            0
+          ],
+          [
+            "fresh:dl-01-n500",
+            0
+          ],
+          [
+            "fresh:dl-02-n100",
+            0
+          ],
+          [
+            "fresh:dl-02-n500",
+            0
+          ],
+          [
+            "fresh:dl-03-n100",
+            0
+          ],
+          [
+            "fresh:dl-03-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "DTLX": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.1093625992063492,
+            "quartet_error": 0.044995976245976246,
+            "root_correct": 0.40625,
+            "wall_seconds": 0.3511449954658019,
+            "process_peak_rss_bytes": 11966720,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.1093625992063492
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.057409474206349204,
+            "quartet_error": 0.02759046509046509,
+            "root_correct": 0.65625,
+            "wall_seconds": 0.37907042187180195,
+            "process_peak_rss_bytes": 11999232,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.057409474206349204
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.10780009920634921,
+            "quartet_error": 0.04521450771450772,
+            "root_correct": 0.40625,
+            "wall_seconds": 0.9937794576380838,
+            "process_peak_rss_bytes": 6453760,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.10780009920634921
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.051103670634920634,
+            "quartet_error": 0.0233988233988234,
+            "root_correct": 0.625,
+            "wall_seconds": 0.8311542369974632,
+            "process_peak_rss_bytes": 6310144,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.051103670634920634
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.032204861111111115,
+            "quartet_error": 0.013333888333888334,
+            "root_correct": 0.59375,
+            "wall_seconds": 2.887721826806228,
+            "process_peak_rss_bytes": 7873024,
+            "eta_absolute_error": 0.24965298487855997,
+            "complete_only_rf": 0.032204861111111115
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 8,
+            "rf_delta": -0.001562499999999998,
+            "exploratory_95_ci": [
+              -0.004687499999999994,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 8,
+            "rf_delta": -0.006305803571428572,
+            "exploratory_95_ci": [
+              -0.021651785714285714,
+              0.004296875
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 8,
+            "rf_delta": -0.018898809523809523,
+            "exploratory_95_ci": [
+              -0.033482142857142856,
+              -0.005208333333333333
+            ]
+          }
+        ],
+        "datasets": 64,
+        "families": 8,
+        "common_pairs": 64,
+        "complete_pairs": 64,
+        "common_pair_ids": [
+          [
+            "fresh:dtlx-00-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-00-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-01-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-02-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-03-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-04-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-05-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-06-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:dtlx-07-eta0.6-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "MSC": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.08846153846153847,
+            "quartet_error": 0.050343406593406595,
+            "root_correct": 0.5,
+            "wall_seconds": 0.37416942210984416,
+            "process_peak_rss_bytes": 12038144,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.08846153846153847
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.028846153846153848,
+            "quartet_error": 0.009752747252747253,
+            "root_correct": 0.5,
+            "wall_seconds": 0.31658330747450236,
+            "process_peak_rss_bytes": 12101632,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.028846153846153848
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.06923076923076923,
+            "quartet_error": 0.04210164835164835,
+            "root_correct": 0.5,
+            "wall_seconds": 0.5841649011126719,
+            "process_peak_rss_bytes": 7446528,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.06923076923076923
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.06346153846153846,
+            "quartet_error": 0.034271978021978025,
+            "root_correct": 0.5,
+            "wall_seconds": 1.001304041594267,
+            "process_peak_rss_bytes": 7495680,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.06346153846153846
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.06346153846153846,
+            "quartet_error": 0.034271978021978025,
+            "root_correct": 0.5,
+            "wall_seconds": 3.013668885381776,
+            "process_peak_rss_bytes": 9138176,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.06346153846153846
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 4,
+            "rf_delta": -0.019230769230769232,
+            "exploratory_95_ci": [
+              -0.057692307692307696,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 4,
+            "rf_delta": 0.03461538461538462,
+            "exploratory_95_ci": [
+              0.0,
+              0.07500000000000001
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 8,
+        "families": 4,
+        "common_pairs": 8,
+        "complete_pairs": 8,
+        "common_pair_ids": [
+          [
+            "fresh:msc-00-etaNone-n100",
+            0
+          ],
+          [
+            "fresh:msc-00-etaNone-n500",
+            0
+          ],
+          [
+            "fresh:msc-01-etaNone-n100",
+            0
+          ],
+          [
+            "fresh:msc-01-etaNone-n500",
+            0
+          ],
+          [
+            "fresh:msc-02-etaNone-n100",
+            0
+          ],
+          [
+            "fresh:msc-02-etaNone-n500",
+            0
+          ],
+          [
+            "fresh:msc-03-etaNone-n100",
+            0
+          ],
+          [
+            "fresh:msc-03-etaNone-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "pure-X1": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.08317307692307693,
+            "quartet_error": 0.03176510989010989,
+            "root_correct": 0.6875,
+            "wall_seconds": 0.38929159236795385,
+            "process_peak_rss_bytes": 12052992,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.08317307692307693
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.07211538461538462,
+            "quartet_error": 0.026820054945054943,
+            "root_correct": 0.5,
+            "wall_seconds": 0.41302161330895615,
+            "process_peak_rss_bytes": 12104192,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.07211538461538462
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.07692307692307693,
+            "quartet_error": 0.02819368131868132,
+            "root_correct": 0.6875,
+            "wall_seconds": 0.8240607772531803,
+            "process_peak_rss_bytes": 7454720,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.07692307692307693
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.06346153846153847,
+            "quartet_error": 0.02302541208791209,
+            "root_correct": 0.46875,
+            "wall_seconds": 0.9525897448074829,
+            "process_peak_rss_bytes": 7441920,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.06346153846153847
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.0514423076923077,
+            "quartet_error": 0.019608516483516483,
+            "root_correct": 0.53125,
+            "wall_seconds": 2.505792074221972,
+            "process_peak_rss_bytes": 9114112,
+            "eta_absolute_error": 0.21576287232182983,
+            "complete_only_rf": 0.0514423076923077
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 4,
+            "rf_delta": -0.006249999999999999,
+            "exploratory_95_ci": [
+              -0.018749999999999996,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 4,
+            "rf_delta": -0.00865384615384615,
+            "exploratory_95_ci": [
+              -0.018749999999999996,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 4,
+            "rf_delta": -0.012019230769230772,
+            "exploratory_95_ci": [
+              -0.024038461538461543,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 32,
+        "families": 4,
+        "common_pairs": 32,
+        "complete_pairs": 32,
+        "common_pair_ids": [
+          [
+            "fresh:pure-00-eta0-n100",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0-n500",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:pure-00-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0-n100",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0-n500",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:pure-01-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0-n100",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0-n500",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:pure-02-eta0.6-n500",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0-n100",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0-n500",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0.15-n100",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0.15-n500",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0.3-n100",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0.3-n500",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0.6-n100",
+            0
+          ],
+          [
+            "fresh:pure-03-eta0.6-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      }
+    }
+  },
+  "native_binary_sha256": "e87c167edeb78ed2dae87af681e52cdecad54a8c5bc8a8ba2b0c4d1e1873b05c"
+}

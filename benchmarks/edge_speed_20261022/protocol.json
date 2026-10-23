@@ -1,0 +1,22 @@
+{
+  "scope": "Exact invariant-category edge likelihood and derivatives, separately evaluate temporary workspace changes",
+  "source_files": 383,
+  "baseline": "baseline-source",
+  "cpu_workers": 1,
+  "correctness": "bit exact with frozen edge routines; native independent pruning and final dense verification retained",
+  "repetitions": 5,
+  "warmups": 1,
+  "selection": "First two distinct family IDs lexicographically in existing Fig5 cohort: HBG284212_sim and HBG284388_sim, both LG+G4+I and WAG; no selection by RF or speed",
+  "modes": [
+    "evaluate ML none",
+    "infer ML DTL SPR5 K24 root all"
+  ],
+  "completion": "No cooperative time cutoff; large count/round ceilings; outer watchdog 600 seconds; all censored rows retained",
+  "gates": {
+    "exact_scores_parameters_tree_trace_work": true,
+    "paired_geomean_wall_ratio_max": 0.97,
+    "no_condition_median_regression_over": 1.05,
+    "peak_rss_ratio_max": 1.1
+  },
+  "measurement": "same CPU/libs, strictly alternating pairs, existing adoption execution.lock; unrelated 10k inference retained"
+}

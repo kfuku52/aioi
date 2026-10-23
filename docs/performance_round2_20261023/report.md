@@ -3,7 +3,8 @@
 This study follows the user's request for ten proposals, one separate subagent
 per proposal, deeper validation of promising changes, and a local production
 commit. It preserves the initial dirty tree and its unrelated implementation
-work. No push or release is authorized.
+work. This report records the local-commit phase. The subsequently requested
+push is covered separately in [push_report.md](push_report.md).
 
 **Final decision:** proposals 6, 8 and 9 pass the standalone and combined gates.
 Seven proposals are rejected. The independent cache transaction repair and its

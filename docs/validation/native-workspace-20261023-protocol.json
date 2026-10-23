@@ -1,0 +1,89 @@
+{
+  "schema": "aioi-native-workspace-study-1",
+  "registered_utc": "2026-10-23T03:51:42.868143+00:00",
+  "baseline_commit": "f6254edb5f14cc09ed0d1cae24decd635dd3c62a",
+  "scope": "Adopt promising huge-data improvements, preserve public APIs/models/formats, separate commits, full checks and push to main.",
+  "variants": [
+    "fixed-state native inside/outside kernels",
+    "exact subtree site repeats",
+    "shared native likelihood prototype if scaling and equivalence are certified"
+  ],
+  "external_comparisons": [
+    "pinned current BEAGLE",
+    "audited upstream CPU-only BEAGLE optimized subset",
+    "coraxlib in separate benchmark executable only; no AGPL product linking/copying"
+  ],
+  "primary": "one CPU matched deterministic sequence-only branch/NNI inference prefix,60000 max-evaluations, max-rounds2, fixed root/parameters; explicitly partial, no convergence claim",
+  "cohorts": [
+    "existing1000species10000genes JC100",
+    "existing1000species10000genes LG+G4+I256",
+    "additional frozen tree/alignment seed2026102303 AA256",
+    "longer AA1000 on same registered tree, seed2026102304"
+  ],
+  "model_checks": [
+    "JC",
+    "GTR+G4+I",
+    "LG+G4+I",
+    "WAG+G16+I"
+  ],
+  "conditions": "Input hashes and exact commands frozen before timing. One warmup then3 alternating matched pairs,1200s watchdog. All failed/partial/timeout/missing retained. Complete small DTL panel separate.",
+  "adoption": {
+    "huge_inference_geometric_wall_ratio_max": 0.95,
+    "huge_each_inference_median_wall_ratio_max": 1.05,
+    "peak_rss_ratio_max": 1.1,
+    "small_inference_median_wall_ratio_max": 1.1,
+    "correctness": "Identical scientific records/tree/trace/work required for exact-order changes; independent likelihood/derivative/reference checks without weakened tolerances. Different arithmetic shared-backend paths need separate correctness and accuracy evidence before adoption; no speed attribution from reduced search work."
+  },
+  "resources": "Canary first; derive RAM requests from measured peak with headroom. Same node/allocation per pair; clear site loader overrides. Separate paired runs from profile diagnostics.",
+  "delivery": [
+    "Mac/GNU Release+references",
+    "ASan/UBSan and GNU LeakSanitizer affected checks",
+    "native-only build/install/relocation",
+    "ISA/fallback checks when kernels change",
+    "all-five-method fair_compare actual final binary; both standing panels, exact inventories",
+    "version increment before push; retain fixed pre-push main SHA"
+  ],
+  "supplements": [
+    {
+      "registered_utc": "2026-10-23T04:08:15.773762+00:00",
+      "purpose": "Before full timing, serialize all native pairs by host lock to avoid self-interference. Preserve original canaries if already started. Rows-portable retains original ARM arithmetic after exact-order gate failure on ARM; x86 candidate passed all profiles. No tolerance or scientific gate changes."
+    },
+    {
+      "registered_utc": "2026-10-23T04:14:04.946709+00:00",
+      "variant": "shared",
+      "purpose": "Explicit experimental native root scoring using same inside buffer/scales as edge profiles. No BEAGLE CAPI buffer exchange. Root arithmetic may differ; require independent reference correctness and frozen operation-replay speed first, then separate accuracy/search-work evidence before any adoption."
+    },
+    {
+      "registered_utc": "2026-10-23T04:19:38.502847+00:00",
+      "purpose": "Before any new-seed/AA1000 timing: retain60000 cap for three original-length inference cells; register15000 cap for the new AA1000 cell to keep repeated paired measurements practical at4x sites. This is partial-prefix performance, not convergence. Both pair members use identical cap; do not compare raw elapsed across unequal-work cells.",
+      "large_cells": [
+        {
+          "cohort": "s1000-g10000-jc100",
+          "max_evaluations": 60000,
+          "ram": "1G"
+        },
+        {
+          "cohort": "s1000-g10000-lg256",
+          "max_evaluations": 60000,
+          "ram": "16G"
+        },
+        {
+          "cohort": "s1000-g10000-seed3-lg256",
+          "max_evaluations": 60000,
+          "ram": "16G"
+        },
+        {
+          "cohort": "s1000-g10000-seed3-lg1000",
+          "max_evaluations": 15000,
+          "ram": "64G"
+        }
+      ],
+      "host_policy": "One study timing job per host advisory lock; no own heavy build overlaps primary timing on that host. Matched pairs on same node/allocation; nodes share EPYC9654 architecture but different loads/timing epochs remain recorded."
+    },
+    {
+      "registered_utc": "2026-10-23T04:44:25.195152+00:00",
+      "purpose": "Public medium node CPU saturation: drop m03 pin for pending repeat/shared jobs and subsequent repeat timing; all m01/m02/m03 are EPYC9654. Every pair still shares one node/allocation, node recorded per cell. Future AA1000 jobs request48GiB after measured canary peak24,915,775,488bytes, >2x headroom; original64GiB runs retained.",
+      "science_or_work_changed": false
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Development-only reference CI environment; never a native/runtime dependency.
+-r requirements-dev.txt
+-r requirements-dated-dev.txt
+# msc_eta_verify imports conditions_verify's independent sequence implementation.
+DendroPy==5.0.8

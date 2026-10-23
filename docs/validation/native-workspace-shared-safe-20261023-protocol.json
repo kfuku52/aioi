@@ -1,0 +1,21 @@
+{
+  "schema": "aioi-shared-native-likelihood-study-1",
+  "registered_utc": "2026-10-23T04:55:18.672597+00:00",
+  "baseline": "Combined branch-row/site-repeat primitive snapshot, exact scientific output versus f6254ed; benchmark path combined-linux/aioi. Measure the additional effect of sharing separately from primitive gains.",
+  "hypothesis": "Frozen replay showed about43% lower time and only1.7e-8/1.6e-9 root arithmetic differences on giant DNA/AA; retain fresh full BEAGLE final verification, unchanged1e-7 bound, and add separate accuracy evidence before adopting.",
+  "correctness": [
+    "All existing independent tests, cache/rollback/model/fault-injection coverage",
+    "Final full BEAGLE verification remains mandatory and failures remain errors; no relaxed tolerance",
+    "Large fixed-parameter prefixes require unchanged topology and independently verified final score at least baseline minus1e-7; counters and traces retain every arithmetic/work difference",
+    "Full small-cohort same-family RF/quartet/root outcomes must agree; both standing20-family panels compare exact per-row accuracy to baseline; no adoption from faster reduced search work alone"
+  ],
+  "performance": "Same4large cells/caps/resources and preregistered5% geometric improvement /5% percell maximum /10% memory growth. Root arithmetic differs: causal proof from frozen edit/evaluate/profile replay; full inference matched evaluation caps not identical internal work. Record all statuses and counters.",
+  "metadata": "Actual runtime backend native; branch validation label updated. Verification backend remains BEAGLE with incremental=false. No new model, prior, search radius, public option or implicit model fallback.",
+  "small_gate": "Full successful inference, identical rooted topology and final independently verified objective at least baseline minus1e-7; record all parameter/counter/trace differences. Existing independent AA/reconciliation oracles remain required. Use same two families/model cells, one warmup+3 alternating pairs after canary.",
+  "baseline_registration_utc": "2026-10-23T05:14:05.762643+00:00",
+  "confirmation_supplement": {
+    "registered_utc": "2026-10-23T05:46:43.836969+00:00",
+    "purpose": "Resolve DNA short-process wall outlier (one ratio1.264 while two near.295); retain original rows. Same combined control/shared candidate,3 fresh alternating process pairs per DNA/AA256 frozen replay; each process itself1warmup+3exact16-edit passes. ReportCPU and wall, not infer speed from reduced search.",
+    "build_checks": "Final-form0.1.5 shared source includes permanent216-check suite plus24 fresh uncached BEAGLE crosschecks; no root arithmetic change from shared-safe pilot."
+  }
+}

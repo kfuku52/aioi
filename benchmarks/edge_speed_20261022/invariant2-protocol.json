@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-22T21:04:02.343817",
+  "purpose": "Follow-up to A1: retain strict original bit/performance gates; extend exact zero-rate identity arithmetic into native pruning and outside messages. Reject A1/C/B independently of this new candidate.",
+  "before": "recovery-only-likelihood.cpp",
+  "after": "invariant2-likelihood.cpp",
+  "source_sha256": "d4e9945d4888f1f4c50a869b45d8b7afe0a72d1e9fce63e92cc04ae06cf57c3b",
+  "conditions": "Same preselected2families x LG+G4+I/WAG x evaluate/infer; no selection changes",
+  "repetitions": 5,
+  "warmup_pairs": 1,
+  "gates": {
+    "exact_scientific_output": true,
+    "whole_inference_wall_geomean_max": 0.97,
+    "all_condition_median_wall_max": 1.05,
+    "all_condition_median_rss_max": 1.1
+  },
+  "short_evaluate": "Retain noisy short subprocess results; no gate relaxation. If this fails, do not adopt.",
+  "workers": 1,
+  "watchdog_seconds": 600
+}

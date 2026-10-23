@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-10-22T23:45:23.669571",
+  "candidate": "Unchanged A3 source3aac2ef821830fc7a8781fcf9803eaa4512c0f07c886f6a969193be1315fa46f",
+  "reason": "Same-source calibration manual/CMake baseline showed1.05697 short-WAG ratio, while the corresponding fully CMake baseline/A3 calibration gave1.019996. Previous mixed-construction results cannot alone establish a source regression. Correct the comparator construction rather than loosen gates or select favourable retries. Keep all prior failures and calibration rows.",
+  "before": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/publication-final-build/aioi",
+  "after": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/invariant3-build/aioi",
+  "construction": "Both full CMake Release, benchmarksON/referenceOFF, same compiler/source headers/BEAGLE source and flags; before/after differ only in likelihood optimization. Library path/hash differences are inventoried.",
+  "conditions": "All original8conditions, first2Fig5families xLG+G4+I/WAG xevaluate/infer; no selection changes",
+  "warmups": 1,
+  "repetitions": 5,
+  "workers": 1,
+  "watchdog_seconds": 600,
+  "gates": {
+    "all_rows_normal_complete": true,
+    "all_scientific_fields_tree_trace_work_exact": true,
+    "whole_inference_wall_geomean_max": 0.97,
+    "every_condition_median_wall_ratio_max": 1.05,
+    "every_condition_median_RSS_ratio_max": 1.1
+  },
+  "decision": "This single prospectively registered construction-corrected confirmation uses all8conditions and fresh5pairs. Calibration is diagnostic only, not included to improve its statistics. If any gate fails, stop performance integration; no further candidate or selected retry."
+}

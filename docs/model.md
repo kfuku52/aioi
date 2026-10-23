@@ -59,10 +59,12 @@ and inside equations must use minimal nonnegative/residual-checked solutions.
 Dated rates use the declared time scale and finite stem; contemporaneous recipient
 constraints and integration convergence require separate verification in M5.
 
-DNA: JC/HKY/GTR. AA: LG/WAG/JTT, +F/+FO. CODON: GY94/MG94, standard genetic code,
-specified codon-frequency combinations. ASRV: conditional-mean Gamma, FreeRate,
-and invariant component with overall weighted rate one. DNA and Gamma/+I are
-computed; AA/codon and FreeRate likelihoods remain pending.
+The input grammar recognizes DNA JC/HKY/GTR, AA LG/WAG/JTT with +F/+FO,
+and CODON GY94/MG94 with specified codon-frequency combinations. Numerical
+likelihoods implement DNA JC/HKY/GTR and AA LG/WAG, with conditional-mean Gamma
+and an invariant component retaining overall weighted rate one. LG/WAG empirical
+frequencies and exchangeabilities stay fixed during ML fitting. JTT, AA +F/+FO,
+codon and FreeRate likelihoods reject explicitly with exit 3.
 Sequence branches have expected-substitution units, separate from species time.
 
 References: Morel et al. (2020), DOI 10.1093/molbev/msaa141;
@@ -76,7 +78,11 @@ latent labelled trees for 1–6 leaves, with paralogs and species sampling.
 
 Undated implementation: minimal E by monotone iteration from zero, residual-checked
 pivoted LU for (I-A_E), and a positive weighted-norm certificate for spectral
-radius(M)<1. The certificate is an upper bound, not an eigenvalue estimate. Every
+radius(M)<1. Dense LU proposes a finite positive h, then outward-rounded
+products, sums and division certify M*h < (1-1e-12)*h, including uncertainty in
+the stored I-M diagonal. This certificate does not require an absolute residual
+against the auxiliary unit RHS; ordinary likelihood scalar/batched LU residual
+checks remain unchanged. The certificate is an upper bound, not an eigenvalue estimate. Every
 raw join applies the inverse copy-count binomial factor, including virtual X1
 clades. Vectors carry log scales. Production does not enumerate latent trees or
 truncate hidden histories. Dense species matrices and explicit recipient lists

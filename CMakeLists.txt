@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.1 LANGUAGES CXX)
+project(aioi VERSION 0.1.6 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -52,7 +52,7 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.1-dev")
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.6-dev")
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
@@ -144,6 +144,14 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_beagle_plugin_tests tests/unit/beagle_plugin_tests.cpp)
+    target_link_libraries(aioi_beagle_plugin_tests PRIVATE aioi_beagle)
+    target_compile_features(aioi_beagle_plugin_tests PRIVATE cxx_std_20)
+    if(AIOI_ENABLE_SANITIZERS)
+        target_compile_options(aioi_beagle_plugin_tests PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_link_options(aioi_beagle_plugin_tests PRIVATE -fsanitize=address,undefined)
+    endif()
+    add_test(NAME beagle_plugin_exception_ownership COMMAND aioi_beagle_plugin_tests)
     add_executable(aioi_sequence_preparation_tests tests/unit/sequence_preparation_tests.cpp)
     target_link_libraries(aioi_sequence_preparation_tests PRIVATE aioi_core)
     add_test(NAME sequence_preparation_correctness COMMAND aioi_sequence_preparation_tests)
@@ -192,6 +200,9 @@ if(BUILD_TESTING)
     add_test(NAME dl_traceback_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/dl_traceback_contract.cmake")
+    add_executable(aioi_subcritical_certificate_tests tests/unit/subcritical_certificate_tests.cpp)
+    target_link_libraries(aioi_subcritical_certificate_tests PRIVATE aioi_core)
+    add_test(NAME subcritical_certificate_correctness COMMAND aioi_subcritical_certificate_tests)
     add_executable(aioi_lu_batch_tests tests/unit/lu_batch_tests.cpp)
     target_link_libraries(aioi_lu_batch_tests PRIVATE aioi_core)
     add_test(NAME lu_batch_correctness COMMAND aioi_lu_batch_tests)
@@ -297,6 +308,10 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     add_test(NAME representative_derivation_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_representative_derivation.py"
         --max-leaves 5 --output "${CMAKE_CURRENT_BINARY_DIR}/representative_derivation_result.json")
+    add_test(NAME aa_cli_independent_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_aa_cli.py"
+        --executable "$<TARGET_FILE:aioi>" --source "${CMAKE_CURRENT_SOURCE_DIR}"
+        --output "${CMAKE_CURRENT_BINARY_DIR}/aa-cli-oracle")
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")
@@ -321,6 +336,12 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     endif()
 endif()
 
+if(BUILD_TESTING)
+    add_executable(aioi_aa_tests tests/unit/aa_tests.cpp)
+    target_link_libraries(aioi_aa_tests PRIVATE aioi_core)
+    add_test(NAME aa_correctness COMMAND aioi_aa_tests)
+endif()
+install(FILES licenses/Pyvolve-BSD-2-Clause.txt DESTINATION "${CMAKE_INSTALL_DATADIR}/aioi/licenses")
 install(TARGETS aioi RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 if(APPLE)
     set_target_properties(aioi PROPERTIES INSTALL_RPATH "@executable_path/../${CMAKE_INSTALL_LIBDIR}")
@@ -336,4 +357,43 @@ if(BUILD_TESTING)
     add_executable(aioi_spr_compatibility_tests tests/unit/spr_compatibility_tests.cpp)
     target_link_libraries(aioi_spr_compatibility_tests PRIVATE aioi_core)
     add_test(NAME spr_public_compatibility COMMAND aioi_spr_compatibility_tests)
+endif()
+
+
+if(BUILD_TESTING)
+    add_executable(aioi_sequence_allocation_tests tests/unit/sequence_allocation_tests.cpp)
+    target_link_libraries(aioi_sequence_allocation_tests PRIVATE aioi_core)
+    add_test(NAME sequence_allocation_recovery COMMAND aioi_sequence_allocation_tests)
+    add_executable(aioi_edge_exact_tests tests/unit/edge_exact_tests.cpp tests/unit/legacy_edge_reference.cpp)
+    target_link_libraries(aioi_edge_exact_tests PRIVATE aioi_core)
+    add_test(NAME edge_exact_regression COMMAND aioi_edge_exact_tests)
+endif()
+
+if(BUILD_TESTING)
+    add_test(NAME version_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        "-DAIOI_EXPECTED_VERSION=${PROJECT_VERSION}-dev"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/version_contract.cmake")
+endif()
+
+if(BUILD_TESTING)
+    add_executable(aioi_beagle_kernel_tests tests/unit/beagle_kernel_tests.cpp)
+    target_compile_features(aioi_beagle_kernel_tests PRIVATE cxx_std_20)
+    target_link_libraries(aioi_beagle_kernel_tests PRIVATE aioi_beagle)
+    add_dependencies(aioi_beagle_kernel_tests aioi_beagle_cpu)
+    target_compile_definitions(aioi_beagle_kernel_tests PRIVATE AIOI_TEST_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
+    if(AIOI_ENABLE_SANITIZERS)
+        target_compile_options(aioi_beagle_kernel_tests PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_link_options(aioi_beagle_kernel_tests PRIVATE -fsanitize=address,undefined)
+    endif()
+    add_test(NAME beagle_kernel_exact_regression COMMAND aioi_beagle_kernel_tests)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(aioi_native_workspace_tests tests/unit/native_workspace_tests.cpp)
+    target_link_libraries(aioi_native_workspace_tests PRIVATE aioi_core)
+    add_test(NAME native_workspace_correctness COMMAND aioi_native_workspace_tests)
+    add_executable(aioi_shared_root_tests tests/unit/shared_root_tests.cpp)
+    target_link_libraries(aioi_shared_root_tests PRIVATE aioi_core)
+    add_test(NAME shared_root_correctness COMMAND aioi_shared_root_tests)
 endif()

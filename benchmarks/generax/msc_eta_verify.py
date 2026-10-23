@@ -46,7 +46,7 @@ def main():
             winner=o.output/'winner.nwk';winner.write_text(record['outputs']['gene_tree_newick']+'\n')
             assert abs(independent_sequence(record,winner)-record['scores']['log_sequence'])<2e-8
             rates=o.output/'rates.json';rates.write_text(json.dumps({k:record['model']['dtl_parameters'][k] for k in ['duplication','transfer','loss']}));winner=o.output/'winner.nwk';winner.write_text(record['outputs']['gene_tree_newick']+'\n')
-            replay=[str(ROOT/'build-local-msc/aioi'),'evaluate','--species-tree',str(sp),'--gene-tree',str(winner),'--mapping',str(mp),'--alignment',str(fa),'--datatype','dna','--model','JC','--reconciliation','DTLX','--parameter-mode','fixed','--dtl-parameters',str(rates),'--x-rate','fixed:'+format(record['model']['eta'],'.17g'),'--root-support','off']
+            replay=[str(o.executable.resolve()),'evaluate','--species-tree',str(sp),'--gene-tree',str(winner),'--mapping',str(mp),'--alignment',str(fa),'--datatype','dna','--model','JC','--reconciliation','DTLX','--parameter-mode','fixed','--dtl-parameters',str(rates),'--x-rate','fixed:'+format(record['model']['eta'],'.17g'),'--root-support','off']
             fresh=json.loads(subprocess.run(replay,capture_output=True,text=True,check=True,timeout=60).stdout)
             assert abs(fresh['scores']['objective_value']+record['scores']['log_parameter_prior']-record['scores']['objective_value'])<2e-8;replays+=1
     result=dict(status='passed',profile_checks=checks,maximum_sequence_error=maximum,eta_anchor_information_precision_and_penalties=True,dense_archived_score_replays=replays,projection_counterexample=projection_counterexample());(o.output/'verification.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result,indent=2))

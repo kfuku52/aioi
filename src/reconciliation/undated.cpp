@@ -566,8 +566,11 @@ struct UndatedDtl::Impl {
                 for(auto j:recipients[i]) mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());
                 for(auto j:s.nodes[i].children) mean[i*n+j]+=ps[i];
             }
-            try {certificate=Lu(identity_minus(std::move(mean),n),!optimized).solve(std::vector<double>(n,1));}
-            catch(const Error&) {invalid("Undated DTL process is not certified subcritical (singular mean-progeny system)");}
+            try {certificate=Lu(identity_minus(std::move(mean),n),!optimized).positive_witness(1e-12);}
+            catch(const Error& error) {
+                if(error.code()!=ExitCode::numerical) throw;
+                invalid(std::string("Undated DTL process is not certified subcritical: ")+error.what());
+            }
             }
         }
         const auto recipient_certificate=recipient_means(certificate);

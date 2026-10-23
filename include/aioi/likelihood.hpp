@@ -16,6 +16,9 @@ struct Substitution {
     std::size_t states = 4;
     std::vector<double> frequencies, q, rates, weights;
     std::vector<double> eigenvalues, eigenvectors;
+    // Append metadata after the legacy aggregate fields to preserve positional
+    // source initializers used by existing C++ callers.
+    std::vector<double> empirical_exchangeabilities{}; // AA fixed table, upper triangle
     std::vector<double> transition(double length) const;
 };
 Substitution make_substitution(const Model&, Datatype, const SubstitutionParameters& = {});
@@ -37,7 +40,11 @@ struct EdgeLikelihood {
 };
 class SequenceLikelihood {
 public:
+    // Preserve the original whole-tree BEAGLE path for existing callers.
     SequenceLikelihood(const Alignment&, Substitution, bool incremental = true);
+    // Opt in when edge profiles will be reused: cached families with at least
+    //1000 taxa then share native root/edge partials. Uncached checks use BEAGLE.
+    SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials);
     ~SequenceLikelihood();
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;

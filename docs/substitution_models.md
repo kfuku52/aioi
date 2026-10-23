@@ -35,7 +35,12 @@ for likelihood evaluation. ML GTR fixes GT=1 and estimates five relative rates,
 removing the common scale already absorbed into branch lengths; frequency
 coordinates are logratios to T. See [bounds and semantics](file_formats.md).
 
-AA LG/WAG/JTT and codon GY94/MG94 likelihoods remain pending, including numeric
-table provenance and model parameter estimation. Their input syntax is recognized
-but they cannot produce sequence scores. No empirical AA table or GPL/AGPL model
-source has been imported into product code.
+AA LG and WAG likelihoods use audited empirical frequencies and exchangeabilities
+in ARNDCQEGHILKMFPSTWYV order, with unit-mean Q and the DNA Gamma/+I conventions.
+ML estimates branches and applicable Gamma/I parameters; empirical Q stays fixed.
+The 20-state native pruning, BEAGLE CPU, cached edge likelihood and derivative
+paths are checked against independent uniformization and scaled pruning.
+Numerical tables come from BSD-2-Clause Pyvolve commit
+6145db82049941d559c9d7ba9756525fa6419ea1; the data hash is in
+`include/aioi/detail/empirical_aa.hpp` and its license is installed with aioi.
+JTT, AA +F/+FO and codon likelihoods remain unsupported (exit 3).

@@ -1,4 +1,4 @@
-aioi uses an internal generic CPU subset of BEAGLE, version 4.1.0
+aioi uses an internal CPU subset of BEAGLE, version 4.1.0
 (PRE-RELEASE), commit 615c85312953c7febffc0d79b213d060e5302412.
 Copyright 2025 Phylogenetic Likelihood Working Group. MIT license.
 The full license is installed as share/aioi/licenses/beagle-LICENSE.txt.
@@ -6,10 +6,19 @@ The full license is installed as share/aioi/licenses/beagle-LICENSE.txt.
 Modifications: minimal CPU target definitions; resource benchmarking omitted;
 generated source overlays exclude its API, resolve plugins beside the core,
 and use an unsigned resource-flag mask to avoid signed-shift undefined behavior.
-GPU/JNI/OpenMP/SSE/AVX targets are omitted. benchmark/linalg.cpp, with MrBayes/PAUP
+Upstream GPU/JNI/OpenMP/SSE/AVX targets are omitted. An aioi MIT-licensed
+20-state kernel extends the generic CPU implementation with guarded AVX. benchmark/linalg.cpp, with MrBayes/PAUP
 provenance notes, is not compiled or shipped. See docs/dependency_audit.md and
 cmake/Beagle.cmake for the exact build boundary.
 
 Other linked dependencies are the C++ standard library and OS runtime.
 CMake and optional development-only Python oracles are not runtime dependencies.
 No nwkit, binding, Rust or GPL/AGPL product source is linked in the final subset.
+
+LG and WAG empirical amino-acid numerical tables are redistributed from
+Pyvolve, commit 6145db82049941d559c9d7ba9756525fa6419ea1,
+src/empirical_matrices.py. Copyright (c) 2015 Stephanie J. Spielman.
+BSD-2-Clause license; see share/aioi/licenses/Pyvolve-BSD-2-Clause.txt.
+Only numerical data (permuted to ARNDCQEGHILKMFPSTWYV), no Pyvolve code, is used.
+Scientific sources: Le & Gascuel (2008), doi:10.1093/molbev/msn067;
+Whelan & Goldman (2001), doi:10.1093/oxfordjournals.molbev.a003851.

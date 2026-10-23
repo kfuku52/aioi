@@ -1,0 +1,6 @@
+{
+  "parent": "invariant-category candidate",
+  "change": "Stack scratch for <=180 spectral values/9 categories; unchanged dynamic arrays for larger valid mixtures",
+  "gates": "same predeclared whole-inference/completion/bit-exact gates as invariant candidate; separately measure against invariant candidate before adoption",
+  "public_api_change": false
+}

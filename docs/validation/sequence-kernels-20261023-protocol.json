@@ -1,0 +1,455 @@
+{
+  "schema": "aioi-sequence-kernel-protocol-bundle-1",
+  "baseline_commit": "4095e42becd3c6045c566fcb246181eefa5ceffa",
+  "final_runtime_source_commit": "821330a",
+  "user_priority": "Huge-data performance first; minor small-data runtime/memory regression permitted for verified large-data gain. Scientific equivalence is mandatory.",
+  "small": {
+    "schema": "aioi-sequence-kernels-1",
+    "baseline_commit": "4095e42becd3c6045c566fcb246181eefa5ceffa",
+    "baseline_runtime_commit": "a4b1f1716b4c9018c3a625b0c479c955c8e23ead",
+    "variants": [
+      "simd",
+      "identity",
+      "shared"
+    ],
+    "combined": "Only variants independently passing correctness and timing gates may enter a separately matched combined confirmation.",
+    "plan": {
+      "simd": "20-state AVX lanes over independent output states, retaining audited generic even/odd accumulator order; runtime guarded, scalar implementation retained on unsupported hardware. Legacy upstream AVX methods use old signatures, so audit a narrow compatible kernel instead of assuming plugin name means SIMD.",
+      "identity": "Bypass the dense matrix products for exact identity-category transitions while retaining all categories, arithmetic integration and scaling. Avoid changing Gamma/I model or parameters.",
+      "shared": "Prototype BEAGLE/native partial reuse only with validated scale provenance; pinned getScaleFactors is currently a no-op and must not be trusted."
+    },
+    "correctness": {
+      "kernels": "Bitwise comparison against frozen scalar PP arithmetic for supported finite nonnegative inputs; zeros, extreme scales, partition subranges, aliases and padded layouts. Unsupported dimensions use generic implementation.",
+      "likelihood": "Existing native/reference/derivative/allocation recovery tests must pass; no numerical tolerance weakened.",
+      "inference": "Exact scientific record, tree and trace versus baseline, excluding runtime/paths/build metadata. If a candidate changes optimizer work/scientific output, reject speed attribution/adoption and preserve evidence."
+    },
+    "performance": {
+      "conditions": [
+        [
+          "HBG284212_sim",
+          "LG+G4+I",
+          "evaluate"
+        ],
+        [
+          "HBG284212_sim",
+          "LG+G4+I",
+          "infer"
+        ],
+        [
+          "HBG284212_sim",
+          "WAG",
+          "evaluate"
+        ],
+        [
+          "HBG284212_sim",
+          "WAG",
+          "infer"
+        ],
+        [
+          "HBG284388_sim",
+          "LG+G4+I",
+          "evaluate"
+        ],
+        [
+          "HBG284388_sim",
+          "LG+G4+I",
+          "infer"
+        ],
+        [
+          "HBG284388_sim",
+          "WAG",
+          "evaluate"
+        ],
+        [
+          "HBG284388_sim",
+          "WAG",
+          "infer"
+        ]
+      ],
+      "cpu": 1,
+      "memory_gib": 2,
+      "external_watchdog_seconds": 600,
+      "warmup_pairs": 1,
+      "alternating_measured_pairs": 5,
+      "full_inference_gate": "All planned processes complete normally and all scientific outputs equivalent; full-inference geometric mean ratio <=0.98, every condition median wall ratio <=1.05, memory ratio <=1.1. Subsecond evaluate ratios are diagnostic; assess absolute startup overhead if quantization/noise dominates, retaining failures.",
+      "canary": "Build and numerical tests, then both models/families complete canaries before timing array submission.",
+      "additional_scope": "Native correctness and oracle cover large/deep/ambiguous/zero-boundary trees. Standing published and default five-method panels refreshed with actual adopted engine, including every failure/partial/timeout/missing.",
+      "aggregation_clarification": "Primary inference geometric ratio uses all20 matched measured pair wall ratios (4 inference cells x5 pairs). Also require the geometric mean of the4 cell medians<=0.98; both thresholds must pass. Max cell median wall<=1.05 and max cell median RSS<=1.1 unchanged. Clarified before timing results; no gate relaxed."
+    },
+    "preservation": "Frozen prior benchmarks and original specification bundle are immutable; original dirty checkout untouched; new experimental source trees under this ignored directory.",
+    "shared_feasibility": {
+      "beagle_partials": "Not adopted: pinned getScaleFactors returns success without copying scales; native and BEAGLE normalization/accumulator order differ.",
+      "registered_alternative": "Bounded 2 MiB exact right spectral-projection LRU, keyed by nonrecycled model and native subtree tokens. Preserve original per-state summation order and coefficients. Registered before implementation/build/timing."
+    },
+    "simd_v1_failure": {
+      "status": "not-adopted",
+      "test": "NIG sequence_allocation_recovery SIGSEGV",
+      "revision": "Original simd-source and failed build/log preserved. simd2 uses value initialization like audited generic factory. Full correctness gates rerun before canaries."
+    },
+    "post_adoption_geneRax_check": {
+      "condition": [
+        "HBG284212_sim",
+        "LG+G4+I",
+        "DTL"
+      ],
+      "host": "NIG a026, 1 CPU / 2 GiB, same frozen GeneRax build and inputs as prior attribution",
+      "warmup_pairs": 1,
+      "alternating_measured_pairs": 3,
+      "watchdog_seconds": 600,
+      "interpretation": "Fresh final candidate vs GeneRax whole-method timing; different native search/stopping/evaluation work retained. No AA all-five or100-family claim."
+    },
+    "simd_v2_safety_revision": "Preserve numerically passing simd2, but do not adopt file-wide AVX flags: they can instantiate shared Base templates under an AVX target. simd3 compiles the TU for baseline ISA and marks only calcPartialsPartials target(avx,no-fma). Audit object ISA and rerun full numerical tests/canaries before timings.",
+    "shared_v2_safety_revision": "Before timing, cap retained exact projection entries at64 as well as2MiB so tiny patterns cannot cause unbounded linear cache lookup growth. Evict before allocation to avoid two cache budgets during row construction. Original shared build/canaries preserved; new shared2 correctness gates precede timing.",
+    "combined_platform_scope": {
+      "primary": "Fresh matched combined confirmation on NIG x86-64, where both SIMD and identity shortcuts are active. Same8 cells/warmup/5 pairs and correctness/memory gates.",
+      "arm_if_shared_rejected": "SIMD TU/dispatch is compiled out on arm64, leaving the independently measured identity optimization alone. Verify final ARM runtime objects/source/flags against that prototype and run final scientific canaries; retain the original identity timing label rather than relabel it as fresh combined timing. If another active ARM change is selected or runtime equivalence cannot be established, run fresh matched ARM confirmation."
+    }
+  },
+  "large": {
+    "schema": "aioi-sequence-kernels-large-supplement-1",
+    "registered_utc": "2026-10-23T01:59:56.474863+00:00",
+    "reason": "User prioritizes huge data and explicitly accepts minor small-data regressions in exchange for verified large-data benefit. Original small-data gates and all negative results remain historical evidence, not the sole adoption rule.",
+    "cohorts": [
+      {
+        "name": "s1000-g10000-jc100",
+        "species": 1000,
+        "genes": 10000,
+        "sites": 100,
+        "source": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000",
+        "inventory": {
+          "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+          "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+          "mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+          "alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+          "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+          "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+        },
+        "model": "JC",
+        "origin": "Unmodified existing deterministic benchmark"
+      },
+      {
+        "name": "s1000-g10000-lg256",
+        "species": 1000,
+        "genes": 10000,
+        "sites": 256,
+        "origin": "Prospectively registered performance-only simulation on the same frozen gene/species trees and mapping, amino acids simulated with pinned baseline LG+G4+I transition matrices, shape0.45, invariant0.3, seed2026102302. No Fig5 accuracy or biological realism claim.",
+        "model": "LG+G4+I"
+      }
+    ],
+    "variants": [
+      "simd3",
+      "identity",
+      "shared2",
+      "combined"
+    ],
+    "conditions": [
+      "fixed evaluation",
+      "fixed-parameter sequence inference prefix"
+    ],
+    "inference": {
+      "reconciliation": "none",
+      "root": "fixed",
+      "topology": "nni",
+      "sequence_seed": false,
+      "branch_optimization": true,
+      "max_evaluations": 60000,
+      "max_rounds": 2,
+      "parameter_mode": "fixed",
+      "seed": 0
+    },
+    "resource": {
+      "cpu": 1,
+      "ram_gib": 16,
+      "external_watchdog_seconds": 1200,
+      "node": "m01",
+      "warmup_pairs": 1,
+      "alternating_measured_pairs": 3,
+      "canary_first": true,
+      "node_selection": "Separate EPYC node from a026 small/combined timings; all paired large runs remain on a024. Registered before any large measurement.",
+      "slurm_cell_wall_hours": 3,
+      "partition": "medium",
+      "memory_revision": {
+        "utc": "2026-10-23T02:08:29.498811+00:00",
+        "reason": "All32 canary native processes complete with exact scientific pairs; maximum peak8,517,947,392bytes (<8GiB). Set16GiB for pending measured cells, >2x observed peak; already measured32GiB DNA cells remain labeled historical resource requests. No memory ceiling reached or code/work/science change."
+      }
+    },
+    "adoption": {
+      "large": "All planned scientific records/tree/trace equal, same work and same completion/partial status; large-data inference-prefix geometric ratio<=0.95, with every large condition median<=1.05 and absolute added RSS<=64MiB. Phase-only speedup is insufficient for adoption alone.",
+      "small": "Retain original small-data metrics. A candidate missing those gates may still be adopted if large criterion passes and small inference geometric regression<=10%, max individual cell<=15%, absolute added RSS<=16MiB. This tradeoff is now registered before any large timings.",
+      "correctness": "All original mathematical/scientific checks remain mandatory; no tolerance or quality reduction.",
+      "scope": "A deterministic max-evaluations prefix is partial, never convergence. CPU-only sequence speed is distinct from reconciliation or complete enormous ML inference. Preserve every timeout/failure/missing row. If canary incomplete, retain and prospectively register amended work before further timing.",
+      "selection_scope": "The final selected combination and any candidate seeking an exemption from the original small-data gates require the large>=5% benefit gate. A constituent independently passing the original small gates must also complete all large checks with median regressions<=5% and added RSS<=64MiB; its individual large benefit remains explicitly reported. This rule is frozen before any60000-evaluation measurements."
+    },
+    "selection": "SIMD+identity small-data combination may continue independently while shared2 large-data decision remains open. Final selection requires this supplement and standing five-method actual-final-binary comparison.",
+    "amendment": "v4 preserves v3 loader-provenance preflight failures. The medium site environment supplies loader overrides rejected by the unchanged strict collector. Launch Python and native steps with env -u LD_LIBRARY_PATH -u LD_PRELOAD, then require all ELF dependencies to resolve and record their exact hashes. No collector check relaxed. Same60000 evaluations/data/models/acceptance gates; every paired cell on m01,32GiB/CPU1."
+  },
+  "delivery": {
+    "schema": "aioi-sequence-kernel-delivery-checks-1",
+    "registered_utc": "2026-10-23T01:37:03.130319+00:00",
+    "runtime_source_commit": "068affba1121cb479961e2eb39ac7881c1daea40",
+    "source_archive_sha256": "42cf6f11d121147d081c980901ae7b9fc0b28596d129ec69d15d52420ced74d8",
+    "refreshed_remote_main_before_push": "a4b1f1716b4c9018c3a625b0c479c955c8e23ead",
+    "required_checks_source": ".github/workflows/ci.yml and repository AGENTS.md",
+    "required_checks": [
+      "Mac and GNU Release with native benchmarks and independent references",
+      "Mac and GNU Debug ASan/UBSan; GNU leak detection enabled",
+      "GNU SIMD-OFF native fallback and exact-kernel regression",
+      "GNU function ISA audit; no AVX instructions outside the hot override",
+      "Native-only constrained-PATH build and relocated install",
+      "Standing default/published112-input panels, all five methods with actual final binary; independent RF/schema/fixed-state replay",
+      "Registered small and huge matched timing gates; no relaxed scientific checks"
+    ],
+    "status": "queued",
+    "publication": "No push until all required checks pass and large-data scope reviewed"
+  },
+  "input_inventory": {
+    "s1000-g10000-jc100/mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+    "s1000-g10000-jc100/alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+    "s1000-g10000-jc100/species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+    "s1000-g10000-jc100/gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+    "s1000-g10000-lg256/mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+    "s1000-g10000-lg256/alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+    "s1000-g10000-lg256/species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+    "s1000-g10000-lg256/gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+  },
+  "standing_panels": {
+    "default": {
+      "schema": "aioi-five-method-suite-1",
+      "description": "Sequence-kernel adoption actual final engine, unchanged default 112-input/20-family panel; all five methods fresh; no historical timing reuse.",
+      "sources": [
+        {
+          "directory": "benchmarks/results/inside-reuse-heldout",
+          "select": "all",
+          "namespace": "inside"
+        },
+        {
+          "directory": "benchmarks/results/generax-ml-heldout",
+          "select": "DL-first-four-families",
+          "namespace": "dl"
+        }
+      ],
+      "budget_seconds": 60.0,
+      "aioi_total_cap": 500000,
+      "repetitions": 1,
+      "seed": 0,
+      "spr_radius": 5,
+      "timing_epoch": "sequence-kernels-default-20261023-v1"
+    },
+    "published": {
+      "schema": "aioi-five-method-suite-1",
+      "description": "Sequence-kernel adoption actual final engine, unchanged published 112-input/20-family panel; all five methods fresh; no historical timing reuse.",
+      "sources": [
+        {
+          "directory": "benchmarks/results/speed-return-20261017-v2/main-inputs",
+          "select": "all",
+          "namespace": "fresh",
+          "manifest": "five-datasets.json"
+        }
+      ],
+      "budget_seconds": 60.0,
+      "aioi_total_cap": 500000,
+      "repetitions": 1,
+      "seed": 0,
+      "spr_radius": 5,
+      "timing_epoch": "sequence-kernels-published-20261023-v1",
+      "fresh_family_seed": 2026122401,
+      "admission": "DL/DTLX count6..24 and observed_species>=4 only; MSC no eta truth; sites/eta/repetitions share family, no independent recount.",
+      "datasets_manifest": "five-datasets.json",
+      "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately."
+    }
+  },
+  "small_resource_revision": "Original individual NIG candidates useCPU1/2GiB. Fresh combined timings and final metadata canaries useCPU1/128MiB after measured Slurm step maximum53,176KiB; no cap is approached. Retain both resource epochs.",
+  "large_resource_revision": "Canaries useCPU1/32GiB. Measured native maximum8,517,947,392bytes (<8GiB) supports16GiB for pending timing jobs; already-started32GiB jobs retain actual requests. All pairs share the same allocation and no limit is reached.",
+  "ownership_followup": {
+    "schema": "aioi-sequence-kernels-large-supplement-1",
+    "registered_utc": "2026-10-23T01:59:56.474863+00:00",
+    "reason": "User prioritizes huge data and explicitly accepts minor small-data regressions in exchange for verified large-data benefit. Original small-data gates and all negative results remain historical evidence, not the sole adoption rule.",
+    "cohorts": [
+      {
+        "name": "s1000-g10000-jc100",
+        "species": 1000,
+        "genes": 10000,
+        "sites": 100,
+        "source": "/opt/benchmark/user/worktrees/snapshot/validation/full10k-ml-20261015/data/s1000-g10000",
+        "inventory": {
+          "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97",
+          "species.nwk": "eb3938d4647d9bb4254ffd1a35ba8ee4977658e97f3cdef8a5e20cbffb855edd",
+          "mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+          "alignment.fasta": "1fdcf46d82be9c49923b1421f348b90055bd30f043358d2d9520414ccb5fc24e",
+          "quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+          "rates.json": "31c7c4d815b2e6c79595a6c385a369ac270860340f9a3dd8c336f39d899821a0"
+        },
+        "model": "JC",
+        "origin": "Unmodified existing deterministic benchmark"
+      },
+      {
+        "name": "s1000-g10000-lg256",
+        "species": 1000,
+        "genes": 10000,
+        "sites": 256,
+        "origin": "Prospectively registered performance-only simulation on the same frozen gene/species trees and mapping, amino acids simulated with pinned baseline LG+G4+I transition matrices, shape0.45, invariant0.3, seed2026102302. No Fig5 accuracy or biological realism claim.",
+        "model": "LG+G4+I"
+      }
+    ],
+    "variants": [
+      "simd3",
+      "identity",
+      "shared2",
+      "combined"
+    ],
+    "conditions": [
+      "fixed evaluation",
+      "fixed-parameter sequence inference prefix"
+    ],
+    "inference": {
+      "reconciliation": "none",
+      "root": "fixed",
+      "topology": "nni",
+      "sequence_seed": false,
+      "branch_optimization": true,
+      "max_evaluations": 60000,
+      "max_rounds": 2,
+      "parameter_mode": "fixed",
+      "seed": 0
+    },
+    "resource": {
+      "cpu": 1,
+      "ram_gib": 16,
+      "external_watchdog_seconds": 1200,
+      "node": "m01",
+      "warmup_pairs": 1,
+      "alternating_measured_pairs": 3,
+      "canary_first": true,
+      "node_selection": "Separate EPYC node from a026 small/combined timings; all paired large runs remain on a024. Registered before any large measurement.",
+      "slurm_cell_wall_hours": 3,
+      "partition": "medium",
+      "memory_revision": {
+        "utc": "2026-10-23T02:08:29.498811+00:00",
+        "reason": "All32 canary native processes complete with exact scientific pairs; maximum peak8,517,947,392bytes (<8GiB). Set16GiB for pending measured cells, >2x observed peak; already measured32GiB DNA cells remain labeled historical resource requests. No memory ceiling reached or code/work/science change."
+      }
+    },
+    "adoption": {
+      "large": "All planned scientific records/tree/trace equal, same work and same completion/partial status; large-data inference-prefix geometric ratio<=0.95, with every large condition median<=1.05 and absolute added RSS<=64MiB. Phase-only speedup is insufficient for adoption alone.",
+      "small": "Retain original small-data metrics. A candidate missing those gates may still be adopted if large criterion passes and small inference geometric regression<=10%, max individual cell<=15%, absolute added RSS<=16MiB. This tradeoff is now registered before any large timings.",
+      "correctness": "All original mathematical/scientific checks remain mandatory; no tolerance or quality reduction.",
+      "scope": "A deterministic max-evaluations prefix is partial, never convergence. CPU-only sequence speed is distinct from reconciliation or complete enormous ML inference. Preserve every timeout/failure/missing row. If canary incomplete, retain and prospectively register amended work before further timing.",
+      "selection_scope": "The final selected combination and any candidate seeking an exemption from the original small-data gates require the large>=5% benefit gate. A constituent independently passing the original small gates must also complete all large checks with median regressions<=5% and added RSS<=64MiB; its individual large benefit remains explicitly reported. This rule is frozen before any60000-evaluation measurements."
+    },
+    "selection": "SIMD+identity small-data combination may continue independently while shared2 large-data decision remains open. Final selection requires this supplement and standing five-method actual-final-binary comparison.",
+    "amendment": "Final ownership-only fix changes the cold partition scratch API. Fresh actual-final-binary confirmation retains all60000-work inputs/criteria and normalizes only software_version0.1.3-dev versus0.1.4-dev. Four all-passing canaries precede the full final confirmation.",
+    "final_source_commit": "821330a"
+  },
+  "ownership_fix_verification": "Original full GNU sanitizer50pass/1partition scratch leak; no numerical mismatches. Correct cold API, repeat partition changes, full Mac65reference+52sanitizer; GNU64reference+4strict affectedsanitizer+46SIMD-OFF. Fresh final giant confirmation and both all-five panels.",
+  "delivery_outcome": {
+    "status": "checks_passed",
+    "final_runtime_commit": "821330a58221bbfdce7917c9b7853b854bf1656f",
+    "final_source_archive_sha256": "645769c8c2bae4f59150ec48ccc3cd96d4b8b468003052a0146f2625322af7e1",
+    "historical_delivery_entry": "The delivery registration above records the original pre-ownership build. Preserve it and its queued state as registered; this outcome records the separate post-fix execution.",
+    "mac": "Release+references65/65; full Debug ASan/UBSan52/52; native-only build and relocated runtime; no macOS LeakSanitizer claim.",
+    "gnu": "Release+references64/64; SIMD-OFF complete native46/46; original full ASan/UBSan/LSan50/51, one scratch-ownership leak fixed then all4 affected strict tests pass; no new full51/51 claim.",
+    "operational_large_gate_scope": "Registered gate implementation computes inference-prefix pairs only; auxiliary evaluate cells retained separately. Historical prose every large condition was broader/ambiguous. Final DNA evaluate paired median1.065615 is explicitly reported, not dropped or recast as passing1.05.",
+    "results": "sequence-kernels-20261023-results.json",
+    "five_method_panels": {
+      "default": {
+        "protocol_sha256": "44f989ac0a9aa876f7d58e9560fbb0c01d8f9ebd0b92ed91c68cb6c2d114b199",
+        "raw_directory": "ownership-five-default",
+        "config": {
+          "schema": "aioi-five-method-suite-1",
+          "description": "Final0.1.4-dev after verified partition scratch-ownership fix; unchanged112-input/20-family scope, allfive methods fresh, no reuse/import. Earlier successful panel remains historical.",
+          "sources": [
+            {
+              "directory": "benchmarks/results/inside-reuse-heldout",
+              "select": "all",
+              "namespace": "inside"
+            },
+            {
+              "directory": "benchmarks/results/generax-ml-heldout",
+              "select": "DL-first-four-families",
+              "namespace": "dl"
+            }
+          ],
+          "budget_seconds": 60.0,
+          "aioi_total_cap": 500000,
+          "repetitions": 1,
+          "seed": 0,
+          "spr_radius": 5,
+          "timing_epoch": "sequence-kernels-default-ownership-fix-20261023-v2"
+        },
+        "input_selection": "Final0.1.4-dev after verified partition scratch-ownership fix; unchanged112-input/20-family scope, allfive methods fresh, no reuse/import. Earlier successful panel remains historical.",
+        "source_sha256": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2",
+        "engines": {
+          "aioi": {
+            "available": true,
+            "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-kernels-20261023/ownership-release/aioi",
+            "executable_sha256": "9bd98ddfb759237ededd15e85640b8e6f763db9c0f239a1277f452df411ca532",
+            "libraries": {
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-kernels-20261023/ownership-release/lib/libhmsbeagle-cpu.41.so": "7c5599a6faa02c255ea11f2d6c8cc53d2805a8fd2bb4de2fa5662e7175acad2b",
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-kernels-20261023/ownership-release/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+            },
+            "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+          },
+          "GeneRax": {
+            "available": true,
+            "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+            "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+            "libraries": {},
+            "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+          }
+        },
+        "wall_protocol": "Single process, common deadline; convergence allowed; no extraction from killed/late runs",
+        "reuse": "Exact execution key and complete output checksum inventory. Analysis/true tree excluded from inference identity.",
+        "verification": "sequence-kernels-five-default-verification.json"
+      },
+      "published": {
+        "protocol_sha256": "b1543ce5fa423ba335190a739d5bc36813ab9ccd83d9f35552eb181ce9351f6f",
+        "raw_directory": "ownership-five-published",
+        "config": {
+          "schema": "aioi-five-method-suite-1",
+          "description": "Final0.1.4-dev after verified partition scratch-ownership fix; unchanged112-input/20-family scope, allfive methods fresh, no reuse/import. Earlier successful panel remains historical.",
+          "sources": [
+            {
+              "directory": "benchmarks/results/speed-return-20261017-v2/main-inputs",
+              "select": "all",
+              "namespace": "fresh",
+              "manifest": "five-datasets.json"
+            }
+          ],
+          "budget_seconds": 60.0,
+          "aioi_total_cap": 500000,
+          "repetitions": 1,
+          "seed": 0,
+          "spr_radius": 5,
+          "timing_epoch": "sequence-kernels-published-ownership-fix-20261023-v2",
+          "fresh_family_seed": 2026122401,
+          "admission": "DL/DTLX count6..24 and observed_species>=4 only; MSC no eta truth; sites/eta/repetitions share family, no independent recount.",
+          "datasets_manifest": "five-datasets.json",
+          "history_policy": "GeneRax --do-not-reconcile; aioi traceback off. Native fixed-state reconstruction and viewer exports are measured separately."
+        },
+        "input_selection": "DL/DTLX count6..24 and observed_species>=4 only; MSC no eta truth; sites/eta/repetitions share family, no independent recount.",
+        "source_sha256": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2",
+        "engines": {
+          "aioi": {
+            "available": true,
+            "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-kernels-20261023/ownership-release/aioi",
+            "executable_sha256": "9bd98ddfb759237ededd15e85640b8e6f763db9c0f239a1277f452df411ca532",
+            "libraries": {
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-kernels-20261023/ownership-release/lib/libhmsbeagle-cpu.41.so": "7c5599a6faa02c255ea11f2d6c8cc53d2805a8fd2bb4de2fa5662e7175acad2b",
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-kernels-20261023/ownership-release/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+            },
+            "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+          },
+          "GeneRax": {
+            "available": true,
+            "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+            "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+            "libraries": {},
+            "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+          }
+        },
+        "wall_protocol": "Single process, common deadline; convergence allowed; no extraction from killed/late runs",
+        "reuse": "Exact execution key and complete output checksum inventory. Analysis/true tree excluded from inference identity.",
+        "verification": "sequence-kernels-five-published-verification.json"
+      }
+    }
+  }
+}

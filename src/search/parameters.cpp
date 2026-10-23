@@ -44,7 +44,7 @@ ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::s
     const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
     if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting rates exceed recorded bounds");
     if(s.kappa<.01||s.kappa>100||s.invariant_fraction>.99) invalid("ML starting DNA parameters exceed recorded optimization bounds");
-    if(r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
+    if(r.alignment.datatype==Datatype::dna&&r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
     if(r.model.base=="GTR") {
         const double anchor=s.exchangeabilities.back();for(double& x:s.exchangeabilities) x/=anchor;
         for(double x:s.exchangeabilities) if(x<1e-4||x>1e4) invalid("ML relative exchangeabilities must be within [0.0001,10000]");
@@ -228,7 +228,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
     struct Coordinate {std::string name;double low,high;std::function<double(const SubstitutionParameters&)> get;std::function<void(SubstitutionParameters&,double)> set;};
     std::vector<Coordinate> axes;
-    if(report_.model.base!="JC") for(unsigned i=0;i<3;++i) axes.push_back({"frequency_logratio",-11.5,11.5,
+    if(report_.alignment.datatype==Datatype::dna&&report_.model.base!="JC") for(unsigned i=0;i<3;++i) axes.push_back({"frequency_logratio",-11.5,11.5,
         [i](const auto& p) {return std::log(p.frequencies[i]/p.frequencies[3]);},
         [i](auto& p,double x) {p.frequencies[i]=std::exp(x)*p.frequencies[3];double sum=0;for(double f:p.frequencies) sum+=f;for(double& f:p.frequencies) f/=sum;}});
     if(report_.model.base=="HKY") axes.push_back({"kappa",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.kappa);},[](auto& p,double x) {p.kappa=std::exp(x);}});
@@ -241,13 +241,13 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
         auto trial=[&](const auto& values,double& f) {
             if(!consume()) return false;auto candidate=original;
             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
-            model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,candidate));
+            model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
             auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
             if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
         };
         const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
         if(best_score.objective>score.objective+1e-8) ++updates_;
-        substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,substitution_));
+        substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,substitution_));
         if(!best.complete) return false;
     }
     for(unsigned pass=0;pass<1;++pass) {
@@ -256,13 +256,13 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             const auto original=substitution_;auto best_parameters=original;auto best_score=score;
             auto trial=[&](double x,double& f) {
                 if(!consume()) return false;
-                auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,candidate));
+                auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
                 auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
                 if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
             };
             const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);
             if(best_score.objective>score.objective+1e-8) ++updates_;
-            substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,Datatype::dna,substitution_));
+            substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,substitution_));
             if(!best.complete) return false;
         }
         if(!(score.objective>before+1e-5)) break;
@@ -294,7 +294,7 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
     }
     out<<"],\"DNA_boundary_axes\":[";bool bc=false;
     auto boundary=[&](const std::string& name,double x,double low,double high) {if(x>low+1e-3*(high-low)&&x<high-1e-3*(high-low)) return;if(bc) out<<",";bc=true;out<<json_string(name);};
-    if(report_.model.base!="JC") for(unsigned i=0;i<3;++i) boundary("frequency_logratio_"+std::to_string(i),std::log(substitution_.frequencies[i]/substitution_.frequencies[3]),-11.5,11.5);
+    if(report_.alignment.datatype==Datatype::dna&&report_.model.base!="JC") for(unsigned i=0;i<3;++i) boundary("frequency_logratio_"+std::to_string(i),std::log(substitution_.frequencies[i]/substitution_.frequencies[3]),-11.5,11.5);
     if(report_.model.base=="HKY") boundary("kappa",std::log(substitution_.kappa),std::log(.01),std::log(100));
     if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) boundary("exchangeability_"+std::to_string(i),std::log(substitution_.exchangeabilities[i]),std::log(1e-4),std::log(1e4));
     if(report_.model.asrv=="gamma") boundary("gamma_shape",std::log(substitution_.gamma_shape),std::log(.01),std::log(100));
@@ -304,6 +304,10 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
     if(analytic_rates_) {
         const std::string legacy="coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS";
         result.replace(result.find(legacy),legacy.size(),"coupled_rates_eta_analytic_BFGS_brent_and_projected_DNA_BFGS");
+    }
+    if(report_.alignment.datatype==Datatype::aa) {
+        const std::string legacy="projected_DNA_BFGS";
+        if(const auto pos=result.find(legacy);pos!=std::string::npos) result.replace(pos,legacy.size(),"projected_AA_ASRV_BFGS_fixed_empirical_Q");
     }
     return result;
 }

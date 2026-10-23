@@ -53,7 +53,11 @@ int main() {try {
             const auto snapshot=u;bool rejected=false;try {pair.means(u,v,u,vm);}catch(const aioi::Error&) {rejected=true;}expect(rejected&&exact(u,snapshot),"Aliased outputs accepted or input changed");
             expected={};const auto same=scalar(u,forks,counts,tree.root,expected);const auto twice=pair.means(u,u,um,vm);expect(exact(um,same)&&exact(vm,same)&&twice.positive_calls==2*expected.positive_calls&&twice.positive_rows==2*expected.positive_rows,"Identical input lanes changed results/counters");
         }
-        expect(pair.working_memory_bytes()<n*80+4096,"Paired workspace is not linear");
+        // Three arrays of two long doubles, plus two exception vectors whose
+        // geometric capacity can reach twice the node count. long double is
+        // 8 bytes on macOS arm64 and 16 on Linux x86-64; retain the linear bound.
+        constexpr auto bytes_per_node = 6*sizeof(long double)+4*sizeof(aioi::NodeId);
+        expect(pair.working_memory_bytes()<n*bytes_per_node+4096,"Paired workspace is not linear");
         auto bad=counts;++bad[tree.root];bool rejected=false;try {aioi::detail::PairedRecipients invalid(forks,bad,tree.root);}catch(const aioi::Error&) {rejected=true;}expect(rejected,"Invalid layout counts accepted");
     }
     std::cout<<"Paired recipient checks="<<checks<<"; archived scalar bits/counters, independent positive oracle, cancellation, aliases and repeated scratch verified\n";

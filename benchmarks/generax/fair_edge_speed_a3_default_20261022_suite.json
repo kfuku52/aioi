@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "A3 actual0.1.3-dev frozen CMake binary, default112-input/20-family cohort, all5fresh methods; speed adoption remains conditional on separately registered AA timing gate. No historical timing reuse.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/inside-reuse-heldout",
+      "select": "all",
+      "namespace": "inside"
+    },
+    {
+      "directory": "benchmarks/results/generax-ml-heldout",
+      "select": "DL-first-four-families",
+      "namespace": "dl"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "edge-likelihood-A3-default-20261022-v1"
+}

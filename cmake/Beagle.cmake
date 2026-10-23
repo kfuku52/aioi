@@ -1,4 +1,4 @@
-# Build only the audited generic CPU subset. Upstream CMake unconditionally
+# Build the audited CPU subset with an optional runtime guarded AA kernel. Upstream CMake unconditionally
 # enables native architecture tuning and universal macOS builds; neither belongs
 # in the portable baseline. Sources remain unmodified at the pinned commit.
 include(FetchContent)
@@ -19,10 +19,22 @@ endif()
 file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/beagle.h" beagle_api_hash)
 file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/beagle.cpp" beagle_core_hash)
 file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/LICENSE" beagle_license_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/plugin/Plugin.cpp" beagle_plugin_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/CPU/BeagleCPUImpl.hpp" beagle_cpu_hash)
 if(NOT beagle_api_hash STREQUAL "e52cf212c6fa4e5861b6f5ec57e69b0abb2a69ee3e2b04de22c6bb81ec5c0282"
    OR NOT beagle_core_hash STREQUAL "8fec5227cd7fc2960bc435f37d8dbfff38dc08cb8f717c9893aa1741f2dde01a"
+   OR NOT beagle_cpu_hash STREQUAL "8a007e95060b1def0f63a348ee555ec68db771a78d9ea5e6291e4391457bbbe5"
+   OR NOT beagle_plugin_hash STREQUAL "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af"
    OR NOT beagle_license_hash STREQUAL "4228537b0e6176fb6b868cc6a2c8e404d7b0618e0319fa306e9b7d7a52b7033f")
     message(FATAL_ERROR "BEAGLE API/core/license differs from audited commit")
+endif()
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/CPU/BeagleCPUPlugin.cpp" aioi_cpu_plugin_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/CPU/BeagleCPUImpl.h" aioi_cpu_class_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/BeagleImpl.h" aioi_impl_class_hash)
+if(NOT aioi_cpu_plugin_hash STREQUAL "8efd00f6f274872dbc50349fa6206abb22b517bc174ce5ca731011702a6650ee"
+   OR NOT aioi_cpu_class_hash STREQUAL "7a3c8c6d5c10495cf673d56c691b33707eeaebbac313d37476d3fb9fcb898428"
+   OR NOT aioi_impl_class_hash STREQUAL "1e29ad85b43d3e3f51ce882430726ac90e2bcab199983596fce37343ba502c80")
+    message(FATAL_ERROR "BEAGLE CPU dispatch/class ABI differs from audited commit")
 endif()
 set(beagle_src "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle")
 # A generated overlay changes only plugin discovery: resolve the pinned plugins
@@ -52,11 +64,113 @@ endif()
 string(SUBSTRING "${core_source}" 0 ${benchmark_begin} core_prefix)
 string(SUBSTRING "${core_source}" ${benchmark_end} -1 core_suffix)
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp" CONTENT "${core_prefix}\n// Resource benchmarking API excluded in the aioi CPU subset.\n${core_suffix}" @ONLY)
+# findPlugin allocates PluginInfo before dlopen. Optional absent plugins throw,
+# so retain ownership until successful map insertion rather than leaking each
+# failed probe. The pinned upstream tree remains unchanged.
+file(READ "${beagle_src}/plugin/Plugin.cpp" plugin_source)
+string(REPLACE "PluginInfo* pi = new PluginInfo;" "std::unique_ptr<PluginInfo> pi(new PluginInfo);" plugin_source "${plugin_source}")
+string(REPLACE "    delete pi;" "    // The unique owner releases failed initialization." plugin_source "${plugin_source}")
+string(REPLACE "m_plugin_map[name]=pi;\n    return pi->m_plugin;" "m_plugin_map[name]=pi.get();\n    return pi.release()->m_plugin;" plugin_source "${plugin_source}")
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp" CONTENT "${plugin_source}" @ONLY)
+# The pinned CPU destructor frees each frequency/weight row but omits the
+# two owning pointer arrays. Free those arrays after the rows, without changing
+# any numerical operation or source archive.
+file(READ "${beagle_src}/CPU/BeagleCPUImpl.hpp" cpu_source)
+string(REPLACE "    for(unsigned int i=0; i<kMatrixCount; i++) {" "    free(gCategoryWeights);\n    free(gStateFrequencies);\n\n    for(unsigned int i=0; i<kMatrixCount; i++) {" cpu_source "${cpu_source}")
+# setPatternPartitions replaces four derivative scratch buffers. Upstream
+# overwrites their owners without freeing the previous allocations. Allocate
+# replacements under scoped ownership, then release the old buffers together.
+string(REPLACE "#include <cstdlib>" "#include <cstdlib>\n#include <memory>" cpu_source "${cpu_source}")
+set(aioi_partition_scratch_old [=[    kPartitionCount = partitionCount;
+    grandDenominatorDerivTmp = (REALTYPE*) mallocAligned(sizeof(REALTYPE) * (kPaddedPatternCount + 1) * kPartitionCount);
+    grandNumeratorDerivTmp = (REALTYPE*) mallocAligned(sizeof(REALTYPE) * (kPaddedPatternCount + 1)* kPartitionCount);
+    firstDerivTmp =  (REALTYPE*) mallocAligned(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * kPartitionCount);
+    secondDerivTmp =  (REALTYPE*) mallocAligned(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * kPartitionCount);]=])
+string(FIND "${cpu_source}" "${aioi_partition_scratch_old}" aioi_partition_scratch_begin)
+if(aioi_partition_scratch_begin LESS 0)
+    message(FATAL_ERROR "Audited BEAGLE partition scratch allocation changed")
+endif()
+string(REPLACE "${aioi_partition_scratch_old}" [=[    using ScratchOwner = std::unique_ptr<REALTYPE, decltype(&std::free)>;
+    auto allocateScratch = [this](size_t bytes) -> ScratchOwner {
+        return ScratchOwner(static_cast<REALTYPE*>(mallocAligned(bytes)), &std::free);
+    };
+    auto nextDenominator = allocateScratch(sizeof(REALTYPE) * (kPaddedPatternCount + 1) * partitionCount);
+    auto nextNumerator = allocateScratch(sizeof(REALTYPE) * (kPaddedPatternCount + 1) * partitionCount);
+    auto nextFirst = allocateScratch(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * partitionCount);
+    auto nextSecond = allocateScratch(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * partitionCount);
+    if (!nextDenominator || !nextNumerator || !nextFirst || !nextSecond)
+        return BEAGLE_ERROR_OUT_OF_MEMORY;
+    free(grandDenominatorDerivTmp);
+    free(grandNumeratorDerivTmp);
+    free(firstDerivTmp);
+    free(secondDerivTmp);
+    grandDenominatorDerivTmp = nextDenominator.release();
+    grandNumeratorDerivTmp = nextNumerator.release();
+    firstDerivTmp = nextFirst.release();
+    secondDerivTmp = nextSecond.release();
+    kPartitionCount = partitionCount;]=] cpu_source "${cpu_source}")
+# Exact identity-category shortcut in the audited generic PP kernel only.
+string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::calcPartialsPartials(" aioi_pp_begin)
+string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::calcPrePartialsPartials(" aioi_pp_end)
+if(aioi_pp_begin LESS 0 OR aioi_pp_end LESS aioi_pp_begin)
+    message(FATAL_ERROR "Audited generic PP kernel markers changed")
+endif()
+math(EXPR aioi_pp_size "${aioi_pp_end}-${aioi_pp_begin}")
+string(SUBSTRING "${cpu_source}" 0 ${aioi_pp_begin} aioi_pp_prefix)
+string(SUBSTRING "${cpu_source}" ${aioi_pp_begin} ${aioi_pp_size} aioi_pp_body)
+string(SUBSTRING "${cpu_source}" ${aioi_pp_end} -1 aioi_pp_suffix)
+string(REPLACE "        for (int k = startPattern; k < endPattern; k++) {" [=[        bool identity = kStateCount == 20 && destP != partials1 && destP != partials2;
+        for(int i=0;identity && i<kStateCount;++i) for(int j=0;j<kStateCount;++j) {
+            const double expected=i==j?1.0:0.0;
+            if(matrices1[matrixOffset+i*matrixIncr+j]!=expected || matrices2[matrixOffset+i*matrixIncr+j]!=expected) {identity=false;break;}
+        }
+        if(identity) {
+            for(int k=startPattern;k<endPattern;++k) {
+                for(int i=0;i<kStateCount;++i) *(destPtr++)=(partials1Ptr[i]*partials2Ptr[i])+0.0;
+                destPtr+=P_PAD;partials1Ptr+=kPartialsPaddedStateCount;partials2Ptr+=kPartialsPaddedStateCount;
+            }
+            continue;
+        }
+        for (int k = startPattern; k < endPattern; k++) {]=] aioi_pp_body "${aioi_pp_body}")
+set(cpu_source "${aioi_pp_prefix}${aioi_pp_body}${aioi_pp_suffix}")
+file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED
     "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp"
-    "${beagle_src}/plugin/Plugin.cpp"
+    "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp"
     "${beagle_src}/plugin/UnixSharedLibrary.cpp")
-add_library(aioi_beagle_cpu SHARED "${beagle_src}/CPU/BeagleCPUPlugin.cpp")
+option(AIOI_ENABLE_CPU_SIMD "Enable runtime guarded 20-state CPU SIMD" ON)
+set(aioi_beagle_avx20 OFF)
+file(READ "${beagle_src}/CPU/BeagleCPUPlugin.cpp" cpu_plugin_source)
+if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag("-mavx" aioi_has_mavx)
+    if(aioi_has_mavx)
+        set(aioi_beagle_avx20 ON)
+        string(REPLACE "#include <iostream>" "#include <iostream>\nbeagle::BeagleImplFactory* aioi_beagle_avx20_factory();\nstatic bool aioi_beagle_avx20_available() { __builtin_cpu_init();return __builtin_cpu_supports(\"avx\"); }" cpu_plugin_source "${cpu_plugin_source}")
+        string(REPLACE "beagleResources.push_back(resource);" "if(aioi_beagle_avx20_available()) resource.supportFlags |= BEAGLE_FLAG_VECTOR_AVX;\n    beagleResources.push_back(resource);" cpu_plugin_source "${cpu_plugin_source}")
+        string(REPLACE "beagleFactories.push_back(new beagle::cpu::BeagleCPUImplFactory<float>());" "beagleFactories.push_back(new beagle::cpu::BeagleCPUImplFactory<float>());\n    if(aioi_beagle_avx20_available()) beagleFactories.push_front(aioi_beagle_avx20_factory());" cpu_plugin_source "${cpu_plugin_source}")
+    endif()
+endif()
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" CONTENT "${cpu_plugin_source}" @ONLY)
+add_library(aioi_beagle_cpu SHARED "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp")
+if(aioi_beagle_avx20)
+    target_sources(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}/beagle_avx20.cpp")
+endif()
+# A newly introduced include overlay is not in an existing Ninja/Make depfile.
+# Explicitly invalidate the CPU object when the generated header changes.
+set_property(SOURCE "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
+    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
+if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "(^|/)ccache$")
+    # A direct-mode manifest from before this include overlay existed can still
+    # point at the upstream header. Bind the generated input explicitly too.
+    set(beagle_ccache_inputs "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
+    if(DEFINED ENV{CCACHE_EXTRAFILES} AND NOT "$ENV{CCACHE_EXTRAFILES}" STREQUAL "")
+        string(APPEND beagle_ccache_inputs ":$ENV{CCACHE_EXTRAFILES}")
+    endif()
+    set_property(TARGET aioi_beagle_cpu PROPERTY CXX_COMPILER_LAUNCHER
+        "${CMAKE_COMMAND};-E;env;CCACHE_EXTRAFILES=${beagle_ccache_inputs};${CMAKE_CXX_COMPILER_LAUNCHER}")
+endif()
 foreach(target IN ITEMS aioi_beagle aioi_beagle_cpu)
     target_include_directories(${target} PRIVATE "${CMAKE_BINARY_DIR}/beagle-overlay" "${AIOI_BEAGLE_SOURCE_DIR}" "${beagle_src}")
     target_compile_features(${target} PRIVATE cxx_std_11)

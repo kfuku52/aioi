@@ -1,0 +1,93 @@
+{
+  "status": "pass",
+  "purpose": "Diagnostic evaluate-only calibration; excluded from adoption statistics",
+  "planned_rows": 96,
+  "actual_rows": 96,
+  "statuses": {
+    "success": 96
+  },
+  "scientific_records_trees_traces_exact": true,
+  "inventory_hashes_verified": 888,
+  "cells": [
+    {
+      "comparison": 0,
+      "condition": 0,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 1.0006473071236042,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 0,
+      "condition": 2,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 0.9636517648552481,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 0,
+      "condition": 4,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 1.0001085294456358,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 0,
+      "condition": 6,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 1.0569749818318934,
+        "cpu_seconds": null,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 1,
+      "condition": 0,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 1.0122128823957033,
+        "cpu_seconds": 1.0138888888888888,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 1,
+      "condition": 2,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 0.9606785925581056,
+        "cpu_seconds": null,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 1,
+      "condition": 4,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 0.9917968427392175,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0
+      }
+    },
+    {
+      "comparison": 1,
+      "condition": 6,
+      "rows": 12,
+      "medians": {
+        "wall_seconds": 1.0199961157902082,
+        "cpu_seconds": null,
+        "process_peak_rss_bytes": 1.0
+      }
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "status": "pass",
+  "software_version": "0.1.3-dev",
+  "destination": "origin/main",
+  "comparison_base": "c01a2b7747809f8af6958dcfe432d6a94f0da7ff",
+  "performance_candidates_adopted": 1,
+  "production_engine": {
+    "status": "pass",
+    "software_version": "0.1.3-dev",
+    "performance_candidates_adopted": 1,
+    "files": {
+      "aioi": "e39a5ea14cb762e1b914ed8435cb8c9bcb246d1f5a8396fb5ec8b74076b5d431",
+      "libaioi_core.a": "e7cfcc538ed75a6b764ee1989882d5a801d9f680644eba98b9ad7ad32c76d269"
+    },
+    "runtime_sources": {
+      "src/research/coalescent.cpp": "d48db4d6847a81342cc18f343a59f60dadaa5bb9f1591682266f14a782060160",
+      "src/research/local_msc.cpp": "6cad9de19c683b58282f464f718ede606417e22cab2a73954c17065b7dafd65f",
+      "src/research/locus_coalescent.cpp": "fe9ea2c8e55466f88a9301376f136a28db43427c862052375574b381c1de7490",
+      "src/reconciliation/undated.cpp": "0cbe4d1f50dca3a26dd00f2fa65b5862f3798ff8cc41636aa5451615a0db9d32",
+      "src/reconciliation/positive_recipients.cpp": "e4d235431feaf596b6456f1045c11d0716aa148fef5686a21ff8730debcae8aa",
+      "src/reconciliation/history.cpp": "a952103e2ac74e95515621d03d0a1504bc57ef89101e92b7b8b4111a15057537",
+      "src/reconciliation/dl_derivation.cpp": "b9127f76aca36fd8f6fd8402888a46f9c137a23fe2aecbbee9fc864a217be590",
+      "src/reconciliation/history_document.cpp": "e9d85984bed7c5be74a305c2a9a86d4c15a1f338de039f2f08d87e9a6616c987",
+      "src/reconciliation/history_replay.cpp": "644688bc4305de4cd7d7a2826c28cf7e1f7bc1368fc2a6a1297869b244f1907d",
+      "src/reconciliation/dl_replay.cpp": "44351dcd2dca56694d9d4d19c0bdd3007b11e5f2ec38708621b7c93af43605ff",
+      "src/reconciliation/dated.cpp": "3b351951e460ad8ba3abf236189143992bf03293a5b020b2d218f9e3bc959886",
+      "src/reconciliation/paired_recipients.cpp": "c050b61f4c6b3e20d2743be3a65f891e2a7deb8ab188e85607e41c82d58ec086",
+      "src/tree/newick.cpp": "9384e62ab8e1c816a66fc64a77012c3a6ddad8c25a141a6767fbbd6ff9dc4287",
+      "src/io/validation.cpp": "8a87f52b87bc36125082f55e72cbcc8d384b63780f909ae29019414b1c354369",
+      "src/io/input.cpp": "3a645efdaa56e0f3f88739e1cb438baf92172bf234f7ad09e4b90b0eb6351271",
+      "src/io/sha256.cpp": "4ac21965cf041dc6340b83fc80d2947629d8c85ef4bd9f788178bf24321370a4",
+      "src/io/json.cpp": "200845be5dd52eb7af3b403de0bfd791375a8877c2d8d69a3f7977811fc00de0",
+      "src/cli/analysis.cpp": "0dcb79269203cae587df0723bd3572a46da241aeb6c4621b9552f6d743a05cf7",
+      "src/cli/history_io.cpp": "dcfebd7a0f49cb7b92c5c1533158b8478185eab6eee56bf2aebfbb9d78995077",
+      "src/cli/main.cpp": "9b6200253c3d7ab30d1a531eeb8f03023920e7ffdc1c7e9202e16d5b914fd084",
+      "src/search/parameters.cpp": "f4b2f0684946e550a5101552c3b93a4b6b670a20ee0fd2244800ff7912b265c4",
+      "src/search/optimize.cpp": "810ebe8d07bad88485bacd1fbe4524419d76afeaedee61929f093833787ff7f6",
+      "src/search/tree_update.cpp": "ac97d624079a9edafc777c0c201dbbf1cbc07f8b8ae12aa4f2168512c3a5230e",
+      "src/search/nni_candidates.cpp": "a56fe081ebd633aabb4783d5fea660378cdf13e7e3d6da8ea5ed7bbec3de66f3",
+      "src/search/spr_candidates.cpp": "ebbde4a93ecb10d8229125fc8dbe8d5251872be481b56229cc0cf0e44d736405",
+      "src/search/root_candidates.cpp": "b8e840764a2f0522aec054c650dcc75982f7614090e3bedc10b008b10491eb39",
+      "src/search/nni.cpp": "7b9282cb10490a677e367681b0e3406d3389be84abbd864edb7f84d67093442b",
+      "src/numerics/tree_transfer_solve.cpp": "7bf9f927a3a7faa0533dcbce48f1a26d661d1f7f3e1e12197ef5a2f66d241332",
+      "src/numerics/dense_lu.cpp": "c1e5b18e643587fa74cbe67d848919df3ba0cd0d8902e406172a26e9acae19c4",
+      "src/numerics/progress.cpp": "9037a456ed4b95b8adb6d44b5eb01884e1875b16be49bb88e1bd733d00287e9a",
+      "src/numerics/timing.cpp": "b99512ac4fbedea6299cea9186c28c7a908e6326969783db94aa5f2d006be195",
+      "src/sequence/likelihood.cpp": "3aac2ef821830fc7a8781fcf9803eaa4512c0f07c886f6a969193be1315fa46f",
+      "src/observation/quality.cpp": "08f8ef693732ef592dc21ceb9f2a8fdcce08fd71355225dd357871857fa8acea",
+      "include/aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+      "include/aioi/dated.hpp": "e70ec0a7bd91f8e90b7245972730c60769cecade4449a388fe4ad0c0c875dc6f",
+      "include/aioi/timing.hpp": "159e7224f879f4d902c408a262ca4600f46f89fa28c991407f3fa4942ebbb23c",
+      "include/aioi/json.hpp": "05e855604a982d4d90564c26f2b0a63709c21cf4b57fe6722b417b42b8e2b3a3",
+      "include/aioi/local_msc.hpp": "305f100d7d7587ebb7e59cbaa002a22d50e4756c9d5ea5e08d2646a6bce8f02b",
+      "include/aioi/search.hpp": "b967add52577aa7ae8f85002ea39b2bfc7ab3896aeee7a86624aad762335e34e",
+      "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+      "include/aioi/derivation.hpp": "e1b6f4fda6d008ae4f1e55f025f1deeed815cbf67a7d35bc4ffdd8027f79c555",
+      "include/aioi/reconciliation.hpp": "158a34ff0a2a028ea6283941afe432e21d613e3a6e3e816eee674e7b854f8e78",
+      "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+      "include/aioi/history.hpp": "00b32d72fbedd61deb37f02008bcf7a5cee12a676a5497703e316d510a11990a",
+      "include/aioi/likelihood.hpp": "21fe582fe08ec0de6a22de0ec494e3c2134c5268ae8a226724c2b9ff232bd4a5",
+      "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+      "include/aioi/parameters.hpp": "8370f617551e0707235571152cadc27202bf7be5ee4ea9e0ea08d445913dcdbc",
+      "include/aioi/optimize.hpp": "2d6820055025fe30e1837d2bcf1ae65ce90c838d0a2eb78d660be28b41a7c4ec",
+      "include/aioi/history_io.hpp": "b805c6402a85b0ef65391c325a9b9092dfc35a01d097bdd7e2d78272f5e478cf",
+      "include/aioi/input.hpp": "e9b37a08b2cb8344d930986b1d7861f15c581758c05ca1ef68fb20e82ff9f498",
+      "include/aioi/analysis.hpp": "a3cf369fd8640f30b87630616f2158d649e7c0051f01a02b93eef9ebf243f8df",
+      "include/aioi/tree_update.hpp": "2b70722b493a4f102b2ff28a0996e925ef266b0f344fb5f8723c80b733311b35",
+      "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+      "include/aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+      "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+      "include/aioi/detail/paired_recipients.hpp": "b10aeed3bb3ba4ab939595525cbbb8845a872fee898170ac89cf9d8857be1843",
+      "include/aioi/detail/empirical_aa.hpp": "84637418b39c81cea18e5aaf09d94ec3f9eafb2bb6f4280bf9d12b154cf1e91a",
+      "include/aioi/detail/dense_lu.hpp": "12b75c2a3fe21fa7c02766604385b59272eec0a975a89e12c5429a96aae6eca8",
+      "include/aioi/detail/tree_transfer_solve.hpp": "d4ddbda6eda9b4ea6b0bd963ebaffd538bceb637e49241dd0e422f76015defe7",
+      "include/aioi/detail/positive_recipients.hpp": "d6afe60603632d704766905783c6a6b1f2cd8cdc2fc4b732c1022c28ff3620d6"
+    },
+    "source_scope": "Exact A3 runtime sources. Permanent scalar test fixtures match the previously compiled fixtures by SHA-256; final focused test target also rerun."
+  },
+  "checks": {
+    "release_native_benchmarks_independent_references": {
+      "passed": 64,
+      "failed": 0,
+      "log_sha256": "0910c8d23d74612258972e07e7f58e207b90c2c6dbcc9a6f1474ef528ba598cc"
+    },
+    "macOS_Debug_ASan_UBSan": {
+      "passed": 51,
+      "failed": 0,
+      "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+      "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1",
+      "log_sha256": "a3f46bcba4f04348cffb44e53f2c479fc3ea0f434dc73f79404abef385882043"
+    },
+    "GNU_Release_native": {
+      "status": "pass",
+      "host": "a024",
+      "source_files": 1755,
+      "tests": 51,
+      "binaries": {
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/invariant3-build/aioi": "e07b7c2eca81f825397931c9885e5a116b7814a81979ff541d0edc0bdd882966",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/edge-likelihood-20261022/invariant3-baseline": "e49bc0e975811cc8f2899bc8f1bc7d5c1f8233661144c76aef7d5e2855210c8d"
+      },
+      "compiler": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0",
+      "native_bit_verification": {
+        "status": "pass",
+        "checks": 12966720,
+        "bit_identical": true,
+        "bit_mismatches": 0,
+        "DNA_bit_mismatches": 0,
+        "AA_bit_mismatches": 0,
+        "maximum_bit_delta": 0,
+        "edge_states": 3360,
+        "maximum_reference_error": 1.7053025658242404e-13,
+        "maximum_native_BEAGLE_error": 4.547473508864641e-13
+      },
+      "canary_rows": 4,
+      "canary_differences": []
+    },
+    "allocation_recovery": {
+      "injected_failures": 421,
+      "retry_checks": 421,
+      "incorrect_recoveries": 0
+    },
+    "AA_correctness_checks": 3752,
+    "AA_cli_oracle": {
+      "status": "pass",
+      "inference_commands": 6,
+      "fixed_state_replays": 6,
+      "history_restorations": 2,
+      "maximum_independent_AA_error": 1.4210854715202004e-14
+    },
+    "native_only_relocated_install": {
+      "status": "pass",
+      "commands": [
+        [
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/native-path/cmake",
+          "-S",
+          "/opt/benchmark/user/worktrees/snapshot/aioi",
+          "-B",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-native",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=OFF",
+          "-DAIOI_BUILD_BENCHMARKS=OFF",
+          "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+          "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+        ],
+        [
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/native-path/cmake",
+          "--build",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-native",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/native-path/cmake",
+          "--install",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-native",
+          "--prefix",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-installed-original"
+        ]
+      ],
+      "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/native-path",
+      "absent_tools": [
+        "python",
+        "python3",
+        "pip",
+        "rustc",
+        "cargo",
+        "nwkit"
+      ],
+      "relocated_binary": "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-installed-relocated/bin/aioi",
+      "binary_sha256": "9d3ccb6cf20fd708d795fb229e3e281816fbdea7d6e5d8618553afd3399b3e19"
+    },
+    "native_only_AA_and_unsupported_models": {
+      "status": "pass",
+      "binary_sha256": "9d3ccb6cf20fd708d795fb229e3e281816fbdea7d6e5d8618553afd3399b3e19",
+      "PATH": "/nonexistent",
+      "records": [
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-installed-relocated/bin/aioi",
+            "evaluate",
+            "--species-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk",
+            "--gene-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk",
+            "--alignment",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.aa.fasta",
+            "--mapping",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv",
+            "--datatype",
+            "aa",
+            "--model",
+            "LG+G4+I",
+            "--reconciliation",
+            "none",
+            "--parameter-mode",
+            "fixed"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout_sha256": "1a5f38f7f170043b82fae29904fb5f7be353276e993c16ace4a4ce00d12a7f4a"
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-installed-relocated/bin/aioi",
+            "evaluate",
+            "--species-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk",
+            "--gene-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk",
+            "--alignment",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.aa.fasta",
+            "--mapping",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv",
+            "--datatype",
+            "aa",
+            "--model",
+            "WAG",
+            "--reconciliation",
+            "none",
+            "--parameter-mode",
+            "fixed"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout_sha256": "e133db85b2812bfd6836081ace8957f8b2123df1b8c9068d0f4c857765e310db"
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-installed-relocated/bin/aioi",
+            "evaluate",
+            "--species-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk",
+            "--gene-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk",
+            "--alignment",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.aa.fasta",
+            "--mapping",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv",
+            "--datatype",
+            "aa",
+            "--model",
+            "JTT",
+            "--reconciliation",
+            "none",
+            "--parameter-mode",
+            "fixed"
+          ],
+          "exit_code": 3,
+          "stderr": "aioi: AA likelihood implements LG and WAG only\n",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/invariant3-installed-relocated/bin/aioi",
+            "evaluate",
+            "--species-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk",
+            "--gene-tree",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk",
+            "--alignment",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.codon.fasta",
+            "--mapping",
+            "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv",
+            "--datatype",
+            "codon",
+            "--model",
+            "GY94+F3X4",
+            "--reconciliation",
+            "none",
+            "--parameter-mode",
+            "fixed"
+          ],
+          "exit_code": 3,
+          "stderr": "aioi: Codon sequence likelihood is not implemented\n",
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    "default_five_method": {
+      "rows": 560,
+      "statuses": {
+        "success": 560
+      },
+      "audit": "edge-speed-default-five-verification.json"
+    },
+    "published_five_method": {
+      "rows": 560,
+      "statuses": {
+        "success": 560
+      },
+      "audit": "edge-speed-five-verification.json"
+    },
+    "original_specification_bundle_hashes": 21,
+    "readout_tests": 6,
+    "final_CPP_header_hashes_match_GNU_source_manifest": true,
+    "GNU_AA_cli_oracle": {
+      "status": "pass",
+      "inference_commands": 6,
+      "fixed_state_replays": 6,
+      "history_restorations": 2,
+      "maximum_independent_AA_error": 1.4210854715202004e-14
+    },
+    "native_profile_derivative_bits_macOS": {
+      "status": "pass",
+      "checks": 12966720,
+      "bit_identical": true,
+      "bit_mismatches": 0,
+      "DNA_bit_mismatches": 0,
+      "AA_bit_mismatches": 0,
+      "maximum_bit_delta": 0,
+      "edge_states": 3360,
+      "maximum_reference_error": 2.2737367544323206e-13,
+      "maximum_native_BEAGLE_error": 5.684341886080801e-13,
+      "executable_sha256": "d3900a015f274f408ab3be3579fc3a9bf96f928e2c352dc7782dcbf39cf0f267"
+    },
+    "final_focused_native_regression": {
+      "status": "pass",
+      "purpose": "Promote previously audited frozen scalar edge reference into permanent native CTest",
+      "runtime_source_sha256": "3aac2ef821830fc7a8781fcf9803eaa4512c0f07c886f6a969193be1315fa46f",
+      "commands": [
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake",
+          "-S",
+          "/opt/benchmark/user/worktrees/snapshot/aioi",
+          "-B",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-reference"
+        ],
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake",
+          "--build",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-reference",
+          "--target",
+          "aioi_edge_exact_tests",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/ctest",
+          "--test-dir",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-reference",
+          "-R",
+          "^edge_exact_regression$",
+          "--output-on-failure",
+          "-V"
+        ]
+      ],
+      "log_sha256": "ee6107138464bc2f69dcb3da405584407191c9d5cc8447b6ea7ec38d497c77bd",
+      "checks": 48384
+    },
+    "permanent_regression_baseline_Release": {
+      "status": "pass",
+      "purpose": "Promote previously audited frozen scalar edge reference into permanent native CTest",
+      "runtime_source_sha256": "3ee95426514c2494d1ec36466dbae543cdbfaaa8c9075a214405c7231bca390e",
+      "commands": [
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake",
+          "-S",
+          "/opt/benchmark/user/worktrees/snapshot/aioi",
+          "-B",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-reference"
+        ],
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake",
+          "--build",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-reference",
+          "--target",
+          "aioi_edge_exact_tests",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/ctest",
+          "--test-dir",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-reference",
+          "-R",
+          "^edge_exact_regression$",
+          "--output-on-failure",
+          "-V"
+        ]
+      ],
+      "log_sha256": "e612596d996fba4f6b55522f64fc21045aa617b8be7fac3efc567706277bdee8",
+      "checks": 48384
+    },
+    "permanent_regression_baseline_ASan_UBSan": {
+      "status": "pass",
+      "purpose": "Promote previously audited frozen scalar edge reference into permanent native CTest",
+      "runtime_source_sha256": "3ee95426514c2494d1ec36466dbae543cdbfaaa8c9075a214405c7231bca390e",
+      "commands": [
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake",
+          "-S",
+          "/opt/benchmark/user/worktrees/snapshot/aioi",
+          "-B",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-safety"
+        ],
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/cmake",
+          "--build",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-safety",
+          "--target",
+          "aioi_edge_exact_tests",
+          "--parallel",
+          "2"
+        ],
+        [
+          "/opt/benchmark/user/worktrees/snapshot/venv/lib/python3.14/site-packages/cmake/data/bin/ctest",
+          "--test-dir",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/edge-likelihood-20261022/publication-final-safety",
+          "-R",
+          "^edge_exact_regression$",
+          "--output-on-failure",
+          "-V"
+        ]
+      ],
+      "log_sha256": "8d68327a80171de8ad284126d6a4d8c4ac731f63225efda217f6320a0fc79d36",
+      "checks": 48384
+    },
+    "permanent_test_source_identity": {
+      "tests/unit/edge_exact_tests.cpp": {
+        "previous_path": "tests/unit/edge_likelihood_exact_tests.cpp",
+        "sha256": "83a79f8b64c9b46be27fc3dd1167e0e811c6d066fb8a3e8a1cd3101a30d92a0d"
+      },
+      "tests/unit/legacy_edge_reference.cpp": {
+        "previous_path": "tests/reference/edge_likelihood_reference.cpp",
+        "sha256": "fd8ed3fe6657cd896512eb30d5b8e0e084bf457ad6e71c6bbcbbacf090fbb6c0"
+      }
+    },
+    "fully_CMake_matched_performance": {
+      "readout": "edge-speed-readout.json",
+      "planned": 96,
+      "success": 96,
+      "whole_inference_wall_ratio": 0.9654372780445066
+    },
+    "both_cohorts_all_per_row_metrics_exact_to_fix_only": 1120
+  },
+  "limits": [
+    "A3 alone passes the registered construction-matched two-family AA gate. Other candidates and every earlier failed comparison remain recorded; this does not establish a universal speed advantage.",
+    "macOS leak detection disabled; Linux leak checking is left to the repository safety CI after push.",
+    "No Windows build was run; repository CI targets Ubuntu/macOS.",
+    "Shared-host1-repeat five-method times are descriptive, not a before/after causal speed estimate."
+  ],
+  "github_ci": "Post-push workflow result will be reported separately; no unexecuted CI check is marked passed."
+}

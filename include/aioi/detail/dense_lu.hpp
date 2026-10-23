@@ -10,10 +10,15 @@ class DenseLu {
 public:
     explicit DenseLu(std::vector<double>,bool reference=false);
     std::vector<double> solve(std::vector<double>) const;
+    // For A=I-M, M>=0: construct h>0 and certify M*h<(1-margin)*h.
+    // This is a positive witness, not an accurate solution of A*h=1.
+    // Ordinary likelihood solves retain their per-RHS residual checks.
+    std::vector<double> positive_witness(double margin) const;
     std::vector<std::vector<double>> solve_many(const std::vector<std::vector<double>>&) const;
     std::size_t working_memory_bytes() const;
     static constexpr std::size_t tile_width=8;
 private:
+    std::vector<double> substitute(std::vector<double>) const;
     std::size_t n_;
     std::vector<double> original_,a_;
     std::vector<std::size_t> pivots_;
