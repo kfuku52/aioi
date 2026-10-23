@@ -1,3 +1,8 @@
+> A separate [full-AA study](large_aa_full_performance_20261023.md) is in progress:
+> eight registered inputs/40analyses, all five methods, with explicit failed
+> format attempts and retries. Its incomplete checkpoint is separate from the
+> completed historical panels below; no new full-AA speed/accuracy claim yet.
+
 # 5手法の共通比較
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->

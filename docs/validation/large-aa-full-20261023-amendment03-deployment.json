@@ -1,0 +1,5 @@
+{
+  "status": "not-applied",
+  "reason": "Job21557801 already RUNNING at pre-mutation guard; no source or Slurm mutation performed. Execution retains v2:2CPU/4GiB/15min, uninstrumented canary.",
+  "active_driver_sha256": "b22a4f317128a6836b6228b46e7f600e5dd7009ebb469e4e2612edc0a1f60b75"
+}

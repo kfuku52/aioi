@@ -1,0 +1,42 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Full large-AA follow-up; three Fig5 families selected by descending gene count, sites, ID, plus one frozen1000-tip synthetic family; all five methods and both registered models.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/generax-fig5-nig-20261019",
+      "select": "all",
+      "namespace": "large-fig5",
+      "manifest": "datasets.json",
+      "dataset_ids": [
+        "HBG518924_sim.fit-LG+G4+I",
+        "HBG518924_sim.fit-WAG",
+        "HBG553490_sim.fit-LG+G4+I",
+        "HBG553490_sim.fit-WAG",
+        "HBG635315_sim.fit-LG+G4+I",
+        "HBG635315_sim.fit-WAG"
+      ]
+    },
+    {
+      "directory": "benchmarks/results/large-aa-full-20261023/inputs",
+      "select": "all",
+      "namespace": "scale1000"
+    }
+  ],
+  "substitution_models": [
+    "LG+G4+I",
+    "WAG"
+  ],
+  "budget_seconds": 259080,
+  "aioi_total_cap": 1000000000000,
+  "aioi_max_rounds": 100000000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "large-aa-full-baseline-20261023-v1",
+  "shared_parallel_scope": {
+    "id": "large-aa-full-20261023",
+    "maximum_workers": 10,
+    "timing": "distributed_descriptive_only"
+  },
+  "generax_newick_adapter": "safe-unquote-v1"
+}

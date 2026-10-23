@@ -1,0 +1,16 @@
+{
+  "registered_utc": "2026-10-23T11:53:30.814956+00:00",
+  "reason": "Format7negative test found escaped-quote handling: quoted a\\'b was rejected by parse-equivalence check but the intended unsupported-label error was not produced. No repair inference started because tests failed.",
+  "fix": "Tokenize an entire Newick quoted label, including doubled apostrophes, before unquoting only safe identifiers. Keep exact parse equality and all negative tests.",
+  "old_pending_repair_job": "21559433",
+  "new_collector_sha256": {
+    "fair_compare.py": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+    "fair_compare_tests.py": "c579472ec7cf26bafc95e5171340dbc1bc92be276f1c09f9f198c66cf181783c",
+    "fair_aa_linux_tests.py": "d4f652175125f9ec93f0c55afbb66dbfef90e34eac11badf3954ce9d3d695976",
+    "fair_compare_linux.py": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "generax_newick.py": "a7be4bc105e5cad5fe9496db8b3807efa84dcf48ba18c278d70dc5882070bdac"
+  },
+  "inputs_and_models_unchanged": true
+}

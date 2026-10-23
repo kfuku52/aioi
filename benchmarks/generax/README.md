@@ -1,5 +1,11 @@
 # Development-only GeneRax accuracy comparison
 
+The [full large-AA follow-up](../large_aa_full_20261023/README.md) registers40
+analyses with all five methods, explicit LG+G4+I/WAG scope, GNU collection and
+convergence-oriented round allowances. GeneRax input conversion is opt-in and
+proves exact parsed-tree equivalence; failures/limits remain in the readout.
+[Current study evidence and limits](../../docs/large_aa_full_performance_20261023.md).
+
 ## Exact AA edge-likelihood follow-up (2026-10-22)
 
 The [measured candidates](../../docs/joint_inference_performance.md) retain all

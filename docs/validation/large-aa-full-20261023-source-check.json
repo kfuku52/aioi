@@ -1,0 +1,6 @@
+{
+  "scope": "Benchmark infrastructure only; all production src/include/cmake files byte-identical to frozen0.1.6 baseline",
+  "files": 62,
+  "differences": [],
+  "mac_validation": "pass"
+}

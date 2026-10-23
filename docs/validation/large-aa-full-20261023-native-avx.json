@@ -1,0 +1,15 @@
+{
+  "registered_utc": "2026-10-23T11:02:23.680879+00:00",
+  "scope": "Untimed external candidate2 correctness, under amendment05; no production edits or speed trials before full baseline",
+  "candidate": "Native20-state AVX floating-point inside kernel with runtime guard, no FMA and ascending input-state sums; AVX suffices, AVX2 not required",
+  "source_sha256": {
+    "probe_native_avx.py": "e0c0da5e2f310fed1d15b4962469f9015fa7642a473244f80c1143098d5501e1",
+    "native_avx20_fragment.cpp": "10441790d9f02eef13cf8f9657d68c4825a1a04b718a45dcde146c4ae5545af2"
+  },
+  "checks": "Same8native regressions plus3360profiles/48phases bit-identical before/after and compile-disabled path; inspect generated vector instructions; independent full inference/pair timing/sanitizers remain later gates",
+  "resources": {
+    "cpu": 1,
+    "memory": "2G",
+    "scheduler_seconds": 900
+  }
+}

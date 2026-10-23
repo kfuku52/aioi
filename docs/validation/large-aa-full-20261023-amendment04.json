@@ -1,0 +1,21 @@
+{
+  "registered_utc": "2026-10-23T09:55:52.908312+00:00",
+  "reason": "3-day canary requests are pending; Slurm projected December17; prognosis is not completion evidence",
+  "stage": "Apply only after confirming both old canary and gate are PENDING with no run folders; never cancel active inference",
+  "driver_sha256": "a2f1a92162703ca94d88f36903825de7dd4fc576b430297636504fe26b66e8b2",
+  "canary": {
+    "scheduler_seconds": 21600,
+    "process_watchdog_seconds": 21540,
+    "justification": "Same72-tip family historical nativeLG DTLX10448s, 6h gives>2x headroom; all5 methods same safety window; timeout fails gate",
+    "diagnostic_profile": "Native canary only; do not pool its timing with primary uninstrumented40"
+  },
+  "primary": {
+    "planned": 40,
+    "watchdog_seconds": 259080,
+    "scheduler_seconds": 259200,
+    "memory_fig5": "1G",
+    "memory_1000": "16G",
+    "unchanged": true
+  },
+  "cancelled_requests": "Keep old IDs, pre-cancellation states and absence of execution as separate scheduler records"
+}

@@ -1,0 +1,13 @@
+{
+  "registered_utc": "2026-10-23T10:39:46.479464+00:00",
+  "scope": "Additional external GeneRax_DL phase diagnostic on completed72-tip canary; no native product change",
+  "driver_sha256": "550cf5a52e8cbe052eb2932019374936171efd7d7eedb0dabf21851fd79662af",
+  "reuse": "Existing external2.1.3 instrumented binary/source, verify source hashes, control and probe engine fingerprints, same original node/CPU, all result/checkpoint/rate bytes must match",
+  "limits": {
+    "cpu": 1,
+    "memory": "512M",
+    "watchdog": 880,
+    "scheduler": 900
+  },
+  "excluded_from_primary_timing": true
+}

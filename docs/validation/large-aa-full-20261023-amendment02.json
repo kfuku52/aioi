@@ -1,0 +1,14 @@
+{
+  "registered_utc": "2026-10-23T09:38:47.140582+00:00",
+  "stage": "Before any NIG study native execution; original build still pending",
+  "old_driver_sha256": "26f99bc0554b35662d393c935fe5765d908c9500577d0b128ce24043aed9eadc",
+  "new_driver_sha256": "b22a4f317128a6836b6228b46e7f600e5dd7009ebb469e4e2612edc0a1f60b75",
+  "changes": {
+    "GeneRax": "Use validated portable x86-64-v3 optimized Debug/assertions binary. Historical build-generax-debug contains build-node AVX512 and is deliberately excluded.",
+    "public_partitions": "epyc,medium,rome; no private partition access",
+    "fig5_memory": "1GiB; historical30selected family rows peak85,663,744bytes, >12xheadroom; new canary peak checked before full submission",
+    "build": "2CPU/4GiB retained, Release-only15min wall; historical full3configuration job peak3,509,384KiB/22m27s",
+    "synthetic_memory": "16GiB retained pending first measured scale peak"
+  },
+  "historical_peaks_are_not_new_version_measurements": true
+}

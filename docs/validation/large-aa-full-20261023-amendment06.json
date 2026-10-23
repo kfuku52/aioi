@@ -1,0 +1,35 @@
+{
+  "registered_utc": "2026-10-23T11:29:01.086268+00:00",
+  "reason": "All5canary normal completions/independent AA checks pass; old primary arrays remain wholly pending with projectedDecember17. Change resources, not inference work.",
+  "driver_sha256": "57d2b3cc8c3798d65f6e622e01138c62c00010c3cbffbaad145959db2cff7126",
+  "primary_analyses": 40,
+  "unchanged": "All8registered inputs and all5methods, seed0, full ML, SPR5, 10^12evaluations/10^8rounds, no native time-limit, identical binaries/input hashes.",
+  "first_attempt": {
+    "cpu": 1,
+    "scheduler_seconds": 21600,
+    "watchdog_seconds": 21540,
+    "memory_fig5": "1G",
+    "memory_1000": "8G",
+    "parallel_limits": {
+      "fig5": 6,
+      "scale1000": 4
+    }
+  },
+  "memory_basis": "72gene/36species/144pattern canary maximum89,923,584bytes.1000gene/16species/256site scale has at most~1.23GiB for3dense2000node native partial+scale slabs even if every site is distinct;8GiB first request leaves ample headroom for matrices, bounded reconciliation caches and SPR state. Real peak still unmeasured; do not call this bound total RSS.",
+  "automatic_retry": {
+    "only": [
+      "timeout",
+      "Slurm OUT_OF_MEMORY",
+      "Slurm TIMEOUT"
+    ],
+    "cpu": 1,
+    "scheduler_seconds": 259200,
+    "watchdog_seconds": 259080,
+    "memory_fig5": "2G",
+    "memory_1000": "16G",
+    "maximum_automatic_retries": 1,
+    "other_failures": "Stop for diagnosis; never numerical/model fallback"
+  },
+  "retention": "Cancel old arrays only if all40tasks PENDING and no execution folders; retain submissions/statuses. First-attempt failures/timeouts remain, retries have distinct keys and directories. Do not pool truncated times or claim matched limits across escalated rows.",
+  "adoption": "Full normal-completion baseline, independent output audit, paired timing and other registered gates still required before production changes."
+}

@@ -1,0 +1,272 @@
+{
+  "scope": "Untimed external prototypes; production C++ unchanged, performance and adoption not established",
+  "baseline_commit": "2814e623f442e142275b6ba9ccd88cc2b7c87614",
+  "model_repeats": {
+    "status": "pass",
+    "scope": "Untimed external prototype correctness only, no production edit and no optimization timing claim. Baseline/library/source remain immutable.",
+    "original_source_sha256": "b09f55892c000557fe55b922d92578caeddd2276fed6f1227e3bb13c9e878796",
+    "candidate_source_sha256": "b173499258aeb345fc256f9b12f8340b67abc08f3593fa7243f78c1f1f7f4bc2",
+    "driver_sha256": "3a7fe3d18de4f38fcf7c2d66e81d1d771b6f2ca41b54faa8938f5695264ec609",
+    "native_tests": [
+      "aioi_native_workspace_tests",
+      "aioi_shared_root_tests",
+      "aioi_sequence_preparation_tests",
+      "aioi_sequence_branch_tests",
+      "aioi_sequence_allocation_tests",
+      "aioi_sequence_transaction_tests",
+      "aioi_aa_tests",
+      "aioi_edge_exact_tests"
+    ],
+    "commands": [
+      [
+        "c++",
+        "-std=c++20",
+        "-O3",
+        "-DNDEBUG",
+        "-I/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-source/include",
+        "-I/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle",
+        "-c",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.cpp",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_native_workspace_tests.dir/tests/unit/native_workspace_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_native_workspace_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_native_workspace_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_shared_root_tests.dir/tests/unit/shared_root_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_shared_root_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_shared_root_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_sequence_preparation_tests.dir/tests/unit/sequence_preparation_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_preparation_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_preparation_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_sequence_branch_tests.dir/tests/unit/sequence_branch_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_branch_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_branch_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_sequence_allocation_tests.dir/tests/unit/sequence_allocation_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_allocation_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_allocation_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_sequence_transaction_tests.dir/tests/unit/sequence_transaction_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_transaction_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_sequence_transaction_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_aa_tests.dir/tests/unit/aa_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_aa_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_aa_tests"
+      ],
+      [
+        "c++",
+        "-O3",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_edge_exact_tests.dir/tests/unit/edge_exact_tests.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/CMakeFiles/aioi_edge_exact_tests.dir/tests/unit/legacy_edge_reference.cpp.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/likelihood.o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/libaioi_core.a",
+        "-L/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-lhmsbeagle",
+        "-Wl,-rpath,/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib",
+        "-ldl",
+        "-pthread",
+        "-o",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_edge_exact_tests"
+      ],
+      [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/model-repeat-functional/aioi_edge_exact_tests"
+      ]
+    ],
+    "completed_utc": "2026-10-23T10:54:12.455935+00:00"
+  },
+  "native_avx": {
+    "status": "pass",
+    "scope": "Untimed external native AVX20 prototype; independent-state sums retain ascending input-state order, no FMA; runtime AVX guard and build-disabled path. No production edit or speed claim.",
+    "baseline_source_sha256": "b09f55892c000557fe55b922d92578caeddd2276fed6f1227e3bb13c9e878796",
+    "candidate_source_sha256": "433831ad8cde2fc149175ff9b69aba6c130d78c728c2ee5fa07805dab6df17e8",
+    "fragment_sha256": "10441790d9f02eef13cf8f9657d68c4825a1a04b718a45dcde146c4ae5545af2",
+    "driver_sha256": "e0c0da5e2f310fed1d15b4962469f9015fa7642a473244f80c1143098d5501e1",
+    "tests": [
+      "aioi_native_workspace_tests",
+      "aioi_shared_root_tests",
+      "aioi_sequence_preparation_tests",
+      "aioi_sequence_branch_tests",
+      "aioi_sequence_allocation_tests",
+      "aioi_sequence_transaction_tests",
+      "aioi_aa_tests",
+      "aioi_edge_exact_tests"
+    ],
+    "profile_sha256": {
+      "baseline": "61918ccae8f90f0665325a016767265717a3301b322f050843dd175a75d311d6",
+      "candidate": "61918ccae8f90f0665325a016767265717a3301b322f050843dd175a75d311d6",
+      "disabled": "61918ccae8f90f0665325a016767265717a3301b322f050843dd175a75d311d6"
+    },
+    "cpu_flags": "flags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd amd_ppin cppc amd_ibpb_ret arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid overflow_recov succor smca fsrm flush_l1d debug_swap ibpb_exit_to_user",
+    "completed_utc": "2026-10-23T11:05:59.283815+00:00"
+  },
+  "harness_mac": {
+    "status": "pass",
+    "scope": "Benchmark harness/CMake changes only; runtimeC++ source remains baseline0.1.6. No speed claim.",
+    "commands": [
+      {
+        "label": "configure",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+          "-S",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/harness-source-v2",
+          "-B",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/harness-mac-v2-build-v2",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=ON",
+          "-DAIOI_BUILD_BENCHMARKS=ON",
+          "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+          "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3",
+          "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+        ]
+      },
+      {
+        "label": "build",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+          "--build",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/harness-mac-v2-build-v2",
+          "--parallel",
+          "2"
+        ]
+      },
+      {
+        "label": "ctest",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+          "--test-dir",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/harness-mac-v2-build-v2",
+          "--output-on-failure",
+          "-j2"
+        ]
+      },
+      {
+        "label": "generator",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/harness-mac-v2-build-v2/aioi_aa_fixture_generator",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/harness-generator-replay-v2",
+          "256",
+          "2026102305"
+        ]
+      }
+    ],
+    "overlay_source_sha256": {
+      "CMakeLists.txt": "28cf05a6640f02b32f90de352ed7ad2e21b8395dbc532567af260d12c3266c7f",
+      "benchmarks/generax/fair_compare.py": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+      "benchmarks/generax/fair_compare_tests.py": "c579472ec7cf26bafc95e5171340dbc1bc92be276f1c09f9f198c66cf181783c",
+      "benchmarks/generax/fair_aa_linux_tests.py": "f3f0177c8dcda0a3159cf4216508d11127db0d1626263e288a7bd6217debdcda",
+      "benchmarks/generax/generax_newick.py": "a7be4bc105e5cad5fe9496db8b3807efa84dcf48ba18c278d70dc5882070bdac",
+      "benchmarks/large_aa_full_20261023/generate_aa.cpp": "309141125d128dfee86ee38a31a411a220dbc3ff8de6033b9bdb4a44f9e924bc"
+    },
+    "generator_matches_frozen_GNU": true,
+    "binary_sha256": "77c9ed0c26c6fb4cc93517710cbec54888444d1c3c057620031d4fdbeeb2dd82",
+    "completed_utc": "2026-10-23T12:21:40.066988+00:00"
+  },
+  "harness_linux": {
+    "status": "pass",
+    "source_sha256": {
+      "fair_compare.py": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+      "fair_compare_tests.py": "c579472ec7cf26bafc95e5171340dbc1bc92be276f1c09f9f198c66cf181783c",
+      "fair_aa_linux_tests.py": "d4f652175125f9ec93f0c55afbb66dbfef90e34eac11badf3954ce9d3d695976",
+      "fair_compare_linux.py": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+      "conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+      "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+      "generax_newick.py": "a7be4bc105e5cad5fe9496db8b3807efa84dcf48ba18c278d70dc5882070bdac"
+    }
+  }
+}

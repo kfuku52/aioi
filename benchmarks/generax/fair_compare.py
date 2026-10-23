@@ -30,6 +30,8 @@ from trees import parse, summary
 
 ROOT = Path(__file__).resolve().parents[2]
 METHODS = ('GeneRax_DL', 'GeneRax_DTL', 'aioi_DL', 'aioi_DTL', 'aioi_DTLX')
+AA_MODELS = ('LG+G4+I', 'WAG')
+SUBSTITUTION_MODELS = ('JC', *AA_MODELS)
 OVERRIDES = dict(OMP_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1', VECLIB_MAXIMUM_THREADS='1')
 ENV = dict(os.environ, **OVERRIDES)
 
@@ -157,6 +159,9 @@ def relocated(p, base):
 
 
 def datasets(recipe):
+    allowed = recipe.get('substitution_models', ['JC'])
+    if not allowed or any(m not in SUBSTITUTION_MODELS for m in allowed):
+        raise ValueError('Unsupported registered substitution-model scope')
     rows = []
     for source in recipe['sources']:
         base = (ROOT / source['directory']).resolve()
@@ -195,8 +200,11 @@ def datasets(recipe):
                      species=len(summary(parse(paths['species'].read_text()))[0]),
                      mapping_link=''.join(f'{g} {s}\n' for g, s in mapping),
                      eta_true=d.get('eta_true', 0 if d.get('regime') == 'DL' else None))
-            if d['model'] != 'JC':
-                raise ValueError('This protocol implements JC only; no substitution fallback')
+            if d['model'] not in allowed:
+                raise ValueError('Substitution model outside registered suite; no substitution fallback')
+            datatype = d.get('datatype', 'dna')
+            if datatype != ('aa' if d['model'] in AA_MODELS else 'dna'):
+                raise ValueError('Registered datatype and substitution model disagree')
             rows.append(d)
     if len({d['id'] for d in rows}) != len(rows):
         raise ValueError('Duplicate dataset identifiers')
@@ -208,14 +216,17 @@ def command(d, method, binary, cfg, folder):
     p = d['paths']
     if method.startswith('aioi'):
         args = [str(binary), 'infer', '--species-tree', p['species'], '--gene-tree', p['initial'],
-                '--alignment', p['alignment'], '--mapping', p['mapping'], '--datatype', 'dna', '--model', 'JC',
+                '--alignment', p['alignment'], '--mapping', p['mapping'], '--datatype', d.get('datatype', 'dna'), '--model', d.get('model', 'JC'),
                 '--parameter-mode', 'ml', '--reconciliation', model]
         if model == 'DTLX':
             args += ['--x-rate', 'auto']
         args += ['--root-search', 'all', '--root-support', 'off', '--topology-moves', 'spr',
                  '--spr-radius', str(cfg['spr_radius']), '--candidate-refinements', '24',
-                 '--max-evaluations', str(cfg['aioi_total_cap'] - 29), '--max-rounds', '100',
+                 '--max-evaluations', str(cfg['aioi_total_cap'] - 29), '--max-rounds', str(cfg.get('aioi_max_rounds', 100)),
                  '--threads', '1', '--seed', str(cfg['seed']), '--prefix', str(folder / 'aioi')]
+        if 'progress_interval_seconds' in cfg:
+            args += ['--progress-log', str(folder / 'progress.jsonl'),
+                     '--progress-interval', str(cfg['progress_interval_seconds'])]
         return args
     return [str(binary), '--families', str(folder / 'families.txt'), '--species-tree', p['species'],
             '--strategy', 'SPR', '--rec-model', 'Undated' + model, '--prefix', str(folder / 'generax'),
@@ -224,7 +235,23 @@ def command(d, method, binary, cfg, folder):
 
 
 def families_text(d, mapping):
-    return '[FAMILIES]\n- family\n' + f"starting_gene_tree = {d['paths']['initial']}\nalignment = {d['paths']['alignment']}\nmapping = {mapping}\nsubst_model = JC\n"
+    return '[FAMILIES]\n- family\n' + f"starting_gene_tree = {d['paths']['initial']}\nalignment = {d['paths']['alignment']}\nmapping = {mapping}\nsubst_model = {d.get('model', 'JC')}\n"
+
+
+def generax_trees(d, cfg):
+    adapter = cfg.get('generax_newick_adapter')
+    if adapter is None:
+        return {}
+    from generax_newick import IDENTIFIER, safe_unquote
+    if adapter != IDENTIFIER:
+        raise ValueError('Unsupported registered GeneRax Newick adapter')
+    derived = {}
+    for role in ('species', 'initial'):
+        original = Path(d['paths'][role]).read_text()
+        converted = safe_unquote(original)
+        if converted != original:
+            derived[role] = converted
+    return derived
 
 
 def identity(d, method, binary, cfg, machine, rep):
@@ -243,6 +270,16 @@ def identity(d, method, binary, cfg, machine, rep):
     if method.startswith('GeneRax'):
         normalized = dict(d, paths={name: '/INPUT/' + name for name in d['paths']})
         value['families_config'] = families_text(normalized, '/INPUT/mapping.link')
+        derived = generax_trees(d, cfg)
+        if derived:
+            value['input_derivation'] = dict(
+                adapter=cfg['generax_newick_adapter'],
+                source_sha256=sha(Path(__file__).with_name('generax_newick.py')),
+                original_inputs={name: value['inputs'][name] for name in derived})
+            for name, text in derived.items():
+                value['inputs'][name] = hashlib.sha256(text.encode()).hexdigest()
+    if 'shared_parallel_scope' in cfg:
+        value['shared_parallel_scope'] = json.loads(json.dumps(cfg['shared_parallel_scope'], allow_nan=False))
     return value
 
 
@@ -335,7 +372,27 @@ def legacy_import(d, key, folder, cfg, machine):
     return True
 
 
-def outputs(folder, method, cfg):
+def external_aa_model(folder, substitution_model):
+    """Check the last saved empirical model, beyond the requested config text."""
+    if substitution_model not in AA_MODELS:
+        raise ValueError('Unsupported registered AA model')
+    checkpoints = list(folder.glob('generax/gene_optimization_*/checkpoints/family'))
+    if not checkpoints:
+        raise ValueError('Missing GeneRax saved AA model')
+    checkpoint = max(checkpoints, key=lambda p: int(p.parent.parent.name.rsplit('_', 1)[1]))
+    lines = checkpoint.read_text().splitlines()
+    if len(lines) < 2:
+        raise ValueError('Incomplete GeneRax saved AA model')
+    model = lines[1]
+    expected_complex = substitution_model == 'LG+G4+I'
+    if (model.split('+', 1)[0] != ('LG' if expected_complex else 'WAG') or
+            (expected_complex and ('+G4m{' not in model or not re.search(r'\+I[UO]?\{', model))) or
+            (not expected_complex and ('+G' in model or '+I' in model))):
+        raise ValueError('GeneRax saved AA model violates registered contract')
+    return model
+
+
+def outputs(folder, method, cfg, substitution_model='JC'):
     """Validate method identity and budget before making any result eligible."""
     path = folder / 'aioi.gene_tree.nwk' if method.startswith('aioi') else folder / 'generax/results/family/geneTree.newick'
     if not path.is_file():
@@ -344,7 +401,8 @@ def outputs(folder, method, cfg):
     if method.startswith('aioi'):
         r = read(folder / 'aioi.run.json')
         m, s = r['model'], r['search']
-        if not (m['reconciliation'] == method.split('_')[1] and m['substitution'] == 'JC' and
+        if not (m.get('datatype', 'dna') == ('aa' if substitution_model in AA_MODELS else 'dna') and
+                m['reconciliation'] == method.split('_')[1] and m['substitution'] == substitution_model and
                 m['parameter_mode'] == 'ml' and m['criterion'] == 'ml' and m['x_penalty'] == 0 and
                 r['runtime']['threads'] == 1 and r['msc_eta'] is None and r['local_msc'] is None and
                 s['final_verification_evaluations'] == 1):
@@ -355,6 +413,9 @@ def outputs(folder, method, cfg):
         value.update(eta=m['eta'], objective=r['scores']['objective_value'], counted_evaluations=count,
                      stop_reason=s['stop_reason'], estimated_parameters=m)
     else:
+        config = (folder / 'input-config/families.txt').read_text()
+        if re.findall(r'^subst_model = (.+)$', config, re.MULTILINE) != [substitution_model]:
+            raise ValueError('GeneRax substitution model violates registered contract')
         log = (folder / 'stdout.log').read_text()
         if 'GeneRax 2.1.3' not in log or 'compiled without MPI' not in log + (folder / 'stderr.log').read_text():
             raise ValueError('Expected audited single-process GeneRax 2.1.3')
@@ -368,6 +429,8 @@ def outputs(folder, method, cfg):
         rates = re.search(r'Reconciliation rates = (.*)', value['external_stats'])
         if not rates or len(rates[1].split()) != (2 if method == 'GeneRax_DL' else 3):
             raise ValueError('GeneRax final rate dimensions do not match model')
+        if substitution_model in AA_MODELS:
+            value['external_substitution_model'] = external_aa_model(folder, substitution_model)
     return value
 
 
@@ -382,7 +445,7 @@ def row(d, method, rep, folder, entry, cfg, reuse):
         r['status'] = 'late-output'
     if eligible:
         try:
-            r.update(outputs(folder, method, cfg))
+            r.update(outputs(folder, method, cfg, d.get('model', 'JC')))
             r['metrics'] = metrics(parse(Path(d['paths']['truth']).read_text()), parse(Path(r['tree_path']).read_text()))
             if method == 'aioi_DTLX' and d['eta_true'] is not None:
                 r['eta_absolute_error'] = abs(r['eta'] - d['eta_true'])
@@ -486,6 +549,9 @@ def render(cfg, result, session):
 
 
 def main():
+    if platform.system() == 'Linux':
+        from fair_compare_linux import install
+        install(globals())
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--suite', type=Path, default=ROOT / 'benchmarks/generax/fair_suite.json')
     p.add_argument('--aioi', type=Path, required=True, help='Explicit measured binary; never silently select a historical build')
@@ -500,11 +566,18 @@ def main():
     p.add_argument('--no-import', action='store_true')
     o = p.parse_args()
     cfg = read(o.suite)
+    selected_methods = cfg.get('methods', METHODS)
+    if not selected_methods or len(set(selected_methods)) != len(selected_methods) or any(m not in METHODS for m in selected_methods):
+        p.error('Registered methods must be a nonempty unique subset of the five methods')
     for field in ['budget_seconds', 'aioi_total_cap', 'repetitions', 'timing_epoch']:
         if getattr(o, field) is not None:
             cfg[field] = getattr(o, field)
     if not math.isfinite(cfg['budget_seconds']) or cfg['budget_seconds'] <= 0 or cfg['aioi_total_cap'] <= 29 or cfg['repetitions'] < 1:
         p.error('Positive finite budget, cap >29 and repetitions >=1 required')
+    if type(cfg.get('aioi_max_rounds', 100)) is not int or cfg.get('aioi_max_rounds', 100) < 1:
+        p.error('aioi_max_rounds must be a positive integer')
+    if 'progress_interval_seconds' in cfg and (type(cfg['progress_interval_seconds']) not in (int, float) or not math.isfinite(cfg['progress_interval_seconds']) or cfg['progress_interval_seconds'] <= 0):
+        p.error('progress_interval_seconds must be positive and finite')
     machine = host()
     engines = dict(aioi=engine(o.aioi), GeneRax=engine(o.generax))
     data = datasets(cfg)
@@ -516,6 +589,8 @@ def main():
                     wall_protocol='Single process, common deadline; convergence allowed; no extraction from killed/late runs',
                     reuse='Exact execution key and complete output checksum inventory. Analysis/true tree excluded from inference identity.',
                     input_selection=cfg.get('admission', cfg.get('description', 'Prespecified source selection; no outcome selection')))
+    if cfg.get('generax_newick_adapter') is not None:
+        protocol['adapter_sha256'] = sha(Path(__file__).with_name('generax_newick.py'))
     dump(session / 'protocol.json', protocol)
     shutil.copy(__file__, session / 'fair_compare.py')
     rows = []
@@ -523,7 +598,7 @@ def main():
         for rep in range(cfg['repetitions']):
             for index, d in enumerate(data):
                 offset = (index + rep) % 5
-                order = METHODS[offset:] + METHODS[:offset]
+                order = [m for m in METHODS[offset:] + METHODS[:offset] if m in selected_methods]
                 for method in order:
                     binary = engines[method.split('_')[0]]
                     r = dict(dataset=d['id'], family=d['family'], suite=d['suite'], sites=d['sites'], genes=d['genes'], species=d['species'],
@@ -550,8 +625,14 @@ def main():
                                         inputs = cache / 'inputs' / digest(key)
                                         inputs.mkdir(parents=True, exist_ok=True)
                                         (inputs / 'mapping.link').write_text(d['mapping_link'])
-                                        text = families_text(d, inputs / 'mapping.link')
+                                        effective = dict(d, paths=dict(d['paths']))
+                                        for role, text in generax_trees(d, cfg).items():
+                                            derived = inputs / (role + '.nwk')
+                                            derived.write_text(text)
+                                            effective['paths'][role] = str(derived)
+                                        text = families_text(effective, inputs / 'mapping.link')
                                         (inputs / 'families.txt').write_text(text)
+                                        args = command(effective, method, Path(binary['path']), cfg, folder)
                                         args[args.index('--families') + 1] = str(inputs / 'families.txt')
                                     measurement = execute(args, folder, time.perf_counter() + cfg['budget_seconds'])
                                     if method.startswith('GeneRax'):
@@ -571,6 +652,8 @@ def main():
     # Changes during a long run must not quietly become a valid final report.
     if engine(o.aioi) != engines['aioi'] or engine(o.generax) != engines['GeneRax']:
         raise RuntimeError('Executable/library changed during measurement; inspect session')
+    if cfg.get('generax_newick_adapter') is not None and sha(Path(__file__).with_name('generax_newick.py')) != protocol['adapter_sha256']:
+        raise RuntimeError('GeneRax Newick adapter changed during measurement')
     datasets(cfg)  # Recheck frozen source inputs.
     result = aggregate(rows, data)
     dump(session / 'summary.json', result)

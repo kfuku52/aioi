@@ -1,0 +1,7 @@
+{
+  "registered_utc": "2026-10-23T09:37:00.937840+00:00",
+  "reason": "NIG baseline build pending Priority, estimated2026-10-24; no NIG native execution yet",
+  "supplement": "Same selected median large family HBG518924_sim, LG+G4+I, all5methods, completed inference on shared Mac; descriptive timing only; keep original NIG40 planned rows",
+  "synthetic_clarification": "The timing generator tree is deterministic balanced; tree_seed denotes generator argument, not random topology. Only AA alignment is independently sampled.",
+  "mac_driver_sha256": "754e42b9ff919d42b0a5f8b221bf479952e2dc35fd204233c51e771d0cb82b7a"
+}

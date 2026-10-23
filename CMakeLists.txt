@@ -54,6 +54,8 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.6-dev")
 if(AIOI_BUILD_BENCHMARKS)
+    add_executable(aioi_aa_fixture_generator benchmarks/large_aa_full_20261023/generate_aa.cpp)
+    target_link_libraries(aioi_aa_fixture_generator PRIVATE aioi_core)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
     add_executable(aioi_efficiency_benchmark benchmarks/efficiency.cpp)
@@ -296,6 +298,10 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
     endif()
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME five_method_cache_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/fair_compare_tests.py")
+    add_test(NAME five_method_aa_linux_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/fair_aa_linux_tests.py")
     add_test(NAME dated_independent_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/dated_ode_verify.py"
         --executable "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/dated-oracle")

@@ -1,0 +1,11 @@
+{
+  "registered_utc": "2026-10-23T09:44:07.653029+00:00",
+  "stage": "NIG build remains pending, no native runs started",
+  "old_driver_sha256": "b22a4f317128a6836b6228b46e7f600e5dd7009ebb469e4e2612edc0a1f60b75",
+  "new_driver_sha256": "5ca9f2452fd6e2681859f6c7321396d64f39a82fb0ad1e3321a18a1b7f53be51",
+  "changes": {
+    "build": "One allocated CPU, matching serial compile and CTest; keep4GiB and30min. Fits available one-core public slots without reducing memory below prior full-job peak.",
+    "canary": "Add existing opt-in phase instrumentation to native5-method canary only; diagnostic timings never pooled with uninstrumented full40.",
+    "memory_gate": "Every canary measured peak must be below512MiB before submitting Fig5 cells with1GiB. Synthetic16GiB retained."
+  }
+}

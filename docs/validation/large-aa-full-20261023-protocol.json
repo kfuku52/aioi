@@ -1,0 +1,82 @@
+{
+  "schema": "aioi-large-aa-full-protocol-1",
+  "registered_utc": "2026-10-23T09:30:44.561299+00:00",
+  "baseline_commit": "2814e623f442e142275b6ba9ccd88cc2b7c87614",
+  "baseline_version": "0.1.6-dev",
+  "source_archive_sha256": "65017f208e39ce76a7b5edc021ded764d7472c313b9c3ca5530c2e8859dbbfd4",
+  "selected_fig5": [
+    {
+      "family": "HBG635315_sim",
+      "genes": 104,
+      "sites": 184
+    },
+    {
+      "family": "HBG518924_sim",
+      "genes": 72,
+      "sites": 296
+    },
+    {
+      "family": "HBG553490_sim",
+      "genes": 72,
+      "sites": 244
+    }
+  ],
+  "selection": "Descending gene count, then sites, then family ID, before consulting completion or accuracy; all2models/all5methods",
+  "synthetic": {
+    "species": 16,
+    "genes": 1000,
+    "sites": 256,
+    "tree_seed": 2026102305,
+    "alignment_seed": 2026102305,
+    "generating_model": "LG+G4+I",
+    "gamma_shape": 0.45,
+    "invariant_fraction": 0.3,
+    "initial": "Frozen generating tree; scale/work fixture, not Fig5 random-start accuracy"
+  },
+  "planned": 40,
+  "canary": {
+    "family": "HBG518924_sim",
+    "model": "LG+G4+I",
+    "methods": [
+      "GeneRax_DL",
+      "GeneRax_DTL",
+      "aioi_DL",
+      "aioi_DTL",
+      "aioi_DTLX"
+    ],
+    "separate": true,
+    "gate": "All5success, inventories and independent final verification before full40"
+  },
+  "execution": {
+    "cpu_per_command": 1,
+    "memory_fig5": "4G",
+    "memory_1000": "16G",
+    "watchdog_seconds": 259080,
+    "scheduler_seconds": 259200,
+    "threads": 1,
+    "rate_fitting": "Single family full ML, not pooled rates",
+    "native_caps": "10^12 evaluations/10^8rounds; any cap exit remains partial",
+    "progress_interval_seconds": 30
+  },
+  "collector_sha256": {
+    "fair_compare_linux.py": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "fig5_pilot_verify.py": "484f8cbcef93ea56858939bd932fd5b270e6acc95baae93e7c42b3b567070ccc",
+    "conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+    "fair_compare.py": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2",
+    "fig5_pilot_study.py": "9b4a1fea48b23579612b2f78003331bb723e3251b470ddf011473ace801be4c3",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943"
+  },
+  "optimization": {
+    "only_after_full_baseline": true,
+    "paired_repeats": 3,
+    "warmups": 1,
+    "gate": {
+      "large_wall_geomean_max": 0.95,
+      "large_cell_median_max": 1.05,
+      "large_rss_median_max": 1.1
+    },
+    "small_tradeoff": "User permits small runtime regressions; report them; no precision/model/search reduction",
+    "correctness": "Equivalent scores, trees, parameters and work; independent references; full BEAGLE1e-7 unchanged"
+  },
+  "full_check": "CMake Release/references/full sanitizer; standing five-method and new suite on actual final binary; install/immutable bundle checks"
+}

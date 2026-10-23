@@ -1,5 +1,19 @@
 # Implementation status
 
+## Large-AA full inference: study and exact format support (2026-10-23)
+
+The registered40-analysis AA follow-up retains all5methods,3size-selected Fig.5
+families and one1000-tip scale input, each under LG+G4+I/WAG. Baseline0.1.6-dev
+GNU references67/67 and all5separate canaries pass. The historical12:45UTC
+checkpoint has31/40distinct normal outputs after one exact format repair; the
+full final comparison/audit and performance adoption remain pending. GeneRax's
+quoted-Newick input failures are preserved; an explicit adapter proves full
+parsed-tree equivalence and records actual/original input hashes. Linux26harness
+tests and Mac70/70CMake/CTest pass; the native development generator matches
+frozen GNU bytes on Mac. Two external prototypes pass8native regressions each;
+AVX on/off retains3360profile hashes. No production C++ optimization is adopted
+by these preliminary checks. [Scope, limits and evidence](large_aa_full_performance_20261023.md).
+
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
 

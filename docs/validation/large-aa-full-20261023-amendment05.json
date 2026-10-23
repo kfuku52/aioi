@@ -1,0 +1,11 @@
+{
+  "registered_utc": "2026-10-23T10:52:53.096512+00:00",
+  "reason": "Completed DL canary profile identifies sequence/native preparation cost, while all-five canary and primary comparison continue; avoid idle time without changing baseline",
+  "clarification": "Allow untimed external prototype correctness checks while the immutable full baseline runs. Production edits, optimization timing/adoption decisions remain after the full baseline; no accuracy-based method selection.",
+  "candidate": "Retain structural subtree pattern classes/slab layout across substitution updates; invalidate all numeric keys, matrices and messages.",
+  "driver_sha256": "3a7fe3d18de4f38fcf7c2d66e81d1d771b6f2ca41b54faa8938f5695264ec609",
+  "cpu": 1,
+  "memory": "2G",
+  "scheduler_seconds": 900,
+  "completion": "All8independent/native/AA/branch/transaction/allocation regressions must pass; any failed functional gate blocks adoption; no performance claim from this run."
+}
