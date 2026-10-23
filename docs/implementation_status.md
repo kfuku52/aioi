@@ -1,5 +1,22 @@
 # Implementation status
 
+## Native branch-row kernels: individual integration (2026-10-23)
+
+The x86 fixed4/20-state inside/outside kernels reorder independent output-state
+work while retaining each input-state sum, scaling and normalization order.
+ARM retains the original arithmetic because the initial ARM20-state prototype
+changed floating-point bits. Generic custom-state behavior remains available.
+GNU native51/51 and3,360 profile/48phase hashes match baseline exactly; the
+portable ARM path also matches the frozen baseline hashes. Two complete AA
+families/model pairs give64/64 successful native processes with exact records,
+trees and traces. Four huge inference-prefix conditions give32/32 partial exits6,
+zero failed/timeout/missing, wall geometric ratio0.887865, each cell median<=0.980232
+and peak RSS ratio<=1.000092. These are two tree seeds/three AA conditions, not
+four independent biological families or converged maximum-scale ML inference.
+The registered AA1000 condition uses15000 evaluations, other conditions60000;
+work is identical within each pair. Public integration delivery checks continue
+separately on the combined0.1.5-dev candidate; no push is claimed at this stage.
+
 ## Delivery0.1.4-dev: sequence kernels and huge-data confirmation (2026-10-23)
 
 The guarded20-state AVX kernel and exact identity-category shortcut are integrated

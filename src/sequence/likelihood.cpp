@@ -19,6 +19,90 @@
 
 namespace aioi {
 namespace {
+
+// The x86 baseline preserves the same arithmetic after loop interchange.
+// ARM Clang contracts the original 20-state loop differently; retain that
+// audited arithmetic until a separate exact-order ARM implementation passes.
+#if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
+constexpr bool native_fixed_rows=true;
+#else
+constexpr bool native_fixed_rows=false;
+#endif
+// Vectorize independent output states. Every state retains the original
+// ascending input-state sum, normalization and log-scale addition order.
+template<std::size_t N>
+std::array<double,N*N> transpose_native(const double* matrix) {
+    std::array<double,N*N> out;
+    for(std::size_t j=0;j<N;++j) for(std::size_t i=0;i<N;++i)
+        out[j*N+i]=matrix[i*N+j];
+    return out;
+}
+template<std::size_t N>
+void native_inside_rows(double* out,double* scales,const double* a,const double* as,
+                        const double* c,const double* cs,const double* am,const double* cm,
+                        std::size_t sites,std::size_t cats,std::size_t cat,bool identity) {
+    std::array<double,N*N> at{},ct{};
+    if(!identity) {at=transpose_native<N>(am);ct=transpose_native<N>(cm);}
+    for(std::size_t site=0;site<sites;++site) {
+        const auto k=site*cats+cat,offset=k*N;
+        scales[k]=as[k]+cs[k];
+        double maximum=0;
+        if(identity) {
+            for(std::size_t i=0;i<N;++i) {
+                const double value=a[offset+i]*c[offset+i];out[offset+i]=value;
+                maximum=std::max(maximum,value);
+            }
+        } else {
+            std::array<double,N> x{},y{};
+            for(std::size_t j=0;j<N;++j) for(std::size_t i=0;i<N;++i) {
+                x[i]+=at[j*N+i]*a[offset+j];y[i]+=ct[j*N+i]*c[offset+j];
+            }
+            for(std::size_t i=0;i<N;++i) {out[offset+i]=x[i]*y[i];maximum=std::max(maximum,out[offset+i]);}
+        }
+        if(maximum>0) {
+            for(std::size_t i=0;i<N;++i) out[offset+i]/=maximum;
+            scales[k]+=std::log(maximum);
+        } else scales[k]=-std::numeric_limits<double>::infinity();
+    }
+}
+template<std::size_t N>
+void native_sibling_rows(double* out,double* scales,const double* source,const double* ss,
+                         const double* sibling,const double* bs,const double* matrix,
+                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity) {
+    std::array<double,N*N> mt{};if(!identity) mt=transpose_native<N>(matrix);
+    for(std::size_t site=0;site<sites;++site) {
+        const auto k=site*cats+cat,offset=k*N;
+        if(identity) {
+            for(std::size_t i=0;i<N;++i) out[offset+i]=source[offset+i]*sibling[offset+i];
+        } else {
+            std::array<double,N> sum{};
+            for(std::size_t j=0;j<N;++j) for(std::size_t i=0;i<N;++i)
+                sum[i]+=mt[j*N+i]*sibling[offset+j];
+            for(std::size_t i=0;i<N;++i) out[offset+i]=source[offset+i]*sum[i];
+        }
+        const double maximum=*std::max_element(out+offset,out+offset+N);
+        if(maximum!=0) for(std::size_t i=0;i<N;++i) out[offset+i]/=maximum;
+        const double logscale=maximum==0?-std::numeric_limits<double>::infinity():std::log(maximum);
+        scales[k]=ss[k];scales[k]+=bs[k]+logscale;
+    }
+}
+template<std::size_t N>
+void native_propagated_rows(double* out,double* scales,const double* source,const double* ss,
+                            const double* matrix,std::size_t sites,std::size_t cats,
+                            std::size_t cat,bool identity) {
+    for(std::size_t site=0;site<sites;++site) {
+        const auto k=site*cats+cat,offset=k*N;
+        std::array<double,N> sum{};
+        if(identity) std::copy_n(source+offset,N,sum.data());
+        else for(std::size_t i=0;i<N;++i) for(std::size_t j=0;j<N;++j)
+            sum[j]+=source[offset+i]*matrix[i*N+j];
+        const double maximum=*std::max_element(sum.begin(),sum.end());
+        if(maximum!=0) for(double& value:sum) value/=maximum;
+        std::copy_n(sum.data(),N,out+offset);
+        scales[k]=ss[k];scales[k]+=maximum==0?-std::numeric_limits<double>::infinity():std::log(maximum);
+    }
+}
+
 void checked(int code, const char* operation) {
     if (code < 0) throw Error(ExitCode::numerical,std::string("BEAGLE ")+operation+" failed: "+std::to_string(code));
 }
@@ -392,6 +476,7 @@ struct SequenceLikelihood::Impl {
             if(incremental&&native_keys[id]==node_tokens[id]) continue;
             timing_count(TimingCounter::native_partials);
             auto values=native_partials[id];auto scales=native_scales[id];std::fill(values.begin(),values.end(),0);std::fill(scales.begin(),scales.end(),0);
+            if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*substitution.states;
                 if(node.leaf()) {auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<substitution.states;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
@@ -406,6 +491,26 @@ struct SequenceLikelihood::Impl {
                     }
                     if(maximum>0) {for(unsigned i=0;i<substitution.states;++i) values[offset+i]/=maximum;scales[k]+=std::log(maximum);}else scales[k]=-std::numeric_limits<double>::infinity();
                 }
+            }
+            } else {
+            if(node.leaf()) {
+                for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                    const auto offset=(site*cats+cat)*substitution.states;
+                    auto mask=patterns.masks[site][dependencies[id][1]];
+                    for(unsigned i=0;i<substitution.states;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;
+                }
+            } else {
+                if(node.children.size()!=2) unsupported("Edge likelihood requires binary tree");
+                const auto a=node.children[0],c=node.children[1];
+                for(std::size_t cat=0;cat<cats;++cat) {
+                    auto kernel=substitution.states==20?native_inside_rows<20>:native_inside_rows<4>;
+                    kernel(values.data(),scales.data(),native_partials[a].data(),native_scales[a].data(),
+                           native_partials[c].data(),native_scales[c].data(),
+                           native_matrices[a].data()+cat*substitution.states*substitution.states,
+                           native_matrices[c].data()+cat*substitution.states*substitution.states,
+                           sites,cats,cat,substitution.rates[cat]==0);
+                }
+            }
             }
             native_keys[id]=node_tokens[id];
         }
@@ -433,6 +538,7 @@ struct SequenceLikelihood::Impl {
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
+        if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
         for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
             const auto k=site*cats+cat,offset=k*substitution.states;
             if(substitution.rates[cat]==0) {
@@ -446,6 +552,15 @@ struct SequenceLikelihood::Impl {
             // Preserve the original two additions and normalization order.
             m.scales[k]=source.scales[k];m.scales[k]+=native_scales[sibling][k]+normalize(m.values.data()+offset);
         }
+        } else {
+        for(std::size_t cat=0;cat<cats;++cat) {
+            auto kernel=substitution.states==20?native_sibling_rows<20>:native_sibling_rows<4>;
+            kernel(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                   native_partials[sibling].data(),native_scales[sibling].data(),
+                   native_matrices[sibling].data()+cat*substitution.states*substitution.states,
+                   sites,cats,cat,substitution.rates[cat]==0);
+        }
+        }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
     void propagated_message(const Tree& tree,NodeId child) {
@@ -454,11 +569,20 @@ struct SequenceLikelihood::Impl {
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
+        if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
         for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
             const auto k=site*cats+cat,offset=k*substitution.states;
             if(substitution.rates[cat]==0) std::copy_n(source.values.data()+offset,substitution.states,m.values.data()+offset);
             else for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
             m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
+        }
+        } else {
+        for(std::size_t cat=0;cat<cats;++cat) {
+            auto kernel=substitution.states==20?native_propagated_rows<20>:native_propagated_rows<4>;
+            kernel(m.values.data(),m.scales.data(),source.values.data(),source.scales.data(),
+                   native_matrices[child].data()+cat*substitution.states*substitution.states,
+                   sites,cats,cat,substitution.rates[cat]==0);
+        }
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
