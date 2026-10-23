@@ -1,0 +1,118 @@
+{
+  "status": "pass",
+  "scope": "Separate instrumented GeneRax_DL diagnostic, same frozen72-tip input, model, original control node/CPU. Excluded from primary speed estimates.",
+  "measurement": {
+    "folder": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/profile-generax-DL",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 198.61226268485188,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "process_peak_rss_bytes": 23592960,
+    "cpu_seconds": 197.09
+  },
+  "outputs_equal": true,
+  "phases": {
+    "branch_optimization": {
+      "calls": 32179,
+      "inclusive_seconds": 139.5311780060003,
+      "exclusive_seconds": 53.8350188959999
+    },
+    "candidate_scoring": {
+      "calls": 63338,
+      "inclusive_seconds": 192.18254513800008,
+      "exclusive_seconds": 0.7208903560000001
+    },
+    "global_branch_optimization": {
+      "calls": 10,
+      "inclusive_seconds": 0.323083969,
+      "exclusive_seconds": 0.323083969
+    },
+    "reconciliation_evaluate": {
+      "calls": 33013,
+      "inclusive_seconds": 1.9424610309999988,
+      "exclusive_seconds": 1.9424610309999988
+    },
+    "reconciliation_set_rates": {
+      "calls": 534,
+      "inclusive_seconds": 0.0007258699999999996,
+      "exclusive_seconds": 0.0007258699999999996
+    },
+    "seq_evaluate": {
+      "calls": 459312,
+      "inclusive_seconds": 140.62390378600008,
+      "exclusive_seconds": 140.62390378600008
+    },
+    "sequence_parameter_fit": {
+      "calls": 10,
+      "inclusive_seconds": 0.684370068,
+      "exclusive_seconds": 0.361286099
+    },
+    "spr_round": {
+      "calls": 76,
+      "inclusive_seconds": 196.93688648300002,
+      "exclusive_seconds": 0.18997489799998635
+    }
+  },
+  "counts": {
+    "candidate_cache_misses": 31514,
+    "candidate_hash_hits": 31824,
+    "partition_categories_sum": 20,
+    "partition_pattern_sum": 720,
+    "partitions": 5,
+    "partitions_with_avx2": 5,
+    "partitions_with_site_repeats": 5
+  },
+  "pids": [
+    2722557,
+    2711910,
+    2711897,
+    2728260,
+    2717267,
+    2729408
+  ],
+  "host": {
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+    "processor": "AMD EPYC 9654 96-Core Processor",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "node": "a049"
+  },
+  "engine": {
+    "available": true,
+    "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-stage-diagnosis-20261023-nig/probe/generax",
+    "executable_sha256": "8f6ae4ed28ac09dfb2b64a994e49d4c6986826738eb1a27d7c34509acab45d7b",
+    "libraries": {
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "854a9eb45875e00f48e1e89d40251317931d2d82555ab612d6090beba0c9f972",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "c1e50a701d3245c8c45a1ba40151efe414ac41d2c9ae604087b4875e0d85c4fb",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "3a51627ed6b9bf776b69103c82ece3a32099db77821c9d92d5270a76c2aeaf58",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+    },
+    "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+  },
+  "control_engine": {
+    "available": true,
+    "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/build-generax-x86v3-20261021/bin/generax",
+    "executable_sha256": "9ef54bb54db9bba5e912d73f23683a4ebe0807cd00b4274497d7c338c9b7ae9d",
+    "libraries": {
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "854a9eb45875e00f48e1e89d40251317931d2d82555ab612d6090beba0c9f972",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "c1e50a701d3245c8c45a1ba40151efe414ac41d2c9ae604087b4875e0d85c4fb",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "3a51627ed6b9bf776b69103c82ece3a32099db77821c9d92d5270a76c2aeaf58",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+    },
+    "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+  },
+  "process_watchdog_seconds": 880,
+  "scheduler_seconds": 900,
+  "driver_sha256": "d4bac0a0f27aa515a2870ec82925a26c195bef201ba6e37a0dc7dddae3db6c70",
+  "diagnostic_environment": {
+    "AIOI_DIAGNOSTIC_PROFILE_DIR": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/profile-generax-DL"
+  }
+}

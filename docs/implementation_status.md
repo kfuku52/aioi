@@ -1,18 +1,29 @@
 # Implementation status
 
-## Large-AA full inference: study and exact format support (2026-10-23)
+## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
 The registered40-analysis AA follow-up retains all5methods,3size-selected Fig.5
 families and one1000-tip scale input, each under LG+G4+I/WAG. Baseline0.1.6-dev
-GNU references67/67 and all5separate canaries pass. The historical12:45UTC
-checkpoint has31/40distinct normal outputs after one exact format repair; the
-full final comparison/audit and performance adoption remain pending. GeneRax's
+GNU references67/67 and all5separate canaries pass. At the15:01UTC checkpoint,
+37/40distinct outputs are normal and independently audited: all30Fig.5 cases,
+both large GeneRax LG cases and all5large WAG cases. Three1000-tip native LG
+analyses remain running; the full40comparison and adoption are pending. GeneRax's
 quoted-Newick input failures are preserved; an explicit adapter proves full
 parsed-tree equivalence and records actual/original input hashes. Linux26harness
 tests and Mac70/70CMake/CTest pass; the native development generator matches
-frozen GNU bytes on Mac. Two external prototypes pass8native regressions each;
-AVX on/off retains3360profile hashes. No production C++ optimization is adopted
-by these preliminary checks. [Scope, limits and evidence](large_aa_full_performance_20261023.md).
+frozen GNU bytes on Mac. Native AA pruning/fresh-state maxima are3.20e-10/2.91e-11.
+Under prospective sequencing amendment10, completed35-row independent baseline
+evidence permits paired fixed-work timing while the remaining3full fits continue.
+All100processes are normal, with exact scientific/work equality: structural-class
+retention has affected-LG geometric wall ratio.93940, native AVX.82631 across4cells,
+and their combination.79832, all registered speed/RSS guards passing. These are
+1000/10000-gene256-site fixed operations, not complete inference speed claims.
+A third external certified-candidate-frontier prototype passes490independent
+checks, original3360profile hashes and8native regressions, including in the
+three-candidate combination; its paired timing is in progress. A metadata-only
+Python path-type failure is retained; the clean v2 build saves and verifies source
+hashes before/after. No production C++ optimization or push is adopted by these
+external probes. [Scope, limits and evidence](large_aa_full_performance_20261023.md).
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)

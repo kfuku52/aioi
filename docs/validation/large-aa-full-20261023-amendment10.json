@@ -1,0 +1,11 @@
+{
+  "schema": "aioi-large-AA-protocol-amendment-10",
+  "registered_utc": "2026-10-23T14:25:01.487727+00:00",
+  "change": "Allow exploratory paired fixed-work timing after the registered1000-tipWAG input completes all5methods with independent audits, and all30Fig5normal; all40normal baseline and final-binary comparisons remain required for the full study conclusion.",
+  "previous": "Originalonly_after_full_baseline timinggate meantall40; explicitly changed before observing any candidate timing, no silent reinterpretation.",
+  "evidence": "37distinctnormal including all5WAG1000; originalfull6/39 success6246.38s, all3LG native pending; frozen2814e62 code andallinputs unchanged.",
+  "reason": "The user first requested a completed large-AA five-method comparison. That input is now complete; fixed-work causal timing has its own complete same-work baseline. Use remainingLG wait without suppressing failures or representing incomplete LG fullinference as complete.",
+  "conditions": "The WAG1000all5 andFig5normal independent key/inventory/AA/RF/replay audits must pass before timing; freeze sources, inputs, compiler, libraries; independent fixed-work correctness and pre-registered pairedgates unchanged.",
+  "nonchanges": "No models, families, methods, stoppingrules, precision or pendingrun limits removed/changed. Finalfull40accuracy/runtime conclusions and production adoption gates retain original scope. Timedjobs concurrentwithdescriptive primaryruns explicitly recorded.",
+  "registration_sha256": "77cb0402c090ef00e054908688bb993f8b18011b0bdc4ee10ef2072ec30a2ce8"
+}

@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "scope": "Untimed external native candidate-frontier prototype only; exact scores and profile arrays, independentBEAGLE, producer interleaving/copy/move/skips/expiration, public tree and model/release resets, roots fully checked. No production edit or performance timing claim.",
+  "baseline": {
+    "scientific_sha256": "5bccabd373f66fbabf327d9ccd8a9400d12a053f5039aa6bb5daf95d0d3e1b9a",
+    "checks": 490,
+    "checked_rows": 1839080
+  },
+  "candidate": {
+    "scientific_sha256": "5bccabd373f66fbabf327d9ccd8a9400d12a053f5039aa6bb5daf95d0d3e1b9a",
+    "checks": 490,
+    "checked_rows": 1133006
+  },
+  "profile_sha256": {
+    "small": "61918ccae8f90f0665325a016767265717a3301b322f050843dd175a75d311d6",
+    "large": "4280cee30f156fa04a06917129fc601ec8ca14a3ad0d6484881559b62b8f3053"
+  },
+  "tests": [
+    "aioi_native_workspace_tests",
+    "aioi_shared_root_tests",
+    "aioi_sequence_preparation_tests",
+    "aioi_sequence_branch_tests",
+    "aioi_sequence_allocation_tests",
+    "aioi_sequence_transaction_tests",
+    "aioi_aa_tests",
+    "aioi_edge_exact_tests"
+  ],
+  "source_sha256": {
+    "frontier-prototype-source/likelihood.cpp": "05230e5c33fc1eed4f5cee87b2927e65cc5fe1bf1fb864b53d7c87c367de0368",
+    "frontier-prototype-source/nni.cpp": "bdd91189b049f6b7b00c28107513b7cb9f139d650c9085a032db98000e2d64aa",
+    "frontier-prototype-source/include/aioi/tree_update.hpp": "96dfc2ffd60a67fec8d398d33b34d70a1ed444c05fc71f2ea86b35e0bb2df743",
+    "frontier-prototype-source/include/aioi/likelihood.hpp": "d3b32459838ff5dacd3bed4d7650cf6a74da230302ff9481c836162017abe00c"
+  },
+  "driver_sha256": "d068f0bfa16e0082a8c9d5448d7d5be0650e2ea81c23e85fb10ed6be063d75d5",
+  "completed_utc": "2026-10-23T14:21:09.868931+00:00"
+}

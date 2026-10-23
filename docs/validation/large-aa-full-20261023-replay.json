@@ -1,0 +1,1197 @@
+{
+  "status": "pass",
+  "scope": "All100processes normal:72timed,24warmup,4baselineprofiles;36measuredpairs, exact scientific/count equality ineach. Only fixed-native-model/branch replay; no productionadoption or full40study conclusion.",
+  "gates": {
+    "model-repeat": {
+      "status": "eligible-fixed-work-only",
+      "geometric_wall_ratio": 0.9393987179535669,
+      "max_primary_cell_median": 0.9649250698495273,
+      "max_all_cell_median_rss_ratio": 1.000012603334212,
+      "negative_guard_maxmedian": 1.0099273434501126,
+      "paired_wall_ratio_range": [
+        0.9081849820854584,
+        0.9654375418419574
+      ],
+      "primary_cell_indices": [
+        0,
+        2
+      ]
+    },
+    "native-avx": {
+      "status": "eligible-fixed-work-only",
+      "geometric_wall_ratio": 0.8263064077065274,
+      "max_primary_cell_median": 0.8857367701255606,
+      "max_all_cell_median_rss_ratio": 1.0,
+      "negative_guard_maxmedian": 0.8857367701255606,
+      "paired_wall_ratio_range": [
+        0.7951941748201773,
+        0.8896917242533138
+      ],
+      "primary_cell_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "combined": {
+      "status": "eligible-fixed-work-only",
+      "geometric_wall_ratio": 0.7983155682897575,
+      "max_primary_cell_median": 0.8845139365010365,
+      "max_all_cell_median_rss_ratio": 1.0008102126314125,
+      "negative_guard_maxmedian": 0.8845139365010365,
+      "paired_wall_ratio_range": [
+        0.7447249495284458,
+        0.897282552240099
+      ],
+      "primary_cell_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "cells": [
+    {
+      "status": "pass",
+      "condition": {
+        "id": "scale1000-LG+G4+I",
+        "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+        "tree": "gene.nwk",
+        "model": "LG+G4+I",
+        "input_sha256": {
+          "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+          "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+        },
+        "genes": 1000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "2G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "rows": 25,
+      "statuses": {
+        "success": 25
+      },
+      "ratios": {
+        "model-repeat": [
+          {
+            "wall_seconds": 0.9654375418419574,
+            "process_peak_rss_bytes": 0.9998519337452866
+          },
+          {
+            "wall_seconds": 0.9555999224860057,
+            "process_peak_rss_bytes": 0.9995657923303136
+          },
+          {
+            "wall_seconds": 0.9649250698495273,
+            "process_peak_rss_bytes": 1.0
+          }
+        ],
+        "native-avx": [
+          {
+            "wall_seconds": 0.7951941748201773,
+            "process_peak_rss_bytes": 1.0014230936474682
+          },
+          {
+            "wall_seconds": 0.7955412780667115,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.7976880599703929,
+            "process_peak_rss_bytes": 1.0
+          }
+        ],
+        "combined": [
+          {
+            "wall_seconds": 0.7612984997767782,
+            "process_peak_rss_bytes": 1.0008102126314125
+          },
+          {
+            "wall_seconds": 0.7685176026992446,
+            "process_peak_rss_bytes": 1.0008992183717231
+          },
+          {
+            "wall_seconds": 0.7678603924359981,
+            "process_peak_rss_bytes": 1.0
+          }
+        ]
+      },
+      "medians": {
+        "model-repeat": {
+          "wall_seconds": 0.9649250698495273,
+          "process_peak_rss_bytes": 0.9998519337452866
+        },
+        "native-avx": {
+          "wall_seconds": 0.7955412780667115,
+          "process_peak_rss_bytes": 1.0
+        },
+        "combined": {
+          "wall_seconds": 0.7678603924359981,
+          "process_peak_rss_bytes": 1.0008102126314125
+        }
+      },
+      "failures": [],
+      "scientific_output": {
+        "kind": "fixed_native_model_branch_replay",
+        "backend": "aioi-native-double-shared",
+        "genes": 1000,
+        "sites": 256,
+        "patterns": 187,
+        "blocks": 16,
+        "model_updates": 16,
+        "whole_evaluations": 786,
+        "edge_profiles": 512,
+        "nni_moves": 4,
+        "scientific_sha256": "952313a6a1a6aefa0f9286f874b9f50231e56fd73a3d39234e1e382f8be5cc92",
+        "final_tree_sha256": "d8880f024b1ff2bb7812567498a9486dfc43e40f6d9c5528090cb34e54398259"
+      },
+      "completed_utc": "2026-10-23T14:33:07.019417+00:00"
+    },
+    {
+      "status": "pass",
+      "condition": {
+        "id": "scale1000-WAG",
+        "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+        "tree": "gene.nwk",
+        "model": "WAG",
+        "input_sha256": {
+          "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+          "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+        },
+        "genes": 1000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "1G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "rows": 25,
+      "statuses": {
+        "success": 25
+      },
+      "ratios": {
+        "model-repeat": [
+          {
+            "wall_seconds": 1.0099273434501126,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.9951418239292985,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 1.0111766553844046,
+            "process_peak_rss_bytes": 1.0
+          }
+        ],
+        "native-avx": [
+          {
+            "wall_seconds": 0.8193727841085149,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.803401684954709,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.7992529909772574,
+            "process_peak_rss_bytes": 1.0
+          }
+        ],
+        "combined": [
+          {
+            "wall_seconds": 0.7924471726524984,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.793586661815166,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.8002566186091683,
+            "process_peak_rss_bytes": 1.0
+          }
+        ]
+      },
+      "medians": {
+        "model-repeat": {
+          "wall_seconds": 1.0099273434501126,
+          "process_peak_rss_bytes": 1.0
+        },
+        "native-avx": {
+          "wall_seconds": 0.803401684954709,
+          "process_peak_rss_bytes": 1.0
+        },
+        "combined": {
+          "wall_seconds": 0.793586661815166,
+          "process_peak_rss_bytes": 1.0
+        }
+      },
+      "failures": [],
+      "scientific_output": {
+        "kind": "fixed_native_model_branch_replay",
+        "backend": "aioi-native-double-shared",
+        "genes": 1000,
+        "sites": 256,
+        "patterns": 187,
+        "blocks": 16,
+        "model_updates": 0,
+        "whole_evaluations": 770,
+        "edge_profiles": 512,
+        "nni_moves": 4,
+        "scientific_sha256": "1fbf3837d0485b0b865b3477a2931a6d3445ea062f67a9ecb4ce033cf16b5eec",
+        "final_tree_sha256": "d8880f024b1ff2bb7812567498a9486dfc43e40f6d9c5528090cb34e54398259"
+      },
+      "completed_utc": "2026-10-23T14:31:36.974425+00:00"
+    },
+    {
+      "status": "pass",
+      "condition": {
+        "id": "scale10000-LG+G4+I",
+        "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+        "tree": "gene.nwk",
+        "model": "LG+G4+I",
+        "input_sha256": {
+          "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+          "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+        },
+        "genes": 10000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "16G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "rows": 25,
+      "statuses": {
+        "success": 25
+      },
+      "ratios": {
+        "model-repeat": [
+          {
+            "wall_seconds": 0.9169099216276173,
+            "process_peak_rss_bytes": 0.9998225462823446
+          },
+          {
+            "wall_seconds": 0.9081849820854584,
+            "process_peak_rss_bytes": 1.000012603334212
+          },
+          {
+            "wall_seconds": 0.9270537438091403,
+            "process_peak_rss_bytes": 1.0001008386413675
+          }
+        ],
+        "native-avx": [
+          {
+            "wall_seconds": 0.8227186016890284,
+            "process_peak_rss_bytes": 1.000233189358162
+          },
+          {
+            "wall_seconds": 0.8214443050675964,
+            "process_peak_rss_bytes": 0.9997794835715261
+          },
+          {
+            "wall_seconds": 0.811000108938002,
+            "process_peak_rss_bytes": 0.9999663977436085
+          }
+        ],
+        "combined": [
+          {
+            "wall_seconds": 0.7447249495284458,
+            "process_peak_rss_bytes": 1.000073518291351
+          },
+          {
+            "wall_seconds": 0.7554323165195266,
+            "process_peak_rss_bytes": 0.9997815644605377
+          },
+          {
+            "wall_seconds": 0.7539041802902423,
+            "process_peak_rss_bytes": 1.0000094536921396
+          }
+        ]
+      },
+      "medians": {
+        "model-repeat": {
+          "wall_seconds": 0.9169099216276173,
+          "process_peak_rss_bytes": 1.000012603334212
+        },
+        "native-avx": {
+          "wall_seconds": 0.8214443050675964,
+          "process_peak_rss_bytes": 0.9999663977436085
+        },
+        "combined": {
+          "wall_seconds": 0.7539041802902423,
+          "process_peak_rss_bytes": 1.0000094536921396
+        }
+      },
+      "failures": [],
+      "scientific_output": {
+        "kind": "fixed_native_model_branch_replay",
+        "backend": "aioi-native-double-shared",
+        "genes": 10000,
+        "sites": 256,
+        "patterns": 203,
+        "blocks": 16,
+        "model_updates": 16,
+        "whole_evaluations": 786,
+        "edge_profiles": 512,
+        "nni_moves": 4,
+        "scientific_sha256": "c3e2799693c3e0e9037c71cb8e03a496ff10c39b5619569d218743ebb7d4532f",
+        "final_tree_sha256": "9b882c4da38b84c348e0fadccdea5de4cae86db6579f1abae40099e1ac8858d9"
+      },
+      "completed_utc": "2026-10-23T14:41:26.434493+00:00"
+    },
+    {
+      "status": "pass",
+      "condition": {
+        "id": "scale10000-WAG",
+        "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+        "tree": "gene.nwk",
+        "model": "WAG",
+        "input_sha256": {
+          "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+          "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+        },
+        "genes": 10000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "4G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "rows": 25,
+      "statuses": {
+        "success": 25
+      },
+      "ratios": {
+        "model-repeat": [
+          {
+            "wall_seconds": 1.0038858679216944,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 1.000901249998765,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 1.003933635921068,
+            "process_peak_rss_bytes": 1.0
+          }
+        ],
+        "native-avx": [
+          {
+            "wall_seconds": 0.8857367701255606,
+            "process_peak_rss_bytes": 0.9999959273106404
+          },
+          {
+            "wall_seconds": 0.8835503967185274,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.8896917242533138,
+            "process_peak_rss_bytes": 1.0
+          }
+        ],
+        "combined": [
+          {
+            "wall_seconds": 0.8845139365010365,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.8803769277140485,
+            "process_peak_rss_bytes": 1.0
+          },
+          {
+            "wall_seconds": 0.897282552240099,
+            "process_peak_rss_bytes": 0.9999959272940534
+          }
+        ]
+      },
+      "medians": {
+        "model-repeat": {
+          "wall_seconds": 1.0038858679216944,
+          "process_peak_rss_bytes": 1.0
+        },
+        "native-avx": {
+          "wall_seconds": 0.8857367701255606,
+          "process_peak_rss_bytes": 1.0
+        },
+        "combined": {
+          "wall_seconds": 0.8845139365010365,
+          "process_peak_rss_bytes": 1.0
+        }
+      },
+      "failures": [],
+      "scientific_output": {
+        "kind": "fixed_native_model_branch_replay",
+        "backend": "aioi-native-double-shared",
+        "genes": 10000,
+        "sites": 256,
+        "patterns": 203,
+        "blocks": 16,
+        "model_updates": 0,
+        "whole_evaluations": 770,
+        "edge_profiles": 512,
+        "nni_moves": 4,
+        "scientific_sha256": "6a009a403a05e0666baf41f0447381dcb2d55f47dea278d4fb72cb6675206605",
+        "final_tree_sha256": "9b882c4da38b84c348e0fadccdea5de4cae86db6579f1abae40099e1ac8858d9"
+      },
+      "completed_utc": "2026-10-23T14:42:08.648142+00:00"
+    }
+  ],
+  "completed_utc": "2026-10-23T14:51:37.037799+00:00",
+  "environments": [
+    {
+      "condition": {
+        "id": "scale1000-LG+G4+I",
+        "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+        "tree": "gene.nwk",
+        "model": "LG+G4+I",
+        "input_sha256": {
+          "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+          "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+        },
+        "genes": 1000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "2G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m02"
+      },
+      "cpu_affinity": [
+        152
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/baseline-replay",
+          "executable_sha256": "f604feb90a9d3b8b1179aa897bcaebeabcf7f9a44516dc1a8baf2b3230e1d818",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "model-repeat": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/model-repeat-replay",
+          "executable_sha256": "7138929f9500ecf1a197178aee107f8f0ef247773ea4aec2703f94a2a01ceda4",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "native-avx": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/native-avx-replay",
+          "executable_sha256": "d59afc2cb0317916bbf840fb9e5946db5258af290ff5a147ac6e35cb475bef5f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "combined": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/combined-replay",
+          "executable_sha256": "b5906fada970affeee3c8de877d59e53b4c2db32c85fde1dca5cc03ab8d7b32f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+      "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+      "comparison": {
+        "conditions": [
+          {
+            "id": "scale1000-LG+G4+I",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "2G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale1000-WAG",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "1G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-LG+G4+I",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "16G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-WAG",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "4G",
+              "scheduler_seconds": 3600
+            }
+          }
+        ],
+        "registered_utc": "2026-10-23T14:31:01.977955+00:00",
+        "original_registration_sha256": "77cb0402c090ef00e054908688bb993f8b18011b0bdc4ee10ef2072ec30a2ce8",
+        "sequencing_amendment_sha256": "8fa609ac3cb5e2b40de07b50abe288427dcc570d68914ee6b2905bdd2173876d",
+        "baseline_audit_gate_sha256": "a608d7eef8bbde0b4a62b5005fa0993662f3732e4c73076b809489cd342a6bb3",
+        "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+        "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+        "warmups_per_comparison": 1,
+        "paired_repeats": 3,
+        "comparison_variants": [
+          "model-repeat",
+          "native-avx",
+          "combined"
+        ],
+        "individual_process_watchdog_seconds": 600,
+        "resources": "Prospective refinement of original16Gblanket:1000LG2G/WAG1G,10000LG16G/WAG4G, basedon native slab dimensions and measuredbaselineRSS; sameallocation within eachpair. Logical work unchanged.",
+        "scope": "Fixed operations only; full40baseline andfinal-binary studies remain required. Concurrent with distributed descriptiveLG primary jobs."
+      }
+    },
+    {
+      "condition": {
+        "id": "scale1000-WAG",
+        "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+        "tree": "gene.nwk",
+        "model": "WAG",
+        "input_sha256": {
+          "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+          "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+        },
+        "genes": 1000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "1G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a024"
+      },
+      "cpu_affinity": [
+        191
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/baseline-replay",
+          "executable_sha256": "f604feb90a9d3b8b1179aa897bcaebeabcf7f9a44516dc1a8baf2b3230e1d818",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "model-repeat": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/model-repeat-replay",
+          "executable_sha256": "7138929f9500ecf1a197178aee107f8f0ef247773ea4aec2703f94a2a01ceda4",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "native-avx": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/native-avx-replay",
+          "executable_sha256": "d59afc2cb0317916bbf840fb9e5946db5258af290ff5a147ac6e35cb475bef5f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "combined": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/combined-replay",
+          "executable_sha256": "b5906fada970affeee3c8de877d59e53b4c2db32c85fde1dca5cc03ab8d7b32f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+      "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+      "comparison": {
+        "conditions": [
+          {
+            "id": "scale1000-LG+G4+I",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "2G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale1000-WAG",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "1G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-LG+G4+I",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "16G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-WAG",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "4G",
+              "scheduler_seconds": 3600
+            }
+          }
+        ],
+        "registered_utc": "2026-10-23T14:31:01.977955+00:00",
+        "original_registration_sha256": "77cb0402c090ef00e054908688bb993f8b18011b0bdc4ee10ef2072ec30a2ce8",
+        "sequencing_amendment_sha256": "8fa609ac3cb5e2b40de07b50abe288427dcc570d68914ee6b2905bdd2173876d",
+        "baseline_audit_gate_sha256": "a608d7eef8bbde0b4a62b5005fa0993662f3732e4c73076b809489cd342a6bb3",
+        "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+        "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+        "warmups_per_comparison": 1,
+        "paired_repeats": 3,
+        "comparison_variants": [
+          "model-repeat",
+          "native-avx",
+          "combined"
+        ],
+        "individual_process_watchdog_seconds": 600,
+        "resources": "Prospective refinement of original16Gblanket:1000LG2G/WAG1G,10000LG16G/WAG4G, basedon native slab dimensions and measuredbaselineRSS; sameallocation within eachpair. Logical work unchanged.",
+        "scope": "Fixed operations only; full40baseline andfinal-binary studies remain required. Concurrent with distributed descriptiveLG primary jobs."
+      }
+    },
+    {
+      "condition": {
+        "id": "scale10000-LG+G4+I",
+        "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+        "tree": "gene.nwk",
+        "model": "LG+G4+I",
+        "input_sha256": {
+          "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+          "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+        },
+        "genes": 10000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "16G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a026"
+      },
+      "cpu_affinity": [
+        100
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/baseline-replay",
+          "executable_sha256": "f604feb90a9d3b8b1179aa897bcaebeabcf7f9a44516dc1a8baf2b3230e1d818",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "model-repeat": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/model-repeat-replay",
+          "executable_sha256": "7138929f9500ecf1a197178aee107f8f0ef247773ea4aec2703f94a2a01ceda4",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "native-avx": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/native-avx-replay",
+          "executable_sha256": "d59afc2cb0317916bbf840fb9e5946db5258af290ff5a147ac6e35cb475bef5f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "combined": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/combined-replay",
+          "executable_sha256": "b5906fada970affeee3c8de877d59e53b4c2db32c85fde1dca5cc03ab8d7b32f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+      "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+      "comparison": {
+        "conditions": [
+          {
+            "id": "scale1000-LG+G4+I",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "2G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale1000-WAG",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "1G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-LG+G4+I",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "16G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-WAG",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "4G",
+              "scheduler_seconds": 3600
+            }
+          }
+        ],
+        "registered_utc": "2026-10-23T14:31:01.977955+00:00",
+        "original_registration_sha256": "77cb0402c090ef00e054908688bb993f8b18011b0bdc4ee10ef2072ec30a2ce8",
+        "sequencing_amendment_sha256": "8fa609ac3cb5e2b40de07b50abe288427dcc570d68914ee6b2905bdd2173876d",
+        "baseline_audit_gate_sha256": "a608d7eef8bbde0b4a62b5005fa0993662f3732e4c73076b809489cd342a6bb3",
+        "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+        "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+        "warmups_per_comparison": 1,
+        "paired_repeats": 3,
+        "comparison_variants": [
+          "model-repeat",
+          "native-avx",
+          "combined"
+        ],
+        "individual_process_watchdog_seconds": 600,
+        "resources": "Prospective refinement of original16Gblanket:1000LG2G/WAG1G,10000LG16G/WAG4G, basedon native slab dimensions and measuredbaselineRSS; sameallocation within eachpair. Logical work unchanged.",
+        "scope": "Fixed operations only; full40baseline andfinal-binary studies remain required. Concurrent with distributed descriptiveLG primary jobs."
+      }
+    },
+    {
+      "condition": {
+        "id": "scale10000-WAG",
+        "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+        "tree": "gene.nwk",
+        "model": "WAG",
+        "input_sha256": {
+          "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+          "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+        },
+        "genes": 10000,
+        "sites": 256,
+        "allocation": {
+          "cpu": 1,
+          "memory": "4G",
+          "scheduler_seconds": 3600
+        }
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a026"
+      },
+      "cpu_affinity": [
+        101
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/baseline-replay",
+          "executable_sha256": "f604feb90a9d3b8b1179aa897bcaebeabcf7f9a44516dc1a8baf2b3230e1d818",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "model-repeat": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/model-repeat-replay",
+          "executable_sha256": "7138929f9500ecf1a197178aee107f8f0ef247773ea4aec2703f94a2a01ceda4",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "native-avx": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/native-avx-replay",
+          "executable_sha256": "d59afc2cb0317916bbf840fb9e5946db5258af290ff5a147ac6e35cb475bef5f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "combined": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/replay-build/combined-replay",
+          "executable_sha256": "b5906fada970affeee3c8de877d59e53b4c2db32c85fde1dca5cc03ab8d7b32f",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+      "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+      "comparison": {
+        "conditions": [
+          {
+            "id": "scale1000-LG+G4+I",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "2G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale1000-WAG",
+            "directory": "benchmarks/results/large-aa-full-20261023/inputs/s16-g1000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4",
+              "gene.nwk": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96"
+            },
+            "genes": 1000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "1G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-LG+G4+I",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "LG+G4+I",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "16G",
+              "scheduler_seconds": 3600
+            }
+          },
+          {
+            "id": "scale10000-WAG",
+            "directory": "benchmarks/results/sequence-kernels-20261023/large-data/s1000-g10000-lg256",
+            "tree": "gene.nwk",
+            "model": "WAG",
+            "input_sha256": {
+              "alignment.fasta": "f21b21d319989321086471f6f916889b5a42172e044b61f01ca7cc4f21bac578",
+              "gene.nwk": "4777d7b011a2940fcabc8a99509f1e1d12563408c136caeba07bb872dd2b9a97"
+            },
+            "genes": 10000,
+            "sites": 256,
+            "allocation": {
+              "cpu": 1,
+              "memory": "4G",
+              "scheduler_seconds": 3600
+            }
+          }
+        ],
+        "registered_utc": "2026-10-23T14:31:01.977955+00:00",
+        "original_registration_sha256": "77cb0402c090ef00e054908688bb993f8b18011b0bdc4ee10ef2072ec30a2ce8",
+        "sequencing_amendment_sha256": "8fa609ac3cb5e2b40de07b50abe288427dcc570d68914ee6b2905bdd2173876d",
+        "baseline_audit_gate_sha256": "a608d7eef8bbde0b4a62b5005fa0993662f3732e4c73076b809489cd342a6bb3",
+        "build_receipt_sha256": "2500144587fe31280ac6f23555570bb24615123327baaff5660bbb82ce16ffd2",
+        "source_sha256": "cfc5330ac7eea232c7ab7066af93cabc2686fe2da62445849f40d7f094f3b1dd",
+        "warmups_per_comparison": 1,
+        "paired_repeats": 3,
+        "comparison_variants": [
+          "model-repeat",
+          "native-avx",
+          "combined"
+        ],
+        "individual_process_watchdog_seconds": 600,
+        "resources": "Prospective refinement of original16Gblanket:1000LG2G/WAG1G,10000LG16G/WAG4G, basedon native slab dimensions and measuredbaselineRSS; sameallocation within eachpair. Logical work unchanged.",
+        "scope": "Fixed operations only; full40baseline andfinal-binary studies remain required. Concurrent with distributed descriptiveLG primary jobs."
+      }
+    }
+  ],
+  "raw_export_sha256": "013b6a5a2d7f6e5ca63e84a5b11ea9c2965e819bce80d68e7ecf2f015e32873e"
+}

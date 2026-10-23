@@ -1,7 +1,10 @@
 > A separate [full-AA study](large_aa_full_performance_20261023.md) is in progress:
-> eight registered inputs/40analyses, all five methods, with explicit failed
-> format attempts and retries. Its incomplete checkpoint is separate from the
-> completed historical panels below; no new full-AA speed/accuracy claim yet.
+> eight registered inputs/40analyses;37normal/audited at15:01UTC, including all30
+> Fig.5 cases and all5methods on1000-tip WAG. Three native1000-tip LG cases remain
+> incomplete;4original GeneRax format failures and4exact repairs are explicit.
+> Completed baseline tables and separate paired fixed-work experiments are in
+> that report. They are distinct from the historical final-binary panels below;
+> no optimized full-inference speed or general accuracy advantage is established.
 
 # 5手法の共通比較
 
