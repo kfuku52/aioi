@@ -18,6 +18,7 @@ def main():
     parser.add_argument("--panel", type=Path, required=True)
     parser.add_argument("--publication", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--software-version", default="0.1.3-dev")
     args = parser.parse_args()
     panel = args.panel.resolve()
     protocol, rows = [fair.read(panel / name) for name in ["protocol.json", "results.json"]]
@@ -70,7 +71,7 @@ def main():
                 continue
             record = fair.read(folder / "aioi.run.json")
             jsonschema.validate(record, schema)
-            assert record["software_version"] == "0.1.3-dev"
+            assert record["software_version"] == args.software_version
             assert record["model"]["reconciliation"] == row["method"].split("_")[1]
             assert record["model"]["substitution"] == item.get("model", "JC")
             assert record["runtime"]["threads"] == 1

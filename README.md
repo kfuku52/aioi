@@ -3,7 +3,7 @@
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.3-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.4-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
