@@ -24,6 +24,19 @@ protected:
         alignas(32) std::array<double,400> t1,t2;
         for(int cat=0;cat<kCategoryCount;++cat) {
             const auto* q1=m1+cat*kMatrixSize;const auto* q2=m2+cat*kMatrixSize;
+            bool identity=true;
+            for(int i=0;identity&&i<20;++i) for(int j=0;j<20;++j) {
+                const double expected=i==j?1.0:0.0;
+                if(q1[i*21+j]!=expected||q2[i*21+j]!=expected) {identity=false;break;}
+            }
+            if(identity) {
+                const auto offset=static_cast<std::size_t>(cat)*20*static_cast<std::size_t>(kPatternCount);
+                for(int site=start;site<end;++site) for(int i=0;i<20;i+=4) {
+                    const auto v=offset+static_cast<std::size_t>(site)*20+i;
+                    _mm256_storeu_pd(dest+v,_mm256_add_pd(_mm256_mul_pd(_mm256_loadu_pd(p1+v),_mm256_loadu_pd(p2+v)),_mm256_setzero_pd()));
+                }
+                continue;
+            }
             for(int j=0;j<20;++j) for(int i=0;i<20;++i) {t1[j*20+i]=q1[i*21+j];t2[j*20+i]=q2[i*21+j];}
             const auto offset=static_cast<std::size_t>(cat)*20*static_cast<std::size_t>(kPatternCount);
             for(int site=start;site<end;++site) {

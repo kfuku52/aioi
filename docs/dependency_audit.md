@@ -102,3 +102,12 @@ value initialization and restricting the function target. All96 small-data
 processes completed with exact scientific records/tree/trace; paired inference
 wall ratio0.610411 on NIG EPYC9654. Large-data and final delivery verification
 remain pending; this result does not establish a universal speedup.
+
+The second shortcut detects exact identity transition pairs and computes the
+partial product directly, preserving the original positive-zero result and
+all category integration/scaling. It retains scalar behavior for aliases and
+nonidentity matrices. The generated generic header and own AVX override both
+apply it; +I is still a separate likelihood category with unchanged weights.
+The combined Linux prototype passes46/46 native tests and18,864,000 exact
+scalar/AVX comparisons, including near identity matrices, signed zero, both
+aliases and partition ranges. Final delivery evidence is recorded separately.

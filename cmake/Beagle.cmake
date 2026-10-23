@@ -77,6 +77,30 @@ file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp" CONTENT "$
 # any numerical operation or source archive.
 file(READ "${beagle_src}/CPU/BeagleCPUImpl.hpp" cpu_source)
 string(REPLACE "    for(unsigned int i=0; i<kMatrixCount; i++) {" "    free(gCategoryWeights);\n    free(gStateFrequencies);\n\n    for(unsigned int i=0; i<kMatrixCount; i++) {" cpu_source "${cpu_source}")
+# Exact identity-category shortcut in the audited generic PP kernel only.
+string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::calcPartialsPartials(" aioi_pp_begin)
+string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::calcPrePartialsPartials(" aioi_pp_end)
+if(aioi_pp_begin LESS 0 OR aioi_pp_end LESS aioi_pp_begin)
+    message(FATAL_ERROR "Audited generic PP kernel markers changed")
+endif()
+math(EXPR aioi_pp_size "${aioi_pp_end}-${aioi_pp_begin}")
+string(SUBSTRING "${cpu_source}" 0 ${aioi_pp_begin} aioi_pp_prefix)
+string(SUBSTRING "${cpu_source}" ${aioi_pp_begin} ${aioi_pp_size} aioi_pp_body)
+string(SUBSTRING "${cpu_source}" ${aioi_pp_end} -1 aioi_pp_suffix)
+string(REPLACE "        for (int k = startPattern; k < endPattern; k++) {" [=[        bool identity = kStateCount == 20 && destP != partials1 && destP != partials2;
+        for(int i=0;identity && i<kStateCount;++i) for(int j=0;j<kStateCount;++j) {
+            const double expected=i==j?1.0:0.0;
+            if(matrices1[matrixOffset+i*matrixIncr+j]!=expected || matrices2[matrixOffset+i*matrixIncr+j]!=expected) {identity=false;break;}
+        }
+        if(identity) {
+            for(int k=startPattern;k<endPattern;++k) {
+                for(int i=0;i<kStateCount;++i) *(destPtr++)=(partials1Ptr[i]*partials2Ptr[i])+0.0;
+                destPtr+=P_PAD;partials1Ptr+=kPartialsPaddedStateCount;partials2Ptr+=kPartialsPaddedStateCount;
+            }
+            continue;
+        }
+        for (int k = startPattern; k < endPattern; k++) {]=] aioi_pp_body "${aioi_pp_body}")
+set(cpu_source "${aioi_pp_prefix}${aioi_pp_body}${aioi_pp_suffix}")
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED

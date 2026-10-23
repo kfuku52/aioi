@@ -27,7 +27,10 @@ See [runtime attribution](generax_runtime_attribution_20261023.md) and
 The guarded20-state AVX prototype passes45/45 Linux native tests,15,091,200
 bit comparisons and a baseline-ISA object audit. All96 small-cohort processes
 complete normally with exact scientific output; inference wall geometric ratio
-0.610411. This is a two-family AA result on EPYC9654. Large-data validation and
+0.610411. This is a two-family AA result on EPYC9654. The identity-category shortcut independently completes96/96 processes with
+wall ratios0.888528 (NIG) and0.905222 (Mac); scientific outputs match exactly.
+The combined prototype passes46/46 Linux tests,18,864,000 scalar/AVX bit
+comparisons and3,360 native edge-profile comparisons. Large-data validation and
 final delivery checks are pending. The user's priority is1,000species/10,000genes;
 a prospectively recorded supplement permits minor small-data regressions when
 large-data speed/memory and unchanged scientific outputs justify the tradeoff.
