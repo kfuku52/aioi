@@ -1,5 +1,62 @@
 # Implementation status
 
+## Contextual shared root/edge workspace: final integration (2026-10-23)
+
+The CLI opts into one native scaled root/edge workspace only for cached,
+branch-optimized inference with at least1000 alignment taxa. Standalone evaluate,
+nonbranching inference and the original three-argument C++ constructor retain
+BEAGLE whole-tree evaluation. An additive opt-in constructor preserves the old
+constructor symbols and public-data layout. Backend/branch-verifier labels reflect
+the actual selection. Fresh uncached full BEAGLE final verification remains
+mandatory with the same absolute1e-7 bound; no model/on-error fallback is added.
+
+The actual final0.1.5-dev GNU executable9975feddf14916e7236732f0d836524ffc475750f21a8ed61b6747a206d56440
+passes four1,000-species/10,000-sequence inference-prefix conditions:32/32 partial
+exits6 plus8/8 canary partials, zero failed/timeout/missing. All sampled final
+verified objectives, rooted topologies and evaluation counts agree. Wall
+geometric ratio0.426066 (57.4% shorter), worst cell median0.650636, maximum cell
+median peak-RSS ratio0.645833. These are two tree seeds and fixed-parameter,
+sequence-only prefixes, not completed giant-family ML/DTL inference. The long
+AA1000 cell retains its registered15000 cap; the other cells retain60000.
+
+The size-only prototype's16/16 successful standalone evaluations exposed AA
+wall ratio1.234407, so that route is superseded. Context selection restores
+standalone DNA/AA ratios0.996945/0.991670 with16/16 successes and exact scientific
+output. Same-work final replay completes12/12 processes, preserves all16-edit/
+root/profile/derivative schedules, and gives median marginal sharing ratios
+0.548780 DNA/0.600035 AA versus the primitive-combined control. Maximum numeric
+differences are1.70e-8/1.63e-9, below the unchanged full-score bound. No speed is
+attributed merely to fewer search evaluations.
+
+Final Mac Release+references67/67,7/7 affected ASan/UBSan checks after the parent
+arithmetic snapshot's full54/54; final GNU Release+references66/66, full strict
+ASan/UBSan/LeakSanitizer53/53 and SIMD-OFF48/48 pass. Mac does not claim LSan.
+The boundary/API regression has40 independent comparisons; both platforms retain
+3360 small native-profile/48phase hashes. Native-only build/install, actual Mac
+relocation and empty-tool-PATH DNA/AA plus10,000-tip shared inference pass.
+132 runtime/header/test/reference/CMake files match the frozen tested source.
+905 exported remote evidence files match their independent SHA-256 manifest.
+
+Final Mac binaryec631eaf8c61b34ee43d76511ccfb8e5706b1d17fc38fd25dcd9d0cc57447872
+freshly completes both distinct112-input/20-family standing all-five DNA panels:
+1120/1120 success, no partial/failed/timeout/missing/cache-error, reuse/import0.
+Every per-row RF/quartet/root metric agrees with the prior primitive candidate,
+which agrees with0.1.4-dev. Each560-row independent inventory/RF/schema/sequence/
+reconciliation/replay audit passes; original bundle21 hashes match. The same
+two-family AA inputs are relocated byte-for-byte to Mac:64/64 complete runs,
+exact scientific/tree/trace/work equality after version normalization, inference
+ratio0.993711, worst inference cell1.020708 and max RSS1.011461. All64 independent
+AA Pade/schema checks pass, maximum error2.00e-11. Historical GNU small timings
+are separate, not pooled across architectures or dates.
+
+The external coraxlib experiment is never linked/copied into the product.
+Threshold1000 is not a calibrated crossover; intermediate-size throughput,
+ARM giant-AA throughput and completed maximum-size ML/DTL remain uncertified.
+No new whole-AA GeneRax speed/accuracy claim is made. See
+[performance, negative prototypes and limits](native_workspace_performance_20261023.md),
+[structured evidence](validation/native-workspace-20261023-results.json), and
+[the final all-five comparison](five_method_comparison.md).
+
 ## Exact subtree repeat reuse: individual integration (2026-10-23)
 
 AA alignments with at least64 global patterns reuse exact descendant-pattern

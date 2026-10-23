@@ -48,7 +48,7 @@ Usage:
              [--progress-interval 30] [--prefix PATH] [--force]
 
 Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means and +I;
-CPU BEAGLE double, dated and undated DL/DTL/DTLX with sampling and ascertainment.
+CPU double with independent BEAGLE verification, dated and undated DL/DTL/DTLX with sampling and ascertainment.
 Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
 Fixed mode preserves supplied parameters.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
@@ -191,7 +191,7 @@ int run(int argc, char** argv) {
     if (argc == 3 && std::string_view(argv[2]) == "--help" && (command == "validate"||command=="evaluate"||command=="infer"||command=="reconcile")) { help(); return 0; }
     if (command == "--version") {
         if (argc != 2) aioi::invalid("--version takes no arguments");
-        std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline\n";
+        std::cout << "aioi " << AIOI_SOFTWARE_VERSION << " commit=unversioned backend=adaptive-CPU-double verifier=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline\n";
     } else if (command == "validate") {
         std::cout << aioi::validation_json(aioi::validate_inputs(arguments(argc,argv)));
     } else if(command=="evaluate"||command=="infer") {

@@ -1,0 +1,38 @@
+{
+  "schema": "aioi-final-contextual-shared-workspace-1",
+  "registered_utc": "2026-10-23T06:51:25.215107+00:00",
+  "baseline_commit": "f6254edb5f14cc09ed0d1cae24decd635dd3c62a",
+  "reason": "Adaptive all-large root candidate passes inference gate0.413906 but auxiliary giant fixed evaluation AA wall median1.234407 (DNA1.114293). Fix verified missing-sharing use case rather than ship that regression.",
+  "selection": "CLI opts into shared root only for infer with branch optimization enabled, cached taxa>=1000. Original3argument C++ constructor and uncached verifier retain BEAGLE; additive4argument opt-in constructor preserves existing API/ABI. Root mathematics/invalidations unchanged from full-audited adaptive candidate.",
+  "criteria": {
+    "huge_inference_geometric_wall_ratio_max": 0.95,
+    "huge_each_inference_median_wall_ratio_max": 1.05,
+    "peak_rss_ratio_max": 1.1,
+    "small_inference_median_wall_ratio_max": 1.1,
+    "correctness": "Identical scientific records/tree/trace/work required for exact-order changes; independent likelihood/derivative/reference checks without weakened tolerances. Different arithmetic shared-backend paths need separate correctness and accuracy evidence before adoption; no speed attribution from reduced search work."
+  },
+  "auxiliary_gate": "Fresh fixed-evaluate one warmup+3pairs on same2giant inputs; all16success, scientific outputs exact after software_version normalization, each wall median<=1.05 and RSS<=1.1. Retain all failures/outliers.",
+  "delivery": "Final full Mac/GNU Release+references and final full GNU ASan/UBSan/LSan. Final macOS7affected sanitizer tests after full54/54 parent arithmetic run; constructor/route-only delta, unchanged reconciliation sources. Native install/relocation, profile hashes, actual-final all5methods bothpanels. No old-binary timing import.",
+  "resource_supplement": {
+    "registered_utc": "2026-10-23T07:03:50.913519+00:00",
+    "reason": "Pending m02 build moved to a024, before any final native measurement. Keep own compilers/tests away from timed nodes.",
+    "small": "LG cells and evaluations on a024; WAG full inferences on m01, sharing the giant-workload host lock. GNU build/checks on a026. Every pair stays on one node/allocation; no own build/timing overlap.",
+    "primary": "All4giant cells on m01; same original caps/1CPU/RAM. Warmups+3pairs and all statuses unchanged.",
+    "second_relocation_utc": "2026-10-23T07:15:27.747278+00:00",
+    "second_reason": "a024 remains pending with only2idleCPUs; a026 has81idleCPUs. Move unchanged2CPU build to a026 and keep timed small work on a024/m01 before any final native measurement."
+  },
+  "final_scheduling_amendment": {
+    "registered_utc": "2026-10-23T07:35:37.528077+00:00",
+    "reason": "Final measurements have not started: m01/a024 jobs remain Priority pending even after right-sizing aggregate wall limits. Use available a026 after its full build/check job, and run small confirmation locally in parallel on a different physical host. No own build/test overlap with timed commands.",
+    "primary": "Same frozen4inputs/caps/models, one warmup+3pairs; a026/epyc oneCPU, same RAM1/16/16/48GiB. Every pair oneallocation. Common timing-host lock serializes all giant/profile/replay work. Firstcanary after completion of GNUjob21556392.",
+    "small": "Same2families\u00d72models\u00d7evaluate/infer, byte-identical copies of the same NIG4input roles; Mac actual final binary vs frozen f6254ed Mac binary, one warmup+3alternating pairs, no CPU affinity. Exact scientific/tree/trace equality, <=1.10 inference median and RSS gates unchanged. Record M2 shared-host CPU load; do not pool timing dates/architectures with historical GNU small runs.",
+    "standalone": "Same2giant evaluate-only conditions, final actualGNU binary; unchanged5%wall/10%RSS guard and16rows.",
+    "limits": "Per-process watchdog1200s; aggregate Slurm15min per giant cell,30min small legacy requests cancelled before execution. All cancellations and not-run superseded plans retained separately."
+  },
+  "memory_scheduling_amendment": {
+    "registered_utc": "2026-10-23T07:52:04.772659+00:00",
+    "evidence": "a026 RealMemory1547816MiB minus AllocMem1545216MiB leaves2600MiB; AA16/48GiB cannot fit despite idle CPUs and physical freeRAM. Do not under-request RAM or bypass allocation.",
+    "change": "Completed DNA canary remains a026, preflight only. Pending AA canaries and gate move to public medium with ReqNodeList cleared; all subsequent final timing/profile/replay jobs choose any medium node. Each pair remains1CPU on one node/allocation; same timing-host lock and global serial dependency chain. No own NIG builds/tests overlap; completed GNUchecks passed.",
+    "constraints": "Same1/16/16/48GiB requests,15min aggregate budgets,1200s process watchdog, unchanged input hashes/models/evaluation caps/pair order and acceptance gates. Actual CPU/node/library inventories recorded percell."
+  }
+}

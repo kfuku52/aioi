@@ -40,7 +40,11 @@ struct EdgeLikelihood {
 };
 class SequenceLikelihood {
 public:
+    // Preserve the original whole-tree BEAGLE path for existing callers.
     SequenceLikelihood(const Alignment&, Substitution, bool incremental = true);
+    // Opt in when edge profiles will be reused: cached families with at least
+    //1000 taxa then share native root/edge partials. Uncached checks use BEAGLE.
+    SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials);
     ~SequenceLikelihood();
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;

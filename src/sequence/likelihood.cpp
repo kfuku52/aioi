@@ -22,7 +22,7 @@ namespace aioi {
 namespace {
 
 // The x86 baseline preserves the same arithmetic after loop interchange.
-// ARM Clang contracts the original 20-state loop differently; retain that
+// The ARM20-state prototype changed floating-point bits; retain the original
 // audited arithmetic until a separate exact-order ARM implementation passes.
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
 constexpr bool native_fixed_rows=true;
@@ -345,6 +345,7 @@ struct SequenceLikelihood::Impl {
     };
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     bool incremental;
+    bool shared_root; // Conservative measured large-family path; cache policy remains independent.
     std::vector<double> matrix_lengths,native_lengths;
     // A per-node exact signature, not a hash of a serialized subtree. Tokens
     // are never recycled, including across rollback, resizing or model updates.
@@ -641,10 +642,11 @@ struct SequenceLikelihood::Impl {
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
-    Impl(const Alignment& a,Substitution s,bool cache):patterns(compress_patterns(a)),substitution(std::move(s)),incremental(cache) {
+    Impl(const Alignment& a,Substitution s,bool cache,bool share):patterns(compress_patterns(a)),substitution(std::move(s)),incremental(cache),shared_root(cache && share && patterns.taxa.size()>=1000) {
         model_token=fresh_token();
         for(std::size_t i=0;i<patterns.taxa.size();++i) taxa[patterns.taxa[i]]=i;
-        initialize_backend();
+        if(shared_root) backend="aioi-native-double-shared";
+        else initialize_backend();
     }
     void initialize_backend() {
         if(handle>=0) return;
@@ -684,7 +686,8 @@ struct SequenceLikelihood::Impl {
     }
     ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
 };
-SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):impl_([&] {TimingScope timing(TimingPhase::sequence_setup);return std::make_unique<Impl>(a,std::move(s),cache);}()) {}
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache):SequenceLikelihood(a,std::move(s),cache,false) {}
+SequenceLikelihood::SequenceLikelihood(const Alignment& a,Substitution s,bool cache,bool share):impl_([&] {TimingScope timing(TimingPhase::sequence_setup);return std::make_unique<Impl>(a,std::move(s),cache,share);}()) {}
 SequenceLikelihood::~SequenceLikelihood()=default;
 SequenceLikelihood::BranchScope::BranchScope(SequenceLikelihood& owner,const Tree& tree):owner_(owner) {owner_.impl_->begin_branch(tree);}
 SequenceLikelihood::BranchScope::~BranchScope() {owner_.impl_->end_branch();}
@@ -698,9 +701,12 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
         unsupported("Updating a substitution model cannot change its state/category count");
     Impl::FailureGuard recovery{*impl_};
-    impl_->end_branch();impl_->initialize_backend();
-    checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
-    checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
+    impl_->end_branch();
+    if(!impl_->shared_root) {
+        impl_->initialize_backend();
+        checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
+        checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
+    }
     impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();impl_->native_keys.clear();
     impl_->model_token=impl_->fresh_token();impl_->incoming.clear();impl_->outgoing.clear();impl_->node_tokens.clear();
 }
@@ -848,6 +854,26 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
     Impl::FailureGuard recovery{*impl_};
+    if(impl_->shared_root) {
+        // The search and edge profiles own one scaled pruning workspace.
+        // Nonincremental final verification below uses fresh full BEAGLE
+        // partials and scaling independently of this native arithmetic.
+        impl_->prepare_native(tree);
+        const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
+        const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
+        double result=0;
+        for(std::size_t site=0;site<sites;++site) {
+            double mixture=-std::numeric_limits<double>::infinity();
+            for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
+                const auto k=site*cats+cat,offset=k*s.states;double probability=0;
+                for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
+                if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+scales[k]);
+            }
+            result+=impl_->patterns.weights[site]*mixture;
+        }
+        if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
+        return result;
+    }
     impl_->initialize_backend();
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
     const bool frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
