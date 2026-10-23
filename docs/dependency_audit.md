@@ -111,3 +111,32 @@ apply it; +I is still a separate likelihood category with unchanged weights.
 The combined Linux prototype passes46/46 native tests and18,864,000 exact
 scalar/AVX comparisons, including near identity matrices, signed zero, both
 aliases and partition ranges. Final delivery evidence is recorded separately.
+
+## Final0.1.4 ownership and closure verification (2026-10-23)
+
+The generated CPU header also repairs pinned setPatternPartitions ownership:
+four replacement derivative buffers use scoped owners, allocation is checked,
+then old buffers are freed and replacements committed. Original upstream files
+remain immutable. The full GNU sanitizer run exposed792,288 leaked bytes in96
+allocations despite18,864,000 matching numerical values; repeated partition
+configuration now passes the affected strict LeakSanitizer/ASan/UBSan tests.
+This cold API is unused by normal native THREADING_NONE inference.
+
+Actual-final Mac Release+references65/65 and full ASan/UBSan52/52 pass (no macOS
+LSan claim). GNU Release+references64/64, full SIMD-OFF native46/46 and four
+affected strict sanitizer tests pass; original50/51 full sanitizer and failed
+logs are preserved. No fresh full GNU51/51 is claimed.3,360 native profile hashes
+and48 phase hashes match the same-platform scalar baseline on both platforms;
+GNU object auditing confines AVX to the guarded hot function. ARM excludes that
+translation unit, with identical active numeric source/dispatch and effective
+compiler SDK to the independently timed identity-only prototype. Earlier whole
+library text equality applies only before the cold ownership fix.
+
+The final [source/overlay/library manifest](validation/beagle-sequence-kernels-built-files-20261023.json)
+replaces the historical build-manifest pointer in dependencies.lock.json. Runtime
+installed binaries pass DNA/AA analyses with unusable tool PATH and no loader
+overrides on Mac/GNU; this is not a fresh-OS test. No Python/Rust/nwkit runtime,
+new external license boundary, upstream SIMD target or GeneRax product source is
+introduced. [Final performance and delivery evidence](sequence_kernel_performance_20261023.md)
+records successful huge-data confirmation and both refreshed five-method panels;
+previous pending paragraphs describe their earlier snapshots.

@@ -1,5 +1,57 @@
 # Implementation status
 
+## Delivery0.1.4-dev: sequence kernels and huge-data confirmation (2026-10-23)
+
+The guarded20-state AVX kernel and exact identity-category shortcut are integrated
+in separate commits f813e28/b5e3049. CPU dispatch preserves the baseline ISA and
+scalar sum order; ARM and SIMD-OFF retain the generic path. Allocation-recovery
+initialization and a pinned BEAGLE partition-scratch leak are fixed at the root
+cause. No likelihood, model, optimizer/search work, public format or schema changes.
+Software metadata advances to0.1.4-dev; specification0.3.0/schema0.1.0 stay fixed.
+Final runtime source is821330a, Mac binary9bd98ddf/GNU8d6138f8.
+
+The user's maximum-scale priority is prospectively registered:1,000species/
+10,000gene sequences, DNA JC100 and independently simulated LG+G4+I256sites.
+Actual-final one-warmup/three alternating-pair confirmation completes32/32
+processes:16 evaluations succeed,16 inference prefixes are partial at the same
+60,000evaluation cap (exit6); failed/timeout/missing0. Scientific records, tree,
+trace and evaluation work match after only software_version normalization.
+AA inference paired median ratio0.732090 (26.8% shorter); combined DNA/AA
+inference geometric ratio0.850130 (15.0% shorter), max added RSS1.05MiB. Auxiliary
+DNA fixed evaluation ratio1.065615 (~0.02s slower) is retained. This is a
+sequence-only fixed-parameter prefix, not completed giant-family ML/DTL inference.
+The small two-family complete-DTL panel has96/96success and ratio0.589758
+(41.0% shorter), measured before the unused cold partition fix; final canaries
+and numeric/source equivalence cover the active path. Projection-cache reuse
+misses the large-data rescue gate and is not adopted.
+
+Final Mac Release+benchmarks+independent references65/65, full ASan/UBSan52/52
+(macOS detect_leaks=0); GNU Release+references64/64, SIMD-OFF native46/46,
+and four affected strict ASan/UBSan/LeakSanitizer tests pass. Original GNU full
+sanitizer50/51 exposed792,288 leaked bytes/96allocations in setPatternPartitions;
+all18,864,000 kernel values still matched. The scratch-ownership fix and repeated
+partition changes pass the affected checks; a fresh full GNU51/51 is not claimed.
+Native profile/derivative hashes match3,360 profiles/48phases on each platform.
+Independent AA audit96rows passes (max error1.82e-11). ISA audit, native-only
+build/relocated installation and compiler/Python/Rust/nwkit-free runtime PATH
+checks pass on Mac/GNU. Original bundle21 hashes match. No physical pre-AVX host,
+Windows or fresh OS image was tested; fallback and ISA checks are explicit evidence.
+
+Both standing112-input/20-family all-five DNA panels are freshly measured using
+the actual post-fix binary:1120/1120success, no partial/failed/timeout/missing/
+cache errors, reuse/import0. Each560-row independent audit passes execution keys,
+inventories/commands,1120 RF checks,336 native sequence/schema/trace/final-DTL
+checks and336 fixed-state replays. These single-repetition panel times are
+separate from paired kernel performance. See [the comparison](five_method_comparison.md).
+A fresh one-family GeneRax LG+G4+I DTL comparison remains89.709s versus23.544s
+(3.81x slower aioi; tool-native work). Final diagnostic sequence evaluation36.415s
+and edge preparation36.312s remain the main bottlenecks. No new100-family accuracy
+or giant-family GeneRax speed claim is made.
+
+[Protocol, results, commands, failures and limits](sequence_kernel_performance_20261023.md)
+and [structured final-source evidence](validation/sequence-kernels-20261023-results.json)
+distinguish local/NIG checks from subsequent GitHub CI.
+
 ## GeneRax runtime attribution, unchanged0.1.3-dev (2026-10-23)
 
 A diagnostic of the existing HBG284212_sim AA family compares the frozen A3 engine
@@ -21,19 +73,6 @@ changed or broad CTest suite was rerun. The report also retains the previously
 refreshed all-five-method DNA112-input comparison and marks unrun AA methods.
 See [runtime attribution](generax_runtime_attribution_20261023.md) and
 [structured evidence](validation/generax-runtime-attribution-20261023.json).
-
-## Sequence kernel integration in progress (2026-10-23)
-
-The guarded20-state AVX prototype passes45/45 Linux native tests,15,091,200
-bit comparisons and a baseline-ISA object audit. All96 small-cohort processes
-complete normally with exact scientific output; inference wall geometric ratio
-0.610411. This is a two-family AA result on EPYC9654. The identity-category shortcut independently completes96/96 processes with
-wall ratios0.888528 (NIG) and0.905222 (Mac); scientific outputs match exactly.
-The combined prototype passes46/46 Linux tests,18,864,000 scalar/AVX bit
-comparisons and3,360 native edge-profile comparisons. Large-data validation and
-final delivery checks are pending. The user's priority is1,000species/10,000genes;
-a prospectively recorded supplement permits minor small-data regressions when
-large-data speed/memory and unchanged scientific outputs justify the tradeoff.
 
 ## Delivery0.1.3-dev: audited invariant-category optimization (2026-10-23)
 

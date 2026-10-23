@@ -40,10 +40,11 @@
         "exception-safe ownership of PluginInfo during optional plugin discovery",
         "release CPU category-weight and state-frequency pointer arrays after their rows",
         "runtime CPU feature guard and own MIT 20-state AVX factory in the existing CPU plugin",
-        "exact identity-category shortcut in generic20-state partial/partial updates; original scalar path retained for aliases"
+        "exact identity-category shortcut in generic20-state partial/partial updates; original scalar path retained for aliases",
+        "release replaced partition derivative scratch buffers using scoped ownership; repeated partition configuration covered by strict LeakSanitizer regression"
       ],
       "excluded_provenance_source": "benchmark/linalg.cpp: MrBayes/PAUP notes; not compiled or shipped",
-      "build_file_manifest": "docs/validation/beagle-search-built-files.json"
+      "build_file_manifest": "docs/validation/beagle-sequence-kernels-built-files-20261023.json"
     }
   ],
   "development_tools": [
