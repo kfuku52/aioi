@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "scope": "Untimed separate external eager-reconciliation plan candidate; retains exact eager postorder/numeric cache provenance. Threshold999/1000,4cachebudgets,NNI/SPR/root/unrooted/repeated/skipped/invalid public edits/rateclones/scopelifetimes; independentdenseLU and8existingregressions. No production adoption or speed claim.",
+  "exact": [
+    {
+      "genes": 999,
+      "stdout": "Candidate frontier checks=7843; exact scores/caches, independent dense replay, skipped/repeated views, invalid public edits, rates, copy/move/lifetime verified\n"
+    },
+    {
+      "genes": 1000,
+      "stdout": "Candidate frontier checks=7843; exact scores/caches, independent dense replay, skipped/repeated views, invalid public edits, rates, copy/move/lifetime verified\n"
+    }
+  ],
+  "tests": [
+    "aioi_candidate_dp_tests",
+    "aioi_inside_reuse_tests",
+    "aioi_directional_root_tests",
+    "aioi_paired_recipients_tests",
+    "aioi_tree_workspace_tests",
+    "aioi_tree_transfer_tests",
+    "aioi_reconciliation_gradient_tests",
+    "aioi_reconciliation_reuse_tests"
+  ],
+  "source_sha256": {
+    "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-plan-prototype/undated.cpp": "7e4233c477ac5565b84202e3ba49d4e0010b929570763310d62a6fb8aae63a06",
+    "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-plan-prototype/eager_candidate_exact.cpp": "3889c65cd8be1467a496c3f61fb389718467b6687467fcd51331ba362d151a9c"
+  },
+  "compiler_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "driver_sha256": "1e79f84fe48669edebc143112f047c5ca4442c02f33c4dcafa9f53fcb317152b",
+  "completed_utc": "2026-10-23T15:44:46.002798+00:00"
+}

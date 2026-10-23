@@ -14,7 +14,14 @@ scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 At the [2026-10-23T15:01Z checkpoint](validation/large-aa-full-20261023-checkpoint4.json),
 37/40 distinct analyses have normal outputs. All30 Fig.5 analyses and all five
 1000-tip WAG analyses are complete. Three1000-tip LG+G4+I native analyses are
-still running; their first-attempt elapsed times are not completion timings.
+incomplete. All three first attempts subsequently reached the21540s external
+watchdog and are recorded as timeouts, with no scientific output extracted.
+The originally queued3-day requests have not executed. Under
+[resource amendment11](validation/large-aa-full-20261024-amendment11.json),
+23h/82740s attempts for the same three cases request the original8GiB and one CPU.
+The3-day duplicates are held until the new configurations are verified.
+37/40 normal baseline outputs remain the current completion count. Queued scheduler forecasts are provisional: shorter jobs have
+started despite distant nominal predictions.
 The four original GeneRax format failures and four successful format-only repairs
 remain separate attempts. All37 normal outputs have passed the independent
 auditors, including exact keys/inventories/commands and74 RF checks. The21 native
@@ -195,7 +202,65 @@ checks1,133,006 node rows versus1,839,080 in its control, including independent
 verification work. This is a functional work counter, not a speed claim.
 The1000-tip fixture has67 sites and64 compressed patterns; an older receipt's
 "67-pattern" wording describes the site count inaccurately. Both repeat/shared-root
-paths are exercised. Separate paired topology timings are underway.
+paths are exercised. Its separate paired topology timings are complete and the
+candidate is rejected: standalone geometric wall ratio.96212 and incremental
+ratio.97050 both fail the prespecified.95 gate across all four conditions.
+Exact scientific/work/cache checks pass; favorable individual cells do not
+override the failed overall gate. The [full timing gate](validation/large-aa-full-20261023-frontier-timing.json)
+retains all conditions and ratios. This sequence-frontier implementation is
+excluded from the subsequent integration.
+
+A separate reconciliation-preparation candidate targets the measured141.33s
+eager-plan cost. For consecutive certified producer views at1000 or more genes,
+it reuses the changed-node plan while retaining the exact current eager numerical
+postorder. Public trees and skipped/invalid generations keep their existing
+checks. Its external proof passes7843 checks each at999/1000 genes plus8 existing
+regressions: exact scores, bilinear/cache counters, all four cache budgets,
+NNI/SPR/root/unrooted/repeated/skipped/invalid views, rate changes and independent
+dense-LU comparisons. [Functional evidence](validation/large-aa-full-20261023-eager-functional.json).
+All26 prospectively registered timing conditions are now complete,208/208 processes
+normal and exact in score/cache/work. The candidate is rejected: geometric wall
+ratio.87794 passes the.95 gate, but the1000-gene SPR/T=.05/positive-eta cell has
+median1.06453, exceeding the1.05 cell guard. Maximum negative guard1.04109 and
+RSS ratio1.0 pass. The [complete timing gate](validation/large-aa-full-20261024-eager-timing.json)
+retains every condition; no threshold is relaxed. Eight unstarted workers were
+deferred after verifying no protocols/commands/samples existed, because other
+checks held the shared timing lock. Prior allocations and the transition are
+preserved; no completed timing or adoption threshold is replaced.
+
+External integration checks are separate from production adoption. The first two
+eligible changes pass Mac71/71 and GNU70/70 Release/reference CTests. Including
+the reconciliation candidate passes Mac73/73 and GNU72/72 with the original
+40-proposal permanent tests. A CI-sized variant retains all operation types,
+four cache budgets, independent dense-LU checks and both threshold sizes, with12
+proposals instead of40; all production sources are byte-identical and Mac73/73 pass.
+Both reconciliation integration variants remain external and are excluded with
+that failed performance candidate. The large external40-proposal proofs remain
+preserved. For the selected first-two integration, GNU Debug ASan+UBSan with
+leak detection passes55/55; scalar-only Release passes55/55. The installed fixed
+AA/DTL comparison also passes with PATH=/nonexistent. Its first test invocation
+omitted mandatory fixed DTL rates and exited2; that harness error and the corrected
+two-command continuation are both preserved. Actual GNU CMake SIMD-on/off builds
+match all18 large-AA model/topology/profile/derivative digests bitwise.
+No production
+C++ optimization, final-binary inference speed claim or push follows from these
+checks alone. The [checkpoint](validation/large-aa-full-20261023-checkpoint5.json)
+records raw archive hashes and the completed evidence.
+
+The [next checkpoint](validation/large-aa-full-20261024-checkpoint6.json) includes
+the failed eager gate, three baseline timeouts, strict sanitizer/scalar/install
+checks and the actual0.1.7-dev first-two canary. The1000-tip WAG DL canary finishes
+normally in970.888s, with exact tree/trace/scores/model/search/parameter/work equality
+to its1219.079s frozen baseline. Different nodes/dates/shared load and one sample
+make this descriptive, not a causal full-inference speed ratio. All39 remaining
+new-binary analyses are dispatched, with the full cohort/method/model scope intact;
+LG scale jobs have an explicit12h external ceiling, other cases6h. Every process
+uses one CPU, Fig.5 requests1GiB and scale8GiB. These external limits do not change
+the inference stopping rules. New-binary five-method regression panels also pass
+independent audits over1130 planned rows:1129 normal and one explicit AA timeout.
+[Small-cohort readout](five_method_comparison.md). Both original40-normal baseline
+and final-binary validation gates remain; the product source and remote main
+have not adopted these candidates yet.
 
 The [protocol](validation/large-aa-full-20261023-protocol.json), amendments,
 registered suite and [reproduction guide](../benchmarks/large_aa_full_20261023/README.md)

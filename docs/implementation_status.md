@@ -7,7 +7,10 @@ families and one1000-tip scale input, each under LG+G4+I/WAG. Baseline0.1.6-dev
 GNU references67/67 and all5separate canaries pass. At the15:01UTC checkpoint,
 37/40distinct outputs are normal and independently audited: all30Fig.5 cases,
 both large GeneRax LG cases and all5large WAG cases. Three1000-tip native LG
-analyses remain running; the full40comparison and adoption are pending. GeneRax's
+analyses reached the21540s external watchdog. Unstarted3-day/16GiB requests
+are held while resource-only23h/82740s/8GiB attempts are queued; source/input/
+inference arguments and normal-completion criteria remain unchanged;
+the full40comparison and adoption are pending. GeneRax's
 quoted-Newick input failures are preserved; an explicit adapter proves full
 parsed-tree equivalence and records actual/original input hashes. Linux26harness
 tests and Mac70/70CMake/CTest pass; the native development generator matches
@@ -20,7 +23,25 @@ and their combination.79832, all registered speed/RSS guards passing. These are
 1000/10000-gene256-site fixed operations, not complete inference speed claims.
 A third external certified-candidate-frontier prototype passes490independent
 checks, original3360profile hashes and8native regressions, including in the
-three-candidate combination; its paired timing is in progress. A metadata-only
+three-candidate combination; its standalone/incremental paired geometric wall
+ratios.96212/.97050 fail the.95 gate and that sequence-frontier candidate is rejected.
+A separate eager-reconciliation plan candidate passes7843 functional checks each
+at999/1000 genes plus8 existing regressions. Its208/208 timing processes match
+exactly and geometric wall ratio.87794 passes, but one large SPR/DTLX-like cell
+regresses to1.06453 and fails the1.05 guard; this candidate is rejected too.
+External first-two integration passes Mac71/GNU70 Release/reference tests;
+including the reconciliation candidate passes Mac73/GNU72. A CI-sized test
+variant with identical production sources passes Mac73. Those reconciliation
+variants are excluded. The selected first-two source passes GNU55/55 strict
+ASan/UBSan/LSan and55/55 scalar-only tests plus corrected installed fixed-state
+validation; a missing mandatory rate-file argument in the first harness command
+is preserved. Actual SIMD-on/off GNU builds match18 large-AA profile digests.
+The new1000WAGDL canary is normal970.888s with exact scientific/tree/trace/work
+equality to its baseline, and39 other new-binary tasks are dispatched. Small
+five-method final-binary panels independently audit1130 rows:1129success and
+one explicit AA timeout. All341normal native outputs on matching default/AA
+inputs exactly match0.1.6 scientific state/tree/trace/work; the ineligible native
+row stays unextracted. Large normal-completion gates remain pending. A metadata-only
 Python path-type failure is retained; the clean v2 build saves and verifies source
 hashes before/after. No production C++ optimization or push is adopted by these
 external probes. [Scope, limits and evidence](large_aa_full_performance_20261023.md).

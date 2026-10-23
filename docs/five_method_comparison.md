@@ -1,3 +1,56 @@
+> 実験用0.1.7-devバイナリの5手法比較を更新した。配列側の採用候補2件を含むが、
+> 本体への適用・pushは大規模40件の完走条件待ち。以下は既存の小規模cohortであり、
+> 大規模比較や高速化の因果効果とは分ける。
+
+## 実験用0.1.7-devの再検証（2026-10-24）
+
+実バイナリSHA-256 `1d23df4bb2d7c03fa03938ae4f01565639481151a8e2e3e4f4adbd25639afa7d`。
+Apple M2 Max、1プロセス・1CPUずつ、seed0、SPR5/K24、ML、1反復。
+各実行wall60秒、native総評価500000/100rounds。
+両DNAパネルは各112入力・20family・全5手法560/560正常終了、共通組112/112。
+AA対照は既存2入力・2family・全5手法10枠中9正常終了・1timeout、共通組1/2。
+全1130枠でpartial/failed/missing/cache-errorは0、再利用/importは0。
+各family内を平均してからfamilyを等重みとし、異なるcohortを合算しない。
+
+### README既定DNA
+
+|手法|success / timeout / その他|共通組RF|共通組family平均秒|平均peak MiB|
+|---|---:|---:|---:|---:|
+|GeneRax_DL|112 / 0 / 0|0.12999|0.17119|11.25|
+|GeneRax_DTL|112 / 0 / 0|0.09807|0.17750|11.30|
+|aioi_DL|112 / 0 / 0|0.13355|0.30135|6.65|
+|aioi_DTL|112 / 0 / 0|0.10458|0.30206|6.67|
+|aioi_DTLX|112 / 0 / 0|0.08661|0.90588|8.39|
+
+### 掲載DNA
+
+|手法|success / timeout / その他|共通組RF|共通組family平均秒|平均peak MiB|
+|---|---:|---:|---:|---:|
+|GeneRax_DL|112 / 0 / 0|0.08101|0.15484|11.42|
+|GeneRax_DTL|112 / 0 / 0|0.04610|0.16293|11.47|
+|aioi_DL|112 / 0 / 0|0.07529|0.22975|6.47|
+|aioi_DTL|112 / 0 / 0|0.04877|0.25836|6.43|
+|aioi_DTLX|112 / 0 / 0|0.03880|0.76066|8.23|
+
+### 既存AA対照
+
+|手法|success / timeout / その他|共通組RF|共通組family平均秒|平均peak MiB|
+|---|---:|---:|---:|---:|
+|GeneRax_DL|2 / 0 / 0|0.00000|7.65213|16.73|
+|GeneRax_DTL|2 / 0 / 0|0.00000|7.33648|16.34|
+|aioi_DL|2 / 0 / 0|0.00000|14.15551|40.47|
+|aioi_DTL|2 / 0 / 0|0.00000|14.57305|40.45|
+|aioi_DTLX|1 / 1 / 0|0.00000|31.08608|41.48|
+
+AA対照のtimeoutはAA-16のaioi DTLX。時間・RFの共通組列はAA-8だけで、打ち切りを正常終了や0へ置換していない。
+全行のキー・inventory・command、独立RF、native schema/trace/独立JCまたはAA尤度/最終DTL・fresh固定状態replayを監査した。
+[検証記録](validation/large-aa-full-20261024-final-two-mac-panels.json)。
+同じwall上限でも消費時間・評価回数・ツール固有の停止規則は異なる。
+共有ホストでの1反復であり、旧時間との比を因果的な高速化率としない。
+旧0.1.6-devと入力・モデル・予算が一致する既定DNA/AA全570枠のstatusを照合し、
+正常なnative341件でscores/model/search/parameter diagnostics/tree/trace/workが完全一致した。
+未完了のnative1件は抽出しない。[対応照合](validation/large-aa-full-20261024-small-native-equivalence.json)。
+
 > A separate [full-AA study](large_aa_full_performance_20261023.md) is in progress:
 > eight registered inputs/40analyses;37normal/audited at15:01UTC, including all30
 > Fig.5 cases and all5methods on1000-tip WAG. Three native1000-tip LG cases remain

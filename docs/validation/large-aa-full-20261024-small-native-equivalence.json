@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "scope": "Fullnativebehavior on identical registered default112andAA2inputs before0.1.6/afterexperimental0.1.7 first2changes; no timingequivalence claim, all570slots/statuseschecked, ineligibleAArow preserved. Publishedcohort has differentoldercodeandisexcludedfromthiscausalbehaviorcomparison.",
+  "checks": {
+    "same_input_model_budget_method_status": 570,
+    "full_native_scientific_tree_trace_work_comparisons": 341,
+    "explicit_native_ineligible_without_extraction": 1
+  },
+  "differences": [],
+  "bindings": [
+    {
+      "panel": "default",
+      "before_protocol_sha256": "714cc84a41499cb8400be1c593c8fe34099d771d8605f33566ce85858bcf6611",
+      "after_protocol_sha256": "8fc170760cbec7e88a881f1c6d58349ea53fd26e1736f4d875c10be4c5b8047c"
+    },
+    {
+      "panel": "AA",
+      "before_protocol_sha256": "307c871ccd7399e7becaed4f57e0936a5526ff6a46c5dfa415810e47d004cb93",
+      "after_protocol_sha256": "60a863fa6830d44b770cc75a3a69723780ac1f78c535aed336c07b4de9bdf4db"
+    }
+  ],
+  "collector_sha256": "67663ccaece69e51fb4d272cf898b79e79f255623c94fd76badbd79137bf9448",
+  "completed_utc": "2026-10-23T18:28:00.019852+00:00"
+}

@@ -1,0 +1,45 @@
+{
+  "registered_utc": "2026-10-23T18:57:28.217127+00:00",
+  "schema": "aioi-large-AA-protocol-amendment-11",
+  "scope": "Scheduling/resource amendment only, full40normaladoptiongate unchanged. All3LG1000native cases retained, exact0.1.6binary andinput/MLprecision/stops. No truncatedrun is scientificcompletion.",
+  "reason": "72h16GiBresource retriesremainunstarted;12h8GiBnew-source jobs haveactuallystarted. Original6h8GiB hadtime-only failures, ~0.9GiBobservedRSS. Use23h8GiB backfillattempts retaining initial8GiBheadroom. Lateprimaryround improvementsdeclineabout5%perround, aresourceplanningdiagnostic not guaranteedcompletionETA. Schedulerbf_window5760minutes doesNOTestablisha72hwindowlimit; distantnominalforecasts alsooccurforshortjobs thatactuallystart.",
+  "new_attempt": "full23-retry indices32/33/34,1CPU8GiB23h,82740sprocesswatchdog; normal terminationrequired, maxrounds/evals/model/precision unchanged.",
+  "old_72h": "Hold only while stillPENDING andwithnoexecutionfolder; retainallsubmissionmetadata. After23h configurationisverified, cancelonlyoldunstartedduplicateanditsfinishcoordinator. Ifnewsubmissionfails, releaseold72hrequest. Resourcefailurelaterrequiresnewrecordedattempt, neveraweakerstop.",
+  "original_driver_sha256": "57d2b3cc8c3798d65f6e622e01138c62c00010c3cbffbaad145959db2cff7126",
+  "new_driver_sha256": "cb857bcfabe120b3d48e8d275547fef452ffc3139aa0fc92ae54dcac3eb7c35a",
+  "source_binary_sha256": "aaea7ff0397862eb2d9daa3df4c0373319bc64b7ab09e4033b6ba072a2dae305",
+  "changes": [
+    {
+      "before": "phase='full6-retry' if retry else 'full6'",
+      "after": "phase='full23-retry' if retry else 'full6'"
+    },
+    {
+      "before": "if phase.startswith('full6'):",
+      "after": "if phase.startswith(('full6','full23')):"
+    },
+    {
+      "before": "cfg['budget_seconds']=259080 if retry else 21540",
+      "after": "cfg['budget_seconds']=82740 if retry else 21540"
+    },
+    {
+      "before": "(16384 if retry else 8192)",
+      "after": "8192"
+    },
+    {
+      "before": "mem=('16G' if retry else '8G') if kind=='scale1000'",
+      "after": "mem='8G' if kind=='scale1000'"
+    },
+    {
+      "before": "wall='3-00:00:00' if retry else '06:00:00'",
+      "after": "wall='23:00:00' if retry else '06:00:00'"
+    },
+    {
+      "before": "else 259200;cfg['diagnostic_profile']",
+      "after": "else (82800 if phase=='full23-retry' else 259200);cfg['diagnostic_profile']"
+    },
+    {
+      "before": "-20261023-resource6'",
+      "after": "-20261023-resource8'"
+    }
+  ]
+}

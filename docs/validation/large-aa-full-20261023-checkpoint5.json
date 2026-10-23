@@ -1,0 +1,279 @@
+{
+  "scope": "Checkpoint5completedexternalexperiments; full40baseline andproductionadoption pending. All37normalbaselines remain audited;18/26eagerconditionscomplete/8neverstarteddeferred. No productionCppmutation orpush.",
+  "checkpoint_utc": "2026-10-23T17:00:59.477077+00:00",
+  "archive_sha256": "6ca0bccb4a1532578c82f2a3b5cc6d82b8ea3cd756fe4b924fb3325938d50a97",
+  "archived_files": 1136,
+  "original_frontier_rejected": {
+    "frontier": {
+      "status": "not-adopt",
+      "geometric_wall_ratio": 0.9621166608071319,
+      "max_cell_median": 0.9908323854651726,
+      "max_median_rss": 1.0000048728669024,
+      "range": [
+        0.8699662788794541,
+        1.0041209702176954
+      ]
+    },
+    "all": {
+      "status": "not-adopt",
+      "geometric_wall_ratio": 0.9704959787267232,
+      "max_cell_median": 0.9881857692528133,
+      "max_median_rss": 1.0,
+      "range": [
+        0.8004960204205545,
+        1.1742268625007939
+      ]
+    }
+  },
+  "eager_functional": {
+    "status": "pass",
+    "scope": "Untimed separate external eager-reconciliation plan candidate; retains exact eager postorder/numeric cache provenance. Threshold999/1000,4cachebudgets,NNI/SPR/root/unrooted/repeated/skipped/invalid public edits/rateclones/scopelifetimes; independentdenseLU and8existingregressions. No production adoption or speed claim.",
+    "exact": [
+      {
+        "genes": 999,
+        "stdout": "Candidate frontier checks=7843; exact scores/caches, independent dense replay, skipped/repeated views, invalid public edits, rates, copy/move/lifetime verified\n"
+      },
+      {
+        "genes": 1000,
+        "stdout": "Candidate frontier checks=7843; exact scores/caches, independent dense replay, skipped/repeated views, invalid public edits, rates, copy/move/lifetime verified\n"
+      }
+    ],
+    "tests": [
+      "aioi_candidate_dp_tests",
+      "aioi_inside_reuse_tests",
+      "aioi_directional_root_tests",
+      "aioi_paired_recipients_tests",
+      "aioi_tree_workspace_tests",
+      "aioi_tree_transfer_tests",
+      "aioi_reconciliation_gradient_tests",
+      "aioi_reconciliation_reuse_tests"
+    ],
+    "source_sha256": {
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-plan-prototype/undated.cpp": "7e4233c477ac5565b84202e3ba49d4e0010b929570763310d62a6fb8aae63a06",
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-plan-prototype/eager_candidate_exact.cpp": "3889c65cd8be1467a496c3f61fb389718467b6687467fcd51331ba362d151a9c"
+    },
+    "compiler_version": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+    "driver_sha256": "1e79f84fe48669edebc143112f047c5ca4442c02f33c4dcafa9f53fcb317152b",
+    "completed_utc": "2026-10-23T15:44:46.002798+00:00"
+  },
+  "deferred_untimed": {
+    "registered_utc": "2026-10-23T16:52:45.084124+00:00",
+    "reason": "Untimed job workers were waiting for shared-node timinglock held by safety checks. No protocol, commands orsamples exist for18..25. Requeue all8afterchecks, independentofoutcomes; original26cells/300sprocess/30minallocation/gates unchanged. Preserve original allocations andall18completed measurements.",
+    "before": {
+      "18": {
+        "exists": true,
+        "files": []
+      },
+      "19": {
+        "exists": true,
+        "files": []
+      },
+      "20": {
+        "exists": true,
+        "files": []
+      },
+      "21": {
+        "exists": true,
+        "files": []
+      },
+      "22": {
+        "exists": false,
+        "files": []
+      },
+      "23": {
+        "exists": false,
+        "files": []
+      },
+      "24": {
+        "exists": false,
+        "files": []
+      },
+      "25": {
+        "exists": false,
+        "files": []
+      }
+    },
+    "cancellation": [
+      "scancel",
+      "21565858_18",
+      "21565858_19",
+      "21565858_20",
+      "21565858_21",
+      "21565858_22",
+      "21565858_23",
+      "21565858_24",
+      "21565858_25"
+    ],
+    "submission": {
+      "command": [
+        "sbatch",
+        "--parsable",
+        "--account=general_analysis",
+        "--partition=epyc,medium,rome",
+        "--cpus-per-task=1",
+        "--mem=256M",
+        "--time=00:30:00",
+        "--array=18-25%4",
+        "--dependency=afterany:21565998:21566007:21566038",
+        "--job-name=aioi-la-eager-timing-deferred",
+        "--output=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-timing-deferred-%A_%a.log",
+        "--export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,VECLIB_MAXIMUM_THREADS=1",
+        "--wrap",
+        "srun --cpu-bind=cores /usr/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/benchmark_eager_plan.py cell"
+      ],
+      "exit_code": 0,
+      "stdout": "21566089\n",
+      "stderr": ""
+    }
+  },
+  "integration_two_gnu": {
+    "status": "pass",
+    "scope": "External0.1.7experimental two-candidate integratedCMakeRelease/ref build andpermanent1000AA67site test; full40baseline/adoption stillpending, no publication.",
+    "commands": [
+      {
+        "label": "configure",
+        "args": [
+          "cmake",
+          "-S",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-source",
+          "-B",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=ON",
+          "-DAIOI_BUILD_BENCHMARKS=ON",
+          "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+          "-DPython3_EXECUTABLE=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+          "-DAIOI_BEAGLE_SOURCE_DIR=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle"
+        ]
+      },
+      {
+        "label": "build",
+        "args": [
+          "cmake",
+          "--build",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release",
+          "--parallel",
+          "1"
+        ]
+      },
+      {
+        "label": "ctest",
+        "args": [
+          "ctest",
+          "--test-dir",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release",
+          "--output-on-failure",
+          "-j1"
+        ]
+      }
+    ],
+    "binary_sha256": "bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b",
+    "source_manifest_sha256": "31d0425c76fc9909040dadd7344a4b68b4c5665696cfd63391745633a74d147c",
+    "driver_sha256": "2daaa170f647579b8f1c2a756c808388ef28d70d8074c409c2ca1559dbbfa667",
+    "node": "a024",
+    "completed_utc": "2026-10-23T16:10:13.499872+00:00"
+  },
+  "integration_three_gnu": {
+    "status": "pass",
+    "scope": "External0.1.7experimental three-candidate integratedCMakeRelease/ref build andpermanent1000AA67site test; full40baseline/adoption stillpending, no publication.",
+    "commands": [
+      {
+        "label": "configure",
+        "args": [
+          "cmake",
+          "-S",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-three-source",
+          "-B",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-three-linux-release",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=ON",
+          "-DAIOI_BUILD_BENCHMARKS=ON",
+          "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+          "-DPython3_EXECUTABLE=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+          "-DAIOI_BEAGLE_SOURCE_DIR=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle"
+        ]
+      },
+      {
+        "label": "build",
+        "args": [
+          "cmake",
+          "--build",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-three-linux-release",
+          "--parallel",
+          "2"
+        ]
+      },
+      {
+        "label": "ctest",
+        "args": [
+          "ctest",
+          "--test-dir",
+          "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-three-linux-release",
+          "--output-on-failure",
+          "-j1"
+        ]
+      }
+    ],
+    "binary_sha256": "5e76d55e5aa98af121b0fda34b9a51b2e8281664f91d31993b3a72677a62670b",
+    "source_manifest_sha256": "2eab01aed10ae1b8860f4bca8012d674d84706ba44bf8bc97387d76d3e036025",
+    "driver_sha256": "7172cfe468fc080a95edfd02af3c34569770070bfac4bc190ac993c5f075eba2",
+    "node": "a024",
+    "completed_utc": "2026-10-23T16:52:02.296576+00:00"
+  },
+  "integration_three_ci_mac": {
+    "status": "pass",
+    "scope": "External0.1.7-dev integratedcandidate with3experimentaloptimizations andpermanent1000AA67site regression, not productionadopted; full40baselineadoptiongate stillpending.",
+    "commands": [
+      {
+        "label": "configure",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+          "-S",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/integration-three-ci-source",
+          "-B",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/integration-three-ci-mac-release",
+          "-DCMAKE_BUILD_TYPE=Release",
+          "-DBUILD_TESTING=ON",
+          "-DAIOI_BUILD_BENCHMARKS=ON",
+          "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+          "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3",
+          "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+        ]
+      },
+      {
+        "label": "build",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+          "--build",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/integration-three-ci-mac-release",
+          "--parallel",
+          "2"
+        ]
+      },
+      {
+        "label": "ctest",
+        "args": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+          "--test-dir",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/large-aa-full-20261023/integration-three-ci-mac-release",
+          "--output-on-failure",
+          "-j2"
+        ]
+      }
+    ],
+    "binary_sha256": "1cde938405510bb37e4a406843616c8d49be60840b52ebee2e67fbbea90f867e",
+    "source_manifest_sha256": "d732bf0490539911265699e032f4a69810c73e56e1fff7f0ce6c76d76ce42234",
+    "driver_sha256": "4beaf7daf6595097bad3ce30670118fd9b0f3946626dad96ce513ce5bad2f231",
+    "completed_utc": "2026-10-23T17:06:53.792809+00:00"
+  },
+  "CI_test_scope": {
+    "registered_utc": "2026-10-23T17:05:12.439393+00:00",
+    "scope": "External three-candidate integration with bounded permanentCI regression; eager timinggate and40baselineadoptiongate unchanged. Runtime/source/API/precision andbenchmarkconditions identicalto integration-three; only permanenttest samplecount changes40to12 andindependentdenseLU at0/11. All modes,4cachebudgets,repeated/skipped/invalidview/rate/lifetime/999and1000tests retained. Full40proposal external7843checks each andpriorMac73/GNU72remain preserved.",
+    "reason": "Observed GNU Release permanenttests140seconds each; preventfullDebugASAN/CI workload from growing excessively. No correctness predicate orimplementation weakened.",
+    "changed_files": [
+      "tests/unit/large_eager_plan_tests.cpp"
+    ],
+    "runtime_sources_identical": true,
+    "source_manifest_sha256": "d732bf0490539911265699e032f4a69810c73e56e1fff7f0ce6c76d76ce42234"
+  }
+}

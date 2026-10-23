@@ -1,0 +1,2036 @@
+{
+  "status": "not-adopt",
+  "scope": "All26prespecified reconciliation-only fixed-work conditions, no fullML speed or production adoption claim; all40normal baseline gate remains.",
+  "planned_cells": 26,
+  "planned_processes": 208,
+  "statuses": {
+    "success": 208
+  },
+  "checks": {
+    "exact_scientific_cache_work_commands": 208,
+    "sealed_cell_inventories": 26
+  },
+  "geometric_primary_wall_ratio": 0.8779438464556428,
+  "max_primary_cell_median": 1.0645281604564618,
+  "max_negative_cell_median": 1.0410860271755245,
+  "max_median_rss": 1.0,
+  "gate": {
+    "primary": "All12gene1000species16cells",
+    "large_wall_geomean_max": 0.95,
+    "max_cell_median": 1.05,
+    "max_median_rss": 1.1,
+    "negative_guard": "All12gene999species16 and2oldlazy species64/gene1000cells, maxmedian1.05"
+  },
+  "registration_sha256": "9d194d83e549976d6124b8f1c9ada801ef584e6b385520d4f7470d56eb06908f",
+  "source_files": {
+    "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-source/src/reconciliation/undated.cpp": "991715dc946571f5fee09052fee64a376aea55b82e1ed62ea706ef9aee8e34b1",
+    "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-plan-prototype/undated.cpp": "7e4233c477ac5565b84202e3ba49d4e0010b929570763310d62a6fb8aae63a06",
+    "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager_plan_replay_v2.cpp": "7d8cf5f45170f0db361e8fd72b68d76e5ceb73ce84f8bb14c65bd0cb1b9a1688"
+  },
+  "collector_sha256": "d9e30847819fc04c8281682ff5d73104dbff5201c7144112031deddfb401772b",
+  "cells": [
+    {
+      "index": 0,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "roots",
+        "transfer": 0,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0785023236704532,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0410860271755245,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0391285767586063,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0410860271755245,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        175
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "22cf31831c1f943a8b77589dad7515a8fc74435cf1b5cc89ba6176c8ed57b515"
+    },
+    {
+      "index": 1,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "roots",
+        "transfer": 0,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0570483337264525,
+          "process_peak_rss_bytes": 0.8333333333333334
+        },
+        {
+          "wall_seconds": 0.9865325766550963,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.029688361503742,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.029688361503742,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        177
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "96f7c34f5f848131ad9eee73a4628b7b6a264e63f973761b639e3306346a159b"
+    },
+    {
+      "index": 2,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "roots",
+        "transfer": 0.05,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0331953270033267,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0131264114036893,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0113882192212968,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0131264114036893,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a024"
+      },
+      "affinity": [
+        5
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "a42a3a48ce91f01c5765435a54b12732ad810763a51ee5acfaa215980732bcf1"
+    },
+    {
+      "index": 3,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "roots",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9900444177159095,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9826968656540338,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0125643129855935,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9900444177159095,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a024"
+      },
+      "affinity": [
+        7
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "13acab919b2fb30089b8a787bbb514e3f8758df5d6ca5b9d0728736c6a51ce19"
+    },
+    {
+      "index": 4,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "nni",
+        "transfer": 0,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9548205994905892,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9257161908057726,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.00479535986245,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9548205994905892,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        96
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "759922045f0568a111505ed98d3c433d21e19bfd9b95ed705f9f231308dfd4ed"
+    },
+    {
+      "index": 5,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "nni",
+        "transfer": 0,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9927026301286227,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0162763043790135,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.040923799967827,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0162763043790135,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "a024"
+      },
+      "affinity": [
+        7
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "55f3eeb73d24f7a791dcf7f93b000eb3cde866fd0f094542375b242d364fc73a"
+    },
+    {
+      "index": 6,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "nni",
+        "transfer": 0.05,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.037711277250294,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9647890919262518,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0487096022484033,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.037711277250294,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        96
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "c9521a17562cd9b81335477927b66fee6e5dd1a98330ee25609cafcb51b4ceb3"
+    },
+    {
+      "index": 7,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "nni",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.036605063476643,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.018246226667925,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.1068822542684,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.036605063476643,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        97
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "49c8a212eb3791efc7361da7f1497f17110326dd7af41d9f5b6ef37c2258b15d"
+    },
+    {
+      "index": 8,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "spr",
+        "transfer": 0,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0551919869280213,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9678719295993946,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.7964374413248881,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9678719295993946,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        115
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "cc05556106af18cf544cdc9039a21cc2d90f87b0d94074580948ccaa2060a146"
+    },
+    {
+      "index": 9,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "spr",
+        "transfer": 0,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0565446137810566,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0359656726528288,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0249070072373243,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0359656726528288,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        116
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "39bbae5815421649c09a8669aafbe11eda49c5acba73970bcb4af820cc7fa665"
+    },
+    {
+      "index": 10,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "spr",
+        "transfer": 0.05,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9121203853725466,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.1006235235726627,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0325382664124756,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0325382664124756,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        97
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "ad1d385af6285dadbd8694894e6c6152afdfdcd2e2896667bb272b0358af0b75"
+    },
+    {
+      "index": 11,
+      "condition": {
+        "species": 16,
+        "genes": 999,
+        "kind": "spr",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9977962677093549,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8448462929875296,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9698529476246289,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9698529476246289,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        115
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "8d34ad6a6e28c45ded8eb6408f2eb209f25bdb7d0a77a9b7639f2ab81ae0058a"
+    },
+    {
+      "index": 12,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "roots",
+        "transfer": 0,
+        "eta": 0,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9210088760560613,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9468876415934411,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8753279936832538,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9210088760560613,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        96
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "c32daa736edae2eb4ff748f00a458b0e8e5194384876e6c5971ea269a3928f7c"
+    },
+    {
+      "index": 13,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "roots",
+        "transfer": 0,
+        "eta": 0.3,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.8965524033314519,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9174445219531436,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9363895265576636,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9174445219531436,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        97
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "13dad26a3ea2955546c0675f98739a7f6bd795458c348d2e588df38aba5693f4"
+    },
+    {
+      "index": 14,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "roots",
+        "transfer": 0.05,
+        "eta": 0,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9028762677994938,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8502882735989747,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8939161234850742,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.8939161234850742,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        116
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "9bdeab07cc4100765d384db205fca0ff686ede5747ea3f27d354fcea0cce40e1"
+    },
+    {
+      "index": 15,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "roots",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9572783646631161,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9454339006102284,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9490129603007494,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9490129603007494,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        115
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "13e7dced80f71a7a8b53a05006c77c3d60585422fb2727c592767b5b8ba1ca31"
+    },
+    {
+      "index": 16,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "nni",
+        "transfer": 0,
+        "eta": 0,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.5694304779491833,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8086819179202792,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.70649640748084,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.70649640748084,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        96
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "5999939e344e19623a8457416af7d13fafb1cbc8d935649cacfa1ea660405983"
+    },
+    {
+      "index": 17,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "nni",
+        "transfer": 0,
+        "eta": 0.3,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.062796070044631,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8650646268621044,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9093165533363089,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9093165533363089,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        116
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "01ae10bbe210507e28abe6f55a56a47414bbf629c55daa42cc127fb04f9c16ef"
+    },
+    {
+      "index": 18,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "nni",
+        "transfer": 0.05,
+        "eta": 0,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.8279541253564262,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9104969347667901,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8749034131050113,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.8749034131050113,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m01"
+      },
+      "affinity": [
+        23
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "581bac5878fc7c47fa1d5553d4f6d9c03e211daaca80d1f68658341586245ba4"
+    },
+    {
+      "index": 19,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "nni",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.9835913485448609,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0612217794523455,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.8186890328235453,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9835913485448609,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m01"
+      },
+      "affinity": [
+        188
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "f9ae27d890dd0df92e0cf3b8bc63117a264c6795997a3aa35d9d40df03c1cd66"
+    },
+    {
+      "index": 20,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "spr",
+        "transfer": 0,
+        "eta": 0,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.5750685423034897,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.5064248836243405,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9377467832898737,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.5750685423034897,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        170
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "7eb8a25986b2afeea5b8ed25bc45a2dfae368741aa84d3e8c2dbaacfb3d067e9"
+    },
+    {
+      "index": 21,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "spr",
+        "transfer": 0,
+        "eta": 0.3,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.00497248878441,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9572837702613429,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9146141009633941,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9572837702613429,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        172
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "212c737b2050e93e0754ccec900283d86dfb7a726136023087bd50bfa5830fb0"
+    },
+    {
+      "index": 22,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "spr",
+        "transfer": 0.05,
+        "eta": 0,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 0.902012425235158,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9029651751597991,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9078569309777114,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9029651751597991,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        170
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "a14cdab2d7c6238be6d87586281efc9c85440e675918442ecceba6ccda131d1b"
+    },
+    {
+      "index": 23,
+      "condition": {
+        "species": 16,
+        "genes": 1000,
+        "kind": "spr",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": true
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0645281604564618,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.936629932188378,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0959785534998678,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0645281604564618,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        172
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "67bd62c5cb7de118a7d2f9b6915328df7247102b1fd1719d0e9b5ec5c0eb0fbb"
+    },
+    {
+      "index": 24,
+      "condition": {
+        "species": 64,
+        "genes": 1000,
+        "kind": "roots",
+        "transfer": 0,
+        "eta": 0,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0092961631186224,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9882548164514073,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 0.9961632158729815,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 0.9961632158729815,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "affinity": [
+        170
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "829e23134e8f25af0a10106411a61c34b96b074871f119708ed1444a74ba9fda"
+    },
+    {
+      "index": 25,
+      "condition": {
+        "species": 64,
+        "genes": 1000,
+        "kind": "roots",
+        "transfer": 0.05,
+        "eta": 0.3,
+        "primary": false
+      },
+      "ratios": [
+        {
+          "wall_seconds": 1.0051230986481154,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.0062869202752716,
+          "process_peak_rss_bytes": 1.0
+        },
+        {
+          "wall_seconds": 1.010810490606826,
+          "process_peak_rss_bytes": 1.0
+        }
+      ],
+      "medians": {
+        "wall_seconds": 1.0062869202752716,
+        "process_peak_rss_bytes": 1.0
+      },
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m01"
+      },
+      "affinity": [
+        188
+      ],
+      "engines": {
+        "baseline": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/baseline-replay",
+          "executable_sha256": "4b1eb29455a31ee7a6baf91b6d121160c226bc8f8dccd4252358d26e08b33fed",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        },
+        "candidate": {
+          "available": true,
+          "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/eager-replay-build/candidate-replay",
+          "executable_sha256": "b71c5d3586e44a536dd5c363589a7584471efab826a0848d5b4b54e675bd0292",
+          "libraries": {
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+            "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+            "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+            "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+            "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+            "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+            "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+          },
+          "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+        }
+      },
+      "inventory_sha256": "04471732acebe3687330eb7d96ac26ed000aee08e204180c1220894808e3cf45"
+    }
+  ],
+  "collected_utc": "2026-10-23T17:28:18.177375+00:00"
+}
