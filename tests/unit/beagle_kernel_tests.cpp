@@ -33,6 +33,10 @@ int main(int argc,char** argv){
   const auto width=static_cast<std::size_t>(patterns)*cats*20;std::vector<double> p1(width),p2(width),m1(cats*400),m2(cats*400),out(width),expected(width),weights(patterns,1),tips(patterns*20,1);
   check(beagleSetTipPartials(instance,0,tips.data()));check(beagleSetTipPartials(instance,1,tips.data()));check(beagleSetPatternWeights(instance,weights.data()));
   const int cut=patterns/3;std::vector<int> partitions(patterns,0);if(cut>0)for(int s=cut;s<patterns;++s)partitions[s]=1;check(beagleSetPatternPartitions(instance,cut>0?2:1,partitions.data()));
+  // Reconfiguration must release the preceding scratch allocation, including
+  // switching down and back up without losing partition boundaries.
+  std::vector<int> single_partition(patterns,0);check(beagleSetPatternPartitions(instance,1,single_partition.data()));
+  check(beagleSetPatternPartitions(instance,cut>0?2:1,partitions.data()));
   for(int trial=0;trial<16;++trial){
    for(std::size_t k=0;k<width;++k){p1[k]=trial%4==3?std::ldexp(random_value(),-int(k%510)):random_value();p2[k]=trial%4==3?std::ldexp(random_value(),-int(k%510)):random_value();if(k%17==0)p1[k]=0;if(k%23==0)p2[k]=0;if(k%29==0)p2[k]=-0.0;}
    for(int c=0;c<cats;++c)for(int i=0;i<20;++i){double sum1=0,sum2=0;for(int j=0;j<20;++j){m1[c*400+i*20+j]=random_value();sum1+=m1[c*400+i*20+j];m2[c*400+i*20+j]=random_value();sum2+=m2[c*400+i*20+j];}for(int j=0;j<20;++j){m1[c*400+i*20+j]/=sum1;m2[c*400+i*20+j]/=sum2;}}

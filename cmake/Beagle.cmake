@@ -77,6 +77,38 @@ file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp" CONTENT "$
 # any numerical operation or source archive.
 file(READ "${beagle_src}/CPU/BeagleCPUImpl.hpp" cpu_source)
 string(REPLACE "    for(unsigned int i=0; i<kMatrixCount; i++) {" "    free(gCategoryWeights);\n    free(gStateFrequencies);\n\n    for(unsigned int i=0; i<kMatrixCount; i++) {" cpu_source "${cpu_source}")
+# setPatternPartitions replaces four derivative scratch buffers. Upstream
+# overwrites their owners without freeing the previous allocations. Allocate
+# replacements under scoped ownership, then release the old buffers together.
+string(REPLACE "#include <cstdlib>" "#include <cstdlib>\n#include <memory>" cpu_source "${cpu_source}")
+set(aioi_partition_scratch_old [=[    kPartitionCount = partitionCount;
+    grandDenominatorDerivTmp = (REALTYPE*) mallocAligned(sizeof(REALTYPE) * (kPaddedPatternCount + 1) * kPartitionCount);
+    grandNumeratorDerivTmp = (REALTYPE*) mallocAligned(sizeof(REALTYPE) * (kPaddedPatternCount + 1)* kPartitionCount);
+    firstDerivTmp =  (REALTYPE*) mallocAligned(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * kPartitionCount);
+    secondDerivTmp =  (REALTYPE*) mallocAligned(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * kPartitionCount);]=])
+string(FIND "${cpu_source}" "${aioi_partition_scratch_old}" aioi_partition_scratch_begin)
+if(aioi_partition_scratch_begin LESS 0)
+    message(FATAL_ERROR "Audited BEAGLE partition scratch allocation changed")
+endif()
+string(REPLACE "${aioi_partition_scratch_old}" [=[    using ScratchOwner = std::unique_ptr<REALTYPE, decltype(&std::free)>;
+    auto allocateScratch = [this](size_t bytes) -> ScratchOwner {
+        return ScratchOwner(static_cast<REALTYPE*>(mallocAligned(bytes)), &std::free);
+    };
+    auto nextDenominator = allocateScratch(sizeof(REALTYPE) * (kPaddedPatternCount + 1) * partitionCount);
+    auto nextNumerator = allocateScratch(sizeof(REALTYPE) * (kPaddedPatternCount + 1) * partitionCount);
+    auto nextFirst = allocateScratch(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * partitionCount);
+    auto nextSecond = allocateScratch(sizeof(REALTYPE) * kPaddedPatternCount * kStateCount * partitionCount);
+    if (!nextDenominator || !nextNumerator || !nextFirst || !nextSecond)
+        return BEAGLE_ERROR_OUT_OF_MEMORY;
+    free(grandDenominatorDerivTmp);
+    free(grandNumeratorDerivTmp);
+    free(firstDerivTmp);
+    free(secondDerivTmp);
+    grandDenominatorDerivTmp = nextDenominator.release();
+    grandNumeratorDerivTmp = nextNumerator.release();
+    firstDerivTmp = nextFirst.release();
+    secondDerivTmp = nextSecond.release();
+    kPartitionCount = partitionCount;]=] cpu_source "${cpu_source}")
 # Exact identity-category shortcut in the audited generic PP kernel only.
 string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::calcPartialsPartials(" aioi_pp_begin)
 string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::calcPrePartialsPartials(" aioi_pp_end)
