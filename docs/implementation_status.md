@@ -1,5 +1,31 @@
 # Implementation status
 
+## Exact subtree repeat reuse: individual integration (2026-10-23)
+
+AA alignments with at least64 global patterns reuse exact descendant-pattern
+classes. Structural keys depend on tip masks and child-class generations, so
+branch-length changes reuse the table; numeric partials/scales still invalidate
+on their original model/branch/tree keys. Hash collisions use full-key equality.
+DNA and shorter alignments retain the original arithmetic. Original first-site
+representatives copy values/scales exactly; this is not approximate clustering.
+
+The table-reuse candidate gives64/64 complete small-cohort successes with exact
+scientific records/tree/trace and32/32 huge partial exits6 with no failed/timeout/
+missing rows. Huge wall geometric ratio0.938955, max cell median1.032700, peak RSS
+ratio1.004619. Thus one AA cell is3.27% slower while the aggregate is6.1% shorter.
+Combined with branch-row kernels, ratio0.841496 (15.9% shorter), max cell median
+0.962978 and peak RSS ratio1.004604; every sampled scientific output/work matches.
+The first repeat-table prototype regressed DNA and remains unadopted.
+
+The permanent216-check regression compares independent scaled pruning and finite
+differences through repeated descendant patterns, branch/model changes, NNI,
+rollback, release, relabeling and NodeId reuse. Allocation-failure AA inputs now
+retain160 global patterns to exercise repeat-map failures. Combined candidate
+Mac Release+references66/66, full ASan/UBSan53/53 (no macOS LSan), GNU Release+
+references65/65, full strict ASan/UBSan/LSan52/52 and SIMD-OFF native47/47 pass.
+Both platforms match3,360 native profiles/48phase hashes. Software version and
+standing-five audit evidence are finalized separately before publication.
+
 ## Native branch-row kernels: individual integration (2026-10-23)
 
 The x86 fixed4/20-state inside/outside kernels reorder independent output-state

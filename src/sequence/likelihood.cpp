@@ -16,6 +16,7 @@
 #include <span>
 #include <stdexcept>
 #include <type_traits>
+#include <unordered_map>
 
 namespace aioi {
 namespace {
@@ -40,11 +41,15 @@ std::array<double,N*N> transpose_native(const double* matrix) {
 template<std::size_t N>
 void native_inside_rows(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
-                        std::size_t sites,std::size_t cats,std::size_t cat,bool identity) {
+                        std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives) {
     std::array<double,N*N> at{},ct{};
     if(!identity) {at=transpose_native<N>(am);ct=transpose_native<N>(cm);}
     for(std::size_t site=0;site<sites;++site) {
         const auto k=site*cats+cat,offset=k*N;
+        if(representatives && representatives[site]!=site) {
+            const auto source=representatives[site]*cats+cat;
+            std::copy_n(out+source*N,N,out+offset);scales[k]=scales[source];continue;
+        }
         scales[k]=as[k]+cs[k];
         double maximum=0;
         if(identity) {
@@ -361,6 +366,11 @@ struct SequenceLikelihood::Impl {
     // separately retained allocator blocks when the search workspace is freed.
     std::vector<double> native_partial_storage,native_scale_storage,native_matrix_storage;
     std::vector<std::span<double>> native_partials,native_scales,native_matrices;
+    // Per-node exact site representatives. A pair of child representatives
+    // defines equal partials/scales for every category, independent of rates.
+    std::vector<std::vector<std::size_t>> native_representatives;
+    std::vector<Key> native_representative_keys;
+    std::vector<std::uint64_t> native_representative_tokens;
     bool native_layout_valid=false;
     struct Message {
         Key key{};std::uint64_t token=0;
@@ -457,6 +467,9 @@ struct SequenceLikelihood::Impl {
                 native_scales[id]={native_scale_storage.data()+id*scale_width,scale_width};
                 native_matrices[id]={native_matrix_storage.data()+id*matrix_width,matrix_width};
             }
+            native_representatives.assign(n,{});
+            native_representative_keys.assign(n,{});
+            native_representative_tokens.assign(n,0);
             native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());
             native_layout_valid=true;
         }
@@ -476,9 +489,51 @@ struct SequenceLikelihood::Impl {
             if(incremental&&native_keys[id]==node_tokens[id]) continue;
             timing_count(TimingCounter::native_partials);
             auto values=native_partials[id];auto scales=native_scales[id];std::fill(values.begin(),values.end(),0);std::fill(scales.begin(),scales.end(),0);
+            auto& representatives=native_representatives[id];
+            const bool use_repeats=substitution.states==20 && sites>=64;
+            Key repeat_key{};
+            if(use_repeats) {
+                if(node.leaf()) repeat_key={0,dependencies[id][1],0,0,0};
+                else repeat_key={1,native_representative_tokens[node.children[0]],native_representative_tokens[node.children[1]],0,0};
+            }
+            if(use_repeats && (!native_representative_tokens[id] || native_representative_keys[id]!=repeat_key)) {
+            representatives.resize(sites);
+            if(node.leaf()) {
+                std::unordered_map<std::uint64_t,std::size_t> first;
+                first.reserve(std::min(sites,std::size_t{256}));
+                for(std::size_t site=0;site<sites;++site) {
+                    auto [it,added]=first.emplace(patterns.masks[site][dependencies[id][1]],site);
+                    representatives[site]=it->second;
+                }
+            } else {
+                const auto a=node.children[0],b=node.children[1];
+                struct Pair {
+                    std::size_t a,b;
+                    bool operator==(const Pair&) const = default;
+                };
+                struct Hash {
+                    std::size_t operator()(const Pair& p) const noexcept {
+                        return p.a^(p.b+std::size_t{0x9e3779b9}+(p.a<<6)+(p.a>>2));
+                    }
+                };
+                std::unordered_map<Pair,std::size_t,Hash> first;
+                first.reserve(sites);
+                for(std::size_t site=0;site<sites;++site) {
+                    auto [it,added]=first.emplace(Pair{native_representatives[a][site],native_representatives[b][site]},site);
+                    representatives[site]=it->second;
+                }
+            }
+            // Repeat classes depend on masks/topology, not lengths or model.
+            native_representative_keys[id]=repeat_key;
+            native_representative_tokens[id]=fresh_token();
+            }
             if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*substitution.states;
+                if(use_repeats && representatives[site]!=site) {
+                    const auto source=representatives[site]*cats+cat;
+                    std::copy_n(values.data()+source*substitution.states,substitution.states,values.data()+offset);scales[k]=scales[source];continue;
+                }
                 if(node.leaf()) {auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<substitution.states;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
                 else {
                     if(node.children.size()!=2) unsupported("Edge likelihood requires binary tree");
@@ -508,7 +563,7 @@ struct SequenceLikelihood::Impl {
                            native_partials[c].data(),native_scales[c].data(),
                            native_matrices[a].data()+cat*substitution.states*substitution.states,
                            native_matrices[c].data()+cat*substitution.states*substitution.states,
-                           sites,cats,cat,substitution.rates[cat]==0);
+                           sites,cats,cat,substitution.rates[cat]==0,use_repeats?representatives.data():nullptr);
                 }
             }
             }
@@ -621,6 +676,7 @@ struct SequenceLikelihood::Impl {
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);
+        drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
         drop(native_partials);drop(native_scales);drop(native_matrices);
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
         drop(incoming);drop(outgoing);

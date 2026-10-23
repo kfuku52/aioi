@@ -32,7 +32,12 @@ int main() {
             std::string fasta;const std::string alphabet=aa?"ARNDCQEGHILKMFPSTWYV":"ACGT";
             for(unsigned taxon=0;taxon<8;++taxon) {
                 fasta+='>';fasta+=static_cast<char>('a'+taxon);fasta+='\n';
-                for(unsigned site=0;site<64;++site) fasta+=alphabet[(site*7+taxon*(site%3))%alphabet.size()];
+                for(unsigned site=0;site<(aa?160u:64u);++site) {
+                    // More than64 global patterns with repeated descendant
+                    // patterns exercises repeat-map allocation failure/retry.
+                    const auto code=aa?(taxon<4?(site%5+taxon)%20:taxon%2?site/20:site%20):(site*7+taxon*(site%3))%alphabet.size();
+                    fasta+=alphabet[code];
+                }
                 fasta+='\n';
             }
             const auto alignment=aioi::parse_fasta(fasta,aa?"aa":"dna");
