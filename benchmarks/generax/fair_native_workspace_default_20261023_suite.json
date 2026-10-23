@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Final contextual shared-root0.1.5-dev; unchanged standing cohort, all5fresh methods. Original3arg API and evaluate/nonbranching retain BEAGLE; only branch-optimized large infer opts in.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/inside-reuse-heldout",
+      "select": "all",
+      "namespace": "inside"
+    },
+    {
+      "directory": "benchmarks/results/generax-ml-heldout",
+      "select": "DL-first-four-families",
+      "namespace": "dl"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "native-workspace-final-default-20261023-v1"
+}

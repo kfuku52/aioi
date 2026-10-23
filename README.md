@@ -12,8 +12,9 @@ It is not the completed specification.
 Numerical models: DNA JC/HKY/GTR and AA LG/WAG, conditional-mean Gamma and invariant sites;
 dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
 Default ML estimates applicable substitution/ASRV and shared DTL/X1 parameters; explicit fixed
-mode preserves supplied values. Numerical evaluation uses CPU BEAGLE and double
-precision. LG/WAG AA likelihoods use fixed empirical Q with Gamma/+I fitting. JTT/codon likelihoods, FreeRate,
+mode preserves supplied values. Numerical evaluation uses double precision with an
+independent CPU BEAGLE final check. LG/WAG AA likelihoods use fixed empirical Q
+with Gamma/+I fitting. JTT/codon likelihoods, FreeRate,
 MAP priors and resume remain unsupported (exit 3). Undated representative
 traceback is opt-in and independently re-scored.
 Experimental time inputs use `--species-units time` and optionally an age table, time-unit
@@ -127,6 +128,8 @@ See [progress fields and limits](docs/inference_progress.md).
 Inclusive phase times overlap, while exclusive times partition the measured
 window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretation,
 overhead controls and the separate fixed-work `aioi_timing_benchmark`.
+See [huge-family workspace performance](docs/native_workspace_performance_20261023.md)
+for native kernels, exact site repeats and shared root/edge partials.
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
 [resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
 [expanded fresh MSC/DTL/DTLX/GeneRax comparison](docs/msc_expanded_comparison.md),

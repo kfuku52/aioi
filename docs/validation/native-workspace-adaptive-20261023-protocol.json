@@ -1,0 +1,25 @@
+{
+  "schema": "aioi-adaptive-shared-workspace-study-1",
+  "registered_utc": "2026-10-23T05:54:13.016506+00:00",
+  "parent": "83d05e4",
+  "reason": "Universal shared prototype huge gates pass but first complete smallAA inference slows81.612s ->115.463s (~41.5%), beyond original10% gate. Final objective difference -3.64e-12 with21 additional counted evaluations. Retain universal canaries/panels; do not adopt universally.",
+  "selection": "Deterministic cache-enabled && alignment taxa>=1000 uses native shared root; below1000 retains original BEAGLE root.1000 is a conservative large-family boundary, not an estimated optimal crossover. No RF-based method/input selection. No new public option or model fallback.",
+  "hypotheses": [
+    "Existing giant10000-tip benefit persists unchanged; fresh actual-final four-cell confirmation versus f6254ed with all statuses.",
+    "All small records/tree/trace/work remain exact after software_version normalization; same original small10% inference gate.",
+    "Boundary999/1000 native/BEAGLE/release/model/branch checks plus full delivery/reference/sanitizer checks.",
+    "Fresh actual-final all5methods on both standing panels, all per-row accuracy match previous combined control."
+  ],
+  "criteria": {
+    "huge_inference_geometric_wall_ratio_max": 0.95,
+    "huge_each_inference_median_wall_ratio_max": 1.05,
+    "peak_rss_ratio_max": 1.1,
+    "small_inference_median_wall_ratio_max": 1.1,
+    "correctness": "Identical scientific records/tree/trace/work required for exact-order changes; independent likelihood/derivative/reference checks without weakened tolerances. Different arithmetic shared-backend paths need separate correctness and accuracy evidence before adoption; no speed attribution from reduced search work."
+  },
+  "independence": "Fresh full BEAGLE final verification and unchanged absolute1e-7 bound remain mandatory. No implicit fallback on native failure.",
+  "auxiliary_evaluation_supplement": {
+    "registered_utc": "2026-10-23T06:29:58.235017+00:00",
+    "purpose": "Check whole-tree evaluate-command tradeoffs separately from inference adoption; first two unchanged giant DNA/AA256 inputs, fixed models, one warmup+3alternating pairs, all16statuses preserved. No standalone-evaluation result has been observed for this final adaptive candidate. Main registered inference gates unchanged."
+  }
+}
