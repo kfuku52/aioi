@@ -1,4 +1,4 @@
-# Build only the audited generic CPU subset. Upstream CMake unconditionally
+# Build the audited CPU subset with an optional runtime guarded AA kernel. Upstream CMake unconditionally
 # enables native architecture tuning and universal macOS builds; neither belongs
 # in the portable baseline. Sources remain unmodified at the pinned commit.
 include(FetchContent)
@@ -27,6 +27,14 @@ if(NOT beagle_api_hash STREQUAL "e52cf212c6fa4e5861b6f5ec57e69b0abb2a69ee3e2b04d
    OR NOT beagle_plugin_hash STREQUAL "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af"
    OR NOT beagle_license_hash STREQUAL "4228537b0e6176fb6b868cc6a2c8e404d7b0618e0319fa306e9b7d7a52b7033f")
     message(FATAL_ERROR "BEAGLE API/core/license differs from audited commit")
+endif()
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/CPU/BeagleCPUPlugin.cpp" aioi_cpu_plugin_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/CPU/BeagleCPUImpl.h" aioi_cpu_class_hash)
+file(SHA256 "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle/BeagleImpl.h" aioi_impl_class_hash)
+if(NOT aioi_cpu_plugin_hash STREQUAL "8efd00f6f274872dbc50349fa6206abb22b517bc174ce5ca731011702a6650ee"
+   OR NOT aioi_cpu_class_hash STREQUAL "7a3c8c6d5c10495cf673d56c691b33707eeaebbac313d37476d3fb9fcb898428"
+   OR NOT aioi_impl_class_hash STREQUAL "1e29ad85b43d3e3f51ce882430726ac90e2bcab199983596fce37343ba502c80")
+    message(FATAL_ERROR "BEAGLE CPU dispatch/class ABI differs from audited commit")
 endif()
 set(beagle_src "${AIOI_BEAGLE_SOURCE_DIR}/libhmsbeagle")
 # A generated overlay changes only plugin discovery: resolve the pinned plugins
@@ -75,10 +83,27 @@ add_library(aioi_beagle SHARED
     "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp"
     "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp"
     "${beagle_src}/plugin/UnixSharedLibrary.cpp")
-add_library(aioi_beagle_cpu SHARED "${beagle_src}/CPU/BeagleCPUPlugin.cpp")
+option(AIOI_ENABLE_CPU_SIMD "Enable runtime guarded 20-state CPU SIMD" ON)
+set(aioi_beagle_avx20 OFF)
+file(READ "${beagle_src}/CPU/BeagleCPUPlugin.cpp" cpu_plugin_source)
+if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    include(CheckCXXCompilerFlag)
+    check_cxx_compiler_flag("-mavx" aioi_has_mavx)
+    if(aioi_has_mavx)
+        set(aioi_beagle_avx20 ON)
+        string(REPLACE "#include <iostream>" "#include <iostream>\nbeagle::BeagleImplFactory* aioi_beagle_avx20_factory();\nstatic bool aioi_beagle_avx20_available() { __builtin_cpu_init();return __builtin_cpu_supports(\"avx\"); }" cpu_plugin_source "${cpu_plugin_source}")
+        string(REPLACE "beagleResources.push_back(resource);" "if(aioi_beagle_avx20_available()) resource.supportFlags |= BEAGLE_FLAG_VECTOR_AVX;\n    beagleResources.push_back(resource);" cpu_plugin_source "${cpu_plugin_source}")
+        string(REPLACE "beagleFactories.push_back(new beagle::cpu::BeagleCPUImplFactory<float>());" "beagleFactories.push_back(new beagle::cpu::BeagleCPUImplFactory<float>());\n    if(aioi_beagle_avx20_available()) beagleFactories.push_front(aioi_beagle_avx20_factory());" cpu_plugin_source "${cpu_plugin_source}")
+    endif()
+endif()
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" CONTENT "${cpu_plugin_source}" @ONLY)
+add_library(aioi_beagle_cpu SHARED "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp")
+if(aioi_beagle_avx20)
+    target_sources(aioi_beagle_cpu PRIVATE "${CMAKE_CURRENT_LIST_DIR}/beagle_avx20.cpp")
+endif()
 # A newly introduced include overlay is not in an existing Ninja/Make depfile.
 # Explicitly invalidate the CPU object when the generated header changes.
-set_property(SOURCE "${beagle_src}/CPU/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
+set_property(SOURCE "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
     "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
 if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "(^|/)ccache$")
     # A direct-mode manifest from before this include overlay existed can still

@@ -84,3 +84,21 @@ Only numerical arrays, permuted to ARNDCQEGHILKMFPSTWYV, enter the C++ header.
 No Pyvolve code or Python runtime is linked. Its BSD-2-Clause notice is installed;
 trailing whitespace in the source license copy is normalized without changing
 the terms. Independent uniformization/pruning tests cover both models.
+
+## Runtime guarded AA kernel (2026-10-23)
+
+The existing CPU plugin additionally registers aioi's MIT-licensed20-state
+AVX implementation on x86-64 GCC/Clang when both compiler and runtime CPU
+support are present. Only its partial/partial override has an AVX function
+target; generic code retains the baseline ISA. AIOI_ENABLE_CPU_SIMD=OFF keeps
+the generic build. ARM excludes this translation unit. The kernel preserves
+the pinned scalar even/odd accumulation order and delegates aliased buffers
+to that implementation. Pinned class and dispatch hashes are configure guards.
+No upstream AVX/SSE target or external GeneRax implementation is imported.
+
+The SIMD-only prototype passed45/45 Linux native tests and15,091,200 scalar/AVX
+bit comparisons. Allocation-recovery and object ISA audits pass after fixing
+value initialization and restricting the function target. All96 small-data
+processes completed with exact scientific records/tree/trace; paired inference
+wall ratio0.610411 on NIG EPYC9654. Large-data and final delivery verification
+remain pending; this result does not establish a universal speedup.

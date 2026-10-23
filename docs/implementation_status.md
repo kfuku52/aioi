@@ -22,6 +22,16 @@ refreshed all-five-method DNA112-input comparison and marks unrun AA methods.
 See [runtime attribution](generax_runtime_attribution_20261023.md) and
 [structured evidence](validation/generax-runtime-attribution-20261023.json).
 
+## Sequence kernel integration in progress (2026-10-23)
+
+The guarded20-state AVX prototype passes45/45 Linux native tests,15,091,200
+bit comparisons and a baseline-ISA object audit. All96 small-cohort processes
+complete normally with exact scientific output; inference wall geometric ratio
+0.610411. This is a two-family AA result on EPYC9654. Large-data validation and
+final delivery checks are pending. The user's priority is1,000species/10,000genes;
+a prospectively recorded supplement permits minor small-data regressions when
+large-data speed/memory and unchanged scientific outputs justify the tradeoff.
+
 ## Delivery0.1.3-dev: audited invariant-category optimization (2026-10-23)
 
 A3 alone passes the prospectively registered full-CMake comparison:96/96 normal

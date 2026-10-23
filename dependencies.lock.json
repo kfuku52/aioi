@@ -10,7 +10,7 @@
       "archive_sha256": "266e503b29780dc16c1d2ec692466dd7c8a50a2e460fc8cf6fa35941c9c79c40",
       "license": "MIT",
       "linked": true,
-      "audit_status": "generic_CPU_source_and_local_linkage_verified; other_targets_and_full_packaging_pending",
+      "audit_status": "pinned_CPU_subset_with_runtime_guarded_AA_AVX_kernel; platform_evidence_in_docs",
       "reviewed_file_sha256": {
         "LICENSE": "4228537b0e6176fb6b868cc6a2c8e404d7b0618e0319fa306e9b7d7a52b7033f",
         "CMakeLists.txt": "df21344e16b88fa20db6d8938d50f276ecabe4e30e11017b871af016ae5d1c5d",
@@ -23,19 +23,23 @@
         "libhmsbeagle/CPU/EigenDecompositionSquare.hpp": "f462a3494cd85bb619bdf651bdc48be71ad96f1ba43f75531407c87bd9a92898",
         "libhmsbeagle/CPU/EigenDecompositionCube.hpp": "662f02d1289887b49229702207adcf39355e7e8b4c83d3c6cddf7b2d51e7c3e3",
         "libhmsbeagle/CPU/sse2neon.h": "cffb2d55d881f7afe0bbfce30c4d6049f10e87901f9a0b9fdca8a4865d68e52d",
-        "libhmsbeagle/plugin/Plugin.cpp": "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af"
+        "libhmsbeagle/plugin/Plugin.cpp": "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af",
+        "libhmsbeagle/CPU/BeagleCPUPlugin.cpp": "8efd00f6f274872dbc50349fa6206abb22b517bc174ce5ca731011702a6650ee",
+        "libhmsbeagle/CPU/BeagleCPUImpl.h": "7a3c8c6d5c10495cf673d56c691b33707eeaebbac313d37476d3fb9fcb898428",
+        "libhmsbeagle/BeagleImpl.h": "1e29ad85b43d3e3f51ce882430726ac90e2bcab199983596fce37343ba502c80"
       },
       "required_runtime_flags": [
         "BEAGLE_FLAG_PROCESSOR_CPU",
         "BEAGLE_FLAG_PRECISION_DOUBLE"
       ],
-      "build_configuration": "cmake/Beagle.cmake: minimal generic CPU subset, no native architecture flags",
+      "build_configuration": "cmake/Beagle.cmake: portable generic CPU and optional function-targeted AVX20 kernel, no native architecture flags",
       "source_overlays": [
         "resource-benchmark API/source exclusion",
         "plugin discovery relative to loaded core library",
         "unsigned scoreFlags mask to avoid signed-shift undefined behavior",
         "exception-safe ownership of PluginInfo during optional plugin discovery",
-        "release CPU category-weight and state-frequency pointer arrays after their rows"
+        "release CPU category-weight and state-frequency pointer arrays after their rows",
+        "runtime CPU feature guard and own MIT 20-state AVX factory in the existing CPU plugin"
       ],
       "excluded_provenance_source": "benchmark/linalg.cpp: MrBayes/PAUP notes; not compiled or shipped",
       "build_file_manifest": "docs/validation/beagle-search-built-files.json"
