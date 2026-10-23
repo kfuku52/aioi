@@ -1,0 +1,36 @@
+{
+  "registered_before_integrated_timing": true,
+  "selection": "Dataset IDs fixed from existing manifests, chosen for small/medium complete-work coverage, never by accuracy. Full standing/fresh-AA panels retain all original datasets.",
+  "repetitions": 7,
+  "warmup_pairs": 1,
+  "order": "AB on even pairs including warmup; BA on odd pairs; hold one common lock over whole series.",
+  "baseline": "frozen baseline actual native binary",
+  "candidate": "actual integrated CMake binary",
+  "wall_ceiling_seconds": 180,
+  "minimum_speedup_claim": "A whole-inference improvement requires >=5% paired median wall reduction with all scientific output/work exact. Otherwise report kernel/allocation benefit only.",
+  "adoption": "Require exact scientific output/tree/trace/work on completed paired rows, retained all failed/partial/timeout/unrun rows, explain resource regressions. No measured slowdown over3% on representative affected cells; investigate uncertainty via independent series without relaxing gate.",
+  "sanitizer_scope": "Before the first combined sanitizer execution, include model/AA, sequence preparation/branch/fault recovery, root/SPR/perturb streams, positive/candidate/reconciliation reuse, directional root, LU batch, rate reuse and reconciliation gradient tests. Compile the entire core and BEAGLE consistently with ASan+UBSan at -O1; container overflow checks on, leak detection off on this Mac. Reference Python tests are off in this build.",
+  "cells": [
+    {
+      "source": "standing",
+      "dataset": "inside:dtlx-00-eta0.3-n500",
+      "method": "aioi_DL"
+    },
+    {
+      "source": "standing",
+      "dataset": "inside:dtlx-00-eta0.3-n500",
+      "method": "aioi_DTL"
+    },
+    {
+      "source": "standing",
+      "dataset": "inside:dtlx-00-eta0.3-n500",
+      "method": "aioi_DTLX"
+    },
+    {
+      "source": "aa",
+      "dataset": "fresh-aa-adoption:AA-8",
+      "method": "aioi_DL"
+    }
+  ],
+  "preflight": "If either warmup is not success, preserve both rows and mark remaining14 cell rows not-run-preflight-incomplete; do not convert censoring to speedup."
+}

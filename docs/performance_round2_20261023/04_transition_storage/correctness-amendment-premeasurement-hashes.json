@@ -1,0 +1,10 @@
+{
+  "benchmarks/performance_round2_20261023/04_transition_storage/driver.cpp": "9507e272f85e4300645a34e97441ed121cfe256f5f3740f543891f15ee5706c0",
+  "docs/performance_round2_20261023/04_transition_storage/registration.json": "57f13df273f0d6d65ea0be8235af00c83178045bc8a5d4284eb3a0b1d315fd1f",
+  "benchmarks/performance_round2_20261023/04_transition_storage/build.py": "ef84a4081d454760f836ede6f7e740b38e3a02f17e049a2411b369afe5d4b242",
+  "benchmarks/performance_round2_20261023/04_transition_storage/sanitize.py": "917c3d5c7311e80209510ddfecb51029e06cac206e00ad7b5b6f864299644ea3",
+  "benchmarks/performance_round2_20261023/04_transition_storage/allocation-recovery.patch": "0edca3009d05ad3e79c455956cdc59cb77c0ffce6f42c077600232f06c691f3d",
+  "benchmarks/performance_round2_20261023/04_transition_storage/candidate.patch": "a7a6e11dd41e1877defb63845046a45216de874354a03674edd25de157df7662",
+  "benchmarks/results/performance-round2-20261023/04_transition_storage/source/baseline-likelihood.cpp": "aa29a704e67e7c3c456bb4ccb6ecbf3c8ad53e6624862a75872799e5314b2fd2",
+  "benchmarks/results/performance-round2-20261023/04_transition_storage/source/likelihood.cpp": "f7405aed1e7f16dd4eb02f7d44a777013eb9e774936880c8a96b813544aa2813"
+}

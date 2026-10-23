@@ -1,0 +1,9 @@
+{
+  "registered_before_execution": true,
+  "seed": 2026102304,
+  "inputs": "8 taxa balanced rooted species/initial trees, one-to-one map, 32 deterministic random sites including all-missing columns; DNA GTR+G4+I and AA LG+G4+I",
+  "scope": "Actual completed sequence-only inference, fixed model parameters, fixed root, NNI, 8 refinements, max_rounds=100, max_evaluations=500000, one CPU thread, seed=0; 60-second external watchdog; baseline and candidate contain the same independently verified partial-key exception guard; separate full-TU overlays of frozen source.",
+  "repeats": "one warmup then seven alternating baseline/candidate process pairs per model",
+  "equivalence": "Identical non-runtime scientific JSON, final Newick and search JSONL. Retain incomplete/failed/timeout cases and all samples; compare only completed equivalent work for performance.",
+  "claims": "Wall/CPU/RSS reported separately; no whole-inference benefit claimed from allocation count alone. Kernel gate and independent second series remain mandatory."
+}

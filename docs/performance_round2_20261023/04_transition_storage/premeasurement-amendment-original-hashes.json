@@ -1,0 +1,6 @@
+{
+  "benchmarks/performance_round2_20261023/04_transition_storage/driver.cpp": "6b0d79a1c6ead9173801ecd96b8d5faae8be4dba7c27a33da84873d844553891",
+  "docs/performance_round2_20261023/04_transition_storage/registration.json": "4ce4c91025c7e5402a3bb494aaf1754a202b6bcac5777b7d5f4f8f3235e0a943",
+  "benchmarks/performance_round2_20261023/04_transition_storage/build.py": "2db20b8517cc2549f9488b0ecad2975066f0d77735ff7cb5f479e2a839dd3f09",
+  "benchmarks/performance_round2_20261023/04_transition_storage/sanitize.py": "7b3e8d49d868fa706dd5833cb15bcb9391a533970964cce920eede6473452f37"
+}

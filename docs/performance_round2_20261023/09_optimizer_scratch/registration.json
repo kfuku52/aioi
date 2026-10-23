@@ -1,0 +1,20 @@
+{
+  "proposal": 9,
+  "registered_before_timing": true,
+  "scope": "Reuse two coordinate trial vectors inside each finite-difference gradient evaluation; retain gradient-local lifetime and original arithmetic/point/trial order. Analytic gradient branch and public optimizer contract remain identical.",
+  "seed": 902023,
+  "baseline": "benchmarks/results/performance-round2-20261023/baseline-source/src/search/optimize.cpp",
+  "equivalence": "Bit-identical complete callback traces (point doubles, produced f doubles, success status), final incumbent x/value/completion, callback exception type/message, evaluation count; zero/one/multi dimensional, quadratic, curved Rosenbrock, box-boundary, fixed coordinate, nonfinite, budgets and callback exceptions. Nested optimizer invocation must retain identical outer and inner traces. Caller-owned bounds alias tested by shared lower/upper object. No callback pointer identity contract is assumed because baseline callback references already expire after each coordinate.",
+  "allocation_failure": "Allocation ordinal is intentionally reduced; identical allocation-failure ordinals are not a contract. Inject failure into each optimizer allocation; require std::bad_alloc propagation and successful independent retry with exact output. Analytic-gradient allocation count must be unchanged.",
+  "cells": [
+    {"name":"quadratic_1", "function":"quadratic", "dimensions":1, "repeats":70000, "iterations":60},
+    {"name":"quadratic_4", "function":"quadratic", "dimensions":4, "repeats":25000, "iterations":60},
+    {"name":"quadratic_12", "function":"quadratic", "dimensions":12, "repeats":7000, "iterations":60},
+    {"name":"curved_8", "function":"curved", "dimensions":8, "repeats":900, "iterations":60},
+    {"name":"analytic_4", "function":"analytic", "dimensions":4, "repeats":25000, "iterations":60}
+  ],
+  "measurement": "Release C++20 Apple Clang, no fast-math. Every cell: one warmup pair and 7 alternating pairs, whole-optimizer call wall time, process CPU/RSS, C++ allocation count, optimizer evaluation calls and result bit digest. Repeat an independent complete series before adoption. Every failed/missing/unequal process remains recorded. All commands through run_serial.py; no overlapping study timing and max2 compile jobs.",
+  "gate": "All exact and exception gates pass; >=5% affected-path median wall reduction OR >=1 allocation removed per affected gradient; no representative affected-cell measured regression >3%. Independent confirmation series must pass; analytic control must retain allocation count. Full SearchModel/CLI equality and native/reference/sanitizers required before root adoption.",
+  "real_model_followup": "Actual SearchModel + ParameterEstimator with GTR sequence and DTLX rate ML, small balanced/discordant six-leaf fixture, evaluation budgets 1/7/80/250/800 and root-edited second fit. Exact fitted rates, substitution values, eta, scores, completion/evaluations/diagnostics. Actual CLI completed relevant GTR inference with exact scientific output/work; isolate elapsed/timing metadata. Common five-method integrated assessment owned by root.",
+  "limitations": "Synthetic optimizer workload measures cheap objectives and memory overhead; likelihood work may dominate real inference and eliminate any wall-time benefit. Shared Apple M2 Max host includes unrelated long-running user work. No full-inference speedup inferred from allocation or kernel results."
+}

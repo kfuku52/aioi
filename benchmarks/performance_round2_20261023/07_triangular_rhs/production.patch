@@ -1,0 +1,23 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -516,14 +516,18 @@
+             if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system,!optimized);}
+             ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
+         }
+-        ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
++        ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);
++        // Keep an independent original RHS for the unchanged residual check.
++        // The returned vector keeps its own storage; subsequent solves overwrite
++        // only backend scratch, already included in working_memory_bytes().
++        auto& original=solve_next;original=source;auto result=std::move(source);
+         for(auto i:order) {
+             const auto& children=species.nodes[i].children;
+             if(!children.empty()) result[i]+=left[i]*result[children[0]]+right[i]*result[children[1]];
+             result[i]/=diagonal[i];
+         }
+         double solve_residual=0,norm=0;
+-        for(auto i:order) {double value=diagonal[i]*result[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*result[c[0]]+right[i]*result[c[1]];solve_residual=std::max(solve_residual,std::abs(value-source[i]));norm=std::max(norm,std::abs(source[i]));}
++        for(auto i:order) {double value=diagonal[i]*result[i];const auto& c=species.nodes[i].children;if(!c.empty()) value-=left[i]*result[c[0]]+right[i]*result[c[1]];solve_residual=std::max(solve_residual,std::abs(value-original[i]));norm=std::max(norm,std::abs(original[i]));}
+         if(solve_residual>1e-10*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Triangular reconciliation solve residual exceeds tolerance");
+         return result;
+     }

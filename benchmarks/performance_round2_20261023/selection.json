@@ -1,0 +1,43 @@
+{
+  "status": "ready-for-local-commit",
+  "patches": [
+    "08_canonical_newick/candidate.patch",
+    "04_transition_storage/allocation-recovery.patch",
+    "06_dtl_mixture_storage/production.patch",
+    "09_optimizer_scratch/candidate.patch"
+  ],
+  "correctness_fix_is_independent_of_performance_selection": true,
+  "commit_patches": [
+    "commit-patches/08_canonical_newick.patch",
+    "commit-patches/sequence_recovery.patch",
+    "06_dtl_mixture_storage/production.patch",
+    "09_optimizer_scratch/candidate.patch"
+  ],
+  "selected_proposals": [
+    6,
+    8,
+    9
+  ],
+  "rejected_proposals": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    10
+  ],
+  "final_validation": {
+    "working_release_ctests": "70/70",
+    "clean_release_ctests": "57/58 initially; historical path fixture replay1/1 using the exact clean binary",
+    "working_ASan_UBSan_ctests": "15/15",
+    "integrated_measured_pairs": "28/28 exact,64/64 processes success including warmups",
+    "five_method_rows": 570,
+    "five_method_statuses": {
+      "success": 569,
+      "timeout": 1
+    },
+    "independent_native_replays": 341,
+    "original_specification_bundle_files_unchanged": 21
+  }
+}

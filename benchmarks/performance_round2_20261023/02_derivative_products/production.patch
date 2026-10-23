@@ -1,0 +1,23 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -610,8 +610,9 @@
+ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
+     TimingScope timing(TimingPhase::edge_derivatives);
+     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+-    const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
+-    for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
++    const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();const auto span=cats*n;std::vector<double> decay(2*span);
++    // Products are per-call because the public substitution may be mutated.
++    for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) {decay[cat*n+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);decay[span+cat*n+k]=s.eigenvalues[k]*s.rates[cat];}
+     std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
+     const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*cats;
+     for(std::size_t site=0;site<pattern_weights.size();++site) {
+@@ -622,7 +623,7 @@
+         double total=0,d1=0,d2=0;
+         for(std::size_t cat=0;cat<cats;++cat) {
+             if(s.weights[cat]==0) continue;const auto offset=(site*cats+cat)*n;double p=0,a=0,b=0;
+-            for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
++            for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=decay[span+cat*n+k];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+             if(p<1e-9||length*s.rates[cat]==0) {
+                 if(matrix[cat].empty()) {
+                     matrix[cat]=s.transition(length*s.rates[cat]);first[cat].assign((n*n),0);second[cat].assign((n*n),0);

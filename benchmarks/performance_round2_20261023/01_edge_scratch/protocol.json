@@ -1,0 +1,30 @@
+{
+  "proposal": 1,
+  "registered_date": "2026-10-23",
+  "source": "benchmarks/results/performance-round2-20261023/baseline-source/src/sequence/likelihood.cpp",
+  "seed": 2026102301,
+  "candidate": "Bounded local scratch: 160 doubles for decay, 8 doubles for probabilities, and 8 vector objects for each lazy matrix array; allocate original vector storage for larger dimensions. No object cache, arithmetic, loop, fallback, trial order or model change.",
+  "prior_overlap": "Existing profile-capacity reuse and direction-message caching remain unchanged. Prior 08_edge_derivatives tested all-edge batching, not the per-trial temporary allocations here.",
+  "equivalence": "Every evaluate result and all three derivative values bit-identical to exact frozen-source functions, including NaN bit patterns; matching Error codes/messages for invalid lengths. Same public object may be mutated between calls and reused after injected allocation failure.",
+  "verification": "Prepared actual rooted profiles for DNA JC/GTR+G4+I/HKY+G8+I and AA LG+G4+I/WAG+G8+I/LG+G16+I; mixed ambiguity/missing input, zero branches, cached/uncached mixtures; lengths -0, 0, denorm_min, 1e-12, .01, .5, 10. Synthetic public state/category layouts at stack boundaries and beyond, zero weights, impossible/zero sites, extreme scales, model/rate/coefficients updates; allocation failure recovery.",
+  "timing_cells": [
+    "JC:32:normal",
+    "GTR+G4+I:32:normal",
+    "GTR+G4+I:512:normal",
+    "LG+G4+I:32:normal",
+    "LG+G4+I:512:normal",
+    "LG+G16+I:32:normal",
+    "public24x9:32:normal",
+    "GTR+G4+I:32:zero",
+    "LG+G4+I:32:zero"
+  ],
+  "operations": [
+    "evaluate",
+    "derivatives"
+  ],
+  "iterations": "max(3, floor(20000000 / (actual_patterns * states * categories + (zero_length ? categories*states*states*states : 0))))",
+  "timing_method": "One full warmup of each process, >=7 alternating baseline/candidate pairs per cell, fixed repetitions and work. Separate child processes; preserve exit status, stdout/stderr, wall, CPU and peak RSS, checksums and allocation counts. Every build/test/timing/audit under common run_serial.py lock. Allocation count uses a separate untimed one-call probe after warmup; the allocator counter is disabled during the timed block to avoid charging instrumentation in proportion to allocation count. Baseline and candidate measurements call actual EdgeLikelihood methods in separate drivers linked to the full original/replacement translation units; extracted frozen functions serve verification only, avoiding a translation-unit inlining confound.",
+  "criteria": "At least one fewer allocation per common hot call OR affected-kernel median paired wall reduction >=5%; no measured representative-cell median regression >3%. Full bit equivalence and matching failure recovery required. Confirm promising candidate by second independent alternating series, actual completed CLI inference equivalence/timing, appropriate native/reference/sanitizer tests, and root's integrated five-method suite before adoption.",
+  "limitations": "Shared Apple M2 Max host: lock serializes study work but external jobs/OS load continue. Kernel speed or allocation reduction is not a whole-inference speed claim. Large public models may retain original allocations. No unsupported input is reclassified.",
+  "pre_execution_amendment": "2026-10-23: Separate allocation probe from timed work before any build/test/timing; all gates, cells, repeats, arithmetic and outputs unchanged. Actual baseline-driver separation added before first build/test/timing, no gate changes."
+}

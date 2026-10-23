@@ -102,19 +102,23 @@ std::vector<NodeId> postorder(const Tree& tree) {
     visit(visit,tree.root);return order;
 }
 std::string canonical_newick(const Tree& tree,bool lengths) {
-    std::function<std::string(NodeId)> visit=[&](NodeId id) {
+    auto visit=[&](auto&& self,NodeId id)->std::string {
         const auto& node=tree.nodes.at(id); std::string result;
         if(node.leaf()) {
             result="'"; for(char c:node.label) {result+=c;if(c=='\'') result+='\'';} result+="'";
+        } else if(node.children.size()==2) {
+            auto left=self(self,node.children[0]),right=self(self,node.children[1]);
+            if(right<left) std::swap(left,right);
+            result="(";result+=left;result+=",";result+=right;result+=")";
         } else {
-            std::vector<std::string> children; for(auto c:node.children) children.push_back(visit(c));
+            std::vector<std::string> children; for(auto c:node.children) children.push_back(self(self,c));
             std::sort(children.begin(),children.end()); result="(";
             for(std::size_t k=0;k<children.size();++k) {if(k) result+=",";result+=children[k];} result+=")";
         }
         if(lengths&&id!=tree.root) {std::ostringstream out;out<<std::setprecision(17)<<node.length.value_or(.1);result+=":"+out.str();}
         return result;
     };
-    return visit(tree.root)+";";
+    return visit(visit,tree.root)+";";
 }
 Substitution make_substitution(const Model& model,Datatype datatype,const SubstitutionParameters& p) {
     if(datatype!=Datatype::dna) unsupported("Sequence likelihood currently implements DNA only; AA/codon syntax validation is available");
@@ -646,6 +650,7 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
         impl_->buffer_layout=buffer;
     }
 
+    try {
     for(auto id:order) {
         const auto& node=tree.nodes[id];
         if(node.leaf()) buffer[id]=static_cast<int>(impl_->dependencies[id][1]);
@@ -674,6 +679,11 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
     return result;
+    } catch(...) {
+        // Keys only certify partials after every update succeeds.
+        impl_->beagle_keys.clear();
+        throw;
+    }
 }
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;

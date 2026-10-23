@@ -1,5 +1,27 @@
 # Implementation status
 
+<!-- BEGIN PERFORMANCE ROUND2 20261023 -->
+## Ten-proposal performance selection (2026-10-23)
+
+Three of ten independently assessed proposals pass the registered gates: fixed DTLX mixture/owner storage, canonical Newick construction, and finite-difference trial-vector reuse.
+The independent BEAGLE cache transaction repair clears certification keys after interrupted updates. Its new native regression fails on the original archive and recovers 432 injected interruptions with the repair.
+
+Actual evidence: frozen baseline 57/57 native CTests; integrated Release 70/70 including development-only references; consistent full-core/BEAGLE ASan+UBSan 15/15.
+The commit-only clean export initially passes 57/58. Its one historical hardcoded reference-binary path failure passes the isolated 1/1 replay against the same validated binary using a documented alias. Frozen source is unchanged; the preceding fixture fix stays outside this commit.
+The native build has no Python dependency; sanitizer leak detection is off on this Mac.
+
+The integrated comparison completes 64/64 processes with 28/28 exact measured scientific/tree/trace/work pairs. All four paired wall medians meet the 3% regression ceiling.
+Confirmed kernel benefits are 24–49% for no-length canonicalization, 24–35% for affected finite-difference kernels, and two allocations saved per uncached internal mixture (tiny-DL confirmation 7.20%; larger mixture cells flat).
+No whole-inference speed or process-memory saving is established; AA RSS variation is retained in the report.
+
+The actual new binary's five-method refresh records 570 slots: standing 112 inputs/20 families, 560 success; existing AA controls, 2 inputs/2 families, 9 success and one AA-16 aioi-DTLX 60-second timeout. No old timings are reused.
+All 570 keys/inventories, 1,138 independent RF checks and 341 completed native fresh-state replays pass. Equal wall ceilings do not match consumed time/CPU/evaluations.
+The working-source AA/experimental extensions predate this study and remain outside the selected commit; no inference-model/default scope is added.
+The original 21-file specification bundle and the 500-file baseline snapshot remain intact.
+
+[Ten decisions and validation limits](performance_round2_20261023/report.md) · [Durable evidence](performance_round2_20261023/evidence.json) · [Five-method readout](five_method_comparison.md)
+<!-- END PERFORMANCE ROUND2 20261023 -->
+
 ## Main integration, policy enrollment and0.1.1-dev delivery (2026-10-17 08:06 JST)
 
 Merged f0bac81 into existing main f7a7dac, preserving README figures, dated/scaled

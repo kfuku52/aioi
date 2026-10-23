@@ -1,0 +1,18 @@
+--- a/src/search/optimize.cpp
++++ b/src/search/optimize.cpp
+@@ -82,12 +82,14 @@
+             return g.size()==n&&std::isfinite(f)&&std::all_of(g.begin(),g.end(),[](double v) {return std::isfinite(v);});
+         }
+         g.resize(n);
++        auto a=point,b=point;
+         for(std::size_t i=0;i<n;++i) {
+-            const double step=1e-4*(1+std::abs(point[i]));auto a=point,b=point;
++            const double step=1e-4*(1+std::abs(point[i]));
+             a[i]=std::max(lower[i],point[i]-step);b[i]=std::min(upper[i],point[i]+step);
+             double fa=0,fb=0;if(!trial(a,fa)||!trial(b,fb)) return false;
+             if(!std::isfinite(fa)||!std::isfinite(fb)) return false;
+             g[i]=(fb-fa)/(b[i]-a[i]);
++            a[i]=point[i];b[i]=point[i];
+         }
+         return true;
+     };

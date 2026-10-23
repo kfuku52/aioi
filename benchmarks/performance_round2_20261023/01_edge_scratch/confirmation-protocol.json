@@ -1,0 +1,28 @@
+{
+  "registered_before_confirmation": true,
+  "reason": "Initial wall samples as short as9ms with paired ratios0.282\u20133.874 cannot establish no regression under shared-host scheduling. Retain initial failed gate and all samples; strengthen fixed-work measurement without changing gate/cells/repeats.",
+  "gate": "Original >=1 removed allocation or >=5% median wall reduction and no representative-cell median wall regression >3%; exact bits and second independent series remain required.",
+  "selection": "All18 initial cells retained. Each cell fixed work multiplier=max(10,ceil(1.0/initial_baseline_median_kernel_seconds)); chosen solely by frozen baseline duration, never candidate ratio. Same multiplier for both binaries in all7 alternating pairs.",
+  "multipliers": {
+    "JC:32:normal/evaluate": 15,
+    "JC:32:normal/derivatives": 13,
+    "GTR+G4+I:32:normal/evaluate": 23,
+    "GTR+G4+I:32:normal/derivatives": 16,
+    "GTR+G4+I:512:normal/evaluate": 23,
+    "GTR+G4+I:512:normal/derivatives": 20,
+    "LG+G4+I:32:normal/evaluate": 10,
+    "LG+G4+I:32:normal/derivatives": 10,
+    "LG+G4+I:512:normal/evaluate": 11,
+    "LG+G4+I:512:normal/derivatives": 10,
+    "LG+G16+I:32:normal/evaluate": 22,
+    "LG+G16+I:32:normal/derivatives": 16,
+    "public24x9:32:normal/evaluate": 113,
+    "public24x9:32:normal/derivatives": 58,
+    "GTR+G4+I:32:zero/evaluate": 17,
+    "GTR+G4+I:32:zero/derivatives": 12,
+    "LG+G4+I:32:zero/evaluate": 40,
+    "LG+G4+I:32:zero/derivatives": 17
+  },
+  "warmup": "One full fixed-work block in each child; untimed allocation probe; timed block; allocator counter disabled during timing.",
+  "denominator": 252
+}

@@ -1,0 +1,48 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -18,6 +18,18 @@
+ 
+ namespace aioi {
+ namespace {
++// Most branch trials use at most 20 states and five rate categories.
++// Keep their temporary storage local without limiting mutable public models.
++template<class T,std::size_t Local> class EdgeScratch {
++    std::array<T,Local> local_;
++    std::vector<T> overflow_;
++    T* values_;
++public:
++    explicit EdgeScratch(std::size_t count) : values_(local_.data()) {
++        if(count>Local) {overflow_.resize(count);values_=overflow_.data();}
++    }
++    T& operator[](std::size_t i) {return values_[i];}
++};
+ void checked(int code, const char* operation) {
+     if (code < 0) throw Error(ExitCode::numerical,std::string("BEAGLE ")+operation+" failed: "+std::to_string(code));
+ }
+@@ -578,11 +590,11 @@
+ double EdgeLikelihood::evaluate(double length) const {
+     TimingScope timing(TimingPhase::edge_evaluate);
+     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+-    const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();std::vector<double> decay(categories*n);
++    const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();EdgeScratch<double,160> decay(categories*n);
+     for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
+-    std::vector<std::vector<double>> fallback(categories);double result=0;
++    EdgeScratch<std::vector<double>,8> fallback(categories);double result=0;
+     const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*categories;
+-    std::vector<double> probabilities(categories);
++    EdgeScratch<double,8> probabilities(categories);
+     for(std::size_t site=0;site<pattern_weights.size();++site) {
+         double mixture=-std::numeric_limits<double>::infinity(),total=0;
+         for(std::size_t cat=0;cat<categories;++cat) {
+@@ -610,9 +622,9 @@
+ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
+     TimingScope timing(TimingPhase::edge_derivatives);
+     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
+-    const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
++    const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();EdgeScratch<double,160> decay(cats*n);
+     for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
+-    std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
++    EdgeScratch<std::vector<double>,8> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
+     const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*cats;
+     for(std::size_t site=0;site<pattern_weights.size();++site) {
+         double center=-std::numeric_limits<double>::infinity();

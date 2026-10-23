@@ -1,0 +1,20 @@
+{
+  "suite": "p09_original_short_repeat_and_longer_gtr_dtlx_20261023",
+  "phase": "registered after original short CLI apparent regression and before follow-up measurement",
+  "original_result": "followup-first/cli-gtr-ml: 7/7 exact completed pairs, median process wall ratio1.069651729722839; original gate remains unresolved/failed and is retained",
+  "short_control": "Repeat exactly the original six-sequence12-site GTR ML none-reconciliation CLI commands/inputs/work/limits, changing only output prefix. One warmup+7 alternating pairs. All original rows remain visible.",
+  "longer_model": "GTR+DTLX ML, x-rate auto, explicit starting rates duplication.1 transfer.04 loss.2, fixed root/branches, NNI candidate_refinements2, max_rounds100, max_evaluations2000000, threads1, seed0, sequence_seedoff; per-process120-second wall ceiling",
+  "seed": 902023,
+  "longer_alignment": "One fixed ancestralDNA string per cell from Python Random(seed+species*100+sites), independently mutate each gene/site with probability.15 to one of the three alternativeDNA bases. Fixed balanced species/gene starting trees; mapping genei to species(i modulo species). No accuracy metric participates in selection.",
+  "baseline_only_calibration_ladder": [
+    {"species":4,"genes":6,"sites":256},
+    {"species":8,"genes":12,"sites":256},
+    {"species":8,"genes":12,"sites":1024},
+    {"species":12,"genes":18,"sites":1024}
+  ],
+  "calibration_selection": "Measure baseline only in fixed ladder order; preserve all completed/partial/failed/timeout attempts and input/binary/command hashes. Choose the first completed inference whose process wall duration>=1second; no candidate or accuracy result is inspected for selection. If none qualifies, stop and report unresolved. The chosen fixed cell receives warmup+7 alternating pairs.",
+  "untimed_fd_audit": "Compile frozen baseline optimize.cpp with a stderr-only diagnostic at entry to its finite-difference gradient branch, overlay only that object on frozen core and link the exact CLI main. Run each selected CLI once untimed, preserve stderr FD-gradient call counts/dimensions and actual search evaluation counts, and require exact scientific output/work versus its corresponding baseline measurement. No audit binary contributes timing samples.",
+  "equivalence": "Exit0 completed infer, identical scientific run JSON after removing runtime/arguments/outputs/git_commit/local_msc_profile_seconds, identical final gene_tree.nwk and search.jsonl, same evaluations/completion/score/model/optimizer diagnostics. All planned rows remain in denominator.",
+  "gate": "Both repeated original short control and selected longer GTR+DTLX cell require7/7 exact completed pairs and median candidate/baseline process wall ratio<=1.03; no failed/partial/timeout/missing row can be silently omitted. Original short+6.97% remains recorded. No external-process batching substitutes for the short control. Final root integrated ML/five-method gates remain additional requirements.",
+  "authority": "Parent explicitly requested the original short independent control and baseline-duration-only longer fixture before additional timing. No production source edits or adoption occur in this follow-up."
+}

@@ -1,0 +1,51 @@
+{
+  "proposal": 3,
+  "registered_before_timing": true,
+  "date": "2026-10-23",
+  "seed": 2026102303,
+  "scope": "Remove redundant clears of native partial rows and internal scale rows; explicitly overwrite leaf scales with +0. No arithmetic reordering.",
+  "cells": [
+    {
+      "name": "dna-full",
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "taxa": 64,
+      "sites": 512,
+      "preparations": 24,
+      "incremental": false
+    },
+    {
+      "name": "dna-incremental",
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "taxa": 64,
+      "sites": 512,
+      "preparations": 96,
+      "incremental": true
+    },
+    {
+      "name": "aa-full",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "taxa": 32,
+      "sites": 128,
+      "preparations": 16,
+      "incremental": false
+    },
+    {
+      "name": "aa-incremental",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "taxa": 32,
+      "sites": 128,
+      "preparations": 64,
+      "incremental": true
+    }
+  ],
+  "timing": "One process warmup then 7 alternating AB/BA pairs each cell, native_prepare internal wall separately from public edge preparation and process wall/CPU/RSS. Shared Apple M2 Max host, serial study lock.",
+  "equivalence": "Exact output checksum for baseline versus candidate; same model/work/counters; reference and BEAGLE comparisons tolerance 1e-8 as numerical independent implementations while before/after bit identity is required.",
+  "criteria": "At least 5% native_prepare median wall reduction, no >3% representative-cell regression; no allocation reduction claimed. Second independent series and completed actual CLI plus sanitizer/reference gates required before adoption.",
+  "validation": "Existing sequence allocation, branch, preparation, AA tests plus added deterministic cross-engine profile/score/derivative digest with model updates, label/internal kind/layout changes, reroot/topology changes and rollback, ambiguity, zero probabilities, zero/negative-zero/extreme valid branches. Unsupported model dimensions explicit.",
+  "cli": "Sequence-only search DNA/AA 8 taxa 32 sites with fixed max evaluations100000 max rounds10, identical completed outputs/work; ceiling120s per process, censored/failure rows retained. Seven alternating pairs+warmup. First pass may stop on kernel failure; CLI then unrun explicitly.",
+  "registration_note": "The CLI recipe was clarified before any build/test/timing began from2000 evaluations/1round to100000/10, so the completion gate can be assessed. All first-pass kernel cells and gates unchanged."
+}

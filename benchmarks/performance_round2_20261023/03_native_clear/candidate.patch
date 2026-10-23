@@ -1,0 +1,15 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -383,10 +383,10 @@
+             }
+             if(incremental&&native_keys[id]==node_tokens[id]) continue;
+             timing_count(TimingCounter::native_partials);
+-            auto values=native_partials[id];auto scales=native_scales[id];std::fill(values.begin(),values.end(),0);std::fill(scales.begin(),scales.end(),0);
++            auto values=native_partials[id];auto scales=native_scales[id];
+             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                 const auto k=site*cats+cat,offset=k*substitution.states;
+-                if(node.leaf()) {auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<substitution.states;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
++                if(node.leaf()) {scales[k]=0;auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<substitution.states;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}
+                 else {
+                     if(node.children.size()!=2) unsupported("Edge likelihood requires binary tree");
+                     const auto a=node.children[0],b=node.children[1];scales[k]=native_scales[a][k]+native_scales[b][k];

@@ -1,0 +1,2693 @@
+{
+  "schema": "aioi-performance-round2-evidence-1",
+  "selection": {
+    "status": "ready-for-local-commit",
+    "patches": [
+      "08_canonical_newick/candidate.patch",
+      "04_transition_storage/allocation-recovery.patch",
+      "06_dtl_mixture_storage/production.patch",
+      "09_optimizer_scratch/candidate.patch"
+    ],
+    "correctness_fix_is_independent_of_performance_selection": true,
+    "commit_patches": [
+      "commit-patches/08_canonical_newick.patch",
+      "commit-patches/sequence_recovery.patch",
+      "06_dtl_mixture_storage/production.patch",
+      "09_optimizer_scratch/candidate.patch"
+    ],
+    "selected_proposals": [
+      6,
+      8,
+      9
+    ],
+    "rejected_proposals": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      7,
+      10
+    ],
+    "final_validation": {
+      "working_release_ctests": "70/70",
+      "clean_release_ctests": "57/58 initially; historical path fixture replay1/1 using the exact clean binary",
+      "working_ASan_UBSan_ctests": "15/15",
+      "integrated_measured_pairs": "28/28 exact,64/64 processes success including warmups",
+      "five_method_rows": 570,
+      "five_method_statuses": {
+        "success": 569,
+        "timeout": 1
+      },
+      "independent_native_replays": 341,
+      "original_specification_bundle_files_unchanged": 21
+    }
+  },
+  "frozen_selections": {
+    "working": {
+      "git_head": "493453e2d3b872087fce01bea299d658a0b4baa7",
+      "selection": {
+        "status": "provisional-pending-all-final-gates",
+        "patches": [
+          "08_canonical_newick/candidate.patch",
+          "04_transition_storage/allocation-recovery.patch",
+          "06_dtl_mixture_storage/production.patch",
+          "09_optimizer_scratch/candidate.patch"
+        ],
+        "correctness_fix_is_independent_of_performance_selection": true,
+        "commit_patches": [
+          "commit-patches/08_canonical_newick.patch",
+          "commit-patches/sequence_recovery.patch",
+          "06_dtl_mixture_storage/production.patch",
+          "09_optimizer_scratch/candidate.patch"
+        ]
+      },
+      "selection_sha256": "1ee0b054ee7a30fe6ec30eeaf3b9cc3f6271fe690091b91ac58ac3c682c099f8"
+    },
+    "clean": {
+      "git_head": "493453e2d3b872087fce01bea299d658a0b4baa7",
+      "selection": {
+        "status": "provisional-pending-all-final-gates",
+        "patches": [
+          "08_canonical_newick/candidate.patch",
+          "04_transition_storage/allocation-recovery.patch",
+          "06_dtl_mixture_storage/production.patch",
+          "09_optimizer_scratch/candidate.patch"
+        ],
+        "correctness_fix_is_independent_of_performance_selection": true,
+        "commit_patches": [
+          "commit-patches/08_canonical_newick.patch",
+          "commit-patches/sequence_recovery.patch",
+          "06_dtl_mixture_storage/production.patch",
+          "09_optimizer_scratch/candidate.patch"
+        ]
+      },
+      "selection_sha256": "1ee0b054ee7a30fe6ec30eeaf3b9cc3f6271fe690091b91ac58ac3c682c099f8"
+    }
+  },
+  "validation": {
+    "working-release": {
+      "source_manifest": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-source.json",
+      "status": "pass",
+      "commands": [
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+            "-S",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-source",
+            "-B",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-release",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DBUILD_TESTING=ON",
+            "-DAIOI_BUILD_BENCHMARKS=ON",
+            "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+            "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+            "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.303915417054668
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+            "--build",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-release",
+            "--parallel",
+            "2"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 60.25788641697727
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+            "--test-dir",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-release",
+            "--output-on-failure"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 59.25676670798566
+        }
+      ],
+      "sanitizer_options": {
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      },
+      "ctest_passed": 70,
+      "receipt_sha256": "d10c21079c06d2973d8f4ea5a2e1d4dfd24e5d8ebbeb4db1bd8f7669eb46586c"
+    },
+    "clean-release": {
+      "source_manifest": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-source.json",
+      "status": "pass-with-existing-reference-path-alias",
+      "commands": [
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+            "-S",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-source",
+            "-B",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-release",
+            "-DCMAKE_BUILD_TYPE=Release",
+            "-DBUILD_TESTING=ON",
+            "-DAIOI_BUILD_BENCHMARKS=ON",
+            "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+            "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+            "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 0.915778832975775
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+            "--build",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-release",
+            "--parallel",
+            "2"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 53.9492704590084
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+            "--test-dir",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-release",
+            "--output-on-failure"
+          ],
+          "exit_code": 8,
+          "wall_seconds": 56.536561500048265
+        }
+      ],
+      "sanitizer_options": {
+        "ASAN_OPTIONS": null,
+        "UBSAN_OPTIONS": null
+      },
+      "original_status": "incomplete",
+      "initial_passed": 57,
+      "initial_failed": 1,
+      "replay": {
+        "status": "pass",
+        "command": [
+          "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+          "--test-dir",
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-release",
+          "--output-on-failure",
+          "-R",
+          "^msc_eta_independent_reference$"
+        ],
+        "exit_code": 0,
+        "wall_seconds": 1.455998208024539,
+        "original_failure_receipt_sha256": "ba54103b289b608548082cb3246427dbaff6cb36c7beff652a14cd2a9c49cde8",
+        "source_files_unchanged": true,
+        "alias": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-source/build-local-msc/aioi",
+        "alias_target": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-clean-release/aioi",
+        "binary_sha256": "ed248c5e5261275f0605513412609e1b30aec251e27102583c7d706b7e1d2ace",
+        "original_passed_unique_tests": 57,
+        "replayed_unique_tests": 1,
+        "reason": "Historical HEAD fixture hardcodes ROOT/build-local-msc/aioi despite an explicit --executable argument.",
+        "removal": "Remove the isolated alias when the existing uncommitted fixture fix uses the explicit executable for replay. The fixture fix is outside this commit."
+      },
+      "ctest_passed": 58,
+      "receipt_sha256": "ba54103b289b608548082cb3246427dbaff6cb36c7beff652a14cd2a9c49cde8"
+    },
+    "working-sanitize": {
+      "source_manifest": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-source.json",
+      "status": "pass",
+      "commands": [
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+            "-S",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-source",
+            "-B",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-sanitize",
+            "-DCMAKE_BUILD_TYPE=RelWithDebInfo",
+            "-DBUILD_TESTING=ON",
+            "-DAIOI_BUILD_BENCHMARKS=ON",
+            "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+            "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+            "-DAIOI_ENABLE_SANITIZERS=ON",
+            "-DCMAKE_CXX_FLAGS_RELWITHDEBINFO=-O1 -g -DNDEBUG",
+            "-DCMAKE_C_FLAGS_RELWITHDEBINFO=-O1 -g -DNDEBUG"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 1.399669541977346
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+            "--build",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-sanitize",
+            "--parallel",
+            "2"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 108.11224895797204
+        },
+        {
+          "command": [
+            "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+            "--test-dir",
+            "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-sanitize",
+            "--output-on-failure",
+            "-R",
+            "model_correctness|aa_correctness|sequence_.*|root_stream_correctness|spr_stream_correctness|perturb_correctness|positive_recipients_correctness|candidate_dp_correctness|reconciliation_reuse_correctness|directional_root_correctness|lu_batch_correctness|rate_reuse_correctness|reconciliation_gradient"
+          ],
+          "exit_code": 0,
+          "wall_seconds": 87.89165654103272
+        }
+      ],
+      "sanitizer_options": {
+        "ASAN_OPTIONS": "detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "ctest_passed": 15,
+      "receipt_sha256": "f42ee11350c33b5c41060ae52df47f3a2c65b77780566fdd18840bb7f03c0c6d"
+    }
+  },
+  "integrated_pairs": {
+    "integrated-pairs-initial": {
+      "summary": [
+        {
+          "cell": {
+            "source": "standing",
+            "dataset": "inside:dtlx-00-eta0.3-n500",
+            "method": "aioi_DL"
+          },
+          "statuses": {
+            "success": 14
+          },
+          "paired_wall_ratios": [
+            1.010495290882527,
+            1.002288411107721,
+            0.9930820238400943,
+            1.0046380620563546,
+            0.9820579080910352,
+            0.9994525636098865,
+            1.0396252941307624
+          ],
+          "median_paired_wall_ratio": 1.002288411107721,
+          "candidate_faster_pairs": 3,
+          "scientific_differences": [],
+          "variants": {
+            "baseline": {
+              "wall_seconds": 0.10045091703068465,
+              "cpu_seconds": 0.09,
+              "process_peak_rss_bytes": 4833280
+            },
+            "candidate": {
+              "wall_seconds": 0.10070070892106742,
+              "cpu_seconds": 0.09,
+              "process_peak_rss_bytes": 4849664
+            }
+          }
+        },
+        {
+          "cell": {
+            "source": "standing",
+            "dataset": "inside:dtlx-00-eta0.3-n500",
+            "method": "aioi_DTL"
+          },
+          "statuses": {
+            "success": 14
+          },
+          "paired_wall_ratios": [
+            1.0486052280585374,
+            1.0326879903398516,
+            1.0592848023871442,
+            1.015563864373511,
+            0.9957035893650283,
+            1.0132635196028896,
+            0.9816207098629731
+          ],
+          "median_paired_wall_ratio": 1.015563864373511,
+          "candidate_faster_pairs": 2,
+          "scientific_differences": [],
+          "variants": {
+            "baseline": {
+              "wall_seconds": 0.10979054099880159,
+              "cpu_seconds": 0.09,
+              "process_peak_rss_bytes": 4997120
+            },
+            "candidate": {
+              "wall_seconds": 0.11316508299205452,
+              "cpu_seconds": 0.1,
+              "process_peak_rss_bytes": 4964352
+            }
+          }
+        },
+        {
+          "cell": {
+            "source": "standing",
+            "dataset": "inside:dtlx-00-eta0.3-n500",
+            "method": "aioi_DTLX"
+          },
+          "statuses": {
+            "success": 14
+          },
+          "paired_wall_ratios": [
+            0.9694657891744483,
+            0.9909052228294107,
+            1.0803181904511026,
+            1.0084084205079398,
+            0.9856126991821054,
+            1.0010072172304656,
+            0.9868248855608197
+          ],
+          "median_paired_wall_ratio": 0.9909052228294107,
+          "candidate_faster_pairs": 4,
+          "scientific_differences": [],
+          "variants": {
+            "baseline": {
+              "wall_seconds": 0.22216745791956782,
+              "cpu_seconds": 0.2,
+              "process_peak_rss_bytes": 6356992
+            },
+            "candidate": {
+              "wall_seconds": 0.22011862497311085,
+              "cpu_seconds": 0.2,
+              "process_peak_rss_bytes": 6340608
+            }
+          }
+        },
+        {
+          "cell": {
+            "source": "aa",
+            "dataset": "fresh-aa-adoption:AA-8",
+            "method": "aioi_DL"
+          },
+          "statuses": {
+            "success": 14
+          },
+          "paired_wall_ratios": [
+            0.980351789770617,
+            1.0441221265062202,
+            1.0268560259575727,
+            0.9937524361525387,
+            1.0052075747855203,
+            1.0151742438001905,
+            1.0097343471600426
+          ],
+          "median_paired_wall_ratio": 1.0097343471600426,
+          "candidate_faster_pairs": 2,
+          "scientific_differences": [],
+          "variants": {
+            "baseline": {
+              "wall_seconds": 17.48459704197012,
+              "cpu_seconds": 17.36,
+              "process_peak_rss_bytes": 40108032
+            },
+            "candidate": {
+              "wall_seconds": 17.591971624991857,
+              "cpu_seconds": 17.33,
+              "process_peak_rss_bytes": 41648128
+            }
+          }
+        }
+      ],
+      "paired_resources": [
+        {
+          "cell": {
+            "source": "standing",
+            "dataset": "inside:dtlx-00-eta0.3-n500",
+            "method": "aioi_DL"
+          },
+          "metrics": {
+            "cpu_seconds": {
+              "ratios": [
+                1.0,
+                1.0,
+                1.0,
+                1.125,
+                0.888888888888889,
+                1.0,
+                1.0
+              ],
+              "unavailable_pairs": [],
+              "median": 1.0,
+              "minimum": 0.888888888888889,
+              "maximum": 1.125
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                1.0310344827586206,
+                0.9933774834437086,
+                0.9966216216216216,
+                1.0136986301369864,
+                0.97,
+                1.0135593220338983,
+                1.0
+              ],
+              "unavailable_pairs": [],
+              "median": 1.0,
+              "minimum": 0.97,
+              "maximum": 1.0310344827586206
+            }
+          }
+        },
+        {
+          "cell": {
+            "source": "standing",
+            "dataset": "inside:dtlx-00-eta0.3-n500",
+            "method": "aioi_DTL"
+          },
+          "metrics": {
+            "cpu_seconds": {
+              "ratios": [
+                1.1111111111111112,
+                1.0,
+                1.1111111111111112,
+                1.1111111111111112,
+                1.0,
+                1.0,
+                0.8999999999999999
+              ],
+              "unavailable_pairs": [],
+              "median": 1.0,
+              "minimum": 0.8999999999999999,
+              "maximum": 1.1111111111111112
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.987012987012987,
+                1.0,
+                1.0066445182724253,
+                0.9967532467532467,
+                0.9837133550488599,
+                0.993421052631579,
+                0.9934426229508196
+              ],
+              "unavailable_pairs": [],
+              "median": 0.9934426229508196,
+              "minimum": 0.9837133550488599,
+              "maximum": 1.0066445182724253
+            }
+          }
+        },
+        {
+          "cell": {
+            "source": "standing",
+            "dataset": "inside:dtlx-00-eta0.3-n500",
+            "method": "aioi_DTLX"
+          },
+          "metrics": {
+            "cpu_seconds": {
+              "ratios": [
+                1.0,
+                1.0,
+                1.0499999999999998,
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "unavailable_pairs": [],
+              "median": 1.0,
+              "minimum": 1.0,
+              "maximum": 1.0499999999999998
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                1.010443864229765,
+                0.9948453608247423,
+                0.979746835443038,
+                1.0025906735751295,
+                0.9872122762148338,
+                0.9948453608247423,
+                0.9923664122137404
+              ],
+              "unavailable_pairs": [],
+              "median": 0.9948453608247423,
+              "minimum": 0.979746835443038,
+              "maximum": 1.010443864229765
+            }
+          }
+        },
+        {
+          "cell": {
+            "source": "aa",
+            "dataset": "fresh-aa-adoption:AA-8",
+            "method": "aioi_DL"
+          },
+          "metrics": {
+            "cpu_seconds": {
+              "ratios": [
+                0.996080627099664,
+                1.0194508009153316,
+                1.0126509488211615,
+                0.997119815668203,
+                0.9982588508415555,
+                1.00058207217695,
+                1.0017341040462426
+              ],
+              "unavailable_pairs": [],
+              "median": 1.00058207217695,
+              "minimum": 0.996080627099664,
+              "maximum": 1.0194508009153316
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                1.0135658914728682,
+                1.0895842263180455,
+                0.9877450980392157,
+                1.075268817204301,
+                0.9585412667946257,
+                0.9541132699462588,
+                1.0659163987138263
+              ],
+              "unavailable_pairs": [],
+              "median": 1.0135658914728682,
+              "minimum": 0.9541132699462588,
+              "maximum": 1.0895842263180455
+            }
+          }
+        }
+      ],
+      "samples_sha256": "7eadae7f04a0b8728de4fa84c503c51917f81686d031c51abcb163efa1dd47b0",
+      "protocol": {
+        "registration": {
+          "registered_before_integrated_timing": true,
+          "selection": "Dataset IDs fixed from existing manifests, chosen for small/medium complete-work coverage, never by accuracy. Full standing/fresh-AA panels retain all original datasets.",
+          "repetitions": 7,
+          "warmup_pairs": 1,
+          "order": "AB on even pairs including warmup; BA on odd pairs; hold one common lock over whole series.",
+          "baseline": "frozen baseline actual native binary",
+          "candidate": "actual integrated CMake binary",
+          "wall_ceiling_seconds": 180,
+          "minimum_speedup_claim": "A whole-inference improvement requires >=5% paired median wall reduction with all scientific output/work exact. Otherwise report kernel/allocation benefit only.",
+          "adoption": "Require exact scientific output/tree/trace/work on completed paired rows, retained all failed/partial/timeout/unrun rows, explain resource regressions. No measured slowdown over3% on representative affected cells; investigate uncertainty via independent series without relaxing gate.",
+          "sanitizer_scope": "Before the first combined sanitizer execution, include model/AA, sequence preparation/branch/fault recovery, root/SPR/perturb streams, positive/candidate/reconciliation reuse, directional root, LU batch, rate reuse and reconciliation gradient tests. Compile the entire core and BEAGLE consistently with ASan+UBSan at -O1; container overflow checks on, leak detection off on this Mac. Reference Python tests are off in this build.",
+          "cells": [
+            {
+              "source": "standing",
+              "dataset": "inside:dtlx-00-eta0.3-n500",
+              "method": "aioi_DL"
+            },
+            {
+              "source": "standing",
+              "dataset": "inside:dtlx-00-eta0.3-n500",
+              "method": "aioi_DTL"
+            },
+            {
+              "source": "standing",
+              "dataset": "inside:dtlx-00-eta0.3-n500",
+              "method": "aioi_DTLX"
+            },
+            {
+              "source": "aa",
+              "dataset": "fresh-aa-adoption:AA-8",
+              "method": "aioi_DL"
+            }
+          ],
+          "preflight": "If either warmup is not success, preserve both rows and mark remaining14 cell rows not-run-preflight-incomplete; do not convert censoring to speedup."
+        },
+        "registration_sha256": "dcbd3dc3b43e41ade21bc41b111cc9c03e2ad212107b5c1b415385ac0cccd80e",
+        "engines": {
+          "baseline": {
+            "available": true,
+            "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/baseline-build/aioi",
+            "executable_sha256": "a072ea8c65079bb1ade968b62d5f1766db8787133e0d28116c21498ce322c8f2",
+            "libraries": {
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/baseline-build/lib/libhmsbeagle-cpu.41.so": "9d90155425c72b2e7bc16be43917bfc5f71a844d686b38af2a9077eaccd12c6f",
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/baseline-build/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+            },
+            "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+          },
+          "candidate": {
+            "available": true,
+            "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-release/aioi",
+            "executable_sha256": "64b74a6806baed881bf5d56526db1d3529dc1528553b86affac01706e2a2b08a",
+            "libraries": {
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-release/lib/libhmsbeagle-cpu.41.so": "01891267e48b73a93e094deaeaddd2ead913ab46db079586b18591a4ac98d7b6",
+              "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023/final-working-release/lib/libhmsbeagle.1.dylib": "6ef7bc1de453fe6215f1b50e52939facd9fbdb29dd22838257fb57dd293c85c4"
+            },
+            "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+          }
+        },
+        "host": {
+          "platform": "macOS-27.0.1-arm64-arm-64bit",
+          "processor": "Apple M2 Max",
+          "threads": 1,
+          "environment": {
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "VECLIB_MAXIMUM_THREADS": "1"
+          },
+          "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+        },
+        "driver_sha256": "59426531f7bec94c0c40c4eeec446a1095a23725549e2333bfe26b29660719db",
+        "helper_sha256": {
+          "benchmarks/generax/fair_compare.py": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2",
+          "benchmarks/generax/conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+          "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+          "benchmarks/performance_round2_20261023/fair_standing_suite.json": "1de13361d3b7b841083865d42b338c4e37852214a71cc6b2d12757db89a6e39c",
+          "benchmarks/performance_round2_20261023/fair_aa_suite.json": "07eace016ca252765cebb4ead989992a889bba035160d16a5b09648e109734ed"
+        }
+      }
+    }
+  },
+  "five_method_panels": {
+    "standing": {
+      "summary": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 112,
+            "statuses": {
+              "success": 112
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 112,
+            "common_pairs": 112,
+            "complete_pairs": 112,
+            "unrooted_rf_normalized": 0.1299934012066365,
+            "quartet_error": 0.06276176244635998,
+            "root_correct": 0.51875,
+            "wall_seconds": 0.1814547260211839,
+            "process_peak_rss_bytes": 11824128,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.1299934012066365
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 112,
+            "statuses": {
+              "success": 112
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 112,
+            "common_pairs": 112,
+            "complete_pairs": 112,
+            "unrooted_rf_normalized": 0.09807079562594269,
+            "quartet_error": 0.0466387189307081,
+            "root_correct": 0.525,
+            "wall_seconds": 0.18706201665481786,
+            "process_peak_rss_bytes": 11870105.6,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.09807079562594269
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 112,
+            "statuses": {
+              "success": 112
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 112,
+            "common_pairs": 112,
+            "complete_pairs": 112,
+            "unrooted_rf_normalized": 0.1335510935143288,
+            "quartet_error": 0.06667175091420448,
+            "root_correct": 0.51875,
+            "wall_seconds": 0.3172343853628263,
+            "process_peak_rss_bytes": 7050444.8,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.1335510935143288
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 112,
+            "statuses": {
+              "success": 112
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 112,
+            "common_pairs": 112,
+            "complete_pairs": 112,
+            "unrooted_rf_normalized": 0.10457720588235295,
+            "quartet_error": 0.050984578609385114,
+            "root_correct": 0.525,
+            "wall_seconds": 0.31727771535879584,
+            "process_peak_rss_bytes": 7081779.2,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.10457720588235295
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 112,
+            "statuses": {
+              "success": 112
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 112,
+            "common_pairs": 112,
+            "complete_pairs": 112,
+            "unrooted_rf_normalized": 0.08661434766214178,
+            "quartet_error": 0.042575181955986904,
+            "root_correct": 0.51875,
+            "wall_seconds": 0.9559186380000029,
+            "process_peak_rss_bytes": 8721920,
+            "eta_absolute_error": 0.17163938692496686,
+            "complete_only_rf": 0.08661434766214178
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 20,
+            "rf_delta": 0.0035576923076923073,
+            "exploratory_95_ci": [
+              -0.003558634992458525,
+              0.012019230769230772
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 20,
+            "rf_delta": 0.006506410256410258,
+            "exploratory_95_ci": [
+              -3.4694469519536144e-19,
+              0.014198717948717956
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 20,
+            "rf_delta": -0.017962858220211163,
+            "exploratory_95_ci": [
+              -0.03232277526395174,
+              -0.006136877828054298
+            ]
+          }
+        ],
+        "datasets": 112,
+        "families": 20,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "common_pair_ids": [
+          [
+            "dl:dl-00-100",
+            0
+          ],
+          [
+            "dl:dl-00-500",
+            0
+          ],
+          [
+            "dl:dl-01-100",
+            0
+          ],
+          [
+            "dl:dl-01-500",
+            0
+          ],
+          [
+            "dl:dl-02-100",
+            0
+          ],
+          [
+            "dl:dl-02-500",
+            0
+          ],
+          [
+            "dl:dl-03-100",
+            0
+          ],
+          [
+            "dl:dl-03-500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:msc-00-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-00-etaNone-n500",
+            0
+          ],
+          [
+            "inside:msc-01-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-01-etaNone-n500",
+            0
+          ],
+          [
+            "inside:msc-02-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-02-etaNone-n500",
+            0
+          ],
+          [
+            "inside:msc-03-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-03-etaNone-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.6-n500",
+            0
+          ]
+        ],
+        "strata": {
+          "DL": {
+            "methods": [
+              {
+                "method": "GeneRax_DL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.025,
+                "quartet_error": 0.01818181818181818,
+                "root_correct": 1,
+                "wall_seconds": 0.1277332812169334,
+                "process_peak_rss_bytes": 11919360,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.025
+              },
+              {
+                "method": "GeneRax_DTL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.025,
+                "quartet_error": 0.01818181818181818,
+                "root_correct": 1,
+                "wall_seconds": 0.1346129112644121,
+                "process_peak_rss_bytes": 11933696,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.025
+              },
+              {
+                "method": "aioi_DL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.037500000000000006,
+                "quartet_error": 0.026573426573426574,
+                "root_correct": 1,
+                "wall_seconds": 0.15818218239292037,
+                "process_peak_rss_bytes": 5746688,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.037500000000000006
+              },
+              {
+                "method": "aioi_DTL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.037500000000000006,
+                "quartet_error": 0.026573426573426574,
+                "root_correct": 1,
+                "wall_seconds": 0.1667936666199239,
+                "process_peak_rss_bytes": 5847040,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.037500000000000006
+              },
+              {
+                "method": "aioi_DTLX",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.037500000000000006,
+                "quartet_error": 0.026573426573426574,
+                "root_correct": 1,
+                "wall_seconds": 0.4375161405914696,
+                "process_peak_rss_bytes": 7100416,
+                "eta_absolute_error": 0,
+                "complete_only_rf": 0.037500000000000006
+              }
+            ],
+            "comparisons": [
+              {
+                "first": "aioi_DL",
+                "second": "GeneRax_DL",
+                "families": 4,
+                "rf_delta": 0.012500000000000004,
+                "exploratory_95_ci": [
+                  0.0,
+                  0.03750000000000001
+                ]
+              },
+              {
+                "first": "aioi_DTL",
+                "second": "GeneRax_DTL",
+                "families": 4,
+                "rf_delta": 0.012500000000000004,
+                "exploratory_95_ci": [
+                  0.0,
+                  0.03750000000000001
+                ]
+              },
+              {
+                "first": "aioi_DTLX",
+                "second": "aioi_DTL",
+                "families": 4,
+                "rf_delta": 0.0,
+                "exploratory_95_ci": [
+                  0.0,
+                  0.0
+                ]
+              }
+            ],
+            "datasets": 8,
+            "families": 4,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "common_pair_ids": [
+              [
+                "dl:dl-00-100",
+                0
+              ],
+              [
+                "dl:dl-00-500",
+                0
+              ],
+              [
+                "dl:dl-01-100",
+                0
+              ],
+              [
+                "dl:dl-01-500",
+                0
+              ],
+              [
+                "dl:dl-02-100",
+                0
+              ],
+              [
+                "dl:dl-02-500",
+                0
+              ],
+              [
+                "dl:dl-03-100",
+                0
+              ],
+              [
+                "dl:dl-03-500",
+                0
+              ]
+            ],
+            "strata": {}
+          },
+          "DTLX": {
+            "methods": [
+              {
+                "method": "GeneRax_DL",
+                "runs": 64,
+                "statuses": {
+                  "success": 64
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 64,
+                "common_pairs": 64,
+                "complete_pairs": 64,
+                "unrooted_rf_normalized": 0.13411811840120663,
+                "quartet_error": 0.067353332189826,
+                "root_correct": 0.328125,
+                "wall_seconds": 0.21549273306118266,
+                "process_peak_rss_bytes": 12068352,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.13411811840120663
+              },
+              {
+                "method": "GeneRax_DTL",
+                "runs": 64,
+                "statuses": {
+                  "success": 64
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 64,
+                "common_pairs": 64,
+                "complete_pairs": 64,
+                "unrooted_rf_normalized": 0.0639269890648567,
+                "quartet_error": 0.029698539334762245,
+                "root_correct": 0.375,
+                "wall_seconds": 0.22028889908506244,
+                "process_peak_rss_bytes": 12116224,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.0639269890648567
+              },
+              {
+                "method": "aioi_DL",
+                "runs": 64,
+                "statuses": {
+                  "success": 64
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 64,
+                "common_pairs": 64,
+                "complete_pairs": 64,
+                "unrooted_rf_normalized": 0.1379642722473605,
+                "quartet_error": 0.0730441063064902,
+                "root_correct": 0.328125,
+                "wall_seconds": 0.4044808065791585,
+                "process_peak_rss_bytes": 7279360,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.1379642722473605
+              },
+              {
+                "method": "aioi_DTL",
+                "runs": 64,
+                "statuses": {
+                  "success": 64
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 64,
+                "common_pairs": 64,
+                "complete_pairs": 64,
+                "unrooted_rf_normalized": 0.06913532239819005,
+                "quartet_error": 0.03416958213784839,
+                "root_correct": 0.375,
+                "wall_seconds": 0.33322720570504316,
+                "process_peak_rss_bytes": 7258112,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.06913532239819005
+              },
+              {
+                "method": "aioi_DTLX",
+                "runs": 64,
+                "statuses": {
+                  "success": 64
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 64,
+                "common_pairs": 64,
+                "complete_pairs": 64,
+                "unrooted_rf_normalized": 0.04994933069381599,
+                "quartet_error": 0.024255293801056184,
+                "root_correct": 0.390625,
+                "wall_seconds": 1.0620725989701896,
+                "process_peak_rss_bytes": 9050112,
+                "eta_absolute_error": 0.24034629329205157,
+                "complete_only_rf": 0.04994933069381599
+              }
+            ],
+            "comparisons": [
+              {
+                "first": "aioi_DL",
+                "second": "GeneRax_DL",
+                "families": 8,
+                "rf_delta": 0.0038461538461538455,
+                "exploratory_95_ci": [
+                  -0.009815705128205131,
+                  0.019869438159879342
+                ]
+              },
+              {
+                "first": "aioi_DTL",
+                "second": "GeneRax_DTL",
+                "families": 8,
+                "rf_delta": 0.005208333333333333,
+                "exploratory_95_ci": [
+                  -0.0018382352941176483,
+                  0.016544117647058824
+                ]
+              },
+              {
+                "first": "aioi_DTLX",
+                "second": "aioi_DTL",
+                "families": 8,
+                "rf_delta": -0.01918599170437406,
+                "exploratory_95_ci": [
+                  -0.03910020739064857,
+                  -0.005797511312217194
+                ]
+              }
+            ],
+            "datasets": 64,
+            "families": 8,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "common_pair_ids": [
+              [
+                "inside:dtlx-00-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-00-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-01-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-02-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-03-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-04-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-05-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-06-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0-n100",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0-n500",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:dtlx-07-eta0.6-n500",
+                0
+              ]
+            ],
+            "strata": {}
+          },
+          "MSC": {
+            "methods": [
+              {
+                "method": "GeneRax_DL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.3038461538461539,
+                "quartet_error": 0.14828296703296703,
+                "root_correct": 0.25,
+                "wall_seconds": 0.16692122402309906,
+                "process_peak_rss_bytes": 11036672,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.3038461538461539
+              },
+              {
+                "method": "GeneRax_DTL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.2846153846153846,
+                "quartet_error": 0.14278846153846153,
+                "root_correct": 0.25,
+                "wall_seconds": 0.17556388562661596,
+                "process_peak_rss_bytes": 11096064,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.2846153846153846
+              },
+              {
+                "method": "aioi_DL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.3038461538461539,
+                "quartet_error": 0.14828296703296703,
+                "root_correct": 0.25,
+                "wall_seconds": 0.31686720813740976,
+                "process_peak_rss_bytes": 7479296,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.3038461538461539
+              },
+              {
+                "method": "aioi_DTL",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.29423076923076924,
+                "quartet_error": 0.14718406593406594,
+                "root_correct": 0.25,
+                "wall_seconds": 0.404122239589924,
+                "process_peak_rss_bytes": 7528448,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.29423076923076924
+              },
+              {
+                "method": "aioi_DTLX",
+                "runs": 8,
+                "statuses": {
+                  "success": 8
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 8,
+                "common_pairs": 8,
+                "complete_pairs": 8,
+                "unrooted_rf_normalized": 0.2692307692307692,
+                "quartet_error": 0.13124999999999998,
+                "root_correct": 0.125,
+                "wall_seconds": 1.3630315364716807,
+                "process_peak_rss_bytes": 9091072,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.2692307692307692
+              }
+            ],
+            "comparisons": [
+              {
+                "first": "aioi_DL",
+                "second": "GeneRax_DL",
+                "families": 4,
+                "rf_delta": 0.0,
+                "exploratory_95_ci": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "first": "aioi_DTL",
+                "second": "GeneRax_DTL",
+                "families": 4,
+                "rf_delta": 0.009615384615384623,
+                "exploratory_95_ci": [
+                  0.0,
+                  0.02884615384615387
+                ]
+              },
+              {
+                "first": "aioi_DTLX",
+                "second": "aioi_DTL",
+                "families": 4,
+                "rf_delta": -0.02500000000000001,
+                "exploratory_95_ci": [
+                  -0.07500000000000002,
+                  0.0
+                ]
+              }
+            ],
+            "datasets": 8,
+            "families": 4,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "common_pair_ids": [
+              [
+                "inside:msc-00-etaNone-n100",
+                0
+              ],
+              [
+                "inside:msc-00-etaNone-n500",
+                0
+              ],
+              [
+                "inside:msc-01-etaNone-n100",
+                0
+              ],
+              [
+                "inside:msc-01-etaNone-n500",
+                0
+              ],
+              [
+                "inside:msc-02-etaNone-n100",
+                0
+              ],
+              [
+                "inside:msc-02-etaNone-n500",
+                0
+              ],
+              [
+                "inside:msc-03-etaNone-n100",
+                0
+              ],
+              [
+                "inside:msc-03-etaNone-n500",
+                0
+              ]
+            ],
+            "strata": {}
+          },
+          "pure-X1": {
+            "methods": [
+              {
+                "method": "GeneRax_DL",
+                "runs": 32,
+                "statuses": {
+                  "success": 32
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 32,
+                "common_pairs": 32,
+                "complete_pairs": 32,
+                "unrooted_rf_normalized": 0.05288461538461539,
+                "quartet_error": 0.012637362637362638,
+                "root_correct": 0.6875,
+                "wall_seconds": 0.18163365874352166,
+                "process_peak_rss_bytes": 12027904,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.05288461538461539
+              },
+              {
+                "method": "GeneRax_DTL",
+                "runs": 32,
+                "statuses": {
+                  "success": 32
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 32,
+                "common_pairs": 32,
+                "complete_pairs": 32,
+                "unrooted_rf_normalized": 0.052884615384615384,
+                "quartet_error": 0.012826236263736263,
+                "root_correct": 0.625,
+                "wall_seconds": 0.18455548821293632,
+                "process_peak_rss_bytes": 12088320,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.052884615384615384
+              },
+              {
+                "method": "aioi_DL",
+                "runs": 32,
+                "statuses": {
+                  "success": 32
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 32,
+                "common_pairs": 32,
+                "complete_pairs": 32,
+                "unrooted_rf_normalized": 0.05048076923076923,
+                "quartet_error": 0.012414148351648351,
+                "root_correct": 0.6875,
+                "wall_seconds": 0.30216092312548426,
+                "process_peak_rss_bytes": 7467520,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.05048076923076923
+              },
+              {
+                "method": "aioi_DTL",
+                "runs": 32,
+                "statuses": {
+                  "success": 32
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 32,
+                "common_pairs": 32,
+                "complete_pairs": 32,
+                "unrooted_rf_normalized": 0.052884615384615384,
+                "quartet_error": 0.012826236263736263,
+                "root_correct": 0.625,
+                "wall_seconds": 0.34901825917404494,
+                "process_peak_rss_bytes": 7517184,
+                "eta_absolute_error": null,
+                "complete_only_rf": 0.052884615384615384
+              },
+              {
+                "method": "aioi_DTLX",
+                "runs": 32,
+                "statuses": {
+                  "success": 32
+                },
+                "reused": 0,
+                "imported": 0,
+                "eligible": 32,
+                "common_pairs": 32,
+                "complete_pairs": 32,
+                "unrooted_rf_normalized": 0.026442307692307696,
+                "quartet_error": 0.006541895604395604,
+                "root_correct": 0.6875,
+                "wall_seconds": 0.8549003149964847,
+                "process_peak_rss_bytes": 9317888,
+                "eta_absolute_error": 0.2058649611157643,
+                "complete_only_rf": 0.026442307692307696
+              }
+            ],
+            "comparisons": [
+              {
+                "first": "aioi_DL",
+                "second": "GeneRax_DL",
+                "families": 4,
+                "rf_delta": -0.002403846153846159,
+                "exploratory_95_ci": [
+                  -0.0072115384615384776,
+                  0.0
+                ]
+              },
+              {
+                "first": "aioi_DTL",
+                "second": "GeneRax_DTL",
+                "families": 4,
+                "rf_delta": 0.0,
+                "exploratory_95_ci": [
+                  0.0,
+                  0.0
+                ]
+              },
+              {
+                "first": "aioi_DTLX",
+                "second": "aioi_DTL",
+                "families": 4,
+                "rf_delta": -0.02644230769230769,
+                "exploratory_95_ci": [
+                  -0.05769230769230768,
+                  0.0
+                ]
+              }
+            ],
+            "datasets": 32,
+            "families": 4,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "common_pair_ids": [
+              [
+                "inside:pure-00-eta0-n100",
+                0
+              ],
+              [
+                "inside:pure-00-eta0-n500",
+                0
+              ],
+              [
+                "inside:pure-00-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:pure-00-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:pure-00-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:pure-00-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:pure-00-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:pure-00-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:pure-01-eta0-n100",
+                0
+              ],
+              [
+                "inside:pure-01-eta0-n500",
+                0
+              ],
+              [
+                "inside:pure-01-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:pure-01-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:pure-01-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:pure-01-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:pure-01-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:pure-01-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:pure-02-eta0-n100",
+                0
+              ],
+              [
+                "inside:pure-02-eta0-n500",
+                0
+              ],
+              [
+                "inside:pure-02-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:pure-02-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:pure-02-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:pure-02-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:pure-02-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:pure-02-eta0.6-n500",
+                0
+              ],
+              [
+                "inside:pure-03-eta0-n100",
+                0
+              ],
+              [
+                "inside:pure-03-eta0-n500",
+                0
+              ],
+              [
+                "inside:pure-03-eta0.15-n100",
+                0
+              ],
+              [
+                "inside:pure-03-eta0.15-n500",
+                0
+              ],
+              [
+                "inside:pure-03-eta0.3-n100",
+                0
+              ],
+              [
+                "inside:pure-03-eta0.3-n500",
+                0
+              ],
+              [
+                "inside:pure-03-eta0.6-n100",
+                0
+              ],
+              [
+                "inside:pure-03-eta0.6-n500",
+                0
+              ]
+            ],
+            "strata": {}
+          }
+        }
+      },
+      "all_attempts": {
+        "GeneRax_DL": {
+          "scheduled_rows": 112,
+          "statuses": {
+            "success": 112
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 112,
+            "median": 0.142639062483795,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 112,
+            "median": 0.12,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 112,
+            "median": 12001280.0,
+            "zero_values": 0
+          }
+        },
+        "GeneRax_DTL": {
+          "scheduled_rows": 112,
+          "statuses": {
+            "success": 112
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 112,
+            "median": 0.14414466597372666,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 112,
+            "median": 0.12,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 112,
+            "median": 12050432.0,
+            "zero_values": 0
+          }
+        },
+        "aioi_DL": {
+          "scheduled_rows": 112,
+          "statuses": {
+            "success": 112
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 112,
+            "median": 0.17906243749894202,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 112,
+            "median": 0.16,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 112,
+            "median": 5799936.0,
+            "zero_values": 0
+          }
+        },
+        "aioi_DTL": {
+          "scheduled_rows": 112,
+          "statuses": {
+            "success": 112
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 112,
+            "median": 0.19533581245923415,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 112,
+            "median": 0.185,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 112,
+            "median": 5939200.0,
+            "zero_values": 0
+          }
+        },
+        "aioi_DTLX": {
+          "scheduled_rows": 112,
+          "statuses": {
+            "success": 112
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 112,
+            "median": 0.4151457914849743,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 112,
+            "median": 0.39,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 112,
+            "median": 7520256.0,
+            "zero_values": 0
+          }
+        }
+      },
+      "results_sha256": "9a8d011cf5d763bbf8340ec860eeb0e247e107f109f9c9d084fd305b63be60d1",
+      "protocol_sha256": "9519ceefb584c6b4a81a77fa33883019791bd3b100f36f8b1dd42a4b45df8bf8"
+    },
+    "aa": {
+      "summary": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 2,
+            "statuses": {
+              "success": 2
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 2,
+            "common_pairs": 1,
+            "complete_pairs": 1,
+            "unrooted_rf_normalized": 0.0,
+            "quartet_error": 0.0,
+            "root_correct": 1,
+            "wall_seconds": 7.824596666963771,
+            "process_peak_rss_bytes": 17694720,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.0
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 2,
+            "statuses": {
+              "success": 2
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 2,
+            "common_pairs": 1,
+            "complete_pairs": 1,
+            "unrooted_rf_normalized": 0.0,
+            "quartet_error": 0.0,
+            "root_correct": 1,
+            "wall_seconds": 7.399755000020377,
+            "process_peak_rss_bytes": 17645568,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.0
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 2,
+            "statuses": {
+              "success": 2
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 2,
+            "common_pairs": 1,
+            "complete_pairs": 1,
+            "unrooted_rf_normalized": 0.0,
+            "quartet_error": 0.0,
+            "root_correct": 1,
+            "wall_seconds": 17.129918250022456,
+            "process_peak_rss_bytes": 38699008,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.0
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 2,
+            "statuses": {
+              "success": 2
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 2,
+            "common_pairs": 1,
+            "complete_pairs": 1,
+            "unrooted_rf_normalized": 0.0,
+            "quartet_error": 0.0,
+            "root_correct": 1,
+            "wall_seconds": 17.586793167050928,
+            "process_peak_rss_bytes": 43237376,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.0
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 2,
+            "statuses": {
+              "success": 1,
+              "timeout": 1
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 1,
+            "common_pairs": 1,
+            "complete_pairs": 1,
+            "unrooted_rf_normalized": 0.0,
+            "quartet_error": 0.0,
+            "root_correct": 1,
+            "wall_seconds": 36.98225779097993,
+            "process_peak_rss_bytes": 44285952,
+            "eta_absolute_error": 0,
+            "complete_only_rf": 0.0
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 1,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 1,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 1,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 2,
+        "families": 2,
+        "common_pairs": 1,
+        "complete_pairs": 1,
+        "common_pair_ids": [
+          [
+            "fresh-aa-adoption:AA-8",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "all_attempts": {
+        "GeneRax_DL": {
+          "scheduled_rows": 2,
+          "statuses": {
+            "success": 2
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 2,
+            "median": 18.54009177099215,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 2,
+            "median": 19.025,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 2,
+            "median": 20643840.0,
+            "zero_values": 0
+          }
+        },
+        "GeneRax_DTL": {
+          "scheduled_rows": 2,
+          "statuses": {
+            "success": 2
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 2,
+            "median": 18.081174958031625,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 2,
+            "median": 18.650000000000002,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 2,
+            "median": 20414464.0,
+            "zero_values": 0
+          }
+        },
+        "aioi_DL": {
+          "scheduled_rows": 2,
+          "statuses": {
+            "success": 2
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 2,
+            "median": 35.98850314604351,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 2,
+            "median": 35.865,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 2,
+            "median": 66355200.0,
+            "zero_values": 0
+          }
+        },
+        "aioi_DTL": {
+          "scheduled_rows": 2,
+          "statuses": {
+            "success": 2
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 2,
+            "median": 36.94680714607239,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 2,
+            "median": 36.475,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 2,
+            "median": 74260480.0,
+            "zero_values": 0
+          }
+        },
+        "aioi_DTLX": {
+          "scheduled_rows": 2,
+          "statuses": {
+            "success": 1,
+            "timeout": 1
+          },
+          "timing_scope": "All observed attempts, including truncated timeouts; not equal completed work.",
+          "wall_seconds": {
+            "observed": 2,
+            "median": 48.492959874507505,
+            "zero_values": 0
+          },
+          "cpu_seconds": {
+            "observed": 2,
+            "median": 48.045,
+            "zero_values": 0
+          },
+          "process_peak_rss_bytes": {
+            "observed": 2,
+            "median": 75825152.0,
+            "zero_values": 0
+          }
+        }
+      },
+      "results_sha256": "532bdb8bec6a1420865505718b23f9226297ea0a540f359024a718c5f9169525",
+      "protocol_sha256": "719665d265332719959d4773f32ff5b7ad352d9f50d104cd1c80861820fa176c"
+    }
+  },
+  "five_method_audit": {
+    "status": "pass",
+    "checks": {
+      "exact_keys_complete_inventories": 570,
+      "independent_RF": 1138,
+      "GeneRax_saved_model_rate_contract": 228,
+      "native_schema_budget_trace_final_DTL": 341,
+      "independent_JC": 336,
+      "fresh_fixed_final_state": 341,
+      "independent_AA": 5,
+      "independent_gamma_I": 5
+    },
+    "panels": {
+      "standing": {
+        "rows": 560,
+        "datasets": 112,
+        "families": 20,
+        "statuses": {
+          "success": 560
+        },
+        "reused": 0
+      },
+      "aa": {
+        "rows": 10,
+        "datasets": 2,
+        "families": 2,
+        "statuses": {
+          "success": 9,
+          "timeout": 1
+        },
+        "reused": 0
+      }
+    },
+    "maximum_absolute_errors": {
+      "independent_JC": 1.1823431123048067e-11,
+      "independent_AA": 2.9103830456733704e-11,
+      "fresh_state": 1.8189894035458565e-12
+    },
+    "audit_script_sha256": "e9a9e9914440ad1ccb1e21cc911d4da3ac56a1932d45f84efdb645b1caebb219",
+    "replay_inventory_sha256": "feaa373a80ec51142ec25c7cd428f7a0afaf468c95adf876f019207292760f59",
+    "unchanged_frozen_files": 500,
+    "preserved_original_bundle_files": 21
+  },
+  "proposal_audit_sha256": {
+    "01_edge_scratch/audit.json": "d0cb762361c7ec1d8e6316699b156f62842b17192425620121394f12ab17313f",
+    "02_derivative_products/actual-audit.json": "ce50d619ed22ac04a36d0c42da2af77ec15c8e77ae7e3a54e304624e117f8f28",
+    "03_native_clear/audit.json": "e36a5f9dc90b556c9a76e1c9e9a2ca401f484348d6bbf5bcfe30d412e87fa803",
+    "04_transition_storage/audit.json": "7ffc6b6ac97ab7b4c3e0c07a12b25eb2c3c26a64736f532b6f4c3915f44a71ca",
+    "05_positive_initialization/final-rejection-audit.json": "860b3fb92672c4021be0e57d4e90ceb614c3d7ae5447ca45c06d838db9a53e57",
+    "06_dtl_mixture_storage/final-audit.json": "cf17aacdad01f3c5fa5854ecfc1819be575afb76e9d4b639ce4b765da05dca8d",
+    "07_triangular_rhs/inventory-audit.json": "b18b97b5e1a82e553da1c3e87ff9aec2e2c45042a5b5fa8b990fade8bfe18356",
+    "08_canonical_newick/audit.json": "b42f3ddd8581de76429752a951a1da7ab802e6e67e6ef01b9717319e82bbbb1a",
+    "09_optimizer_scratch/final-artifact-audit.json": "b7ae4d206ef2283bf76254b8e649a968908be1e1f52b35c07beb9848fde75879",
+    "10_dense_scalar/failure_summary.json": "e7b01fe87d34243c4ea730afdda511d4c2696bacc702f73465166a1328de5356"
+  },
+  "core_compile_flags": {
+    "baseline-build": "-O3 -DNDEBUG -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow",
+    "final-working-release": "-O3 -DNDEBUG -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow",
+    "final-clean-release": "-O3 -DNDEBUG -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow",
+    "final-working-sanitize": "-O1 -g -DNDEBUG -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow -fsanitize=address,undefined -fno-omit-frame-pointer"
+  },
+  "binary_sha256": {
+    "baseline-build": "a072ea8c65079bb1ade968b62d5f1766db8787133e0d28116c21498ce322c8f2",
+    "final-working-release": "64b74a6806baed881bf5d56526db1d3529dc1528553b86affac01706e2a2b08a",
+    "final-clean-release": "ed248c5e5261275f0605513412609e1b30aec251e27102583c7d706b7e1d2ace"
+  },
+  "source_manifest_sha256": {
+    "working": "ceda16aa611264cf71484fa22cc9d67a6d5e16c94e648294d8f764a061ef4355",
+    "clean": "04ca89e327ad3548fb30de89f80fe5daed320912c158eb70f6b2b5bbd21e4972"
+  },
+  "raw_directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-round2-20261023",
+  "limits": [
+    "Shared host; kernel/allocation benefits do not prove whole-inference gains.",
+    "Working source includes prior unrelated uncommitted extensions; clean source independently validates only the selected commit.",
+    "Clean reference tests initially pass57/58; the historical hardcoded-path test passes its isolated1/1 replay with an alias to the same validated binary. No test/source fix is included in this commit.",
+    "One repetition of all-five panels is descriptive; equal wall ceilings do not equal consumed CPU/evaluations.",
+    "Rejected P07 first parser-failure binaries were overwritten before archival; their logs/source identities remain."
+  ]
+}

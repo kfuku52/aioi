@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Performance round2 actual integrated binary; unchanged standing112-input/20-family cohort, allfive methods, fresh timings, no accuracy-based method selection.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/inside-reuse-heldout",
+      "select": "all",
+      "namespace": "inside"
+    },
+    {
+      "directory": "benchmarks/results/generax-ml-heldout",
+      "select": "DL-first-four-families",
+      "namespace": "dl"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "performance-round2-20261023-standing-v1"
+}

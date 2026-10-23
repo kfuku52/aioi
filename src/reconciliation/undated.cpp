@@ -16,6 +16,7 @@
 #include <tuple>
 #include <limits>
 #include <numeric>
+#include <span>
 
 namespace aioi {
 namespace {
@@ -40,7 +41,7 @@ Inside add_terms(const std::vector<std::pair<double,Inside>>& terms) {
     }
     normalize(sum);return sum;
 }
-Inside add_term_views(const std::vector<std::pair<double,const Inside*>>& terms) {
+Inside add_term_views(std::span<const std::pair<double,const Inside*>> terms) {
     // Identical normalization and accumulation order; borrow immutable terms
     // whose owners remain alive even when the bounded caches are cleared.
     Inside sum;sum.counts=terms.front().second->counts;
@@ -963,9 +964,14 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                     for(auto grandchild:tree.nodes[child].children) self(self,grandchild);
             }
             const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
-            std::vector<Impl::Value> owners;owners.reserve(5);
-            std::vector<std::pair<double,const Inside*>> terms;terms.reserve(5);
-            auto term=[&](double weight,Impl::Value value) {terms.emplace_back(weight,&value->inside);owners.push_back(std::move(value));};
+            // A binary node has the base term and at most two terms per
+            // internal child. Retain all five owners across cache eviction.
+            std::array<Impl::Value,5> owners;
+            std::array<std::pair<double,const Inside*>,5> terms;
+            std::size_t term_count=0;
+            auto term=[&](double weight,Impl::Value value) {
+                terms[term_count]={weight,&value->inside};owners[term_count++]=std::move(value);
+            };
             term(internal?1-eta:1,b(f[l],f[r]));
             if(eta>0) for(unsigned side=0;side<2;++side) {
                 const auto child=node.children[side],c=node.children[1-side];
@@ -974,7 +980,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
                 term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
                 term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
             }
-            f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(terms),impl_->next_token++});
+            f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
         }
         // Charge the legacy canonical key's byte length to keep numerical
         // eviction cadence and cached operand provenance exactly comparable.

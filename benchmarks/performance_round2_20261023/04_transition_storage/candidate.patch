@@ -1,0 +1,51 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -170,10 +170,11 @@
+     }
+     eigensystem(s);return s;
+ }
+-std::vector<double> Substitution::transition(double length) const {
++namespace {
++void fill_transition(const Substitution& s,double length,std::span<double> result) {
++    const auto states=s.states;const auto& eigenvalues=s.eigenvalues;const auto& eigenvectors=s.eigenvectors;const auto& frequencies=s.frequencies;
+     if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
+-    std::vector<double> result(states*states,0);
+-    if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
++    if(length==0) {std::fill(result.begin(),result.end(),0);for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return;}
+     std::array<double,4> small_decay;std::vector<double> large_decay;
+     double* decay=small_decay.data();
+     if(states>small_decay.size()) {large_decay.resize(states);decay=large_decay.data();}
+@@ -185,6 +186,13 @@
+         if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
+         result[i*states+j]=std::max(0.0,value);
+     }
++
++}
++}
++std::vector<double> Substitution::transition(double length) const {
++    if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
++    std::vector<double> result(states*states,0);
++    fill_transition(*this,length,result);
+     return result;
+ }
+ Patterns compress_patterns(const Alignment& alignment) {
+@@ -378,7 +386,7 @@
+             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
+                 timing_count(TimingCounter::native_matrices);
+                 std::size_t offset=0;
+-                for(double rate:substitution.rates) {const auto m=substitution.transition(node.length.value_or(.1)*rate);std::copy(m.begin(),m.end(),native_matrices[id].begin()+static_cast<std::ptrdiff_t>(offset));offset+=m.size();}
++                for(double rate:substitution.rates) {const auto width=substitution.states*substitution.states;fill_transition(substitution,node.length.value_or(.1)*rate,native_matrices[id].subspan(offset,width));offset+=width;}
+                 native_lengths[id]=node.length.value_or(.1);
+             }
+             if(incremental&&native_keys[id]==node_tokens[id]) continue;
+@@ -673,8 +681,8 @@
+             impl_->beagle_keys[id]=impl_->node_tokens[id];
+         }
+         if(id!=tree.root&&impl_->matrix_lengths[id]!=node.length.value_or(.1)) {
+-            auto& matrices=impl_->transition_buffer;matrices.clear();
+-            for(double rate:s.rates) {auto matrix=s.transition(node.length.value_or(.1)*rate);matrices.insert(matrices.end(),matrix.begin(),matrix.end());}
++            auto& matrices=impl_->transition_buffer;const auto width=s.states*s.states;matrices.resize(s.rates.size()*width);std::size_t offset=0;
++            for(double rate:s.rates) {fill_transition(s,node.length.value_or(.1)*rate,std::span<double>(matrices).subspan(offset,width));offset+=width;}
+             timing_count(TimingCounter::sequence_matrices);
+             checked(beagleSetTransitionMatrix(impl_->handle,static_cast<int>(id),matrices.data(),1),"transition matrix");
+             impl_->matrix_lengths[id]=node.length.value_or(.1);

@@ -1,0 +1,12 @@
+{
+  "phase": "after correctness diagnostics; before first timing",
+  "preserved_failure": "build-commands.json sequence_allocation_tests exit1; baseline-control exit1; stdout/stderr identical",
+  "baseline_and_candidate_injected_failures": 421,
+  "baseline_and_candidate_incorrect_recoveries": 168,
+  "all_incorrect_recoveries_in": "preparation=0 (BEAGLE evaluation)",
+  "changed_native_preparation_incorrect_recoveries": 0,
+  "equivalence_gate": "No changed failure/output/exit behavior. Existing baseline defect remains an adoption blocker, not waived.",
+  "timing_scope": "Original4cells/64processes/7pairs plus warmups unchanged. Observational first pass can reject P03; no adoption without repairing and independently revalidating baseline defect.",
+  "static_root_cause": "beagle_keys committed before later allocating transition construction and before beagleUpdatePartials; failed invocation can leave keys certifying stale BEAGLE partials. No product fix made by this agent.",
+  "common_ctest_limit": "sequence_allocation_tests.cpp exists in frozen source but not registered in CMake;57/57does not cover it."
+}

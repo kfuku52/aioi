@@ -1,5 +1,55 @@
 # 5手法の共通比較
 
+<!-- BEGIN PERFORMANCE ROUND2 20261023 -->
+## 性能改善10案の最終比較（2026-10-23）
+
+10案を別々のサブエージェントで検証し、DTLX混合項の固定領域化、canonical Newick生成、有限差分ベクトル再利用の3案を採用。
+[10案の最終報告](performance_round2_20261023/report.md)と[機械可読の根拠](performance_round2_20261023/evidence.json)を参照。
+局所kernel・割り当て削減の効果であり、推論全体の高速化は主張しない。
+
+実測binaryは `benchmarks/results/performance-round2-20261023/final-working-release/aioi`、SHA-256 `64b74a6806baed881bf5d56526db1d3529dc1528553b86affac01706e2a2b08a`。
+2026-10-23の新規測定。Apple M2 Max、Clang21、各手法CPU1 worker、seed0、SPR半径5、1反復。
+各実行60秒上限、aioi全尤度評価上限500000（探索100 rounds/K24）。
+GeneRax DL/DTLとaioi DL/DTL/DTLXの全手法を登録どおり実行し、再利用・旧測定importは0。
+共通wall上限であり、同じ実消費時間・CPU時間・評価回数の比較ではない。
+GeneRaxは固有の停止規則を使う。生のjoint尤度をツール間順位に使わない。
+
+既存standing cohort: **112入力・20 family、560/560 success**。5手法共通組112、全手法success組112。
+RFは共通組の正規化unrooted RFをfamily内で平均し、20 familyを等重みで平均。
+
+| Method | success / partial / timeout / failed / missing / other | Common RF | Common family-mean wall s | All-attempt median wall s |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.12999 | 0.18145 | 0.14264 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.09807 | 0.18706 | 0.14414 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.13355 | 0.31723 | 0.17906 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.10458 | 0.31728 | 0.19534 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.08661 | 0.95592 | 0.41515 |
+
+既存AA control: **2入力・2 family、9 success / 1 timeout、10枠すべて記録**。
+既に生成済みの8/16taxa LG+G4+I controlsであり、今回の新規独立検証familyではない。
+5手法共通組と全手法success組はともに**1/2（AA-8のみ）**。
+AA-16のaioi DTLXは60秒timeoutで、RFやscoreを0/successへ置換していない。
+
+| Method | success / partial / timeout / failed / missing / other | Common RF | Common family-mean wall s | All-attempt median wall s |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.00000 | 7.82460 | 18.54009 |
+| GeneRax_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.00000 | 7.39976 | 18.08117 |
+| aioi_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.00000 | 17.12992 | 35.98850 |
+| aioi_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.00000 | 17.58679 | 36.94681 |
+| aioi_DTLX | 1 / 0 / 1 / 0 / 0 / 0 | 0.00000 | 36.98226 | 48.49296 |
+
+`Common`列は共通組だけを使う。`All-attempt`列は打ち切りを含む全観測実行のwall中央値で、完走時間の推定ではない。
+partial/failed/missing/未実行は全570枠で0。569 success、1 timeout。全status、母数、入力・binary・libraryのhash、全実行keyと出力inventoryを保持。
+独立RF検査1138件、完了したaioi341件のschema/予算/trace/最終DTL照合とfresh固定状態replayを通過。
+独立配列尤度の最大絶対差はJC `1.182e-11`、AA `2.910e-11`。
+fresh最終状態の最大絶対差は `1.819e-12`。
+
+別途、統合前後4条件の7組ずつ・64実行は全success、28/28 measured pairsで科学出力・tree・trace・処理量が一致。
+対応wall比中央値はDL1.00229、DTL1.01556、DTLX0.99091、AA-DL1.00973。
+共有ホスト上の記述的な1反復比較であり、旧測定との速度差や新しい精度改善の証明には使わない。
+AAの検証は既存dirty working-source scope、commit単独の検証は別のclean exportとして分けている。
+<!-- END PERFORMANCE ROUND2 20261023 -->
+
 main統合版0.1.1-devの実binaryは`2e80a908a616c9502c32d06ee25a0b1ccf902534d3254df141d1a1760cf588ce`。
 既存mainのdated/scaledモデルとSPR公開API、f0bac81までの履歴復元・DP/配列最適化を統合した。
 通常比較560/560success、336 fresh nativeと224 exact-key/inventory確認済みGeneRax再利用。

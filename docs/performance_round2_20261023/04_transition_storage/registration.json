@@ -1,0 +1,26 @@
+{
+  "proposal": 4,
+  "name": "Fill transition matrices directly in owned native and BEAGLE buffers",
+  "registered_before_measurement": true,
+  "premeasurement_amendment": "Before any build or measurement, move C++ allocation counting to a separate untimed full-work probe, rewarm identically and reset digest before timing with counting disabled. Exact original and amended file hashes are preserved in premeasurement-amendment-*.json. Workloads, acceptance gates and repeats unchanged. Both baseline and candidate full likelihood translation units use the exact baseline compiler/SDK/architecture/warning/optimization settings.",
+  "correctness_amendment_before_timing": "The original frozen baseline fails168/421 allocation-retry checks; the initial optimized variant fails48/141. Preserve initial-build and diagnostic outputs. Both timed full-TU variants now receive the same exception guard invalidating eagerly committed BEAGLE partial keys if an update throws. This preserves successful-path order and makes the allocation-recovery contract testable. allocation-recovery.patch is separate from the optimization candidate.patch. Original, guarded-baseline and candidate source hashes are recorded. Workloads, repetitions and adoption gates remain unchanged.",
+  "seed": 2026102304,
+  "scope": "Private span helper retaining public Substitution::transition vector API, spectral math, decay scratch, checks and loop order. Native matrices and retained BEAGLE scratch are disjoint from the const substitution. No changes to reference pruning or derivative fallbacks.",
+  "environment": "Frozen round2 source, Apple M2 Max shared host, Release C++20 -O3 -DNDEBUG, pinned CPU double BEAGLE, no fast-math; all execution through run_serial.py.",
+  "primary_metric": "native_prepare_seconds for native mode and sequence_evaluate_seconds for BEAGLE mode",
+  "secondary_metrics": ["public_call_seconds", "process_wall_seconds", "CPU seconds", "peak RSS bytes", "C++ new calls", "matrix update count"],
+  "series": "One discarded warmup pair plus seven alternating pairs per cell; a separately started independent second series if the first is favorable. Preserve commands, source/binary hashes, stdout, stderr, exit status and raw samples.",
+  "equivalence": "Bit-identical output digest and work counters for each paired run. Exact public transitions, native and BEAGLE scores, profile arrays and derivatives across fixed-work verification; same exception type/code/text. Native/reference comparisons use the existing 1e-8 oracle tolerance only because those independent algorithms already differ. C++ allocation failure index/count may change; recovery outputs must remain correct.",
+  "gate": "Reproducible >=5% median affected-path wall reduction OR at least one fewer C++ allocation per affected matrix invocation; no >3% median affected representative-cell wall regression; confirm in second series. Public returning transition is a control, not an optimized path. Whole inference and five-method checks are required at integration, not inferred from microbenchmarks.",
+  "verification": ["DNA JC/GTR and AA WAG/LG, constant and Gamma4+I", "Zero, negative zero, tiny and long lengths; zero category weights and rates; ambiguity and empty masks", "Changed/restored branch lengths, topology, roots, model parameters and workspace release/recreation", "Public Substitution fields changed between transition calls; public EdgeLikelihood substitution mutation", "Invalid lengths (negative, infinity, NaN) and negative-transition exception type/code/text", "Existing sequence preparation, branch, allocation-recovery and AA unit tests", "ASan/UBSan before adoption"],
+  "cells": [
+    {"name":"native-dna-matrix", "mode":"native", "datatype":"dna", "taxa":32, "sites":8, "iterations":2000, "edits":"all"},
+    {"name":"native-aa-matrix", "mode":"native", "datatype":"aa", "taxa":32, "sites":8, "iterations":100, "edits":"all"},
+    {"name":"beagle-dna-matrix", "mode":"beagle", "datatype":"dna", "taxa":32, "sites":8, "iterations":2000, "edits":"all"},
+    {"name":"beagle-aa-matrix", "mode":"beagle", "datatype":"aa", "taxa":32, "sites":8, "iterations":100, "edits":"all"},
+    {"name":"native-dna-representative", "mode":"native", "datatype":"dna", "taxa":128, "sites":256, "iterations":1000, "edits":"single"},
+    {"name":"native-aa-representative", "mode":"native", "datatype":"aa", "taxa":128, "sites":256, "iterations":100, "edits":"single"},
+    {"name":"beagle-dna-representative", "mode":"beagle", "datatype":"dna", "taxa":128, "sites":256, "iterations":1000, "edits":"single"},
+    {"name":"beagle-aa-representative", "mode":"beagle", "datatype":"aa", "taxa":128, "sites":256, "iterations":100, "edits":"single"}
+  ]
+}

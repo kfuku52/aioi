@@ -1,0 +1,20 @@
+--- a/src/reconciliation/positive_recipients.cpp
++++ b/src/reconciliation/positive_recipients.cpp
+@@ -27,14 +27,14 @@
+ }
+ void PositiveRecipients::means(const std::vector<double>& values,std::vector<double>& output) const {
+     if(values.size()!=size_) throw Error(ExitCode::numerical,"Positive recipient operator size mismatch");
+-    subtree_.assign(values.begin(),values.end());incomparable_.assign(size_,0);
++    subtree_.assign(values.begin(),values.end());incomparable_.resize(size_);incomparable_[root_]=0;
+     for(const auto& f:forks_) {subtree_[f.id]+=subtree_[f.left];subtree_[f.id]+=subtree_[f.right];}
+     for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+         incomparable_[it->left]=incomparable_[it->id]+subtree_[it->right];
+         incomparable_[it->right]=incomparable_[it->id]+subtree_[it->left];
+     }
+-    output.assign(size_,0);
+-    for(std::size_t i=0;i<size_;++i) if(counts_[i]) output[i]=static_cast<double>(incomparable_[i]/static_cast<long double>(counts_[i]));
++    output.resize(size_);
++    for(std::size_t i=0;i<size_;++i) output[i]=counts_[i]?static_cast<double>(incomparable_[i]/static_cast<long double>(counts_[i])):0;
+ }
+ std::size_t PositiveRecipients::working_memory_bytes() const {
+     return sizeof(*this)+forks_.capacity()*sizeof(Fork)+counts_.capacity()*sizeof(std::size_t)

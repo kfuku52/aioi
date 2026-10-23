@@ -1,0 +1,22 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -661,6 +661,7 @@
+         impl_->buffer_layout=buffer;
+     }
+ 
++    try {
+     for(auto id:order) {
+         const auto& node=tree.nodes[id];
+         if(node.leaf()) buffer[id]=static_cast<int>(impl_->dependencies[id][1]);
+@@ -689,6 +690,11 @@
+     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
+     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
+     return result;
++    } catch(...) {
++        // Keys only certify partials after every update succeeds.
++        impl_->beagle_keys.clear();
++        throw;
++    }
+ }
+ std::string beagle_resources_json() {
+     const auto* resources=beagleGetResourceList();std::ostringstream out;

@@ -1,0 +1,18 @@
+{
+  "phase": "premeasurement_before_any_build_or_timing",
+  "reason": "Timed allocation counters add work proportional to allocations removed and could exaggerate improvement.",
+  "old_driver_sha256": "c5065a3c0f1e83ab093b6fb91682d2abfcf1085713966b5701efed13c7565bb3",
+  "new_driver_sha256": "486205dd69e88d2fd4c56f0c86f52d69256f8b12ca954dadd3596cc21f990a19",
+  "change": "Separate baseline-probe/candidate-probe binaries instrument only untimed allocation probes. Timing baseline/candidate binaries have no replacement operator new/delete at all; allocation counter is disabled. Probe metrics remain raw recorded evidence and their digests/work must match timing outputs.",
+  "unchanged": [
+    "source candidate",
+    "workloads",
+    "dimensions",
+    "repeat counts",
+    "pair schedule",
+    "equivalence gates",
+    "adoption gates"
+  ],
+  "flags": "All Release compilation flags, include paths, compiler and definitions read from common baseline flags.make. Sanitizers use the same flags with O3 replaced by O1 and explicit ASan/UBSan.",
+  "registration_sha256": "f8e3d0edd4271794da0c0fe660db3f361d0dbc53237f477d3b49222bdd0c0e6a"
+}
