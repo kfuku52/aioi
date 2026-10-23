@@ -268,3 +268,21 @@ retain prospective decisions. Raw sources, commands, outputs, fixtures and logs
 are under `benchmarks/results/large-aa-full-20261023/` in the data checkout and
 its NIG counterpart. Next gates are full normal-completion/independent comparison,
 matched repeated performance measurements, actual integration checks and delivery.
+
+## Residual cost after the two selected changes
+
+The [new full1000-tip WAG DL profile](validation/large-aa-full-20261024-new-profile.json)
+finishes normally in976.955s with exact scores/model/search/parameters/tree/trace/work
+equality to its970.888s uninstrumented new-binary control. Native preparation is
+309.05s (31.6%); DTL preparation144.31s, recurrence349.07s and recipient aggregation
+28.61s together occupy53.4%. These exclusive shares identify reconciliation as the
+remaining largest component in this one WAG scale case. They do not establish
+causal before/after phase ratios across dates/shared loads, or the cost split of
+unfinished LG/Gamma cases. The eager-preparation proposal remains rejected despite
+that bottleneck; its failed condition guard is not waived.
+
+All three23h/8GiB/1CPU controller configurations and unchanged inference arguments
+were verified; case32 has actually started. Only the original unstarted72h duplicates
+and their pending coordinator were cancelled, with prior submissions preserved.
+The40-normal baseline gate and final-source checks still precede production
+adoption and push.

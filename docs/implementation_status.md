@@ -44,7 +44,10 @@ inputs exactly match0.1.6 scientific state/tree/trace/work; the ineligible nativ
 row stays unextracted. Large normal-completion gates remain pending. A metadata-only
 Python path-type failure is retained; the clean v2 build saves and verifies source
 hashes before/after. No production C++ optimization or push is adopted by these
-external probes. [Scope, limits and evidence](large_aa_full_performance_20261023.md).
+external probes. The completed new1000WAGDL diagnostic retains exact scientific/work equality;
+reconciliation preparation/recurrence/aggregation occupy53.4% and native preparation
+31.6% of976.955s. This identifies a remaining bottleneck without overriding the
+failed eager-plan gate. [Scope, limits and evidence](large_aa_full_performance_20261023.md).
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
