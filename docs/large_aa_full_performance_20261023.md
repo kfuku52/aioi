@@ -9,7 +9,43 @@ primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
-## Completed comparison and pending conditions
+## External 0.1.7-dev: first 1000-tip LG DL completion
+
+At 2026-10-24T03:12Z, the experimental first-two GNU binary has **38/40 normal,
+independently audited outputs**. All30 Fig.5 cases, all5 WAG scale cases, both
+GeneRax LG scale cases and the native LG DL case are complete. The native LG
+DTL/DTLX cases are still running. The frozen baseline remains37/40 normal/audited,
+with its three resource-only23h retries running. Neither full40 gate is satisfied;
+the production C++ changes and push remain pending.
+
+The newly completed case has1000 genes/256 sites, estimates LG+G4+I and uses the
+same registered scale input and all-five-method scope. These are individual
+observations, not a completed five-method set:3/5 normal,2/5 running,0 failed,
+partial or timeout; the complete-method intersection is0/1 inputs. All five new
+LG scale cases have one CPU,8GiB, a12h scheduler/43140s process ceiling and one
+repetition. Shared-node and exact library contexts are recorded separately.
+
+| Method | Normal outputs / planned | State | Process seconds | Peak MiB | Normalized unrooted RF |
+|---|---:|---|---:|---:|---:|
+| GeneRax DL |1/1|audited|1979.37|109.50|.000000|
+| GeneRax DTL |1/1|audited|1868.74|114.00|.001003|
+| aioi DL |1/1|audited|30591.65|884.11|.000000|
+| aioi DTL |0/1|running|—|—|—|
+| aioi DTLX |0/1|running|—|—|—|
+
+The new DL result stops normally after366 rounds and64,615,462 counted
+evaluations. Independent AA pruning differs by3.78e-10, Gamma/I by2.22e-15 and
+fresh fixed-state replay by2.91e-11; final reconciliation difference is zero.
+Both RF calculations, exact execution key, original output inventory, schema,
+command, trace and actual engine/libraries pass the auditor. Unrooted RF zero
+does not imply a correct root. This fixture starts at its generating tree and is
+not a DTL simulation. The corresponding baseline is still incomplete, so no
+old/new full-inference runtime ratio or final scientific-state equivalence is
+claimed for this case. The GNU binary SHA256 is
+`bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b`.
+[Sealed completion and independent audit](validation/large-aa-full-20261024-first-lg-native.json).
+
+## Frozen baseline comparison and pending conditions
 
 At the [2026-10-23T15:01Z checkpoint](validation/large-aa-full-20261023-checkpoint4.json),
 37/40 distinct analyses have normal outputs. All30 Fig.5 analyses and all five
@@ -19,7 +55,8 @@ watchdog and are recorded as timeouts, with no scientific output extracted.
 The originally queued3-day requests have not executed. Under
 [resource amendment11](validation/large-aa-full-20261024-amendment11.json),
 23h/82740s attempts for the same three cases request the original8GiB and one CPU.
-The3-day duplicates are held until the new configurations are verified.
+The never-started3-day duplicates were cancelled after the new configurations
+passed preflight; all three23h retries are now running.
 37/40 normal baseline outputs remain the current completion count. Queued scheduler forecasts are provisional: shorter jobs have
 started despite distant nominal predictions.
 The four original GeneRax format failures and four successful format-only repairs

@@ -2,13 +2,24 @@
 
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
+At2026-10-24T03:12Z the experimental first-two GNU source has38/40 normal,
+independently audited outputs. Its1000-gene/256-site LG+G4+I DL fit completes in
+30591.65s, one CPU and884.11MiB peak RSS, with normal stopping after366 rounds.
+Exact engine/key/command/inventory, schema/trace, independent RF/AA/Gamma and
+fresh fixed-state replay pass; maximum AA/fresh differences are3.78e-10/2.91e-11.
+The new LG DTL/DTLX and all three frozen-baseline LG native cases remain running.
+Baseline37/40 and experimental38/40 completion counts are separate; no partial
+output fills the missing rows or passes either full40 gate. No production
+optimization or push has been adopted. [First large LG completion and audit](validation/large-aa-full-20261024-first-lg-native.json).
+
 The registered40-analysis AA follow-up retains all5methods,3size-selected Fig.5
 families and one1000-tip scale input, each under LG+G4+I/WAG. Baseline0.1.6-dev
 GNU references67/67 and all5separate canaries pass. At the15:01UTC checkpoint,
 37/40distinct outputs are normal and independently audited: all30Fig.5 cases,
 both large GeneRax LG cases and all5large WAG cases. Three1000-tip native LG
 analyses reached the21540s external watchdog. Unstarted3-day/16GiB requests
-are held while resource-only23h/82740s/8GiB attempts are queued; source/input/
+were cancelled after resource-only23h/82740s/8GiB preflight; those attempts are
+now running, and source/input/
 inference arguments and normal-completion criteria remain unchanged;
 the full40comparison and adoption are pending. GeneRax's
 quoted-Newick input failures are preserved; an explicit adapter proves full

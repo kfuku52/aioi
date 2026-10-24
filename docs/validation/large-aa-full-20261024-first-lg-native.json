@@ -1,0 +1,234 @@
+{
+  "status": "pass-completed-subset",
+  "captured_utc": "2026-10-24T03:12:00Z",
+  "scope": "Registered eight inputs/allfive methods, full largeAA first-two experimental source; all5largeLG rows retained,3normal/audited and2running, complete-method intersection0/1. Frozenbaseline37/40normal/audited stillpending nativeLG3. No production adoption or push and no causal old/new fullinference runtime ratio.",
+  "software_version": "0.1.7-dev",
+  "binary": {
+    "available": true,
+    "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/aioi",
+    "executable_sha256": "bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b",
+    "libraries": {
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/lib/libhmsbeagle-cpu.so.41.0.0": "8fdfb647e78deb70a41bb49e3b2f1f7efba63a3d3fb5769b33715160069b8a1c",
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+  },
+  "source_manifest_sha256": "31d0425c76fc9909040dadd7344a4b68b4c5665696cfd63391745633a74d147c",
+  "resource_config": {
+    "schema": "aioi-five-method-suite-1",
+    "description": "Actual experimental0.1.7-dev full-AA all-five follow-up, unchanged8inputs/40analyses, no outcome-based methods; baseline40normal production-adoption gate remains pending.",
+    "sources": [
+      {
+        "directory": "benchmarks/results/large-aa-full-20261023/inputs",
+        "select": "all",
+        "namespace": "scale1000",
+        "dataset_ids": [
+          "s16-g1000-lg256.fit-LG+G4+I"
+        ]
+      }
+    ],
+    "substitution_models": [
+      "LG+G4+I",
+      "WAG"
+    ],
+    "budget_seconds": 43140,
+    "aioi_total_cap": 1000000000000,
+    "aioi_max_rounds": 100000000,
+    "repetitions": 1,
+    "seed": 0,
+    "spr_radius": 5,
+    "timing_epoch": "large-AA-final-two-GNU-20261024-v1",
+    "shared_parallel_scope": {
+      "id": "large-AA-final-two",
+      "maximum_workers": 8,
+      "timing": "Distributed descriptive full convergence; not causal kernel measurement or matched consumed-time budget.",
+      "requested_memory_mib": 8192,
+      "scheduler_limit_seconds": 43200
+    },
+    "generax_newick_adapter": "safe-unquote-v1",
+    "progress_interval_seconds": 30,
+    "methods": [
+      "aioi_DL"
+    ]
+  },
+  "five_method_LG_scale_rows": [
+    {
+      "index": 30,
+      "method": "GeneRax_DL",
+      "status": "success-audited",
+      "key": "868b08a5d85bb6cfaa595a4a9482ca0c7efb739bcdc91fff7deb404a4b485190",
+      "wall_seconds": 1979.3674181513488,
+      "peak_rss_bytes": 114819072,
+      "unrooted_rf_normalized": 0.0,
+      "result_sha256": "7c6607c8d00ce732510e72402321f05c335a2d76459db215867919829eb640ee"
+    },
+    {
+      "index": 31,
+      "method": "GeneRax_DTL",
+      "status": "success-audited",
+      "key": "258ca87dc842dffca610a7d1c0a350b0df3ce3ffe716956de641b1faab7d9d9f",
+      "wall_seconds": 1868.735376521945,
+      "peak_rss_bytes": 119537664,
+      "unrooted_rf_normalized": 0.0010030090270812437,
+      "result_sha256": "3f7bb3289e4dc463f4fc2f73236a4232284da548234d6432a33b232ec80f50c5"
+    },
+    {
+      "index": 32,
+      "method": "aioi_DL",
+      "status": "success-audited",
+      "key": "306d6643bf826fec236d1ea8978843a995df34ad59604a0b548818f913a7109f",
+      "wall_seconds": 30591.6494005844,
+      "peak_rss_bytes": 927055872,
+      "unrooted_rf_normalized": 0.0,
+      "result_sha256": "5a7988a826bc8934e69ba0fa9c2e0049e54c4f58470b6fdf85e6c47a03f5bd95"
+    },
+    {
+      "index": 33,
+      "method": "aioi_DTL",
+      "status": "running-no-final-output-extraction"
+    },
+    {
+      "index": 34,
+      "method": "aioi_DTLX",
+      "status": "running-no-final-output-extraction"
+    }
+  ],
+  "normal_native_result": {
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "family": "scale1000:s16-g1000-lg256",
+    "method": "aioi_DL",
+    "key": "306d6643bf826fec236d1ea8978843a995df34ad59604a0b548818f913a7109f",
+    "status": "success",
+    "exit_code": 0,
+    "wall_seconds": 30591.6494005844,
+    "cpu_seconds": 30579.48,
+    "process_peak_rss_bytes": 927055872,
+    "metrics": {
+      "rooted_rf": 8,
+      "rooted_rf_normalized": 0.004008016032064128,
+      "unrooted_rf": 0,
+      "unrooted_rf_normalized": 0.0,
+      "quartet_error": 0.0,
+      "quartets": 20000,
+      "quartet_total": 41417124750,
+      "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+      "quartet_MC_standard_error": 0.0,
+      "root_correct": false,
+      "topology_exact": true,
+      "rooted_tree_exact": false
+    },
+    "objective": -140172.6907674297,
+    "counted_evaluations": 64615462,
+    "stop_reason": "no-improving-tested-move",
+    "tree_sha256": "3e1a7ba0b9afe31d521604e5294685b5edf7613b34909bacb864ef90ac4a4d32"
+  },
+  "native_search": {
+    "seed": 0,
+    "exhaustive": false,
+    "stop_reason": "no-improving-tested-move",
+    "evaluations": 64615447,
+    "accepted_moves": 25,
+    "branch_updates": 964773,
+    "rounds": 366,
+    "root_search_mode": "all",
+    "root_scan": "all_edges_when_enabled",
+    "topology_moves": "spr",
+    "spr_radius": 5,
+    "candidate_refinements": 24,
+    "root_moves": 0,
+    "spr_moves": 7,
+    "root_candidates": 24984467,
+    "root_eta_profile_enabled": false,
+    "root_eta_evaluations": 0,
+    "topology_candidates": 18723824,
+    "stall_rescue_candidates": 360,
+    "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_native_root",
+    "local_msc_selected_extra": 0,
+    "local_msc_selection_rounds": 0,
+    "local_msc_profile_evaluations_charged": 0,
+    "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+    "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+    "parameter_warmup_round_cap": 5,
+    "final_verification_evaluations": 1,
+    "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+    "branch_trial_bounds": [
+      0,
+      10
+    ],
+    "initialized_branches": 0
+  },
+  "native_runtime": {
+    "seconds": 30591.537817034,
+    "peak_rss_bytes": 927055872,
+    "system": "Linux",
+    "machine": "x86_64",
+    "threads": 1,
+    "backend": "aioi-native-double-shared",
+    "sites": 256,
+    "patterns": 187,
+    "species": 16,
+    "sequences": 1000
+  },
+  "native_scores": {
+    "feasible": true,
+    "log_sequence": -133850.9062330805,
+    "log_reconciliation": -6321.784534349235,
+    "log_ascertainment_correction": 0.6586242553323521,
+    "log_parameter_prior": 0,
+    "objective_value": -140172.6907674297,
+    "objective_kind": "joint_tree_ml"
+  },
+  "audit": {
+    "status": "pass",
+    "kind": "integrated",
+    "variant": "two",
+    "index": 32,
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "method": "aioi_DL",
+    "key": "306d6643bf826fec236d1ea8978843a995df34ad59604a0b548818f913a7109f",
+    "result_sha256": "5a7988a826bc8934e69ba0fa9c2e0049e54c4f58470b6fdf85e6c47a03f5bd95",
+    "checks": {
+      "exact_key_inventory_row": 1,
+      "binary_libraries": 1,
+      "exact_command": 1,
+      "independent_rf": 2,
+      "native_schema_trace_independent_AA_final_DTL_fresh_replay": 1
+    },
+    "maximum_differences": {
+      "independent_AA_pruning": 3.7834979593753815e-10,
+      "independent_gamma_I": 2.220446049250313e-15,
+      "fresh_fixed_state_difference": 2.9103830456733704e-11,
+      "final_reconciliation_difference": 0
+    },
+    "auditor_sha256": "339add1096085351e095f5ccd6a8872e497847f3c6a63a85ebc279e40044131d",
+    "collector_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+    "completed_utc": "2026-10-24T03:11:58.534141+00:00"
+  },
+  "audit_wrapper": {
+    "job": "21573381",
+    "status": "pass-matching-subset",
+    "new_audits": 1,
+    "prior_sealed_audits_rechecked": 37,
+    "unmatched": [],
+    "failures": []
+  },
+  "raw_checkpoint": {
+    "name": "checkpoint12.tar.gz",
+    "sha256": "984b9c5d5e97d5795ef98066ce56d6656274f47112a5c5ee92d9e3e45da48531",
+    "files": 39,
+    "archive_sha_and_all_inventories_verified": true,
+    "parent": "checkpoint11",
+    "prior_GeneRax_rows": "checkpoint8.tar.gz (all original seals rechecked by new wrapper)"
+  },
+  "limits": [
+    "Single-repetition shared-node descriptive measurements; exact system-library groups remain distinct.",
+    "1000genes/16species/256sites synthetic scale fixture starts from its generating tree and is not a DTL simulation or independent Fig5 replicate.",
+    "Unrooted RF zero is not a correct root. No accuracy advantage inferred.",
+    "Both baseline40normal and finalnew40normal/independentaudit gates remain; no incomplete result treated as normal."
+  ]
+}
