@@ -1,0 +1,322 @@
+{
+  "status": "resource-only-retry-running",
+  "captured_utc": "2026-10-24T19:39:49.118978+00:00",
+  "original23_result": {
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "family": "scale1000:s16-g1000-lg256",
+    "suite": "scale1000",
+    "sites": 256,
+    "genes": 1000,
+    "species": 16,
+    "method": "aioi_DTLX",
+    "repetition": 0,
+    "reused": false,
+    "key": "e13a4629a6d854a7c743e57e57dd10b597cd92d2a2e8702b7863444e4b334584",
+    "provenance": {
+      "kind": "measured",
+      "timestamp": "2026-10-24T19:25:26.838641+00:00"
+    },
+    "folder": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/full23-retry/34/run",
+    "exit_code": -9,
+    "status": "timeout",
+    "wall_seconds": 82740.27807546407,
+    "finished_before_deadline": false,
+    "resource_fallback": true,
+    "process_peak_rss_bytes": null,
+    "metrics": null,
+    "eta": null,
+    "eta_absolute_error": null
+  },
+  "timeout_inventory_verified": true,
+  "original_metrics_null": true,
+  "registration": {
+    "status": "registered",
+    "captured_utc": "2026-10-24T19:35:18.528443+00:00",
+    "driver_sha256": "060ef25c3f9c5bc52af217f0f89b19ba245f79822aaa93c7ed63042d31c1b28f",
+    "auditor_sha256": "4bd7d216696caf9c0af87e649f84fe12d94fc42ca1b01a672a3ce4127d5ebe0a",
+    "old_result_sha256": "fdecfc4f7d7df3b0f35d1f29c5a88a353fd59e187a3d22a724e75634288d90ef",
+    "old_protocol_sha256": "ccd8b2c642cfd14b154b0033180047dcce78185da9165000e0d7133472cfe08c",
+    "old_key": "e13a4629a6d854a7c743e57e57dd10b597cd92d2a2e8702b7863444e4b334584",
+    "old_status": "timeout",
+    "suite_sha256": "18a35f4250fd8f2ceced91a11939bcdc3ee8711c8a6349bf16f3d1ec0c1bef9f",
+    "scope": "Only baseline34, same frozen source/binary/ELF/input/model/precision/stops/normalizedargv. External wall72h;1CPU8GiB. Fresh inference, no resume. All40normal/math/final24pair gates remain."
+  },
+  "preflight": {
+    "status": "pass-registration-preflight",
+    "captured_utc": "2026-10-24T19:36:00.272528+00:00",
+    "old_key": "e13a4629a6d854a7c743e57e57dd10b597cd92d2a2e8702b7863444e4b334584",
+    "old_status": "timeout",
+    "old_process_seconds": 82740.27807546407,
+    "old_metrics_null": true,
+    "old_protocol_sha256": "ccd8b2c642cfd14b154b0033180047dcce78185da9165000e0d7133472cfe08c",
+    "old_result_sha256": "fdecfc4f7d7df3b0f35d1f29c5a88a353fd59e187a3d22a724e75634288d90ef",
+    "registration_sha256": "c6e7a4b2aceacb4cbf5c0a7ae979f7b42fc01e8b54ef2af5ce2f4bcc3dbc8508",
+    "driver_sha256": "060ef25c3f9c5bc52af217f0f89b19ba245f79822aaa93c7ed63042d31c1b28f",
+    "auditor_sha256": "4bd7d216696caf9c0af87e649f84fe12d94fc42ca1b01a672a3ce4127d5ebe0a",
+    "changed_config_fields": [
+      "budget_seconds",
+      "shared_parallel_scope",
+      "timing_epoch"
+    ],
+    "resources": {
+      "cpu": 1,
+      "requested_memory_mib": 8192,
+      "scheduler_seconds": 259200,
+      "process_seconds": 259080
+    },
+    "limits": "Worker actualresource/exactoriginalELF guard precedes fresh inference. No finalscience from timeout; no resume;all40normal/audit/final24pair gates retained."
+  },
+  "worker_preflight": {
+    "status": "pass",
+    "captured_utc": "2026-10-24T19:36:25.336019+00:00",
+    "slurm_control": "JobId=21585200 JobName=aioi-la-old34-72-inference\n   UserId=benchmark-user(1000) GroupId=benchmark-group(1000) MCS_label=N/A\n   Priority=11807 Nice=0 Account=general_analysis QOS=normal\n   JobState=RUNNING Reason=None Dependency=(null)\n   Requeue=1 Restarts=0 BatchFlag=1 Reboot=0 ExitCode=0:0\n   RunTime=00:00:02 TimeLimit=3-00:00:00 TimeMin=N/A\n   SubmitTime=2026-10-25T04:36:00 EligibleTime=2026-10-25T04:36:00\n   AccrueTime=2026-10-25T04:36:00\n   StartTime=2026-10-25T04:36:23 EndTime=2026-10-28T04:36:23 Deadline=N/A\n   SuspendTime=None SecsPreSuspend=0 LastSchedEval=2026-10-25T04:36:23 Scheduler=Backfill\n   Partition=medium AllocNode:Sid=a003:3191647\n   ReqNodeList=node-a ExcNodeList=(null)\n   NodeList=node-a\n   BatchHost=node-a\n   NumNodes=1 NumCPUs=1 NumTasks=1 CPUs/Task=1 ReqB:S:C:T=0:0:*:*\n   ReqTRES=cpu=1,mem=8G,node=1,billing=1\n   AllocTRES=cpu=1,mem=8G,node=1,billing=1\n   Socks/Node=* NtasksPerN:B:S:C=0:0:*:* CoreSpec=*\n   MinCPUsNode=1 MinMemoryNode=8G MinTmpDiskNode=0\n   Features=(null) DelayBoot=00:00:00\n   OverSubscribe=OK Contiguous=0 Licenses=(null) Network=(null)\n   Command=(null)\n   WorkDir=/lustre10/opt/benchmark/storage\n   StdErr=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline34-resource72/inference-21585200.log\n   StdIn=/dev/null\n   StdOut=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline34-resource72/inference-21585200.log\n   TresPerTask=cpu=1\n   \n\n",
+    "original_engine_exact": true,
+    "changed_identity_fields": [
+      "budget_seconds",
+      "shared_parallel_scope",
+      "timing_epoch"
+    ],
+    "original_identity": {
+      "schema": "aioi-fair-execution-1",
+      "method": "aioi_DTLX",
+      "repetition": 0,
+      "executable": "aaea7ff0397862eb2d9daa3df4c0373319bc64b7ab09e4033b6ba072a2dae305",
+      "libraries": [
+        "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+        "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+        "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+        "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed",
+        "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+        "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+        "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361"
+      ],
+      "inputs": {
+        "species": "12dfc9e6cbafd4688e6a5e678569e3368769aed911227edaba4163c8700d44b7",
+        "mapping": "fcebd8e98f74953362ebed72e71a7c28b363664c5fd3bfecb9c585bfd03ff2bb",
+        "initial": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96",
+        "alignment": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4"
+      },
+      "mapping_link_sha256": null,
+      "argv": [
+        "/ENGINE",
+        "infer",
+        "--species-tree",
+        "/INPUT/species",
+        "--gene-tree",
+        "/INPUT/initial",
+        "--alignment",
+        "/INPUT/alignment",
+        "--mapping",
+        "/INPUT/mapping",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+G4+I",
+        "--parameter-mode",
+        "ml",
+        "--reconciliation",
+        "DTLX",
+        "--x-rate",
+        "auto",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--topology-moves",
+        "spr",
+        "--spr-radius",
+        "5",
+        "--candidate-refinements",
+        "24",
+        "--max-evaluations",
+        "999999999971",
+        "--max-rounds",
+        "100000000",
+        "--threads",
+        "1",
+        "--seed",
+        "0",
+        "--prefix",
+        "/OUTPUT/aioi",
+        "--progress-log",
+        "/OUTPUT/progress.jsonl",
+        "--progress-interval",
+        "30"
+      ],
+      "budget_seconds": 82740,
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "timing_epoch": "large-aa-full-full23-retry-20261023-resource8",
+      "shared_parallel_scope": {
+        "id": "large-aa-full-20261023",
+        "maximum_workers": 10,
+        "timing": "distributed_descriptive_only",
+        "requested_memory_mib": 8192,
+        "scheduler_limit_seconds": 82800
+      }
+    },
+    "new_identity": {
+      "schema": "aioi-fair-execution-1",
+      "method": "aioi_DTLX",
+      "repetition": 0,
+      "executable": "aaea7ff0397862eb2d9daa3df4c0373319bc64b7ab09e4033b6ba072a2dae305",
+      "libraries": [
+        "02f3f192bf5f79b811f1e34a650fea443d407408703448906585232383957f60",
+        "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+        "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+        "a68762c86d371e6041f03f03a33a78fa235809ae7d81c90185940c93c3535aed",
+        "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+        "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+        "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361"
+      ],
+      "inputs": {
+        "species": "12dfc9e6cbafd4688e6a5e678569e3368769aed911227edaba4163c8700d44b7",
+        "mapping": "fcebd8e98f74953362ebed72e71a7c28b363664c5fd3bfecb9c585bfd03ff2bb",
+        "initial": "bd83050aa3b52e59a44bc60cdad03e7399686e6bf2f283b782581a364d0f3d96",
+        "alignment": "bb8cb2c05f4c1b1092688a910864c54efa704131ca73dcf985f6db70213b1cc4"
+      },
+      "mapping_link_sha256": null,
+      "argv": [
+        "/ENGINE",
+        "infer",
+        "--species-tree",
+        "/INPUT/species",
+        "--gene-tree",
+        "/INPUT/initial",
+        "--alignment",
+        "/INPUT/alignment",
+        "--mapping",
+        "/INPUT/mapping",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+G4+I",
+        "--parameter-mode",
+        "ml",
+        "--reconciliation",
+        "DTLX",
+        "--x-rate",
+        "auto",
+        "--root-search",
+        "all",
+        "--root-support",
+        "off",
+        "--topology-moves",
+        "spr",
+        "--spr-radius",
+        "5",
+        "--candidate-refinements",
+        "24",
+        "--max-evaluations",
+        "999999999971",
+        "--max-rounds",
+        "100000000",
+        "--threads",
+        "1",
+        "--seed",
+        "0",
+        "--prefix",
+        "/OUTPUT/aioi",
+        "--progress-log",
+        "/OUTPUT/progress.jsonl",
+        "--progress-interval",
+        "30"
+      ],
+      "budget_seconds": 259080,
+      "host": {
+        "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+        "processor": "AMD EPYC 9654 96-Core Processor",
+        "threads": 1,
+        "environment": {
+          "OPENBLAS_NUM_THREADS": "1",
+          "VECLIB_MAXIMUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+        "node": "m03"
+      },
+      "timing_epoch": "large-AA-frozen-baseline34-resource72-20261025-v1",
+      "shared_parallel_scope": {
+        "id": "baseline34-resource72",
+        "maximum_workers": 1,
+        "requested_memory_mib": 8192,
+        "scheduler_limit_seconds": 259200,
+        "timing": "Single resource-only72h recovery; all original attempts retained; descriptive only."
+      }
+    },
+    "registration_sha256": "c6e7a4b2aceacb4cbf5c0a7ae979f7b42fc01e8b54ef2af5ce2f4bcc3dbc8508"
+  },
+  "new_key": "410af356b9793a6defb8639a8048652217d206f530a491968172f1ed809fce16",
+  "jobs": {
+    "inference": "21585200",
+    "audit": "21585201",
+    "submitted_utc": "2026-10-24T19:36:00.541794+00:00"
+  },
+  "comparator": {
+    "path": "compare_completed_large_native_v4.py",
+    "sha256": "c1c1b4f55f5cfe9880a971d2685d0319f406eef199076eb61daa521d33a722fd",
+    "executed": false,
+    "scope": "v4 selects both new23h and baseline72h normal sealed attempts; phase labels explicit. Finalall24 comparison only after allnormal/math gates."
+  },
+  "auditor_delta": "Only5lines selecting normalbaseline72root; every mathematical/key/engine/schema/trace/fresh check identical tooriginal0e3654..",
+  "limits": "Normalcountsremain39/40onbothsides,23/24exactnormalnativepairs. Original23h/6h andnew12htimeouts retained; no science from timeout. No productionadoption/push.",
+  "raw_checkpoint": {
+    "name": "checkpoint17.tar.gz",
+    "parent": "checkpoint16",
+    "sha256": "cfea53dc5db449e541fe6459f7b35e3f981d51a89601b95172df1fc82f164a5f",
+    "files": 49,
+    "archive_sha_and_all_inventories_verified": true
+  },
+  "preparation_checks": {
+    "status": "pass",
+    "syntax_files": 2,
+    "auditor_only_root_lookup_changed": true,
+    "guard_cases": 5,
+    "old_auditor_sha256": "0e3654fde1f4302b11c6a812c4f812eee46232922def42229b95bdbc73173973",
+    "new_auditor_sha256": "4bd7d216696caf9c0af87e649f84fe12d94fc42ca1b01a672a3ce4127d5ebe0a",
+    "initial_preparation_error": "Ambiguous original read-protocol anchor occurred twice; assertion caught before remote transfer/registration/job. Replaced with unique resource23 selection anchor. No original auditor or mathematical check changed."
+  },
+  "final23_audit_subsets": {
+    "21568059": {
+      "status": "pass-matching-subset",
+      "completed_audits": 0,
+      "unmatched": [
+        {
+          "kind": "primary",
+          "index": 32,
+          "key": "0b6f465c770f3de4c936984d20a710647cc49f54059c13d431a169dd160c0e21",
+          "status": "requires-other-exact-library-environment"
+        },
+        {
+          "kind": "primary",
+          "index": 33,
+          "key": "0c68ae12e16d4b130eebcfb8f3c30f6c50e013d62a3758491c2ae4cfb0c429ad",
+          "status": "requires-other-exact-library-environment"
+        }
+      ],
+      "failures": []
+    },
+    "21568060": {
+      "status": "pass-matching-subset",
+      "completed_audits": 2,
+      "unmatched": [],
+      "failures": []
+    }
+  },
+  "normal_completion_counts": {
+    "baseline_normal_independently_audited": 39,
+    "new_normal_independently_audited": 39,
+    "normal_native_pairs_scientifically_exact": 23,
+    "total_native_pairs_required": 24
+  }
+}

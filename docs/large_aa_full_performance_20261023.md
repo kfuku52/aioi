@@ -9,6 +9,32 @@ primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
+## Frozen LG1000 DTLX resource recovery, 2026-10-25 04:36 JST
+
+The frozen DTLX34 resource23 attempt reaches its82740s process watchdog:
+82740.28s, exit-9, status timeout, no final RF/eta or peak-RSS/CPU value.
+The Slurm collector finishes0, which is not a normal inference completion.
+The original6h and this23h attempt remain sealed and retained. The final23h
+audits recheck normal32/33 on matching m01; a049 matches neither environment
+and audits0 cases. Neither subset audit validates timed-out34 or all40.
+
+A fresh resource-only72h attempt21585200 starts on the same m03 environment,
+1CPU/8GiB, process259080s, with dependent independent audit21585201.
+Registration and allocated-worker preflight pass: same frozen source archive,
+binary, original entire ELF record, input hashes and normalized inference argv.
+Only external wall/timing scope changes; no model, precision, stopping-rule or
+resume change. The new key is410af356b9793a6defb8639a8048652217d206f530a491968172f1ed809fce16.
+The copied auditor changes only five lines selecting the new normal34 directory;
+all mathematical/key/command/engine/schema/trace/fresh checks are unchanged.
+Comparatorv4 is prepared with explicit72h baseline phase selection but is not run.
+
+Both variants remain39/40normal/audited and23/24native pairs exact. The new
+DTLX23h retry21575577 continues separately. Final normal receipts, independent
+mathematical audits and all24-pair/source/check gates still precede adoption/push.
+Checkpoint17 SHA and all49 files are verified locally. No failed/partial science
+or estimated final metrics are extracted from progress records.
+[Attempts, exact resource-only guards and audit-source delta](validation/large-aa-full-20261025-baseline-dtlx-resource72.json).
+
 ## Frozen LG1000 DTL completion, 2026-10-24 20:02 JST
 
 The frozen0.1.6-dev LG1000 DTL resource23 attempt33 completes normally after

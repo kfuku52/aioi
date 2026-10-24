@@ -19,6 +19,19 @@ are not repeated. [Detailed review](simulation_comparison_review_20261024.md),
 
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
+At2026-10-25 04:36JST, frozen LG1000 DTLX34 has also timed out at its23h
+process ceiling (82740.28s,exit-9,no final science). All original attempts and
+sealed inventories remain. Resource-only recovery21585200 is running on m03,
+1CPU/8GiB/72h; registration and actual-resource/original-entire-ELF/input/argv
+guards pass. Dependent audit21585201 retains the unchanged numerical checks,
+with only normal72h directory selection added. Prepared comparatorv4 handles
+this recovery and the independent new23h retry; it has not run. Final23h audit
+subsets recheck32/33 on m01 and skip both unmatched cases on a049; they never
+validate incomplete34. Baseline/new remain39/40normal/audited,23/24native pairs
+exact. NewDTLX21575577 continues; all40normal/audit/source/final24pair gates
+remain before adoption/push. No product code or prior successful tests change.
+[Failure retention and72h recovery evidence](validation/large-aa-full-20261025-baseline-dtlx-resource72.json).
+
 At2026-10-24 20:02JST, frozen LG1000 DTL33 is normal and independently audited:
 51699.24s,1CPU,889.84MiB,437rounds/78,808,489counted evaluations. Audit21578868
 uses the unchanged auditor and exact original ELF environment; independent
