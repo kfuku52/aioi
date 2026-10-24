@@ -1,0 +1,431 @@
+{
+  "status": "corrected-timing-scope-metadata",
+  "captured_utc": "2026-10-24T03:44:45.813120+00:00",
+  "scope": "Current40primary executions only, includes sequential completed canary. Profiles/independent audits/other jobs and baseline excluded. Scheduled allocations include wrapper overhead; this is not exact simultaneous likelihood-process timing.",
+  "declared_maximum_workers": 8,
+  "actual_three_array_throttles": [
+    4,
+    4,
+    4
+  ],
+  "potential_primary_concurrency_upper_bound": 12,
+  "observed_peak_primary_scheduled_allocations": 10,
+  "peak_first_utc": "2026-10-23T18:00:48+00:00",
+  "per_task_cpu_allocation": 1,
+  "scientific_change": false,
+  "output_inventories_or_keys_modified": false,
+  "interpretation": "The original metadata8 was not an enforced global cap:3independent arrays each%4 permit12. Do not use original keys/timings as an8-worker experiment or a causal speed comparison. They remain distributed descriptive observations with this explicit accounting correction. Scientific commands, binaries, outputs, precision and stop rules are unchanged. Paired fixed-work candidate measurements are a separate scope.",
+  "producer_correction": {
+    "original_sha256": "3ddfd72dbff5237ca0fdccc93cf6cf1117378b4b36a8761fab84cd760bb0c9e8",
+    "prepared_source": "run_integrated_gnu_comparison_concurrency12.py",
+    "prepared_sha256": "47974385e393046ac00bb4ca25811f23a86574176bbc4ba0d1719a3d8d065b74",
+    "changes": "Declare12 in future fresh study and use a distinctv2-concurrency12 timingepoch. Original runner/registration/protocols remain immutable. Corrected producer compiled but not executed; no new benchmark submitted.",
+    "registered_driver_sha256_verified": true,
+    "patch": "--- run_integrated_gnu_comparison.py\n+++ run_integrated_gnu_comparison_concurrency12.py\n@@ -43,9 +43,9 @@\n     cfg=f.read(b/'suite.json')\n     cfg['description']='Actual experimental0.1.7-dev full-AA all-five follow-up, unchanged8inputs/40analyses, no outcome-based methods; baseline40normal production-adoption gate remains pending.'\n     cfg['generax_newick_adapter']='safe-unquote-v1'\n-    cfg['timing_epoch']='large-AA-final-'+variant+'-GNU-20261024-v1'\n+    cfg['timing_epoch']='large-AA-final-'+variant+'-GNU-20261024-v2-concurrency12'\n     cfg['progress_interval_seconds']=30\n-    cfg['shared_parallel_scope']=dict(id='large-AA-final-'+variant,maximum_workers=8,\n+    cfg['shared_parallel_scope']=dict(id='large-AA-final-'+variant,maximum_workers=12,\n         timing='Distributed descriptive full convergence; not causal kernel measurement or matched consumed-time budget.')\n     data=f.datasets(cfg);assert len(data)==8\n     tasks=[dict(index=i,dataset=d['id'],method=m) for i,(d,m) in enumerate((d,m) for d in data for m in f.METHODS)]\n"
+  },
+  "accounting": {
+    "captured_utc": "2026-10-24T03:44:45.813120+00:00",
+    "timezone": "UTC",
+    "jobs": [
+      "21566891",
+      "21566892",
+      "21566893",
+      "21566475"
+    ],
+    "stdout": "21566475|21566475_37|COMPLETED|2026-10-23T17:36:22|2026-10-23T17:52:39|1|m01\n21566903|21566891_0|COMPLETED|2026-10-23T17:53:11|2026-10-23T17:56:31|1|m01\n21566904|21566891_1|COMPLETED|2026-10-23T17:53:11|2026-10-23T17:56:27|1|m01\n21566905|21566891_2|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:07:47|1|m01\n21566906|21566891_3|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:10:37|1|m01\n21567012|21566891_4|COMPLETED|2026-10-23T17:58:16|2026-10-23T18:54:13|1|a024\n21567028|21566891_5|COMPLETED|2026-10-23T17:59:47|2026-10-23T18:00:25|1|a049\n21567036|21566891_6|COMPLETED|2026-10-23T18:00:48|2026-10-23T18:01:42|1|a024\n21567053|21566891_7|COMPLETED|2026-10-23T18:01:49|2026-10-23T18:05:08|1|a049\n21567100|21566891_8|COMPLETED|2026-10-23T18:05:22|2026-10-23T18:10:23|1|a024\n21567134|21566891_9|COMPLETED|2026-10-23T18:07:54|2026-10-23T18:24:17|1|m01\n21567197|21566891_10|COMPLETED|2026-10-23T18:10:26|2026-10-23T18:12:34|1|m02\n21567218|21566891_11|COMPLETED|2026-10-23T18:10:57|2026-10-23T18:13:37|1|a024\n21567297|21566891_12|COMPLETED|2026-10-23T18:12:59|2026-10-23T18:28:26|1|m02\n21567465|21566891_13|COMPLETED|2026-10-23T18:20:35|2026-10-23T18:40:46|1|m02\n21567563|21566891_14|COMPLETED|2026-10-23T18:28:42|2026-10-23T19:24:13|1|m02\n21567618|21566891_15|COMPLETED|2026-10-23T18:34:16|2026-10-23T18:34:39|1|a026\n21567621|21566891_16|COMPLETED|2026-10-23T18:34:46|2026-10-23T18:35:31|1|a024\n21567628|21566891_17|COMPLETED|2026-10-23T18:35:47|2026-10-23T18:38:12|1|m01\n21567649|21566891_18|COMPLETED|2026-10-23T18:38:19|2026-10-23T18:42:18|1|m01\n21567666|21566891_19|COMPLETED|2026-10-23T18:40:51|2026-10-23T18:52:49|1|m01\n21567677|21566891_20|COMPLETED|2026-10-23T18:42:22|2026-10-23T18:48:28|1|m01\n21567726|21566891_21|COMPLETED|2026-10-23T18:48:28|2026-10-23T18:53:08|1|m01\n21567782|21566891_22|COMPLETED|2026-10-23T18:53:03|2026-10-23T19:14:54|1|m01\n21567791|21566891_23|COMPLETED|2026-10-23T18:53:33|2026-10-23T19:20:49|1|m01\n21567797|21566891_24|COMPLETED|2026-10-23T18:54:35|2026-10-23T20:31:31|1|m01\n21568135|21566891_25|COMPLETED|2026-10-23T19:15:21|2026-10-23T19:16:41|1|m01\n21568150|21566891_26|COMPLETED|2026-10-23T19:16:53|2026-10-23T19:18:16|1|m01\n21568164|21566891_27|COMPLETED|2026-10-23T19:18:24|2026-10-23T19:24:04|1|m01\n21568197|21566891_28|COMPLETED|2026-10-23T19:20:57|2026-10-23T19:28:15|1|m01\n21566891|21566891_29|COMPLETED|2026-10-23T19:24:30|2026-10-23T20:13:45|1|m01\n21566907|21566892_35|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:01:52|1|m01\n21566908|21566892_36|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:02:44|1|m01\n21566909|21566892_38|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:12:31|1|m01\n21566892|21566892_39|COMPLETED|2026-10-23T18:00:48|2026-10-23T19:39:12|1|a024\n21566914|21566893_30|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:26:16|1|a024\n21566915|21566893_31|COMPLETED|2026-10-23T17:53:11|2026-10-23T18:24:25|1|a024\n21567466|21566893_32|COMPLETED|2026-10-23T18:20:35|2026-10-24T02:50:32|1|m02\n21567622|21566893_33|RUNNING|2026-10-23T18:34:46|Unknown|1|a026\n21566893|21566893_34|RUNNING|2026-10-23T18:35:47|Unknown|1|m01\n",
+    "stderr": "",
+    "declared_scope": {
+      "id": "large-AA-final-two",
+      "maximum_workers": 8,
+      "timing": "Distributed descriptive full convergence; not causal kernel measurement or matched consumed-time budget."
+    },
+    "submissions": [
+      {
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=general_analysis",
+          "--partition=epyc,medium,rome",
+          "--cpus-per-task=1",
+          "--mem=1G",
+          "--time=6:00:00",
+          "--job-name=aioi-la-final-two-Fig5",
+          "--output=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/final-two-gnu/Fig5-%A_%a.log",
+          "--export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,VECLIB_MAXIMUM_THREADS=1",
+          "--array=0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29%4",
+          "--wrap",
+          "srun --cpu-bind=cores /usr/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/run_integrated_gnu_comparison.py two task"
+        ],
+        "exit_code": 0,
+        "stdout": "21566891\n",
+        "stderr": "",
+        "submitted_utc": "2026-10-23T17:52:47.332367+00:00"
+      },
+      {
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=general_analysis",
+          "--partition=epyc,medium,rome",
+          "--cpus-per-task=1",
+          "--mem=8G",
+          "--time=6:00:00",
+          "--job-name=aioi-la-final-two-scale-WAG",
+          "--output=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/final-two-gnu/scale-WAG-%A_%a.log",
+          "--export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,VECLIB_MAXIMUM_THREADS=1",
+          "--array=35,36,38,39%4",
+          "--wrap",
+          "srun --cpu-bind=cores /usr/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/run_integrated_gnu_comparison.py two task"
+        ],
+        "exit_code": 0,
+        "stdout": "21566892\n",
+        "stderr": "",
+        "submitted_utc": "2026-10-23T17:52:47.354373+00:00"
+      },
+      {
+        "command": [
+          "sbatch",
+          "--parsable",
+          "--account=general_analysis",
+          "--partition=epyc,medium,rome",
+          "--cpus-per-task=1",
+          "--mem=8G",
+          "--time=12:00:00",
+          "--job-name=aioi-la-final-two-scale-LG",
+          "--output=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/final-two-gnu/scale-LG-%A_%a.log",
+          "--export=ALL,OMP_NUM_THREADS=1,OPENBLAS_NUM_THREADS=1,VECLIB_MAXIMUM_THREADS=1",
+          "--array=30,31,32,33,34%4",
+          "--wrap",
+          "srun --cpu-bind=cores /usr/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/run_integrated_gnu_comparison.py two task"
+        ],
+        "exit_code": 0,
+        "stdout": "21566893\n",
+        "stderr": "",
+        "submitted_utc": "2026-10-23T17:52:47.369218+00:00"
+      }
+    ]
+  },
+  "intervals": [
+    {
+      "job_id": "21566475_37",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:36:22+00:00",
+      "end_or_snapshot_utc": "2026-10-23T17:52:39+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_0",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T17:56:31+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_1",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T17:56:27+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_2",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:07:47+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_3",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:10:37+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_4",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:58:16+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:54:13+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566891_5",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:59:47+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:00:25+00:00",
+      "cpus": 1,
+      "node": "a049"
+    },
+    {
+      "job_id": "21566891_6",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:00:48+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:01:42+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566891_7",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:01:49+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:05:08+00:00",
+      "cpus": 1,
+      "node": "a049"
+    },
+    {
+      "job_id": "21566891_8",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:05:22+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:10:23+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566891_9",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:07:54+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:24:17+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_10",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:10:26+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:12:34+00:00",
+      "cpus": 1,
+      "node": "m02"
+    },
+    {
+      "job_id": "21566891_11",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:10:57+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:13:37+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566891_12",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:12:59+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:28:26+00:00",
+      "cpus": 1,
+      "node": "m02"
+    },
+    {
+      "job_id": "21566891_13",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:20:35+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:40:46+00:00",
+      "cpus": 1,
+      "node": "m02"
+    },
+    {
+      "job_id": "21566891_14",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:28:42+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:24:13+00:00",
+      "cpus": 1,
+      "node": "m02"
+    },
+    {
+      "job_id": "21566891_15",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:34:16+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:34:39+00:00",
+      "cpus": 1,
+      "node": "a026"
+    },
+    {
+      "job_id": "21566891_16",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:34:46+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:35:31+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566891_17",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:35:47+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:38:12+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_18",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:38:19+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:42:18+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_19",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:40:51+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:52:49+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_20",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:42:22+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:48:28+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_21",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:48:28+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:53:08+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_22",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:53:03+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:14:54+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_23",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:53:33+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:20:49+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_24",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:54:35+00:00",
+      "end_or_snapshot_utc": "2026-10-23T20:31:31+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_25",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T19:15:21+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:16:41+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_26",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T19:16:53+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:18:16+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_27",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T19:18:24+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:24:04+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_28",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T19:20:57+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:28:15+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566891_29",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T19:24:30+00:00",
+      "end_or_snapshot_utc": "2026-10-23T20:13:45+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566892_35",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:01:52+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566892_36",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:02:44+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566892_38",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:12:31+00:00",
+      "cpus": 1,
+      "node": "m01"
+    },
+    {
+      "job_id": "21566892_39",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:00:48+00:00",
+      "end_or_snapshot_utc": "2026-10-23T19:39:12+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566893_30",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:26:16+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566893_31",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T17:53:11+00:00",
+      "end_or_snapshot_utc": "2026-10-23T18:24:25+00:00",
+      "cpus": 1,
+      "node": "a024"
+    },
+    {
+      "job_id": "21566893_32",
+      "state": "COMPLETED",
+      "start_utc": "2026-10-23T18:20:35+00:00",
+      "end_or_snapshot_utc": "2026-10-24T02:50:32+00:00",
+      "cpus": 1,
+      "node": "m02"
+    },
+    {
+      "job_id": "21566893_33",
+      "state": "RUNNING",
+      "start_utc": "2026-10-23T18:34:46+00:00",
+      "end_or_snapshot_utc": "2026-10-24T03:44:45.813120+00:00",
+      "cpus": 1,
+      "node": "a026"
+    },
+    {
+      "job_id": "21566893_34",
+      "state": "RUNNING",
+      "start_utc": "2026-10-23T18:35:47+00:00",
+      "end_or_snapshot_utc": "2026-10-24T03:44:45.813120+00:00",
+      "cpus": 1,
+      "node": "m01"
+    }
+  ],
+  "scope_of_counts": "All40tasks have started; their already observed peak10 cannot increase without a new attempt. Running endpoints are capped at the accounting snapshot; wrappers are included in allocations. No host-wide total load is inferred."
+}

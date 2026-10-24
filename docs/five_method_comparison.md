@@ -8,6 +8,11 @@
 [全5手法の途中経過と条件](large_aa_full_performance_20261023.md#external-017-dev-first-1000-tip-lg-dl-completion)、
 [検証記録](validation/large-aa-full-20261024-first-lg-native.json)。
 
+大規模実験の元metadataにある同時8件は全体の上限として強制されていなかった。
+3配列×各4件で最大12件となり、全40枠のSlurm会計記録で同時割当のpeakは10件、
+各1CPUと確認した。元の実行キーと出力sealは保存し、この条件訂正を付す。
+[会計記録と訂正](validation/large-aa-full-20261024-concurrency-erratum.json)。
+
 > 実験用0.1.7-devバイナリの5手法比較を更新した。配列側の採用候補2件を含むが、
 > 本体への適用・pushは大規模40件の完走条件待ち。以下は既存の小規模cohortであり、
 > 大規模比較や高速化の因果効果とは分ける。

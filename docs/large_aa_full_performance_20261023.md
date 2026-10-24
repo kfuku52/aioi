@@ -25,6 +25,17 @@ partial or timeout; the complete-method intersection is0/1 inputs. All five new
 LG scale cases have one CPU,8GiB, a12h scheduler/43140s process ceiling and one
 repetition. Shared-node and exact library contexts are recorded separately.
 
+The original new-run metadata says `maximum_workers=8`, but this was not a global
+scheduler limit: three independent arrays each permit four tasks, for a potential
+maximum of12. Accounting for all40 primary allocations, including the sequential
+canary, shows a peak of10; every allocation requests one CPU. The original keys,
+protocols and output seals are preserved with this explicit correction. Do not
+interpret these times as an eight-worker experiment or a causal speed comparison.
+A corrected producer declaration and distinct future timing epoch are prepared,
+without changing or resubmitting the current runs. The separate paired fixed-work
+candidate evidence is unaffected.
+[Accounting and metadata correction](validation/large-aa-full-20261024-concurrency-erratum.json).
+
 | Method | Normal outputs / planned | State | Process seconds | Peak MiB | Normalized unrooted RF |
 |---|---:|---|---:|---:|---:|
 | GeneRax DL |1/1|audited|1979.37|109.50|.000000|

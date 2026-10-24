@@ -12,6 +12,15 @@ Baseline37/40 and experimental38/40 completion counts are separate; no partial
 output fills the missing rows or passes either full40 gate. No production
 optimization or push has been adopted. [First large LG completion and audit](validation/large-aa-full-20261024-first-lg-native.json).
 
+The new full-study concurrency annotation8 was not an enforced global limit:
+three arrays permit4 tasks each (potential12), and accounting across all40
+primary allocations shows a peak of10, one CPU each. Original execution keys,
+protocols and seals remain unchanged with an explicit timing-scope correction;
+these observations must not be reused as eight-worker or causal timings.
+A corrected producer declaration/future epoch is prepared but not run. The
+separate paired fixed-work gates and scientific results are unaffected.
+[Accounting correction](validation/large-aa-full-20261024-concurrency-erratum.json).
+
 The registered40-analysis AA follow-up retains all5methods,3size-selected Fig.5
 families and one1000-tip scale input, each under LG+G4+I/WAG. Baseline0.1.6-dev
 GNU references67/67 and all5separate canaries pass. At the15:01UTC checkpoint,
