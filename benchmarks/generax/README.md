@@ -1,5 +1,12 @@
 # Development-only GeneRax accuracy comparison
 
+The [historical simulation review](../../docs/simulation_comparison_review_20261024.md)
+separates AA/DNA, generating regimes, fitted models and versions. Reproduce its
+existing-data-only family aggregates with `simulation_history_readout.py
+--data-root DATA_CHECKOUT --output READOUT.json`. It does not run inference or
+select methods; all original failure rows and mixed-binary AA repair sensitivity
+remain explicit. Its source inventory identifies the required frozen results.
+
 The [full large-AA follow-up](../large_aa_full_20261023/README.md) registers40
 analyses with all five methods, explicit LG+G4+I/WAG scope, GNU collection and
 convergence-oriented round allowances. GeneRax input conversion is opt-in and

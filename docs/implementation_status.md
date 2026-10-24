@@ -1,5 +1,22 @@
 # Implementation status
 
+## Historical simulation wins/losses reviewed (2026-10-24)
+
+An existing-data-only readout reaggregates3120 registered rows from the historical
+100-family AA, two current20-family DNA panels, and historical complex-DNA study.
+All five methods remain explicit; version/cohort/timing scopes are separate.
+The99-family common AA cohort favors aioi on mean RF, but LG DTLX versus GeneRax
+DTL has27better/44equal/28worse families; WAG DTL has32/52/15. The largest3WAG
+families favor GeneRax DTL in all3cases, including in the historical cohort.
+Known DNA candidate-profile/transfer-model diagnostics and unsuccessful boundary,
+penalty and perturbation controls motivate AA-specific candidate profiling;
+the current scale profile motivates reconciliation/native-prepare work.
+No inference/model/default change, new timing or production adoption is made.
+The aggregation reproduces80 prior mean cells within1e-12 and preserves original
+failures plus separately labeled AA repairs. Native tests and1130inference slots
+are not repeated. [Detailed review](simulation_comparison_review_20261024.md),
+[readout and checks](validation/simulation-history-20261024.json).
+
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
 The2026-10-24T07:06Z completed-input readout rechecks all40 execution/input/output
