@@ -13,7 +13,17 @@ remain descriptive shared-node timings. No inference or prior successful tests
 are repeated. [Matched all-five completed readout](five_method_comparison.md),
 [validation](validation/large-aa-completed-five-20261024.json).
 
-At2026-10-24T06:47Z the experimental first-two GNU source has39/40 normal,
+At2026-10-24T07:17Z the frozen LG1000 DL resource23 retry is normal and
+independently audited:42467.13s,1CPU,886.24MiB,366rounds/64,615,462counted
+evaluations. All scientific model/scores/search/parameter diagnostics, tree,
+trace and work match the external new32 exactly. This is22/24normal native
+pairs confirmed, with the full24-pair gate still pending. Both runs are on m02
+with equal host/system-library records. Bundled CPU plugin hashes differ;
+shared load/start times are uncontrolled, so wall observations are descriptive only.
+Baseline completion is38/40normal/audited, with DTL/DTLX still running.
+[Baseline LG DL and exact new-source equivalence](validation/large-aa-full-20261024-baseline-lg-dl.json).
+
+At2026-10-24T07:17Z the experimental first-two GNU source has39/40 normal,
 independently audited outputs. Its1000-gene/256-site LG+G4+I DL fit completes in
 30591.65s, one CPU and884.11MiB peak RSS, with normal stopping after366 rounds.
 Exact engine/key/command/inventory, schema/trace, independent RF/AA/Gamma and
@@ -23,14 +33,14 @@ The LG DTL case also completes normally:35823.10s, one CPU,908.70MiB peak,
 passes, including AA/Gamma-I/fresh/final-DTL maxima4.37e-10/3.55e-15/2.91e-11/2.73e-12;
 all38 prior result/output seals are rechecked. The new LG DTLX first attempt
 reaches its43140s external watchdog (timeout/exit-9, no final science extraction).
-All40 original attempts are collected:39 normal/audited and1 timeout. The three
-frozen-baseline LG native cases remain running. Resource-only DTLX retry21575577
+All40 original attempts are collected:39 normal/audited and1 timeout. The two
+frozen-baseline LG DTL/DTLX cases remain running. Resource-only DTLX retry21575577
 and post-run independent audit21575578 are queued: same1CPU/8GiB, exact source,
 binary, inputs and inference argv; only external limits/timing scope become
 82740s/23h. Registration preflight passes; actual allocated resource/ELF checks
 precede inference. Three final original audit batches recheck all39 sealed normal
 rows, without treating the timeout as validated.
-Baseline37/40 and experimental39/40 completion counts are separate; no partial
+Baseline38/40 and experimental39/40 completion counts are separate; no partial
 output fills the missing rows or passes either full40 gate. No production
 optimization or push has been adopted.
 [DL completion and audit](validation/large-aa-full-20261024-first-lg-native.json),

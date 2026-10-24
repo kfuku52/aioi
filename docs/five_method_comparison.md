@@ -50,12 +50,15 @@ LGの1000遺伝子入力は4/5正常・1 timeoutで共通組0/1のため、全5�
 DTLXの12時間試行は保存し、同じ入力・モデル・探索条件・精度のまま、
 1CPU・8GiB・23時間へ延ばした別試行と独立監査を投入した（待機中）。
 全40枠の初回試行は39正常・1timeoutで、打ち切りから最終RFや尤度は取り出さない。
-旧版は37/40件が正常終了・監査済みで、native LG3件を実行中。
+旧版はLGのDLも完走・独立監査を通過し、38/40件が正常終了・監査済み。
+同じ入力の新版DLと樹・尤度・推定値・探索履歴・計算量が完全一致した。
+旧版の残りはnative LG DTL/DTLXの2件。
 残る計算を完了するまで、新旧の大規模完走比較や本体採用・pushの条件は満たさない。
 [全5手法の途中経過と条件](large_aa_full_performance_20261023.md#external-017-dev-1000-tip-lg-completions)、
 [DL検証記録](validation/large-aa-full-20261024-first-lg-native.json)、
 [DTL検証記録](validation/large-aa-full-20261024-lg-dtl-native.json)、
-[DTLXの資源変更と試行記録](validation/large-aa-full-20261024-resource23-retry.json)。
+[DTLXの資源変更と試行記録](validation/large-aa-full-20261024-resource23-retry.json)、
+[旧版DLの完走・新版との一致](validation/large-aa-full-20261024-baseline-lg-dl.json)。
 
 大規模実験の元metadataにある同時8件は全体の上限として強制されていなかった。
 3配列×各4件で最大12件となり、全40枠のSlurm会計記録で同時割当のpeakは10件、

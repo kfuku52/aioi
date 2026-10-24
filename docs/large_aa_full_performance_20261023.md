@@ -59,13 +59,13 @@ audits. The actual binary is unchanged from the external two-candidate study.
 
 ## External 0.1.7-dev: 1000-tip LG completions
 
-At 2026-10-24T06:47Z, the experimental first-two GNU binary has **39/40 normal,
+At 2026-10-24T07:17Z, the experimental first-two GNU binary has **39/40 normal,
 independently audited outputs**. All30 Fig.5 cases, all5 WAG scale cases, both
 GeneRax LG scale cases and the native LG DL/DTL cases are complete. The native LG
 DTLX first attempt reached its external43140s watchdog; a separate23h retry is
 queued. All40 original attempts are collected:39 normal,1 timeout. The frozen
-baseline remains37/40 normal/audited,
-with its three resource-only23h retries running. Neither full40 gate is satisfied;
+baseline now has38/40 normal/audited outputs: its LG DL retry is complete,
+with the two resource-only23h DTL/DTLX retries running. Neither full40 gate is satisfied;
 the production C++ changes and push remain pending.
 
 The newly completed case has1000 genes/256 sites, estimates LG+G4+I and uses the
@@ -105,11 +105,27 @@ fresh fixed-state replay by2.91e-11; final reconciliation difference is zero.
 Both RF calculations, exact execution key, original output inventory, schema,
 command, trace and actual engine/libraries pass the auditor. Unrooted RF zero
 does not imply a correct root. This fixture starts at its generating tree and is
-not a DTL simulation. The corresponding baseline is still incomplete, so no
-old/new full-inference runtime ratio or final scientific-state equivalence is
-claimed for this case. The GNU binary SHA256 is
+not a DTL simulation. Its corresponding frozen-baseline DL retry is now normal
+and independently audited. All scientific fields, final tree, trace and work
+are exactly equal between versions, including64,615,462 counted evaluations
+and366 rounds. This adds one new pair to the21 previously confirmed pairs;
+the final all24-pair/all40-normal gates remain pending. The GNU binary SHA256 is
 `bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b`.
 [Sealed completion and independent audit](validation/large-aa-full-20261024-first-lg-native.json).
+
+| Version, LG1000 DL | Process seconds | Peak MiB | Normalized unrooted RF |
+|---|---:|---:|---:|
+| Frozen0.1.6-dev baseline |42467.13|886.24|.000000|
+| External0.1.7-dev two candidates |30591.65|884.11|.000000|
+
+Both runs use one CPU on m02, the same EPYC9654, collector, environment and
+system-library hashes. The bundled BEAGLE CPU plugin hashes differ and remain
+recorded in their respective exact execution identities/audits. Start times and
+shared-node load are not controlled; these are single observations, not a
+confirmed causal speed factor. No binary/library fingerprint check is relaxed.
+The baseline audit passes independent AA/Gamma-I/fresh-state/final-DTL differences
+of3.78e-10/2.22e-15/2.91e-11/0, plus both RFs, schema, trace, key and command.
+[Baseline completion and exact scientific-pair proof](validation/large-aa-full-20261024-baseline-lg-dl.json).
 
 The DTL case completes normally after437 rounds and78,808,489 counted
 evaluations. Its independent AA/Gamma-I differences are4.37e-10/3.55e-15,
@@ -143,11 +159,12 @@ The originally queued3-day requests have not executed. Under
 [resource amendment11](validation/large-aa-full-20261024-amendment11.json),
 23h/82740s attempts for the same three cases request the original8GiB and one CPU.
 The never-started3-day duplicates were cancelled after the new configurations
-passed preflight; all three23h retries are now running.
-37/40 normal baseline outputs remain the current completion count. Queued scheduler forecasts are provisional: shorter jobs have
+passed preflight. At2026-10-24T07:17Z, the LG DL retry has completed and passed
+independent auditing, bringing the current baseline count to38/40. Only the DTL
+and DTLX23h retries remain running. Queued scheduler forecasts are provisional: shorter jobs have
 started despite distant nominal predictions.
 The four original GeneRax format failures and four successful format-only repairs
-remain separate attempts. All37 normal outputs have passed the independent
+remain separate attempts. The earlier37 normal outputs passed the independent
 auditors, including exact keys/inventories/commands and74 RF checks. The21 native
 outputs also pass schema/trace/AA pruning/final reconciliation and fresh fixed-state
 replays. Maximum independent AA error is3.20e-10, Gamma/I error7.11e-15, fresh-state
