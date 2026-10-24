@@ -1,12 +1,14 @@
 ## 大規模AAの追加完走（2026-10-24）
 
-登録済み8入力・全5手法40枠の実験版は38/40件が正常終了・独立監査済み。
+登録済み8入力・全5手法40枠の実験版は39/40件が正常終了・独立監査済み。
 1000遺伝子・256サイトのLG+G4+I DLが30591.65秒、1CPU、peak884.11MiBで完走した。
-このLG入力は全5手法中3正常・2実行中で、全手法共通の完走組は0/1。
+同じ入力のDTLも35823.10秒、1CPU、peak908.70MiBで正常終了し、独立監査を通過した。
+このLG入力は全5手法中4正常・1実行中（DTLX）で、全手法共通の完走組は0/1。
 旧版は37/40件が正常終了・監査済みで、native LG3件を実行中。
 残る計算を完了するまで、新旧の大規模完走比較や本体採用・pushの条件は満たさない。
-[全5手法の途中経過と条件](large_aa_full_performance_20261023.md#external-017-dev-first-1000-tip-lg-dl-completion)、
-[検証記録](validation/large-aa-full-20261024-first-lg-native.json)。
+[全5手法の途中経過と条件](large_aa_full_performance_20261023.md#external-017-dev-1000-tip-lg-completions)、
+[DL検証記録](validation/large-aa-full-20261024-first-lg-native.json)、
+[DTL検証記録](validation/large-aa-full-20261024-lg-dtl-native.json)。
 
 大規模実験の元metadataにある同時8件は全体の上限として強制されていなかった。
 3配列×各4件で最大12件となり、全40枠のSlurm会計記録で同時割当のpeakは10件、

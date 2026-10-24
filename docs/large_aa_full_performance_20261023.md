@@ -9,18 +9,18 @@ primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
-## External 0.1.7-dev: first 1000-tip LG DL completion
+## External 0.1.7-dev: 1000-tip LG completions
 
-At 2026-10-24T03:12Z, the experimental first-two GNU binary has **38/40 normal,
+At 2026-10-24T04:41Z, the experimental first-two GNU binary has **39/40 normal,
 independently audited outputs**. All30 Fig.5 cases, all5 WAG scale cases, both
-GeneRax LG scale cases and the native LG DL case are complete. The native LG
-DTL/DTLX cases are still running. The frozen baseline remains37/40 normal/audited,
+GeneRax LG scale cases and the native LG DL/DTL cases are complete. The native LG
+DTLX case is still running. The frozen baseline remains37/40 normal/audited,
 with its three resource-only23h retries running. Neither full40 gate is satisfied;
 the production C++ changes and push remain pending.
 
 The newly completed case has1000 genes/256 sites, estimates LG+G4+I and uses the
 same registered scale input and all-five-method scope. These are individual
-observations, not a completed five-method set:3/5 normal,2/5 running,0 failed,
+observations, not a completed five-method set:4/5 normal,1/5 running,0 failed,
 partial or timeout; the complete-method intersection is0/1 inputs. All five new
 LG scale cases have one CPU,8GiB, a12h scheduler/43140s process ceiling and one
 repetition. Shared-node and exact library contexts are recorded separately.
@@ -41,7 +41,7 @@ candidate evidence is unaffected.
 | GeneRax DL |1/1|audited|1979.37|109.50|.000000|
 | GeneRax DTL |1/1|audited|1868.74|114.00|.001003|
 | aioi DL |1/1|audited|30591.65|884.11|.000000|
-| aioi DTL |0/1|running|—|—|—|
+| aioi DTL |1/1|audited|35823.10|908.70|.001003|
 | aioi DTLX |0/1|running|—|—|—|
 
 The new DL result stops normally after366 rounds and64,615,462 counted
@@ -55,6 +55,14 @@ old/new full-inference runtime ratio or final scientific-state equivalence is
 claimed for this case. The GNU binary SHA256 is
 `bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b`.
 [Sealed completion and independent audit](validation/large-aa-full-20261024-first-lg-native.json).
+
+The DTL case completes normally after437 rounds and78,808,489 counted
+evaluations. Its independent AA/Gamma-I differences are4.37e-10/3.55e-15,
+fresh fixed-state difference2.91e-11 and final reconciliation difference2.73e-12.
+The exact-engine audit also rechecks the original seals of all38 prior audited
+outputs. The DTL root is incorrect, and its baseline remains incomplete, so the
+same limits on accuracy and before/after timing claims apply.
+[DTL completion, sealed checkpoint13 and independent audit](validation/large-aa-full-20261024-lg-dtl-native.json).
 
 ## Frozen baseline comparison and pending conditions
 

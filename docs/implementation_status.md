@@ -2,15 +2,21 @@
 
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
-At2026-10-24T03:12Z the experimental first-two GNU source has38/40 normal,
+At2026-10-24T04:41Z the experimental first-two GNU source has39/40 normal,
 independently audited outputs. Its1000-gene/256-site LG+G4+I DL fit completes in
 30591.65s, one CPU and884.11MiB peak RSS, with normal stopping after366 rounds.
 Exact engine/key/command/inventory, schema/trace, independent RF/AA/Gamma and
 fresh fixed-state replay pass; maximum AA/fresh differences are3.78e-10/2.91e-11.
-The new LG DTL/DTLX and all three frozen-baseline LG native cases remain running.
-Baseline37/40 and experimental38/40 completion counts are separate; no partial
+The LG DTL case also completes normally:35823.10s, one CPU,908.70MiB peak,
+437 rounds and78,808,489 counted evaluations. Exact-engine independent auditing
+passes, including AA/Gamma-I/fresh/final-DTL maxima4.37e-10/3.55e-15/2.91e-11/2.73e-12;
+all38 prior result/output seals are rechecked. Only new LG DTLX and the three
+frozen-baseline LG native cases remain running.
+Baseline37/40 and experimental39/40 completion counts are separate; no partial
 output fills the missing rows or passes either full40 gate. No production
-optimization or push has been adopted. [First large LG completion and audit](validation/large-aa-full-20261024-first-lg-native.json).
+optimization or push has been adopted.
+[DL completion and audit](validation/large-aa-full-20261024-first-lg-native.json),
+[DTL completion and audit](validation/large-aa-full-20261024-lg-dtl-native.json).
 
 The new full-study concurrency annotation8 was not an enforced global limit:
 three arrays permit4 tasks each (potential12), and accounting across all40
