@@ -1,0 +1,123 @@
+{
+  "status": "resource-only-retry-registered-not-normal",
+  "captured_utc": "2026-10-24T06:48:17.129700+00:00",
+  "scope": "Same8registeredinputs/all5methods/40distinctanalyses. All40new originalattemptscollected:39normal independentlyaudited,1LG1000DTLXtimeout; retryofindex34queuedseparately. Baseline37/40normal/audited with3running. No productionadoption orpush; normal40andindependent-auditgatesremain.",
+  "original_attempt": {
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "method": "aioi_DTLX",
+    "key": "aa94bf1bb0d503f49514cd821ec898c55db30957cac45da4f53828dd37fea33d",
+    "status": "timeout",
+    "exit_code": -9,
+    "wall_seconds": 43140.19473324716,
+    "cpu_seconds": null,
+    "process_peak_rss_bytes": null,
+    "finished_before_deadline": false,
+    "metrics": null,
+    "objective": null,
+    "counted_evaluations": null,
+    "stop_reason": null
+  },
+  "original_scheduler_accounting": {
+    "timezone": "Asia/Tokyo",
+    "text": "21566893_34|COMPLETED|0:0|m01|1|8G|12:00:00|2026-10-24T03:35:47|2026-10-24T15:34:53\n21566893_34.batch|COMPLETED|0:0|m01|1|||2026-10-24T03:35:47|2026-10-24T15:34:53\n21566893_34.0|COMPLETED|0:0|m01|1|||2026-10-24T03:35:49|2026-10-24T15:34:53\n21568645|COMPLETED|0:0|a024|1|2G|00:30:00|2026-10-24T15:35:01|2026-10-24T15:35:07\n21568645.batch|COMPLETED|0:0|a024|1|||2026-10-24T15:35:01|2026-10-24T15:35:07\n21568645.0|COMPLETED|0:0|a024|1|||2026-10-24T15:35:03|2026-10-24T15:35:07\n21568646|COMPLETED|0:0|m01|1|2G|00:30:00|2026-10-24T15:35:01|2026-10-24T15:35:08\n21568646.batch|COMPLETED|0:0|m01|1|||2026-10-24T15:35:01|2026-10-24T15:35:08\n21568646.0|COMPLETED|0:0|m01|1|||2026-10-24T15:35:05|2026-10-24T15:35:08\n21568647|COMPLETED|0:0|a049|1|2G|00:30:00|2026-10-24T15:35:01|2026-10-24T15:35:07\n21568647.batch|COMPLETED|0:0|a049|1|||2026-10-24T15:35:01|2026-10-24T15:35:07\n21568647.0|COMPLETED|0:0|a049|1|||2026-10-24T15:35:03|2026-10-24T15:35:07\n",
+    "interpretation": "SlurmCOMPLETED0 is collector completion; rowstatus=timeout/exit-9 is authoritative inference failure."
+  },
+  "original_final_audit_batches": {
+    "21568645": {
+      "status": "pass-matching-subset",
+      "new_audits": 0,
+      "prior_sealed_audits_rechecked": 39,
+      "receipt_sha256": "56a29b3283702c689aba4ce08c9a56723402ae05ffadc217da476268be1b122a"
+    },
+    "21568646": {
+      "status": "pass-matching-subset",
+      "new_audits": 0,
+      "prior_sealed_audits_rechecked": 39,
+      "receipt_sha256": "8a7d5ef32af3b6ba6e056fcaafca5a4e6ea7d12a17d27a0c090afd0ed8c00a65"
+    },
+    "21568647": {
+      "status": "pass-matching-subset",
+      "new_audits": 0,
+      "prior_sealed_audits_rechecked": 39,
+      "receipt_sha256": "b3e4a97633917da59dc91aa5e33f089f278b5c08a7fa6715fdb10d5c4d30019b"
+    }
+  },
+  "retry_registration": {
+    "registered_utc": "2026-10-24T06:45:57.475351+00:00",
+    "index": 34,
+    "original_key": "aa94bf1bb0d503f49514cd821ec898c55db30957cac45da4f53828dd37fea33d",
+    "original_status": "timeout",
+    "original_result_sha256": "4457aec12f96c7c4382ee19b18ceb7603b5ce60034fb783fc27c0592c7648c77",
+    "suite_sha256": "b562e47466e476075ceb48b8a77570928a5763bf6b9c08b88388bcce3f6927d3",
+    "driver_sha256": "777aa73db5e626d85a3d240d1ba305861e047b679d6614567aa66eeb8aad4e8c",
+    "auditor_sha256": "468f2007b5be518a266922843e78502c1a7b6d1c8bcefeee07f59875d7b213b3",
+    "binary_sha256": "bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b",
+    "source_manifest_sha256": "31d0425c76fc9909040dadd7344a4b68b4c5665696cfd63391745633a74d147c",
+    "allowed_config_changes": [
+      "budget_seconds",
+      "description",
+      "shared_parallel_scope",
+      "timing_epoch"
+    ],
+    "scope": "Same dataset/method/seed/model/precision/inference argv and source. Only external process43140->82740s/scheduler12->23h timing/resource metadata change. Original output seals and39normal rows preserved; no partial scores extracted. Full40normal baseline and new independent audits remain mandatory. Fresh retry, no resume/import."
+  },
+  "registration_preflight": {
+    "status": "pass",
+    "captured_utc": "2026-10-24T06:45:58.211818+00:00",
+    "source_and_binary_sha_verified": true,
+    "original_timeout_inventory_verified": true,
+    "input_and_inference_argv_exact": true,
+    "identity_changes": [
+      "budget_seconds",
+      "timing_epoch",
+      "shared_parallel_scope"
+    ]
+  },
+  "retry_jobs": {
+    "inference": "21575577",
+    "audit": "21575578"
+  },
+  "queue_at_capture": "21575578|PENDING|0:00|30:00|1|2G||(Dependency)\n21575577|PENDING|0:00|23:00:00|1|8G||(Priority)\n21567854_34|RUNNING|10:20:28|23:00:00|1|8G|m03|m03\n21567854_33|RUNNING|10:23:31|23:00:00|1|8G|m02|m02\n21567854_32|RUNNING|11:42:37|23:00:00|1|8G|m02|m02\n",
+  "resources": {
+    "original": {
+      "cpus": 1,
+      "memory_mib": 8192,
+      "scheduler_seconds": 43200,
+      "process_watchdog_seconds": 43140
+    },
+    "retry": {
+      "cpus": 1,
+      "memory_mib": 8192,
+      "scheduler_seconds": 82800,
+      "process_watchdog_seconds": 82740,
+      "concurrent_inference_workers": 1,
+      "partition": "medium",
+      "exclude": "m03",
+      "engine_policy": "Require exact originalGroupB ELF engine/libraries at workerpreflight; independent mathematical audit queued afterany."
+    }
+  },
+  "helpers": {
+    "retry_integrated_two_34_resource23.py": "777aa73db5e626d85a3d240d1ba305861e047b679d6614567aa66eeb8aad4e8c",
+    "audit_integrated_resource23.py": "468f2007b5be518a266922843e78502c1a7b6d1c8bcefeee07f59875d7b213b3",
+    "compare_completed_large_native_v3.py": "ec57d4d4eeab9665078aba0d929847ceb3e6a9f660f5c5565ad0721b15845612"
+  },
+  "verification": [
+    "Three helper Python AST/bytecode checks pass. Copied mathematical auditor changes only the input task root and restricts varianttwo/index34; originalchecksunchanged.",
+    "Registrationpreflight verifies originaltimeoutoutputseal,binary/sourceSHA,inputhashes,exactnormalizedinferenceargv. Only watchdog/timing/resourceidentityfieldschange. Actualallocatedengine/resources stillneed workerpreflight.",
+    "Original39 independent audit/result/outputseals rechecked by all3 finalA/B/C batches.",
+    "No final science/RF/parameters extracted from timedoutattempt; missing CPU/RSS measurements remainnull."
+  ],
+  "limits": [
+    "Original12h attempt retained, new23h attempt has distinct executionkey/timingepoch and outputfolder.",
+    "Shared-node single-repetition observations are descriptive; no causal whole-inference speedratio.",
+    "Prepared comparatorv3 selectsnewresource23 onlyafter normalreceipt/sealedpasspreflight and records new/baseline phases; donotusev2 forfinal24nativepairs.",
+    "Only structuralclasses and nativeAVX20 remain selected; C3frontier/C4eager rejected. All40baseline/finalnewnormal independent-audit gates retained."
+  ],
+  "raw_checkpoint": {
+    "name": "checkpoint14.tar.gz",
+    "sha256": "2cd8955290e0a16d25e0f0ab7f959897ba660b69069c310b19493f8b00bd4983",
+    "files": 38,
+    "parent": "checkpoint13",
+    "archive_sha_and_all_inventories_verified": true
+  }
+}

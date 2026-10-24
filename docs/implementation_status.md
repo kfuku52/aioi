@@ -2,7 +2,7 @@
 
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
-At2026-10-24T04:41Z the experimental first-two GNU source has39/40 normal,
+At2026-10-24T06:47Z the experimental first-two GNU source has39/40 normal,
 independently audited outputs. Its1000-gene/256-site LG+G4+I DL fit completes in
 30591.65s, one CPU and884.11MiB peak RSS, with normal stopping after366 rounds.
 Exact engine/key/command/inventory, schema/trace, independent RF/AA/Gamma and
@@ -10,13 +10,21 @@ fresh fixed-state replay pass; maximum AA/fresh differences are3.78e-10/2.91e-11
 The LG DTL case also completes normally:35823.10s, one CPU,908.70MiB peak,
 437 rounds and78,808,489 counted evaluations. Exact-engine independent auditing
 passes, including AA/Gamma-I/fresh/final-DTL maxima4.37e-10/3.55e-15/2.91e-11/2.73e-12;
-all38 prior result/output seals are rechecked. Only new LG DTLX and the three
-frozen-baseline LG native cases remain running.
+all38 prior result/output seals are rechecked. The new LG DTLX first attempt
+reaches its43140s external watchdog (timeout/exit-9, no final science extraction).
+All40 original attempts are collected:39 normal/audited and1 timeout. The three
+frozen-baseline LG native cases remain running. Resource-only DTLX retry21575577
+and post-run independent audit21575578 are queued: same1CPU/8GiB, exact source,
+binary, inputs and inference argv; only external limits/timing scope become
+82740s/23h. Registration preflight passes; actual allocated resource/ELF checks
+precede inference. Three final original audit batches recheck all39 sealed normal
+rows, without treating the timeout as validated.
 Baseline37/40 and experimental39/40 completion counts are separate; no partial
 output fills the missing rows or passes either full40 gate. No production
 optimization or push has been adopted.
 [DL completion and audit](validation/large-aa-full-20261024-first-lg-native.json),
-[DTL completion and audit](validation/large-aa-full-20261024-lg-dtl-native.json).
+[DTL completion and audit](validation/large-aa-full-20261024-lg-dtl-native.json),
+[resource amendment and attempts](validation/large-aa-full-20261024-resource23-retry.json).
 
 The new full-study concurrency annotation8 was not an enforced global limit:
 three arrays permit4 tasks each (potential12), and accounting across all40

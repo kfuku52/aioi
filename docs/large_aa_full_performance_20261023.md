@@ -11,18 +11,20 @@ scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
 ## External 0.1.7-dev: 1000-tip LG completions
 
-At 2026-10-24T04:41Z, the experimental first-two GNU binary has **39/40 normal,
+At 2026-10-24T06:47Z, the experimental first-two GNU binary has **39/40 normal,
 independently audited outputs**. All30 Fig.5 cases, all5 WAG scale cases, both
 GeneRax LG scale cases and the native LG DL/DTL cases are complete. The native LG
-DTLX case is still running. The frozen baseline remains37/40 normal/audited,
+DTLX first attempt reached its external43140s watchdog; a separate23h retry is
+queued. All40 original attempts are collected:39 normal,1 timeout. The frozen
+baseline remains37/40 normal/audited,
 with its three resource-only23h retries running. Neither full40 gate is satisfied;
 the production C++ changes and push remain pending.
 
 The newly completed case has1000 genes/256 sites, estimates LG+G4+I and uses the
 same registered scale input and all-five-method scope. These are individual
-observations, not a completed five-method set:4/5 normal,1/5 running,0 failed,
-partial or timeout; the complete-method intersection is0/1 inputs. All five new
-LG scale cases have one CPU,8GiB, a12h scheduler/43140s process ceiling and one
+observations, not a completed five-method set:4/5 normal,1/5 timeout,0 failed,
+partial or missing; the complete-method intersection is0/1 inputs. All five original
+LG scale attempts have one CPU,8GiB, a12h scheduler/43140s process ceiling and one
 repetition. Shared-node and exact library contexts are recorded separately.
 
 The original new-run metadata says `maximum_workers=8`, but this was not a global
@@ -42,7 +44,12 @@ candidate evidence is unaffected.
 | GeneRax DTL |1/1|audited|1868.74|114.00|.001003|
 | aioi DL |1/1|audited|30591.65|884.11|.000000|
 | aioi DTL |1/1|audited|35823.10|908.70|.001003|
-| aioi DTLX |0/1|running|—|—|—|
+| aioi DTLX |0/1|timeout;23h retry queued|43140.19†|—|—|
+
+† The timed-out attempt's consumed wall time is retained; its final science,
+RF and missing process CPU/RSS measurements are not extracted or imputed.
+Slurm reports collector completion with exit0, but the inference row has
+`status=timeout`, exit-9 and `finished_before_deadline=false`.
 
 The new DL result stops normally after366 rounds and64,615,462 counted
 evaluations. Independent AA pruning differs by3.78e-10, Gamma/I by2.22e-15 and
@@ -63,6 +70,19 @@ The exact-engine audit also rechecks the original seals of all38 prior audited
 outputs. The DTL root is incorrect, and its baseline remains incomplete, so the
 same limits on accuracy and before/after timing claims apply.
 [DTL completion, sealed checkpoint13 and independent audit](validation/large-aa-full-20261024-lg-dtl-native.json).
+
+The resource-only DTLX retry is job21575577, with independent audit21575578
+queued after it. It retains one CPU/8GiB, the exact binary/source/input hashes and
+normalized inference argv, model, precision, seed and stopping/search conditions;
+only the external process/scheduler limits become82740s/23h, with a distinct
+execution/timing scope and one inference worker. It starts fresh in a separate
+folder, preserving the original timeout. Registration preflight passes; actual
+allocated resources and exact original ELF libraries are checked before inference.
+The mathematical auditor retains all original checks and the later final native
+comparison must select this attempt only after a normal receipt and sealed
+preflight. The original three final audit batches recheck all39 prior sealed
+normal outputs; they do not validate the timed-out case.
+[Resource amendment, attempts and independent-audit plan](validation/large-aa-full-20261024-resource23-retry.json).
 
 ## Frozen baseline comparison and pending conditions
 
