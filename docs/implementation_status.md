@@ -19,6 +19,17 @@ are not repeated. [Detailed review](simulation_comparison_review_20261024.md),
 
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
+At2026-10-24 20:02JST, frozen LG1000 DTL33 is normal and independently audited:
+51699.24s,1CPU,889.84MiB,437rounds/78,808,489counted evaluations. Audit21578868
+uses the unchanged auditor and exact original ELF environment; independent
+RF/AA/Gamma/schema/trace/finalDTL/fresh checks pass. Model/scores/search/parameter
+diagnostics/tree and version-normalized scientific trace/work match new33 exactly.
+Old/new run on m02/a026, with different bundled CPU plugin hashes and uncontrolled
+shared load, so the two wall values are descriptive. Baseline and new variants
+are each39/40normal/audited;23/24native pairs are exact. Remaining LG1000 DTLX
+attempts are still running; no production optimization or push is adopted.
+[Baseline LG DTL completion and equivalence](validation/large-aa-full-20261024-baseline-lg-dtl.json).
+
 The2026-10-24T07:06Z completed-input readout rechecks all40 execution/input/output
 inventories and39 normal result/audit seals. All five methods share7/8 completed
 inputs:3Fig.5families×2models plus a separate synthetic WAG scale input. The LG

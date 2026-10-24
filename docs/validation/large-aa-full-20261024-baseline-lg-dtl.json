@@ -1,0 +1,207 @@
+{
+  "status": "pass-scientific-equivalence",
+  "scope": "One newly normalbaseline33 pair only;22prior normalnativepairs retained. Allscience/tree/trace/work exact. Timingdescriptive,one CPU/one repetition;eachversionmustmatchitsownexactELFenvironment. Full24pairandboth40normal/auditgatesremain.",
+  "index": 33,
+  "baseline_phase": "full23-retry",
+  "new_phase": "final-two-gnu",
+  "old_key": "0c68ae12e16d4b130eebcfb8f3c30f6c50e013d62a3758491c2ae4cfb0c429ad",
+  "new_key": "ed9c8339217dec94acf0a7491c8ea5bf56e67a5689a2f4853d94c8e9e35ab320",
+  "old_result_sha256": "b63c0ab907225ce414385587fddf885550a58a4cfc28d335db182df0c64172e7",
+  "new_result_sha256": "ba8998b0a3ed6cd77c660b68a783d626c6ceb8b69817a6a7f3bb36a4956f19e4",
+  "input_and_inference_argv_exact": true,
+  "compared_fields": [
+    "scores",
+    "model",
+    "search",
+    "parameter_diagnostics",
+    "final_reconciliation_log_difference",
+    "tree",
+    "trace"
+  ],
+  "differences": [],
+  "old_host": {
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+    "processor": "AMD EPYC 9654 96-Core Processor",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "node": "m02"
+  },
+  "new_host": {
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+    "processor": "AMD EPYC 9654 96-Core Processor",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "node": "a026"
+  },
+  "old_engine": {
+    "available": true,
+    "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/aioi",
+    "executable_sha256": "aaea7ff0397862eb2d9daa3df4c0373319bc64b7ab09e4033b6ba072a2dae305",
+    "libraries": {
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle-cpu.so.41.0.0": "da07f106cb81419a880ce180e028b0bbc867e7e5875b7347e2a968db552eb3f7",
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/baseline-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+  },
+  "new_engine": {
+    "available": true,
+    "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/aioi",
+    "executable_sha256": "bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b",
+    "libraries": {
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/lib/libhmsbeagle-cpu.so.41.0.0": "8fdfb647e78deb70a41bb49e3b2f1f7efba63a3d3fb5769b33715160069b8a1c",
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+  },
+  "old_process_seconds": 51699.2405644618,
+  "new_process_seconds": 35823.104026500136,
+  "old_peak_rss_bytes": 933060608,
+  "new_peak_rss_bytes": 952836096,
+  "old_counted_evaluations": 78808489,
+  "new_counted_evaluations": 78808489,
+  "scores": {
+    "feasible": true,
+    "log_sequence": -133851.03178391737,
+    "log_reconciliation": -5745.358475880053,
+    "log_ascertainment_correction": 0.131152018780963,
+    "log_parameter_prior": 0,
+    "objective_value": -139596.39025979742,
+    "objective_kind": "joint_tree_ml"
+  },
+  "search": {
+    "seed": 0,
+    "exhaustive": false,
+    "stop_reason": "no-improving-tested-move",
+    "evaluations": 78808467,
+    "accepted_moves": 38,
+    "branch_updates": 1129615,
+    "rounds": 437,
+    "root_search_mode": "all",
+    "root_scan": "all_edges_when_enabled",
+    "topology_moves": "spr",
+    "spr_radius": 5,
+    "candidate_refinements": 24,
+    "root_moves": 0,
+    "spr_moves": 5,
+    "root_candidates": 29937027,
+    "root_eta_profile_enabled": false,
+    "root_eta_evaluations": 0,
+    "topology_candidates": 22342840,
+    "stall_rescue_candidates": 655,
+    "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_native_root",
+    "local_msc_selected_extra": 0,
+    "local_msc_selection_rounds": 0,
+    "local_msc_profile_evaluations_charged": 0,
+    "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+    "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+    "parameter_warmup_round_cap": 5,
+    "final_verification_evaluations": 1,
+    "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+    "branch_trial_bounds": [
+      0,
+      10
+    ],
+    "initialized_branches": 0
+  },
+  "metrics": {
+    "rooted_rf": 6,
+    "rooted_rf_normalized": 0.003006012024048096,
+    "unrooted_rf": 2,
+    "unrooted_rf_normalized": 0.0010030090270812437,
+    "quartet_error": 0.0,
+    "quartets": 20000,
+    "quartet_total": 41417124750,
+    "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+    "quartet_MC_standard_error": 0.0,
+    "root_correct": false,
+    "topology_exact": false,
+    "rooted_tree_exact": false
+  },
+  "baseline_math_audit": {
+    "status": "pass",
+    "kind": "primary",
+    "index": 33,
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "method": "aioi_DTL",
+    "key": "0c68ae12e16d4b130eebcfb8f3c30f6c50e013d62a3758491c2ae4cfb0c429ad",
+    "result_sha256": "b63c0ab907225ce414385587fddf885550a58a4cfc28d335db182df0c64172e7",
+    "checks": {
+      "exact_key_inventory_row": 1,
+      "binary_libraries": 1,
+      "exact_command": 1,
+      "independent_rf": 2,
+      "native_schema_trace_independent_AA_final_DTL_fresh_replay": 1
+    },
+    "maximum_differences": {
+      "independent_AA_pruning": 4.3655745685100555e-10,
+      "independent_gamma_I": 3.552713678800501e-15,
+      "fresh_fixed_state_difference": 2.9103830456733704e-11,
+      "final_reconciliation_difference": 2.7284841053187847e-12
+    },
+    "auditor_sha256": "0e3654fde1f4302b11c6a812c4f812eee46232922def42229b95bdbc73173973",
+    "collector_sha256": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2",
+    "completed_utc": "2026-10-24T11:01:56.907737+00:00"
+  },
+  "captured_utc": "2026-10-24T11:02:56.310165+00:00",
+  "new_math_audit": {
+    "status": "pass",
+    "kind": "integrated",
+    "variant": "two",
+    "index": 33,
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "method": "aioi_DTL",
+    "key": "ed9c8339217dec94acf0a7491c8ea5bf56e67a5689a2f4853d94c8e9e35ab320",
+    "result_sha256": "ba8998b0a3ed6cd77c660b68a783d626c6ceb8b69817a6a7f3bb36a4956f19e4",
+    "checks": {
+      "exact_key_inventory_row": 1,
+      "binary_libraries": 1,
+      "exact_command": 1,
+      "independent_rf": 2,
+      "native_schema_trace_independent_AA_final_DTL_fresh_replay": 1
+    },
+    "maximum_differences": {
+      "independent_AA_pruning": 4.3655745685100555e-10,
+      "independent_gamma_I": 3.552713678800501e-15,
+      "fresh_fixed_state_difference": 2.9103830456733704e-11,
+      "final_reconciliation_difference": 2.7284841053187847e-12
+    },
+    "auditor_sha256": "339add1096085351e095f5ccd6a8872e497847f3c6a63a85ebc279e40044131d",
+    "collector_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+    "completed_utc": "2026-10-24T04:41:02.499288+00:00"
+  },
+  "normal_completion_counts": {
+    "baseline_normal_independently_audited": 39,
+    "new_normal_independently_audited": 39,
+    "normal_native_pairs_scientifically_exact": 23,
+    "total_native_pairs_required": 24
+  },
+  "raw_checkpoint": {
+    "name": "checkpoint16.tar.gz",
+    "sha256": "51a05d1b12ebe55074664f5ded398bc497d491c38c997ece9ccd89b74719ecd9",
+    "files": 27,
+    "parent": "checkpoint15",
+    "archive_sha_and_all_inventories_verified": true
+  },
+  "timing_limitations": "Oldm02,newa026,sameCPU/environment/collector butdifferentnodes/starttimes/sharedload;bundledBEAGLECPUpluginhashesdiffer. Eachversionengineauditedagainstitsownoriginal. One1CPUrepeat,nocausal speedfactor.",
+  "trace_comparison": "Parsed scientific trace equality after excluding software_version metadata, following compare_completed_large_native_v3.py. Original traces/inventories preserved."
+}

@@ -9,6 +9,28 @@ primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
+## Frozen LG1000 DTL completion, 2026-10-24 20:02 JST
+
+The frozen0.1.6-dev LG1000 DTL resource23 attempt33 completes normally after
+51699.24s,1CPU,889.84MiB peak,437rounds and78,808,489counted evaluations.
+Independent audit21578868 on the matching m02 ELF environment passes exact
+key/inventory/command, rooted/unrooted RF, schema/trace, independent AA/Gamma-I,
+final DTL and fresh fixed-state replay. Maximum AA/fresh differences are
+4.37e-10/2.91e-11; final-DTL difference is2.73e-12.
+Its model/scores/search/parameter diagnostics, tree and scientific trace/work
+match experimental new33 exactly (trace version metadata is excluded, as in the
+registered comparison). The new fit took35823.10s and908.70MiB. Old/new ran on
+m02/a026 with the same CPU model but differing bundled CPU-plugin hashes and
+uncontrolled shared load/start times; these are descriptive single-run times.
+
+Both baseline and experimental variants are now39/40normal and independently
+audited;23/24native pairs are scientifically exact. Only LG1000 DTLX remains on
+each side, with the new resource23 retry running. The original new12h timeout
+and earlier baseline attempts remain preserved. The all40normal/audit and final
+source/equivalence/check gates still precede production adoption and push.
+No prior successful inference or test suite is repeated.
+[Completion, exact pair and checkpoint16](validation/large-aa-full-20261024-baseline-lg-dtl.json).
+
 ## Matched completed-input readout, 2026-10-24 16:06 JST
 
 The actual experimental0.1.7-dev binary has39 normal independently audited
