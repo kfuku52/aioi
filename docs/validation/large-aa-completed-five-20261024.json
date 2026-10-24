@@ -1,0 +1,1409 @@
+{
+  "status": "pass-all-five-matched-completed-subset",
+  "captured_utc": "2026-10-24T07:06:06.044166+00:00",
+  "aioi_version": "experimental0.1.7-dev; productionunapplied",
+  "aioi_binary_sha256": "bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b",
+  "source_manifest_sha256": "31d0425c76fc9909040dadd7344a4b68b4c5665696cfd63391745633a74d147c",
+  "scope": {
+    "registered_inputs": 8,
+    "registered_analyses": 40,
+    "original_statuses": {
+      "success": 39,
+      "timeout": 1
+    },
+    "all_five_complete_inputs": [
+      "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "large-fig5:HBG518924_sim.fit-WAG",
+      "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "large-fig5:HBG553490_sim.fit-WAG",
+      "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "large-fig5:HBG635315_sim.fit-WAG",
+      "scale1000:s16-g1000-lg256.fit-WAG"
+    ],
+    "all_five_complete_count": 7,
+    "Fig5_families": 3,
+    "Fig5_conditions": 6,
+    "Fig5_normal_analyses": 30,
+    "synthetic_WAG_normal_analyses": 5,
+    "incomplete_synthetic_LG": "4normal1timeout;excludedfromall-fivemeans,originaltimeoutretained;resource23retryseparate"
+  },
+  "aggregation": "Within each estimation model use exactly the same three prospectively size-selected Fig5families for all5methods; equal family weighting. Models are paired conditions, not6independentfamilies. Synthetic1000gene/256site family is a separate block, startsattruth, not a DTL simulation. RF lowerisbetter. Runtime is fullprocesswall1CPU/one repetition/shared nodes, descriptive only; no matched consumed-compute or causal implementation speed claim.",
+  "Fig5": {
+    "LG+G4+I": [
+      {
+        "method": "GeneRax_DL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.42646003730807863,
+        "mean_wall_seconds": 224.41093554347754,
+        "mean_peak_rss_mib": 23.0
+      },
+      {
+        "method": "GeneRax_DTL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.19701535370928397,
+        "mean_wall_seconds": 205.65757083147764,
+        "mean_peak_rss_mib": 23.5
+      },
+      {
+        "method": "aioi_DL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.2238006409336586,
+        "mean_wall_seconds": 1032.931865607078,
+        "mean_peak_rss_mib": 71.77213541666667
+      },
+      {
+        "method": "aioi_DTL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.23016214664944756,
+        "mean_wall_seconds": 1291.7948302129905,
+        "mean_peak_rss_mib": 72.79557291666667
+      },
+      {
+        "method": "aioi_DTLX",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.17735686612139476,
+        "mean_wall_seconds": 4162.554255041604,
+        "mean_peak_rss_mib": 82.95182291666667
+      }
+    ],
+    "WAG": [
+      {
+        "method": "GeneRax_DL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.13799206007557277,
+        "mean_wall_seconds": 41.05595255767306,
+        "mean_peak_rss_mib": 15.5
+      },
+      {
+        "method": "GeneRax_DTL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.08155163342421198,
+        "mean_wall_seconds": 55.3116626602908,
+        "mean_peak_rss_mib": 16.0
+      },
+      {
+        "method": "aioi_DL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.11230688286219927,
+        "mean_wall_seconds": 222.5211462477843,
+        "mean_peak_rss_mib": 24.5
+      },
+      {
+        "method": "aioi_DTL",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.1481322045248003,
+        "mean_wall_seconds": 321.01154491056997,
+        "mean_peak_rss_mib": 26.104166666666668
+      },
+      {
+        "method": "aioi_DTLX",
+        "families": 3,
+        "normal_outputs": 3,
+        "mean_normalized_unrooted_rf": 0.13009996651839098,
+        "mean_wall_seconds": 1545.8537516631186,
+        "mean_peak_rss_mib": 32.997395833333336
+      }
+    ]
+  },
+  "paired_RF_comparisons": {
+    "LG+G4+I": [
+      {
+        "method": "aioi_DL",
+        "control": "GeneRax_DL",
+        "better": 2,
+        "equal": 0,
+        "worse": 1,
+        "RF_differences": [
+          -0.2753623188405797,
+          -0.3623188405797102,
+          0.02970297029702973
+        ],
+        "ratio_of_descriptive_mean_wall_seconds": 4.60285887185278
+      },
+      {
+        "method": "aioi_DTL",
+        "control": "GeneRax_DTL",
+        "better": 1,
+        "equal": 1,
+        "worse": 1,
+        "RF_differences": [
+          0.0,
+          -0.2173913043478261,
+          0.31683168316831684
+        ],
+        "ratio_of_descriptive_mean_wall_seconds": 6.281289937395635
+      },
+      {
+        "method": "aioi_DTLX",
+        "control": "GeneRax_DTL",
+        "better": 1,
+        "equal": 1,
+        "worse": 1,
+        "RF_differences": [
+          0.0,
+          -0.2173913043478261,
+          0.15841584158415842
+        ],
+        "ratio_of_descriptive_mean_wall_seconds": 20.240218914442657
+      }
+    ],
+    "WAG": [
+      {
+        "method": "aioi_DL",
+        "control": "GeneRax_DL",
+        "better": 2,
+        "equal": 0,
+        "worse": 1,
+        "RF_differences": [
+          -0.07246376811594202,
+          -0.0144927536231884,
+          0.009900990099009882
+        ],
+        "ratio_of_descriptive_mean_wall_seconds": 5.419948445604795
+      },
+      {
+        "method": "aioi_DTL",
+        "control": "GeneRax_DTL",
+        "better": 0,
+        "equal": 0,
+        "worse": 3,
+        "RF_differences": [
+          0.05797101449275363,
+          0.07246376811594203,
+          0.06930693069306931
+        ],
+        "ratio_of_descriptive_mean_wall_seconds": 5.803686410262798
+      },
+      {
+        "method": "aioi_DTLX",
+        "control": "GeneRax_DTL",
+        "better": 0,
+        "equal": 0,
+        "worse": 3,
+        "RF_differences": [
+          0.05797101449275363,
+          0.05797101449275362,
+          0.0297029702970297
+        ],
+        "ratio_of_descriptive_mean_wall_seconds": 27.948061535545083
+      }
+    ]
+  },
+  "per_family": [
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 296,
+      "method": "GeneRax_DL",
+      "metrics": {
+        "rooted_rf": 60,
+        "rooted_rf_normalized": 0.42857142857142855,
+        "unrooted_rf": 58,
+        "unrooted_rf_normalized": 0.42028985507246375,
+        "quartet_error": 0.08665,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0019892432920585656,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 192.7477858811617,
+      "process_peak_rss_bytes": 23592960,
+      "key": "bca91e5b815e6d3cc8fdb300e94ff1cec41374dba99a83aed8648fc4430a6a60",
+      "result_sha256": "a52388604471c1de92f601b59a7c7c3a60f872ad6ff08e023bde6a06dd97e793"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 296,
+      "method": "GeneRax_DTL",
+      "metrics": {
+        "rooted_rf": 42,
+        "rooted_rf_normalized": 0.3,
+        "unrooted_rf": 20,
+        "unrooted_rf_normalized": 0.14492753623188406,
+        "quartet_error": 0.0621,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0017065109141168714,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 190.32320973277092,
+      "process_peak_rss_bytes": 25165824,
+      "key": "80a890b70f6c4d4c6d3e528d1e49c76069bcb8d50adda0f06c74a0e3c7527e24",
+      "result_sha256": "3987b1fb0481ec441b7c0ade045c6713fad378a5f06e45e76c6b1c428e5f1a6a"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 296,
+      "method": "aioi_DL",
+      "metrics": {
+        "rooted_rf": 32,
+        "rooted_rf_normalized": 0.22857142857142856,
+        "unrooted_rf": 20,
+        "unrooted_rf_normalized": 0.14492753623188406,
+        "quartet_error": 0.0173,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0009219736981064047,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 869.5326209105551,
+      "process_peak_rss_bytes": 79372288,
+      "key": "98b560938199b415fa69b134a7eb35ba44283b740ddde7090463c41788eb3da6",
+      "result_sha256": "60b2b91a97483d74396b02b2a1f191107116a8992e9f49ddd4489070b03d7c1b"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 296,
+      "method": "aioi_DTL",
+      "metrics": {
+        "rooted_rf": 42,
+        "rooted_rf_normalized": 0.3,
+        "unrooted_rf": 20,
+        "unrooted_rf_normalized": 0.14492753623188406,
+        "quartet_error": 0.0621,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0017065109141168714,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 1039.2766865491867,
+      "process_peak_rss_bytes": 80642048,
+      "key": "a9a2b68d19a318d306cfb763e4f47c5350f0a982613a1cc962743f46e4fbad96",
+      "result_sha256": "1d585453c8b261ac6748e59c75de0b36ae7e1a69a86cfcc7d05c02b4388211d0"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 296,
+      "method": "aioi_DTLX",
+      "metrics": {
+        "rooted_rf": 42,
+        "rooted_rf_normalized": 0.3,
+        "unrooted_rf": 20,
+        "unrooted_rf_normalized": 0.14492753623188406,
+        "quartet_error": 0.0621,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0017065109141168714,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 3351.5384459905326,
+      "process_peak_rss_bytes": 90198016,
+      "key": "925b9da2df8fbafdcff95d94dcb4d23d9915f6c6ff6df47b371b9a9f5d3daf35",
+      "result_sha256": "04d540eee3dd6a3405734bdf555686b7e197fbd1cb2b2e2fb1a93e91a1109713"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 244,
+      "method": "GeneRax_DL",
+      "metrics": {
+        "rooted_rf": 70,
+        "rooted_rf_normalized": 0.5,
+        "unrooted_rf": 68,
+        "unrooted_rf_normalized": 0.4927536231884058,
+        "quartet_error": 0.16305,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.002612132246843563,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 121.33760384097695,
+      "process_peak_rss_bytes": 23592960,
+      "key": "066f4aed3b68632c05fd4db9fabfc4fe7c1eab3aa0aa4a981dd54e8294eefe4e",
+      "result_sha256": "f7745886d66394d68cbe96877b218d8168b0121e23b853a5a52fea0065a6699c"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 244,
+      "method": "GeneRax_DTL",
+      "metrics": {
+        "rooted_rf": 54,
+        "rooted_rf_normalized": 0.38571428571428573,
+        "unrooted_rf": 52,
+        "unrooted_rf_normalized": 0.37681159420289856,
+        "quartet_error": 0.22345,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.002945505877604049,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 153.8892119601369,
+      "process_peak_rss_bytes": 23592960,
+      "key": "72640a5736e4eebac92ff96977ed4953022bdaa89cc98caa48775c076528b2bd",
+      "result_sha256": "d46c5bd874d313be2b2ebff1105c5552faeb11f30889cc8fcdcce1007d000ad4"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 244,
+      "method": "aioi_DL",
+      "metrics": {
+        "rooted_rf": 20,
+        "rooted_rf_normalized": 0.14285714285714285,
+        "unrooted_rf": 18,
+        "unrooted_rf_normalized": 0.13043478260869565,
+        "quartet_error": 0.0437,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0014455156519387815,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 924.1768221762031,
+      "process_peak_rss_bytes": 65658880,
+      "key": "d8608ec2bc8f9ba1afdfba779b9d4cacc5abd1946bb05c554046566cea58cacc",
+      "result_sha256": "cff5a8da019e5de9131af90c7d1b51a762ca546e71deb40d6e3af937a19d7efe"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 244,
+      "method": "aioi_DTL",
+      "metrics": {
+        "rooted_rf": 26,
+        "rooted_rf_normalized": 0.18571428571428572,
+        "unrooted_rf": 22,
+        "unrooted_rf_normalized": 0.15942028985507245,
+        "quartet_error": 0.0653,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0017469388941803317,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 1205.440918147564,
+      "process_peak_rss_bytes": 66478080,
+      "key": "760fe09c06fc9f4d3b558d5af2e5fd850352e72e5393a96ce82b80ccf10d37bd",
+      "result_sha256": "f5e993a476866637dfc8605e07565e88de30cb8b89b6fce6cf72741d2d38c524"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 72,
+      "sites": 244,
+      "method": "aioi_DTLX",
+      "metrics": {
+        "rooted_rf": 26,
+        "rooted_rf_normalized": 0.18571428571428572,
+        "unrooted_rf": 22,
+        "unrooted_rf_normalized": 0.15942028985507245,
+        "quartet_error": 0.0653,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0017469388941803317,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 3325.1084609720856,
+      "process_peak_rss_bytes": 76103680,
+      "key": "2e0fc80a8f1e8ade444092b85649e8261ea314986f6daefa5d3b90f36e6b71c3",
+      "result_sha256": "05d00b0264c0022582217b5135c8918fe73aa1becd49e3abff65e92466f7edab"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 104,
+      "sites": 184,
+      "method": "GeneRax_DL",
+      "metrics": {
+        "rooted_rf": 80,
+        "rooted_rf_normalized": 0.39215686274509803,
+        "unrooted_rf": 74,
+        "unrooted_rf_normalized": 0.36633663366336633,
+        "quartet_error": 0.0971,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0020936999546257817,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 359.14741690829396,
+      "process_peak_rss_bytes": 25165824,
+      "key": "07194640d630c4d1ce84cf9d445ed7e4018dfc9ea3f8a33da4d48ae056763f4c",
+      "result_sha256": "ed59f7fa183964f106febfe07a935348cb3f0e3b234865de901ea73053146741"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 104,
+      "sites": 184,
+      "method": "GeneRax_DTL",
+      "metrics": {
+        "rooted_rf": 28,
+        "rooted_rf_normalized": 0.13725490196078433,
+        "unrooted_rf": 14,
+        "unrooted_rf_normalized": 0.06930693069306931,
+        "quartet_error": 0.0213,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.001020938538796533,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 272.7602908015251,
+      "process_peak_rss_bytes": 25165824,
+      "key": "f9f6c64d3d4452a86e93664bd0ceee81e02997d252cf8944d973ee038b6a9415",
+      "result_sha256": "33dc0776606c088877466275ae18d8af2af5d8f4e7462e95fddbc0c24196b5b1"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 104,
+      "sites": 184,
+      "method": "aioi_DL",
+      "metrics": {
+        "rooted_rf": 82,
+        "rooted_rf_normalized": 0.4019607843137255,
+        "unrooted_rf": 80,
+        "unrooted_rf_normalized": 0.39603960396039606,
+        "quartet_error": 0.08645,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.001987163776592156,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 1305.0861537344754,
+      "process_peak_rss_bytes": 80744448,
+      "key": "8eaa0ccc5b8eb7f078069c0eaec2dfcf8d580f022e4ba293c2119bdaef6a8da2",
+      "result_sha256": "46e98d5cf9db19da7d5341f8d3ea40c626532f9ee99f9a57e90bec2a5c6659bb"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 104,
+      "sites": 184,
+      "method": "aioi_DTL",
+      "metrics": {
+        "rooted_rf": 80,
+        "rooted_rf_normalized": 0.39215686274509803,
+        "unrooted_rf": 78,
+        "unrooted_rf_normalized": 0.38613861386138615,
+        "quartet_error": 0.1178,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0022795082803095936,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 1630.6668859422207,
+      "process_peak_rss_bytes": 81874944,
+      "key": "77e8cfaa2ad2e4d7e60531032c67fe14931599d6b435947e0cd93bd6fe0009d9",
+      "result_sha256": "7a9857acf70c6d4b889f97d7f516ec25b0be46eb902433e834353c213124ac3f"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "model": "LG+G4+I",
+      "genes": 104,
+      "sites": 184,
+      "method": "aioi_DTLX",
+      "metrics": {
+        "rooted_rf": 48,
+        "rooted_rf_normalized": 0.23529411764705882,
+        "unrooted_rf": 46,
+        "unrooted_rf_normalized": 0.22772277227722773,
+        "quartet_error": 0.0663,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0017593224548103738,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 5811.0158581621945,
+      "process_peak_rss_bytes": 94642176,
+      "key": "3a62b85b66330d7938a5c1226f9dbf1bea378dcfe1b4ce4cca5195cd9dd310d0",
+      "result_sha256": "eecdc3007c2065c93114f3b79b1d392fd5c17135884f1b5638b5c2a63312c10a"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 296,
+      "method": "GeneRax_DL",
+      "metrics": {
+        "rooted_rf": 36,
+        "rooted_rf_normalized": 0.2571428571428571,
+        "unrooted_rf": 22,
+        "unrooted_rf_normalized": 0.15942028985507245,
+        "quartet_error": 0.00765,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0006160956703305095,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 32.61882459744811,
+      "process_peak_rss_bytes": 15728640,
+      "key": "c14d53c1e170f7ddcb01858af652062e2006acdbbaad9437c51a8a8da4c3b543",
+      "result_sha256": "1ce273a81a76b7e82a6c8708dc76cb38aa65a1c70efb4b325bd54e394931a437"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 296,
+      "method": "GeneRax_DTL",
+      "metrics": {
+        "rooted_rf": 16,
+        "rooted_rf_normalized": 0.11428571428571428,
+        "unrooted_rf": 6,
+        "unrooted_rf_normalized": 0.043478260869565216,
+        "quartet_error": 0.0027,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.00036692710447716994,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 49.83397587761283,
+      "process_peak_rss_bytes": 17301504,
+      "key": "0ba1ed10658c88d4fd7f68f24f970abe3f0b56988d44d962360e31f87f0b8310",
+      "result_sha256": "f5ae66927f67bc6cb0291e2140a90e0154a653ae66d33a3d3ce30e04b6728c70"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 296,
+      "method": "aioi_DL",
+      "metrics": {
+        "rooted_rf": 24,
+        "rooted_rf_normalized": 0.17142857142857143,
+        "unrooted_rf": 12,
+        "unrooted_rf_normalized": 0.08695652173913043,
+        "quartet_error": 0.0035,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.00041759729405253576,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 195.03264636918902,
+      "process_peak_rss_bytes": 26738688,
+      "key": "b5ff0bd28411b316ae056d9e13bf69d0af8816beef23cf5a27ce07d28055174e",
+      "result_sha256": "05ba7b24eb8d4527cadc2f636a6b095150daa7d28709d1e53b9d14affdca9be9"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 296,
+      "method": "aioi_DTL",
+      "metrics": {
+        "rooted_rf": 36,
+        "rooted_rf_normalized": 0.2571428571428571,
+        "unrooted_rf": 14,
+        "unrooted_rf_normalized": 0.10144927536231885,
+        "quartet_error": 0.0029,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0003802361108574513,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 296.9578226879239,
+      "process_peak_rss_bytes": 28311552,
+      "key": "860fc4d9831511f178cf6c5a0c692dcc2991c28ba393491f3604ba2776cbe78c",
+      "result_sha256": "b94b9dd0bca9986081b0a70124abbdd7a7e769ca3bfa3d11f33f0864abfb50af"
+    },
+    {
+      "family": "large-fig5:HBG518924_sim",
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 296,
+      "method": "aioi_DTLX",
+      "metrics": {
+        "rooted_rf": 36,
+        "rooted_rf_normalized": 0.2571428571428571,
+        "unrooted_rf": 14,
+        "unrooted_rf_normalized": 0.10144927536231885,
+        "quartet_error": 0.0042,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0004572942160141543,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 976.3789932988584,
+      "process_peak_rss_bytes": 34418688,
+      "key": "cf04fafdd23b8f14ee3869c68d774f259ea7545145dcc0ca15ada5f2b0e3cc64",
+      "result_sha256": "d61618cd801d0b109df2f195a385c380d5f0eba7de629a4b52b32ae4a7a631f4"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 244,
+      "method": "GeneRax_DL",
+      "metrics": {
+        "rooted_rf": 22,
+        "rooted_rf_normalized": 0.15714285714285714,
+        "unrooted_rf": 16,
+        "unrooted_rf_normalized": 0.11594202898550725,
+        "quartet_error": 0.0478,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.001508561566526206,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 18.02211583778262,
+      "process_peak_rss_bytes": 15728640,
+      "key": "02c8c44a2fbfc88d3df0737db16eff9c6fd1d73f8cdbe59dc7a1e26658875a4a",
+      "result_sha256": "b7338a668ee0478cbc7f25ca15f7f9b735e4ac5bc1c3abb0a7cfa76541eba941"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 244,
+      "method": "GeneRax_DTL",
+      "metrics": {
+        "rooted_rf": 14,
+        "rooted_rf_normalized": 0.1,
+        "unrooted_rf": 10,
+        "unrooted_rf_normalized": 0.07246376811594203,
+        "quartet_error": 0.05825,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0016561542425148693,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 38.47504897788167,
+      "process_peak_rss_bytes": 15728640,
+      "key": "f6380a082844110ceed9494f99f88d896a0e68cfe0c386ada0b8e7d15e6517aa",
+      "result_sha256": "c98f303dec6a85c11f58fcb2d8b381d77a202429e8bd9db9385f68c1bbfa9fe0"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 244,
+      "method": "aioi_DL",
+      "metrics": {
+        "rooted_rf": 22,
+        "rooted_rf_normalized": 0.15714285714285714,
+        "unrooted_rf": 14,
+        "unrooted_rf_normalized": 0.10144927536231885,
+        "quartet_error": 0.03915,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0013714459066984741,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 139.42875434458256,
+      "process_peak_rss_bytes": 23592960,
+      "key": "b8c7f0d2747b3cd90adaae25eb968b7a646436def2d0ea762b579c7ab1bb7ca4",
+      "result_sha256": "6695b82eb9328d46f6cede77e81c0f7feb6944525f8bdd2153ad15ef9cd7329f"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 244,
+      "method": "aioi_DTL",
+      "metrics": {
+        "rooted_rf": 32,
+        "rooted_rf_normalized": 0.22857142857142856,
+        "unrooted_rf": 20,
+        "unrooted_rf_normalized": 0.14492753623188406,
+        "quartet_error": 0.0805,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0019237950774445805,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 233.5728080533445,
+      "process_peak_rss_bytes": 23592960,
+      "key": "f239ba9093e117d03a0050713dea85327e9ad529e7719fe6f4df0f991f6a6169",
+      "result_sha256": "be20210bb55437950253faeea9ac9e16a3ed072f16c9b36ab74eca1e070b77f7"
+    },
+    {
+      "family": "large-fig5:HBG553490_sim",
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 72,
+      "sites": 244,
+      "method": "aioi_DTLX",
+      "metrics": {
+        "rooted_rf": 20,
+        "rooted_rf_normalized": 0.14285714285714285,
+        "unrooted_rf": 18,
+        "unrooted_rf_normalized": 0.13043478260869565,
+        "quartet_error": 0.1025,
+        "quartets": 20000,
+        "quartet_total": 1028790,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0021446882057772404,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 711.9495794251561,
+      "process_peak_rss_bytes": 29884416,
+      "key": "445a764bb6ca1e1ceaa1096a9fc18678a0a7f93a7b6c5e2ac10552eeb6c49d2a",
+      "result_sha256": "c4077720dc0e94ea686b0a870e7497fe20af0ed10eab736bb5cb303ffb375d27"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 104,
+      "sites": 184,
+      "method": "GeneRax_DL",
+      "metrics": {
+        "rooted_rf": 38,
+        "rooted_rf_normalized": 0.18627450980392157,
+        "unrooted_rf": 28,
+        "unrooted_rf_normalized": 0.13861386138613863,
+        "quartet_error": 0.0356,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0013102030377006458,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 72.52691723778844,
+      "process_peak_rss_bytes": 17301504,
+      "key": "840091aa7666e9b7794217b411f444f8d1f426efebf505a7afd7356a3241c8a2",
+      "result_sha256": "a60dcfbfabcc8891c4ff8c5085d513a56063c53f3b5a7c75bb470bc77d61377b"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 104,
+      "sites": 184,
+      "method": "GeneRax_DTL",
+      "metrics": {
+        "rooted_rf": 38,
+        "rooted_rf_normalized": 0.18627450980392157,
+        "unrooted_rf": 26,
+        "unrooted_rf_normalized": 0.12871287128712872,
+        "quartet_error": 0.1439,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0024818621033409574,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 77.6259631253779,
+      "process_peak_rss_bytes": 17301504,
+      "key": "55e9bbc77c5a491bf618e64d76b65bbb632f5be4452c9e26d540eecfc79b989b",
+      "result_sha256": "12899c83140368c3738b611d82a6d66c3b430ae667b15c63e393f966fda1e452"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 104,
+      "sites": 184,
+      "method": "aioi_DL",
+      "metrics": {
+        "rooted_rf": 40,
+        "rooted_rf_normalized": 0.19607843137254902,
+        "unrooted_rf": 30,
+        "unrooted_rf_normalized": 0.1485148514851485,
+        "quartet_error": 0.07395,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0018504242418969764,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 333.1020380295813,
+      "process_peak_rss_bytes": 26738688,
+      "key": "0837b659dd85a37103efda0b9b8507b25c231f88aae0da0e4dba429b318a0256",
+      "result_sha256": "97de12fd946522a90bcf2a411022ef030cf48f2134873c90906262478751e229"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 104,
+      "sites": 184,
+      "method": "aioi_DTL",
+      "metrics": {
+        "rooted_rf": 54,
+        "rooted_rf_normalized": 0.2647058823529412,
+        "unrooted_rf": 40,
+        "unrooted_rf_normalized": 0.19801980198019803,
+        "quartet_error": 0.124,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.002330493509967363,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 432.50400399044156,
+      "process_peak_rss_bytes": 30212096,
+      "key": "19540121da203e352871ade12e9053022bd0125a327d3c41ea78734e2017eb22",
+      "result_sha256": "46f0921d365082fbf7f5b857469ba8c73e00590db82d8a7aeab73f51b336fc06"
+    },
+    {
+      "family": "large-fig5:HBG635315_sim",
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "model": "WAG",
+      "genes": 104,
+      "sites": 184,
+      "method": "aioi_DTLX",
+      "metrics": {
+        "rooted_rf": 44,
+        "rooted_rf_normalized": 0.21568627450980393,
+        "unrooted_rf": 32,
+        "unrooted_rf_normalized": 0.15841584158415842,
+        "quartet_error": 0.14365,
+        "quartets": 20000,
+        "quartet_total": 4598126,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0024800673125945595,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "wall_seconds": 2949.2326822653413,
+      "process_peak_rss_bytes": 39497728,
+      "key": "476a76a33fdd88a13c9fe65d90d373a22d36430b05f457dbe40f6ef37c4bdc7d",
+      "result_sha256": "ca3064bff7c86f68fec5646395e8f845aa783d672574dae4c42495e551b05b48"
+    }
+  ],
+  "synthetic_WAG": [
+    {
+      "method": "GeneRax_DL",
+      "normal_outputs": 1,
+      "normalized_unrooted_rf": 0.0,
+      "wall_seconds": 513.5191884487867,
+      "peak_rss_mib": 42.0,
+      "key": "a7f7dffb49a97274a49eef1d86362510b8c20c484d422d9b5d80c6e377450300"
+    },
+    {
+      "method": "GeneRax_DTL",
+      "normal_outputs": 1,
+      "normalized_unrooted_rf": 0.003009027081243731,
+      "wall_seconds": 567.0354854241014,
+      "peak_rss_mib": 46.5,
+      "key": "932173fa4185f74e822c43f0df2fde48afab9de5ac75fd0f3c09af0234e23049"
+    },
+    {
+      "method": "aioi_DL",
+      "normal_outputs": 1,
+      "normalized_unrooted_rf": 0.0010030090270812437,
+      "wall_seconds": 970.8884171135724,
+      "peak_rss_mib": 224.17578125,
+      "key": "59a14e65be10fd00dd267ebb35e55d4eb649e3589be65b34bff43a2255d76c52"
+    },
+    {
+      "method": "aioi_DTL",
+      "normal_outputs": 1,
+      "normalized_unrooted_rf": 0.0020060180541624875,
+      "wall_seconds": 1154.5575329177082,
+      "peak_rss_mib": 221.63671875,
+      "key": "8378948ac27a538d260dc316490f2b76c4033bd31efdd4130aa5f9219d285b0c"
+    },
+    {
+      "method": "aioi_DTLX",
+      "normal_outputs": 1,
+      "normalized_unrooted_rf": 0.003009027081243731,
+      "wall_seconds": 5899.525672741234,
+      "peak_rss_mib": 236.76953125,
+      "key": "d77dc989b7f2eba4da374d75f2dbfb96126a665a3849126d0ab4f3bfe010650b"
+    }
+  ],
+  "checks": {
+    "original_rows": 40,
+    "normal_rows_independently_audited": 39,
+    "normal_result_hashes_rechecked_against_audits": 39,
+    "original_output_inventory_seals_rechecked": 40,
+    "audit_receipt_inventories_rechecked": 39,
+    "source_manifest_and_actual_binary_sha_verified": true,
+    "input_role_hashes_and_exact_identity_keys_rechecked": 40,
+    "partial_timeout_metrics_not_imputed": true
+  },
+  "execution_keys": [
+    {
+      "index": 0,
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "bca91e5b815e6d3cc8fdb300e94ff1cec41374dba99a83aed8648fc4430a6a60",
+      "result_sha256": "a52388604471c1de92f601b59a7c7c3a60f872ad6ff08e023bde6a06dd97e793",
+      "audit_sha256": "2d4b3bd9999359f8ec0e24e8d26bce6de380cd06ff33cf169671622548d79452"
+    },
+    {
+      "index": 1,
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "80a890b70f6c4d4c6d3e528d1e49c76069bcb8d50adda0f06c74a0e3c7527e24",
+      "result_sha256": "3987b1fb0481ec441b7c0ade045c6713fad378a5f06e45e76c6b1c428e5f1a6a",
+      "audit_sha256": "376b90b72ba963855b039e55aff4df8aa26ee238f085dc4e67e36162c3d4feeb"
+    },
+    {
+      "index": 2,
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "98b560938199b415fa69b134a7eb35ba44283b740ddde7090463c41788eb3da6",
+      "result_sha256": "60b2b91a97483d74396b02b2a1f191107116a8992e9f49ddd4489070b03d7c1b",
+      "audit_sha256": "c9dae28d084d896031f58256be4f0eaf5705b25f85f3fd86a0f96f7ca34573e0"
+    },
+    {
+      "index": 3,
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "a9a2b68d19a318d306cfb763e4f47c5350f0a982613a1cc962743f46e4fbad96",
+      "result_sha256": "1d585453c8b261ac6748e59c75de0b36ae7e1a69a86cfcc7d05c02b4388211d0",
+      "audit_sha256": "6dff29a65160ada7661c5bc0152b1a911f7696313d3fde32e66aa5e155a95e35"
+    },
+    {
+      "index": 4,
+      "dataset": "large-fig5:HBG518924_sim.fit-LG+G4+I",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "925b9da2df8fbafdcff95d94dcb4d23d9915f6c6ff6df47b371b9a9f5d3daf35",
+      "result_sha256": "04d540eee3dd6a3405734bdf555686b7e197fbd1cb2b2e2fb1a93e91a1109713",
+      "audit_sha256": "95d047d5cbb5f56db6b77c3cf317f22882eb121e05bcca53ac9f2ed035761b59"
+    },
+    {
+      "index": 5,
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "c14d53c1e170f7ddcb01858af652062e2006acdbbaad9437c51a8a8da4c3b543",
+      "result_sha256": "1ce273a81a76b7e82a6c8708dc76cb38aa65a1c70efb4b325bd54e394931a437",
+      "audit_sha256": "bbd29d9dafe387c17738976be96fd6e633147f59d879c8fd8a7602b3f2916df2"
+    },
+    {
+      "index": 6,
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "0ba1ed10658c88d4fd7f68f24f970abe3f0b56988d44d962360e31f87f0b8310",
+      "result_sha256": "f5ae66927f67bc6cb0291e2140a90e0154a653ae66d33a3d3ce30e04b6728c70",
+      "audit_sha256": "5ae37dfcdb227b9c558292d3a03ab028b3bba253bca9af253aae071794c69992"
+    },
+    {
+      "index": 7,
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "b5ff0bd28411b316ae056d9e13bf69d0af8816beef23cf5a27ce07d28055174e",
+      "result_sha256": "05ba7b24eb8d4527cadc2f636a6b095150daa7d28709d1e53b9d14affdca9be9",
+      "audit_sha256": "1cad115aad3efad68491038fe0290e4d4898a19fa2d28b79a73e244cd1770d3c"
+    },
+    {
+      "index": 8,
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "860fc4d9831511f178cf6c5a0c692dcc2991c28ba393491f3604ba2776cbe78c",
+      "result_sha256": "b94b9dd0bca9986081b0a70124abbdd7a7e769ca3bfa3d11f33f0864abfb50af",
+      "audit_sha256": "8f75595e09193198c24d2cf09e8d744ace471471ed69ace2527676b38c4206ae"
+    },
+    {
+      "index": 9,
+      "dataset": "large-fig5:HBG518924_sim.fit-WAG",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "cf04fafdd23b8f14ee3869c68d774f259ea7545145dcc0ca15ada5f2b0e3cc64",
+      "result_sha256": "d61618cd801d0b109df2f195a385c380d5f0eba7de629a4b52b32ae4a7a631f4",
+      "audit_sha256": "0644892f9b7f4e5ae4193f3d218ff3d9907669c93d300f3b321238bb0f73f77c"
+    },
+    {
+      "index": 10,
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "066f4aed3b68632c05fd4db9fabfc4fe7c1eab3aa0aa4a981dd54e8294eefe4e",
+      "result_sha256": "f7745886d66394d68cbe96877b218d8168b0121e23b853a5a52fea0065a6699c",
+      "audit_sha256": "05e9599b6a23d9d6257b213da880c924db7916c40fcbc8e6d9f9cede8b9c1281"
+    },
+    {
+      "index": 11,
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "72640a5736e4eebac92ff96977ed4953022bdaa89cc98caa48775c076528b2bd",
+      "result_sha256": "d46c5bd874d313be2b2ebff1105c5552faeb11f30889cc8fcdcce1007d000ad4",
+      "audit_sha256": "a84a1cf0030c01426e4cd3aefc866854ea5590b2fefbe4a898da7d1b6fafc494"
+    },
+    {
+      "index": 12,
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "d8608ec2bc8f9ba1afdfba779b9d4cacc5abd1946bb05c554046566cea58cacc",
+      "result_sha256": "cff5a8da019e5de9131af90c7d1b51a762ca546e71deb40d6e3af937a19d7efe",
+      "audit_sha256": "8be57b4a4684b534dd23f53be3ab480ec903f2707470da763487c13e4065547c"
+    },
+    {
+      "index": 13,
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "760fe09c06fc9f4d3b558d5af2e5fd850352e72e5393a96ce82b80ccf10d37bd",
+      "result_sha256": "f5e993a476866637dfc8605e07565e88de30cb8b89b6fce6cf72741d2d38c524",
+      "audit_sha256": "133b6b4a8fc8a776396d8f0b9aa01306c4527f68dccf0359f8c2bae1717b4640"
+    },
+    {
+      "index": 14,
+      "dataset": "large-fig5:HBG553490_sim.fit-LG+G4+I",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "2e0fc80a8f1e8ade444092b85649e8261ea314986f6daefa5d3b90f36e6b71c3",
+      "result_sha256": "05d00b0264c0022582217b5135c8918fe73aa1becd49e3abff65e92466f7edab",
+      "audit_sha256": "70f8272207ab7d10eba23c674d4d38501d5b6c50110b5da0fb874a9fd066daef"
+    },
+    {
+      "index": 15,
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "02c8c44a2fbfc88d3df0737db16eff9c6fd1d73f8cdbe59dc7a1e26658875a4a",
+      "result_sha256": "b7338a668ee0478cbc7f25ca15f7f9b735e4ac5bc1c3abb0a7cfa76541eba941",
+      "audit_sha256": "f31b975489027b994f19d44360932a9e9b45ee9ab5c1cf16fe0b46c06796da53"
+    },
+    {
+      "index": 16,
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "f6380a082844110ceed9494f99f88d896a0e68cfe0c386ada0b8e7d15e6517aa",
+      "result_sha256": "c98f303dec6a85c11f58fcb2d8b381d77a202429e8bd9db9385f68c1bbfa9fe0",
+      "audit_sha256": "e8c7231c73c7206d538bbe21d2e2e0a2c1956a434e50786230e5c8c5a784af74"
+    },
+    {
+      "index": 17,
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "b8c7f0d2747b3cd90adaae25eb968b7a646436def2d0ea762b579c7ab1bb7ca4",
+      "result_sha256": "6695b82eb9328d46f6cede77e81c0f7feb6944525f8bdd2153ad15ef9cd7329f",
+      "audit_sha256": "576cae5e96f47e683033e63afff3297e0c5d13b20ad480cf51b63775caf581fd"
+    },
+    {
+      "index": 18,
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "f239ba9093e117d03a0050713dea85327e9ad529e7719fe6f4df0f991f6a6169",
+      "result_sha256": "be20210bb55437950253faeea9ac9e16a3ed072f16c9b36ab74eca1e070b77f7",
+      "audit_sha256": "d8b93bdcca0ca3923a96ce48c5ac54d9f51e9c7807ab0f3012e51898de754b00"
+    },
+    {
+      "index": 19,
+      "dataset": "large-fig5:HBG553490_sim.fit-WAG",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "445a764bb6ca1e1ceaa1096a9fc18678a0a7f93a7b6c5e2ac10552eeb6c49d2a",
+      "result_sha256": "c4077720dc0e94ea686b0a870e7497fe20af0ed10eab736bb5cb303ffb375d27",
+      "audit_sha256": "9b75110ff9e5f479c89e09b2c8c6794177f52af0bc2175cdcf2bd4605dd994ec"
+    },
+    {
+      "index": 20,
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "07194640d630c4d1ce84cf9d445ed7e4018dfc9ea3f8a33da4d48ae056763f4c",
+      "result_sha256": "ed59f7fa183964f106febfe07a935348cb3f0e3b234865de901ea73053146741",
+      "audit_sha256": "491699b05a39e1269ff398948f600a213d470e218595f934216aaeffd4fa6487"
+    },
+    {
+      "index": 21,
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "f9f6c64d3d4452a86e93664bd0ceee81e02997d252cf8944d973ee038b6a9415",
+      "result_sha256": "33dc0776606c088877466275ae18d8af2af5d8f4e7462e95fddbc0c24196b5b1",
+      "audit_sha256": "1e535e62e39839b3f6df5044cb565e8b009a8e2efbbad27c3b7aac3c18335601"
+    },
+    {
+      "index": 22,
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "8eaa0ccc5b8eb7f078069c0eaec2dfcf8d580f022e4ba293c2119bdaef6a8da2",
+      "result_sha256": "46e98d5cf9db19da7d5341f8d3ea40c626532f9ee99f9a57e90bec2a5c6659bb",
+      "audit_sha256": "9cbd13f09d6c2faf65695362c011922eb0cb53b0dbd92365249c76c38f9d0673"
+    },
+    {
+      "index": 23,
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "77e8cfaa2ad2e4d7e60531032c67fe14931599d6b435947e0cd93bd6fe0009d9",
+      "result_sha256": "7a9857acf70c6d4b889f97d7f516ec25b0be46eb902433e834353c213124ac3f",
+      "audit_sha256": "beb43056783dbc6e1b1494e5bf527301ad5cdcabea93a2d028cd6c4a3f105669"
+    },
+    {
+      "index": 24,
+      "dataset": "large-fig5:HBG635315_sim.fit-LG+G4+I",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "3a62b85b66330d7938a5c1226f9dbf1bea378dcfe1b4ce4cca5195cd9dd310d0",
+      "result_sha256": "eecdc3007c2065c93114f3b79b1d392fd5c17135884f1b5638b5c2a63312c10a",
+      "audit_sha256": "e213944531d7589854ade7dac4b3b8b535e95fe72d8221811b16567931979f3b"
+    },
+    {
+      "index": 25,
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "840091aa7666e9b7794217b411f444f8d1f426efebf505a7afd7356a3241c8a2",
+      "result_sha256": "a60dcfbfabcc8891c4ff8c5085d513a56063c53f3b5a7c75bb470bc77d61377b",
+      "audit_sha256": "29276ec371e0c15ae23c00b9a0d95c1806bd5d89b18a03bd10f10c406c481ddf"
+    },
+    {
+      "index": 26,
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "55e9bbc77c5a491bf618e64d76b65bbb632f5be4452c9e26d540eecfc79b989b",
+      "result_sha256": "12899c83140368c3738b611d82a6d66c3b430ae667b15c63e393f966fda1e452",
+      "audit_sha256": "006ff9617e4cb5ba0bcae42e0356e873c6bb9ced3018880ca942b3d93fb6e734"
+    },
+    {
+      "index": 27,
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "0837b659dd85a37103efda0b9b8507b25c231f88aae0da0e4dba429b318a0256",
+      "result_sha256": "97de12fd946522a90bcf2a411022ef030cf48f2134873c90906262478751e229",
+      "audit_sha256": "ee0410994438b7e4d405c4b3f9654baf5ff85e4057f409d50db60aed56ec502e"
+    },
+    {
+      "index": 28,
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "19540121da203e352871ade12e9053022bd0125a327d3c41ea78734e2017eb22",
+      "result_sha256": "46f0921d365082fbf7f5b857469ba8c73e00590db82d8a7aeab73f51b336fc06",
+      "audit_sha256": "efde9101be067955bbf33b111ace369f2e4b8288c8cd1e46a94ffe433d59acde"
+    },
+    {
+      "index": 29,
+      "dataset": "large-fig5:HBG635315_sim.fit-WAG",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "476a76a33fdd88a13c9fe65d90d373a22d36430b05f457dbe40f6ef37c4bdc7d",
+      "result_sha256": "ca3064bff7c86f68fec5646395e8f845aa783d672574dae4c42495e551b05b48",
+      "audit_sha256": "18b389a4c3c15f3e9cdfd00f8463da2c4a007928100a387761006452bd05af36"
+    },
+    {
+      "index": 30,
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "868b08a5d85bb6cfaa595a4a9482ca0c7efb739bcdc91fff7deb404a4b485190",
+      "result_sha256": "7c6607c8d00ce732510e72402321f05c335a2d76459db215867919829eb640ee",
+      "audit_sha256": "b5f39c39e16fa56fead1f70d9c8a8ac4fb5b60cf21b66154dad955c5a59a7f0e"
+    },
+    {
+      "index": 31,
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "258ca87dc842dffca610a7d1c0a350b0df3ce3ffe716956de641b1faab7d9d9f",
+      "result_sha256": "3f7bb3289e4dc463f4fc2f73236a4232284da548234d6432a33b232ec80f50c5",
+      "audit_sha256": "55ffe4f248c14113243d7afe85767b63b12d9994137e9b3976d6bcb60116df6b"
+    },
+    {
+      "index": 32,
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "306d6643bf826fec236d1ea8978843a995df34ad59604a0b548818f913a7109f",
+      "result_sha256": "5a7988a826bc8934e69ba0fa9c2e0049e54c4f58470b6fdf85e6c47a03f5bd95",
+      "audit_sha256": "71585192e1c2bf3ee754743893b0c6e493417b73eb0fba51c9d342ac4de03abf"
+    },
+    {
+      "index": 33,
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "ed9c8339217dec94acf0a7491c8ea5bf56e67a5689a2f4853d94c8e9e35ab320",
+      "result_sha256": "ba8998b0a3ed6cd77c660b68a783d626c6ceb8b69817a6a7f3bb36a4956f19e4",
+      "audit_sha256": "4fc348b44ef97a062d799d86c5a80a15228c518e023ac771e4cc289f2056e988"
+    },
+    {
+      "index": 34,
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "method": "aioi_DTLX",
+      "status": "timeout",
+      "key": "aa94bf1bb0d503f49514cd821ec898c55db30957cac45da4f53828dd37fea33d",
+      "result_sha256": "4457aec12f96c7c4382ee19b18ceb7603b5ce60034fb783fc27c0592c7648c77",
+      "audit_sha256": null
+    },
+    {
+      "index": 35,
+      "dataset": "scale1000:s16-g1000-lg256.fit-WAG",
+      "method": "GeneRax_DL",
+      "status": "success",
+      "key": "a7f7dffb49a97274a49eef1d86362510b8c20c484d422d9b5d80c6e377450300",
+      "result_sha256": "3d2665b33dff3e3dae21db3204390073ffe4ba1804aaaee596489e5dca424510",
+      "audit_sha256": "d5ad86419c5cec99647391e1870babd0101f3537521be6edb814b92f1ab38406"
+    },
+    {
+      "index": 36,
+      "dataset": "scale1000:s16-g1000-lg256.fit-WAG",
+      "method": "GeneRax_DTL",
+      "status": "success",
+      "key": "932173fa4185f74e822c43f0df2fde48afab9de5ac75fd0f3c09af0234e23049",
+      "result_sha256": "218329fc4ba5c9ab1afff8cdcfc42ef44adbfe4d0478a36c4911f5e5d16b4ec0",
+      "audit_sha256": "177a4a9a89a9376fb14a40ae08fda06b107db5670f9ec3d3581988f1aec2168a"
+    },
+    {
+      "index": 37,
+      "dataset": "scale1000:s16-g1000-lg256.fit-WAG",
+      "method": "aioi_DL",
+      "status": "success",
+      "key": "59a14e65be10fd00dd267ebb35e55d4eb649e3589be65b34bff43a2255d76c52",
+      "result_sha256": "85797f5cdf73ade40a2d6352e0c37cfbefb67ad79b1d8cbe53d243932167da94",
+      "audit_sha256": "47d2a5215b13535f8d6af8dc24ac2ba66f2cc9fdec0728b7c06c4ff30ca1a73f"
+    },
+    {
+      "index": 38,
+      "dataset": "scale1000:s16-g1000-lg256.fit-WAG",
+      "method": "aioi_DTL",
+      "status": "success",
+      "key": "8378948ac27a538d260dc316490f2b76c4033bd31efdd4130aa5f9219d285b0c",
+      "result_sha256": "6a2bd7195ed205a0b8f3a238546c6cd4de5bf963ef7d70889f71332884230f73",
+      "audit_sha256": "83e6389d3a1086e25c7a2e28b3b9c7f546d4a6d45d741e142207e19179bb3eb1"
+    },
+    {
+      "index": 39,
+      "dataset": "scale1000:s16-g1000-lg256.fit-WAG",
+      "method": "aioi_DTLX",
+      "status": "success",
+      "key": "d77dc989b7f2eba4da374d75f2dbfb96126a665a3849126d0ab4f3bfe010650b",
+      "result_sha256": "40a084304fbae5c365f6d8d77ce98cf430b50f0194b4be02aad4a16327329549",
+      "audit_sha256": "d21f7b35417066f5bfd1b1bdeb955b38fde24ed826bc87a09743c9b96751783a"
+    }
+  ],
+  "concurrency_erratum": "Originalmaximum_workers8notglobalcap; potential12/observedpeak10, all1CPU. Timingsdistributedshared-node1repeat, exactELFlibrariesmaydiffer. Descriptive, no causal speedratio.",
+  "raw_snapshot": {
+    "archive": "completed-five-snapshot-20261024T070606Z.tar.gz",
+    "sha256": "985932950d15675e1cffd56b975f7a10fba8c8c593b659b8d10ce3ed5eb0dffb",
+    "all_inventory_hashes_verified": true
+  },
+  "limits": [
+    "ThreeprospectivelylargestFig5families,notfull100familycohort;nooverallaccuracy-superiorityclaim.",
+    "OriginalLG1000DTLXtimeoutmeanscompleted-inputselectionexcludeshardestunfinishedcell;donotgeneralizetimeaveragestoall8inputs.",
+    "Stopcriteria/search/optimizationworkdifferbetweentools;normalstoppingdoesnotproveglobaloptimality.",
+    "ExactELFcontextsrecorded/auditedperrun,notassumedidenticalbetweennodes."
+  ]
+}

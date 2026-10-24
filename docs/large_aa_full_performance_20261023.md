@@ -9,6 +9,54 @@ primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
+## Matched completed-input readout, 2026-10-24 16:06 JST
+
+The actual experimental0.1.7-dev binary has39 normal independently audited
+outputs and one original timeout among40 planned analyses. A fresh checksum/key
+and audit-seal readout finds **7/8 inputs with all five methods normal**: all six
+Fig.5 family/model conditions and the synthetic WAG input. The incomplete LG
+synthetic input is retained as4normal/1timeout and excluded from every method's
+common-input means. No pending retry is treated as completed. The three Fig.5
+families are independent units; two model conditions do not create six families.
+
+| Method | LG+G4+I mean normalized unrooted RF | Mean process seconds | WAG mean normalized unrooted RF | Mean process seconds |
+|---|---:|---:|---:|---:|
+| GeneRax DL |.42646|224.41|.13799|41.06|
+| GeneRax DTL |.19702|205.66|**.08155**|55.31|
+| aioi DL |.22380|1032.93|.11231|222.52|
+| aioi DTL |.23016|1291.79|.14813|321.01|
+| aioi DTLX |**.17736**|4162.55|.13010|1545.85|
+
+Each cell averages the same3/3 Fig.5 families equally. Lower RF is better.
+For LG, aioi DTLX has the lowest mean, but its paired results versus GeneRax DTL
+are one better, one equal and one worse. For WAG, aioi DTL and DTLX each have
+higher RF than GeneRax DTL in all three families. These size-selected three-family
+results do not establish an overall accuracy advantage.
+
+The separately completed synthetic1000-gene/256-site WAG input gives:
+
+| Method | Normal outputs / planned | Normalized unrooted RF | Process seconds | Peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL |1/1|**.000000**|513.52|42.00|
+| GeneRax DTL |1/1|.003009|567.04|46.50|
+| aioi DL |1/1|.001003|970.89|224.18|
+| aioi DTL |1/1|.002006|1154.56|221.64|
+| aioi DTLX |1/1|.003009|5899.53|236.77|
+
+This is a scale fixture starting at truth, not a DTL simulation or a fourth
+Fig.5 family; it is excluded from the Fig.5 means. All35 observations in these
+two tables stop normally before their21540s external ceilings. Each requests
+one CPU; Fig.5 jobs request1GiB and the WAG scale jobs8GiB. Times are descriptive,
+single-repetition, distributed shared-node observations with different exact
+ELF contexts and tool-specific search/stopping work. They are not causal kernel
+speed or matched consumed-compute measurements. Existing fixed-work experiments
+remain the controlled evidence for the optimization candidates.
+
+All40 execution identities/input and output inventories and the39 normal
+result/audit hashes were rechecked, without repeating inference or mathematical
+audits. The actual binary is unchanged from the external two-candidate study.
+[Per-family values, exact keys, statuses and aggregation proof](validation/large-aa-completed-five-20261024.json).
+
 ## External 0.1.7-dev: 1000-tip LG completions
 
 At 2026-10-24T06:47Z, the experimental first-two GNU binary has **39/40 normal,

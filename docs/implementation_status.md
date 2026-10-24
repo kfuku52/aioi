@@ -2,6 +2,17 @@
 
 ## Large-AA full inference: baseline and external probes (2026-10-23/24)
 
+The2026-10-24T07:06Z completed-input readout rechecks all40 execution/input/output
+inventories and39 normal result/audit seals. All five methods share7/8 completed
+inputs:3Fig.5families×2models plus a separate synthetic WAG scale input. The LG
+scale input remains4normal/1timeout and is excluded uniformly. Family-weighted
+Fig.5 RF favors DTLX on LG (.17736 vs GeneRax DTL.19702, paired1better/1equal/1worse)
+and GeneRax DTL on WAG (.08155 vs DTLX.13010, all3families favor GeneRax).
+Runtime tables use actual new-binary completions, one CPU/one repetition, and
+remain descriptive shared-node timings. No inference or prior successful tests
+are repeated. [Matched all-five completed readout](five_method_comparison.md),
+[validation](validation/large-aa-completed-five-20261024.json).
+
 At2026-10-24T06:47Z the experimental first-two GNU source has39/40 normal,
 independently audited outputs. Its1000-gene/256-site LG+G4+I DL fit completes in
 30591.65s, one CPU and884.11MiB peak RSS, with normal stopping after366 rounds.
