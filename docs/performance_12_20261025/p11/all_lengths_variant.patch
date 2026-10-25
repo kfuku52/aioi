@@ -1,0 +1,11 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -200,6 +200,8 @@
+         } else if(node.children.size()==2) {
+             auto left=self(self,node.children[0]),right=self(self,node.children[1]);
+             if(right<left) std::swap(left,right);
++            if(left.size()<=result.max_size()-3 && right.size()<=result.max_size()-3-left.size())
++                result.reserve(left.size()+right.size()+3);
+             result="(";result+=left;result+=",";result+=right;result+=")";
+         } else {
+             std::vector<std::string> children; for(auto c:node.children) children.push_back(self(self,c));

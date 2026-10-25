@@ -1,0 +1,24 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -758,9 +758,19 @@
+     result.log_scale=u.log_scale+v.log_scale+label_scale;
+     std::vector<double> source(p.n,0),um_storage,vm_storage;
+     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
+-    p.recipient_pair_means(u.values,v.values,um,vm);
++    // A zero transfer propensity makes recipient means irrelevant for ordinary
++    // normalized inside values. Keep the public join path for arbitrary inputs,
++    // including overflow/nonfinite and signed-zero behavior; gradients still
++    // need recipient means at T=0 and deliberately do not use this shortcut.
++    const auto normalized=[&](const std::vector<double>& values) {
++        return values.size()==p.n&&std::all_of(values.begin(),values.end(),[](double x) {
++            return x>=0&&x<=1&&!std::signbit(x);
++        });
++    };
++    const bool zero_transfer=p.triangular&&normalized(u.values)&&normalized(v.values);
++    if(!zero_transfer) p.recipient_pair_means(u.values,v.values,um,vm);
+     for(std::size_t i=0;i<p.n;++i) {
+-        const double wu=um[i],wv=vm[i];
++        const double wu=zero_transfer?0:um[i],wv=zero_transfer?0:vm[i];
+         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
+         const auto& c=p.species.nodes[i].children;
+         if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
