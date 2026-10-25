@@ -1,5 +1,49 @@
 # Implementation status
 
+<!-- BEGIN INTEL COMPACT 20261025 -->
+## 2026-10-25 Intel compact tips and exact AVX state/partial (0.1.8-dev)
+
+Implemented in an isolated worktree from `0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f`:
+compact BEAGLE tips for fully unambiguous observations, safe singleton-root
+materialization, allocation-failure/replacement ownership repair, and the
+runtime-guarded20-state AVX state/partial kernel with unchanged even/odd sum
+order and no FMA. Ambiguous tips retain partials. The CPU plugin now owns its
+thread linkage; the verified RHEL8 prerequisite is applied to both timing engines.
+`AIOI_ENABLE_COMPACT_TIPS=OFF` preserves the old tip representation. No public
+model/default, candidate order or evaluation budget changes. No commit/push.
+
+Actual Intel Xeon6966P-C/GCC13.2/CPU1 evidence: fixed24 conditions,288/288
+success,120 measured pairs with exact work/numeric checks, inner time ratio
+0.8698 and whole-process ratio0.9113. Every condition median improves; max
+median RSS ratio1.0. The compact-only predecessor is rejected and preserved
+(288 success but inner ratio1.1143). Complete inference60/60 success,25 measured
+pairs plus5 warmup pairs, identical scientific JSON/tree/trace/work. AA8/16 DL
+wall ratios0.9699/0.9610 and RSS ratios0.8872/0.8688; DNA DL/DTL/DTLX
+0.9938/1.0022/1.0129 gives no material whole-inference improvement. These small
+registered controls do not establish general AA/large-family or GeneRax parity.
+Native outside remains24–32% in separate single-run AA diagnostics.
+
+Validation: Intel Release58/58, Intel compact-OFF/SIMD-OFF Release53/53,
+macOS Release plus development references72/72, auxiliary Ubuntu x86_64
+ASan+UBSan+LSan13/13 with active assertions/leak detection. The Intel sanitizer
+job is explicitly interrupted (SGE virtual-shadow limit, accounting exit152),
+not a pass. macOS relocated empty-PATH likelihood evaluation passes. Native
+builds do not require Python; Intel relocated packaging and physical pre-AVX
+hardware remain unverified. Original bundle21 hashes and baseline2037 files
+are preserved. The measured product source matches the current code hashes.
+
+Fresh actual-candidate five-method scientific regression on macOS: standing112
+inputs/20families,560 success; existing AA2 controls,9 success and1 AA16-DTLX
+60s timeout. Reuse/import0; all570 keys/inventories,1138 independent RF and341
+fresh final-state checks pass. Equal wall limits are distinct from equal
+consumed CPU/evaluation counts. macOS timings are not Intel forecasts.
+
+[Implementation and measured limits](intel_beagle_compact_20261025.md),
+[machine-readable evidence](validation/intel-beagle-compact-20261025.json),
+[all-five-method readout](five_method_comparison.md#intel-compact-20261025),
+[registered reproduction workflow](../benchmarks/intel_beagle_compact_20261025/README.md).
+<!-- END INTEL COMPACT 20261025 -->
+
 <!-- BEGIN TREE SEARCH KERNELS 20261025 -->
 ## 2026-10-25 樹形探索12案の選別（0.1.8-dev）
 

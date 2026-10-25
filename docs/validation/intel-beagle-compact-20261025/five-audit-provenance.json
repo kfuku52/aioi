@@ -1,0 +1,12 @@
+{
+  "driver_sha256": "fc739d47bafc4807ded1650584ebfcd34720904520860d982c4903759f68d642",
+  "support_path": "/opt/benchmark/user/repos/aioi/benchmarks/performance_round2_20261023/audit.py",
+  "support_sha256": "e9a9e9914440ad1ccb1e21cc911d4da3ac56a1932d45f84efdb645b1caebb219",
+  "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
+  "root": "/opt/benchmark/user/worktrees/snapshot/aioi",
+  "data_root": "/opt/benchmark/user/repos/aioi",
+  "panels": [
+    "five-v4",
+    "five-aa-v4"
+  ]
+}

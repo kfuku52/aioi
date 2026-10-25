@@ -351,6 +351,7 @@ struct SequenceLikelihood::Impl {
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
+    std::vector<unsigned char> compact_root_pending;
     std::vector<double> matrix_lengths,native_lengths;
     // A per-node exact signature, not a hash of a serialized subtree. Tokens
     // are never recycled, including across rollback, resizing or model updates.
@@ -660,19 +661,39 @@ struct SequenceLikelihood::Impl {
     void initialize_backend() {
         if(handle>=0) return;
         const int tips=static_cast<int>(patterns.taxa.size());
+        std::vector<unsigned char> compact(static_cast<std::size_t>(tips),0);
+#if AIOI_ENABLE_COMPACT_TIPS
+        for(int tip=0;tip<tips;++tip) {
+            compact[static_cast<std::size_t>(tip)]=std::all_of(patterns.masks.begin(),patterns.masks.end(),[&](const auto& column) {
+                const auto mask=column[static_cast<std::size_t>(tip)];
+                return std::has_single_bit(mask)&&static_cast<std::size_t>(std::countr_zero(mask))<substitution.states;
+            });
+        }
+#endif
+        const int compact_count=static_cast<int>(std::count(compact.begin(),compact.end(),1));
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
-        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1),0,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips,nullptr,0,flags,flags,&info);
+        // Keep every buffer ID and the internal workspace unchanged. Only tip
+        // storage and the exact state/state or state/partial kernel differ.
+        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips,nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
             for(int tip=0;tip<tips;++tip) {
+                if(compact[static_cast<std::size_t>(tip)]) {
+                    std::vector<int> states(patterns.masks.size());
+                    for(std::size_t site=0;site<states.size();++site)
+                        states[site]=std::countr_zero(patterns.masks[site][static_cast<std::size_t>(tip)]);
+                    checked(beagleSetTipStates(handle,tip,states.data()),"compact tip states");
+                    continue;
+                }
                 std::vector<double> partial(patterns.masks.size()*substitution.states);
                 for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<substitution.states;++state)
                     partial[site*substitution.states+state]=(patterns.masks[site][static_cast<std::size_t>(tip)]&(std::uint64_t{1}<<state))?1:0;
                 checked(beagleSetTipPartials(handle,tip,partial.data()),"tip partials");
             }
+            compact_root_pending=std::move(compact);
             checked(beagleSetPatternWeights(handle,patterns.weights.data()),"pattern weights");
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
@@ -685,6 +706,7 @@ struct SequenceLikelihood::Impl {
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
         drop(matrix_lengths);drop(native_lengths);drop(dependencies);drop(node_tokens);
+        drop(compact_root_pending);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);
@@ -946,6 +968,15 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
     if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
     const int root=buffer[tree.root],zero=0;double result=0;
+    // A leaf may itself be the root, including a public-API subtree query.
+    // BEAGLE's root integrator reads partials, even when pruning uses states.
+    if(tree.nodes[tree.root].leaf()&&impl_->compact_root_pending[static_cast<std::size_t>(root)]) {
+        std::vector<double> partial(patterns.masks.size()*s.states);
+        for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<s.states;++state)
+            partial[site*s.states+state]=(patterns.masks[site][static_cast<std::size_t>(root)]&(std::uint64_t{1}<<state))?1:0;
+        checked(beagleSetTipPartials(impl_->handle,root,partial.data()),"root tip partials");
+        impl_->compact_root_pending[static_cast<std::size_t>(root)]=0;
+    }
     checked(beagleCalculateRootLogLikelihoods(impl_->handle,&root,&zero,&zero,&cumulative,1,&result),"root likelihood");
     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}

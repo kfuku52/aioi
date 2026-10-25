@@ -14,6 +14,35 @@ public:
     const long getFlags() override {return (Base::getFlags()&~BEAGLE_FLAG_VECTOR_NONE)|BEAGLE_FLAG_VECTOR_AVX;}
 protected:
     __attribute__((target("avx,no-fma")))
+    void calcStatesPartials(double* dest,const int* states,const double* m1,
+        const double* p2,const double* m2,int start,int end) override {
+        const auto bytes=static_cast<std::uintptr_t>(kPatternCount)*20*static_cast<std::uintptr_t>(kCategoryCount)*sizeof(double);
+        const auto d=reinterpret_cast<std::uintptr_t>(dest),b=reinterpret_cast<std::uintptr_t>(p2);
+        if(d<b+bytes&&b<d+bytes) {
+            Base::calcStatesPartials(dest,states,m1,p2,m2,start,end);return;
+        }
+        alignas(32) std::array<double,400> transposed;
+        for(int cat=0;cat<kCategoryCount;++cat) {
+            const auto* q1=m1+cat*kMatrixSize;const auto* q2=m2+cat*kMatrixSize;
+            for(int j=0;j<20;++j) for(int i=0;i<20;++i) transposed[j*20+i]=q2[i*21+j];
+            const auto offset=static_cast<std::size_t>(cat)*20*static_cast<std::size_t>(kPatternCount);
+            for(int site=start;site<end;++site) {
+                const auto v=offset+static_cast<std::size_t>(site)*20;const int state=states[site];
+                for(int i=0;i<20;i+=4) {
+                    auto a=_mm256_setzero_pd(),bpart=_mm256_setzero_pd();
+                    for(int j=0;j<20;j+=4) {
+                        a=_mm256_add_pd(a,_mm256_mul_pd(_mm256_load_pd(transposed.data()+j*20+i),_mm256_set1_pd(p2[v+j])));
+                        bpart=_mm256_add_pd(bpart,_mm256_mul_pd(_mm256_load_pd(transposed.data()+(j+1)*20+i),_mm256_set1_pd(p2[v+j+1])));
+                        a=_mm256_add_pd(a,_mm256_mul_pd(_mm256_load_pd(transposed.data()+(j+2)*20+i),_mm256_set1_pd(p2[v+j+2])));
+                        bpart=_mm256_add_pd(bpart,_mm256_mul_pd(_mm256_load_pd(transposed.data()+(j+3)*20+i),_mm256_set1_pd(p2[v+j+3])));
+                    }
+                    const auto tip=_mm256_setr_pd(q1[i*21+state],q1[(i+1)*21+state],q1[(i+2)*21+state],q1[(i+3)*21+state]);
+                    _mm256_storeu_pd(dest+v+i,_mm256_mul_pd(tip,_mm256_add_pd(a,bpart)));
+                }
+            }
+        }
+    }
+    __attribute__((target("avx,no-fma")))
     void calcPartialsPartials(double* dest,const double* p1,const double* m1,
         const double* p2,const double* m2,int start,int end) override {
         const auto bytes=static_cast<std::uintptr_t>(kPatternCount)*20*static_cast<std::uintptr_t>(kCategoryCount)*sizeof(double);

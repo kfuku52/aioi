@@ -6,8 +6,11 @@ The full license is installed as share/aioi/licenses/beagle-LICENSE.txt.
 Modifications: minimal CPU target definitions; resource benchmarking omitted;
 generated source overlays exclude its API, resolve plugins beside the core,
 and use an unsigned resource-flag mask to avoid signed-shift undefined behavior.
+Ownership repairs cover replacement allocations, including compact tip states;
+the CPU plugin links its own platform thread dependency.
 Upstream GPU/JNI/OpenMP/SSE/AVX targets are omitted. An aioi MIT-licensed
-20-state kernel extends the generic CPU implementation with guarded AVX. benchmark/linalg.cpp, with MrBayes/PAUP
+20-state kernels extend generic partial/partial and state/partial operations
+with guarded AVX. benchmark/linalg.cpp, with MrBayes/PAUP
 provenance notes, is not compiled or shipped. See docs/dependency_audit.md and
 cmake/Beagle.cmake for the exact build boundary.
 

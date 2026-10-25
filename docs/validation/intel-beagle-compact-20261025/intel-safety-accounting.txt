@@ -1,0 +1,73 @@
+==============================================================
+qname                    mjobs.q             
+hostname                 node-d614ei
+group                    benchmark-group
+owner                    benchmark-user
+project                  NONE                
+department               defaultdepartment   
+jobname                  aioi-intel-safety-v4
+jobnumber                130498293           
+taskid                   undefined
+pe_taskid                NONE                
+account                  sge                 
+priority                 0                   
+cwd                      /opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025
+submit_host              pmg02i              
+submit_cmd               orgqsub -terse -m n -r n -cwd -hold_jid 130498212 -q mjobs.q@node-d614ei -pe def_slot 2 -l cpu_arch=xeon,mem_req=4G,s_vmem=4G,h_rt=01:00:00 -N aioi-intel-safety-v4 -o safety-v4.stdout -e safety-v4.stderr intel_safety_v4.sh
+qsub_time                10/25/2026 21:11:22.409
+start_time               10/25/2026 21:11:53.374
+end_time                 10/25/2026 21:15:38.701
+exec_host_list           node-d614ei:2            
+granted_pe               def_slot            
+slots                    2                   
+hard_resources           cpu_arch=xeon,h_rt=3600,mem_req=4G,s_vmem=4G
+soft_resources           NONE                
+hard_queues              mjobs.q@node-d614ei      
+soft_queues              NONE                
+granted_req.             NONE                
+failed                   100 : assumedly after job
+deleted_by               NONE
+exit_status              152                 
+ru_wallclock             225.327      
+ru_utime                 407.765      
+ru_stime                 23.911       
+ru_maxrss                837196              
+ru_ixrss                 0                   
+ru_ismrss                0                   
+ru_idrss                 0                   
+ru_isrss                 0                   
+ru_minflt                9138078             
+ru_majflt                53                  
+ru_nswap                 0                   
+ru_inblock               2858752             
+ru_oublock               6109888             
+ru_msgsnd                0                   
+ru_msgrcv                0                   
+ru_nsignals              0                   
+ru_nvcsw                 14454               
+ru_nivcsw                15331               
+wallclock                227.359      
+cpu                      431.676      
+mem                      39298.364         
+io                       18.015            
+iow                      0.000             
+ioops                    1651867             
+maxvmem                  40.001T
+maxrss                   1.246G
+maxpss                   0.000
+arid                     undefined
+arname                   NONE
+jc_name                  NONE
+bound_cores              NONE
+resource_map             NONE
+devices                  NONE
+gpus                     NONE
+gpu_usage                NONE
+failcnt                  0                   
+memsw.failcnt            0                   
+max_usage_in_bytes       0.000
+memsw.max_usage_in_bytes 0.000
+max_cgroups_memory       0.000
+hold_jid                 130498212           
+orig_exec_time           -/-
+exec_time                -/-

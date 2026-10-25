@@ -1,0 +1,49 @@
+[
+  {
+    "name": "reference-configure",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/worktrees/snapshot/aioi",
+      "-B",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-release",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+      "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "reference-build",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-release",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "reference-ctest",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-release",
+      "--output-on-failure",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "candidate-install",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--install",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-release",
+      "--prefix",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-install"
+    ],
+    "exit_code": 0
+  }
+]

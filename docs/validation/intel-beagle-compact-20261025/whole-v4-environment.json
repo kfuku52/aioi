@@ -1,0 +1,42 @@
+{
+  "started_at_utc": "2026-10-25T12:22:54.393171+00:00",
+  "host": "node-2f398",
+  "cpuinfo": "processor\t: 0\nvendor_id\t: GenuineIntel\ncpu family\t: 6\nmodel\t\t: 173\nmodel name\t: Intel(R) Xeon(R) 6966P-C\nstepping\t: 1\nmicrocode\t: 0x1000434\ncpu MHz\t\t: 3600.000\ncache size\t: 442368 KB\nphysical id\t: 0\nsiblings\t: 96\ncore id\t\t: 0\ncpu cores\t: 96\napicid\t\t: 0\ninitial apicid\t: 0\nfpu\t\t: yes\nfpu_exception\t: yes\ncpuid level\t: 36\nwp\t\t: yes\nflags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 ds_cpl vmx smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 intel_ppin cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced tpr_shadow flexpriority ept vpid ept_ad fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect user_shstk avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts hfi vnmi avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr ibt amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities\nvmx flags\t: vnmi preemption_timer posted_intr invvpid ept_x_only ept_ad ept_1gb ept_5level flexpriority apicv tsc_offset vtpr mtf vapic ept vpid unrestricted_guest vapic_reg vid ple shadow_vmcs pml ept_violation_ve ept_mode_based_exec tsc_scaling usr_wait_pause notify_vm_exiting ipi_virt\nbugs\t\t: spectre_v1 spectre_v2 spec_store_bypass swapgs bhi spectre_v2_user old_microcode vmscape\nbogomips\t: 6200.00\nclflush size\t: 64\ncache_alignment\t: 64\naddress sizes\t: 52 bits physical, 57 bits virtual\npower management:",
+  "affinity": [
+    0
+  ],
+  "engines": {
+    "baseline": {
+      "path": "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/build-baseline/aioi",
+      "sha256": "b0233af8467ed82a391923c7984c306093e904c9e3b02e8ae5c1710ce156d606",
+      "libraries": {
+        "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/build-baseline/lib/libhmsbeagle-cpu.so.41.0.0": "07402f4b2ae87e546b7651c0a4142215f4d60adebd1e39b3036637a6689af6c7",
+        "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/build-baseline/lib/libhmsbeagle.so.1": "aad0252c4eeabeef7390b7f1fe7c28161a251e9a071a7bf08f33ab607d1ef68a",
+        "/usr/lib64/ld-2.28.so": "ea350b06836b9ab15f6c4ff3f09ac54c82db39053f728c4828e6b96020b1385d",
+        "/usr/lib64/libc-2.28.so": "fad8eac96a62e70e04d149ff6e3b719e1eb9122988e0bc4157d8314d31ee65f2",
+        "/usr/lib64/libdl-2.28.so": "1b1f37eabfe43191acfde11b5670e9789d968848359367635288a742b07b871e",
+        "/usr/lib64/libm-2.28.so": "19edf6a2b78b52812f9c07b39ad4b504a203d4d7480b97b1544cd67a5aa31cad",
+        "/usr/lib64/libpthread-2.28.so": "11f299e6c3b98fc6b1f1bd408e44e440cd90a781dd72561f02fc0aa825272799",
+        "/usr/local/package/gcc/13.2.0/lib64/libgcc_s.so.1": "9173836dc25e6f634afb13475c1d41f41a44dd9cd00cfc096e098acb6db29343",
+        "/usr/local/package/gcc/13.2.0/lib64/libstdc++.so.6.0.32": "6126d81d058078467252e904c287937251b007a9fb0d36b92af96b37a15990d3"
+      }
+    },
+    "candidate": {
+      "path": "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/build-candidate-v4/aioi",
+      "sha256": "be163d61a66713b664a87471b1f609cbd65634db0674aa86c0cd4d0ba108b977",
+      "libraries": {
+        "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/build-candidate-v4/lib/libhmsbeagle-cpu.so.41.0.0": "896105ac1d7ae41b76f5cc4d3250f0e14b4990f0a4a6eb81ce419539e174301f",
+        "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/build-candidate-v4/lib/libhmsbeagle.so.1": "aad0252c4eeabeef7390b7f1fe7c28161a251e9a071a7bf08f33ab607d1ef68a",
+        "/usr/lib64/ld-2.28.so": "ea350b06836b9ab15f6c4ff3f09ac54c82db39053f728c4828e6b96020b1385d",
+        "/usr/lib64/libc-2.28.so": "fad8eac96a62e70e04d149ff6e3b719e1eb9122988e0bc4157d8314d31ee65f2",
+        "/usr/lib64/libdl-2.28.so": "1b1f37eabfe43191acfde11b5670e9789d968848359367635288a742b07b871e",
+        "/usr/lib64/libm-2.28.so": "19edf6a2b78b52812f9c07b39ad4b504a203d4d7480b97b1544cd67a5aa31cad",
+        "/usr/lib64/libpthread-2.28.so": "11f299e6c3b98fc6b1f1bd408e44e440cd90a781dd72561f02fc0aa825272799",
+        "/usr/local/package/gcc/13.2.0/lib64/libgcc_s.so.1": "9173836dc25e6f634afb13475c1d41f41a44dd9cd00cfc096e098acb6db29343",
+        "/usr/local/package/gcc/13.2.0/lib64/libstdc++.so.6.0.32": "6126d81d058078467252e904c287937251b007a9fb0d36b92af96b37a15990d3"
+      }
+    }
+  },
+  "protocol_sha256": "6090da617b73b66d8ec0325cf1917b7d3334bfe55753a201a365c57e413aa94b",
+  "driver_sha256": "03a82c7ca58b27e66223537793375948ba85f5823ca5507e83554d3e79fb3e9b"
+}

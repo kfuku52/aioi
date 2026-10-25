@@ -1,0 +1,415 @@
+{
+  "date": "2026-10-25",
+  "phase": "Implemented, measured and locally validated; no commit or push",
+  "version": "0.1.8-dev",
+  "baseline_commit": "0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f",
+  "baseline_prerequisite": "Only explicit CPU plugin Threads::Threads linkage applied symmetrically; original baseline archive and failing RHEL loader logs retained. Same GCC runtime build RPATH.",
+  "production_target": "Intel x86_64 CPU; user production model/core allocation unspecified",
+  "measured_host": {
+    "host": "node-2f398",
+    "vendor": "GenuineIntel",
+    "model": "Intel Xeon 6966P-C",
+    "os": "RHEL8.10",
+    "compiler": "GCC13.2.0",
+    "cpu_workers": 1,
+    "cpu_affinity": "One allocated CPU, exact ID in environment files",
+    "build_and_test_host": "node-d614e",
+    "limitations": "Shared-node and filesystem load from other users uncontrolled; no physical pre-AVX test."
+  },
+  "measurement_dates": {
+    "measure-v4": {
+      "first_attempt_started_at_utc": "2026-10-25T12:19:06.075188+00:00",
+      "last_attempt_started_at_utc": "2026-10-25T12:22:50.661515+00:00"
+    },
+    "whole-v4": {
+      "first_attempt_started_at_utc": "2026-10-25T12:22:54.398933+00:00",
+      "last_attempt_started_at_utc": "2026-10-25T12:31:11.765663+00:00"
+    }
+  },
+  "source": {
+    "candidate_source_archive_sha256": "b5ba1fcc4c2df4e24ba3c19b1fd7f36cd7e5eb2129e95d6678d0026e07386107",
+    "baseline_source_archive_sha256": "3c8818f244f068c0cf395cc7ddd429dee8e2ec0991e9b07dbb076d5d2f96bbd2",
+    "beagle_source_archive_sha256": "113bfd35133ee2e661313d2adbb28b7003b7cb5d8789401244c2e03a19cff6ed",
+    "numeric_product_and_tests": {
+      "CMakeLists.txt": "90153d9d822c00b295e91e56383ca46970768a71f5f33cb4ff84fb2ebc910690",
+      "cmake/Beagle.cmake": "0cfb49eafee6c10f62e0cf68a579ac2a3be0ed3c14a167143d8f77c5773f1b89",
+      "cmake/beagle_avx20.cpp": "683d7e52409f8405353159b6729874ac9a04626ef357de5fff2276adc02e9baf",
+      "src/sequence/likelihood.cpp": "8ed9040fb97ad432272a506224d6642c1b70a86c0f1fbc467ca50d026fe9c08d",
+      "tests/unit/sequence_compact_tests.cpp": "6f39da4dd6509296ada0398180be2bf1e9050f92260f3601be4808922454dd7f",
+      "tests/unit/beagle_compact_allocation_tests.cpp": "30d6980fe35ef6a029c5d0e9d884aade41817bcb102f92bf338f3d714c695273",
+      "tests/unit/beagle_state_kernel_tests.cpp": "e354ffc84325ac9e0bc12b2496d1cf42a30567ff5a4e6c156d3a227c77ec7133"
+    },
+    "current_product_matches_measured_v4": true,
+    "changes_after_measurement": "Documentation and validation harness only; no product code changes."
+  },
+  "adoption": "V4 passes registered fixed-work>=5% improvement, each cell regression<=5%, RSS regression<=10%, equivalent outputs. No general inference speedup or GeneRax parity claimed.",
+  "metrics": {
+    "fixed_work": {
+      "planned_processes": 288,
+      "warmup_processes": 48,
+      "measured_processes": 240,
+      "measured_pairs": 120,
+      "conditions": 24,
+      "statuses": {
+        "success": 288,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "not-run": 0
+      },
+      "scientific_or_work_differences": 0,
+      "geometric_median_inner_ratio": 0.8697982776828764,
+      "geometric_median_process_wall_ratio": 0.9112584075322433,
+      "worst_cell_median_inner_ratio": 0.97321048332843,
+      "worst_cell_median_process_wall_ratio": 0.9848300740700453,
+      "worst_cell_median_rss_ratio": 1.0
+    },
+    "whole_inference": {
+      "planned_processes": 60,
+      "warmup_processes": 10,
+      "measured_processes": 50,
+      "measured_pairs": 25,
+      "exact_pairs_including_warmup": 30,
+      "statuses": {
+        "success": 60,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "not-run": 0
+      },
+      "scientific_tree_trace_work_differences": 0,
+      "cells": [
+        {
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DL",
+          "completed_measured_pairs": 5,
+          "wall_ratios": [
+            0.9937980976701195,
+            0.9970164082954557,
+            0.9757132530423118,
+            0.9932839868219848,
+            0.9973525594381399
+          ],
+          "median_wall_ratio": 0.9937980976701195,
+          "median_rss_ratio": 1.0
+        },
+        {
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DTL",
+          "completed_measured_pairs": 5,
+          "wall_ratios": [
+            1.0046992294757378,
+            0.9648016201998987,
+            1.0014453808921733,
+            1.0059324243138692,
+            1.0022357764835683
+          ],
+          "median_wall_ratio": 1.0022357764835683,
+          "median_rss_ratio": 1.0
+        },
+        {
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DTLX",
+          "completed_measured_pairs": 5,
+          "wall_ratios": [
+            1.0102305321309417,
+            1.0128991255059185,
+            1.0148390868793964,
+            1.006322215169315,
+            1.020407693388368
+          ],
+          "median_wall_ratio": 1.0128991255059185,
+          "median_rss_ratio": 1.0
+        },
+        {
+          "dataset": "fresh-aa-adoption:AA-8",
+          "method": "aioi_DL",
+          "completed_measured_pairs": 5,
+          "wall_ratios": [
+            0.9706928288722725,
+            0.9631942391580357,
+            0.9723747566117518,
+            0.9698822624182399,
+            0.9599742677072058
+          ],
+          "median_wall_ratio": 0.9698822624182399,
+          "median_rss_ratio": 0.8872241895941161
+        },
+        {
+          "dataset": "fresh-aa-adoption:AA-16",
+          "method": "aioi_DL",
+          "completed_measured_pairs": 5,
+          "wall_ratios": [
+            0.9850235976059145,
+            0.9628234095766711,
+            0.9403892698207083,
+            0.9521249063917062,
+            0.9609699602390488
+          ],
+          "median_wall_ratio": 0.9609699602390488,
+          "median_rss_ratio": 0.8688362376999615
+        }
+      ]
+    },
+    "diagnostic_profiles": {
+      "repetitions_per_variant_input": 1,
+      "not_in_primary_timing": true,
+      "inclusive_times_overlap": true,
+      "exclusive": [
+        {
+          "dataset": "AA-8",
+          "variant": "baseline",
+          "exclusive_total_seconds": 13.840667133,
+          "sequence_evaluate_exclusive_seconds": 3.147350487,
+          "edge_outside_exclusive_seconds": 4.214691785,
+          "edge_outside_fraction": 0.30451507463473365
+        },
+        {
+          "dataset": "AA-8",
+          "variant": "candidate",
+          "exclusive_total_seconds": 13.167637006000001,
+          "sequence_evaluate_exclusive_seconds": 2.641576092,
+          "edge_outside_exclusive_seconds": 4.204310104,
+          "edge_outside_fraction": 0.3192911607514889
+        },
+        {
+          "dataset": "AA-16",
+          "variant": "baseline",
+          "exclusive_total_seconds": 27.078361330000003,
+          "sequence_evaluate_exclusive_seconds": 10.331408709000002,
+          "edge_outside_exclusive_seconds": 6.3543087940000005,
+          "edge_outside_fraction": 0.23466371234806177
+        },
+        {
+          "dataset": "AA-16",
+          "variant": "candidate",
+          "exclusive_total_seconds": 25.896587575,
+          "sequence_evaluate_exclusive_seconds": 9.232542623,
+          "edge_outside_exclusive_seconds": 6.3346445870000005,
+          "edge_outside_fraction": 0.24461310080542534
+        }
+      ]
+    }
+  },
+  "rejected_variant": {
+    "name": "V3 compact-only",
+    "processes": 288,
+    "statuses": {
+      "success": 288
+    },
+    "scientific_differences": 0,
+    "geometric_inner_ratio": 1.1143258622542043,
+    "worst_cell_median_inner_ratio": 1.9818268529050362,
+    "reason": "AA state/partial used generic scalar path; add exact runtime-guarded AVX state/partial for V4. V4 uses symmetric shortened large-AA NNI loop counts; no V3/V4 absolute time comparison."
+  },
+  "tests": {
+    "intel_original_baseline": {
+      "passed": 54,
+      "total": 55,
+      "failure": "beagle_kernel_exact_regression: CPU plugin undefined pthread_create"
+    },
+    "intel_baseline_with_shared_linkage_prerequisite": {
+      "passed": 55,
+      "total": 55
+    },
+    "intel_candidate_release": {
+      "passed": 58,
+      "total": 58
+    },
+    "intel_compact_off_simd_off_release": {
+      "passed": 53,
+      "total": 53,
+      "benchmarks_enabled": false
+    },
+    "macos_candidate_release_with_development_references": {
+      "passed": 72,
+      "total": 72,
+      "platform": "Apple M2 Max; correctness and standing five-method only"
+    },
+    "auxiliary_linux_sanitizers": {
+      "passed": 13,
+      "total": 13,
+      "host": "storage.example.invalid",
+      "cpu": "AMD EPYC7713",
+      "os": "Ubuntu24.04",
+      "compiler": "GCC13.3.0",
+      "configuration": "Debug -O1 -g, ASan+UBSan+LSan, halt_on_error=1, detect_leaks=1, assertions active",
+      "scope": "Affected sequence, edge, allocation and raw scalar/AVX kernels; no performance evidence"
+    },
+    "intel_sanitizer_interrupted": {
+      "job_id": 130498293,
+      "status": "interrupted, not passed",
+      "scheduler_exit_status": 152,
+      "scheduler_failed": 100,
+      "maxvmem": "40.001T",
+      "maxrss": "1.246G",
+      "reason": "ASan virtual shadow exceeds SGE memory resource; original .exit file0 contradicted by incomplete CTest and accounting; not accepted.",
+      "retry": "Unequal mem_req=4G/s_vmem=32T rejected at submission; no job launched; no policy bypass."
+    },
+    "relocated_macos_install_empty_path": {
+      "platform": "macOS arm64 correctness only",
+      "environment": {
+        "PATH": "/nonexistent",
+        "HOME": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025",
+        "LC_ALL": "C"
+      },
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/relocated-install/bin/aioi",
+        "evaluate",
+        "--species-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk",
+        "--gene-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk",
+        "--alignment",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.dna.fasta",
+        "--mapping",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "JC+G4",
+        "--parameter-mode",
+        "fixed",
+        "--reconciliation",
+        "none"
+      ],
+      "exit_code": 0,
+      "version": "aioi 0.1.8-dev commit=unversioned backend=adaptive-CPU-double verifier=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline",
+      "same_science_as_original_install": true,
+      "binary_sha256": "915f850891237d2cde0d485bc96133e89b80b0b85436c08578fa8d88403554c5"
+    },
+    "assembly": {
+      "symbol": "000000000007c070 <(anonymous namespace)::Avx20::calcStatesPartials(double*, int const*, double const*, double const*, double const*, int, int)>:",
+      "instruction_counts": {
+        "vmulpd": 21,
+        "vaddpd": 21,
+        "vfmadd132pd": 0,
+        "vfmadd213pd": 0,
+        "vfmadd231pd": 0,
+        "vzeroupper": 1
+      },
+      "avx_without_fma": true,
+      "disassembly_file": "benchmarks/results/intel-beagle-compact-20261025/avx-v4-disassembly.txt",
+      "note": "Function-local inspection; CPU dispatch also exercised by native Intel exact-resource tests. No physical pre-AVX machine tested."
+    }
+  },
+  "five_method": {
+    "status": "pass",
+    "checks": {
+      "exact_keys_complete_inventories": 570,
+      "independent_RF": 1138,
+      "GeneRax_saved_model_rate_contract": 228,
+      "native_schema_budget_trace_final_DTL": 341,
+      "independent_JC": 336,
+      "fresh_fixed_final_state": 341,
+      "independent_AA": 5,
+      "independent_gamma_I": 5
+    },
+    "panels": {
+      "standing": {
+        "rows": 560,
+        "datasets": 112,
+        "families": 20,
+        "statuses": {
+          "success": 560
+        },
+        "reused": 0
+      },
+      "aa": {
+        "rows": 10,
+        "datasets": 2,
+        "families": 2,
+        "statuses": {
+          "success": 9,
+          "timeout": 1
+        },
+        "reused": 0
+      }
+    },
+    "maximum_absolute_errors": {
+      "independent_JC": 1.1823431123048067e-11,
+      "independent_AA": 2.9103830456733704e-11,
+      "fresh_state": 1.8189894035458565e-12
+    },
+    "audit_script_sha256": "e9a9e9914440ad1ccb1e21cc911d4da3ac56a1932d45f84efdb645b1caebb219",
+    "replay_inventory_sha256": "cb1867e041c138bfe9ce0cc42d9191488443cd93f9dfeb8f8d0f24c68006c434",
+    "unchanged_frozen_files": 2037,
+    "preserved_original_bundle_files": 21
+  },
+  "known_collector_label_issue": "Generated AA comparison introductory DNA LG text is a display-template typo; registered datatype, input model, runs and independent AA/Gamma-I checks are AA.",
+  "archives": {
+    "intel_raw": {
+      "path": "benchmarks/results/intel-beagle-compact-20261025/intel-evidence-v4-20261025-v1.tar.gz",
+      "sha256": "d120a6953df1651aa4ef33690d841f73d87869af7231cc0e89a7043863e53e97"
+    },
+    "auxiliary_linux_raw": {
+      "path": "benchmarks/results/intel-beagle-compact-20261025/linux-evidence-v4-v2.tar.gz",
+      "sha256": "9971f08df88914912168b9e2c4dbb9e0497fbb020d00a704e8cfdb1d8e80a9f0"
+    }
+  },
+  "unverified": [
+    "Production CPU model and worker count",
+    "Intel GeneRax five-method speed comparison",
+    "Complete large shared-native inference gains",
+    "Multiworker gains",
+    "Linux relocated distribution and physical pre-AVX fallback",
+    "AVX-512"
+  ],
+  "evidence_files": {
+    "validation/intel-beagle-compact-20261025/aa16-baseline-profile.json": "e17c18e65a66ba6af02cc1ecc3930380293b7e6d36e09c6f85a984f69f17ed5c",
+    "validation/intel-beagle-compact-20261025/aa16-candidate-profile.json": "bf089b226a5e72eb2aee9c741bb070293cd43209a2ef1a08db20e592f42e1545",
+    "validation/intel-beagle-compact-20261025/aa8-baseline-profile.json": "6efc2b8e948a43d734097961560ad1a2b2cf1b72e8a37a53278cb2280afe9704",
+    "validation/intel-beagle-compact-20261025/aa8-candidate-profile.json": "9a81e39d7f3eedb6c3082eaa9dc1cc36f75dacf65d668bc9712041c009687c83",
+    "validation/intel-beagle-compact-20261025/five-aa-command.json": "b4f098361b24caa0ac39364dd71ff50c3ba6d411b7f2562c4cac4c721017239d",
+    "validation/intel-beagle-compact-20261025/five-aa-comparison.md": "c3e2f9ffae8151644d90abed7f27392187ae81da83c6a03e0bb8c98196fae363",
+    "validation/intel-beagle-compact-20261025/five-aa-protocol.json": "eb143a603978656afd3cf06554e48f83e18ca2592726e8b05509a5a11c43e27c",
+    "validation/intel-beagle-compact-20261025/five-aa-summary.json": "465fd237877fa03d4d52bee5960a81bfdf2af0b4e8e75b2ab529e98b40c7e278",
+    "validation/intel-beagle-compact-20261025/five-audit-provenance.json": "da2d3fea68bdb8618b8fc08be7a9434efb548debe065b4ab8136fe1b9b26e803",
+    "validation/intel-beagle-compact-20261025/five-audit.json": "b19939de11a68aa4593567d4859e5c54bcd892904e0853d48095854957c71484",
+    "validation/intel-beagle-compact-20261025/five-command.json": "8478c16613da3025028b29a19850e7777cc080461e35641e343649cbcc997e79",
+    "validation/intel-beagle-compact-20261025/five-comparison.md": "be329a261cc9fecda65332202454f901ce75fe09456741410686118cada0045f",
+    "validation/intel-beagle-compact-20261025/five-protocol.json": "45b1e0c38264ce4fe626c2549d1ce4135aaf2665ad55bc4700f190c35cca056f",
+    "validation/intel-beagle-compact-20261025/five-summary.json": "950ee359467cbbbdcfcd6b6d83add0afa28a08bd862066dd7bb22161a6d84160",
+    "validation/intel-beagle-compact-20261025/fixed-v3-summary.json": "4b9a2d1bcb9c26448724d7abc75a4f9718d68ed1c7b937003ba724e48277e33c",
+    "validation/intel-beagle-compact-20261025/fixed-v4-attempts.json": "8af244791e887bf811a8aa8dd9c86de716461be017824e7f27ff8410519b7c1e",
+    "validation/intel-beagle-compact-20261025/fixed-v4-environment.json": "6caefd374236126e12ec60a97d0605745dd6bbb11cb73bc69dcbc314915810c8",
+    "validation/intel-beagle-compact-20261025/fixed-v4-summary.json": "d5f5f99a8eb2e55f52877367b6425b34da152691bf93b1fdc8f0c27c6e0d6470",
+    "validation/intel-beagle-compact-20261025/intel-assembly.json": "5bebe00ee599a2c7f13c82e54944f2bf5933c514a675d10e2578725a86d6425f",
+    "validation/intel-beagle-compact-20261025/intel-baseline-ctest.log": "2aa52073cef57c0c41bbb5538de30df4074ca73bcaee337e7ccf8ec10a7eb4b4",
+    "validation/intel-beagle-compact-20261025/intel-build-binaries.sha256": "db0f5b996d0408fd77bf96dbc704540c88c63e0fc6a57833b35aeed4ad68aeaa",
+    "validation/intel-beagle-compact-20261025/intel-build-hardware.txt": "16ecc02684b7e43ecf8b8e3d645f6bf3cf908dfb8b2f19578146dd3be2f81f14",
+    "validation/intel-beagle-compact-20261025/intel-candidate-ctest.log": "f3e79e259cb6b7d87e38e5148d918d66074f79624cdd8d6a90549f1297449da2",
+    "validation/intel-beagle-compact-20261025/intel-safety-accounting.txt": "f8b92f621a9f82379c4301d0f1a2cc02c06908155d164d9a22fdcefc217e131e",
+    "validation/intel-beagle-compact-20261025/intel-safety-interrupted.log": "13d2508cfd884d161850b27b9f79723069f973c8c4e21f8ef6f21ed27d06401b",
+    "validation/intel-beagle-compact-20261025/intel-scalar-ctest.log": "68dda0292a3e7d91c4fed755e184fd33ace454be911b508f87d051b69bbbfc51",
+    "validation/intel-beagle-compact-20261025/linux-safety-v4-ctest.log": "935f40c37bf5abfbe3422de890f76f23cf43c7bd62215290a483aee718265dd6",
+    "validation/intel-beagle-compact-20261025/linux-safety-v4.compiler": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+    "validation/intel-beagle-compact-20261025/linux-safety-v4.lscpu": "c2a7fd7a2192826cfa6a97c3a0ad3d178a5da045e9a469b2df9b4c4f32ec7655",
+    "validation/intel-beagle-compact-20261025/linux-safety-v4.sources.sha256": "febe7b23afa6dfe0bf07d87660807be12353fc5aeec926fa6b73f3bc8055bbfb",
+    "validation/intel-beagle-compact-20261025/mac-build-commands.json": "aa0fb7794706bf27c3c0897c129980e595ae0b0d615b1ab9cdc86a9d45bcf0ee",
+    "validation/intel-beagle-compact-20261025/mac-ctest.log": "1acf1ed4ae29a333833dfab8570b77481bd5006fdae75d54450f4c0796b094a1",
+    "validation/intel-beagle-compact-20261025/measured-source.json": "0d51a94f02a5880a9e4cac0adc31c81e3988b6afe8a41997b8f59f153529d46b",
+    "validation/intel-beagle-compact-20261025/reference-commands.json": "4033cefca9a54cf8179bdf2a387ba6006767a1476cbdc282ca2768f0336bbbfa",
+    "validation/intel-beagle-compact-20261025/relocated-smoke.json": "61d163eb3ab61d10e3d7af06d16f2e610d070a863aefa52a4817366f83bbdf07",
+    "validation/intel-beagle-compact-20261025/sanitize-commands.json": "b03b6c1cb120d3acca8fdc526679b0d156d081d8df4042d96bfc0e541e86ac78",
+    "validation/intel-beagle-compact-20261025/whole-v4-attempts.json": "0a8dba60b563e011fd646b2d8f5039672f31d1c2c7452f0136f7b929674bad1a",
+    "validation/intel-beagle-compact-20261025/whole-v4-environment.json": "384cd3fd721348bbc325e7f4bf57bff4b22be57222ac86133ef9de1a7929a464",
+    "validation/intel-beagle-compact-20261025/whole-v4-summary.json": "6d2d968e0042387477777186807057159d3fa2055f8f91c0dbe8d4a02ed432b7"
+  },
+  "final_hygiene": {
+    "original_bundle_payload_files": 21,
+    "original_bundle_files_including_manifest": 22,
+    "all_original_bundle_hashes_match": true,
+    "measured_product_source_matches": true,
+    "documentation_links_checked": 2,
+    "evidence_hashes_checked": 39,
+    "frozen_support_source": {
+      "audit.py": "e9a9e9914440ad1ccb1e21cc911d4da3ac56a1932d45f84efdb645b1caebb219",
+      "fair_compare.py": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2"
+    },
+    "support_source_path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/support-source",
+    "source_scope": "No original-worktree product source modified; all implementation is in attached intel-beagle-compact worktree."
+  }
+}

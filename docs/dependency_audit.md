@@ -140,3 +140,21 @@ new external license boundary, upstream SIMD target or GeneRax product source is
 introduced. [Final performance and delivery evidence](sequence_kernel_performance_20261023.md)
 records successful huge-data confirmation and both refreshed five-method panels;
 previous pending paragraphs describe their earlier snapshots.
+
+## 2026-10-25 compact tips and Intel AVX state/partial
+
+The pinned MIT subset is unchanged. aioi now supplies compact states for tips
+whose every compressed pattern is one in-range state; ambiguous tips retain
+partials. The generated `setTipStates` overlay allocates before replacing its
+owner, returns `BEAGLE_ERROR_OUT_OF_MEMORY`, and frees replaced states. The
+original downloaded source stays intact. A leaf used as a root materializes
+partials for the BEAGLE root integrator.
+
+The existing runtime-guarded 20-state AVX plugin now also implements state/partial
+updates, preserving the generic even/odd sum order and disabling FMA. Overlapping
+updates retain the generic implementation. No AVX-512 or global ISA requirement
+is added. The CPU plugin links `Threads::Threads` itself: this fixes a verified
+RHEL8 `pthread_create` loader failure. The same linkage prerequisite is applied
+to the frozen timing baseline. No external likelihood-library code is copied
+or linked. See the [Intel report](intel_beagle_compact_20261025.md) for source
+hashes, measurements, validation and platform limits.

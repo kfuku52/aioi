@@ -1,0 +1,32 @@
+{
+  "platform": "macOS arm64 correctness only",
+  "environment": {
+    "PATH": "/nonexistent",
+    "HOME": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025",
+    "LC_ALL": "C"
+  },
+  "command": [
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/relocated-install/bin/aioi",
+    "evaluate",
+    "--species-tree",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/examples/species.nwk",
+    "--gene-tree",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/examples/initial_gene.nwk",
+    "--alignment",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/examples/family.dna.fasta",
+    "--mapping",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/examples/gene_to_species.tsv",
+    "--datatype",
+    "dna",
+    "--model",
+    "JC+G4",
+    "--parameter-mode",
+    "fixed",
+    "--reconciliation",
+    "none"
+  ],
+  "exit_code": 0,
+  "version": "aioi 0.1.8-dev commit=unversioned backend=adaptive-CPU-double verifier=BEAGLE-4.1.0-CPU-double schema=0.1.0 spec=0.3.0 milestone=DNA-AA-undated-baseline",
+  "same_science_as_original_install": true,
+  "binary_sha256": "915f850891237d2cde0d485bc96133e89b80b0b85436c08578fa8d88403554c5"
+}

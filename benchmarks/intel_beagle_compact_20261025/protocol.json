@@ -1,0 +1,232 @@
+{
+  "date": "2026-10-25",
+  "baseline_commit": "0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f",
+  "production_target": "Intel x86_64 CPU, one worker; CPU model recorded by allocated-node canary",
+  "candidate": "Use BEAGLE compact tips only for tips whose every pattern has one in-range state; all ambiguous tips preserve original partial representation. Preserve total buffer IDs, scaling, operation order and public API.",
+  "variants": [
+    "frozen baseline",
+    "compact tips",
+    "compact tips disabled control"
+  ],
+  "correctness": [
+    "native Release CTest",
+    "affected ASan/UBSan CTest",
+    "DNA JC/GTR+G4+I, AA LG/WAG+G4+I, mixed ambiguity and all missing",
+    "zero/tiny branches, model/topology/root/rollback/workspace release",
+    "independent pruning and first/second edge derivatives",
+    "exact scientific/tree/trace/work comparisons for matched CLI runs"
+  ],
+  "fixed_work_cases": [
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 32,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "candidate-nni"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "all-branches-change"
+    },
+    {
+      "taxa": 100,
+      "sites": 512,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "candidate-nni"
+    }
+  ],
+  "timing": {
+    "warmup_pairs": 1,
+    "alternating_measured_pairs": 5,
+    "cpu_workers": 1,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    },
+    "max_per_process_seconds": 120,
+    "metrics": [
+      "wall_seconds",
+      "cpu_seconds",
+      "process_peak_rss_bytes",
+      "exact output checksum"
+    ],
+    "host_policy": "One timing job on the measured host, no own build/test/audit on that host during timing. Shared-node and shared-filesystem activity from other users is uncontrolled."
+  },
+  "adoption_gate": {
+    "correctness": "All affected correctness checks pass; unchanged science/tree/trace/work on matched complete inferences",
+    "wall": "At least 5 percent fixed-work geometric improvement; no registered condition median regression above 5 percent; whole-inference results recorded separately",
+    "memory": "No registered median peak RSS regression above 10 percent",
+    "inference": "No generalized inference claim from fixed-work timing; preserve partial/failed/timeout/missing/unrun statuses and denominators"
+  },
+  "whole_inference_controls": "Frozen standing 112 inputs/20 families all five methods; existing AA8 and AA16 controls; new timing epoch and actual new binary. Original cohort/model scope retained.",
+  "new_cohort_scope": "The deterministic fixed-work cases above are registered performance fixtures, not an independent biological accuracy cohort.",
+  "Intel_canary": {
+    "cpu": "Intel Xeon 6966P-C",
+    "node": "node-2f398",
+    "compiler": "GCC 13.2.0",
+    "production_model_identity": "not specified by user; representative Intel measurement only"
+  },
+  "platform_prerequisite": {
+    "original_baseline_native_tests": "54/55; BEAGLE direct kernel test fails with CPU plugin undefined symbol pthread_create on RHEL 8.10",
+    "fix": "Link the BEAGLE CPU plugin itself with Threads::Threads. Apply identical linkage prerequisite to frozen baseline and candidate before timing. Preserve original source archive and failed logs.",
+    "scope": "No numeric kernel or inference work change; not a compact-tip speedup."
+  },
+  "additional_variant_v4": {
+    "reason": "V3 warmups reveal deep-AA regressions; compact tips use the previously scalar generic state/partial function rather than the existing AVX partial/partial function. Complete V3 registered measurements remain preserved.",
+    "change": "Add runtime-guarded 20-state AVX state/partial kernel preserving the generic even/odd sum order, no FMA, and delegating overlap updates to the generic implementation.",
+    "cases": "Same 24 registered fixed-work cases and all planned complete CLI controls; no outcome-based case removal.",
+    "gates": "Unchanged 5 percent aggregate improvement, per-cell regression ceiling 5 percent, RSS ceiling 10 percent and scientific equivalence.",
+    "fixed_work_duration_amendment": "Same 24 conditions retained. For AA candidate-NNI with taxa>=32, rounds=max(2,240/taxa) instead of max(8,2400/taxa). This prospective V4 driver is rebuilt identically for baseline/candidate and recorded by work/checksum. V3 absolute times are not compared with V4. All other work is unchanged."
+  }
+}

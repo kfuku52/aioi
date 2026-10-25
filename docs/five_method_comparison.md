@@ -1,5 +1,36 @@
 # 5手法の共通比較
 
+<!-- BEGIN INTEL COMPACT 20261025 -->
+<a id="intel-compact-20261025"></a>
+## 2026-10-25 Intel向けcompact tip・AVX改良後（0.1.8-dev）
+
+Intelで検証したsourceと同じ改良を含む実installed candidateで、既存の全5手法を新しいtiming epochで再実行した。ここは**Apple M2 Max・macOS arm64での科学回帰**であり、IntelのGeneRax速度比較ではない。各入力1反復、CPU1、共通60秒wall上限、aioi総評価上限500000（探索499971＋最終予約）、SPR半径5、100 rounds/K24、seed0。共通wall上限は同じ消費時間・CPU時間・評価回数を意味しない。既存cohortの再検証で、新しい独立accuracy cohortではない。
+
+standing112入力/20family＝560/560 success、partial/timeout/failed/missing/unavailable/late-output各0。5手法共通success組112/112、過去timing再利用・import各0。平均はfamily内平均後のfamily等重み。
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通組RF | quartet誤り | 共通組wall s | peak MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.1300 | 0.0628 | 0.1836 | 11.2783 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.0981 | 0.0466 | 0.1974 | 11.3160 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.1336 | 0.0667 | 0.3273 | 6.6552 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.1046 | 0.0510 | 0.3234 | 6.6748 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.0866 | 0.0426 | 0.9721 | 8.2193 |
+
+AAは既存LG+G4+Iの8/16taxaの2入力/2family、10枠中9 success・1 timeout、partial/failed/missing/other各0、再利用・import各0。AA16のaioi DTLXが60秒timeoutであり、検証済みsuccess出力へ置き換えていない。5手法共通success組は1/2（AA8）。下表の共通組値はAA8だけ、全attempt中央値は2入力を含む。
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通組RF | 共通組wall s | 全attempt wall中央値 s |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 7.7647 | 18.8279 |
+| GeneRax_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 7.6548 | 18.2990 |
+| aioi_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 13.7583 | 21.8672 |
+| aioi_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 13.6065 | 21.9763 |
+| aioi_DTLX | 1 / 0 / 1 / 0 / 0 / 0 | 0.0000 | 28.9264 | 44.4658 |
+
+独立監査は570 execution key/inventory、1138 RF、228 GeneRax model/rate契約、341 native schema/budget/trace/最終DTL、336独立JC、5独立AA/Gamma-I、341 fresh固定状態を通過した。原bundle21 hashesとbaseline2037ファイルも維持した。collector生成AA表の冒頭にある「DNA LG」はテンプレートの表示誤記で、suite・入力・実行モデル・独立AA検査はAAである。
+
+[standing全条件](validation/intel-beagle-compact-20261025/five-comparison.md)、[AA全枠](validation/intel-beagle-compact-20261025/five-aa-comparison.md)、[厳密なengine/library/input/collector hash](validation/intel-beagle-compact-20261025/five-protocol.json)、[独立監査](validation/intel-beagle-compact-20261025/five-audit.json)。生結果と出力inventoryは `benchmarks/results/intel-beagle-compact-20261025/five-v4/`・`five-cache-v4/`、AAは `five-aa-v4/`・`five-aa-cache-v4/`。Intelでのbaseline対応反復・実際の効果・限界は[実装報告](intel_beagle_compact_20261025.md)を参照。過去の表は維持した。
+<!-- END INTEL COMPACT 20261025 -->
+
 <!-- BEGIN TREE SEARCH KERNELS 20261025 -->
 ## 2026-10-25 樹形候補生成の改善後（0.1.8-dev）
 
