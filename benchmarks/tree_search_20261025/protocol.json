@@ -1,0 +1,106 @@
+{
+  "date": "2026-10-25",
+  "base_revision": "2814e623f442e142275b6ba9ccd88cc2b7c87614",
+  "change": "Use certified consecutive candidate edit frontiers in sequence dependency/matrix/partial preparation; preserve BEAGLE scale accumulation order.",
+  "selection": "No topology, score, acceptance, radius, branch-fitting, or evaluation-budget change. Adopt only after exact-output checks and repeated comparable timing.",
+  "kernel": {
+    "warmups": 1,
+    "paired_repetitions": 5,
+    "order": "Alternate baseline/candidate by repetition, serial processes",
+    "workloads": [
+      [
+        32,
+        32,
+        50,
+        100000,
+        "nni",
+        "JC"
+      ],
+      [
+        32,
+        32,
+        5,
+        100000,
+        "spr",
+        "GTR+G4+I"
+      ],
+      [
+        128,
+        32,
+        10,
+        100000,
+        "nni",
+        "JC"
+      ],
+      [
+        128,
+        32,
+        3,
+        512,
+        "spr",
+        "GTR+G4+I"
+      ],
+      [
+        1000,
+        32,
+        3,
+        512,
+        "nni",
+        "JC"
+      ],
+      [
+        1000,
+        32,
+        2,
+        512,
+        "spr",
+        "GTR+G4+I"
+      ],
+      [
+        1000,
+        32,
+        1,
+        128,
+        "root",
+        "LG+G4+I"
+      ],
+      [
+        10000,
+        1,
+        3,
+        128,
+        "nni",
+        "JC"
+      ],
+      [
+        128,
+        32,
+        1,
+        200000,
+        "search",
+        "JC"
+      ],
+      [
+        1000,
+        1,
+        1,
+        50000,
+        "search",
+        "JC"
+      ]
+    ],
+    "acceptance": "All count/checksums exact; geometric mean paired scan ratio <=0.95; no workload median scan regression over5%; report process wall, CPU and peak RSS separately.",
+    "scope": "Eight fixed-work generator plus sequence scoring cells and two native sequence-only SPR searches, branches off, fixed root, max5rounds. Last argument limit is candidate prefix for scans and evaluation cap for searches. Search stop states remain explicit; these are not joint ML or maximum-scale convergence claims."
+  },
+  "inference": {
+    "cohort": "Standing frozen112-input20-family regression, all112 inputs, all5 methods, no outcome-based selection",
+    "baseline_repetitions": 1,
+    "candidate_repetitions": 1,
+    "wall_ceiling_seconds": 60,
+    "aioi_total_evaluation_ceiling": 500000,
+    "fresh_timings": true,
+    "interpretation": "One repetition describes full inference resources and exact-output equivalence; no general speed superiority claim. Equal wall ceilings are not equal consumed time or evaluation work."
+  },
+  "environment_note": "Another pre-existing100%-CPU long inference remains running; do not interrupt it. Alternate paired timings on the same host, with no study builds/tests/audits overlapping timing, and report this limitation.",
+  "fixture_amendment": "Initial complete120-row attempt:96success24failed, both engines reject all-missing tips in the two single-site cells. Restrict single-site fixture alphabet to ACGT; keep all ten registered cells and repeat all; criteria unchanged."
+}

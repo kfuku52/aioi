@@ -160,9 +160,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
         // Undated reconciliation does not depend on substitution branch lengths.
         if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);score.objective=score.sequence+score.reconciliation+score.parameter_prior;}
-        else if(view&&model.reconciliation) {
-            score.sequence=seq.evaluate(candidate);const auto r=model.reconciliation->evaluate(*view,model.eta);
-            score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;
+        else if(view) {
+            score.sequence=seq.evaluate(*view);
+            if(model.reconciliation) {const auto r=model.reconciliation->evaluate(*view,model.eta);
+                score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
             score.parameter_prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
             score.objective=score.sequence+score.reconciliation+score.parameter_prior;
         } else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);

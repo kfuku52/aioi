@@ -4,7 +4,7 @@
 #include <array>
 
 namespace aioi {
-struct SearchModel;struct SearchOptions;struct SearchResult;
+struct SearchModel;struct SearchOptions;struct SearchResult;class CandidateTreeView;
 struct SubstitutionParameters {
     std::vector<double> frequencies{.25,.25,.25,.25};
     std::vector<double> exchangeabilities{1,1,1,1,1,1}; // AC, AG, AT, CG, CT, GT
@@ -49,6 +49,9 @@ public:
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
     double evaluate(const Tree&);
+    // Producer-certified consecutive edits reuse unchanged dependency rows.
+    // Expired views are rejected; skipped/interleaved views take a full pass.
+    double evaluate(const CandidateTreeView&);
     void set_substitution(Substitution);
     // Drop numeric caches and the BEAGLE instance while retaining input/model
     // metadata. A subsequent evaluation recreates its private workspace.
@@ -60,6 +63,7 @@ public:
     std::size_t pattern_count() const;
     std::string backend() const;
 private:
+    double evaluate_impl(const Tree&,const CandidateTreeView*);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     class BranchScope {
         friend class SequenceLikelihood;
