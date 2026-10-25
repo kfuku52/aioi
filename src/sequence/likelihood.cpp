@@ -201,6 +201,8 @@ std::string canonical_newick(const Tree& tree,bool lengths) {
         } else if(node.children.size()==2) {
             auto left=self(self,node.children[0]),right=self(self,node.children[1]);
             if(right<left) std::swap(left,right);
+            if(!lengths && left.size()<=result.max_size()-3 && right.size()<=result.max_size()-3-left.size())
+                result.reserve(left.size()+right.size()+3);
             result="(";result+=left;result+=",";result+=right;result+=")";
         } else {
             std::vector<std::string> children; for(auto c:node.children) children.push_back(self(self,c));
@@ -886,13 +888,15 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         impl_->prepare_native(tree,consecutive?&changed:nullptr);
         const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
         const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
+        std::vector<double> log_weights(cats);
+        for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) log_weights[cat]=std::log(s.weights[cat]);
         double result=0;
         for(std::size_t site=0;site<sites;++site) {
             double mixture=-std::numeric_limits<double>::infinity();
             for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
                 const auto k=site*cats+cat,offset=k*s.states;double probability=0;
                 for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
-                if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+scales[k]);
+                if(probability>0) mixture=logadd(mixture,log_weights[cat]+std::log(probability)+scales[k]);
             }
             result+=impl_->patterns.weights[site]*mixture;
         }
