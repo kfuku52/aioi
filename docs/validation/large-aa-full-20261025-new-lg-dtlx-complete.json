@@ -1,0 +1,609 @@
+{
+  "status": "pass-new40-only",
+  "captured_utc": "2026-10-25T04:31:58.140192+00:00",
+  "scope": "New experimental two-patch GNU variant: all40 distinct registered analyses normal and independently audited. Baseline39/40; final24native equivalence pending oldDTLX72h. Original12h timeout preserved, never imputed. Shared-node single runs and changed resource epochs are descriptive, not causal speed ratios.",
+  "source_manifest_sha256": "31d0425c76fc9909040dadd7344a4b68b4c5665696cfd63391745633a74d147c",
+  "binary": {
+    "available": true,
+    "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/aioi",
+    "executable_sha256": "bf2f04c2c08d083a552ea3a6d6109490fa4b4781a4180b70b52be7a2863ee04b",
+    "libraries": {
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/lib/libhmsbeagle-cpu.so.41.0.0": "8fdfb647e78deb70a41bb49e3b2f1f7efba63a3d3fb5769b33715160069b8a1c",
+      "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/integration-two-linux-release/lib/libhmsbeagle.so.1": "da7f8bd2b1d35d03c9c0b393feb576d3dd4ccdba17caa39ac9194bad6a8f0361",
+      "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+      "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+      "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+      "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+      "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+    },
+    "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+  },
+  "registered_scope": {
+    "datasets": 8,
+    "methods": [
+      "GeneRax_DL",
+      "GeneRax_DTL",
+      "aioi_DL",
+      "aioi_DTL",
+      "aioi_DTLX"
+    ],
+    "planned_analyses": 40,
+    "final_normal": 40,
+    "independently_audited": 40,
+    "all_five_common_inputs": 8,
+    "original_attempts": {
+      "success": 39,
+      "timeout": 1,
+      "partial": 0,
+      "failed": 0,
+      "missing": 0
+    },
+    "resource23_retry_attempts": {
+      "success": 1,
+      "timeout": 0,
+      "partial": 0,
+      "failed": 0,
+      "missing": 0
+    },
+    "all_experimental_attempts": {
+      "success": 40,
+      "timeout": 1,
+      "partial": 0,
+      "failed": 0,
+      "missing": 0
+    }
+  },
+  "normal_native_result": {
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "family": "scale1000:s16-g1000-lg256",
+    "method": "aioi_DTLX",
+    "key": "61dd5ce913162983d920211814817f60a0046d4cc87a7c7c5bed8c6f1a0825a3",
+    "status": "success",
+    "exit_code": 0,
+    "wall_seconds": 71017.79150369018,
+    "cpu_seconds": 70893.84,
+    "process_peak_rss_bytes": 991408128,
+    "metrics": {
+      "rooted_rf": 12,
+      "rooted_rf_normalized": 0.006012024048096192,
+      "unrooted_rf": 4,
+      "unrooted_rf_normalized": 0.0020060180541624875,
+      "quartet_error": 0.0,
+      "quartets": 20000,
+      "quartet_total": 41417124750,
+      "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+      "quartet_MC_standard_error": 0.0,
+      "root_correct": false,
+      "topology_exact": false,
+      "rooted_tree_exact": false
+    },
+    "eta": 0.45115728010037814,
+    "objective": -139410.1380618029,
+    "counted_evaluations": 94253372,
+    "stop_reason": "no-improving-tested-move",
+    "tree_sha256": "41d8ae271191b5223e059c9b3fdc51daf783be955f11992345bca8a11c6e4c73"
+  },
+  "model_parameters": {
+    "datatype": "aa",
+    "substitution": "LG+G4+I",
+    "reconciliation": "DTLX",
+    "eta": 0.45115728010037814,
+    "gamma_shape": 0.4587381317993852,
+    "invariant_fraction": 0.3295357565941075,
+    "dtl_parameters": {
+      "semantics": "undated_dimensionless_propensities",
+      "duplication": 0.03770939588953926,
+      "transfer": 0.1372802188909379,
+      "loss": 0.12501600888411143
+    },
+    "origin": {
+      "mode": "uniform",
+      "includes_root_ancestor_branch": true
+    },
+    "ascertainment": "at-least-one"
+  },
+  "native_search": {
+    "seed": 0,
+    "exhaustive": false,
+    "stop_reason": "no-improving-tested-move",
+    "evaluations": 94253344,
+    "accepted_moves": 50,
+    "branch_updates": 1246702,
+    "rounds": 514,
+    "root_search_mode": "all",
+    "root_scan": "all_edges_when_enabled",
+    "topology_moves": "spr",
+    "spr_radius": 5,
+    "candidate_refinements": 24,
+    "root_moves": 0,
+    "spr_moves": 6,
+    "root_candidates": 35033371,
+    "root_eta_profile_enabled": true,
+    "root_eta_evaluations": 2121294,
+    "topology_candidates": 26279876,
+    "stall_rescue_candidates": 855,
+    "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_native_root",
+    "local_msc_selected_extra": 0,
+    "local_msc_selection_rounds": 0,
+    "local_msc_profile_evaluations_charged": 0,
+    "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+    "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+    "parameter_warmup_round_cap": 5,
+    "final_verification_evaluations": 1,
+    "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+    "branch_trial_bounds": [
+      0,
+      10
+    ],
+    "initialized_branches": 0
+  },
+  "independent_audit": {
+    "status": "pass",
+    "kind": "integrated",
+    "variant": "two",
+    "index": 34,
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "method": "aioi_DTLX",
+    "key": "61dd5ce913162983d920211814817f60a0046d4cc87a7c7c5bed8c6f1a0825a3",
+    "result_sha256": "324e19133dfb9d70aeeb1589bb8c945483fa7908e6b0a148d76a16f4a4aa137b",
+    "checks": {
+      "exact_key_inventory_row": 1,
+      "binary_libraries": 1,
+      "exact_command": 1,
+      "independent_rf": 2,
+      "native_schema_trace_independent_AA_final_DTL_fresh_replay": 1
+    },
+    "maximum_differences": {
+      "independent_AA_pruning": 3.4924596548080444e-10,
+      "independent_gamma_I": 8.881784197001252e-16,
+      "fresh_fixed_state_difference": 0.0,
+      "final_reconciliation_difference": 9.094947017729282e-13
+    },
+    "auditor_sha256": "468f2007b5be518a266922843e78502c1a7b6d1c8bcefeee07f59875d7b213b3",
+    "collector_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+    "completed_utc": "2026-10-25T04:29:30.115000+00:00"
+  },
+  "audit_wrapper": {
+    "status": "pass",
+    "index": 34,
+    "original_key": "aa94bf1bb0d503f49514cd821ec898c55db30957cac45da4f53828dd37fea33d",
+    "retry_audit_sha256": "2609e3b3710fd736d3e4357eb022dbb67756e513230dfe2805a2144a3c532520",
+    "original_39_receipt": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/large-aa-full-20261023/final-two-gnu/audits/21575578/receipt.json",
+    "original_39_receipt_sha256": "8e5e256bd0ecdb36582cd1b3ab4f0c44d32d4644e1e4f43258cc884b8b192216",
+    "original_timeout_seal_rechecked": true,
+    "completed_utc": "2026-10-25T04:29:31.016875+00:00"
+  },
+  "prior39_normal_audit_proof": [
+    {
+      "index": 0,
+      "key": "bca91e5b815e6d3cc8fdb300e94ff1cec41374dba99a83aed8648fc4430a6a60",
+      "audit": "final-two-gnu/audits/21567437/0/audit.json",
+      "sha256": "2d4b3bd9999359f8ec0e24e8d26bce6de380cd06ff33cf169671622548d79452"
+    },
+    {
+      "index": 1,
+      "key": "80a890b70f6c4d4c6d3e528d1e49c76069bcb8d50adda0f06c74a0e3c7527e24",
+      "audit": "final-two-gnu/audits/21567437/1/audit.json",
+      "sha256": "376b90b72ba963855b039e55aff4df8aa26ee238f085dc4e67e36162c3d4feeb"
+    },
+    {
+      "index": 2,
+      "key": "98b560938199b415fa69b134a7eb35ba44283b740ddde7090463c41788eb3da6",
+      "audit": "final-two-gnu/audits/21567437/2/audit.json",
+      "sha256": "c9dae28d084d896031f58256be4f0eaf5705b25f85f3fd86a0f96f7ca34573e0"
+    },
+    {
+      "index": 3,
+      "key": "a9a2b68d19a318d306cfb763e4f47c5350f0a982613a1cc962743f46e4fbad96",
+      "audit": "final-two-gnu/audits/21567437/3/audit.json",
+      "sha256": "6dff29a65160ada7661c5bc0152b1a911f7696313d3fde32e66aa5e155a95e35"
+    },
+    {
+      "index": 4,
+      "key": "925b9da2df8fbafdcff95d94dcb4d23d9915f6c6ff6df47b371b9a9f5d3daf35",
+      "audit": "final-two-gnu/audits/21568623/4/audit.json",
+      "sha256": "95d047d5cbb5f56db6b77c3cf317f22882eb121e05bcca53ac9f2ed035761b59"
+    },
+    {
+      "index": 5,
+      "key": "c14d53c1e170f7ddcb01858af652062e2006acdbbaad9437c51a8a8da4c3b543",
+      "audit": "final-two-gnu/audits/21568640/5/audit.json",
+      "sha256": "bbd29d9dafe387c17738976be96fd6e633147f59d879c8fd8a7602b3f2916df2"
+    },
+    {
+      "index": 6,
+      "key": "0ba1ed10658c88d4fd7f68f24f970abe3f0b56988d44d962360e31f87f0b8310",
+      "audit": "final-two-gnu/audits/21568623/6/audit.json",
+      "sha256": "5ae37dfcdb227b9c558292d3a03ab028b3bba253bca9af253aae071794c69992"
+    },
+    {
+      "index": 7,
+      "key": "b5ff0bd28411b316ae056d9e13bf69d0af8816beef23cf5a27ce07d28055174e",
+      "audit": "final-two-gnu/audits/21568640/7/audit.json",
+      "sha256": "1cad115aad3efad68491038fe0290e4d4898a19fa2d28b79a73e244cd1770d3c"
+    },
+    {
+      "index": 8,
+      "key": "860fc4d9831511f178cf6c5a0c692dcc2991c28ba393491f3604ba2776cbe78c",
+      "audit": "final-two-gnu/audits/21568623/8/audit.json",
+      "sha256": "8f75595e09193198c24d2cf09e8d744ace471471ed69ace2527676b38c4206ae"
+    },
+    {
+      "index": 9,
+      "key": "cf04fafdd23b8f14ee3869c68d774f259ea7545145dcc0ca15ada5f2b0e3cc64",
+      "audit": "final-two-gnu/audits/21568624/9/audit.json",
+      "sha256": "0644892f9b7f4e5ae4193f3d218ff3d9907669c93d300f3b321238bb0f73f77c"
+    },
+    {
+      "index": 10,
+      "key": "066f4aed3b68632c05fd4db9fabfc4fe7c1eab3aa0aa4a981dd54e8294eefe4e",
+      "audit": "final-two-gnu/audits/21567437/10/audit.json",
+      "sha256": "05e9599b6a23d9d6257b213da880c924db7916c40fcbc8e6d9f9cede8b9c1281"
+    },
+    {
+      "index": 11,
+      "key": "72640a5736e4eebac92ff96977ed4953022bdaa89cc98caa48775c076528b2bd",
+      "audit": "final-two-gnu/audits/21568623/11/audit.json",
+      "sha256": "a84a1cf0030c01426e4cd3aefc866854ea5590b2fefbe4a898da7d1b6fafc494"
+    },
+    {
+      "index": 12,
+      "key": "d8608ec2bc8f9ba1afdfba779b9d4cacc5abd1946bb05c554046566cea58cacc",
+      "audit": "final-two-gnu/audits/21568624/12/audit.json",
+      "sha256": "8be57b4a4684b534dd23f53be3ab480ec903f2707470da763487c13e4065547c"
+    },
+    {
+      "index": 13,
+      "key": "760fe09c06fc9f4d3b558d5af2e5fd850352e72e5393a96ce82b80ccf10d37bd",
+      "audit": "final-two-gnu/audits/21568624/13/audit.json",
+      "sha256": "133b6b4a8fc8a776396d8f0b9aa01306c4527f68dccf0359f8c2bae1717b4640"
+    },
+    {
+      "index": 14,
+      "key": "2e0fc80a8f1e8ade444092b85649e8261ea314986f6daefa5d3b90f36e6b71c3",
+      "audit": "final-two-gnu/audits/21568624/14/audit.json",
+      "sha256": "70f8272207ab7d10eba23c674d4d38501d5b6c50110b5da0fb874a9fd066daef"
+    },
+    {
+      "index": 15,
+      "key": "02c8c44a2fbfc88d3df0737db16eff9c6fd1d73f8cdbe59dc7a1e26658875a4a",
+      "audit": "final-two-gnu/audits/21568624/15/audit.json",
+      "sha256": "f31b975489027b994f19d44360932a9e9b45ee9ab5c1cf16fe0b46c06796da53"
+    },
+    {
+      "index": 16,
+      "key": "f6380a082844110ceed9494f99f88d896a0e68cfe0c386ada0b8e7d15e6517aa",
+      "audit": "final-two-gnu/audits/21568623/16/audit.json",
+      "sha256": "e8c7231c73c7206d538bbe21d2e2e0a2c1956a434e50786230e5c8c5a784af74"
+    },
+    {
+      "index": 17,
+      "key": "b8c7f0d2747b3cd90adaae25eb968b7a646436def2d0ea762b579c7ab1bb7ca4",
+      "audit": "final-two-gnu/audits/21568624/17/audit.json",
+      "sha256": "576cae5e96f47e683033e63afff3297e0c5d13b20ad480cf51b63775caf581fd"
+    },
+    {
+      "index": 18,
+      "key": "f239ba9093e117d03a0050713dea85327e9ad529e7719fe6f4df0f991f6a6169",
+      "audit": "final-two-gnu/audits/21568624/18/audit.json",
+      "sha256": "d8b93bdcca0ca3923a96ce48c5ac54d9f51e9c7807ab0f3012e51898de754b00"
+    },
+    {
+      "index": 19,
+      "key": "445a764bb6ca1e1ceaa1096a9fc18678a0a7f93a7b6c5e2ac10552eeb6c49d2a",
+      "audit": "final-two-gnu/audits/21568624/19/audit.json",
+      "sha256": "9b75110ff9e5f479c89e09b2c8c6794177f52af0bc2175cdcf2bd4605dd994ec"
+    },
+    {
+      "index": 20,
+      "key": "07194640d630c4d1ce84cf9d445ed7e4018dfc9ea3f8a33da4d48ae056763f4c",
+      "audit": "final-two-gnu/audits/21568624/20/audit.json",
+      "sha256": "491699b05a39e1269ff398948f600a213d470e218595f934216aaeffd4fa6487"
+    },
+    {
+      "index": 21,
+      "key": "f9f6c64d3d4452a86e93664bd0ceee81e02997d252cf8944d973ee038b6a9415",
+      "audit": "final-two-gnu/audits/21568624/21/audit.json",
+      "sha256": "1e535e62e39839b3f6df5044cb565e8b009a8e2efbbad27c3b7aac3c18335601"
+    },
+    {
+      "index": 22,
+      "key": "8eaa0ccc5b8eb7f078069c0eaec2dfcf8d580f022e4ba293c2119bdaef6a8da2",
+      "audit": "final-two-gnu/audits/21568624/22/audit.json",
+      "sha256": "9cbd13f09d6c2faf65695362c011922eb0cb53b0dbd92365249c76c38f9d0673"
+    },
+    {
+      "index": 23,
+      "key": "77e8cfaa2ad2e4d7e60531032c67fe14931599d6b435947e0cd93bd6fe0009d9",
+      "audit": "final-two-gnu/audits/21568624/23/audit.json",
+      "sha256": "beb43056783dbc6e1b1494e5bf527301ad5cdcabea93a2d028cd6c4a3f105669"
+    },
+    {
+      "index": 24,
+      "key": "3a62b85b66330d7938a5c1226f9dbf1bea378dcfe1b4ce4cca5195cd9dd310d0",
+      "audit": "final-two-gnu/audits/21568767/24/audit.json",
+      "sha256": "e213944531d7589854ade7dac4b3b8b535e95fe72d8221811b16567931979f3b"
+    },
+    {
+      "index": 25,
+      "key": "840091aa7666e9b7794217b411f444f8d1f426efebf505a7afd7356a3241c8a2",
+      "audit": "final-two-gnu/audits/21568624/25/audit.json",
+      "sha256": "29276ec371e0c15ae23c00b9a0d95c1806bd5d89b18a03bd10f10c406c481ddf"
+    },
+    {
+      "index": 26,
+      "key": "55e9bbc77c5a491bf618e64d76b65bbb632f5be4452c9e26d540eecfc79b989b",
+      "audit": "final-two-gnu/audits/21568624/26/audit.json",
+      "sha256": "006ff9617e4cb5ba0bcae42e0356e873c6bb9ced3018880ca942b3d93fb6e734"
+    },
+    {
+      "index": 27,
+      "key": "0837b659dd85a37103efda0b9b8507b25c231f88aae0da0e4dba429b318a0256",
+      "audit": "final-two-gnu/audits/21568624/27/audit.json",
+      "sha256": "ee0410994438b7e4d405c4b3f9654baf5ff85e4057f409d50db60aed56ec502e"
+    },
+    {
+      "index": 28,
+      "key": "19540121da203e352871ade12e9053022bd0125a327d3c41ea78734e2017eb22",
+      "audit": "final-two-gnu/audits/21568624/28/audit.json",
+      "sha256": "efde9101be067955bbf33b111ace369f2e4b8288c8cd1e46a94ffe433d59acde"
+    },
+    {
+      "index": 29,
+      "key": "476a76a33fdd88a13c9fe65d90d373a22d36430b05f457dbe40f6ef37c4bdc7d",
+      "audit": "final-two-gnu/audits/21568767/29/audit.json",
+      "sha256": "18b389a4c3c15f3e9cdfd00f8463da2c4a007928100a387761006452bd05af36"
+    },
+    {
+      "index": 30,
+      "key": "868b08a5d85bb6cfaa595a4a9482ca0c7efb739bcdc91fff7deb404a4b485190",
+      "audit": "final-two-gnu/audits/21568623/30/audit.json",
+      "sha256": "b5f39c39e16fa56fead1f70d9c8a8ac4fb5b60cf21b66154dad955c5a59a7f0e"
+    },
+    {
+      "index": 31,
+      "key": "258ca87dc842dffca610a7d1c0a350b0df3ce3ffe716956de641b1faab7d9d9f",
+      "audit": "final-two-gnu/audits/21568623/31/audit.json",
+      "sha256": "55ffe4f248c14113243d7afe85767b63b12d9994137e9b3976d6bcb60116df6b"
+    },
+    {
+      "index": 32,
+      "key": "306d6643bf826fec236d1ea8978843a995df34ad59604a0b548818f913a7109f",
+      "audit": "final-two-gnu/audits/21573381/32/audit.json",
+      "sha256": "71585192e1c2bf3ee754743893b0c6e493417b73eb0fba51c9d342ac4de03abf"
+    },
+    {
+      "index": 33,
+      "key": "ed9c8339217dec94acf0a7491c8ea5bf56e67a5689a2f4853d94c8e9e35ab320",
+      "audit": "final-two-gnu/audits/21574477/33/audit.json",
+      "sha256": "4fc348b44ef97a062d799d86c5a80a15228c518e023ac771e4cc289f2056e988"
+    },
+    {
+      "index": 35,
+      "key": "a7f7dffb49a97274a49eef1d86362510b8c20c484d422d9b5d80c6e377450300",
+      "audit": "final-two-gnu/audits/21567437/35/audit.json",
+      "sha256": "d5ad86419c5cec99647391e1870babd0101f3537521be6edb814b92f1ab38406"
+    },
+    {
+      "index": 36,
+      "key": "932173fa4185f74e822c43f0df2fde48afab9de5ac75fd0f3c09af0234e23049",
+      "audit": "final-two-gnu/audits/21567437/36/audit.json",
+      "sha256": "177a4a9a89a9376fb14a40ae08fda06b107db5670f9ec3d3581988f1aec2168a"
+    },
+    {
+      "index": 37,
+      "key": "59a14e65be10fd00dd267ebb35e55d4eb649e3589be65b34bff43a2255d76c52",
+      "audit": "final-two-gnu/audits/21567437/37/audit.json",
+      "sha256": "47d2a5215b13535f8d6af8dc24ac2ba66f2cc9fdec0728b7c06c4ff30ca1a73f"
+    },
+    {
+      "index": 38,
+      "key": "8378948ac27a538d260dc316490f2b76c4033bd31efdd4130aa5f9219d285b0c",
+      "audit": "final-two-gnu/audits/21567437/38/audit.json",
+      "sha256": "83e6389d3a1086e25c7a2e28b3b9c7f546d4a6d45d741e142207e19179bb3eb1"
+    },
+    {
+      "index": 39,
+      "key": "d77dc989b7f2eba4da374d75f2dbfb96126a665a3849126d0ab4f3bfe010650b",
+      "audit": "final-two-gnu/audits/21568623/39/audit.json",
+      "sha256": "d21f7b35417066f5bfd1b1bdeb955b38fde24ed826bc87a09743c9b96751783a"
+    }
+  ],
+  "original_timeout_result": {
+    "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+    "family": "scale1000:s16-g1000-lg256",
+    "method": "aioi_DTLX",
+    "key": "aa94bf1bb0d503f49514cd821ec898c55db30957cac45da4f53828dd37fea33d",
+    "status": "timeout",
+    "exit_code": -9,
+    "wall_seconds": 43140.19473324716,
+    "cpu_seconds": null,
+    "process_peak_rss_bytes": null,
+    "metrics": null,
+    "eta": null,
+    "objective": null,
+    "counted_evaluations": null,
+    "stop_reason": null,
+    "tree_sha256": null
+  },
+  "scale_lg_all_five": [
+    {
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "family": "scale1000:s16-g1000-lg256",
+      "method": "GeneRax_DL",
+      "key": "868b08a5d85bb6cfaa595a4a9482ca0c7efb739bcdc91fff7deb404a4b485190",
+      "status": "success",
+      "exit_code": 0,
+      "wall_seconds": 1979.3674181513488,
+      "cpu_seconds": 1978.26,
+      "process_peak_rss_bytes": 114819072,
+      "metrics": {
+        "rooted_rf": 14,
+        "rooted_rf_normalized": 0.0070140280561122245,
+        "unrooted_rf": 0,
+        "unrooted_rf_normalized": 0.0,
+        "quartet_error": 0.0,
+        "quartets": 20000,
+        "quartet_total": 41417124750,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0,
+        "root_correct": false,
+        "topology_exact": true,
+        "rooted_tree_exact": false
+      },
+      "eta": null,
+      "objective": null,
+      "counted_evaluations": null,
+      "stop_reason": null,
+      "tree_sha256": "514e28a2c4fb34dc2f4779aa472b63c52a2164889fbf878c5b99fee65ae9339c"
+    },
+    {
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "family": "scale1000:s16-g1000-lg256",
+      "method": "GeneRax_DTL",
+      "key": "258ca87dc842dffca610a7d1c0a350b0df3ce3ffe716956de641b1faab7d9d9f",
+      "status": "success",
+      "exit_code": 0,
+      "wall_seconds": 1868.735376521945,
+      "cpu_seconds": 1867.84,
+      "process_peak_rss_bytes": 119537664,
+      "metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 0.002004008016032064,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 0.0010030090270812437,
+        "quartet_error": 0.0,
+        "quartets": 20000,
+        "quartet_total": 41417124750,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "eta": null,
+      "objective": null,
+      "counted_evaluations": null,
+      "stop_reason": null,
+      "tree_sha256": "2c71e3ef5b2d57042da7016fce2c5083fea83f5f55f823fa073811996a35c9b6"
+    },
+    {
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "family": "scale1000:s16-g1000-lg256",
+      "method": "aioi_DL",
+      "key": "306d6643bf826fec236d1ea8978843a995df34ad59604a0b548818f913a7109f",
+      "status": "success",
+      "exit_code": 0,
+      "wall_seconds": 30591.6494005844,
+      "cpu_seconds": 30579.48,
+      "process_peak_rss_bytes": 927055872,
+      "metrics": {
+        "rooted_rf": 8,
+        "rooted_rf_normalized": 0.004008016032064128,
+        "unrooted_rf": 0,
+        "unrooted_rf_normalized": 0.0,
+        "quartet_error": 0.0,
+        "quartets": 20000,
+        "quartet_total": 41417124750,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0,
+        "root_correct": false,
+        "topology_exact": true,
+        "rooted_tree_exact": false
+      },
+      "eta": null,
+      "objective": -140172.6907674297,
+      "counted_evaluations": 64615462,
+      "stop_reason": "no-improving-tested-move",
+      "tree_sha256": "3e1a7ba0b9afe31d521604e5294685b5edf7613b34909bacb864ef90ac4a4d32"
+    },
+    {
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "family": "scale1000:s16-g1000-lg256",
+      "method": "aioi_DTL",
+      "key": "ed9c8339217dec94acf0a7491c8ea5bf56e67a5689a2f4853d94c8e9e35ab320",
+      "status": "success",
+      "exit_code": 0,
+      "wall_seconds": 35823.104026500136,
+      "cpu_seconds": 35797.350000000006,
+      "process_peak_rss_bytes": 952836096,
+      "metrics": {
+        "rooted_rf": 6,
+        "rooted_rf_normalized": 0.003006012024048096,
+        "unrooted_rf": 2,
+        "unrooted_rf_normalized": 0.0010030090270812437,
+        "quartet_error": 0.0,
+        "quartets": 20000,
+        "quartet_total": 41417124750,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "eta": null,
+      "objective": -139596.39025979742,
+      "counted_evaluations": 78808489,
+      "stop_reason": "no-improving-tested-move",
+      "tree_sha256": "04493e1ad95d86896117aefaf0b809eb3f4380b1062f1ccc344f07e7e254024e"
+    },
+    {
+      "dataset": "scale1000:s16-g1000-lg256.fit-LG+G4+I",
+      "family": "scale1000:s16-g1000-lg256",
+      "method": "aioi_DTLX",
+      "key": "61dd5ce913162983d920211814817f60a0046d4cc87a7c7c5bed8c6f1a0825a3",
+      "status": "success",
+      "exit_code": 0,
+      "wall_seconds": 71017.79150369018,
+      "cpu_seconds": 70893.84,
+      "process_peak_rss_bytes": 991408128,
+      "metrics": {
+        "rooted_rf": 12,
+        "rooted_rf_normalized": 0.006012024048096192,
+        "unrooted_rf": 4,
+        "unrooted_rf_normalized": 0.0020060180541624875,
+        "quartet_error": 0.0,
+        "quartets": 20000,
+        "quartet_total": 41417124750,
+        "quartet_mode": "uniform_with_replacement_20000_seed_20261023",
+        "quartet_MC_standard_error": 0.0,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "eta": 0.45115728010037814,
+      "objective": -139410.1380618029,
+      "counted_evaluations": 94253372,
+      "stop_reason": "no-improving-tested-move",
+      "tree_sha256": "41d8ae271191b5223e059c9b3fdc51daf783be955f11992345bca8a11c6e4c73"
+    }
+  ],
+  "resources": {
+    "new34": "1CPU8GiB23h scheduler/82740s process,m01;fresh inference,same source/input/normalizedargv/seed/model/precision/stopping rule",
+    "other_LG_scale": "1CPU8GiB12h scheduler/43140s process",
+    "fig5_and_WAG": "Fig5 1CPU1GiB,scale1CPU8GiB,6h scheduler/21540s process",
+    "concurrency": "Original declaration8 was not enforced:3arrays%4potential12,observedpeak10. Resource23 retry one inference worker; distinct epoch. Retain original protocols,keys,seals and erratum.",
+    "timing": "Single repetitions,distributed shared nodes,distinct exact ELF contexts and limits; descriptive,not controlled causal runtime ratio or matched consumed work."
+  },
+  "remaining_gates": {
+    "baseline_normal_audited": 39,
+    "baseline_remaining": "DTLX34 resource72 job21585200 and audit21585201",
+    "native_exact_pairs": 23,
+    "native_required_pairs": 24,
+    "comparator": "compare_completed_large_native_v4.py",
+    "comparator_sha256": "c1c1b4f55f5cfe9880a971d2685d0319f406eef199076eb61daa521d33a722fd",
+    "comparator_status": "NOTRUN until both variants40normal/independentlyaudited",
+    "production_adoption": false,
+    "push": false
+  },
+  "raw_checkpoint": {
+    "archive": "checkpoint18.tar.gz",
+    "archive_sha256": "3ce994be5f102cfa45c69181f377ea64f754e26c60c799fee22440f6656b19d9",
+    "manifest_sha256": "889855020bd0350c8fe4e95f39d2b909ba366917564e33c5383355e7a904c909",
+    "files": 98,
+    "all_local_sha_verified": true,
+    "summary_sha256": "dc525bc4558fc336da0ef6f224ecfab442fb328989db538961ccbecbb285f8c2"
+  },
+  "readout_repair": "Initial local-only readout assumed estimated_parameters in GeneRax rows and stopped with KeyError before writing. Corrected to registered dataset-model ID with native model cross-check; raw outputs and audit rules unchanged.",
+  "checks_not_repeated": "No successful inference,independent mathematical audit,small1130-slot/341-native checks,CMake/native/reference/sanitizer/scalar/install suites were repeated. This readout verifies seals/source/keys/prior audit result references and aggregation only."
+}

@@ -1,5 +1,31 @@
 # Implementation status
 
+## Experimental large-AA all40 normal/audited (2026-10-25)
+
+The selected-two experimental0.1.7-dev GNU binary completes its LG1000 DTLX
+resource23 retry normally at2026-10-25 13:29JST:71017.79s,1CPU,945.48MiB,
+514rounds/94,253,372counted evaluations, no-improving-tested-move and no exhausted
+budget. Audit21575578 passes exact key/inventory/command/original entire ELF,
+independent RF/AA/Gamma-I/schema/trace/finalDTL/fresh fixed-state replay;
+maximum AA/Gamma differences3.49e-10/8.88e-16, fresh difference0, finalDTL9.09e-13.
+The wrapper rechecks39 prior normal result/audit seals without unmatched/failures.
+New40/40 distinct analyses are normal/audited, all-five common inputs8/8.
+The original39normal/1timeout plus1normal retry remain41 recorded attempts;
+the original12h timeout still has null scientific results.
+
+On the one synthetic LG scale input, GeneRax/aioi DL both have normalized
+unrooted RF0; both DTL have.001003; aioi DTLX has.002006. All roots are wrong.
+Shared-node single-repeat runtime/RAM observations retain their own resource
+epochs and exact ELF contexts, not causal speed ratios. The generating-tree
+initialization fixture is separate from Fig.5 families/accuracy means.
+Baseline remains39/40 normal/audited with oldDTLX72h21585200 running;
+native pairs23/24 and final comparatorv4 NOTRUN. All40baseline normal/audit,
+final equivalence/source/delivery gates remain before product adoption/push.
+No native source change or successful test/inference/audit repetition was made.
+Checkpoint18 archives98 locally hash-verified files.
+[Completion and comparison evidence](validation/large-aa-full-20261025-new-lg-dtlx-complete.json),
+[all-five readout](five_method_comparison.md).
+
 ## Historical simulation wins/losses reviewed (2026-10-24)
 
 An existing-data-only readout reaggregates3120 registered rows from the historical

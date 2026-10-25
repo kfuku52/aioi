@@ -9,6 +9,47 @@ primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
 
+## Experimental LG1000 DTLX completes, 2026-10-25 13:29 JST
+
+The experimental first-two-patch binary now has **40/40 normal, independently
+audited analyses and8/8 all-five common inputs**. Resource23 retry34 finishes
+normally in71017.79s (19h43m38s),1CPU,945.48MiB peak,514rounds and94,253,372
+counted evaluations. Its stop is `no-improving-tested-move`, with no exhausted
+budget. Audit21575578 passes the exact original new-binary ELF environment,
+key/inventory/command, two independent RF checks, schema/trace, independent
+AA/Gamma-I, final DTL and fresh fixed-state replay. AA/Gamma errors are
+3.49e-10/8.88e-16; fresh replay is exact and final-DTL difference9.09e-13.
+The same audit wrapper rechecks the39 prior normal audit/result seals, with no
+unmatched or failed cases. Original39normal/1timeout plus this1normal retry
+remain41 attempts; the original12h timeout retains null scientific metrics.
+
+The newly complete synthetic1000-gene/256-site LG+G4+I input gives:
+
+| Method | Normal outputs / planned | Normalized unrooted RF | Process seconds | Peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL |1/1|**.000000**|1979.37|109.50|
+| GeneRax DTL |1/1|.001003|1868.74|114.00|
+| aioi DL |1/1|**.000000**|30591.65|884.11|
+| aioi DTL |1/1|.001003|35823.10|908.70|
+| aioi DTLX |1/1|.002006|71017.79|945.48|
+
+All five use the same alignment/species/mapping/initial generating tree; none
+recovers its correct root. This is a scale fixture, not a DTL-generated
+accuracy cohort, and remains separate from the3-family Fig.5 means below.
+All methods are retained: DL and DTL tie their GeneRax counterparts on unrooted
+RF here, while DTLX is worse than GeneRax DTL and takes more observed time/RAM.
+GeneRax/other native LG jobs have12h scheduler ceilings; the DTLX retry has23h.
+These1CPU/8GiB, single-repeat shared-node observations retain distinct exact
+ELF contexts/resource epochs and tool-specific work. Ratios are not causal
+optimization speedups or matched consumed-compute comparisons.
+
+Baseline remains39/40normal/audited: resource72 oldDTLX21585200 is still running
+on m03. Native equivalence remains23/24; final comparatorv4 is not run until
+both variants have40 normal independently audited results. No production
+adoption or push occurs. Checkpoint18 contains98 locally SHA-verified files,
+including the completed run, audit, prior39 references and retained timeout.
+[Full result, all-five values and provenance](validation/large-aa-full-20261025-new-lg-dtlx-complete.json).
+
 ## Frozen LG1000 DTLX resource recovery, 2026-10-25 04:36 JST
 
 The frozen DTLX34 resource23 attempt reaches its82740s process watchdog:
