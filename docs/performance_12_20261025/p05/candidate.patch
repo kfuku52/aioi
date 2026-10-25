@@ -1,0 +1,11 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -268,7 +268,7 @@
+     if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
+     std::vector<double> result(states*states,0);
+     if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
+-    std::array<double,4> small_decay;std::vector<double> large_decay;
++    std::array<double,20> small_decay;std::vector<double> large_decay;
+     double* decay=small_decay.data();
+     if(states>small_decay.size()) {large_decay.resize(states);decay=large_decay.data();}
+     for(std::size_t k=0;k<states;++k) decay[k]=std::exp(eigenvalues[k]*length);
