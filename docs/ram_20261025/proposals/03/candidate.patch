@@ -1,0 +1,35 @@
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -339,20 +339,27 @@
+     // private pruning/outside buffers before constructing the independent pass.
+     sequence.release_workspace();
+     std::unique_ptr<ReconciliationBackend> final_dtl;double final_difference=0;
+-    { // The fresh sequence backend is needed only by final score verification.
++    JointScore verified;
++    { // Sequence and reconciliation checks own independent, disjoint workspaces.
+     TimingScope verification_sequence_timing(TimingPhase::verification_sequence_setup);
+     SequenceLikelihood final_sequence(report.alignment,substitution,false);
+     verification_sequence_timing.finish();
++    TimingScope phase(TimingPhase::verification_scoring);
++    verified=score_tree(result.tree,final_sequence,nullptr,eta,options.x_penalty,search_model.eta_precision,search_model.eta_center);
++    }
+     {TimingScope phase(TimingPhase::verification_reconciliation_setup);
+     if(dtl) final_dtl=make_reconciliation(report,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",true);}
+-    TimingScope verification_score_timing(TimingPhase::verification_scoring);
+-    auto verified=score_tree(result.tree,final_sequence,final_dtl.get(),eta,options.x_penalty,search_model.eta_precision,search_model.eta_center);
+-    verification_score_timing.finish();
++    if(final_dtl) {
++        TimingScope phase(TimingPhase::verification_scoring);
++        const auto reconciliation=final_dtl->evaluate(result.tree,eta);
++        verified.reconciliation=reconciliation.log_likelihood;
++        verified.ascertainment_correction=reconciliation.log_ascertainment_correction;
++        verified.objective=verified.sequence+verified.reconciliation+verified.parameter_prior;
++    }
+     if(std::isfinite(verified.objective)!=std::isfinite(result.score.objective)) throw Error(ExitCode::numerical,"Cached and full final score disagree on feasibility");
+     if(std::isfinite(verified.objective)&&std::isfinite(result.score.objective)&&std::abs(verified.objective-result.score.objective)>1e-7) throw Error(ExitCode::numerical,"Returned search state failed final score verification (dated: reduce --dated-max-step)");
+     final_difference=verified.reconciliation-result.score.reconciliation;
+     result.score=verified;
+-    }
+     verification_timing.finish();
+     const auto solver_stats=dtl?dtl->linear_solver_statistics():LinearSolverStatistics{};
+     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};

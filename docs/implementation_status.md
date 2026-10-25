@@ -1,5 +1,13 @@
 # Implementation status
 
+<!-- BEGIN RAM 20261025 -->
+## RAM adoption gate (2026-10-25)
+
+Twelve individual reviews selected four RAM changes. Native 52/52;18 cells,90 measured pairs (108 including warmups),216 successful attempts, exact scientific outputs and the registered RAM/CPU gates pass. This is a setup/kernel comparison against3d825c9, not a new full-inference or maximum-scale claim. Common merged-source verification and its actual-binary five-method comparison are pending; historical panels below remain unchanged. RQ-09/M6 remains partial.
+
+[Report](ram_20261025/report.md) · [Evidence](ram_20261025/evidence.json)
+<!-- END RAM 20261025 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
 

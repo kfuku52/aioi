@@ -1,0 +1,133 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -5,6 +5,7 @@
+ #include "aioi/tree_update.hpp"
+ #include "aioi/detail/positive_recipients.hpp"
+ #include "aioi/detail/paired_recipients.hpp"
++#include "aioi/detail/recipient_ranges.hpp"
+ #include "aioi/detail/tree_transfer_solve.hpp"
+ #include "aioi/detail/dense_lu.hpp"
+ #include <algorithm>
+@@ -59,7 +60,7 @@
+     struct Context {
+         Tree species;std::map<std::string,std::string> mapping;
+         std::map<std::string,std::size_t> leaf_index;
+-        std::vector<double> rho,q,log_factorial;std::vector<std::vector<std::size_t>> recipients;
++        std::vector<double> rho,q,log_factorial;detail::RecipientRanges recipients;
+         std::vector<NodeId> order;
+         // Immutable layout shared by rate generations. Internal forks retain
+         // postorder and the original child order; no floating-point operands
+@@ -70,7 +71,7 @@
+         std::vector<std::size_t> recipient_count;
+         std::vector<double> branch_weights;
+         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin,std::vector<double> weights={}):
+-            species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s.nodes.size()),order(postorder(s)) {
++            species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s),order(postorder(s)) {
+             branch_weights=std::move(weights);
+             if(branch_weights.empty()) branch_weights.assign(s.nodes.size(),1);
+             if(branch_weights.size()!=s.nodes.size()) invalid("Branch weight count differs from species tree");
+@@ -86,14 +87,10 @@
+             if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
+             log_factorial.resize(m.size()+1);
+             for(std::size_t i=0;i<log_factorial.size();++i) log_factorial[i]=std::lgamma(static_cast<double>(i)+1);
+-            // DFS intervals replace repeated walks up parent chains. This
+-            // configuration is fixed throughout all per-family rate trials.
+-            std::vector<std::size_t> begin(s.nodes.size()),end(s.nodes.size());std::size_t tick=0;
+-            std::function<void(NodeId)> visit=[&](NodeId id) {begin[id]=tick++;for(auto c:s.nodes[id].children) visit(c);end[id]=tick;};visit(s.root);
+-            auto ancestor=[&](std::size_t a,std::size_t b) {return begin[a]<=begin[b]&&begin[b]<end[a];};
++            // Recipient membership is an immutable ordered view. Its interval
++            // metadata is shared by rate trials, without quadratic row lists.
+             for(std::size_t i=0;i<s.nodes.size();++i) {
+                 if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
+-                for(std::size_t j=0;j<s.nodes.size();++j) if(i!=j&&!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
+                 recipient_count[i]=recipients[i].size();
+             }
+         }
+@@ -102,7 +99,7 @@
+     const Tree& species;const std::map<std::string,std::string>& mapping;
+     const std::map<std::string,std::size_t>& leaf_index;
+     const std::vector<double>& rho;const std::vector<double>& q;
+-    const std::vector<std::vector<std::size_t>>& recipients;
++    const detail::RecipientRanges& recipients;
+     std::vector<double> ps,pd,pt,pl,e,e_ext;
+     mutable std::unique_ptr<Lu> solver;mutable std::vector<double> dense_system;std::vector<double> certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
+     std::unique_ptr<detail::TreeTransferSolve> tree_solver;
+@@ -523,7 +520,13 @@
+         if(aggregation==RecipientAggregation::positive_subtrees) {
+             if(optimize) unsupported("Positive recipient policy is an independent dense reference path");
+             positive_recipients=std::make_unique<detail::PositiveRecipients>(species);
+-            for(std::size_t i=0;i<n;++i) if(positive_recipients->counts()[i]!=recipients[i].size()) throw Error(ExitCode::numerical,"Independent recipient membership counts disagree");
++            for(std::size_t i=0;i<n;++i) {
++                // Keep an explicit membership enumeration independent of the
++                // sibling-subtree counts used by the positive reference.
++                std::size_t count=0;for(auto j:recipients[i]) {static_cast<void>(j);++count;}
++                if(count!=recipients[i].size()||positive_recipients->counts()[i]!=count)
++                    throw Error(ExitCode::numerical,"Independent recipient membership counts disagree");
++            }
+         }
+         for(double x:{p.duplication,p.transfer,p.loss}) if(!(x>=0&&std::isfinite(x))) invalid("Undated DTL propensities must be finite and nonnegative");
+         ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);
+--- /dev/null
++++ b/include/aioi/detail/recipient_ranges.hpp
+@@ -0,0 +1,61 @@
++#pragma once
++#include "aioi/tree.hpp"
++#include <iterator>
++#include <utility>
++
++namespace aioi::detail {
++// Exact uniform-incomparable membership, stored in O(species nodes) space.
++// Iteration preserves ascending original NodeId order, including for trees
++// whose node indices are not DFS ordered. No likelihood sums are reordered.
++class RecipientRanges {
++    struct Entry {std::size_t begin=0,end=0,count=0;};
++    std::vector<Entry> entries_;
++    bool contains(NodeId donor,NodeId target) const noexcept {
++        const auto& a=entries_[donor];const auto& b=entries_[target];
++        return !(a.begin<=b.begin&&b.begin<a.end)&&!(b.begin<=a.begin&&a.begin<b.end);
++    }
++public:
++    explicit RecipientRanges(const Tree& tree):entries_(tree.nodes.size()) {
++        struct Frame {NodeId id;std::size_t depth;bool closing;};
++        std::vector<Frame> stack{{tree.root,0,false}};std::size_t tick=0;
++        while(!stack.empty()) {
++            const auto frame=stack.back();stack.pop_back();auto& entry=entries_[frame.id];
++            if(frame.closing) {
++                entry.end=tick;entry.count=entries_.size()-(entry.end-entry.begin)-frame.depth;
++                continue;
++            }
++            entry.begin=tick++;stack.push_back({frame.id,frame.depth,true});
++            const auto& children=tree.nodes.at(frame.id).children;
++            for(auto it=children.rbegin();it!=children.rend();++it) stack.push_back({*it,frame.depth+1,false});
++        }
++    }
++    class Range {
++        const RecipientRanges* owner_;NodeId donor_;
++    public:
++        Range(const RecipientRanges* owner,NodeId donor):owner_(owner),donor_(donor) {}
++        std::size_t size() const noexcept {return owner_->entries_[donor_].count;}
++        bool empty() const noexcept {return size()==0;}
++        class Iterator {
++            const RecipientRanges* owner_=nullptr;NodeId donor_=0,current_=0;
++            void seek() noexcept {
++                while(current_<owner_->entries_.size()&&!owner_->contains(donor_,current_)) ++current_;
++            }
++        public:
++            using value_type=NodeId;
++            using difference_type=std::ptrdiff_t;
++            using iterator_category=std::forward_iterator_tag;
++            using pointer=void;
++            using reference=NodeId;
++            Iterator()=default;
++            Iterator(const RecipientRanges* owner,NodeId donor,NodeId current):owner_(owner),donor_(donor),current_(current) {seek();}
++            NodeId operator*() const noexcept {return current_;}
++            Iterator& operator++() noexcept {++current_;seek();return *this;}
++            Iterator operator++(int) noexcept {auto previous=*this;++*this;return previous;}
++            bool operator==(const Iterator&) const = default;
++        };
++        Iterator begin() const noexcept {return {owner_,donor_,empty()?owner_->entries_.size():0};}
++        Iterator end() const noexcept {return {owner_,donor_,owner_->entries_.size()};}
++    };
++    Range operator[](NodeId donor) const noexcept {return {this,donor};}
++};
++}

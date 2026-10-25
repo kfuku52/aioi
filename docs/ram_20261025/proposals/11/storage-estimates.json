@@ -1,0 +1,98 @@
+[
+  {
+    "species": 100,
+    "gene_tips": 100,
+    "shape": "balanced",
+    "x_terms": false,
+    "before_stored_rows": 199,
+    "after_peak_stored_rows": 8,
+    "all_four_derivatives_row_bytes": 8360,
+    "before_stored_numeric_mib": 1.5865707397460938,
+    "after_stored_numeric_mib": 0.06378173828125,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 100,
+    "gene_tips": 100,
+    "shape": "balanced",
+    "x_terms": true,
+    "before_stored_rows": 199,
+    "after_peak_stored_rows": 21,
+    "all_four_derivatives_row_bytes": 8360,
+    "before_stored_numeric_mib": 1.5865707397460938,
+    "after_stored_numeric_mib": 0.16742706298828125,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 100,
+    "gene_tips": 100,
+    "shape": "ladder",
+    "x_terms": false,
+    "before_stored_rows": 199,
+    "after_peak_stored_rows": 2,
+    "all_four_derivatives_row_bytes": 8360,
+    "before_stored_numeric_mib": 1.5865707397460938,
+    "after_stored_numeric_mib": 0.0159454345703125,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 100,
+    "gene_tips": 100,
+    "shape": "ladder",
+    "x_terms": true,
+    "before_stored_rows": 199,
+    "after_peak_stored_rows": 4,
+    "all_four_derivatives_row_bytes": 8360,
+    "before_stored_numeric_mib": 1.5865707397460938,
+    "after_stored_numeric_mib": 0.031890869140625,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 1000,
+    "gene_tips": 1000,
+    "shape": "balanced",
+    "x_terms": false,
+    "before_stored_rows": 1999,
+    "after_peak_stored_rows": 11,
+    "all_four_derivatives_row_bytes": 83960,
+    "before_stored_numeric_mib": 160.06092071533203,
+    "after_stored_numeric_mib": 0.8807754516601562,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 1000,
+    "gene_tips": 1000,
+    "shape": "balanced",
+    "x_terms": true,
+    "before_stored_rows": 1999,
+    "after_peak_stored_rows": 30,
+    "all_four_derivatives_row_bytes": 83960,
+    "before_stored_numeric_mib": 160.06092071533203,
+    "after_stored_numeric_mib": 2.4021148681640625,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 1000,
+    "gene_tips": 1000,
+    "shape": "ladder",
+    "x_terms": false,
+    "before_stored_rows": 1999,
+    "after_peak_stored_rows": 2,
+    "all_four_derivatives_row_bytes": 83960,
+    "before_stored_numeric_mib": 160.06092071533203,
+    "after_stored_numeric_mib": 0.1601409912109375,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  },
+  {
+    "species": 1000,
+    "gene_tips": 1000,
+    "shape": "ladder",
+    "x_terms": true,
+    "before_stored_rows": 1999,
+    "after_peak_stored_rows": 4,
+    "all_four_derivatives_row_bytes": 83960,
+    "before_stored_numeric_mib": 160.06092071533203,
+    "after_stored_numeric_mib": 0.320281982421875,
+    "excludes": "term/source/means temporaries, context/solvers, vector headers and allocator effects; not measured RSS"
+  }
+]

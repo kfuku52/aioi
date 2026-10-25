@@ -1,0 +1,20 @@
+[
+  {
+    "species": 100,
+    "genes": 100,
+    "species_nodes": 199,
+    "time_samples": 401,
+    "one_dense_grid_bytes": 1276784,
+    "two_extinction_grids_bytes": 2553568,
+    "retained_gene_inside_payload_bytes": 254080016
+  },
+  {
+    "species": 1000,
+    "genes": 1000,
+    "species_nodes": 1999,
+    "time_samples": 401,
+    "one_dense_grid_bytes": 12825584,
+    "two_extinction_grids_bytes": 25651168,
+    "retained_gene_inside_payload_bytes": 25638342416
+  }
+]

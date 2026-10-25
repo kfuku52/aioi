@@ -13,6 +13,7 @@
 #include <limits>
 #include <map>
 #include <numeric>
+#include <set>
 #include <sstream>
 #include <span>
 #include <stdexcept>
@@ -286,17 +287,28 @@ Patterns compress_patterns(const Alignment& alignment) {
     Patterns p;std::vector<const std::vector<std::uint64_t>*> sequences;
     p.taxa.reserve(alignment.masks.size());sequences.reserve(alignment.masks.size());
     for(const auto& [label,masks]:alignment.masks) {p.taxa.push_back(label);sequences.push_back(&masks);}
-    std::map<std::vector<std::uint64_t>,std::size_t> index;
+    // Store indices instead of duplicating every full mask column in the
+    // search tree. The comparator refers to the vector object, so growing its
+    // row storage cannot invalidate the index; existing rows stay immutable.
+    struct PatternLess {
+        using is_transparent=void;
+        const std::vector<std::vector<std::uint64_t>>* masks;
+        bool operator()(std::size_t a,std::size_t b) const {return (*masks)[a]<(*masks)[b];}
+        bool operator()(std::size_t a,const std::vector<std::uint64_t>& b) const {return (*masks)[a]<b;}
+        bool operator()(const std::vector<std::uint64_t>& a,std::size_t b) const {return a<(*masks)[b];}
+    };
+    std::set<std::size_t,PatternLess> index(PatternLess{&p.masks});
     std::vector<std::uint64_t> pattern(sequences.size());
     for(std::size_t site=0;site<alignment.sites;++site) {
         for(std::size_t taxon=0;taxon<sequences.size();++taxon) pattern[taxon]=sequences[taxon]->at(site);
-        // Retain first-occurrence ordering without allocating a map node or a
-        // new column buffer for every repeated site.
+        // Retain first-occurrence ordering and the existing lexicographic
+        // lookup, without a second owned copy of each unique column.
         auto it=index.lower_bound(pattern);
-        if(it==index.end()||it->first!=pattern) {
-            it=index.emplace_hint(it,pattern,p.masks.size());p.masks.push_back(pattern);p.weights.push_back(0);
+        if(it==index.end()||p.masks[*it]!=pattern) {
+            const auto id=p.masks.size();p.masks.push_back(pattern);p.weights.push_back(0);
+            it=index.emplace_hint(it,id);
         }
-        p.weights[it->second]+=1;
+        p.weights[*it]+=1;
     }
     return p;
 }
@@ -954,7 +966,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.7-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.8-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

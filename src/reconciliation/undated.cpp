@@ -5,6 +5,7 @@
 #include "aioi/tree_update.hpp"
 #include "aioi/detail/positive_recipients.hpp"
 #include "aioi/detail/paired_recipients.hpp"
+#include "aioi/detail/recipient_ranges.hpp"
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/detail/dense_lu.hpp"
 #include <algorithm>
@@ -59,7 +60,12 @@ struct UndatedDtl::Impl {
     struct Context {
         Tree species;std::map<std::string,std::string> mapping;
         std::map<std::string,std::size_t> leaf_index;
-        std::vector<double> rho,q,log_factorial;std::vector<std::vector<std::size_t>> recipients;
+        std::vector<double> rho,q,log_factorial;detail::RecipientRanges recipients;
+        std::vector<std::vector<NodeId>> small_recipients;
+        template<class Function> void for_recipients(std::size_t donor,Function&& function) const {
+            if(!small_recipients.empty()) {for(auto target:small_recipients[donor]) function(target);}
+            else {for(auto target:recipients[donor]) function(target);}
+        }
         std::vector<NodeId> order;
         // Immutable layout shared by rate generations. Internal forks retain
         // postorder and the original child order; no floating-point operands
@@ -70,7 +76,7 @@ struct UndatedDtl::Impl {
         std::vector<std::size_t> recipient_count;
         std::vector<double> branch_weights;
         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin,std::vector<double> weights={}):
-            species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s.nodes.size()),order(postorder(s)) {
+            species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s),order(postorder(s)) {
             branch_weights=std::move(weights);
             if(branch_weights.empty()) branch_weights.assign(s.nodes.size(),1);
             if(branch_weights.size()!=s.nodes.size()) invalid("Branch weight count differs from species tree");
@@ -86,14 +92,21 @@ struct UndatedDtl::Impl {
             if(origin=="crown") q[s.root]=1;else if(origin!="uniform") unsupported("Undefined origin prior");
             log_factorial.resize(m.size()+1);
             for(std::size_t i=0;i<log_factorial.size();++i) log_factorial[i]=std::lgamma(static_cast<double>(i)+1);
-            // DFS intervals replace repeated walks up parent chains. This
-            // configuration is fixed throughout all per-family rate trials.
-            std::vector<std::size_t> begin(s.nodes.size()),end(s.nodes.size());std::size_t tick=0;
-            std::function<void(NodeId)> visit=[&](NodeId id) {begin[id]=tick++;for(auto c:s.nodes[id].children) visit(c);end[id]=tick;};visit(s.root);
-            auto ancestor=[&](std::size_t a,std::size_t b) {return begin[a]<=begin[b]&&begin[b]<end[a];};
+            // Recipient membership is an immutable ordered view. Its interval
+            // metadata is shared by rate trials, without quadratic row lists.
+            // Below512 nodes, retain bounded direct rows to avoid repeated
+            // membership tests in small explicit-reference/fallback solves.
+            // Large contexts always use linear storage. Both enumerate the
+            // exact same ascending NodeIds, with unchanged addition order.
+            if(s.nodes.size()<512) {
+                small_recipients.resize(s.nodes.size());
+                for(NodeId i=0;i<s.nodes.size();++i) {
+                    auto& row=small_recipients[i];row.reserve(recipients[i].size());
+                    for(auto j:recipients[i]) row.push_back(j);
+                }
+            }
             for(std::size_t i=0;i<s.nodes.size();++i) {
                 if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
-                for(std::size_t j=0;j<s.nodes.size();++j) if(i!=j&&!ancestor(i,j)&&!ancestor(j,i)) recipients[i].push_back(j);
                 recipient_count[i]=recipients[i].size();
             }
         }
@@ -102,7 +115,7 @@ struct UndatedDtl::Impl {
     const Tree& species;const std::map<std::string,std::string>& mapping;
     const std::map<std::string,std::size_t>& leaf_index;
     const std::vector<double>& rho;const std::vector<double>& q;
-    const std::vector<std::vector<std::size_t>>& recipients;
+    const detail::RecipientRanges& recipients;
     std::vector<double> ps,pd,pt,pl,e,e_ext;
     mutable std::unique_ptr<Lu> solver;mutable std::vector<double> dense_system;std::vector<double> certificate;double hidden_bound=1;double z=1,residual=0,finite_bound=0;bool ascertainment;
     std::unique_ptr<detail::TreeTransferSolve> tree_solver;
@@ -392,7 +405,7 @@ struct UndatedDtl::Impl {
             means.assign(n,0);
             if(positive_recipients&&reference_ready) {TimingScope phase(TimingPhase::reference_recipient_positive);positive_recipients->means(values,means);return;}
             TimingScope phase(TimingPhase::reference_recipient_explicit);
-            for(std::size_t i=0;i<n;++i) {for(auto j:recipients[i]) means[i]+=values[j];if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return;
+            for(std::size_t i=0;i<n;++i) {context->for_recipients(i,[&](auto j) {means[i]+=values[j];});if(!recipients[i].empty()) means[i]/=static_cast<double>(recipients[i].size());}return;
         }
         means.resize(n);
         subtree.assign(values.begin(),values.end());ancestors.resize(n);ancestors[species.root]=0;
@@ -412,7 +425,7 @@ struct UndatedDtl::Impl {
             // positive explicit sum on this exceptional path, including zeros.
             if(sum<1e-10L*total) {
                 if(positive) {exception_rows.push_back(i);continue;}
-                sum=0;for(auto j:recipients[i]) sum+=values[j];++explicit_rows;explicit_terms+=context->recipient_count[i];
+                sum=0;context->for_recipients(i,[&](auto j) {sum+=values[j];});++explicit_rows;explicit_terms+=context->recipient_count[i];
             }
             means[i]=static_cast<double>(sum/static_cast<long double>(context->recipient_count[i]));
         } else means[i]=0;
@@ -448,7 +461,7 @@ struct UndatedDtl::Impl {
         std::vector<double> hidden(n*n,0);
         for(std::size_t i=0;i<n;++i) {
             hidden[i*n+i]=1-diagonal[i];
-            for(auto j:recipients[i]) hidden[i*n+j]+=pt[i]*e[i]/static_cast<double>(recipients[i].size());
+            context->for_recipients(i,[&](auto j) {hidden[i*n+j]+=pt[i]*e[i]/static_cast<double>(recipients[i].size());});
             const auto& c=species.nodes[i].children;
             if(!c.empty()) {hidden[i*n+c[0]]+=left[i];hidden[i*n+c[1]]+=right[i];}
         }
@@ -502,7 +515,7 @@ struct UndatedDtl::Impl {
             }
             // Same exact model/equation, numerical fallback only. The dense
             // factorization is created lazily and then reused for this model.
-            if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system,!optimized);}
+            if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(std::move(dense_system),!optimized);}
             ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
         }
         ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
@@ -523,7 +536,13 @@ struct UndatedDtl::Impl {
         if(aggregation==RecipientAggregation::positive_subtrees) {
             if(optimize) unsupported("Positive recipient policy is an independent dense reference path");
             positive_recipients=std::make_unique<detail::PositiveRecipients>(species);
-            for(std::size_t i=0;i<n;++i) if(positive_recipients->counts()[i]!=recipients[i].size()) throw Error(ExitCode::numerical,"Independent recipient membership counts disagree");
+            for(std::size_t i=0;i<n;++i) {
+                // Keep an explicit membership enumeration independent of the
+                // sibling-subtree counts used by the positive reference.
+                std::size_t count=0;for(auto j:recipients[i]) {static_cast<void>(j);++count;}
+                if(count!=recipients[i].size()||positive_recipients->counts()[i]!=count)
+                    throw Error(ExitCode::numerical,"Independent recipient membership counts disagree");
+            }
         }
         for(double x:{p.duplication,p.transfer,p.loss}) if(!(x>=0&&std::isfinite(x))) invalid("Undated DTL propensities must be finite and nonnegative");
         ps.resize(n);pd.resize(n);pt.resize(n);pl.resize(n);
@@ -563,7 +582,7 @@ struct UndatedDtl::Impl {
             std::vector<double> mean(n*n,0);
             for(std::size_t i=0;i<n;++i) {
                 mean[i*n+i]=2*pd[i]+pt[i];
-                for(auto j:recipients[i]) mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());
+                context->for_recipients(i,[&](auto j) {mean[i*n+j]+=pt[i]/static_cast<double>(recipients[i].size());});
                 for(auto j:s.nodes[i].children) mean[i*n+j]+=ps[i];
             }
             try {certificate=Lu(identity_minus(std::move(mean),n),!optimized).positive_witness(1e-12);}
@@ -642,7 +661,9 @@ struct UndatedDtl::Impl {
                 }
             }
             if(!tree_solver&&(!optimized||n<31||hidden_bound>=.95)) prepare_dense_system();
-            if(!optimized) solver=std::make_unique<Lu>(dense_system,true);
+            // DenseLu owns both the original coefficients and their factorization.
+            // Transfer this assembly buffer rather than retaining a third matrix.
+            if(!optimized) solver=std::make_unique<Lu>(std::move(dense_system),true);
         }
         if(ascertainment&&std::all_of(rho.begin(),rho.end(),[](auto value){return value==0;}))invalid("At-least-one ascertainment has zero detection probability");
         z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);
@@ -1158,6 +1179,14 @@ ReconciliationGradient UndatedDtl::evaluate_gradient(const Tree& tree,double eta
             terms.push_back({eta*wa,wa,join_dual(join_dual(f[a],f[c]),f[b])});
             terms.push_back({eta*wb,wb,join_dual(join_dual(f[b],f[c]),f[a])});
         }
+        // Terms own their numeric values. A stored inside is last consumed
+        // by its parent without X1, or by its grandparent for X1 rotations.
+        // Free only after all rotations have read children/grandchildren;
+        // eta=0 still needs those terms when differentiating eta.
+        if(eta>0||differentiate_eta) {
+            for(auto child:node.children) for(auto grandchild:tree.nodes[child].children) f[grandchild]=Dual{};
+            if(id==tree.root) for(auto child:node.children) f[child]=Dual{};
+        } else for(auto child:node.children) f[child]=Dual{};
         auto& d=f[id];d.value.counts=terms.front().value.value.counts;d.value.values.assign(p.n,0);for(auto& a:d.derivative) a.assign(p.n,0);
         d.value.log_scale=negative_infinity;
         for(const auto& t:terms) d.value.log_scale=std::max(d.value.log_scale,t.value.value.log_scale);

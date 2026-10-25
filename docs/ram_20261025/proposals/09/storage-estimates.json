@@ -1,0 +1,32 @@
+[
+  {
+    "species_leaves": 50,
+    "matrix_dimension": 99,
+    "saved_matrix_payload_bytes": 78408,
+    "saved_MiB": 0.07477569580078125
+  },
+  {
+    "species_leaves": 100,
+    "matrix_dimension": 199,
+    "saved_matrix_payload_bytes": 316808,
+    "saved_MiB": 0.30213165283203125
+  },
+  {
+    "species_leaves": 500,
+    "matrix_dimension": 999,
+    "saved_matrix_payload_bytes": 7984008,
+    "saved_MiB": 7.614143371582031
+  },
+  {
+    "species_leaves": 1000,
+    "matrix_dimension": 1999,
+    "saved_matrix_payload_bytes": 31968008,
+    "saved_MiB": 30.48706817626953
+  },
+  {
+    "species_leaves": 2000,
+    "matrix_dimension": 3999,
+    "saved_matrix_payload_bytes": 127936008,
+    "saved_MiB": 122.00928497314453
+  }
+]
