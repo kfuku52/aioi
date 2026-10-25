@@ -754,7 +754,11 @@ void SequenceLikelihood::set_substitution(Substitution s) {
         checked(beagleSetStateFrequencies(impl_->handle,0,s.frequencies.data()),"state frequencies");
         checked(beagleSetCategoryWeights(impl_->handle,0,s.weights.data()),"category weights");
     }
-    impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();impl_->native_keys.clear();
+    impl_->substitution=std::move(s);impl_->matrix_lengths.clear();impl_->beagle_keys.clear();
+    // Pattern classes depend on immutable masks and topology, not Q or rates.
+    // Invalidate every numeric partial and transition while retaining classes.
+    std::fill(impl_->native_keys.begin(),impl_->native_keys.end(),0);
+    std::fill(impl_->native_lengths.begin(),impl_->native_lengths.end(),std::numeric_limits<double>::quiet_NaN());
     impl_->model_token=impl_->fresh_token();impl_->incoming.clear();impl_->outgoing.clear();impl_->node_tokens.clear();
 }
 EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge) const {

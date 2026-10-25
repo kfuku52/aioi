@@ -1,0 +1,82 @@
+#include "aioi/search.hpp"
+#include "aioi/sha256.hpp"
+#include <algorithm>
+#include <cmath>
+#include <iostream>
+#include <numeric>
+#include <random>
+#include <stdexcept>
+#include <string>
+
+namespace {
+std::string subtree(unsigned first,unsigned last) {
+    if(last-first==1) return "t"+std::to_string(first)+":0.17";
+    const auto middle=(first+last)/2;
+    return "("+subtree(first,middle)+","+subtree(middle,last)+"):0.13";
+}
+void add(std::string& out,const std::vector<double>& v) {
+    out.append(reinterpret_cast<const char*>(v.data()),v.size()*sizeof(double));
+}
+void add(std::string& out,double value) {out.append(reinterpret_cast<const char*>(&value),sizeof(value));}
+void near(double a,double b) {
+    if(!std::isfinite(a)||!std::isfinite(b)||std::abs(a-b)>1e-7)
+        throw std::runtime_error("Large shared-root likelihood differs from independent BEAGLE");
+}
+}
+int main() {try {
+    constexpr unsigned tips=1000,sites=67;
+    std::mt19937 rng(2026102309);
+    const std::string alphabet="ARNDCQEGHILKMFPSTWYVBZX?-";
+    std::string fasta;
+    for(unsigned tip=0;tip<tips;++tip) {
+        fasta+=">t"+std::to_string(tip)+"\n";
+        for(unsigned site=0;site<sites;++site)
+            fasta+=site%17==0?'A':alphabet[rng()%alphabet.size()];
+        fasta+='\n';
+    }
+    const auto alignment=aioi::parse_fasta(fasta,"aa");
+    if(aioi::compress_patterns(alignment).masks.size()<64)
+        throw std::runtime_error("Large fixture must exercise subtree pattern classes");
+    const auto original=aioi::parse_newick(subtree(0,tips)+";",false);
+    for(const std::string model:{"LG+G4+I","WAG+G4+I"}) {
+        auto tree=original;
+        aioi::SubstitutionParameters params;params.gamma_shape=.45;params.invariant_fraction=.3;
+        auto make=[&](const std::string& name) {return aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::aa),aioi::Datatype::aa,params);};
+        auto substitution=make(model);
+        aioi::SequenceLikelihood likelihood(alignment,substitution,true,true);
+        if(likelihood.backend()!="aioi-native-double-shared")
+            throw std::runtime_error("Large test did not activate shared native root");
+        for(unsigned phase=0;phase<9;++phase) {
+            if(phase==1) {params.gamma_shape=1.23;params.invariant_fraction=.75;substitution=make(model);likelihood.set_substitution(substitution);}
+            if(phase==2) {auto ids=aioi::postorder(tree);tree.nodes[ids[0]].length=0;tree.nodes[ids[5]].length=.61;}
+            if(phase==3) {aioi::NniCandidates moves(tree);if(!moves.next()) throw std::runtime_error("Missing NNI");tree=moves.tree();}
+            if(phase==4) {
+                std::vector<aioi::NodeId> ids;for(auto id:aioi::postorder(tree)) if(tree.nodes[id].leaf()) ids.push_back(id);
+                std::swap(tree.nodes[ids[0]].label,tree.nodes[ids[900]].label);
+            }
+            if(phase==5) {
+                const auto previous=tree;std::vector<aioi::NodeId> permutation(tree.nodes.size());std::iota(permutation.begin(),permutation.end(),0);std::reverse(permutation.begin(),permutation.end());tree.root=permutation[previous.root];
+                for(std::size_t i=0;i<previous.nodes.size();++i) {auto node=previous.nodes[i];if(node.parent) node.parent=permutation[*node.parent];for(auto& c:node.children)c=permutation[c];tree.nodes[permutation[i]]=std::move(node);}
+            }
+            if(phase==6) {likelihood.release_workspace();tree=original;}
+            if(phase==7) {substitution=make(model[0]=='L'?"WAG+G4+I":"LG+G4+I");likelihood.set_substitution(substitution);}
+            if(phase==8) {substitution=make(model);likelihood.set_substitution(substitution);}
+            aioi::SequenceLikelihood independent(alignment,substitution,false);
+            const double expected=independent.evaluate(tree);
+            std::string bits;const auto value=likelihood.evaluate(tree);near(value,expected);add(bits,value);
+            const auto ids=aioi::postorder(tree);
+            for(auto edge:{ids.front(),ids[ids.size()/2],tree.nodes[tree.root].children.front()}) {
+                auto profile=likelihood.edge_likelihood(tree,edge);
+                for(const auto* v:{&profile.coefficients,&profile.log_scales,&profile.inside,&profile.outside,&profile.mixture_centers,&profile.category_scales}) add(bits,*v);
+                near(profile.evaluate(*tree.nodes[edge].length),expected);
+                for(double length:{0.,1e-12,.17,10.}) {add(bits,profile.evaluate(length));for(auto x:profile.derivatives(length))add(bits,x);}
+            }
+            if(phase==2) {
+                auto edge=ids[2];const auto length=tree.nodes[edge].length;
+                tree.nodes[edge].length=.71;add(bits,likelihood.evaluate(tree));
+                tree.nodes[edge].length=length;near(likelihood.evaluate(tree),expected);
+            }
+            std::cout<<model<<' '<<phase<<' '<<bits.size()<<' '<<aioi::sha256(bits)<<'\n';
+        }
+    }
+} catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}
