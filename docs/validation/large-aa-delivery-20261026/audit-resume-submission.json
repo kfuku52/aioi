@@ -1,0 +1,23 @@
+{
+  "command": [
+    "sbatch",
+    "--parsable",
+    "--account=general_analysis",
+    "--partition=medium",
+    "--nodelist=m02",
+    "--cpus-per-task=1",
+    "--mem=4G",
+    "--time=00:30:00",
+    "--job-name=aioi-AA014-audit-repair",
+    "--output=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/audit-resume-%j.log",
+    "--wrap",
+    "srun --cpu-bind=cores /usr/bin/env -u LD_LIBRARY_PATH -u LD_PRELOAD OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python /lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/resume_audit.py"
+  ],
+  "rc": 0,
+  "stdout": "21608214\n",
+  "stderr": "",
+  "worker_sha256": "eba844d925a0b8a8b851ef17980be3fd53ea86248923fba78a5a014b1dd852a3",
+  "original_failed_job": "21607719",
+  "unstarted_cancelled_postflight": "21607904",
+  "scope": "Independent audit + corrected report postflight only; no successful inference or CMake check repeated; require originalm02entireELF."
+}

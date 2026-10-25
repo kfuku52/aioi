@@ -1,0 +1,123 @@
+{
+  "config": {
+    "schema": "aioi-five-method-suite-1",
+    "description": "Existing AA8/AA16 synthetic completion controls, all5methods, actual0.1.14installedbinary; retain both outcomes, not a new biological accuracy cohort.",
+    "sources": [
+      {
+        "directory": "benchmarks/results/performance-adoption-20261022/fresh-aa",
+        "select": "all",
+        "namespace": "fresh-aa-adoption"
+      }
+    ],
+    "substitution_models": [
+      "LG+G4+I"
+    ],
+    "budget_seconds": 60,
+    "aioi_total_cap": 500000,
+    "repetitions": 1,
+    "seed": 0,
+    "spr_radius": 5,
+    "aioi_threads": 1,
+    "timing_epoch": "large-AA-integrated-0.1.14-NIG-AA-20261026"
+  },
+  "host": {
+    "platform": "Linux-6.8.0-90-generic-x86_64-with-glibc2.39",
+    "processor": "AMD EPYC 9654 96-Core Processor",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "node": "m02"
+  },
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/install/bin/aioi",
+      "executable_sha256": "43d1990b364c588f503a131de70c444999d70415ec112c84e17b5dccbbc50c78",
+      "libraries": {
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/install/lib/libhmsbeagle-cpu.so.41.0.0": "06f88fd84d485a1c63c736d598658eec210993e652d7897b8e156008edbad3df",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/install/lib/libhmsbeagle.so.1": "ec3a6a121aaa3255524b9c7f4cfa4d8cb3a17e8a6a4b8d84a42abf16f0c29ab5",
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+      },
+      "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/build-generax-x86v3-20261021/bin/generax",
+      "executable_sha256": "9ef54bb54db9bba5e912d73f23683a4ebe0807cd00b4274497d7c338c9b7ae9d",
+      "libraries": {
+        "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2": "1cd555ac46b7887edeaf3c42aac5408c8135e52f6b37870da2cf82d5fe14e829",
+        "/usr/lib/x86_64-linux-gnu/libc.so.6": "d8db8739a1633c972cec6a4fe0566bdcec6fd088f98723492ab0361f66238f75",
+        "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1": "d93224d2b0dab4247598be683adca02f5cf00586f99c187579cd7e92058fb7cb",
+        "/usr/lib/x86_64-linux-gnu/libm.so.6": "1b87a1a50b496cfead2b0ad134c2ff536705c82608db240c7e8aa48d6c0e4217",
+        "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33": "1fd75fe70354a416d75aef22bcae68c47bd25d20e2d0568c30b1a9838cf62f11"
+      },
+      "loader_policy": "ELF_ldd_transitive_and_core_relative_CPU_plugin"
+    }
+  },
+  "datasets": [
+    {
+      "id": "fresh-aa-adoption:AA-8",
+      "family": "fresh-aa-adoption:AA-8",
+      "suite": "synthetic-AA-completion",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "sites": 1024,
+      "genes": 8,
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/truth.nwk",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta",
+      "original_id": "AA-8",
+      "paths": {
+        "species": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/species.nwk",
+        "mapping": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/mapping.tsv",
+        "initial": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk",
+        "alignment": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta",
+        "truth": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/truth.nwk"
+      },
+      "species": 8,
+      "mapping_link": "g0 s0\ng1 s1\ng2 s2\ng3 s3\ng4 s4\ng5 s5\ng6 s6\ng7 s7\n"
+    },
+    {
+      "id": "fresh-aa-adoption:AA-16",
+      "family": "fresh-aa-adoption:AA-16",
+      "suite": "synthetic-AA-completion",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "sites": 1024,
+      "genes": 16,
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/truth.nwk",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/initial.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/alignment.fasta",
+      "original_id": "AA-16",
+      "paths": {
+        "species": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/species.nwk",
+        "mapping": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/mapping.tsv",
+        "initial": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/initial.nwk",
+        "alignment": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/alignment.fasta",
+        "truth": "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/truth.nwk"
+      },
+      "species": 16,
+      "mapping_link": "g0 s0\ng1 s1\ng2 s2\ng3 s3\ng4 s4\ng5 s5\ng6 s6\ng7 s7\ng8 s8\ng9 s9\ng10 s10\ng11 s11\ng12 s12\ng13 s13\ng14 s14\ng15 s15\n"
+    }
+  ],
+  "source_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+  "analysis_sha256": {
+    "conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943"
+  },
+  "wall_protocol": "Single process, common deadline; convergence allowed; no extraction from killed/late runs",
+  "reuse": "Exact execution key and complete output checksum inventory. Analysis/true tree excluded from inference identity.",
+  "input_selection": "Existing AA8/AA16 synthetic completion controls, all5methods, actual0.1.14installedbinary; retain both outcomes, not a new biological accuracy cohort."
+}

@@ -1,5 +1,76 @@
 既存の無作為100 family AA、最新DNA、複雑モデルの勝敗をfamily単位で再集計した
 
+## Final integrated delivery,0.1.14-dev (2026-10-26)
+
+Two selected improvements are separate commits07c7527/ cfebc80 on main through
+`ba7e678` (0.1.13-dev). Current main improvements and its non-fused AVX/FMA
+compatibility repair are preserved. All183 compiled/product/test/schema/bundle
+files match the actual installed GNU binary measured on NIGm02:
+`43d1990b364c588f503a131de70c444999d70415ec112c84e17b5dccbbc50c78`.
+
+Release63/63, references78/78, full Debug-O1 ASan/UBSan/LSan63/63
+(detect_leaks1), SIMD-OFF63/63,18large-AA phases bit-identical across SIMD
+ON/OFF, FMA-enabled compile probe and both installed empty-PATH contracts pass.
+Disassembly has separate AVX multiply/add, no fused operation in the helper;
+SIMD-OFF omits the helper. The probe uses GNU13.3; it is not a new GCC15 or
+physical pre-AVX measurement.
+
+The actual installed binary refreshes every standing all-five row:560/560
+normal,112/112 complete common inputs,20families, reuse/import0. Existing
+AA8/AA16 controls add9normal/1timeout; onlyAA8 is complete for allfive.
+AA16DTLX reaches the unchanged60s ceiling, with no final metrics extracted.
+Every method and all statuses remain; missing/failed/partial/unavailable/
+late-output/cache-error counts are0. The all-five standing family means are:
+
+| Method | Normal / planned | Normalized unrooted RF | Process seconds | Peak MiB |
+|---|---:|---:|---:|---:|
+|GeneRax_DL|112/112|0.13104|0.344|11.81|
+|GeneRax_DTL|112/112|0.09390|0.371|11.81|
+|aioi_DL|112/112|0.13355|0.503|6.28|
+|aioi_DTL|112/112|0.10458|0.610|6.28|
+|aioi_DTLX|112/112|0.08661|2.368|7.25|
+
+AA8-only common values (1/2 controls; keep AA16 timeout explicit):
+
+| Method | Normal / planned | Common RF | Common process seconds | Common peak MiB |
+|---|---:|---:|---:|---:|
+|GeneRax_DL|2/2|0.00000|3.901|15.00|
+|GeneRax_DTL|2/2|0.00000|3.950|15.00|
+|aioi_DL|2/2|0.00000|15.987|26.04|
+|aioi_DTL|2/2|0.00000|16.637|26.04|
+|aioi_DTLX|1/2|0.00000|35.874|27.27|
+
+These are existing regression inputs and separate synthetic controls, not new
+biological replication. Times are single-repeat shared-node observations,
+one worker, common60s process ceilings;2CPUs were allocated for earlier parallel
+build/tests. All inference is serial after checks; independent audits follow
+timing. Equal wall ceilings do not match consumed CPU, evaluations, model or
+optimizer semantics. No causal speedup or general accuracy win is inferred.
+
+The initial independent audit fails before mathematics because its historical
+helper is untracked. Failedjob21607719 is retained. Five oracle functions are
+packaged verbatim; the entire audit main function is AST-identical. Resume
+21608214 on the original m02/fullELF environment passes570keys/inventories,
+1138independentRF,341native schema/trace/finalDTL/fresh fixed-state checks,
+336independentJC and5AA/Gamma-I checks. Maximum JC/AA/fresh differences are
+1.09e-11/4.18e-11/1.82e-12. No successful inference or build is repeated.
+A separate report-only repair corrects the registered model/round/initial-tree
+labels. All inference/key/parser/math functions remain AST-identical;
+Linux11AA/model tests and16cache tests pass,570keys/seals are rechecked and
+scientific aggregates are unchanged. Original reports remain in raw evidence.
+
+The frozen large-AA baseline remains39/40normal, the historical experimental
+binary40/40normal, and23/24 native pairs exact. The user stopped oldLG1000DTLX;
+its final science/equivalence remain unknown. This explicit gate amendment is
+preserved. Historical0.1.7large times are not source-identical0.1.14 timings.
+No additional Mac or physical pre-AVX experiment is claimed.
+
+[Complete source/check/failure/archival proof](validation/large-aa-delivery-20261026.json) ·
+[Standing all-five readout](validation/large-aa-delivery-20261026/five-standing-comparison.md) ·
+[Separate AA controls](validation/large-aa-delivery-20261026/five-aa-comparison.md) ·
+[User cancellation amendment](validation/large-aa-user-cancellation-20261026.json).
+
+
 ## Large-AA frozen-baseline cancellation (2026-10-26)
 
 OldLG1000DTLX21585200 and its unstarted audit21585201 are CANCELLED at the
@@ -10,7 +81,7 @@ equivalence remain unknown. No partial/timeout output becomes a normal result;
 all failed/resource attempts remain. The user authorized proceeding with this
 explicit limitation. Two selected patches are separately committed onto main
 throughba7e678;0.1.14-dev final integrated checks and actual-binary all-five
-refresh are submitted to NIG21607719 and remain pending. Historical0.1.7 results
+refresh complete with the retained21607719audit-import failure and successful21608214audit resume. Historical0.1.7 results
 are not source-identical final-product evidence.
 
 [Gate amendment and cancellation proof](validation/large-aa-user-cancellation-20261026.json) ·

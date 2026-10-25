@@ -1,0 +1,23 @@
+{
+  "status": "pass-static-scope-and-source-closure",
+  "fixed_main": "ba7e67826a43c7f637417e90ef4759db9826135b",
+  "head": "252afeae89d2b6d242831db8e2b8a2911b1f802a",
+  "source_transport_head": "562402c7bede57ef8c405cc2715860376097291d",
+  "scientific_build_test_bundle_files_identical_to_frozen_transport": 183,
+  "only_metadata_other_product_files": [
+    "src/cli/analysis.cpp",
+    "src/cli/main.cpp",
+    "src/io/validation.cpp",
+    "src/reconciliation/dl_derivation.cpp",
+    "src/reconciliation/history_document.cpp",
+    "src/search/nni.cpp"
+  ],
+  "feature_commits": [
+    "07c7527",
+    "cfebc80"
+  ],
+  "source_diff_sha256": "e2a300c8f45f4787739e1d5f66fd48e45de36c1abb3add3b71fcd094eee592c4",
+  "original_bundle_files_verified": 21,
+  "limits": "Static review only; NIGjob21607719 required dynamic validation pending. Historicalfull0.1.7experimental source is explicitly different from final integration.",
+  "cmake_support_and_public_headers_unchanged_from_main": true
+}

@@ -1,0 +1,9 @@
+{
+  "status": "pass-static-render-only-AST",
+  "changed_functions": [
+    "render"
+  ],
+  "before_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+  "after_sha256": "40f5f2d1244f7cedcd44e8e177d0f657f531c7558fce2e213c1f44f68b9498e1",
+  "preserved": "All inference commands, keys, inventories, parsing, measurement, aggregation and mathematical functions AST-identical. NIG final Linux unit/cache570postflight required before publication."
+}

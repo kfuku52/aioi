@@ -1,0 +1,49 @@
+{
+  "status": "pass",
+  "scope": "Analysis/display-only correction of registered model and round labels. Original reports and frozen producer retained; all inference/key/cache/parser/math functions AST-identical. Existing570keys/seals rechecked, aggregation identical, no inference or timing repeated. ProductC++/CMake/tests source remains frozen14. New Linux unit and cache regressions pass.",
+  "node": "m02",
+  "commands": [
+    {
+      "name": "AA-model-Linux-unit",
+      "command": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/render-source/fair_aa_linux_tests.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "cache-reference-unit",
+      "command": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "-c",
+        "import runpy;runpy.run_path('/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/generax/fair_compare_tests.py',run_name=\"__main__\")"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "changed_functions": [
+    "render"
+  ],
+  "source": {
+    "fair_compare.py": "40f5f2d1244f7cedcd44e8e177d0f657f531c7558fce2e213c1f44f68b9498e1",
+    "fair_aa_linux_tests.py": "baee84ce5cfe34d80ae3b299582343f48a991f830b3ca35dea63b90f9e2c42a0",
+    "generax_newick.py": "a7be4bc105e5cad5fe9496db8b3807efa84dcf48ba18c278d70dc5882070bdac"
+  },
+  "panels": {
+    "standing": {
+      "keys_and_complete_inventories_rechecked": 560,
+      "scientific_aggregation_unchanged": true,
+      "producer_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+      "corrected_renderer_sha256": "40f5f2d1244f7cedcd44e8e177d0f657f531c7558fce2e213c1f44f68b9498e1",
+      "corrected_report_sha256": "ea68887f8c3b4f17058e1e826f6ee575932b860d3f23df8fe567252cf42ce4df"
+    },
+    "aa": {
+      "keys_and_complete_inventories_rechecked": 10,
+      "scientific_aggregation_unchanged": true,
+      "producer_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d",
+      "corrected_renderer_sha256": "40f5f2d1244f7cedcd44e8e177d0f657f531c7558fce2e213c1f44f68b9498e1",
+      "corrected_report_sha256": "75ce929f0b4c534fe1efd26ae5b803cef5aaaaed4f74e6baa589d8eddc29d42a"
+    }
+  },
+  "completed_utc": "2026-10-25T23:23:21.801421+00:00"
+}

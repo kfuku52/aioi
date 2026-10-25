@@ -1,0 +1,364 @@
+0000000000000000 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]>:
+   0:	4c 8d 54 24 08       	lea    0x8(%rsp),%r10
+   5:	48 83 e4 e0          	and    $0xffffffffffffffe0,%rsp
+   9:	41 ff 72 f8          	push   -0x8(%r10)
+   d:	55                   	push   %rbp
+   e:	48 89 e5             	mov    %rsp,%rbp
+  11:	41 57                	push   %r15
+  13:	41 56                	push   %r14
+  15:	41 55                	push   %r13
+  17:	41 54                	push   %r12
+  19:	41 52                	push   %r10
+  1b:	53                   	push   %rbx
+  1c:	48 81 ec 00 10 00 00 	sub    $0x1000,%rsp
+  23:	48 83 0c 24 00       	orq    $0x0,(%rsp)
+  28:	48 81 ec a0 09 00 00 	sub    $0x9a0,%rsp
+  2f:	49 8b 42 10          	mov    0x10(%r10),%rax
+  33:	4d 8b 5a 18          	mov    0x18(%r10),%r11
+  37:	48 89 85 a8 e6 ff ff 	mov    %rax,-0x1958(%rbp)
+  3e:	49 89 d4             	mov    %rdx,%r12
+  41:	4d 89 c5             	mov    %r8,%r13
+  44:	49 89 f6             	mov    %rsi,%r14
+  47:	49 8b 42 20          	mov    0x20(%r10),%rax
+  4b:	48 89 8d 60 e6 ff ff 	mov    %rcx,-0x19a0(%rbp)
+  52:	48 8d 9d b0 e6 ff ff 	lea    -0x1950(%rbp),%rbx
+  59:	48 89 bd 68 e6 ff ff 	mov    %rdi,-0x1998(%rbp)
+  60:	49 8b 52 08          	mov    0x8(%r10),%rdx
+  64:	48 89 d9             	mov    %rbx,%rcx
+  67:	4c 89 8d 58 e6 ff ff 	mov    %r9,-0x19a8(%rbp)
+  6e:	4d 8b 42 28          	mov    0x28(%r10),%r8
+  72:	48 89 85 50 e6 ff ff 	mov    %rax,-0x19b0(%rbp)
+  79:	64 48 8b 04 25 28 00 	mov    %fs:0x28,%rax
+  80:	00 00 
+  82:	48 89 45 c8          	mov    %rax,-0x38(%rbp)
+  86:	49 8b 02             	mov    (%r10),%rax
+  89:	48 89 9d 70 e6 ff ff 	mov    %rbx,-0x1990(%rbp)
+  90:	4c 8d 95 30 f3 ff ff 	lea    -0xcd0(%rbp),%r10
+  97:	66 0f 1f 84 00 00 00 	nopw   0x0(%rax,%rax,1)
+  9e:	00 00 
+  a0:	c5 fb 10 88 40 01 00 	vmovsd 0x140(%rax),%xmm1
+  a7:	00 
+  a8:	c5 fb 10 00          	vmovsd (%rax),%xmm0
+  ac:	48 81 c1 a0 00 00 00 	add    $0xa0,%rcx
+  b3:	48 83 c0 08          	add    $0x8,%rax
+  b7:	c5 f1 16 88 d8 01 00 	vmovhpd 0x1d8(%rax),%xmm1,%xmm1
+  be:	00 
+  bf:	c5 f9 16 80 98 00 00 	vmovhpd 0x98(%rax),%xmm0,%xmm0
+  c6:	00 
+  c7:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+  cd:	c5 fd 29 81 60 ff ff 	vmovapd %ymm0,-0xa0(%rcx)
+  d4:	ff 
+  d5:	c5 fb 10 88 b8 03 00 	vmovsd 0x3b8(%rax),%xmm1
+  dc:	00 
+  dd:	c5 fb 10 80 78 02 00 	vmovsd 0x278(%rax),%xmm0
+  e4:	00 
+  e5:	c5 f1 16 88 58 04 00 	vmovhpd 0x458(%rax),%xmm1,%xmm1
+  ec:	00 
+  ed:	c5 f9 16 80 18 03 00 	vmovhpd 0x318(%rax),%xmm0,%xmm0
+  f4:	00 
+  f5:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+  fb:	c5 fd 29 41 80       	vmovapd %ymm0,-0x80(%rcx)
+ 100:	c5 fb 10 88 38 06 00 	vmovsd 0x638(%rax),%xmm1
+ 107:	00 
+ 108:	c5 fb 10 80 f8 04 00 	vmovsd 0x4f8(%rax),%xmm0
+ 10f:	00 
+ 110:	c5 f1 16 88 d8 06 00 	vmovhpd 0x6d8(%rax),%xmm1,%xmm1
+ 117:	00 
+ 118:	c5 f9 16 80 98 05 00 	vmovhpd 0x598(%rax),%xmm0,%xmm0
+ 11f:	00 
+ 120:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 126:	c5 fd 29 41 a0       	vmovapd %ymm0,-0x60(%rcx)
+ 12b:	c5 fb 10 88 b8 08 00 	vmovsd 0x8b8(%rax),%xmm1
+ 132:	00 
+ 133:	c5 fb 10 80 78 07 00 	vmovsd 0x778(%rax),%xmm0
+ 13a:	00 
+ 13b:	c5 f1 16 88 58 09 00 	vmovhpd 0x958(%rax),%xmm1,%xmm1
+ 142:	00 
+ 143:	c5 f9 16 80 18 08 00 	vmovhpd 0x818(%rax),%xmm0,%xmm0
+ 14a:	00 
+ 14b:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 151:	c5 fd 29 41 c0       	vmovapd %ymm0,-0x40(%rcx)
+ 156:	c5 fb 10 88 38 0b 00 	vmovsd 0xb38(%rax),%xmm1
+ 15d:	00 
+ 15e:	c5 fb 10 80 f8 09 00 	vmovsd 0x9f8(%rax),%xmm0
+ 165:	00 
+ 166:	c5 f1 16 88 d8 0b 00 	vmovhpd 0xbd8(%rax),%xmm1,%xmm1
+ 16d:	00 
+ 16e:	c5 f9 16 80 98 0a 00 	vmovhpd 0xa98(%rax),%xmm0,%xmm0
+ 175:	00 
+ 176:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 17c:	c5 fd 29 41 e0       	vmovapd %ymm0,-0x20(%rcx)
+ 181:	4c 39 d1             	cmp    %r10,%rcx
+ 184:	0f 85 16 ff ff ff    	jne    a0 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0xa0>
+ 18a:	48 89 d0             	mov    %rdx,%rax
+ 18d:	48 8d 4d b0          	lea    -0x50(%rbp),%rcx
+ 191:	4c 89 d2             	mov    %r10,%rdx
+ 194:	0f 1f 40 00          	nopl   0x0(%rax)
+ 198:	c5 fb 10 88 40 01 00 	vmovsd 0x140(%rax),%xmm1
+ 19f:	00 
+ 1a0:	c5 fb 10 00          	vmovsd (%rax),%xmm0
+ 1a4:	48 81 c2 a0 00 00 00 	add    $0xa0,%rdx
+ 1ab:	48 83 c0 08          	add    $0x8,%rax
+ 1af:	c5 f1 16 88 d8 01 00 	vmovhpd 0x1d8(%rax),%xmm1,%xmm1
+ 1b6:	00 
+ 1b7:	c5 f9 16 80 98 00 00 	vmovhpd 0x98(%rax),%xmm0,%xmm0
+ 1be:	00 
+ 1bf:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 1c5:	c5 fd 29 82 60 ff ff 	vmovapd %ymm0,-0xa0(%rdx)
+ 1cc:	ff 
+ 1cd:	c5 fb 10 88 b8 03 00 	vmovsd 0x3b8(%rax),%xmm1
+ 1d4:	00 
+ 1d5:	c5 fb 10 80 78 02 00 	vmovsd 0x278(%rax),%xmm0
+ 1dc:	00 
+ 1dd:	c5 f1 16 88 58 04 00 	vmovhpd 0x458(%rax),%xmm1,%xmm1
+ 1e4:	00 
+ 1e5:	c5 f9 16 80 18 03 00 	vmovhpd 0x318(%rax),%xmm0,%xmm0
+ 1ec:	00 
+ 1ed:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 1f3:	c5 fd 29 42 80       	vmovapd %ymm0,-0x80(%rdx)
+ 1f8:	c5 fb 10 88 38 06 00 	vmovsd 0x638(%rax),%xmm1
+ 1ff:	00 
+ 200:	c5 fb 10 80 f8 04 00 	vmovsd 0x4f8(%rax),%xmm0
+ 207:	00 
+ 208:	c5 f1 16 88 d8 06 00 	vmovhpd 0x6d8(%rax),%xmm1,%xmm1
+ 20f:	00 
+ 210:	c5 f9 16 80 98 05 00 	vmovhpd 0x598(%rax),%xmm0,%xmm0
+ 217:	00 
+ 218:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 21e:	c5 fd 29 42 a0       	vmovapd %ymm0,-0x60(%rdx)
+ 223:	c5 fb 10 88 b8 08 00 	vmovsd 0x8b8(%rax),%xmm1
+ 22a:	00 
+ 22b:	c5 fb 10 80 78 07 00 	vmovsd 0x778(%rax),%xmm0
+ 232:	00 
+ 233:	c5 f1 16 88 58 09 00 	vmovhpd 0x958(%rax),%xmm1,%xmm1
+ 23a:	00 
+ 23b:	c5 f9 16 80 18 08 00 	vmovhpd 0x818(%rax),%xmm0,%xmm0
+ 242:	00 
+ 243:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 249:	c5 fd 29 42 c0       	vmovapd %ymm0,-0x40(%rdx)
+ 24e:	c5 fb 10 88 38 0b 00 	vmovsd 0xb38(%rax),%xmm1
+ 255:	00 
+ 256:	c5 fb 10 80 f8 09 00 	vmovsd 0x9f8(%rax),%xmm0
+ 25d:	00 
+ 25e:	c5 f1 16 88 d8 0b 00 	vmovhpd 0xbd8(%rax),%xmm1,%xmm1
+ 265:	00 
+ 266:	c5 f9 16 80 98 0a 00 	vmovhpd 0xa98(%rax),%xmm0,%xmm0
+ 26d:	00 
+ 26e:	c4 e3 7d 18 c1 01    	vinsertf128 $0x1,%xmm1,%ymm0,%ymm0
+ 274:	c5 fd 29 42 e0       	vmovapd %ymm0,-0x20(%rdx)
+ 279:	48 39 d1             	cmp    %rdx,%rcx
+ 27c:	0f 85 16 ff ff ff    	jne    198 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x198>
+ 282:	48 83 bd a8 e6 ff ff 	cmpq   $0x0,-0x1958(%rbp)
+ 289:	00 
+ 28a:	0f 84 03 03 00 00    	je     593 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x593>
+ 290:	48 8b 8d 50 e6 ff ff 	mov    -0x19b0(%rbp),%rcx
+ 297:	4b 8d 04 9b          	lea    (%r11,%r11,4),%rax
+ 29b:	45 31 ff             	xor    %r15d,%r15d
+ 29e:	48 8b b5 68 e6 ff ff 	mov    -0x1998(%rbp),%rsi
+ 2a5:	48 c1 e0 05          	shl    $0x5,%rax
+ 2a9:	4c 89 9d 40 e6 ff ff 	mov    %r11,-0x19c0(%rbp)
+ 2b0:	48 89 85 98 e6 ff ff 	mov    %rax,-0x1968(%rbp)
+ 2b7:	48 8d 04 89          	lea    (%rcx,%rcx,4),%rax
+ 2bb:	48 c1 e1 03          	shl    $0x3,%rcx
+ 2bf:	48 c1 e0 05          	shl    $0x5,%rax
+ 2c3:	48 8d 9c 06 a0 00 00 	lea    0xa0(%rsi,%rax,1),%rbx
+ 2ca:	00 
+ 2cb:	4a 8d 04 dd 00 00 00 	lea    0x0(,%r11,8),%rax
+ 2d2:	00 
+ 2d3:	4d 89 f3             	mov    %r14,%r11
+ 2d6:	4d 89 ee             	mov    %r13,%r14
+ 2d9:	48 89 85 a0 e6 ff ff 	mov    %rax,-0x1960(%rbp)
+ 2e0:	48 c7 c0 60 ff ff ff 	mov    $0xffffffffffffff60,%rax
+ 2e7:	4d 89 e5             	mov    %r12,%r13
+ 2ea:	4d 89 d4             	mov    %r10,%r12
+ 2ed:	48 29 f0             	sub    %rsi,%rax
+ 2f0:	48 89 85 48 e6 ff ff 	mov    %rax,-0x19b8(%rbp)
+ 2f7:	e9 a0 00 00 00       	jmp    39c <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x39c>
+ 2fc:	48 8b 85 40 e6 ff ff 	mov    -0x19c0(%rbp),%rax
+ 303:	4c 89 85 78 e6 ff ff 	mov    %r8,-0x1988(%rbp)
+ 30a:	ba a0 00 00 00       	mov    $0xa0,%edx
+ 30f:	4c 89 9d 80 e6 ff ff 	mov    %r11,-0x1980(%rbp)
+ 316:	4c 0f af c8          	imul   %rax,%r9
+ 31a:	48 8b 85 50 e6 ff ff 	mov    -0x19b0(%rbp),%rax
+ 321:	48 89 8d 88 e6 ff ff 	mov    %rcx,-0x1978(%rbp)
+ 328:	49 01 c1             	add    %rax,%r9
+ 32b:	48 8b 85 68 e6 ff ff 	mov    -0x1998(%rbp),%rax
+ 332:	4c 89 8d 90 e6 ff ff 	mov    %r9,-0x1970(%rbp)
+ 339:	4b 8d 34 89          	lea    (%r9,%r9,4),%rsi
+ 33d:	48 c1 e6 05          	shl    $0x5,%rsi
+ 341:	48 01 c6             	add    %rax,%rsi
+ 344:	c5 f8 77             	vzeroupper
+ 347:	e8 00 00 00 00       	call   34c <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x34c>
+ 34c:	4c 8b 8d 90 e6 ff ff 	mov    -0x1970(%rbp),%r9
+ 353:	4c 8b 9d 80 e6 ff ff 	mov    -0x1980(%rbp),%r11
+ 35a:	48 8b 8d 88 e6 ff ff 	mov    -0x1978(%rbp),%rcx
+ 361:	4c 8b 85 78 e6 ff ff 	mov    -0x1988(%rbp),%r8
+ 368:	c4 81 7b 10 04 cb    	vmovsd (%r11,%r9,8),%xmm0
+ 36e:	48 8b 85 98 e6 ff ff 	mov    -0x1968(%rbp),%rax
+ 375:	c4 c1 7b 11 04 0b    	vmovsd %xmm0,(%r11,%rcx,1)
+ 37b:	49 83 c7 01          	add    $0x1,%r15
+ 37f:	48 01 c3             	add    %rax,%rbx
+ 382:	48 8b 85 a0 e6 ff ff 	mov    -0x1960(%rbp),%rax
+ 389:	48 01 c1             	add    %rax,%rcx
+ 38c:	48 8b 85 a8 e6 ff ff 	mov    -0x1958(%rbp),%rax
+ 393:	49 39 c7             	cmp    %rax,%r15
+ 396:	0f 84 f7 01 00 00    	je     593 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x593>
+ 39c:	48 8d bb 60 ff ff ff 	lea    -0xa0(%rbx),%rdi
+ 3a3:	4d 85 c0             	test   %r8,%r8
+ 3a6:	74 0d                	je     3b5 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x3b5>
+ 3a8:	4f 8b 0c f8          	mov    (%r8,%r15,8),%r9
+ 3ac:	4d 39 f9             	cmp    %r15,%r9
+ 3af:	0f 85 47 ff ff ff    	jne    2fc <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x2fc>
+ 3b5:	48 8b 85 60 e6 ff ff 	mov    -0x19a0(%rbp),%rax
+ 3bc:	c5 c1 57 ff          	vxorpd %xmm7,%xmm7,%xmm7
+ 3c0:	4c 89 e2             	mov    %r12,%rdx
+ 3c3:	c5 7d 28 c7          	vmovapd %ymm7,%ymm8
+ 3c7:	c5 7d 28 cf          	vmovapd %ymm7,%ymm9
+ 3cb:	c5 7d 28 d7          	vmovapd %ymm7,%ymm10
+ 3cf:	c5 fb 10 04 08       	vmovsd (%rax,%rcx,1),%xmm0
+ 3d4:	c5 7d 28 df          	vmovapd %ymm7,%ymm11
+ 3d8:	c5 fd 28 d7          	vmovapd %ymm7,%ymm2
+ 3dc:	c5 fd 28 df          	vmovapd %ymm7,%ymm3
+ 3e0:	48 8b 85 58 e6 ff ff 	mov    -0x19a8(%rbp),%rax
+ 3e7:	c5 fd 28 e7          	vmovapd %ymm7,%ymm4
+ 3eb:	c5 fd 28 ef          	vmovapd %ymm7,%ymm5
+ 3ef:	c5 fd 28 f7          	vmovapd %ymm7,%ymm6
+ 3f3:	c5 fb 58 04 08       	vaddsd (%rax,%rcx,1),%xmm0,%xmm0
+ 3f8:	48 8b 85 48 e6 ff ff 	mov    -0x19b8(%rbp),%rax
+ 3ff:	48 8d 34 18          	lea    (%rax,%rbx,1),%rsi
+ 403:	48 8b 85 70 e6 ff ff 	mov    -0x1990(%rbp),%rax
+ 40a:	c4 c1 7b 11 04 0b    	vmovsd %xmm0,(%r11,%rcx,1)
+ 410:	c4 c2 7d 19 4c 35 00 	vbroadcastsd 0x0(%r13,%rsi,1),%ymm1
+ 417:	c5 75 59 20          	vmulpd (%rax),%ymm1,%ymm12
+ 41b:	48 05 a0 00 00 00    	add    $0xa0,%rax
+ 421:	48 81 c2 a0 00 00 00 	add    $0xa0,%rdx
+ 428:	c4 c2 7d 19 04 36    	vbroadcastsd (%r14,%rsi,1),%ymm0
+ 42e:	48 83 c6 08          	add    $0x8,%rsi
+ 432:	c4 c1 4d 58 f4       	vaddpd %ymm12,%ymm6,%ymm6
+ 437:	c5 7d 59 a2 60 ff ff 	vmulpd -0xa0(%rdx),%ymm0,%ymm12
+ 43e:	ff 
+ 43f:	c4 41 25 58 dc       	vaddpd %ymm12,%ymm11,%ymm11
+ 444:	c5 75 59 60 80       	vmulpd -0x80(%rax),%ymm1,%ymm12
+ 449:	c4 c1 55 58 ec       	vaddpd %ymm12,%ymm5,%ymm5
+ 44e:	c5 7d 59 62 80       	vmulpd -0x80(%rdx),%ymm0,%ymm12
+ 453:	c4 41 2d 58 d4       	vaddpd %ymm12,%ymm10,%ymm10
+ 458:	c5 75 59 60 a0       	vmulpd -0x60(%rax),%ymm1,%ymm12
+ 45d:	c4 c1 5d 58 e4       	vaddpd %ymm12,%ymm4,%ymm4
+ 462:	c5 7d 59 62 a0       	vmulpd -0x60(%rdx),%ymm0,%ymm12
+ 467:	c4 41 35 58 cc       	vaddpd %ymm12,%ymm9,%ymm9
+ 46c:	c5 75 59 60 c0       	vmulpd -0x40(%rax),%ymm1,%ymm12
+ 471:	c5 f5 59 48 e0       	vmulpd -0x20(%rax),%ymm1,%ymm1
+ 476:	c4 c1 65 58 dc       	vaddpd %ymm12,%ymm3,%ymm3
+ 47b:	c5 7d 59 62 c0       	vmulpd -0x40(%rdx),%ymm0,%ymm12
+ 480:	c5 fd 59 42 e0       	vmulpd -0x20(%rdx),%ymm0,%ymm0
+ 485:	c5 ed 58 d1          	vaddpd %ymm1,%ymm2,%ymm2
+ 489:	c4 41 3d 58 c4       	vaddpd %ymm12,%ymm8,%ymm8
+ 48e:	c5 c5 58 f8          	vaddpd %ymm0,%ymm7,%ymm7
+ 492:	4c 39 e0             	cmp    %r12,%rax
+ 495:	0f 85 75 ff ff ff    	jne    410 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x410>
+ 49b:	c4 c1 4d 59 f3       	vmulpd %ymm11,%ymm6,%ymm6
+ 4a0:	c5 f9 57 c0          	vxorpd %xmm0,%xmm0,%xmm0
+ 4a4:	c4 c1 55 59 ea       	vmulpd %ymm10,%ymm5,%ymm5
+ 4a9:	c4 c1 5d 59 e1       	vmulpd %ymm9,%ymm4,%ymm4
+ 4ae:	c4 c1 65 59 d8       	vmulpd %ymm8,%ymm3,%ymm3
+ 4b3:	c5 ed 59 d7          	vmulpd %ymm7,%ymm2,%ymm2
+ 4b7:	c5 fd 11 b3 60 ff ff 	vmovupd %ymm6,-0xa0(%rbx)
+ 4be:	ff 
+ 4bf:	c5 fd 11 6b 80       	vmovupd %ymm5,-0x80(%rbx)
+ 4c4:	c5 fd 11 63 a0       	vmovupd %ymm4,-0x60(%rbx)
+ 4c9:	c5 fd 11 5b c0       	vmovupd %ymm3,-0x40(%rbx)
+ 4ce:	c5 fd 11 53 e0       	vmovupd %ymm2,-0x20(%rbx)
+ 4d3:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 4d8:	c5 fb 10 0f          	vmovsd (%rdi),%xmm1
+ 4dc:	48 83 c7 08          	add    $0x8,%rdi
+ 4e0:	c5 f3 5f c0          	vmaxsd %xmm0,%xmm1,%xmm0
+ 4e4:	48 39 df             	cmp    %rbx,%rdi
+ 4e7:	75 ef                	jne    4d8 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x4d8>
+ 4e9:	c5 c1 57 ff          	vxorpd %xmm7,%xmm7,%xmm7
+ 4ed:	c5 f9 2f c7          	vcomisd %xmm7,%xmm0
+ 4f1:	77 0d                	ja     500 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x500>
+ 4f3:	c5 fb 10 05 00 00 00 	vmovsd 0x0(%rip),%xmm0        # 4fb <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x4fb>
+ 4fa:	00 
+ 4fb:	e9 6e fe ff ff       	jmp    36e <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x36e>
+ 500:	c5 fb 12 c8          	vmovddup %xmm0,%xmm1
+ 504:	c5 fd 10 63 80       	vmovupd -0x80(%rbx),%ymm4
+ 509:	c5 fd 10 6b a0       	vmovupd -0x60(%rbx),%ymm5
+ 50e:	4c 89 85 80 e6 ff ff 	mov    %r8,-0x1980(%rbp)
+ 515:	c4 e3 75 18 c9 01    	vinsertf128 $0x1,%xmm1,%ymm1,%ymm1
+ 51b:	c5 fd 10 73 c0       	vmovupd -0x40(%rbx),%ymm6
+ 520:	c5 fd 10 9b 60 ff ff 	vmovupd -0xa0(%rbx),%ymm3
+ 527:	ff 
+ 528:	4c 89 9d 88 e6 ff ff 	mov    %r11,-0x1978(%rbp)
+ 52f:	c5 fd 10 7b e0       	vmovupd -0x20(%rbx),%ymm7
+ 534:	48 89 8d 90 e6 ff ff 	mov    %rcx,-0x1970(%rbp)
+ 53b:	c5 e5 5e d1          	vdivpd %ymm1,%ymm3,%ymm2
+ 53f:	c5 fd 11 93 60 ff ff 	vmovupd %ymm2,-0xa0(%rbx)
+ 546:	ff 
+ 547:	c5 dd 5e d1          	vdivpd %ymm1,%ymm4,%ymm2
+ 54b:	c5 fd 11 53 80       	vmovupd %ymm2,-0x80(%rbx)
+ 550:	c5 d5 5e d1          	vdivpd %ymm1,%ymm5,%ymm2
+ 554:	c5 fd 11 53 a0       	vmovupd %ymm2,-0x60(%rbx)
+ 559:	c5 cd 5e d1          	vdivpd %ymm1,%ymm6,%ymm2
+ 55d:	c5 c5 5e c9          	vdivpd %ymm1,%ymm7,%ymm1
+ 561:	c5 fd 11 53 c0       	vmovupd %ymm2,-0x40(%rbx)
+ 566:	c5 fd 11 4b e0       	vmovupd %ymm1,-0x20(%rbx)
+ 56b:	c5 f8 77             	vzeroupper
+ 56e:	e8 00 00 00 00       	call   573 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x573>
+ 573:	48 8b 8d 90 e6 ff ff 	mov    -0x1970(%rbp),%rcx
+ 57a:	4c 8b 9d 88 e6 ff ff 	mov    -0x1978(%rbp),%r11
+ 581:	4c 8b 85 80 e6 ff ff 	mov    -0x1980(%rbp),%r8
+ 588:	c4 c1 7b 58 04 0b    	vaddsd (%r11,%rcx,1),%xmm0,%xmm0
+ 58e:	e9 db fd ff ff       	jmp    36e <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x36e>
+ 593:	48 8b 45 c8          	mov    -0x38(%rbp),%rax
+ 597:	64 48 2b 04 25 28 00 	sub    %fs:0x28,%rax
+ 59e:	00 00 
+ 5a0:	75 1b                	jne    5bd <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*) [clone .part.0]+0x5bd>
+ 5a2:	c5 f8 77             	vzeroupper
+ 5a5:	48 81 c4 a0 19 00 00 	add    $0x19a0,%rsp
+ 5ac:	5b                   	pop    %rbx
+ 5ad:	41 5a                	pop    %r10
+ 5af:	41 5c                	pop    %r12
+ 5b1:	41 5d                	pop    %r13
+ 5b3:	41 5e                	pop    %r14
+ 5b5:	41 5f                	pop    %r15
+ 5b7:	5d                   	pop    %rbp
+ 5b8:	49 8d 62 f8          	lea    -0x8(%r10),%rsp
+ 5bc:	c3                   	ret
+ 5bd:	c5 f8 77             	vzeroupper
+ 5c0:	e8 00 00 00 00       	call   5c5 <.LC142+0xd>
+
+0000000000000000 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*)>:
+   0:	f3 0f 1e fa          	endbr64
+   4:	41 54                	push   %r12
+   6:	55                   	push   %rbp
+   7:	53                   	push   %rbx
+   8:	80 7c 24 48 00       	cmpb   $0x0,0x48(%rsp)
+   d:	48 8b 44 24 20       	mov    0x20(%rsp),%rax
+  12:	4c 8b 54 24 28       	mov    0x28(%rsp),%r10
+  17:	4c 8b 5c 24 30       	mov    0x30(%rsp),%r11
+  1c:	48 8b 5c 24 38       	mov    0x38(%rsp),%rbx
+  21:	48 8b 6c 24 40       	mov    0x40(%rsp),%rbp
+  26:	4c 8b 64 24 50       	mov    0x50(%rsp),%r12
+  2b:	75 27                	jne    54 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*)+0x54>
+  2d:	4c 89 64 24 48       	mov    %r12,0x48(%rsp)
+  32:	48 89 6c 24 40       	mov    %rbp,0x40(%rsp)
+  37:	48 89 5c 24 38       	mov    %rbx,0x38(%rsp)
+  3c:	4c 89 5c 24 30       	mov    %r11,0x30(%rsp)
+  41:	4c 89 54 24 28       	mov    %r10,0x28(%rsp)
+  46:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+  4b:	5b                   	pop    %rbx
+  4c:	5d                   	pop    %rbp
+  4d:	41 5c                	pop    %r12
+  4f:	e9 00 00 00 00       	jmp    54 <aioi::(anonymous namespace)::native_inside_avx20(double*, double*, double const*, double const*, double const*, double const*, double const*, double const*, unsigned long, unsigned long, unsigned long, bool, unsigned long const*)+0x54>
+  54:	4c 89 64 24 50       	mov    %r12,0x50(%rsp)
+  59:	c7 44 24 48 01 00 00 	movl   $0x1,0x48(%rsp)
+  60:	00 
+  61:	48 89 6c 24 40       	mov    %rbp,0x40(%rsp)
+  66:	48 89 5c 24 38       	mov    %rbx,0x38(%rsp)
+  6b:	4c 89 5c 24 30       	mov    %r11,0x30(%rsp)
+  70:	4c 89 54 24 28       	mov    %r10,0x28(%rsp)
+  75:	48 89 44 24 20       	mov    %rax,0x20(%rsp)
+  7a:	5b                   	pop    %rbx
+  7b:	5d                   	pop    %rbp
+  7c:	41 5c                	pop    %r12
+  7e:	e9 00 00 00 00       	jmp    83 <.LC81+0x1>

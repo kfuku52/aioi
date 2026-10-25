@@ -1,0 +1,41 @@
+{
+  "status": "pass-verbatim-functions-and-AST",
+  "failure": "21607719 independent audit failed before science-audit construction: ModuleNotFoundError candidate_policy_verify",
+  "successful_measurements_preserved": "all560DNA +10AA attempts;569success1timeout; no inference rerun",
+  "functions": [
+    {
+      "source": "docs/validation/candidate_policy_verify.py",
+      "source_sha256": "e19892f98383eea9674d380815b45a449a19bf88251c7c8e82d08ce2f417842e",
+      "function": "site_logs",
+      "function_sha256": "a41e0f3140cf5c0601e6160390b22074bb1ffe6732ccdb5105631aa99abd75e4"
+    },
+    {
+      "source": "docs/validation/candidate_policy_verify.py",
+      "source_sha256": "e19892f98383eea9674d380815b45a449a19bf88251c7c8e82d08ce2f417842e",
+      "function": "rf",
+      "function_sha256": "06b7aa79363a6359ac5e12fd09609df2a2df6343571269edce87209c98fc772a"
+    },
+    {
+      "source": "benchmarks/generax/fig5_pilot_verify.py",
+      "source_sha256": "484f8cbcef93ea56858939bd932fd5b270e6acc95baae93e7c42b3b567070ccc",
+      "function": "likelihood",
+      "function_sha256": "79bcc74cac652c67c6cad8d695c905344923273fbb2d61d623f6a0f60da20857"
+    },
+    {
+      "source": "benchmarks/generax/fig5_pilot_verify.py",
+      "source_sha256": "484f8cbcef93ea56858939bd932fd5b270e6acc95baae93e7c42b3b567070ccc",
+      "function": "gamma_error",
+      "function_sha256": "99ab6ed988feb6dcdc05b6d427bf98ee42bbb1dd25cf0dc030fc22debe3e8ee8"
+    },
+    {
+      "source": "benchmarks/generax/fig5_pilot_study.py",
+      "source_sha256": "9b4a1fea48b23579612b2f78003331bb723e3251b470ddf011473ace801be4c3",
+      "function": "fasta",
+      "function_sha256": "b500ec0ca789f38b870d31973d2b5c27a2344ada7f85ca9595fea91dbb28f868"
+    }
+  ],
+  "packaged_sha256": "c16fe1271bf33b7b08df13b4e99e51c1eb8e06661ca2333e86572786613ef66a",
+  "audit_import_only_repair_sha256": "75fda38350fbabe311690da2a9aa09b79c9e24746d04ebcf8e65a7d6072ce246",
+  "mathematical_checks_unchanged": true,
+  "entire_audit_main_function_AST_unchanged": true
+}

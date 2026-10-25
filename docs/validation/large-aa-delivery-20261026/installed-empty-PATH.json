@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "node": "a003",
+  "scope": "Independent final installed native version/history/trace/fixed-evaluation smoke on sealing host; no inference timing or claim that this host shares compute m02 systemELF.",
+  "commands": [
+    {
+      "phase": "release",
+      "command": [
+        "/usr/bin/cmake",
+        "-DAIOI_EXECUTABLE=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/install/bin/aioi",
+        "-DAIOI_EXPECTED_VERSION=0.1.14-dev",
+        "-P",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/tests/integration/version_contract.cmake"
+      ],
+      "PATH": "/nonexistent",
+      "exit_code": 0
+    },
+    {
+      "phase": "scalar",
+      "command": [
+        "/usr/bin/cmake",
+        "-DAIOI_EXECUTABLE=/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/scalar/install/bin/aioi",
+        "-DAIOI_EXPECTED_VERSION=0.1.14-dev",
+        "-P",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/tests/integration/version_contract.cmake"
+      ],
+      "PATH": "/nonexistent",
+      "exit_code": 0
+    }
+  ]
+}

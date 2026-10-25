@@ -1,0 +1,16 @@
+test_loader_overrides_are_rejected_before_collecting_dependencies (__main__.LinuxCollector.test_loader_overrides_are_rejected_before_collecting_dependencies) ... ok
+test_success_nonzero_and_timeout_stay_distinct (__main__.LinuxCollector.test_success_nonzero_and_timeout_stay_distinct) ... ok
+test_all_five_commands_keep_model_and_full_native_round_allowance (__main__.RegisteredAA.test_all_five_commands_keep_model_and_full_native_round_allowance) ... ok
+test_explicit_model_scope_and_datatype_do_not_fall_back (__main__.RegisteredAA.test_explicit_model_scope_and_datatype_do_not_fall_back) ... ok
+test_latest_saved_external_gamma_and_invariant_components (__main__.RegisteredAA.test_latest_saved_external_gamma_and_invariant_components) ... ok
+test_model_rounds_progress_and_parallel_conditions_identify_execution (__main__.RegisteredAA.test_model_rounds_progress_and_parallel_conditions_identify_execution) ... ok
+test_newick_adapter_changes_only_external_input_keys (__main__.RegisteredAA.test_newick_adapter_changes_only_external_input_keys) ... ok
+test_newick_adapter_preserves_every_parsed_field (__main__.RegisteredAA.test_newick_adapter_preserves_every_parsed_field) ... ok
+test_saved_external_model_cannot_be_silently_reinterpreted (__main__.RegisteredAA.test_saved_external_model_cannot_be_silently_reinterpreted) ... ok
+test_saved_native_model_must_match_registered_model (__main__.RegisteredAA.test_saved_native_model_must_match_registered_model) ... ok
+test_report_labels_the_registered_models_and_round_ceiling (__main__.RegisteredReport.test_report_labels_the_registered_models_and_round_ceiling) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.247s
+
+OK

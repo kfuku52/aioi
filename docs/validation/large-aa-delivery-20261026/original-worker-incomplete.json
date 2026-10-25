@@ -1,0 +1,151 @@
+{
+  "status": "incomplete",
+  "version": "0.1.14-dev",
+  "node": "m02",
+  "source_manifest_sha256": "6cf9eeac59f92adee62e71263fff5cead994b78dc285213cea5c46388897e328",
+  "input_manifest_sha256": "f5b788e2e5c1a2bd76217b212b3a5796630e0e39644628ff38d1a2acfa64211a",
+  "driver_sha256": "664911be03ebe4fdc66a99179a8a0be1623df5495d83bd8d6d85379ff21a57ec",
+  "commands": [
+    {
+      "name": "release",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/large_aa_full_20261023/delivery.py",
+        "release",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release",
+        "--beagle",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle",
+        "--version",
+        "0.1.14-dev",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 288.37378904409707
+    },
+    {
+      "name": "scalar",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/large_aa_full_20261023/delivery.py",
+        "scalar",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/scalar",
+        "--beagle",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle",
+        "--version",
+        "0.1.14-dev",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 219.86036656051874
+    },
+    {
+      "name": "safety",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/large_aa_full_20261023/delivery.py",
+        "safety",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/safety",
+        "--beagle",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle",
+        "--version",
+        "0.1.14-dev",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1003.8611632604152
+    },
+    {
+      "name": "fma-enabled-compile",
+      "argv": [
+        "c++",
+        "-std=c++20",
+        "-mfma",
+        "-ffp-contract=off",
+        "-DAIOI_NATIVE_AVX20_ENABLED=1",
+        "-DAIOI_ENABLE_COMPACT_TIPS=1",
+        "-I/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/include",
+        "-I/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.deps/beagle",
+        "-fsyntax-only",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/src/sequence/likelihood.cpp"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.14472384005785
+    },
+    {
+      "name": "release-large-native-bits",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/build/aioi_large_native_workspace_tests"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 3.184874100610614
+    },
+    {
+      "name": "scalar-large-native-bits",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/scalar/build/aioi_large_native_workspace_tests"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 4.577106732875109
+    },
+    {
+      "name": "five-standing",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/generax/fair_compare.py",
+        "--suite",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/five-standing-suite.json",
+        "--aioi",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/install/bin/aioi",
+        "--generax",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/build-generax-x86v3-20261021/bin/generax",
+        "--cache",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/five-standing-cache",
+        "--directory",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/five-standing",
+        "--no-import"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 540.3719884511083
+    },
+    {
+      "name": "five-aa",
+      "argv": [
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/benchmarks/results/generax-fig5-nig-20261019/audit-venv/bin/python",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/generax/fair_compare.py",
+        "--suite",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/five-aa-suite.json",
+        "--aioi",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/release/install/bin/aioi",
+        "--generax",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/build-generax-x86v3-20261021/bin/generax",
+        "--cache",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/five-aa-cache",
+        "--directory",
+        "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/five-aa",
+        "--no-import"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 221.61876120604575
+    }
+  ],
+  "limits": "Final current-main integration checks. Historical experimental0.1.7full-large timings do not represent this different integrated source. Allfive final panels retain failures and unequal consumed work.",
+  "SIMD_on_off_18_large_AA_phases_bit_exact": true,
+  "five_standing": {
+    "rows": 560,
+    "statuses": {
+      "success": 560
+    },
+    "source_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d"
+  },
+  "five_aa": {
+    "rows": 10,
+    "statuses": {
+      "success": 9,
+      "timeout": 1
+    },
+    "source_sha256": "6c2f55c15e581f20d01b31b8e41562801e4c5e9141ba82cde0f65a58800aad0d"
+  }
+}

@@ -1,5 +1,35 @@
 # Large-AA full inference follow-up, 2026-10-23
 
+## Final large-AA integration,0.1.14-dev (2026-10-26)
+
+Selected structural-class retention and guarded nativeAVX20 are separate
+commits07c7527/cfebc80, integrated with mainba7e678. All183 compiled/product/test/
+schema/bundle files match the measured installed GNU binary43d1990b.. .
+Release63/63, references78/78, strict Debug-O1 ASan/UBSan/LSan63/63,
+SIMD-OFF63/63,18large-AA ON/OFF bit phases, FMA-enabled compile and both
+empty-PATH installed contracts pass. No new Mac/pre-AVX measurement is claimed.
+
+Actual all-five refresh: standing560/560normal,112/112 complete common inputs/
+20families; AA controls9normal/1timeout, common1/2(AA8only), reuse/import0.
+AA16DTLX stays timeout at the unchanged60s wall ceiling; no final metrics are
+extracted. Independent audit rechecks570keys/seals,1138RF,341native schema/
+trace/finalDTL/fresh,336JC and5AA/Gamma-I checks. Original21607719audit-import
+failure is retained;21608214 on originalm02passes after packaging5verbatim
+oraclefunctions. No successful inference/build is repeated. Report-only fixes
+preserve all inference functions/keys/aggregates, with11Linuxmodel and16cache
+tests passing. Raw16735file/archive SHA and all570localcache inventories pass.
+
+Old large baseline39/40 and historical experimental new40/40 remain audited;
+23/24 large native pairs match. User-cancelled oldLG1000DTLX finalscience and
+pair equivalence remain unknown. Historical0.1.7large timings differ in source
+from this final integration. Common60s wall limits and single-repeat shared
+node timings are not matched consumed CPU/evaluations or a causal speed claim.
+
+[All-five values and limits](five_method_comparison.md) ·
+[Source/check/retained-failure proof](validation/large-aa-delivery-20261026.json) ·
+[User gate amendment](validation/large-aa-user-cancellation-20261026.json).
+
+
 This study preserves both the original full-run protocol and subsequent user
 resource amendments. Historical timing scopes are kept distinct from final
 integration validation. The
@@ -36,8 +66,8 @@ The two selected changes are separately committed after integrating main through
 patches are absent. Existing independently published main improvements remain.
 Final integration is prepared as0.1.14-dev; its source differs from the historical
 experimental0.1.7 measurement, so current-source delivery checks and a fresh
-actual-binary five-method refresh are required before push. NIGjob21607719 is
-submitted for these checks; it is not yet a passing validation record.
+actual-binary five-method refresh are required before push. NIGjob21607719 completes checks/timings but fails its audit import;
+21608214 repairs that dependency and passes the independent audit.
 
 [Cancellation,23pair hashes and source/delivery provenance](validation/large-aa-user-cancellation-20261026.json).
 

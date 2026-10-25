@@ -1,0 +1,19 @@
+release 0
+scalar 0
+safety 0
+fma-enabled-compile 0
+release-large-native-bits 0
+scalar-large-native-bits 0
+five-standing 0
+five-aa 0
+Traceback (most recent call last):
+  File "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/run_nig_delivery.py", line 43, in <module>
+    spec=importlib.util.spec_from_file_location('large_aa_final_audit',S/'benchmarks/performance_round2_20261023/audit.py');audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
+                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/lustre10/opt/benchmark/storage/benchmark_work/aioi-fig5-20261019/repo/.validation/large-aa-delivery-20261026/source/benchmarks/performance_round2_20261023/audit.py", line 15, in <module>
+    from candidate_policy_verify import rf, site_logs
+ModuleNotFoundError: No module named 'candidate_policy_verify'
+srun: error: m02: task 0: Exited with exit code 1
+srun: Terminating StepId=21607719.0

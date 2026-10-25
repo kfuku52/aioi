@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "scope": "Resume independent scientific audit only after21607719importfailure; preserve all successfultests/timings and original failedattempt. Packaged5oraclefunctionsverbatim fromhistoricalvalidators, auditimportwiringonly, no weakerchecks. All570keys/seals and569normaloutputs audited on originalm02fullELF; 1AA16timeout remains ineligible. No new inference timing.",
+  "node": "m02",
+  "prior_worker_receipt_sha256": "8c99986a0734ab2e8f4ad1abf723d8216ddcddc4337c331e04adf1fad07c3738",
+  "packaged_oracles_sha256": "c16fe1271bf33b7b08df13b4e99e51c1eb8e06661ca2333e86572786613ef66a",
+  "audit_source_sha256": "75fda38350fbabe311690da2a9aa09b79c9e24746d04ebcf8e65a7d6072ce246",
+  "science_audit": {
+    "status": "pass",
+    "checks": {
+      "exact_keys_complete_inventories": 570,
+      "independent_RF": 1138,
+      "GeneRax_saved_model_rate_contract": 228,
+      "native_schema_budget_trace_final_DTL": 341,
+      "independent_JC": 336,
+      "fresh_fixed_final_state": 341,
+      "independent_AA": 5,
+      "independent_gamma_I": 5
+    },
+    "panels": {
+      "standing": {
+        "rows": 560,
+        "datasets": 112,
+        "families": 20,
+        "statuses": {
+          "success": 560
+        },
+        "reused": 0
+      },
+      "aa": {
+        "rows": 10,
+        "datasets": 2,
+        "families": 2,
+        "statuses": {
+          "success": 9,
+          "timeout": 1
+        },
+        "reused": 0
+      }
+    },
+    "maximum_absolute_errors": {
+      "independent_JC": 1.0913936421275139e-11,
+      "independent_AA": 4.18367562815547e-11,
+      "fresh_state": 1.8189894035458565e-12
+    },
+    "audit_script_sha256": "75fda38350fbabe311690da2a9aa09b79c9e24746d04ebcf8e65a7d6072ce246",
+    "replay_inventory_sha256": "e407d79164edbed0b0f400640dd3ae44970d874d8ff4cb0fe71f3cddedc642c3",
+    "unchanged_frozen_files": 2387,
+    "preserved_original_bundle_files": 21
+  },
+  "completed_utc": "2026-10-25T23:22:52.396371+00:00"
+}

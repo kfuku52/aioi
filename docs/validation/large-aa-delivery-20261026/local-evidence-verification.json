@@ -1,0 +1,10 @@
+{
+  "status": "pass-all570-local-cache-inventories",
+  "files": 16735,
+  "cache_entries": 570,
+  "all_payload_SHA_verified": true,
+  "all_cache_key_folder_ids_and_nested_inventories_verified": true,
+  "all_provenance_measured_not_imported": true,
+  "archive_sha256": "cd96231378fcd115512dc2cfe483224d28cb5f33d28b31a82955884c9e4c186a",
+  "manifest_sha256": "37bbf544570048e0bc9aa5117d650696d927ab51c5e1d816bf2b537ea89542a0"
+}
