@@ -231,8 +231,10 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     if(report_.alignment.datatype==Datatype::dna&&report_.model.base!="JC") for(unsigned i=0;i<3;++i) axes.push_back({"frequency_logratio",-11.5,11.5,
         [i](const auto& p) {return std::log(p.frequencies[i]/p.frequencies[3]);},
         [i](auto& p,double x) {p.frequencies[i]=std::exp(x)*p.frequencies[3];double sum=0;for(double f:p.frequencies) sum+=f;for(double& f:p.frequencies) f/=sum;}});
-    if(report_.model.base=="HKY") axes.push_back({"kappa",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.kappa);},[](auto& p,double x) {p.kappa=std::exp(x);}});
-    if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) axes.push_back({"exchangeability",std::log(1e-4),std::log(1e4),[i](const auto& p) {return std::log(p.exchangeabilities[i]);},[i](auto& p,double x) {p.exchangeabilities[i]=std::exp(x);}});
+    // exp(log(upper)) can round above upper. Keep internally generated states
+    // inside the same strict bounds checked when an estimator is reconstructed.
+    if(report_.model.base=="HKY") axes.push_back({"kappa",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.kappa);},[](auto& p,double x) {p.kappa=std::clamp(std::exp(x),.01,100.);}});
+    if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) axes.push_back({"exchangeability",std::log(1e-4),std::log(1e4),[i](const auto& p) {return std::log(p.exchangeabilities[i]);},[i](auto& p,double x) {p.exchangeabilities[i]=std::clamp(std::exp(x),1e-4,1e4);}});
     if(report_.model.asrv=="gamma") axes.push_back({"gamma_shape",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.gamma_shape);},[](auto& p,double x) {p.gamma_shape=std::clamp(std::exp(x),.01,100.);}});
     if(report_.model.invariant) axes.push_back({"invariant_fraction",0,.99,[](const auto& p) {return p.invariant_fraction;},[](auto& p,double x) {p.invariant_fraction=x;}});
     if(axes.size()>1) {

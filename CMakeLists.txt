@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.6 LANGUAGES CXX)
+project(aioi VERSION 0.1.7 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -52,7 +52,7 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.6-dev")
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.7-dev")
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
@@ -370,6 +370,12 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_parameter_bounds_tests tests/unit/parameter_bounds_tests.cpp)
+    target_link_libraries(aioi_parameter_bounds_tests PRIVATE aioi_core)
+    add_test(NAME parameter_bounds_correctness COMMAND aioi_parameter_bounds_tests)
+    add_test(NAME ml_bounds_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/ml_bounds_contract.cmake")
     add_test(NAME version_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_EXPECTED_VERSION=${PROJECT_VERSION}-dev"
