@@ -53,5 +53,60 @@
     "safety.json": "67e1b3ff798dbf385d64f68abbda3349975771a99cea069f6ce7bada372dc638",
     "release-native.log": "3aabf9dfd194ba74c0ee1efb07653a0009104d3a3e9e511e99adbbbc00860303",
     "intel-native.log": "8bc4200d176fa244ababb100ede524c8a06959d94d1746f5c22326b58c2a3d3c"
+  },
+  "supplemental_follow_up": {
+    "AA": {
+      "planned": 10,
+      "success": 9,
+      "timeout": 1,
+      "reused": 0,
+      "common_success_inputs": 1,
+      "inputs": 2
+    },
+    "audit": {
+      "status": "pass",
+      "checks": {
+        "exact_keys_complete_inventories": 570,
+        "independent_RF": 1138,
+        "GeneRax_saved_model_rate_contract": 228,
+        "native_schema_budget_trace_final_DTL": 341,
+        "independent_JC": 336,
+        "fresh_fixed_final_state": 341,
+        "independent_AA": 5,
+        "independent_gamma_I": 5
+      },
+      "panels": {
+        "standing": {
+          "rows": 560,
+          "datasets": 112,
+          "families": 20,
+          "statuses": {
+            "success": 560
+          },
+          "reused": 0
+        },
+        "aa": {
+          "rows": 10,
+          "datasets": 2,
+          "families": 2,
+          "statuses": {
+            "success": 9,
+            "timeout": 1
+          },
+          "reused": 0
+        }
+      },
+      "maximum_absolute_errors": {
+        "independent_JC": 1.1823431123048067e-11,
+        "independent_AA": 2.9103830456733704e-11,
+        "fresh_state": 1.8189894035458565e-12
+      },
+      "audit_script_sha256": "1058d1becd9d0f14a610bdfa8b26f93526fb9ca1861473d4bea89eac0d8dc9ac",
+      "replay_inventory_sha256": "e0f2ad68bd85aec72a04b185ca67106531dd9656bd4919f92a33d0decfb7889d",
+      "unchanged_frozen_files": 2037,
+      "preserved_original_bundle_files": 21
+    },
+    "failed_audit_dependency": "Initial adapter lacked independent-oracle import path; retained error; same scientific checks pass with explicit existing oracle source path.",
+    "source_scope": "Actual0.1.11 binaries; separate from0.1.12 repair and native-leaf work."
   }
 }

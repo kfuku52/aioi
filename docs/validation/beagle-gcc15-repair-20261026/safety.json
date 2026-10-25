@@ -1,0 +1,61 @@
+{
+  "status": "pass",
+  "phase": "safety",
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/intel-beagle-ci-repair-source",
+        "-B",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-ci-repair-20261025/safety/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_ENABLE_SANITIZERS=ON",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g -O1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.7750541249988601
+    },
+    {
+      "name": "build",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-ci-repair-20261025/safety/build",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 98.24263295903802
+    },
+    {
+      "name": "native-tests",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-ci-repair-20261025/safety/build",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 314.94374133402016
+    }
+  ],
+  "expected_upstream": "91ed26d1fbdede2a6fcb1b7d31ff24503d6cdc92",
+  "version": "0.1.12-dev",
+  "source_manifest_sha256": "ad040048392ce33af5caac5f47ff592d9d090ea33731d6446a6db6722e372554",
+  "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+  "python": "/opt/benchmark/python/bin/python3",
+  "environment": {
+    "PYTHONPATH": "/opt/benchmark/user/repos/aioi/.bench-deps/python:/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python",
+    "ASAN_OPTIONS": "detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "binary_sha256": "bffacac3f6d194f631e0111e4dea5df0a46c202b74cecdf1951f5902164d3fc5"
+}

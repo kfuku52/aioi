@@ -13,7 +13,7 @@ public:
     const char* getName() override {return "CPU-AVX20-Double";}
     const long getFlags() override {return (Base::getFlags()&~BEAGLE_FLAG_VECTOR_NONE)|BEAGLE_FLAG_VECTOR_AVX;}
 protected:
-    __attribute__((target("avx,no-fma")))
+    __attribute__((target("avx")))
     void calcStatesPartials(double* dest,const int* states,const double* m1,
         const double* p2,const double* m2,int start,int end) override {
         const auto bytes=static_cast<std::uintptr_t>(kPatternCount)*20*static_cast<std::uintptr_t>(kCategoryCount)*sizeof(double);
@@ -42,7 +42,7 @@ protected:
             }
         }
     }
-    __attribute__((target("avx,no-fma")))
+    __attribute__((target("avx")))
     void calcPartialsPartials(double* dest,const double* p1,const double* m1,
         const double* p2,const double* m2,int start,int end) override {
         const auto bytes=static_cast<std::uintptr_t>(kPatternCount)*20*static_cast<std::uintptr_t>(kCategoryCount)*sizeof(double);

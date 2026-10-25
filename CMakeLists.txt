@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.11 LANGUAGES CXX)
+project(aioi VERSION 0.1.12 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -45,6 +45,9 @@ add_library(aioi_core
 target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads)
 add_dependencies(aioi_core aioi_beagle_cpu)
 target_compile_features(aioi_core PUBLIC cxx_std_20)
+if(aioi_x86_ordered_fp)
+    target_compile_options(aioi_core PUBLIC -ffp-contract=off)
+endif()
 target_compile_definitions(aioi_core PRIVATE AIOI_ENABLE_COMPACT_TIPS=$<BOOL:${AIOI_ENABLE_COMPACT_TIPS}>)
 set_target_properties(aioi_core PROPERTIES CXX_EXTENSIONS OFF)
 target_include_directories(aioi_core PUBLIC include)

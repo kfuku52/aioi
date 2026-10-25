@@ -1,5 +1,21 @@
 # 5手法の共通比較
 
+<!-- BEGIN GCC15 REPAIR 0.1.12 -->
+## 2026-10-26 GCC15互換修正後（0.1.12-dev）
+
+AVXの命令セット指定と、積和を融合しない算術規約を分離した実0.1.12-devの新規比較。既存112入力/20family・全5手法、macOS arm64/CPU1、各1反復、60秒whole-command上限、aioi総評価上限500000、SPR半径5/K24/100 rounds、seed0。560/560 success、partial/timeout/failed/missing/other各0、reuse/import0、共通success112/112。時間はfamily等重みの記述値で、Intelの速度予測に使わない。共通wall上限は同じ消費CPU・評価回数ではない。
+
+| 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1734 | 11.2630 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1808 | 11.3091 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3132 | 6.6036 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3172 | 6.6275 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9544 | 8.2713 | 0.1716 |
+
+[全readout](validation/beagle-gcc15-repair-20261026/five-comparison.md)、[実engine/library/input hash](validation/beagle-gcc15-repair-20261026/five-protocol.json)、[修正・検証](beagle_gcc15_repair_20261026.md)。直前0.1.11の追加AA比較は9成功/1 AA16-DTLX timeout、共通success1/2、独立監査570 keys/1138 RF/341 fresh状態を通過した。これは0.1.11の結果として保持し、0.1.12のAA timingに読み替えない。
+<!-- END GCC15 REPAIR 0.1.12 -->
+
 <!-- BEGIN INTEL COMPACT DELIVERY 0.1.11 -->
 ## 2026-10-25 compact/AVXと最新mainの統合検証（0.1.11-dev）
 

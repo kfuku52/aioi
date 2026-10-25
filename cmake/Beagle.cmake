@@ -215,6 +215,14 @@ endforeach()
 target_include_directories(aioi_beagle INTERFACE "${AIOI_BEAGLE_SOURCE_DIR}")
 target_link_libraries(aioi_beagle PRIVATE ${CMAKE_DL_LIBS})
 target_link_libraries(aioi_beagle_cpu PRIVATE aioi_beagle Threads::Threads)
+# Keep separate multiply/add operations without disabling the FMA ISA feature.
+# A no-fma target can reject always_inline intrinsics from an FMA-enabled
+# compiler baseline. Consumers include independent dense-reference tests.
+set(aioi_x86_ordered_fp OFF)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    set(aioi_x86_ordered_fp ON)
+    target_compile_options(aioi_beagle PUBLIC -ffp-contract=off)
+endif()
 set_target_properties(aioi_beagle PROPERTIES OUTPUT_NAME hmsbeagle VERSION 1)
 if(APPLE)
     set_target_properties(aioi_beagle_cpu PROPERTIES OUTPUT_NAME hmsbeagle-cpu SUFFIX ".41.so")

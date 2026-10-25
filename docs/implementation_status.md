@@ -1,5 +1,26 @@
 # Implementation status
 
+<!-- BEGIN GCC15 REPAIR 0.1.12 -->
+## GCC15/FMA baseline compatibility repair, 0.1.12-dev (2026-10-26)
+
+Published0.1.11 CI fails while compiling AVX with GCC15. The same target mismatch
+is reproduced using GCC15.2 with an FMA-enabled x86-64-v3 baseline. Default
+GCC15.2 without that baseline still compiles. Use target(avx) and explicitly
+disable FP contraction on x86 BEAGLE/core and their numerical reference
+consumers, retaining separate multiply/add without disabling an ISA feature
+required by inline headers. No global AVX, model fallback or workflow change.
+ARM arithmetic is unchanged. Version metadata is consistently0.1.12-dev.
+
+Actual checks: Mac Release62/62, with references75/75, full Debug-O1 ASan/UBSan
+62/62 (leaks off), installed version/history/trace contracts; GCC15.2 v3
+Linux Release61/61 and affected ASan/UBSan/LSan13/13 (leaks on). Fresh standing
+five-method560/560 success, all112 inputs/20families, reuse/import0; failed
+initial path-relocation attempt is preserved. Equal wall ceilings are distinct
+from equal consumed work. Native-leaf optimization remains separate work.
+[Repair and limits](beagle_gcc15_repair_20261026.md),
+[evidence](validation/beagle-gcc15-repair-20261026.json).
+<!-- END GCC15 REPAIR 0.1.12 -->
+
 <!-- BEGIN INTEL COMPACT DELIVERY 0.1.11 -->
 ## Intel compact/AVX integration delivery, 0.1.11-dev (2026-10-25)
 
