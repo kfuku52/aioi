@@ -1,5 +1,54 @@
 # 5手法の共通比較
 
+<!-- BEGIN NATIVE AA LEAF PUBLICATION 0.1.13 -->
+## 2026-10-26 追加改良の公開検証（0.1.13-dev）
+
+実0.1.13-devバイナリでstanding112入力/20family・全五手法を新規実行し、560/560 success、partial/timeout/failed/missing/other各0、reuse/import0、共通success112/112。Mac M2 Max/CPU1の科学回帰であり、Intelの速度推定ではない。各1反復、共通60秒wall、aioi総評価上限500000、SPR半径5/K24/100 rounds、seed0。平均はfamily内平均後のfamily等重み。共通wall上限は同じ消費CPU・評価回数を意味しない。
+
+| 手法 | success / partial / timeout / failed / missing / other | 再利用 | 共通RF | quartet誤り | wall s | peak MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0 | 0.1300 | 0.0628 | 0.1746 | 11.2627 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0 | 0.0981 | 0.0466 | 0.1813 | 11.3059 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0 | 0.1336 | 0.0667 | 0.3080 | 6.5732 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0 | 0.1046 | 0.0510 | 0.3089 | 6.5943 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0 | 0.0866 | 0.0426 | 0.9338 | 8.2390 |
+
+560厳密key/inventory、1120独立RF、224 GeneRaxモデル契約、336 native schema/予算/trace/最終DTL・独立JC・fresh最終状態を監査した。0.1.12の測定候補と336 native組の科学JSON・最終樹・trace・処理量がバージョン等の来歴/実行時間情報を除いて一致した。既存AA2入力の計時は以下の0.1.12記録（9 success・1 timeout）を保持し、0.1.13の新規計時へ数えない。
+
+[全readout](validation/intel-native-leaf-push-20261026/five-comparison.md)、[実行条件](validation/intel-native-leaf-push-20261026/five-protocol.json)、[監査](validation/intel-native-leaf-push-20261026/five-audit.json)、[公開検証記録](validation/intel-native-leaf-push-20261026.json)。Intel実測と限界は[元報告](intel_native_leaf_20261026.md)を参照。過去の測定は保持する。
+<!-- END NATIVE AA LEAF PUBLICATION 0.1.13 -->
+
+<!-- BEGIN NATIVE AA LEAF 20261026 -->
+<a id="native-aa-leaf-20261026"></a>
+## 2026-10-26 native AA枝準備の追加改良（実測0.1.12-dev、0.1.13-dev収録）
+
+実installed追加候補で全五手法を更新した。ここは**Mac M2 Max/CPU1の科学回帰**であり、Intelの速度比較ではない。既存112入力/20family、各1反復、共通60秒wall上限、aioi総評価上限500000、SPR半径5/K24/100 rounds、seed0。560/560 success、partial/timeout/failed/missing/other各0、共通success組112/112。
+
+AA限定版を再buildしexecutableとlibraryが先行V2のMac engineとbyte一致したため、同じ調査で2026-10-26に新規計測した**560個の厳密key/inventoryを再利用**した。再利用の対象はV2の同一host/条件の計時で、過去の別sourceやIntel計時ではない。import0。平均はfamily内平均後のfamily等重み。共通wall上限は同じ消費CPU・評価回数を意味しない。
+
+| 手法 | success / partial / timeout / failed / missing / other | 再利用 | 共通RF | quartet誤り | wall s | peak MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 112 | 0.1300 | 0.0628 | 0.1830 | 11.2700 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 112 | 0.0981 | 0.0466 | 0.1891 | 11.3162 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 112 | 0.1336 | 0.0667 | 0.3220 | 6.5925 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 112 | 0.1046 | 0.0510 | 0.3235 | 6.6053 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 112 | 0.0866 | 0.0426 | 0.9770 | 8.3029 |
+
+既存AA LG+G4+Iの8/16taxa・2入力/2familyは全10枠を新規実行し、再利用0、9 success・1 AA16 aioi-DTLX 60秒timeout。partial/failed/missing/other各0。5手法共通success組は1/2（AA8）。共通値はAA8だけ、全attempt中央値は2入力を含む。
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通RF | 共通wall s | 全attempt wall中央値 s |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 7.5775 | 18.3226 |
+| GeneRax_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 7.2798 | 17.9407 |
+| aioi_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 13.7180 | 21.2504 |
+| aioi_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 13.5936 | 21.9433 |
+| aioi_DTLX | 1 / 0 / 1 / 0 / 0 / 0 | 0.0000 | 28.7801 | 44.3918 |
+
+独立監査570 keys/inventories、1138 RF、228 GeneRax契約、341 native schema/budget/trace/最終DTL、336独立JC、5独立AA/Gamma-I、341 fresh最終状態を通過。元bundle21 hashesとfrozen baseline2037ファイルも維持した。AA生成表冒頭の「DNA LG」は旧collectorの表示誤記で、suite/入力/実行/独立検証はAAである。
+
+[standing全条件](validation/intel-native-leaf-20261026/five-comparison.md)、[AA全枠](validation/intel-native-leaf-20261026/five-aa-comparison.md)、[engine/library/inputと実行key条件](validation/intel-native-leaf-20261026/five-protocol.json)、[byte一致](validation/intel-native-leaf-20261026/mac-equivalence.json)、[監査](validation/intel-native-leaf-20261026/five-audit.json)。生記録は `benchmarks/results/intel-native-leaf-20261025/five-standing/`（元の新規計時）・`five-v3/`（再利用readout）・`five-cache/`、AAは `five-aa/`・`five-aa-cache/`。Intelのbaseline対応反復は[追加改良報告](intel_native_leaf_20261026.md)に分けた。過去表は保持する。
+<!-- END NATIVE AA LEAF 20261026 -->
+
 <!-- BEGIN GCC15 REPAIR 0.1.12 -->
 ## 2026-10-26 GCC15互換修正後（0.1.12-dev）
 

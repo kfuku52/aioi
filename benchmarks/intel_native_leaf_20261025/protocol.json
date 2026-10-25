@@ -1,0 +1,253 @@
+{
+  "date": "2026-10-25",
+  "baseline_commit": "b3469e4b2082266360ff7a1f9b730ede743b54f5",
+  "baseline_archive": "50f9c954f6984e36f083e47f562e2232e4a5c640a823fe4ee6f23538f77a0ab6",
+  "target": "Intel Xeon6966P-C, GCC13.2, Release, CPU1 on node-2f398; builds/tests on node-d614e",
+  "candidate": "Exact native leaf inside-eigenbasis projection for single in-range state; preserve left accumulation order and signed zero; ambiguous/internal profiles unchanged; x86 fixed-row path only.",
+  "fixed_work_cases": [
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    }
+  ],
+  "timing": {
+    "warmup_pairs": 1,
+    "alternating_measured_pairs": 5,
+    "max_per_process_seconds": 120,
+    "cpu_workers": 1,
+    "host_policy": "No own builds/tests on timing host. Shared external node/filesystem activity uncontrolled."
+  },
+  "fixed_work": "All edges in postorder; three passes per changed-length round; rounds=max(1,120/taxa); reused profile allocation. Sum steady_clock duration around prepare_edge_likelihood only. Hash all coefficients/scales/inside/outside and evaluation/derivatives outside inner timing. Whole process timing includes initialization, independent oracle and hashing. Initial independent likelihood and native warm preparation precede inner samples.",
+  "gates": {
+    "correctness": "Bit-identical coefficients/scales/profile results and whole scientific/tree/trace/work; all affected tests pass",
+    "fixed_work": "At least3% geometric inner improvement; no cell median regression above5%; RSS median regression<=10%",
+    "whole": "Original five prespecified CLI controls, warmup1+5 alternating pairs. Any full-inference gain reported separately, no material median regression above3%."
+  },
+  "whole_inference_protocol": "Reuse the five frozen compact-study CLI cases, all inputs unchanged; new source baseline/candidate and timing epoch, no old times imported.",
+  "five_method": "Actual new binary, standing112 inputs/20families all five methods. Exact engine/command/host keys and inventories may reuse verified0.1.11 Mac measurements only if full binary/library hashes match; disclose reused dates/conditions.",
+  "scope": "Synthetic performance fixtures and existing regression cohorts; no new independent biological accuracy cohort; no ARM-specific or parallel optimization.",
+  "variant_v2_amendment": "V1 stops at warmup case26: both engines reject textual1000-leaf ladder at the unchanged M0 nesting limit512. Preserve all384 planned rows and the unrun whole controls. V2 constructs only the deep synthetic ladder via public Tree; retains all32 conditions, work, variants and gates. Rebuild the same V2 driver for both frozen V1 product cores. No parser relaxation or timing-based case selection.",
+  "shared_compatibility_prerequisite": "V2 uses the isolated0.1.12 GCC15 repair on both baseline/candidate: target(avx), no fused arithmetic on x86 CPU/core/oracles. Numeric baseline excludes native leaf projection. Old V1/.11 warmup data retained; no old timing reuse.",
+  "baseline_version": "0.1.12-dev",
+  "variant_v3": "V2 completes all384 fixed and60 whole attempts exactly. DNA clear/mixed inner geometric ratios1.00556/1.02366; AA ratios0.89912/0.91881. Restrict shortcut to20-state AA to remove4-state mask/branch overhead. Retain all32 conditions and five whole controls, same drivers/work/gates; fresh baseline/candidate timings. Preserve all V2 evidence, no multiplied savings."
+}

@@ -1,0 +1,7 @@
+{
+  "original_audit_sha256": "e9a9e9914440ad1ccb1e21cc911d4da3ac56a1932d45f84efdb645b1caebb219",
+  "standing_audit_sha256": "09c9e6255f24870ca3c44ca1271cefa5b1ffb0673e3d509e3547f61a5b7dbc19",
+  "wrapper_sha256": "79bd5e9fdaf6791cfb8b04ce454b91bc95386565271c2de405dd75d71b3ad9d2",
+  "collector_sha256": "bff2c6879de72e7d3c66203484b709ee512d5237c6d08d3dfecf19fd1faccc57",
+  "adaptation": "Audit newly refreshed standing panel only, preserving all original scientific checks; existing JC collector has three-argument outputs API, so assert JC before delegation. Historical measured AA panel remains separately audited in original .12 evidence."
+}

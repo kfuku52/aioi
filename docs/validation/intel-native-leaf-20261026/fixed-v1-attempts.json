@@ -1,0 +1,5786 @@
+[
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.005444+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.016564177989494056,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.005278007000000005,
+      "work": 630,
+      "checksum": "14827863753265459131",
+      "patterns": 33,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -345.9495339973892,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.029831+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.016272203996777534,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.005191393000000002,
+      "work": 630,
+      "checksum": "14827863753265459131",
+      "patterns": 33,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -345.9495339973892,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.052333+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.016934516024775803,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.006103487999999997,
+      "work": 630,
+      "checksum": "5656706905469338901",
+      "patterns": 38,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -305.40655261987683,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.075366+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.01674600999103859,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.005975223000000012,
+      "work": 630,
+      "checksum": "5656706905469338901",
+      "patterns": 38,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -305.40655261987683,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.098439+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.014717179990839213,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.004792807000000002,
+      "work": 630,
+      "checksum": "6253904066315129603",
+      "patterns": 30,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -332.4979576370305,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.119360+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.01468477601883933,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.00469517799999999,
+      "work": 630,
+      "checksum": "6253904066315129603",
+      "patterns": 30,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -332.4979576370305,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.140344+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.016292647982481867,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.005772402999999999,
+      "work": 630,
+      "checksum": "17565552515341682510",
+      "patterns": 35,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -292.4975321012255,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.162805+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.01575594302266836,
+    "peak_rss_bytes": 4718592.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.005642812000000002,
+      "work": 630,
+      "checksum": "17565552515341682510",
+      "patterns": 35,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -292.4975321012255,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.184757+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.08876382699236274,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.08,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.05420382299999998,
+      "work": 630,
+      "checksum": "15903198303378902143",
+      "patterns": 46,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -580.1386073579814,
+      "independent_error": -1.1368683772161603e-13
+    }
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.279860+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.09111209498951212,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.08,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.05632824299999998,
+      "work": 630,
+      "checksum": "15903198303378902143",
+      "patterns": 46,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -580.1386073579814,
+      "independent_error": -1.1368683772161603e-13
+    }
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.377350+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.10138346400344744,
+    "peak_rss_bytes": 7864320.0,
+    "user_seconds": 0.09,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.06255032999999997,
+      "work": 630,
+      "checksum": "7224640202158320536",
+      "patterns": 53,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -538.8161622424911,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.484904+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.10620141797699034,
+    "peak_rss_bytes": 7864320.0,
+    "user_seconds": 0.09,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.06481935099999998,
+      "work": 630,
+      "checksum": "7224640202158320536",
+      "patterns": 53,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -538.8161622424911,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.597539+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.08786504896124825,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.08,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.053923205999999974,
+      "work": 630,
+      "checksum": "16900531707102087853",
+      "patterns": 46,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -559.3596207393551,
+      "independent_error": 1.1368683772161603e-13
+    }
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.692008+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.09194294799817726,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.08,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.056749284000000046,
+      "work": 630,
+      "checksum": "16900531707102087853",
+      "patterns": 46,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -559.3596207393551,
+      "independent_error": 1.1368683772161603e-13
+    }
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.790363+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.10100527998292819,
+    "peak_rss_bytes": 7864320.0,
+    "user_seconds": 0.09,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.06272819500000004,
+      "work": 630,
+      "checksum": "15506919286526346248",
+      "patterns": 53,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -518.1881354805408,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:18.897868+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.10321869497420266,
+    "peak_rss_bytes": 7864320.0,
+    "user_seconds": 0.09,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.06485146299999996,
+      "work": 630,
+      "checksum": "15506919286526346248",
+      "patterns": 53,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -518.1881354805408,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.009938+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.026675946020986885,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.02,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.008956764000000018,
+      "work": 558,
+      "checksum": "2854219759246330789",
+      "patterns": 64,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1377.846232442704,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.043242+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.026591051020659506,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.008958255999999994,
+      "work": 558,
+      "checksum": "2854219759246330789",
+      "patterns": 64,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1377.846232442704,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.076090+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.025862039008643478,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.008913384,
+      "work": 558,
+      "checksum": "18027699131640257407",
+      "patterns": 61,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1089.6276496895484,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.108858+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.025345475994981825,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.02,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.008602791000000004,
+      "work": 558,
+      "checksum": "18027699131640257407",
+      "patterns": 61,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1089.6276496895484,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.140542+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.026605139020830393,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.02,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.009160286999999998,
+      "work": 558,
+      "checksum": "8849767477096548282",
+      "patterns": 64,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1343.4815120125525,
+      "independent_error": -2.2737367544323206e-13
+    }
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.173159+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.026527918002102524,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.009098347000000005,
+      "work": 558,
+      "checksum": "8849767477096548282",
+      "patterns": 64,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1343.4815120125525,
+      "independent_error": -2.2737367544323206e-13
+    }
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.206339+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.026340882992371917,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.02,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.008824430999999994,
+      "work": 558,
+      "checksum": "9562099824992394840",
+      "patterns": 61,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1084.809358849554,
+      "independent_error": -2.2737367544323206e-13
+    }
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.239138+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.026166458032093942,
+    "peak_rss_bytes": 6291456.0,
+    "user_seconds": 0.01,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.008618781000000002,
+      "work": 558,
+      "checksum": "9562099824992394840",
+      "patterns": 61,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -1084.809358849554,
+      "independent_error": -2.2737367544323206e-13
+    }
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.272182+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.19372052402468398,
+    "peak_rss_bytes": 18718720.0,
+    "user_seconds": 0.18,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.08000846700000003,
+      "work": 558,
+      "checksum": "2732610418649624152",
+      "patterns": 78,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -2081.4254687870716,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.472268+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.198280545999296,
+    "peak_rss_bytes": 18718720.0,
+    "user_seconds": 0.19,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.08394020399999999,
+      "work": 558,
+      "checksum": "2732610418649624152",
+      "patterns": 78,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -2081.4254687870716,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.677829+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.20469473296543583,
+    "peak_rss_bytes": 21020672.0,
+    "user_seconds": 0.19,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.08478132299999999,
+      "work": 558,
+      "checksum": "7083381441154343610",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -1731.5398402469061,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:19.889206+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.20796422701096162,
+    "peak_rss_bytes": 21024768.0,
+    "user_seconds": 0.19,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.08761755400000004,
+      "work": 558,
+      "checksum": "7083381441154343610",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -1731.5398402469061,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:20.103898+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.1969165990012698,
+    "peak_rss_bytes": 18722816.0,
+    "user_seconds": 0.18,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.08239052399999999,
+      "work": 558,
+      "checksum": "14251063597253940128",
+      "patterns": 78,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -2024.3753613973452,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:20.308317+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.20009344699792564,
+    "peak_rss_bytes": 18722816.0,
+    "user_seconds": 0.18,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.085789324,
+      "work": 558,
+      "checksum": "14251063597253940128",
+      "patterns": 78,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -2024.3753613973452,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:20.514937+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.20786684396443889,
+    "peak_rss_bytes": 21016576.0,
+    "user_seconds": 0.19,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.086967801,
+      "work": 558,
+      "checksum": "11579148482962258721",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -1712.5399115840669,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:20.729228+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.20874520001234487,
+    "peak_rss_bytes": 21020672.0,
+    "user_seconds": 0.19,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.08914424200000007,
+      "work": 558,
+      "checksum": "11579148482962258721",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -1712.5399115840669,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:20.944606+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.050466535962186754,
+    "peak_rss_bytes": 14155776.0,
+    "user_seconds": 0.03,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013205089999999992,
+      "work": 594,
+      "checksum": "4068173350571420702",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -4180.9738212134935,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.001779+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.05076685000676662,
+    "peak_rss_bytes": 14155776.0,
+    "user_seconds": 0.03,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013235433000000005,
+      "work": 594,
+      "checksum": "4068173350571420702",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -4180.9738212134935,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.059998+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.05074204900301993,
+    "peak_rss_bytes": 15728640.0,
+    "user_seconds": 0.04,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013257366999999996,
+      "work": 594,
+      "checksum": "7724274172954303855",
+      "patterns": 79,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -3436.7171291457407,
+      "independent_error": -4.547473508864641e-13
+    }
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.117927+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.050465209991671145,
+    "peak_rss_bytes": 15728640.0,
+    "user_seconds": 0.04,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.012900026999999993,
+      "work": 594,
+      "checksum": "7724274172954303855",
+      "patterns": 79,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -3436.7171291457407,
+      "independent_error": -4.547473508864641e-13
+    }
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.175326+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.0520203189807944,
+    "peak_rss_bytes": 14155776.0,
+    "user_seconds": 0.04,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013655278999999987,
+      "work": 594,
+      "checksum": "3217545904750099737",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -4186.754817990015,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.234334+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.051678211020771414,
+    "peak_rss_bytes": 14155776.0,
+    "user_seconds": 0.04,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013502146000000022,
+      "work": 594,
+      "checksum": "3217545904750099737",
+      "patterns": 81,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -4186.754817990015,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.292726+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.05182533198967576,
+    "peak_rss_bytes": 15728640.0,
+    "user_seconds": 0.04,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013820045999999997,
+      "work": 594,
+      "checksum": "13806063390070902202",
+      "patterns": 79,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -3418.523237205629,
+      "independent_error": 4.547473508864641e-13
+    }
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.351136+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.05146272195270285,
+    "peak_rss_bytes": 15728640.0,
+    "user_seconds": 0.04,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.013307587999999997,
+      "work": 594,
+      "checksum": "13806063390070902202",
+      "patterns": 79,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-4State-Double",
+      "initial_likelihood": -3418.523237205629,
+      "independent_error": 4.547473508864641e-13
+    }
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.409529+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.4489080379717052,
+    "peak_rss_bytes": 57937920.0,
+    "user_seconds": 0.42,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.10218489899999994,
+      "work": 594,
+      "checksum": "3485522875037812208",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -6113.849794390709,
+      "independent_error": 9.094947017729282e-13
+    }
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:21.865240+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.45475265599088743,
+    "peak_rss_bytes": 57933824.0,
+    "user_seconds": 0.43,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.10623903500000006,
+      "work": 594,
+      "checksum": "3485522875037812208",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -6113.849794390709,
+      "independent_error": 9.094947017729282e-13
+    }
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:22.326856+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.4544307679752819,
+    "peak_rss_bytes": 65265664.0,
+    "user_seconds": 0.42,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.1044584689999999,
+      "work": 594,
+      "checksum": "16845269800967519433",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -5444.215036834155,
+      "independent_error": 9.094947017729282e-13
+    }
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:22.788323+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.4640324270003475,
+    "peak_rss_bytes": 65261568.0,
+    "user_seconds": 0.43,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.10693495999999994,
+      "work": 594,
+      "checksum": "16845269800967519433",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -5444.215036834155,
+      "independent_error": 9.094947017729282e-13
+    }
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:23.259080+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.4625596809783019,
+    "peak_rss_bytes": 57966592.0,
+    "user_seconds": 0.43,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.10631757899999995,
+      "work": 594,
+      "checksum": "14976259579886358549",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -5875.158767421561,
+      "independent_error": -1.8189894035458565e-12
+    }
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:23.728449+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.4572000509942882,
+    "peak_rss_bytes": 57958400.0,
+    "user_seconds": 0.43,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.11003590099999995,
+      "work": 594,
+      "checksum": "14976259579886358549",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -5875.158767421561,
+      "independent_error": -1.8189894035458565e-12
+    }
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:24.192462+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.45938802196178585,
+    "peak_rss_bytes": 65290240.0,
+    "user_seconds": 0.43,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.1061890980000001,
+      "work": 594,
+      "checksum": "18362199128301385903",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -5111.297240465778,
+      "independent_error": -1.8189894035458565e-12
+    }
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:24.658731+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.46322386094834656,
+    "peak_rss_bytes": 65290240.0,
+    "user_seconds": 0.43,
+    "system_seconds": 0.01,
+    "result": {
+      "inner_seconds": 0.10830923500000002,
+      "work": 594,
+      "checksum": "18362199128301385903",
+      "patterns": 92,
+      "backend": "4.1.0 (PRE-RELEASE):CPU (x86_64):CPU-AVX20-Double",
+      "initial_likelihood": -5111.297240465778,
+      "independent_error": -1.8189894035458565e-12
+    }
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:25.128800+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.2690317920059897,
+    "peak_rss_bytes": 22147072.0,
+    "user_seconds": 0.25,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.15073573499999968,
+      "work": 5994,
+      "checksum": "1111826011005949708",
+      "patterns": 17,
+      "backend": "aioi-native-double-shared",
+      "initial_likelihood": -7139.067583822616,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:25.404731+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.2719814879819751,
+    "peak_rss_bytes": 22142976.0,
+    "user_seconds": 0.25,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.1523646969999993,
+      "work": 5994,
+      "checksum": "1111826011005949708",
+      "patterns": 17,
+      "backend": "aioi-native-double-shared",
+      "initial_likelihood": -7139.067583822616,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:25.683658+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.26259861298603937,
+    "peak_rss_bytes": 21815296.0,
+    "user_seconds": 0.25,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.14851729200000002,
+      "work": 5994,
+      "checksum": "1480037529750684357",
+      "patterns": 16,
+      "backend": "aioi-native-double-shared",
+      "initial_likelihood": -6346.7859676184435,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "success",
+    "started_at_utc": "2026-10-25T14:36:25.953334+00:00",
+    "exit_code": 0,
+    "wall_seconds": 0.26540359802311286,
+    "peak_rss_bytes": 21815296.0,
+    "user_seconds": 0.25,
+    "system_seconds": 0.0,
+    "result": {
+      "inner_seconds": 0.15051066999999993,
+      "work": 5994,
+      "checksum": "1480037529750684357",
+      "patterns": 16,
+      "backend": "aioi-native-double-shared",
+      "initial_likelihood": -6346.7859676184435,
+      "independent_error": 0
+    }
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "failed",
+    "started_at_utc": "2026-10-25T14:36:26.225406+00:00",
+    "exit_code": 1,
+    "wall_seconds": 0.005724654998630285,
+    "peak_rss_bytes": 3145728.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "failed",
+    "started_at_utc": "2026-10-25T14:36:26.237446+00:00",
+    "exit_code": 1,
+    "wall_seconds": 0.0053081599762663245,
+    "peak_rss_bytes": 3145728.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 0,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 1,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 2,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 3,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 0,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 1,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 2,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 3,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 4,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 5,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 6,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 7,
+    "configuration": {
+      "taxa": 8,
+      "sites": 100,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 8,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 9,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 10,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 11,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 12,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 13,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 14,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 15,
+    "configuration": {
+      "taxa": 32,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 16,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 17,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 18,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 19,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 20,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 21,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 22,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 23,
+    "configuration": {
+      "taxa": 100,
+      "sites": 128,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 24,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 25,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 27,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 28,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 29,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "balanced",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 30,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "baseline",
+    "status": "not-run"
+  },
+  {
+    "case": 31,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "aa",
+      "shape": "ladder",
+      "mode": "mixed"
+    },
+    "repetition": 4,
+    "variant": "candidate",
+    "status": "not-run"
+  }
+]

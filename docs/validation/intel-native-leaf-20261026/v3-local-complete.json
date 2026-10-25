@@ -1,0 +1,61 @@
+{
+  "status": "pass",
+  "byte_identical_mac_engine": true,
+  "commands": [
+    {
+      "name": "v3-mac-build",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-mac",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "v3-mac-exact",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-mac",
+        "--output-on-failure",
+        "-R",
+        "native_leaf_projection_exact"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "v3-install",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--install",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-mac",
+        "--prefix",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "five-v3",
+      "command": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py",
+        "--suite",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_suite.json",
+        "--aioi",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/bin/aioi",
+        "--generax",
+        "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+        "--directory",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/five-v3",
+        "--cache",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/five-cache",
+        "--timing-epoch",
+        "intel-native-leaf-0.1.12-20261026",
+        "--no-import"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

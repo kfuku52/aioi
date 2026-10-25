@@ -1,0 +1,43 @@
+{
+  "status": "pass",
+  "checks": {
+    "exact_keys_complete_inventories": 570,
+    "independent_RF": 1138,
+    "GeneRax_saved_model_rate_contract": 228,
+    "native_schema_budget_trace_final_DTL": 341,
+    "independent_JC": 336,
+    "fresh_fixed_final_state": 341,
+    "independent_AA": 5,
+    "independent_gamma_I": 5
+  },
+  "panels": {
+    "standing": {
+      "rows": 560,
+      "datasets": 112,
+      "families": 20,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 560
+    },
+    "aa": {
+      "rows": 10,
+      "datasets": 2,
+      "families": 2,
+      "statuses": {
+        "success": 9,
+        "timeout": 1
+      },
+      "reused": 0
+    }
+  },
+  "maximum_absolute_errors": {
+    "independent_JC": 1.1823431123048067e-11,
+    "independent_AA": 2.9103830456733704e-11,
+    "fresh_state": 1.8189894035458565e-12
+  },
+  "audit_script_sha256": "1058d1becd9d0f14a610bdfa8b26f93526fb9ca1861473d4bea89eac0d8dc9ac",
+  "replay_inventory_sha256": "bb449cdd138b3ad268a374ad6782176265222c2b97738bd6221e9259e13ea66c",
+  "unchanged_frozen_files": 2037,
+  "preserved_original_bundle_files": 21
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.1.13-dev",
+  "pre_push_remote_sha": "b3469e4b2082266360ff7a1f9b730ede743b54f5",
+  "measured_source_archive": "551b539e2061cfce5fc44354b541a2f551a20057aeb5af1622e291fba83f021a",
+  "changes_from_measured_source": "Only software version metadata in the eight recorded files; normalization reproduces every measured product/test file hash.",
+  "version_files": [
+    "CMakeLists.txt",
+    "src/cli/analysis.cpp",
+    "src/cli/main.cpp",
+    "src/io/validation.cpp",
+    "src/reconciliation/dl_derivation.cpp",
+    "src/reconciliation/history_document.cpp",
+    "src/search/nni.cpp",
+    "src/sequence/likelihood.cpp"
+  ],
+  "normalized_measured_source_match": true
+}

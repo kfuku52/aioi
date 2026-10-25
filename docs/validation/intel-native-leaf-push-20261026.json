@@ -1,0 +1,104 @@
+{
+  "version": "0.1.13-dev",
+  "date": "2026-10-26",
+  "destination": "origin/main",
+  "pre_push_remote_sha": "b3469e4b2082266360ff7a1f9b730ede743b54f5",
+  "status": "delivery checks passed before publication",
+  "entrypoint": "benchmarks/accuracy_12_20261025/delivery.py",
+  "checks": {
+    "native": 63,
+    "reference": 76,
+    "safety": 63
+  },
+  "sanitizer": "macOS Debug-O1 ASan/UBSan, detect_leaks=0; actual x86 code additionally covered by historical GCC15-v3 ASan/UBSan/LSan6/6 and Intel Release62/62",
+  "standing_five": {
+    "planned": 560,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "imported": 0,
+    "datasets": 112,
+    "families": 20,
+    "common_success_pairs": 112
+  },
+  "independent_audit": {
+    "status": "pass",
+    "checks": {
+      "exact_keys_complete_inventories": 560,
+      "independent_RF": 1120,
+      "GeneRax_saved_model_rate_contract": 224,
+      "native_schema_budget_trace_final_DTL": 336,
+      "independent_JC": 336,
+      "fresh_fixed_final_state": 336
+    },
+    "panels": {
+      "standing": {
+        "rows": 560,
+        "datasets": 112,
+        "families": 20,
+        "statuses": {
+          "success": 560
+        },
+        "reused": 0
+      }
+    },
+    "maximum_absolute_errors": {
+      "independent_JC": 1.1823431123048067e-11,
+      "independent_AA": 0.0,
+      "fresh_state": 1.8189894035458565e-12
+    },
+    "audit_script_sha256": "09c9e6255f24870ca3c44ca1271cefa5b1ffb0673e3d509e3547f61a5b7dbc19",
+    "replay_inventory_sha256": "9607ec49646dd3d7796618275d588ca5ae605bcc76cf4b7d629122a1b1345247",
+    "unchanged_frozen_files": 156,
+    "preserved_original_bundle_files": 21
+  },
+  "scientific_equivalence": {
+    "status": "pass",
+    "native_pairs": 336,
+    "scientific_JSON_tree_trace_work_identical": true,
+    "normalization": [
+      "software_version",
+      "arguments/output paths",
+      "git_commit",
+      "local_msc_profile_seconds",
+      "runtime.seconds",
+      "runtime.peak_rss_bytes"
+    ],
+    "baseline_panel": "benchmarks/results/intel-native-leaf-20261025/five-v3",
+    "candidate_panel": "release/five-standing"
+  },
+  "source": {
+    "version": "0.1.13-dev",
+    "pre_push_remote_sha": "b3469e4b2082266360ff7a1f9b730ede743b54f5",
+    "measured_source_archive": "551b539e2061cfce5fc44354b541a2f551a20057aeb5af1622e291fba83f021a",
+    "changes_from_measured_source": "Only software version metadata in the eight recorded files; normalization reproduces every measured product/test file hash.",
+    "version_files": [
+      "CMakeLists.txt",
+      "src/cli/analysis.cpp",
+      "src/cli/main.cpp",
+      "src/io/validation.cpp",
+      "src/reconciliation/dl_derivation.cpp",
+      "src/reconciliation/history_document.cpp",
+      "src/search/nni.cpp",
+      "src/sequence/likelihood.cpp"
+    ],
+    "normalized_measured_source_match": true
+  },
+  "limits": "Fresh five-method timings are Mac M2 Max/CPU1 science regression, not an Intel speed projection. Intel speed figures retain their0.1.12 source epoch; normalization proves the publication differs only in version metadata. Existing AA2-input timed panel remains historical0.1.12 evidence (9success/1timeout), not a new0.1.13 timing claim. Equal60s wall ceilings differ from consumed CPU/evaluations.",
+  "evidence_files": {
+    "validation/intel-native-leaf-push-20261026/source-manifest.json": "7d552508ada76e5bb2da6900a7375f0fe3a796616f4ada8dba3ea957de916ac1",
+    "validation/intel-native-leaf-push-20261026/five-audit.json": "5eb9c66e5de7e904cc66869ed6b3bce5ce3cc5894921c7ffc48289653c868311",
+    "validation/intel-native-leaf-push-20261026/audit-provenance.json": "2c0767538a19d35713e9a2f9d11e4ea2b9dc78947459e39dbeab2964761c2291",
+    "validation/intel-native-leaf-push-20261026/five-protocol.json": "373ef46b8c94200c78c982f2b55b40ec1e1c224368bece94acb1d4066c7f62ee",
+    "validation/intel-native-leaf-push-20261026/five-summary.json": "af160218a11fa93370f5cc4426ab1d4943df7a3120ae4f3eafa7f67fdd776cfe",
+    "validation/intel-native-leaf-push-20261026/release.json": "07478c088968d21d59a867fe6e8f02e42d716f1aa83fd3ddf46f2f6b8ac05175",
+    "validation/intel-native-leaf-push-20261026/native.log": "e9e3fd4a76b6c280dc86d46b8beaf1c9c94473bd62e35a46fd1b3f925f31d00a",
+    "validation/intel-native-leaf-push-20261026/reference.log": "c419a84dee4bb623965a6e13cf07d6a9bcb3699cef170b44557e61747762a071",
+    "validation/intel-native-leaf-push-20261026/safety.log": "9dc85d9ea418319efa97fef848c955c81a93ac1a848fba45567d4ef353d7810c",
+    "validation/intel-native-leaf-push-20261026/five-comparison.md": "0f2234fa3ba9d0173baf44a023b614af05e461aeddff4d964424216e4f517bd7",
+    "validation/intel-native-leaf-push-20261026/scientific-equivalence.json": "ee5ec14832cf460a60ac0b9c7c1d32ded4ce8958b690458a3a11cf0ece839a2b",
+    "validation/intel-native-leaf-push-20261026/safety.json": "fd91d4afe29c08e375eb839711c154d48f6a18d2dfa1a3adc94db5a94c962908",
+    "validation/intel-native-leaf-push-20261026/version-source-closure.json": "c52674afef7d48fb8cf91a67d2b98ee78b7ccb14ddf1d613694d6db7541b2109"
+  }
+}

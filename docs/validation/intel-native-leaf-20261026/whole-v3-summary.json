@@ -1,0 +1,79 @@
+{
+  "planned": 60,
+  "statuses": {
+    "success": 60
+  },
+  "scientific_differences": [],
+  "cells": [
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "method": "aioi_DL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        1.00028887656127,
+        1.0021318664033962,
+        1.0002668441617106,
+        0.9967109342461108,
+        0.9997893917558744
+      ],
+      "median_wall_ratio": 1.0002668441617106,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "method": "aioi_DTL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.97869627428865,
+        0.9765107795276154,
+        0.9679514329132471,
+        0.9807505090706281,
+        0.9775651790021141
+      ],
+      "median_wall_ratio": 0.9775651790021141,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "method": "aioi_DTLX",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.9602628040718534,
+        0.9622200538238527,
+        0.9657226286455702,
+        0.9610203060116174,
+        0.9618943622300622
+      ],
+      "median_wall_ratio": 0.9618943622300622,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "fresh-aa-adoption:AA-8",
+      "method": "aioi_DL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.9811074775695563,
+        0.9773804641906235,
+        0.9789822721245154,
+        0.9824160101420233,
+        0.9775212508243383
+      ],
+      "median_wall_ratio": 0.9789822721245154,
+      "median_rss_ratio": 0.9929663608562691
+    },
+    {
+      "dataset": "fresh-aa-adoption:AA-16",
+      "method": "aioi_DL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.9852882882578657,
+        0.9839602670608391,
+        0.9901016520812969,
+        1.0099191671639849,
+        0.987556006007637
+      ],
+      "median_wall_ratio": 0.987556006007637,
+      "median_rss_ratio": 1.0000621156593577
+    }
+  ]
+}

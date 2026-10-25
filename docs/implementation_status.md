@@ -1,5 +1,75 @@
 # Implementation status
 
+<!-- BEGIN NATIVE AA LEAF PUBLICATION 0.1.13 -->
+## Native AA leaf publication,0.1.13-dev (2026-10-26)
+
+The requested publication includes the measured AA-only native projection and its
+782400-coefficient dense-reference test. The final versioned product/test source
+matches the Intel-measured V3 source after only version-string normalization.
+Required delivery entrypoint `benchmarks/accuracy_12_20261025/delivery.py` passes:
+macOS Release63/63, reference-enabled76/76 (13 development references), installed
+CLI/JSON/history/trace version contract, Debug-O1 ASan/UBSan63/63 (leaks off).
+Prior actual Intel Release62/62 and GCC15 x86-64-v3 ASan/UBSan/LSan6/6 remain
+explicitly historical0.1.12 evidence. Hosted CI for this publication is separate.
+
+Actual0.1.13 five-method refresh:560/560 success, reuse/import0, common112/112,
+20families, no partial/timeout/failed/missing/other rows. Independent560 inventories,
+1120 RF and336 fresh native final states pass;336 version-normalized native
+scientific JSON/tree/trace/work pairs match the original measured candidate.
+New timing is Mac M2 Max/CPU1 science regression, not Intel performance evidence.
+Historical AA2-input panel retains9success/1timeout, with its0.1.12 source/date.
+Original specification payloads and manifest are unchanged. No workflow change.
+
+[Delivery commands/evidence](validation/intel-native-leaf-push-20261026.json),
+[all-five readout](five_method_comparison.md),
+[Intel measurements and limits](intel_native_leaf_20261026.md).
+<!-- END NATIVE AA LEAF PUBLICATION 0.1.13 -->
+
+<!-- BEGIN NATIVE AA LEAF 20261026 -->
+## Additional native AA leaf projection, included in0.1.13-dev (2026-10-26)
+
+Published baseline `b3469e4` has all4 hosted CI jobs passing. Intel measurements
+use0.1.12-dev; the0.1.13-dev product differs only in version metadata. Restrict exact one-hot right-basis
+projection to20-state AA on the existing x86 path; preserve left sum order and
+signed zero, with dense ambiguity/internal/DNA behavior. No new cache/worker/ISA,
+public model, file format or budget changes. Before the publication version bump, ARM engine bytes remain identical.
+
+Intel Xeon6966P-C/GCC13.2/CPU1:32 fixed conditions,384/384 success,160 measured
+pairs, checksum/work differences0. Inner ratio0.9441 (AA0.8935, DNA0.9976),
+whole-process ratio0.9755; worst cell inner1.0055, RSS1.0002. Complete inference
+60/60 success,25 measured pairs plus5 warmup pairs, identical scientific JSON,
+tree, trace and evaluation counts. AA8/16 DL wall ratios0.9790/0.9876;
+DNA DL/DTL/DTLX1.0003/0.9776/0.9619. These are small registered controls,
+not general speed/GeneRax-parity claims. Memory is materially unchanged.
+
+Original textual deep-ladder warmup failure is retained:384 planned,52 success,
+2 failed,330 not-run; whole60 not-run. Parser limit512 is preserved. V2 keeps
+all32 cases with direct synthetic Tree construction and completes384+60 runs,
+but DNA overhead motivates AA-only V3; no cases/methods removed and no ratios
+from different source epochs multiplied. Shared0.1.12 compiler repair is on both
+engines and receives no credit for the native-shortcut improvement.
+
+Candidate validation: Intel Release62/62; Mac native63/63 plus reference13/13,
+installed contracts; GCC15 x86-64-v3 Debug-O1 ASan/UBSan/LSan affected6/6.
+782400 dense-reference coefficients match bits across model/topology/NodeId/
+workspace changes. No repeat full Mac sanitizer for a compiled-out path; real
+x86 checks above cover the new code. The pre-publication product/test hashes
+match the measured V3 archive; the publication differs only in version strings.
+Baseline numerical source matches the published commit.
+
+Standing five-method560 success, exact-key/inventory reuse560 from fresh same-
+study2026-10-26 Mac V2 timings after V3 executable/libraries prove byte-identical.
+Existing AA controls:10 fresh rows,9 success/1 AA16-DTLX60s timeout, reuse0.
+All570 keys/inventories,1138 RF and341 fresh final states pass independent audit.
+Mac results are scientific regression only. Equal wall ceilings differ from
+matched consumed work; original bundle21 hashes and baseline2037 files persist.
+
+[Report and limits](intel_native_leaf_20261026.md),
+[evidence](validation/intel-native-leaf-20261026.json),
+[all-five readout](five_method_comparison.md#native-aa-leaf-20261026),
+[registered workflow](../benchmarks/intel_native_leaf_20261025/README.md).
+<!-- END NATIVE AA LEAF 20261026 -->
+
 <!-- BEGIN GCC15 REPAIR 0.1.12 -->
 ## GCC15/FMA baseline compatibility repair, 0.1.12-dev (2026-10-26)
 
