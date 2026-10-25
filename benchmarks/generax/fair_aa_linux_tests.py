@@ -156,6 +156,23 @@ class RegisteredAA(unittest.TestCase):
             key('GeneRax_DTL')
 
 
+class RegisteredReport(unittest.TestCase):
+    def test_report_labels_the_registered_models_and_round_ceiling(self):
+        result = dict(datasets=2, families=2, common_pairs=0, complete_pairs=0,
+                      methods=[], strata={}, comparisons=[])
+        base = dict(budget_seconds=60, aioi_total_cap=500000, repetitions=1)
+        for models, label in [(['JC'], 'DNA JC'), (['LG+G4+I'], 'AA LG+G4+I'),
+                              (['LG+G4+I', 'WAG'], 'AA LG+G4+I, WAG')]:
+            report = f.render(dict(base, substitution_models=models,
+                                   aioi_max_rounds=100000000), result, Path('/report'))
+            self.assertIn(label, report)
+            self.assertIn('100000000 rounds/K24', report)
+            if models != ['JC']:
+                self.assertNotIn('DNA JC', report)
+                self.assertIn('登録済み初期木', report)
+        self.assertIn('DNA JC', f.render(base, result, Path('/report')))
+
+
 class LinuxCollector(unittest.TestCase):
     def test_loader_overrides_are_rejected_before_collecting_dependencies(self):
         with tempfile.TemporaryDirectory() as tmp:
