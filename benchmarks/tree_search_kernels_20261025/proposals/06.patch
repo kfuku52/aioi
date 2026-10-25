@@ -1,0 +1,39 @@
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -32,7 +32,10 @@
+     std::vector<NodeId> order_;
+     std::vector<bool> pruned_;
+     std::vector<std::size_t> distance_;
+-    std::vector<std::pair<NodeId,Node>> undo_;
++    // SPR preserves child counts and labels. Keep only the bounded set of
++    // edited NodeIds; source_ owns their unchanged pre-move fields.
++    std::array<NodeId,6> undo_{};
++    std::size_t undo_size_=0;
+     std::vector<ShapeKey> dependencies_;
+     std::vector<std::uint64_t> tokens_,leaves_;
+     std::unordered_map<ShapeKey,std::uint64_t,ShapeHash> shapes_;
+@@ -85,8 +88,13 @@
+     return tokens_[candidate_.root];
+ }
+ void SprCandidates::Impl::rollback() {
+-    for(auto& [id,node]:undo_) {traversal_.touch(id);candidate_.nodes[id]=std::move(node);}
+-    undo_.clear();
++    for(std::size_t i=0;i<undo_size_;++i) {
++        const auto id=undo_[i];traversal_.touch(id);
++        auto& node=candidate_.nodes[id];const auto& original=source_.nodes[id];
++        node.parent=original.parent;node.length=original.length;
++        std::copy(original.children.begin(),original.children.end(),node.children.begin());
++    }
++    undo_size_=0;
+ }
+ bool SprCandidates::Impl::next() {
+     TimingScope timing(TimingPhase::spr_generation);
+@@ -113,7 +121,7 @@
+             rollback();const auto w=order_[target_++];
+             if(w==source_.root||w==p||pruned_[w]||(radius_&&distance_[w]>radius_)) continue;
+             const auto parent=w==v?g:*source_.nodes[w].parent;
+-            for(auto id:{u,p,g,v,w,parent}) if(std::none_of(undo_.begin(),undo_.end(),[&](const auto& item){return item.first==id;})) {undo_.emplace_back(id,candidate_.nodes[id]);traversal_.touch(id);}
++            for(auto id:{u,p,g,v,w,parent}) if(std::find(undo_.begin(),undo_.begin()+undo_size_,id)==undo_.begin()+undo_size_) {undo_[undo_size_++]=id;traversal_.touch(id);}
+             move_={u,w};apply_spr(candidate_,move_);
+             if(!visited_.insert(shape()).second) continue;
+             timing_count(TimingCounter::spr_candidates);return true;

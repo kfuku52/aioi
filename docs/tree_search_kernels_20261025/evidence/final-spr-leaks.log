@@ -1,0 +1,27 @@
+SPR stream checks=2082249, ordered proposals=35237, fit calls=14, root candidates=290, rescue candidates=71, MSC rounds=4; exhaustive five-tip trees, forced hash collisions, duplicate labels, rollback/copies, budgets, roots, refinement/rescue and MSC ranking verified
+Process 80539 is not debuggable. Due to security restrictions, leaks can only show or save contents of readonly memory of restricted processes.
+
+Process:         aioi_spr_compatibility_tests [80539]
+Path:            /Users/USER/*/aioi_spr_compatibility_tests
+Load Address:    0x10083c000
+Identifier:      aioi_spr_compatibility_tests
+Version:         0
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  leaks [80538]
+Target Type:     live task
+
+Date/Time:       2026-10-25 15:23:42.614 +0900
+Launch Time:     2026-10-25 15:23:41.849 +0900
+OS Version:      macOS 27.0.1 (26A434)
+Report Version:  7
+Analysis Tool:   /usr/bin/leaks
+
+Physical footprint:         5856K
+Physical footprint (peak):  5856K
+Idle exit:                  untracked
+----
+
+leaks Report Version: 4.0, multi-line stacks
+Process 80539: 215 nodes malloced for 17 KB
+Process 80539: 0 leaks for 0 total leaked bytes.

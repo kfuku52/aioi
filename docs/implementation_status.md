@@ -35,6 +35,18 @@ The original checkout's unrelated changes and historical runs are preserved.
 [Five methods](five_method_comparison.md)
 <!-- END ACCURACY TWELVE 20261025 -->
 
+<!-- BEGIN TREE SEARCH KERNELS 20261025 -->
+## 2026-10-25 樹形探索12案の選別（0.1.8-dev）
+
+公開済みmain `3d825c9b5753b2a47c93d69879f5966c7b5d1ee8`（0.1.7-dev）を比較元に、12サブエージェント案から5案を採用した。SPRの不要BFS省略、再利用FIFO、最大6 IDのundo、元順を保つ局所target列挙、rootの固定children配列。候補順・tree/科学JSON/trace・評価回数を維持し、1000葉平衡木のSPR半径2・4096候補で時間比0.4751（52.49%短縮）、全root候補で5.16〜6.61%短縮した。実CLI3モデルの比は1.0061/1.0132/1.0050で、今回の小規模入力では全推論の高速化は示せていない。有限半径先頭候補の小幅悪化と追加O(N)領域も記録した。
+
+clean exportのRelease CTest 69/69（native56＋reference13）、assert有効Debug-O1 ASAN/UBSAN 56/56、installed空PATHとversion契約、Apple leaks 0、原仕様21 SHA一致。macOS arm64で実行し、Linuxはローカル未実施。既存未コミット変更は公開差分から除外した。候補生成kernelの測定であり、完全な大規模推論やM4/M6全体の完了を主張しない。
+
+実installed 0.1.8-devで既存112入力/20familyの五手法560枠を再実行し全success、partial/failed/timeout/missing/unavailable/late-output各0、再利用0。独立RF1120、JC336、fixed-state再評価336、全execution key/inventory監査が通過。共通60秒wall上限は同じ消費CPU/評価回数ではない。
+
+[全12案・採否・反復値・制限](tree_search_kernels_20261025/report.md)、[検証記録](tree_search_kernels_20261025/evidence/provenance.json)、[五手法readout](tree_search_kernels_20261025/evidence/five-comparison.md)。
+<!-- END TREE SEARCH KERNELS 20261025 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
 

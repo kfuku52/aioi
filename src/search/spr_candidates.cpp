@@ -3,7 +3,6 @@
 #include "aioi/timing.hpp"
 #include <algorithm>
 #include <limits>
-#include <queue>
 
 namespace aioi {
 void apply_spr(Tree& tree,SprMove move) {
@@ -29,10 +28,14 @@ struct SprCandidates::Impl {
     using ShapeKey=std::array<std::uint64_t,3>;
     struct ShapeHash {std::uint64_t mask=~std::uint64_t{0};std::size_t operator()(const ShapeKey&) const noexcept;};
     Tree source_,candidate_;
-    std::vector<NodeId> order_;
+    std::vector<NodeId> order_,pending_;
+    std::vector<std::size_t> order_rank_,targets_;
     std::vector<bool> pruned_;
     std::vector<std::size_t> distance_;
-    std::vector<std::pair<NodeId,Node>> undo_;
+    // SPR preserves child counts and labels. The immutable source owns
+    // pre-move fields; retain only the bounded set of edited NodeIds.
+    std::array<NodeId,6> undo_{};
+    std::size_t undo_size_=0;
     std::vector<ShapeKey> dependencies_;
     std::vector<std::uint64_t> tokens_,leaves_;
     std::unordered_map<ShapeKey,std::uint64_t,ShapeHash> shapes_;
@@ -50,9 +53,11 @@ std::size_t SprCandidates::Impl::ShapeHash::operator()(const ShapeKey& key) cons
     return hash&mask;
 }
 SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fingerprint_mask):source_(tree),candidate_(tree),
-    order_(postorder(tree)),pruned_(tree.nodes.size()),distance_(tree.nodes.size()),
+    order_(postorder(tree)),order_rank_(radius?tree.nodes.size():0),pruned_(tree.nodes.size()),
+    distance_(radius?tree.nodes.size():0,tree.nodes.size()),
     dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
     TimingScope timing(TimingPhase::spr_generation);
+    if(radius_) for(std::size_t i=0;i<order_.size();++i) order_rank_[order_[i]]=i;
     std::unordered_map<std::string,std::uint64_t> labels;
     for(auto id:order_) if(tree.nodes[id].leaf()) {
         const auto [entry,inserted]=labels.emplace(tree.nodes[id].label,next_token_);
@@ -85,8 +90,13 @@ std::uint64_t SprCandidates::Impl::shape() {
     return tokens_[candidate_.root];
 }
 void SprCandidates::Impl::rollback() {
-    for(auto& [id,node]:undo_) {traversal_.touch(id);candidate_.nodes[id]=std::move(node);}
-    undo_.clear();
+    for(std::size_t i=0;i<undo_size_;++i) {
+        const auto id=undo_[i];traversal_.touch(id);
+        auto& node=candidate_.nodes[id];const auto& original=source_.nodes[id];
+        node.parent=original.parent;node.length=original.length;
+        std::copy(original.children.begin(),original.children.end(),node.children.begin());
+    }
+    undo_size_=0;
 }
 bool SprCandidates::Impl::next() {
     TimingScope timing(TimingPhase::spr_generation);
@@ -99,21 +109,35 @@ bool SprCandidates::Impl::next() {
         if(!ready_) {
             std::fill(pruned_.begin(),pruned_.end(),false);std::vector<NodeId> stack{u};
             while(!stack.empty()) {const auto id=stack.back();stack.pop_back();pruned_[id]=true;for(auto child:source_.nodes[id].children) stack.push_back(child);}
-            std::fill(distance_.begin(),distance_.end(),source_.nodes.size());distance_[p]=0;
-            std::queue<NodeId> pending;pending.push(p);
-            while(!pending.empty()) {
-                const auto id=pending.front();pending.pop();
-                if(radius_&&distance_[id]>=radius_) continue;
-                auto adjacent=source_.nodes[id].children;if(source_.nodes[id].parent) adjacent.push_back(*source_.nodes[id].parent);
-                for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
+            if(radius_) {
+                // Preserve the FIFO workspace and reset only its previous
+                // neighborhood. Unrestricted SPR does not need distances.
+                for(auto id:pending_) distance_[id]=source_.nodes.size();
+                pending_.clear();pending_.push_back(p);distance_[p]=0;
+                for(std::size_t head=0;head<pending_.size();++head) {
+                    const auto id=pending_[head];
+                    if(distance_[id]>=radius_) continue;
+                    const auto visit=[&](NodeId neighbor) {
+                        if(distance_[neighbor]==source_.nodes.size()) {pending_.push_back(neighbor);distance_[neighbor]=distance_[id]+1;}
+                    };
+                    for(auto child:source_.nodes[id].children) visit(child);
+                    if(source_.nodes[id].parent) visit(*source_.nodes[id].parent);
+                }
+                targets_.clear();
+                if(pending_.size()!=order_.size()) {
+                    for(auto id:pending_) targets_.push_back(order_rank_[id]);
+                    std::sort(targets_.begin(),targets_.end());
+                }
+                // Empty targets_ means all targets in their original order.
             }
             target_=0;ready_=true;
         }
-        while(target_<order_.size()) {
-            rollback();const auto w=order_[target_++];
-            if(w==source_.root||w==p||pruned_[w]||(radius_&&distance_[w]>radius_)) continue;
+        while(target_<(targets_.empty()?order_.size():targets_.size())) {
+            rollback();const auto position=targets_.empty()?target_:targets_[target_];++target_;
+            const auto w=order_[position];
+            if(w==source_.root||w==p||pruned_[w]) continue;
             const auto parent=w==v?g:*source_.nodes[w].parent;
-            for(auto id:{u,p,g,v,w,parent}) if(std::none_of(undo_.begin(),undo_.end(),[&](const auto& item){return item.first==id;})) {undo_.emplace_back(id,candidate_.nodes[id]);traversal_.touch(id);}
+            for(auto id:{u,p,g,v,w,parent}) if(std::find(undo_.begin(),undo_.begin()+undo_size_,id)==undo_.begin()+undo_size_) {undo_[undo_size_++]=id;traversal_.touch(id);}
             move_={u,w};apply_spr(candidate_,move_);
             if(!visited_.insert(shape()).second) continue;
             timing_count(TimingCounter::spr_candidates);return true;
