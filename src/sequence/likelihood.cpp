@@ -19,6 +19,9 @@
 #include <stdexcept>
 #include <type_traits>
 #include <unordered_map>
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+#include <immintrin.h>
+#endif
 
 namespace aioi {
 namespace {
@@ -72,6 +75,49 @@ void native_inside_rows(double* out,double* scales,const double* a,const double*
         } else scales[k]=-std::numeric_limits<double>::infinity();
     }
 }
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+bool native_avx20_available() {
+    static const bool available=[] {__builtin_cpu_init();return __builtin_cpu_supports("avx")!=0;}();
+    return available;
+}
+// AVX floating-point operations suffice; do not require AVX2 or fuse products.
+__attribute__((target("avx")))
+void native_inside_avx20(double* out,double* scales,const double* a,const double* as,
+                        const double* c,const double* cs,const double* am,const double* cm,
+                        std::size_t sites,std::size_t cats,std::size_t cat,bool identity,
+                        const std::size_t* representatives) {
+    if(identity) {
+        native_inside_rows<20>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,true,representatives);
+        return;
+    }
+    const auto at=transpose_native<20>(am),ct=transpose_native<20>(cm);
+    for(std::size_t site=0;site<sites;++site) {
+        const auto k=site*cats+cat,offset=k*20;
+        if(representatives && representatives[site]!=site) {
+            const auto source=representatives[site]*cats+cat;
+            std::copy_n(out+source*20,20,out+offset);scales[k]=scales[source];continue;
+        }
+        scales[k]=as[k]+cs[k];
+        __m256d x[5],y[5];
+        for(unsigned v=0;v<5;++v) {x[v]=_mm256_setzero_pd();y[v]=_mm256_setzero_pd();}
+        for(std::size_t j=0;j<20;++j) {
+            const auto aj=_mm256_set1_pd(a[offset+j]),cj=_mm256_set1_pd(c[offset+j]);
+            for(unsigned v=0;v<5;++v) {
+                x[v]=_mm256_add_pd(x[v],_mm256_mul_pd(_mm256_loadu_pd(at.data()+j*20+v*4),aj));
+                y[v]=_mm256_add_pd(y[v],_mm256_mul_pd(_mm256_loadu_pd(ct.data()+j*20+v*4),cj));
+            }
+        }
+        for(unsigned v=0;v<5;++v) _mm256_storeu_pd(out+offset+v*4,_mm256_mul_pd(x[v],y[v]));
+        double maximum=0;
+        for(std::size_t i=0;i<20;++i) maximum=std::max(maximum,out[offset+i]);
+        if(maximum>0) {
+            for(std::size_t i=0;i<20;++i) out[offset+i]/=maximum;
+            scales[k]+=std::log(maximum);
+        } else scales[k]=-std::numeric_limits<double>::infinity();
+    }
+}
+#endif
+
 template<std::size_t N>
 void native_sibling_rows(double* out,double* scales,const double* source,const double* ss,
                          const double* sibling,const double* bs,const double* matrix,
@@ -584,6 +630,9 @@ struct SequenceLikelihood::Impl {
                 const auto a=node.children[0],c=node.children[1];
                 for(std::size_t cat=0;cat<cats;++cat) {
                     auto kernel=substitution.states==20?native_inside_rows<20>:native_inside_rows<4>;
+#if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
+                    if(substitution.states==20 && native_avx20_available()) kernel=native_inside_avx20;
+#endif
                     kernel(values.data(),scales.data(),native_partials[a].data(),native_scales[a].data(),
                            native_partials[c].data(),native_scales[c].data(),
                            native_matrices[a].data()+cat*substitution.states*substitution.states,

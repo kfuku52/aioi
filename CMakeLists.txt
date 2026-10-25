@@ -44,6 +44,8 @@ add_library(aioi_core
 )
 target_link_libraries(aioi_core PRIVATE aioi_beagle ${CMAKE_DL_LIBS} Threads::Threads)
 add_dependencies(aioi_core aioi_beagle_cpu)
+# Respect the portable SIMD option for both the plugin and native AA rows.
+target_compile_definitions(aioi_core PRIVATE AIOI_NATIVE_AVX20_ENABLED=$<BOOL:${aioi_beagle_avx20}>)
 target_compile_features(aioi_core PUBLIC cxx_std_20)
 if(aioi_x86_ordered_fp)
     target_compile_options(aioi_core PUBLIC -ffp-contract=off)
