@@ -95,10 +95,11 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
     };
     std::vector<double> g;if(!gradient(x,g)) return best;
     std::vector<double> h(n*n,0);auto reset=[&]() {std::fill(h.begin(),h.end(),0);for(std::size_t i=0;i<n;++i) h[i*n+i]=1;};reset();
+    std::vector<double> projected,direction,y,hy;
     for(std::size_t iteration=0;iteration<iterations;++iteration) {
-        auto projected=g;for(std::size_t i=0;i<n;++i) if((x[i]<=lower[i]&&g[i]<0)||(x[i]>=upper[i]&&g[i]>0)) projected[i]=0;
+        projected=g;for(std::size_t i=0;i<n;++i) if((x[i]<=lower[i]&&g[i]<0)||(x[i]>=upper[i]&&g[i]>0)) projected[i]=0;
         double norm=0;for(double v:projected) norm=std::max(norm,std::abs(v));if(norm<1e-4) break;
-        std::vector<double> direction(n,0);for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) direction[i]+=h[i*n+j]*projected[j];
+        direction.assign(n,0);for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) direction[i]+=h[i*n+j]*projected[j];
         if(dot(direction,projected)<=0) {direction=projected;reset();}
         double magnitude=0;for(double v:direction) magnitude=std::max(magnitude,std::abs(v));if(magnitude>1) for(double& v:direction) v/=magnitude;
         std::vector<double> next(n),step(n);double f=0;bool accepted=false;
@@ -111,7 +112,7 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
         }
         if(!accepted) break;
         std::vector<double> next_g;if(!gradient(next,next_g)) return best;
-        std::vector<double> y(n),hy(n,0);for(std::size_t i=0;i<n;++i) y[i]=g[i]-next_g[i];
+        y.resize(n);hy.assign(n,0);for(std::size_t i=0;i<n;++i) y[i]=g[i]-next_g[i];
         const double sy=dot(step,y);
         if(sy>1e-12) {
             for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) hy[i]+=h[i*n+j]*y[j];
