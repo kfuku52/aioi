@@ -33,6 +33,11 @@ the invoking development Python. Run inference timing and its independent audit
 after builds/tests finish; a passing historical experiment is not evidence for
 a different integrated product source.
 
+`oracles.py` packages the existing independent DendroPy RF, SciPy JC/AA pruning,
+Gamma/I and FASTA validators. Its functions preserve the original mathematics;
+the round2 audit imports this versioned module instead of untracked development
+helpers. These use the development reference environment, never the native build.
+
 From a data checkout containing the verified frozen inputs, run the explicit
 suite and binary; use fresh output/cache directories:
 

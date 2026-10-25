@@ -12,9 +12,8 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "benchmarks/results/performance-round2-20261023"
 sys.path[:0] = [str(ROOT / "benchmarks/generax"), str(ROOT / "docs/validation")]
 import fair_compare as fair
-from candidate_policy_verify import rf, site_logs
-from fig5_pilot_verify import likelihood as aa_likelihood, gamma_error
-from fig5_pilot_study import fasta
+sys.path.insert(0, str(ROOT / "benchmarks/large_aa_full_20261023"))
+from oracles import rf, site_logs, likelihood as aa_likelihood, gamma_error, fasta
 import jsonschema
 
 
