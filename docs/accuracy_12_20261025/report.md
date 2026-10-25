@@ -116,12 +116,21 @@ NNI案で変化したのはMSC control `msc-03` の500サイト・DTLの1入力�
 尤度は+.697225上がったが、RFは+.230769悪化し、評価数も+90572だった。
 DL/DTLXは全112入力でRFが同じだった。
 
-## 並行main更新の統合
+## 並行main更新の共通検証
 
-上記の単独修正を検証した後、mainにcertified sequence candidate frontierの
-`3d825c9b5753b2a47c93d69879f5966c7b5d1ee8`（0.1.7-dev）が公開された。
-その変更を通常のmergeで保全し、統合版を0.1.8-devへ更新した。
-単独修正の結果と、統合版の検証を区別して保持する。
-統合版は新しい出力ディレクトリでCMake/CTestと実バイナリの5手法比較を再実行する。
-配布検証の各段階でorigin/mainがこの固定baseから進んだ場合は、その先の検証を止め、
-再統合してから進める。古い検証結果を新しいsourceの結果として扱わない。
+単独修正の検証後、公開された `3d825c9` と樹形候補生成の `0ac8c26` を通常mergeで
+保全した。人からチャット間調整の許可を得て、速度担当の採用3案 `dd4601c6` と
+RAM担当の採用4案 `61153d1` を同じsourceへまとめた。各担当の単独測定は履歴として
+保持し、統合版0.1.9-devを実際に構築して共通検証する。今回の精度採用分は上記の
+HKY/GTR修正だけで、実験NNI枝追加は含めていない。
+
+最初の統合版はnative58/59で、CLI compile definitionの版更新漏れにより
+`version_contract` だけが失敗した。この試行は `integrated-release-v9/` に保存した。
+CMakeのCLI版を `PROJECT_VERSION` から生成するよう修正し、数値コードを変えず
+`integrated-release-v9-r2/` と `integrated-safety-v9-r2/` へ再実行する。
+ソースscope照合は元の樹形候補kernelの保持、各採用commitの製品差分、
+原仕様21 SHA、schemaと依存lockの不変を確認した。
+
+配布検証の各段階で固定pre-push main `0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f`
+からorigin/mainが進んだ場合は、その先の検証を止める。最終の成績と数値監査は
+統合版の実際のバイナリに対して記録する。単独修正の成績を統合版の成績として扱わない。
