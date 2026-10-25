@@ -1,0 +1,61 @@
+{
+  "status": "pass",
+  "phase": "safety",
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/worktrees/snapshot/aioi",
+        "-B",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-push-20261026/safety/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_ENABLE_SANITIZERS=ON",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g -O1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.7665570420213044
+    },
+    {
+      "name": "build",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-push-20261026/safety/build",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 93.6110367499059
+    },
+    {
+      "name": "native-tests",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-push-20261026/safety/build",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 308.78901179204695
+    }
+  ],
+  "expected_upstream": "b3469e4b2082266360ff7a1f9b730ede743b54f5",
+  "version": "0.1.13-dev",
+  "source_manifest_sha256": "7d552508ada76e5bb2da6900a7375f0fe3a796616f4ada8dba3ea957de916ac1",
+  "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+  "python": "/opt/benchmark/python/bin/python3",
+  "environment": {
+    "PYTHONPATH": "/opt/benchmark/user/repos/aioi/.bench-deps/python:/opt/benchmark/user/repos/aioi/.bench-deps/dtlx-python",
+    "ASAN_OPTIONS": "detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "binary_sha256": "3b807c2c640dfb4ff151ae79cef44dafc63b662d09425099d414c48ef0adc372"
+}

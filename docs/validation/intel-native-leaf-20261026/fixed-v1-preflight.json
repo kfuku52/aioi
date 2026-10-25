@@ -1,0 +1,40 @@
+[
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "candidate",
+    "status": "failed",
+    "started_at_utc": "2026-10-25T14:36:26.225406+00:00",
+    "exit_code": 1,
+    "wall_seconds": 0.005724654998630285,
+    "peak_rss_bytes": 3145728.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0
+  },
+  {
+    "case": 26,
+    "configuration": {
+      "taxa": 1000,
+      "sites": 17,
+      "datatype": "dna",
+      "shape": "ladder",
+      "mode": "clear"
+    },
+    "repetition": -1,
+    "variant": "baseline",
+    "status": "failed",
+    "started_at_utc": "2026-10-25T14:36:26.237446+00:00",
+    "exit_code": 1,
+    "wall_seconds": 0.0053081599762663245,
+    "peak_rss_bytes": 3145728.0,
+    "user_seconds": 0.0,
+    "system_seconds": 0.0
+  }
+]

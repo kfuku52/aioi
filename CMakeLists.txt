@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.12 LANGUAGES CXX)
+project(aioi VERSION 0.1.13 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -151,6 +151,9 @@ if(AIOI_ENABLE_SANITIZERS)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_native_leaf_projection_tests tests/unit/native_leaf_projection_tests.cpp)
+    target_link_libraries(aioi_native_leaf_projection_tests PRIVATE aioi_core)
+    add_test(NAME native_leaf_projection_exact COMMAND aioi_native_leaf_projection_tests)
     add_executable(aioi_sequence_compact_tests tests/unit/sequence_compact_tests.cpp)
     target_link_libraries(aioi_sequence_compact_tests PRIVATE aioi_core)
     add_test(NAME sequence_compact_correctness COMMAND aioi_sequence_compact_tests)

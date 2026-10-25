@@ -1,0 +1,79 @@
+{
+  "planned": 60,
+  "statuses": {
+    "success": 60
+  },
+  "scientific_differences": [],
+  "cells": [
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "method": "aioi_DL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        1.0145581825050443,
+        0.995721057413757,
+        1.0027067927159865,
+        0.9978734228533154,
+        0.9983913859864348
+      ],
+      "median_wall_ratio": 0.9983913859864348,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "method": "aioi_DTL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        1.0037141089402106,
+        0.9994731398960343,
+        1.0014127903303989,
+        0.9990125707795493,
+        1.0016578721274014
+      ],
+      "median_wall_ratio": 1.0014127903303989,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "method": "aioi_DTLX",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.998846740074112,
+        1.0164298035275876,
+        0.9985341560940567,
+        0.9994160657519252,
+        0.9986119854906106
+      ],
+      "median_wall_ratio": 0.998846740074112,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "fresh-aa-adoption:AA-8",
+      "method": "aioi_DL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.9815417907166758,
+        1.01307965153228,
+        0.981812994963343,
+        0.9773572683598369,
+        0.9613503995420207
+      ],
+      "median_wall_ratio": 0.9815417907166758,
+      "median_rss_ratio": 1.0
+    },
+    {
+      "dataset": "fresh-aa-adoption:AA-16",
+      "method": "aioi_DL",
+      "completed_measured_pairs": 5,
+      "wall_ratios": [
+        0.9911003239785134,
+        0.9839832958893382,
+        0.9840633512712545,
+        1.0045095383140437,
+        0.9844479594781957
+      ],
+      "median_wall_ratio": 0.9844479594781957,
+      "median_rss_ratio": 1.0
+    }
+  ]
+}

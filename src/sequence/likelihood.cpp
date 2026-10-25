@@ -771,6 +771,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     profile.coefficients.resize(count*categories*n);profile.log_scales.resize(count*categories);
     profile.inside.resize(count*categories*n);profile.outside.resize(count*categories*n);
     impl_->prepare_native(tree);
+    const bool observed_leaf=native_fixed_rows&&n==20&&tree.nodes[edge].leaf();
     auto& path=impl_->edge_path;path.clear();for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
     timing_count(TimingCounter::edge_path_hops,path.size()+1);
     timing_count(TimingCounter::edge_path_pattern_categories,(path.size()+1)*count*categories);
@@ -807,9 +808,23 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
             if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
             profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
             for(unsigned i=0;i<n;++i) {profile.inside[offset+i]=partial[edge][offset+i];profile.outside[offset+i]=outside[i];}
+            std::size_t observed=n;
+            if(observed_leaf) {
+                const auto mask=patterns.masks[site][impl_->dependencies[edge][1]];
+                if(std::has_single_bit(mask)) observed=static_cast<std::size_t>(std::countr_zero(mask));
+            }
+            if(observed<n) {
+                // The native leaf vector is exactly one-hot. Adding positive
+                // zero preserves the old dot product's signed-zero result.
+                for(unsigned k=0;k<n;++k) {
+                    double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
+                    profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);
+                }
+            } else {
             for(unsigned k=0;k<n;++k) {
                 double left=0,right=0;for(unsigned i=0;i<n;++i) {left+=outside[i]*left_basis[i*n+k];right+=partial[edge][offset+i]*right_basis[i*n+k];}
                 profile.coefficients[offset+k]=left*right;
+            }
             }
         }
     }
@@ -1001,7 +1016,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.12-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.13-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

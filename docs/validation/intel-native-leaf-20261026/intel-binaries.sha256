@@ -1,0 +1,10 @@
+bb2775ff44c84975cf8f4f2f8f0d51502e422dc669b37561eed31491dae3bdbf  build-repair-v1/aioi
+1bcb30f85dd375f3b2b0eb87469f3d2f3c705ad9b96889993640bebec2b80416  build-candidate-v3/aioi
+ec24a20935c4aecfb2dc6ae23c88e1896763478f77965889666bd64b648f9f2b  fixed-repair-v1-v2
+3654bb991a28be87cc4559fca7931692dd59c7c1d4bc794bbf7a7229d019f8b7  fixed-candidate-v3-v3
+88eedc9f820d25598b9ba429747d7a1f131af6d1af6cb26af9e4f2dd6c6a5ceb  build-repair-v1/lib/libhmsbeagle-cpu.so.41.0.0
+aad0252c4eeabeef7390b7f1fe7c28161a251e9a071a7bf08f33ab607d1ef68a  build-repair-v1/lib/libhmsbeagle.so
+aad0252c4eeabeef7390b7f1fe7c28161a251e9a071a7bf08f33ab607d1ef68a  build-repair-v1/lib/libhmsbeagle.so.1
+9b78b1ef7e80f468b80e135a3683153ccb0a270face482158b20b54311456948  build-candidate-v3/lib/libhmsbeagle-cpu.so.41.0.0
+aad0252c4eeabeef7390b7f1fe7c28161a251e9a071a7bf08f33ab607d1ef68a  build-candidate-v3/lib/libhmsbeagle.so
+aad0252c4eeabeef7390b7f1fe7c28161a251e9a071a7bf08f33ab607d1ef68a  build-candidate-v3/lib/libhmsbeagle.so.1

@@ -1,0 +1,8 @@
+{
+  "original_audit_sha256": "e9a9e9914440ad1ccb1e21cc911d4da3ac56a1932d45f84efdb645b1caebb219",
+  "panel_audit_sha256": "1058d1becd9d0f14a610bdfa8b26f93526fb9ca1861473d4bea89eac0d8dc9ac",
+  "adapter_sha256": "fe730cbbad2a5ee0b7dc5f8c2fcf70d77c8b89a720d078b02e0f2da7bb78f6ae",
+  "standing_collector_sha256": "bff2c6879de72e7d3c66203484b709ee512d5237c6d08d3dfecf19fd1faccc57",
+  "aa_frozen_collector_sha256": "922e664c41b9416f9a5e8c32ea6be9027f832aee97014be7695108aca31c74e2",
+  "adaptation": "Choose original collector for each panel; same scientific/RF/pruning/schema/budget/fresh-state checks."
+}

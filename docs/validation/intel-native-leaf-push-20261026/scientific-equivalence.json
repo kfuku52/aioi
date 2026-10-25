@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "native_pairs": 336,
+  "scientific_JSON_tree_trace_work_identical": true,
+  "normalization": [
+    "software_version",
+    "arguments/output paths",
+    "git_commit",
+    "local_msc_profile_seconds",
+    "runtime.seconds",
+    "runtime.peak_rss_bytes"
+  ],
+  "baseline_panel": "benchmarks/results/intel-native-leaf-20261025/five-v3",
+  "candidate_panel": "release/five-standing"
+}

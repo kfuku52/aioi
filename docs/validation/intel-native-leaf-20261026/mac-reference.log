@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-mac
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-mac
+      Start 53: dated_independent_reference
+      Start 54: document_contract_reference
+ 1/13 Test #54: document_contract_reference ...........   Passed    0.15 sec
+      Start 55: native_history_reference
+ 2/13 Test #55: native_history_reference ..............   Passed    0.62 sec
+      Start 56: representative_derivation_reference
+ 3/13 Test #56: representative_derivation_reference ...   Passed    2.42 sec
+      Start 57: aa_cli_independent_reference
+ 4/13 Test #53: dated_independent_reference ...........   Passed    4.43 sec
+      Start 58: x1_exact_reference
+ 5/13 Test #57: aa_cli_independent_reference ..........   Passed    1.41 sec
+      Start 59: local_msc_independent_reference
+ 6/13 Test #59: local_msc_independent_reference .......   Passed    0.41 sec
+      Start 60: msc_eta_independent_reference
+ 7/13 Test #60: msc_eta_independent_reference .........   Passed    0.99 sec
+      Start 61: coalescent_dense_reference
+ 8/13 Test #61: coalescent_dense_reference ............   Passed    0.38 sec
+      Start 62: DLMSC_lattice_reference
+ 9/13 Test #62: DLMSC_lattice_reference ...............   Passed    0.11 sec
+      Start 63: DLMSC_continuous_reference
+10/13 Test #58: x1_exact_reference ....................   Passed    2.19 sec
+      Start 64: DTLMSC_lattice_reference
+11/13 Test #63: DLMSC_continuous_reference ............   Passed    0.13 sec
+      Start 65: DTLMSC_continuous_reference
+12/13 Test #65: DTLMSC_continuous_reference ...........   Passed    0.16 sec
+13/13 Test #64: DTLMSC_lattice_reference ..............   Passed    0.18 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   6.81 sec

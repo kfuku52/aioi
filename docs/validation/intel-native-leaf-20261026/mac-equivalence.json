@@ -1,0 +1,22 @@
+{
+  "before": {
+    "available": true,
+    "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/bin/aioi",
+    "executable_sha256": "0ad95947d8ca224fd609d64cee41870c89f1d82fff08c395e2d0c442e63f66f1",
+    "libraries": {
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/lib/libhmsbeagle-cpu.41.so": "7cf001e0bc90d58a8a0af05e7468b551159feace607184d4863109006537473c",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/lib/libhmsbeagle.1.dylib": "1284a5aca4bb735dee372d9ab37dcc4f6b5659c6c7a98eeead022143debeb69a"
+    }
+  },
+  "after": {
+    "available": true,
+    "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/bin/aioi",
+    "executable_sha256": "0ad95947d8ca224fd609d64cee41870c89f1d82fff08c395e2d0c442e63f66f1",
+    "libraries": {
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/lib/libhmsbeagle-cpu.41.so": "7cf001e0bc90d58a8a0af05e7468b551159feace607184d4863109006537473c",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-native-leaf-20261025/candidate-install/lib/libhmsbeagle.1.dylib": "1284a5aca4bb735dee372d9ab37dcc4f6b5659c6c7a98eeead022143debeb69a"
+    }
+  },
+  "byte_identical": true,
+  "note": "AA-only optimization is compiled out on arm64; cached measurements reusable only under exact collector keys and verified inventories."
+}
