@@ -1,5 +1,25 @@
 # Implementation status
 
+<!-- BEGIN INTEL COMPACT DELIVERY 0.1.11 -->
+## Intel compact/AVX integration delivery, 0.1.11-dev (2026-10-25)
+
+Latest main `13b0270` and its0.1.10-dev fixes are preserved. Product/version
+metadata is consistently0.1.11-dev. The repository delivery entrypoint passes
+native Release62/62, Release with development references75/75, full Debug-O1
+ASan/UBSan62/62 (macOS, leaks off), installed CLI/JSON/history/trace version
+contracts, and fresh standing five-method560/560 with no reuse/import.
+All112 inputs/20families and five methods are retained. The first delivery's
+input-relocation failure is preserved; verified input copies fix the cause and
+the same required entrypoint passes on retry. Original specification hashes
+and the fixed-source manifest are intact.
+
+Historical13% fixed-work/3–4% AA Intel savings belong to standalone0.1.8 source;
+this integrated source has separate validation and does not inherit those exact
+speed estimates. Supplemental AA/audit follow-up is recorded separately.
+[Delivery evidence](validation/intel-beagle-push-20261025.json),
+[updated all-five readout](five_method_comparison.md).
+<!-- END INTEL COMPACT DELIVERY 0.1.11 -->
+
 <!-- BEGIN INTEL COMPACT 20261025 -->
 ## 2026-10-25 Intel compact tips and exact AVX state/partial (0.1.8-dev)
 
@@ -30,7 +50,8 @@ job is explicitly interrupted (SGE virtual-shadow limit, accounting exit152),
 not a pass. macOS relocated empty-PATH likelihood evaluation passes. Native
 builds do not require Python; Intel relocated packaging and physical pre-AVX
 hardware remain unverified. Original bundle21 hashes and baseline2037 files
-are preserved. The measured product source matches the current code hashes.
+are preserved. The standalone measurement source matches its recorded checkpoint hashes;
+the subsequent main integration has a separate delivery manifest.
 
 Fresh actual-candidate five-method scientific regression on macOS: standing112
 inputs/20families,560 success; existing AA2 controls,9 success and1 AA16-DTLX
@@ -44,6 +65,98 @@ consumed CPU/evaluation counts. macOS timings are not Intel forecasts.
 [registered reproduction workflow](../benchmarks/intel_beagle_compact_20261025/README.md).
 <!-- END INTEL COMPACT 20261025 -->
 
+<!-- BEGIN CI REPAIR 20261025 -->
+## 0.1.10-dev CI follow-up (2026-10-25)
+
+The0.1.9 hosted native macOS/Ubuntu and reference jobs pass; Linux safety is
+57/58, with only the GTR regression stopped by its60.07-second process timeout
+under Debug-O0. Preserve that failure and its2479.39-second CTest log. Safety
+now uses assert-enabled `-g -O1`; ASan/UBSan, Linux leak detection, all tests,
+60-second process/45-minute job ceilings, hosted runners, events and permissions
+are retained. Parsed workflow equality and an independent review pass.
+
+All33 numerical-source files match0.1.9 after version-string normalization;
+headers/tests are unchanged. Actual0.1.10 Mac native59/59, reference-inclusive72/72,
+full Debug-O1 ASan/UBSan59/59 and installed empty-PATH contracts pass. The GTR
+contract completes in7.30 seconds. Fresh actual-binary all-five refresh560/560,
+reused0, all other statuses0,112 inputs/20 families. Independent RF1120 and
+native336 pruning/fixed-state checks pass; RF/objective/work deltas are zero.
+The17/18 kernel panels remain actual0.1.9 measurements, separately preserved.
+Mac leak detection is off; hosted post-push results remain a separate record.
+
+[CI follow-up evidence](accuracy_12_20261025/ci_repair_evidence.json) ·
+[Actual0.1.10 five methods](accuracy_12_20261025/ci_repair_five_method_comparison.md) ·
+[Preserved0.1.9 CI failure](accuracy_12_20261025/ci_0.1.9_result.json)
+<!-- END CI REPAIR 20261025 -->
+
+<!-- BEGIN COMBINED DELIVERY 20261025 -->
+## Combined 0.1.9-dev delivery (2026-10-25)
+
+Preserve fixed main `0ac8c26` and integrate the separately reviewed runtime
+P02/P11/P12, RAM04/06/09/11 and reproduced HKY/GTR bounded-log repair.
+The experimental adjacent-branch NNI change is excluded after fresh-family RF
+regression. External bounds, models, public formats and schemas are preserved.
+CLI version now derives from CMake PROJECT_VERSION after a preserved initial
+58/59 metadata-contract failure; no numerical code was changed for that retry.
+
+Actual final-source Release native59/59, mathematical-reference plus native72/72,
+assert-enabled Debug-O1 full core/BEAGLE/CPU-plugin ASan+UBSan59/59, installed
+version/JSON/history/trace and empty-PATH contracts pass. macOS leak detection
+is off. The 17-cell runtime gate and 18-cell/216-process RAM gate pass with
+exact scientific outputs; these are kernel benefits, not general whole-inference
+runtime or process-peak guarantees. Original bundle21 hashes match.
+
+Actual final-binary standing five-method refresh: 112 inputs/20 families,
+560 success, reused0, all partial/failed/timeout/missing/late/unavailable0.
+Independent key/inventory560, RF1120 and native336 pruning/fixed-state audits
+pass. Compared with the standalone repair, all560 RF pairs and native336
+objectives/evaluation counts match exactly. GTR/HKY recovery is independently
+verified again. Common60-second ceilings do not match consumed time/CPU/work;
+no general RF improvement is established. Baseline-archive setup failure and
+superseded missing workflows remain separately documented.
+
+[Final evidence and provenance](accuracy_12_20261025/integrated_evidence.json) ·
+[Five methods](accuracy_12_20261025/integrated_five_method_comparison.md) ·
+[Twelve accuracy decisions](accuracy_12_20261025/report.md) ·
+[Runtime decisions](performance_12_20261025/report.md) ·
+[RAM decisions](ram_20261025/report.md)
+<!-- END COMBINED DELIVERY 20261025 -->
+
+<!-- BEGIN ACCURACY TWELVE 20261025 -->
+## Twelve inference-accuracy proposals (2026-10-25)
+
+Twelve distinct subagents assessed the proposals against published main
+`2814e62` (0.1.6-dev). Adopt only the reproduced HKY/GTR internal-bound repair:
+`exp(log(upper))` can round outside the strict declared domain and make the next
+estimator reject its own fitted state. Internal setters now retain the declared
+bounds; external input validation and the probability model are unchanged.
+The known GTR+G4/auto-DTLX failure changes from exit2 to verified exit0.
+The new HKY producer/reconstruction regression fails before and passes after
+the repair, retaining independent pruning and strict invalid-input rejection.
+
+The local-branch NNI proposal is not adopted. Its 336-case local probe improves
+266 likelihoods but worsens30; the fresh20-family/112-input paired panel worsens
+aioi-DTL family RF .043478→.049247, with DL/DTLX means unchanged. More local
+likelihood work is not demonstrated general tree-accuracy improvement.
+
+Standalone-repair checks before the concurrent main integration: baseline Release55/55;
+repair Release57/57; development mathematical
+references plus native70/70; full-core and BEAGLE Debug ASan/UBSan57/57; installed
+version/output contracts pass. macOS leak detection is off. The actual0.1.7-dev
+standalone binary completes the standing112-input/20-family five-method refresh560/560,
+reused0. Fresh baseline and experimental panels each retain560/560 success;
+224 exact external keys/inventories are reused only within the current fresh
+study. All1680 planned slots are explicit; failures/partials/timeouts/missing0.
+Common60s ceilings do not match consumed time, CPU or evaluation counts.
+
+This repair establishes no general RF accuracy or speed advantage. Native builds remain
+independent of Python/Rust/nwkit; all21 original bundle manifest checks pass.
+The original checkout's unrelated changes and historical runs are preserved.
+[Twelve decisions, evidence and limits](accuracy_12_20261025/report.md) ·
+[Protocol](accuracy_12_20261025/protocol.md) ·
+[Five methods](five_method_comparison.md)
+<!-- END ACCURACY TWELVE 20261025 -->
+
 <!-- BEGIN TREE SEARCH KERNELS 20261025 -->
 ## 2026-10-25 樹形探索12案の選別（0.1.8-dev）
 
@@ -55,6 +168,13 @@ clean exportのRelease CTest 69/69（native56＋reference13）、assert有効Deb
 
 [全12案・採否・反復値・制限](tree_search_kernels_20261025/report.md)、[検証記録](tree_search_kernels_20261025/evidence/provenance.json)、[五手法readout](tree_search_kernels_20261025/evidence/five-comparison.md)。
 <!-- END TREE SEARCH KERNELS 20261025 -->
+<!-- BEGIN RAM 20261025 -->
+## RAM adoption gate (2026-10-25)
+
+Twelve individual reviews selected four RAM changes. Native 52/52;18 cells,90 measured pairs (108 including warmups),216 successful attempts, exact scientific outputs and the registered RAM/CPU gates pass. This is a setup/kernel comparison against3d825c9, not a new full-inference or maximum-scale claim. Common merged-source verification and its actual-binary five-method comparison are pending; historical panels below remain unchanged. RQ-09/M6 remains partial.
+
+[Report](ram_20261025/report.md) · [Evidence](ram_20261025/evidence.json)
+<!-- END RAM 20261025 -->
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)

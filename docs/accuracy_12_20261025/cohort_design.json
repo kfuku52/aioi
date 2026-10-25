@@ -1,0 +1,63 @@
+{
+  "schema": "aioi-accuracy12-cohort-design-1",
+  "design": {
+    "seed": 2026102519,
+    "pure_families": 4,
+    "DTLX_families": 8,
+    "MSC_controls": 4,
+    "DL_controls": 4,
+    "eta": [
+      0,
+      0.15,
+      0.3,
+      0.6
+    ],
+    "sites": [
+      100,
+      500
+    ]
+  },
+  "fresh_inputs": 112,
+  "fresh_families": 20,
+  "standing_inputs": 112,
+  "standing_families": 20,
+  "seed_schedule": {
+    "pure_lengths": "seed + family_index + 90000",
+    "DTLX_history": "seed + family_index + 50000; continued RNG across metadata-only rejection attempts",
+    "sequence_and_X1": "drawseed = seed + accepted_family_number_1_based * 100000 + eta_index * 1000; X1 RNG drawseed; JC RNG drawseed + 123",
+    "NJ": "drawseed + sites",
+    "MSC_ancestry": "seed + 2000000 + family_index",
+    "DL_history": "seed + 3000000 + family_index; continued RNG across metadata-only rejection attempts",
+    "DL_sequence": "seed + 4000000 + family_index",
+    "DL_NJ": "seed + 5000000 + family_index + sites"
+  },
+  "admission": "DL/DTLX gene count 6..24 and observed species >=4 only; no inference or accuracy selection. Family is the independent unit; eta/site conditions share a family. MSC has no eta truth.",
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "budgets": {
+    "wall_ceiling_seconds": 60,
+    "aioi_total_counted_evaluations": 500000,
+    "repetitions": 1,
+    "inference_seed": 0,
+    "spr_radius": 5,
+    "candidate_refinements": 24,
+    "max_rounds": 100,
+    "threads": 1
+  },
+  "clean_root": "/opt/benchmark/user/worktrees/snapshot/aioi",
+  "original_root": "/opt/benchmark/user/repos/aioi",
+  "generator_sha256": {
+    "recipient_nni_study.py": "98827adfd2750d07b755a7bd4cbaf57528d36e12c79c87f0f05b964c9c144869",
+    "recipient_nni_fresh.py": "3cffcc53bf078d18b4753c8373500689cb7b3f1394357671baa88643e2a127bf",
+    "inside_reuse_study.py": "20c0a4225c15ac4c1db28b7af92e0c1c769e97ecf3124a3dcc17dd4e91554940",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "fair_compare.py": "bff2c6879de72e7d3c66203484b709ee512d5237c6d08d3dfecf19fd1faccc57"
+  },
+  "prepare_sha256": "6ed0033872fc6302cc59b328f5eecf5bb5b520f24ffdb3f7c6ba8e35d58cd444",
+  "state": "Design recorded before generation; setup-complete.json alone confirms successful preparation."
+}

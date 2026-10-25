@@ -13,6 +13,7 @@
 #include <limits>
 #include <map>
 #include <numeric>
+#include <set>
 #include <sstream>
 #include <span>
 #include <stdexcept>
@@ -201,6 +202,8 @@ std::string canonical_newick(const Tree& tree,bool lengths) {
         } else if(node.children.size()==2) {
             auto left=self(self,node.children[0]),right=self(self,node.children[1]);
             if(right<left) std::swap(left,right);
+            if(!lengths && left.size()<=result.max_size()-3 && right.size()<=result.max_size()-3-left.size())
+                result.reserve(left.size()+right.size()+3);
             result="(";result+=left;result+=",";result+=right;result+=")";
         } else {
             std::vector<std::string> children; for(auto c:node.children) children.push_back(self(self,c));
@@ -286,17 +289,28 @@ Patterns compress_patterns(const Alignment& alignment) {
     Patterns p;std::vector<const std::vector<std::uint64_t>*> sequences;
     p.taxa.reserve(alignment.masks.size());sequences.reserve(alignment.masks.size());
     for(const auto& [label,masks]:alignment.masks) {p.taxa.push_back(label);sequences.push_back(&masks);}
-    std::map<std::vector<std::uint64_t>,std::size_t> index;
+    // Store indices instead of duplicating every full mask column in the
+    // search tree. The comparator refers to the vector object, so growing its
+    // row storage cannot invalidate the index; existing rows stay immutable.
+    struct PatternLess {
+        using is_transparent=void;
+        const std::vector<std::vector<std::uint64_t>>* masks;
+        bool operator()(std::size_t a,std::size_t b) const {return (*masks)[a]<(*masks)[b];}
+        bool operator()(std::size_t a,const std::vector<std::uint64_t>& b) const {return (*masks)[a]<b;}
+        bool operator()(const std::vector<std::uint64_t>& a,std::size_t b) const {return a<(*masks)[b];}
+    };
+    std::set<std::size_t,PatternLess> index(PatternLess{&p.masks});
     std::vector<std::uint64_t> pattern(sequences.size());
     for(std::size_t site=0;site<alignment.sites;++site) {
         for(std::size_t taxon=0;taxon<sequences.size();++taxon) pattern[taxon]=sequences[taxon]->at(site);
-        // Retain first-occurrence ordering without allocating a map node or a
-        // new column buffer for every repeated site.
+        // Retain first-occurrence ordering and the existing lexicographic
+        // lookup, without a second owned copy of each unique column.
         auto it=index.lower_bound(pattern);
-        if(it==index.end()||it->first!=pattern) {
-            it=index.emplace_hint(it,pattern,p.masks.size());p.masks.push_back(pattern);p.weights.push_back(0);
+        if(it==index.end()||p.masks[*it]!=pattern) {
+            const auto id=p.masks.size();p.masks.push_back(pattern);p.weights.push_back(0);
+            it=index.emplace_hint(it,id);
         }
-        p.weights[it->second]+=1;
+        p.weights[*it]+=1;
     }
     return p;
 }
@@ -908,13 +922,15 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         impl_->prepare_native(tree,consecutive?&changed:nullptr);
         const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
         const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
+        std::vector<double> log_weights(cats);
+        for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) log_weights[cat]=std::log(s.weights[cat]);
         double result=0;
         for(std::size_t site=0;site<sites;++site) {
             double mixture=-std::numeric_limits<double>::infinity();
             for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
                 const auto k=site*cats+cat,offset=k*s.states;double probability=0;
                 for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
-                if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+scales[k]);
+                if(probability>0) mixture=logadd(mixture,log_weights[cat]+std::log(probability)+scales[k]);
             }
             result+=impl_->patterns.weights[site]*mixture;
         }
@@ -985,7 +1001,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.8-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.11-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

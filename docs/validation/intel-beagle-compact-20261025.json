@@ -381,11 +381,11 @@
     "validation/intel-beagle-compact-20261025/intel-build-binaries.sha256": "db0f5b996d0408fd77bf96dbc704540c88c63e0fc6a57833b35aeed4ad68aeaa",
     "validation/intel-beagle-compact-20261025/intel-build-hardware.txt": "16ecc02684b7e43ecf8b8e3d645f6bf3cf908dfb8b2f19578146dd3be2f81f14",
     "validation/intel-beagle-compact-20261025/intel-candidate-ctest.log": "f3e79e259cb6b7d87e38e5148d918d66074f79624cdd8d6a90549f1297449da2",
-    "validation/intel-beagle-compact-20261025/intel-safety-accounting.txt": "f8b92f621a9f82379c4301d0f1a2cc02c06908155d164d9a22fdcefc217e131e",
+    "validation/intel-beagle-compact-20261025/intel-safety-accounting.txt": "57dcbd12522425986b0d8acd967e9b073518b0e69968ca446647558252d56351",
     "validation/intel-beagle-compact-20261025/intel-safety-interrupted.log": "13d2508cfd884d161850b27b9f79723069f973c8c4e21f8ef6f21ed27d06401b",
     "validation/intel-beagle-compact-20261025/intel-scalar-ctest.log": "68dda0292a3e7d91c4fed755e184fd33ace454be911b508f87d051b69bbbfc51",
     "validation/intel-beagle-compact-20261025/linux-safety-v4-ctest.log": "935f40c37bf5abfbe3422de890f76f23cf43c7bd62215290a483aee718265dd6",
-    "validation/intel-beagle-compact-20261025/linux-safety-v4.compiler": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+    "validation/intel-beagle-compact-20261025/linux-safety-v4.compiler": "0c45c2417cda20b1ea33e8f54aee9aa0443c940cb9f23b71c6f126148cb8ff9c",
     "validation/intel-beagle-compact-20261025/linux-safety-v4.lscpu": "c2a7fd7a2192826cfa6a97c3a0ad3d178a5da045e9a469b2df9b4c4f32ec7655",
     "validation/intel-beagle-compact-20261025/linux-safety-v4.sources.sha256": "febe7b23afa6dfe0bf07d87660807be12353fc5aeec926fa6b73f3bc8055bbfb",
     "validation/intel-beagle-compact-20261025/mac-build-commands.json": "aa0fb7794706bf27c3c0897c129980e595ae0b0d615b1ab9cdc86a9d45bcf0ee",
@@ -411,5 +411,20 @@
     },
     "support_source_path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/support-source",
     "source_scope": "No original-worktree product source modified; all implementation is in attached intel-beagle-compact worktree."
+  },
+  "export_normalization": {
+    "operation": "Strip trailing spaces from displayed text/log exports only; original bytes retained in immutable raw archive. Timing/numeric/source records unchanged.",
+    "files": [
+      {
+        "path": "docs/validation/intel-beagle-compact-20261025/intel-safety-accounting.txt",
+        "original_sha256": "f8b92f621a9f82379c4301d0f1a2cc02c06908155d164d9a22fdcefc217e131e",
+        "export_sha256": "57dcbd12522425986b0d8acd967e9b073518b0e69968ca446647558252d56351"
+      },
+      {
+        "path": "docs/validation/intel-beagle-compact-20261025/linux-safety-v4.compiler",
+        "original_sha256": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+        "export_sha256": "0c45c2417cda20b1ea33e8f54aee9aa0443c940cb9f23b71c6f126148cb8ff9c"
+      }
+    ]
   }
 }

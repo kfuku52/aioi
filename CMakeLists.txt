@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.8 LANGUAGES CXX)
+project(aioi VERSION 0.1.11 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -54,7 +54,7 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.8-dev")
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="${PROJECT_VERSION}-dev")
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
@@ -173,6 +173,9 @@ if(BUILD_TESTING)
     add_executable(aioi_sequence_preparation_tests tests/unit/sequence_preparation_tests.cpp)
     target_link_libraries(aioi_sequence_preparation_tests PRIVATE aioi_core)
     add_test(NAME sequence_preparation_correctness COMMAND aioi_sequence_preparation_tests)
+    add_executable(aioi_recipient_ranges_tests tests/unit/recipient_ranges_tests.cpp)
+    target_link_libraries(aioi_recipient_ranges_tests PRIVATE aioi_core)
+    add_test(NAME recipient_ranges_correctness COMMAND aioi_recipient_ranges_tests)
     add_executable(aioi_dated_tests tests/unit/dated_tests.cpp)
     target_link_libraries(aioi_dated_tests PRIVATE aioi_core)
     add_test(NAME dated_correctness COMMAND aioi_dated_tests)
@@ -391,6 +394,12 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
+    add_executable(aioi_parameter_bounds_tests tests/unit/parameter_bounds_tests.cpp)
+    target_link_libraries(aioi_parameter_bounds_tests PRIVATE aioi_core)
+    add_test(NAME parameter_bounds_correctness COMMAND aioi_parameter_bounds_tests)
+    add_test(NAME ml_bounds_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/ml_bounds_contract.cmake")
     add_test(NAME version_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_EXPECTED_VERSION=${PROJECT_VERSION}-dev"

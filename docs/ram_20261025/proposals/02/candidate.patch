@@ -1,0 +1,92 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -377,11 +377,14 @@
+     std::vector<Key> native_representative_keys;
+     std::vector<std::uint64_t> native_representative_tokens;
+     bool native_layout_valid=false;
+-    struct Message {
+-        Key key{};std::uint64_t token=0;
+-        std::vector<double> values,scales;
+-    };
+-    std::vector<Message> incoming,outgoing;
++    struct MessageKey { Key key{};std::uint64_t token=0; };
++    struct Message : MessageKey { std::vector<double> values,scales; };
++    std::vector<Message> incoming;
++    std::vector<MessageKey> outgoing;
++    // An outgoing message is consumed immediately, either by propagation or
++    // profile assembly. Retain exact per-edge keys but only one numeric row.
++    Message outgoing_scratch;
++    NodeId outgoing_owner=std::numeric_limits<NodeId>::max();
+     // Only search_joint's private branch scope can certify these length-only
+     // edits. Public/interleaved trees and model/workspace changes invalidate it.
+     const Tree* branch_tree=nullptr;NodeId branch_root=0;std::size_t branch_size=0;
+@@ -590,12 +593,24 @@
+         for(std::size_t k=0;k<size;++k) std::copy_n(substitution.frequencies.data(),substitution.states,m.values.data()+k*substitution.states);
+         m.key=key;m.token=fresh_token();
+     }
++    Key sibling_key(const Tree& tree,NodeId child) const {
++        const auto parent=*tree.nodes[child].parent;
++        const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
++        return {incoming[parent].token,node_tokens[sibling],std::bit_cast<std::uint64_t>(tree.nodes[sibling].length.value_or(.1)),0,2};
++    }
++    bool reuse_propagated(const Tree& tree,NodeId child) const {
++        const auto& m=outgoing[child];
++        if(!m.token||m.key!=sibling_key(tree,child)) return false;
++        const Key key{m.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
++        if(!incoming[child].token||incoming[child].key!=key) return false;
++        timing_count(TimingCounter::outside_reused,2);return true;
++    }
+     void sibling_message(const Tree& tree,NodeId child) {
+         const auto parent=*tree.nodes[child].parent;
+         const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
+-        const auto& source=incoming[parent];auto& m=outgoing[child];
+-        const Key key{source.token,node_tokens[sibling],std::bit_cast<std::uint64_t>(tree.nodes[sibling].length.value_or(.1)),0,2};
+-        if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
++        const auto& source=incoming[parent];auto& m=outgoing_scratch;
++        auto& saved=outgoing[child];const auto key=sibling_key(tree,child);
++        if(saved.token&&saved.key==key&&outgoing_owner==child&&m.token==saved.token) {timing_count(TimingCounter::outside_reused);return;}
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
+         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+@@ -621,10 +636,12 @@
+                    sites,cats,cat,substitution.rates[cat]==0);
+         }
+         }
+-        m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
++        if(!saved.token||saved.key!=key) {saved.key=key;saved.token=fresh_token();}
++        m.key=key;m.token=saved.token;outgoing_owner=child;
++        timing_count(TimingCounter::outside_messages);
+     }
+     void propagated_message(const Tree& tree,NodeId child) {
+-        const auto& source=outgoing[child];auto& m=incoming[child];
++        const auto& source=outgoing_scratch;auto& m=incoming[child];
+         const Key key{source.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
+         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+@@ -686,6 +703,8 @@
+         drop(native_partials);drop(native_scales);drop(native_matrices);
+         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
+         drop(incoming);drop(outgoing);
++        drop(outgoing_scratch.values);drop(outgoing_scratch.scales);
++        outgoing_scratch.token=0;outgoing_owner=std::numeric_limits<NodeId>::max();
+         drop(branch_rank);drop(native_dirty);drop(beagle_dirty);drop(native_marked);drop(beagle_marked);
+     }
+     ~Impl() {if(handle>=0) beagleFinalizeInstance(handle);}
+@@ -736,7 +755,7 @@
+     TimingScope outside_timing(TimingPhase::edge_outside);
+     if(impl_->incremental) {
+         impl_->root_message(tree.root);
+-        for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
++        for(auto child:path) if(!impl_->reuse_propagated(tree,child)) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
+         impl_->sibling_message(tree,edge);
+     }
+     for(std::size_t cat=0;cat<categories;++cat) {
+@@ -749,7 +768,7 @@
+             if(impl_->incremental) {
+                 // Messages stay immutable while this profile is assembled. Read
+                 // their state values directly instead of allocating per pattern.
+-                const auto& message=impl_->outgoing[edge];outside=message.values.data()+offset;log_scale=message.scales[k];
++                const auto& message=impl_->outgoing_scratch;outside=message.values.data()+offset;log_scale=message.scales[k];
+             } else std::copy_n(s.frequencies.data(),n,recomputed.data());
+             auto through_sibling=[&](NodeId child) {
+                 const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];

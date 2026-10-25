@@ -1,0 +1,33 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Unchanged standing 112 inputs / 20 families; byte-identical copies of the five used input files only; all five methods, no outcome selection.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/accuracy12-20261025-v1/standing/inside",
+      "select": "all",
+      "namespace": "inside",
+      "manifest": "datasets.json"
+    },
+    {
+      "directory": "benchmarks/results/accuracy12-20261025-v1/standing/dl",
+      "select": "all",
+      "namespace": "dl",
+      "manifest": "datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "candidate_refinements": 24,
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "timing_epoch": "accuracy12-20261025-standing-v1",
+  "budget_interpretation": "Matched wall ceilings; not matched consumed time, CPU or evaluation counts."
+}

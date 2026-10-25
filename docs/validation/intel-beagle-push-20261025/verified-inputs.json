@@ -1,0 +1,20 @@
+[
+  {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout",
+    "destination": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/inside-reuse-heldout",
+    "verified_files": 416,
+    "input_manifest_sha256": "c07abb5ad871a8809848a01e000a4cc496beeeddd1faaf69e47141663d071fd3"
+  },
+  {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout",
+    "destination": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/generax-ml-heldout",
+    "verified_files": 645,
+    "input_manifest_sha256": "491c3fdfd48bbb433b6ea667f448002f250f3c6eae6353429ff3b0b63fc4fdb8"
+  },
+  {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa",
+    "destination": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa",
+    "verified_files": 10,
+    "input_manifest_sha256": "48d32606b91c22a3b2d6158e5c301c7f19bb4b73512f3be12e227d8c378e844d"
+  }
+]

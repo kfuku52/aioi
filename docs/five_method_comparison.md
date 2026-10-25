@@ -1,5 +1,21 @@
 # 5手法の共通比較
 
+<!-- BEGIN INTEL COMPACT DELIVERY 0.1.11 -->
+## 2026-10-25 compact/AVXと最新mainの統合検証（0.1.11-dev）
+
+main `13b0270`（0.1.10-dev）の改善を保持して統合した実0.1.11-devで、既存112入力/20familyの全五手法を新規実行した。macOS arm64・CPU1、各1反復、共通60秒wall上限、aioi総評価上限500000、SPR半径5/K24/100 rounds、seed0。560/560 success、partial/timeout/failed/missing/other各0、再利用/import0、五手法共通success組112/112。共通wall上限は同じ消費CPU・評価回数を意味しない。時間はfamily内平均後のfamily等重みで、この統合版からIntelの高速化倍率を推測しない。
+
+| 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1717 | 11.2650 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1787 | 11.3073 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3060 | 6.5454 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3095 | 6.5711 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9323 | 8.2029 | 0.1716 |
+
+[全条件readout](validation/intel-beagle-push-20261025/five-comparison.md)、[実engine/library/input/collector hash](validation/intel-beagle-push-20261025/five-protocol.json)、[配布検証](validation/intel-beagle-push-20261025.json)。先行0.1.8-devのIntel対応測定・AA補助比較は下の履歴に保持する。
+<!-- END INTEL COMPACT DELIVERY 0.1.11 -->
+
 <!-- BEGIN INTEL COMPACT 20261025 -->
 <a id="intel-compact-20261025"></a>
 ## 2026-10-25 Intel向けcompact tip・AVX改良後（0.1.8-dev）
@@ -31,6 +47,98 @@ AAは既存LG+G4+Iの8/16taxaの2入力/2family、10枠中9 success・1 timeout�
 [standing全条件](validation/intel-beagle-compact-20261025/five-comparison.md)、[AA全枠](validation/intel-beagle-compact-20261025/five-aa-comparison.md)、[厳密なengine/library/input/collector hash](validation/intel-beagle-compact-20261025/five-protocol.json)、[独立監査](validation/intel-beagle-compact-20261025/five-audit.json)。生結果と出力inventoryは `benchmarks/results/intel-beagle-compact-20261025/five-v4/`・`five-cache-v4/`、AAは `five-aa-v4/`・`five-aa-cache-v4/`。Intelでのbaseline対応反復・実際の効果・限界は[実装報告](intel_beagle_compact_20261025.md)を参照。過去の表は維持した。
 <!-- END INTEL COMPACT 20261025 -->
 
+<!-- BEGIN CI REPAIR 20261025 -->
+## 0.1.10-dev CI追補（2026-10-25）
+
+推論数値コードは0.1.9-devと同一で、版情報と安全性CIのassert有効Debug-O1指定を更新。
+実際の新バイナリで全560枠success、再利用0、partial/failed/timeout/missing/late/unavailable各0。
+既存112入力・20family、5手法共通112組、各入力1回・CPU1・JC/ML/SPR5/K24/100round、
+共通wall60秒、aioi評価上限500000。平均はfamily等重みである。
+
+| 手法 | success/予定 | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .1300 | .1724 | 11.2665 |
+| GeneRax DTL | 112/112 | .0981 | .1791 | 11.3063 |
+| aioi DL | 112/112 | .1336 | .3100 | 6.6878 |
+| aioi DTL | 112/112 | .1046 | .3116 | 6.7180 |
+| aioi DTLX | 112/112 | .0866 | .9360 | 8.2442 |
+
+wall/RSSは記述値で、共通上限は消費時間・CPU・評価数の一致を意味しない。
+RF改善や推論全体の速度優位は確認していない。独立RF1120、native336のpruning/replayがpass。
+通常59/59・参照込み72/72・Mac full ASan/UBSan59/59、installed空PATH契約もpass。
+0.1.9のLinux GTR timeoutを保存し、全test・60秒制限・sanitizer/leak検査を保持したCIを追補した。
+[全条件](accuracy_12_20261025/ci_repair_five_method_comparison.md) ·
+[実行証拠とCI修正範囲](accuracy_12_20261025/ci_repair_evidence.json)
+<!-- END CI REPAIR 20261025 -->
+
+<!-- BEGIN COMBINED DELIVERY 20261025 -->
+## 0.1.9-dev共通統合版（2026-10-25）
+
+固定main `0ac8c26` に速度3案・RAM4案・HKY/GTR境界修正を統合した実Releaseを使用。
+既存112入力・20family、全560枠success、partial/failed/timeout/missing/late/unavailable各0、
+再利用0、5手法共通組112。各入力1回、JC/ML/seed0/SPR5/K24/100round/CPU1、
+共通wall60秒・aioi総評価上限500000。平均はfamily等重みである。
+
+| 手法 | success/予定 | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .1300 | .1755 | 11.2703 |
+| GeneRax DTL | 112/112 | .0981 | .1833 | 11.3131 |
+| aioi DL | 112/112 | .1336 | .3159 | 6.7146 |
+| aioi DTL | 112/112 | .1046 | .3240 | 6.7360 |
+| aioi DTLX | 112/112 | .0866 | .9540 | 8.3039 |
+
+同じwall上限は同じ実消費時間・CPU・評価回数ではない。wall/RSSは記述値であり、
+旧表との差から推論全体の速度・RAM優位を主張しない。一般RF改善も確認していない。
+全560 key/inventory、独立RF1120、native336 pruning/fresh-stateの監査がpass。
+通常59/59・数学参照込み72/72・full Debug-O1 ASan/UBSan59/59、installed空PATH契約もpass。
+初回版契約失敗と不足archive試行は保存し、成功結果へ置き換えていない。
+[全条件と限界](accuracy_12_20261025/integrated_five_method_comparison.md) ·
+[共通検証証拠](accuracy_12_20261025/integrated_evidence.json) ·
+[精度12案の採否](accuracy_12_20261025/report.md)
+<!-- END COMBINED DELIVERY 20261025 -->
+
+<!-- BEGIN ACCURACY TWELVE 20261025 -->
+## 推定精度12案の評価と0.1.7-dev回帰（2026-10-25）
+
+12サブエージェントの独立評価から、実際に再現したHKY/GTRの内部境界丸めによる
+推定失敗を修正した。一般的なRF改善は確認していない。
+並行main統合前の単独修正バイナリのstandingは112入力・20family、全560枠success、再利用0。
+失敗・部分結果・timeout・missing・late・unavailableはすべて0。
+
+| 手法 | 成功/予定 | family平均RF↓ | 平均wall秒 | 平均peak RSS MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .129993 | .274448 | 11.2980 |
+| GeneRax DTL | 112/112 | .098071 | .279517 | 11.3397 |
+| aioi DL | 112/112 | .133551 | .418134 | 6.8447 |
+| aioi DTL | 112/112 | .104577 | .413673 | 6.8553 |
+| aioi DTLX | 112/112 | .086614 | 1.263088 | 8.2408 |
+
+各入力1反復、JC/ML/seed0/SPR5/K24/100round/1worker、共通wall60秒、
+native上限500000評価。全手法の出力がある112/112入力を保持し、familyを等重みとした。
+上限の一致は実際の消費時間・CPU・評価数の一致ではない。背景の長時間推論があり、
+新しいwall/RSSは記述値で、速度・メモリ優位を主張しない。
+
+別途、新規20family・112入力にも全5手法を適用し、基準版とNNI隣接枝追加版を比較した。
+両パネル560/560 success。実験版のGeneRax224枠だけは、同日の基準実行とexact key・
+完全inventoryが一致するため再利用した。native336枠は実験版でも新規実行。
+この同一cohort内のfamily平均RFは以下のとおり。
+
+| 手法 | 基準RF↓ | NNI実験版RF↓ | 実験版−基準 |
+|---|---:|---:|---:|
+| GeneRax DL | .107531 | .107531 | 0 |
+| GeneRax DTL | .041065 | .041065 | 0 |
+| aioi DL | .111138 | .111138 | 0 |
+| aioi DTL | .043478 | .049247 | +.005769 |
+| aioi DTLX | .038381 | .038381 | 0 |
+
+新規cohortのDTL悪化で事前条件を満たさず、NNI案は本体へ入れない。
+3パネル計1680枠（1456新規実行、224 exact再利用）を保持した。
+古い日付のタイミングは再利用していない。新規とstandingは異なるcohortで、
+両者の平均RFを直接比較して改善と判断しない。
+[12案・採否・検証と限界](accuracy_12_20261025/report.md) ·
+[再現手順](../benchmarks/accuracy_12_20261025/README.md)
+<!-- END ACCURACY TWELVE 20261025 -->
+
 <!-- BEGIN TREE SEARCH KERNELS 20261025 -->
 ## 2026-10-25 樹形候補生成の改善後（0.1.8-dev）
 
@@ -48,6 +156,13 @@ AAは既存LG+G4+Iの8/16taxaの2入力/2family、10枠中9 success・1 timeout�
 
 [条件別・全readout](tree_search_kernels_20261025/evidence/five-comparison.md)、[protocol/engine/library hash](tree_search_kernels_20261025/evidence/five-protocol.json)、[独立監査](tree_search_kernels_20261025/evidence/five-audit.json)、[12案と性能の限界](tree_search_kernels_20261025/report.md)。生結果は `benchmarks/results/tree-search-kernels-20261025/five/`、厳密な実行keyと出力inventoryは同 `five-cache/`。
 <!-- END TREE SEARCH KERNELS 20261025 -->
+<!-- BEGIN RAM 20261025 -->
+## RAM adoption gate (2026-10-25)
+
+Twelve individual reviews selected four RAM changes. Native 52/52;18 cells,90 measured pairs (108 including warmups),216 successful attempts, exact scientific outputs and the registered RAM/CPU gates pass. This is a setup/kernel comparison against3d825c9, not a new full-inference or maximum-scale claim. Common merged-source verification and its actual-binary five-method comparison are pending; historical panels below remain unchanged. RQ-09/M6 remains partial.
+
+[Report](ram_20261025/report.md) · [Evidence](ram_20261025/evidence.json)
+<!-- END RAM 20261025 -->
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)

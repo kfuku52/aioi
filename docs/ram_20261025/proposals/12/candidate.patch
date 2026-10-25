@@ -1,0 +1,8 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -269,1 +269,1 @@
+-        Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
++        Candidate best{{},result.score,"none",model.eta};std::vector<Candidate> ranked;
+@@ -385,1 +385,1 @@
+-            best={result.tree,result.score,"none",model.eta,{},{}};
++            best={{},result.score,"none",model.eta,{},{}};

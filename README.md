@@ -3,7 +3,7 @@
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.8-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.10-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -130,6 +130,10 @@ window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretat
 overhead controls and the separate fixed-work `aioi_timing_benchmark`.
 See [huge-family workspace performance](docs/native_workspace_performance_20261023.md)
 for native kernels, exact site repeats and shared root/edge partials.
+See the [twelve-proposal RAM review](docs/ram_20261025/report.md) for measured
+storage reductions, rejected tradeoffs and validation scope.
+See the [inference-accuracy review](docs/accuracy_12_20261025/report.md) and
+[runtime review](docs/performance_12_20261025/report.md) for the other twelve-proposal studies.
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
 [resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
 [expanded fresh MSC/DTL/DTLX/GeneRax comparison](docs/msc_expanded_comparison.md),

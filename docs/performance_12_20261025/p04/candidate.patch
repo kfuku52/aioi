@@ -1,0 +1,14 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -731,7 +731,10 @@
+     timing_count(TimingCounter::edge_path_hops,path.size()+1);
+     timing_count(TimingCounter::edge_path_pattern_categories,(path.size()+1)*count*categories);
+     std::array<double,400> left_basis{},right_basis{};
+-    for(unsigned i=0;i<n;++i) for(unsigned k=0;k<n;++k) {const double root=std::sqrt(s.frequencies[i]);left_basis[i*n+k]=s.eigenvectors[i*n+k]/root;right_basis[i*n+k]=s.eigenvectors[i*n+k]*root;}
++    for(unsigned i=0;i<n;++i) {
++        const double root=std::sqrt(s.frequencies[i]);
++        for(unsigned k=0;k<n;++k) {left_basis[i*n+k]=s.eigenvectors[i*n+k]/root;right_basis[i*n+k]=s.eigenvectors[i*n+k]*root;}
++    }
+     auto normalize=[n](double* values) {const double maximum=*std::max_element(values,values+n);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<n;++i) values[i]/=maximum;return std::log(maximum);};
+     TimingScope outside_timing(TimingPhase::edge_outside);
+     if(impl_->incremental) {

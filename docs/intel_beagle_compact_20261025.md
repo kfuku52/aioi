@@ -1,8 +1,8 @@
 # Intel向けBEAGLE compact tip・AVX改良
 
-2026-10-25、0.1.8-dev。**Intel Xeon 6966P-C・CPU1で固定仕事の計算時間を13.0%短縮し、完全推論では既存AAの2条件で3.0〜3.9%短縮、peak RSSを11.3〜13.1%削減した。** DNAの完全推論はほぼ横ばいだった。GeneRaxとのIntel上の同条件比較は今回行っておらず、同等速度に達したことを示す結果ではない。
+2026-10-25、単独測定版0.1.8-dev。**Intel Xeon 6966P-C・CPU1で固定仕事の計算時間を13.0%短縮し、完全推論では既存AAの2条件で3.0〜3.9%短縮、peak RSSを11.3〜13.1%削減した。** DNAの完全推論はほぼ横ばいだった。GeneRaxとのIntel上の同条件比較は今回行っておらず、同等速度に達したことを示す結果ではない。
 
-[機械可読の根拠](validation/intel-beagle-compact-20261025.json)、[登録条件・再現用driver](../benchmarks/intel_beagle_compact_20261025/README.md)、[実測source hash](validation/intel-beagle-compact-20261025/measured-source.json)。元の作業ツリーの未コミット変更を混ぜず、main `0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f` から独立worktreeで実装した。commit/pushはしていない。
+[機械可読の根拠](validation/intel-beagle-compact-20261025.json)、[登録条件・再現用driver](../benchmarks/intel_beagle_compact_20261025/README.md)、[実測source hash](validation/intel-beagle-compact-20261025/measured-source.json)。元の作業ツリーの未コミット変更を混ぜず、main `0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f` から独立worktreeで実装した。この初回測定はcommit/push前に行った。main統合後の配布検証は別のsource checkpointとして記録する。
 
 ## 採用した変更
 
@@ -60,3 +60,7 @@ Intel Release 58/58、compact-OFF/SIMD-OFFのIntel control 53/53、macOS Release
 通常native buildにPythonは不要。macOSの再配置installは空PATHで実際の配列尤度評価を通過し、元installの科学結果と一致した。IntelのLinux再配置配布、物理的なpre-AVX CPU、AVX-512、複数worker、本番機種そのものの計測は未検証である。
 
 既存の五手法比較も実installed candidateで新規更新した。macOS科学回帰としてstanding112入力/20family＝560成功、AA2入力＝9成功/1 timeout、過去timing再利用0。独立監査570 execution key/inventory、1138 RF、341 fresh固定状態が通過。原仕様bundle21 hashes、frozen baseline2037ファイルも維持した。AA16 aioi-DTLXの60秒timeoutを除外せず記載し、5手法共通success組はstanding112/112、AA1/2。共通wall上限は同じ消費CPU時間・評価回数を意味しない。[全五手法readout](five_method_comparison.md#intel-compact-20261025)。
+
+## 0.1.11-devの統合・配布検証
+
+最新main `13b0270`の変更を保持して統合し、0.1.11-devに更新した。通常62/62、reference込み75/75、Debug-O1 ASan/UBSan62/62、installed version契約と既存五手法560/560が通過した。初回の入力参照エラーは保存し、入力をハッシュ照合して配置したretryで同じ配布entrypointを通した。元のIntel速度値は単独0.1.8-devの結果として保持し、統合後の倍率には転用しない。[配布検証](validation/intel-beagle-push-20261025.json)。
