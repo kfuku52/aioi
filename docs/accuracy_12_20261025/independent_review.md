@@ -16,3 +16,12 @@
 ## Audit harness review
 
 The independent p12_cache reviewer checked audit.py against saved standing and fresh-before protocol/result/run JSON, helper signatures, GeneRax checkpoints, schema/trace fields and fixed-state CLI arguments. No concrete compatibility bug was found and no file changed. The review used no pruning, subprocess, build or inference execution; actual numerical audits remain separate evidence.
+
+## Standalone evidence cross-check
+
+After the numerical audits finished, the independent p06_substitution reviewer
+read the report, versioned standalone evidence and actual final-audit JSON. The
+1,680 slots, 3,360 independent RF checks, 1,008 native audits, reuse counts,
+maximum errors, NNI rejection and GTR/HKY recovery claims agree with the saved
+evidence. No new execution or editing was performed by the reviewer. This
+review covers the standalone repair; subsequent integration checks are separate.
