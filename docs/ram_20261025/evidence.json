@@ -1,5 +1,5 @@
 {
-  "stage": "RAM adoption confirmed; common integrated delivery pending",
+  "stage": "RAM adoption confirmed; common integrated delivery verified",
   "base": "3d825c9b5753b2a47c93d69879f5966c7b5d1ee8",
   "candidate_version": "0.1.8-dev",
   "selection": {
@@ -10965,7 +10965,27 @@
   "limitations": [
     "These are setup/kernel process peaks, not full-inference memory limits.",
     "Gradient reclamation affects the explicitly selected analytic optimizer.",
-    "Timing is descriptive; external host activity is uncontrolled.",
-    "Final merged-source native/reference/sanitizer/install/five-method verification is pending."
-  ]
+    "Timing is descriptive; external host activity is uncontrolled."
+  ],
+  "integrated_delivery": {
+    "status": "pass",
+    "version": "0.1.9-dev",
+    "evidence_reference": "../accuracy_12_20261025/integrated_evidence.json",
+    "kernel_conditions": 18,
+    "successful_processes": 216,
+    "measured_exact_pairs": 90,
+    "warmup_exact_pairs": 18,
+    "CPU_eligible_max_ratio": 1.0,
+    "final_RSS_MiB": {
+      "DTLX_gradient_1000": [
+        201.53125,
+        8.140625
+      ],
+      "compress_10000": [
+        352.375,
+        243.28125
+      ]
+    },
+    "scope": "Actual final combined core versus recorded3d825c9 probe; historical RAM-only series preserved"
+  }
 }

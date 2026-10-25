@@ -1,6 +1,8 @@
 # Twelve runtime proposals: historical screening and integration
 
-2026-10-25. **This report records historical sources and binaries. Common final checks for the current joint candidate are pending.**
+2026-10-25. **Historical screening is retained below. The actual combined 0.1.9-dev passes the final 17-cell gate and common delivery checks.**
+
+[Actual final evidence](../accuracy_12_20261025/integrated_evidence.json) includes native59/59, mathematical-reference72/72, full ASan/UBSan59/59, installed empty-PATH contracts, all-five560/560 and independent numerical audits. The final17 cells preserve scientific output, pass the3% regression ceiling and qualify all three proposals. Kernel wall ratios range0.7259-0.9993; this is no general whole-inference speed claim. The supplied final-library pair also includes the RAM and numerical repair changes, so proposal names identify workload panels rather than isolated causal effects.
 
 The current addition selects **P02/P11/P12**. **P10 is already upstream in `0ac8c26`** and is not counted as a new change. Twelve separate agents assessed the original proposals. The original `2814e62` / 0.1.6-dev screening (37 initial and 31 confirmation conditions) and superseded `3d825c9` plus four-change integration (23 conditions) remain separate. Matching version strings do not make their source/binary identities the same as the current joint candidate.
 
@@ -11,7 +13,7 @@ Historical raw evidence remains at the original absolute path `/opt/benchmark/us
 | # | Proposal | Historical decision / current disposition | Reason and tradeoff |
 |---|---|---|---|
 | [p01](p01/report.md) | Borrow root partial/scaling arrays | rejected / rejected | The arrays are lightweight spans; there is no payload copy to remove. |
-| [p02](p02/report.md) | Hoist shared-root category log weights | adopted / selected for joint candidate; final checks pending | One category-sized temporary allocation is added per call; only the opt-in shared-root path at >=1000 taxa benefits. |
+| [p02](p02/report.md) | Hoist shared-root category log weights | adopted / shared final gate passed | One category-sized temporary allocation is added per call; only the opt-in shared-root path at >=1000 taxa benefits. |
 | [p03](p03/report.md) | Cache zero-rate edge dot products | rejected / rejected | Public inside/outside arrays are mutable; a stale cache changes existing behavior and incomplete-profile callers. |
 | [p04](p04/report.md) | Hoist eigenbasis square roots | rejected / rejected | Small constant setup saving; representative profile regressions and no allocation benefit. |
 | [p05](p05/report.md) | Bounded 20-state transition scratch | rejected / rejected | Larger stack scratch removes AA allocations, but the DNA control regresses and AA wall improvement is inconsistent. |
@@ -20,8 +22,8 @@ Historical raw evidence remains at the original absolute path `/opt/benchmark/us
 | [p08](p08/report.md) | Precompute transfer-solver reciprocals | rejected / rejected | Reciprocal multiplication changes rounded results and can change residual acceptance; numerical gates take priority. |
 | [p09](p09/report.md) | Avoid SPR adjacency-vector copies | rejected / rejected | Allocation savings alone do not pass the repeatable same-condition wall gate. |
 | [p10](p10/report.md) | Fixed two-child root snapshot | adopted / already upstream; no new patch | A two-element array replaces the owning vector; the same change is already upstream, so it is not a new joint-candidate patch. |
-| [p11](p11/report.md) | Reserve binary Newick string capacity | adopted / selected for joint candidate; final checks pending | Reserve is overflow-guarded and limited to binary output without lengths; length formatting remains a control. |
-| [p12](p12/report.md) | Reuse private quasi-Newton work vectors | adopted / selected for joint candidate; final checks pending | Private scratch capacity persists across iterations; about 2*n doubles can overlap a later gradient. No RSS saving is claimed. |
+| [p11](p11/report.md) | Reserve binary Newick string capacity | adopted / shared final gate passed | Reserve is overflow-guarded and limited to binary output without lengths; length formatting remains a control. |
+| [p12](p12/report.md) | Reuse private quasi-Newton work vectors | adopted / shared final gate passed | Private scratch capacity persists across iterations; about 2*n doubles can overlap a later gradient. No RSS saving is claimed. |
 
 ## Original 0.1.6-dev screening
 
@@ -142,16 +144,16 @@ Historical sanitizers use Debug **-O1 -g**, assertions enabled, with core and pi
 
 Historical tested source inventory: **167 files**, SHA-256 `9c749d4ac437d8dda4026ed94cc6ceae991d247b0040b32b537ff467ce9e0e00`. All historical logs, source, binary and library identities stay in [evidence.json](evidence.json).
 
-## Superseded and pending work
+## Superseded work and separate final delivery
 
 | Workflow | Disposition | Actual rows / planned slots |
 |---|---|---:|
 | Old inference | missing / superseded; 80 planned slots missing | 0 / 80 |
 | Old five_method | missing / superseded; 560 planned slots missing | 0 / 560 |
 
-These missing slots belong to an unstarted superseded historical workflow; they are not completed final runs, zero-error results or failed measurements. Current shared-source native/reference/sanitizer/install, completed-inference controls and the full GeneRax DL/DTL plus aioi DL/DTL/DTLX refresh are **pending** here. The accuracy coordinator must report them once against its actual final source and binary before publication.
+These missing slots belong to an unstarted superseded historical workflow; they are not completed final runs, zero-error results or failed measurements. The separate current shared-source native/reference/sanitizer/install checks, completed standing-inference controls and full GeneRax DL/DTL plus aioi DL/DTL/DTLX560-row refresh all pass; see the final evidence linked above. Those actual final runs do not retroactively fill these superseded historical slots.
 
-The current P02/P11/P12 shared-library kernel panel has 17 intended conditions and a separate helper/receipt. P10 is already upstream. No future shared result is inferred from historical check counts or matching version text.
+The current P02/P11/P12 shared-library kernel panel completes17 conditions,272 process records and17 exact allocation-probe pairs with a separate helper/receipt. P10 is already upstream. No future shared result is inferred from historical check counts or matching version text.
 
 ## Historical outcome inventory
 

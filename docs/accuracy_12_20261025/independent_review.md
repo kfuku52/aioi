@@ -37,3 +37,12 @@ grandchild Dual last-use reclamation (including the eta derivative at zero),
 pattern-comparator lifetime, or ascending recipient membership/counts. Both
 reviews were read-only; actual final integration measurements and tests are
 recorded separately.
+
+## Final evidence cross-check
+
+The p06_substitution reviewer compared integrated_evidence.json against the
+actual final receipts and found it clear:59/72/59 tests,560 five-method successes
+with reuse0,1,120 RF checks,336 native audits,RAM18/216 and GTR/HKY recovery
+agree. All560 RF deltas and native336 objective/work deltas are zero. The runtime
+panel has17 checked cells and13 qualifying benefit cells; historical failures
+remain a separate scope. This was read-only and launched no new measurements.

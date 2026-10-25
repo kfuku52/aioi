@@ -1,5 +1,7 @@
 # RAM improvement review, 2026-10-25
 
+The actual common0.1.9-dev also passes all18 RAM conditions,216 processes,90 measured exact-output pairs plus18 warmup pairs and the registered RSS/CPU gates. [Final evidence](../accuracy_12_20261025/integrated_evidence.json) records native59/59, mathematical-reference72/72, full ASan/UBSan59/59, installed empty-PATH contracts and five-method560/560. In this final run the1000-tip DTLX gradient peak is201.531 to8.141MiB and10000-taxon compression352.375 to243.281MiB. These final observations are separate from the RAM-only historical table below; the CPU-eligible cells have no user-CPU increase. Kernel peaks do not establish a general full-inference memory limit.
+
 Twelve separate subagents reviewed published main
 `2814e623f442e142275b6ba9ccd88cc2b7c87614`. Independent second-stage reviews
 checked the shortlisted sequence and reconciliation changes. Their static
@@ -78,6 +80,6 @@ Native tests pass (52/52). All18 registered cells completed with one warmup and 
 | gradient / 1000 / 0 / DTL / balanced / unique | 185.281 | 5.797 | -96.9% | 0.4300 | 0.4200 |
 | gradient / 1000 / 0 / DTLX / balanced / unique | 201.531 | 8.094 | -96.0% | 2.0300 | 1.9700 |
 
-These measurements compare the recorded3d825c9 baseline and the RAM-only candidate. They do not substitute for final integrated-source verification. The four locally selected changes are ready to combine with the separately reviewed speed and accuracy work; native, mathematical references, full ASan/UBSan, installed contracts and the standing five-method suite must then run on that actual final source/binary.
+These measurements compare the recorded3d825c9 baseline and the RAM-only candidate. They do not substitute for final integrated-source verification. The four selected changes are now combined with the speed and accuracy work, and that actual final source/binary passes the separate checks linked above. Historical RAM-only values remain unchanged.
 
 [All evidence](evidence.json) · [Initial rejected-candidate measurements](measurements-v1.json) · [Confirmation samples](measurements-v2.json)

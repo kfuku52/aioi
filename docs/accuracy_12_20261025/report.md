@@ -121,16 +121,50 @@ DL/DTLXは全112入力でRFが同じだった。
 単独修正の検証後、公開された `3d825c9` と樹形候補生成の `0ac8c26` を通常mergeで
 保全した。人からチャット間調整の許可を得て、速度担当の採用3案 `dd4601c6` と
 RAM担当の採用4案 `61153d1` を同じsourceへまとめた。各担当の単独測定は履歴として
-保持し、統合版0.1.9-devを実際に構築して共通検証する。今回の精度採用分は上記の
+保持し、統合版0.1.9-devを実際に構築して共通検証した。今回の精度採用分は上記の
 HKY/GTR修正だけで、実験NNI枝追加は含めていない。
 
 最初の統合版はnative58/59で、CLI compile definitionの版更新漏れにより
 `version_contract` だけが失敗した。この試行は `integrated-release-v9/` に保存した。
 CMakeのCLI版を `PROJECT_VERSION` から生成するよう修正し、数値コードを変えず
-`integrated-release-v9-r2/` と `integrated-safety-v9-r2/` へ再実行する。
+`integrated-release-v9-r2/` と `integrated-safety-v9-r2/` へ再実行した。
 ソースscope照合は元の樹形候補kernelの保持、各採用commitの製品差分、
 原仕様21 SHA、schemaと依存lockの不変を確認した。
 
 配布検証の各段階で固定pre-push main `0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f`
 からorigin/mainが進んだ場合は、その先の検証を止める。最終の成績と数値監査は
 統合版の実際のバイナリに対して記録する。単独修正の成績を統合版の成績として扱わない。
+
+## 統合版0.1.9-devの最終結果
+
+[共通検証の機械可読証拠](integrated_evidence.json)と
+[実バイナリの五手法詳細表](integrated_five_method_comparison.md)を保存した。
+Release native59/59、数学参照を含む72/72、assert有効Debug-O1の
+全core・BEAGLE・CPU plugin ASan/UBSan59/59がpass。
+インストール後の版・JSON・history・trace契約と空PATH実行もpassした。
+macOSのleak detectionはOFFで、Linuxの結果とは区別する。
+
+五手法は各112入力・20family、合計560/560 success、再利用0。
+partial/failed/timeout/missing/late/unavailableはすべて0で、共通組112。
+RFはGeneRax DL .129993、GeneRax DTL .098071、aioi DL .133551、
+aioi DTL .104577、aioi DTLX .086614。family等重みである。
+独立560 key/inventory、RF1120件、native336件のschema・予算・trace・
+独立DNA pruning・固定状態replayがpassした。最大誤差は独立pruning1.73e-11、
+fresh-state1.82e-12、最終dense調停1.14e-13。
+
+単独修正版との560組は全RFが一致し、native336組のobjectiveと評価回数も差0。
+GTR+G4とHKYの回復は最終版でもexit0、独立pruning差2.28e-13/5.69e-13、
+fresh-state差0だった。一般的なRF改善の主張は追加しない。
+
+速度の最終17条件は272実行記録・17割当probeの独立監査を通り、
+全条件の退行上限と3案それぞれの改善条件を満たした。RAMは18条件216実行、
+測定90組とwarmup18組の出力が一致し、指定RSS/CPU gateを通過した。
+例として最終版の1000葉DTLX勾配は201.531→8.141 MiB、10,000配列の
+パターン圧縮は352.375→243.281 MiBだった。これらはkernelの結果であり、
+一般的な推論全体の高速化やRAM削減とは呼ばない。比較元と他案の統合範囲は
+証拠に記録し、単独RAM版の古い測定値で置き換えない。
+
+最終Release SHA-256は
+`322bf7703808e2e2efd341ae8a10e2ec7ef00da435046898b1f1bdab7cb5aacc`。
+製品数値sourceは `659e750` から不変で、配布前に全source manifestを再照合した。
+初回版契約失敗とbenchmark用archiveの初回不足は別試行として保存している。

@@ -1,5 +1,31 @@
 # 5手法の共通比較
 
+<!-- BEGIN COMBINED DELIVERY 20261025 -->
+## 0.1.9-dev共通統合版（2026-10-25）
+
+固定main `0ac8c26` に速度3案・RAM4案・HKY/GTR境界修正を統合した実Releaseを使用。
+既存112入力・20family、全560枠success、partial/failed/timeout/missing/late/unavailable各0、
+再利用0、5手法共通組112。各入力1回、JC/ML/seed0/SPR5/K24/100round/CPU1、
+共通wall60秒・aioi総評価上限500000。平均はfamily等重みである。
+
+| 手法 | success/予定 | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .1300 | .1755 | 11.2703 |
+| GeneRax DTL | 112/112 | .0981 | .1833 | 11.3131 |
+| aioi DL | 112/112 | .1336 | .3159 | 6.7146 |
+| aioi DTL | 112/112 | .1046 | .3240 | 6.7360 |
+| aioi DTLX | 112/112 | .0866 | .9540 | 8.3039 |
+
+同じwall上限は同じ実消費時間・CPU・評価回数ではない。wall/RSSは記述値であり、
+旧表との差から推論全体の速度・RAM優位を主張しない。一般RF改善も確認していない。
+全560 key/inventory、独立RF1120、native336 pruning/fresh-stateの監査がpass。
+通常59/59・数学参照込み72/72・full Debug-O1 ASan/UBSan59/59、installed空PATH契約もpass。
+初回版契約失敗と不足archive試行は保存し、成功結果へ置き換えていない。
+[全条件と限界](accuracy_12_20261025/integrated_five_method_comparison.md) ·
+[共通検証証拠](accuracy_12_20261025/integrated_evidence.json) ·
+[精度12案の採否](accuracy_12_20261025/report.md)
+<!-- END COMBINED DELIVERY 20261025 -->
+
 <!-- BEGIN ACCURACY TWELVE 20261025 -->
 ## 推定精度12案の評価と0.1.7-dev回帰（2026-10-25）
 

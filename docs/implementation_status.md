@@ -1,5 +1,38 @@
 # Implementation status
 
+<!-- BEGIN COMBINED DELIVERY 20261025 -->
+## Combined 0.1.9-dev delivery (2026-10-25)
+
+Preserve fixed main `0ac8c26` and integrate the separately reviewed runtime
+P02/P11/P12, RAM04/06/09/11 and reproduced HKY/GTR bounded-log repair.
+The experimental adjacent-branch NNI change is excluded after fresh-family RF
+regression. External bounds, models, public formats and schemas are preserved.
+CLI version now derives from CMake PROJECT_VERSION after a preserved initial
+58/59 metadata-contract failure; no numerical code was changed for that retry.
+
+Actual final-source Release native59/59, mathematical-reference plus native72/72,
+assert-enabled Debug-O1 full core/BEAGLE/CPU-plugin ASan+UBSan59/59, installed
+version/JSON/history/trace and empty-PATH contracts pass. macOS leak detection
+is off. The 17-cell runtime gate and 18-cell/216-process RAM gate pass with
+exact scientific outputs; these are kernel benefits, not general whole-inference
+runtime or process-peak guarantees. Original bundle21 hashes match.
+
+Actual final-binary standing five-method refresh: 112 inputs/20 families,
+560 success, reused0, all partial/failed/timeout/missing/late/unavailable0.
+Independent key/inventory560, RF1120 and native336 pruning/fixed-state audits
+pass. Compared with the standalone repair, all560 RF pairs and native336
+objectives/evaluation counts match exactly. GTR/HKY recovery is independently
+verified again. Common60-second ceilings do not match consumed time/CPU/work;
+no general RF improvement is established. Baseline-archive setup failure and
+superseded missing workflows remain separately documented.
+
+[Final evidence and provenance](accuracy_12_20261025/integrated_evidence.json) ·
+[Five methods](accuracy_12_20261025/integrated_five_method_comparison.md) ·
+[Twelve accuracy decisions](accuracy_12_20261025/report.md) ·
+[Runtime decisions](performance_12_20261025/report.md) ·
+[RAM decisions](ram_20261025/report.md)
+<!-- END COMBINED DELIVERY 20261025 -->
+
 <!-- BEGIN ACCURACY TWELVE 20261025 -->
 ## Twelve inference-accuracy proposals (2026-10-25)
 

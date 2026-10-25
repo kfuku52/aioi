@@ -20854,7 +20854,7 @@
     }
   ],
   "current_joint_candidate": {
-    "status": "pending",
+    "status": "pass",
     "new_proposals": [
       "p02",
       "p11",
@@ -20864,17 +20864,20 @@
       "p10"
     ],
     "joint_base": "0ac8c26",
-    "version_observed_at_readout": "0.1.8-dev",
+    "version_observed_at_readout": "0.1.9-dev",
     "checks": {
-      "actual_shared_17_cell_kernel_panel": "pending",
-      "native_CTest": "pending",
-      "reference_CTest": "pending",
-      "sanitizers": "pending",
-      "installed_contracts": "pending",
-      "completed_inference_controls": "pending",
-      "five_method_refresh": "pending"
+      "actual_shared_17_cell_kernel_panel": "17 cells,272 records,17 exact probes; all gates pass",
+      "native_CTest": "59/59",
+      "reference_CTest": "72/72",
+      "sanitizers": "59/59 full Debug-O1 ASan/UBSan, macOS leaks off",
+      "installed_contracts": "pass including empty PATH",
+      "completed_inference_controls": "336 completed standing native outputs plus targeted GTR/HKY recovery, audited",
+      "five_method_refresh": "560/560 success, reused0; all other statuses0"
     },
-    "limitation": "No historical check is certification of the current joint candidate. Its shared pipeline must provide separate source/binary identities and results."
+    "limitation": "Final joint-source gates are separate from historical screening and do not establish general whole-inference speedup.",
+    "version_observed_at_initial_readout": "0.1.8-dev",
+    "final_evidence_reference": "../accuracy_12_20261025/integrated_evidence.json",
+    "updated_by": "Accuracy coordinator, actual integrated evidence; historical sections preserved"
   },
   "raw_records": [
     {
