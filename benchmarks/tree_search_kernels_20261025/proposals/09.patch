@@ -1,0 +1,49 @@
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -30,6 +30,7 @@
+     struct ShapeHash {std::uint64_t mask=~std::uint64_t{0};std::size_t operator()(const ShapeKey&) const noexcept;};
+     Tree source_,candidate_;
+     std::vector<NodeId> order_;
++    std::vector<std::size_t> order_rank_,targets_;
+     std::vector<bool> pruned_;
+     std::vector<std::size_t> distance_;
+     std::vector<std::pair<NodeId,Node>> undo_;
+@@ -50,9 +51,10 @@
+     return hash&mask;
+ }
+ SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fingerprint_mask):source_(tree),candidate_(tree),
+-    order_(postorder(tree)),pruned_(tree.nodes.size()),distance_(tree.nodes.size()),
++    order_(postorder(tree)),order_rank_(radius?tree.nodes.size():0),pruned_(tree.nodes.size()),distance_(tree.nodes.size()),
+     dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
+     TimingScope timing(TimingPhase::spr_generation);
++    if(radius_) for(std::size_t i=0;i<order_.size();++i) order_rank_[order_[i]]=i;
+     std::unordered_map<std::string,std::uint64_t> labels;
+     for(auto id:order_) if(tree.nodes[id].leaf()) {
+         const auto [entry,inserted]=labels.emplace(tree.nodes[id].label,next_token_);
+@@ -100,17 +102,23 @@
+             std::fill(pruned_.begin(),pruned_.end(),false);std::vector<NodeId> stack{u};
+             while(!stack.empty()) {const auto id=stack.back();stack.pop_back();pruned_[id]=true;for(auto child:source_.nodes[id].children) stack.push_back(child);}
+             std::fill(distance_.begin(),distance_.end(),source_.nodes.size());distance_[p]=0;
++            targets_.clear();if(radius_) targets_.push_back(order_rank_[p]);
+             std::queue<NodeId> pending;pending.push(p);
+             while(!pending.empty()) {
+                 const auto id=pending.front();pending.pop();
+                 if(radius_&&distance_[id]>=radius_) continue;
+                 auto adjacent=source_.nodes[id].children;if(source_.nodes[id].parent) adjacent.push_back(*source_.nodes[id].parent);
+-                for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
++                for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);if(radius_) targets_.push_back(order_rank_[neighbor]);}
+             }
++            // Reachable target positions retain the exact legacy postorder.
++            // If every node was reached, the existing order needs no sorting.
++            if(targets_.size()==order_.size()) targets_.clear();
++            else std::sort(targets_.begin(),targets_.end());
+             target_=0;ready_=true;
+         }
+-        while(target_<order_.size()) {
+-            rollback();const auto w=order_[target_++];
++        while(target_<(targets_.empty()?order_.size():targets_.size())) {
++            rollback();const auto position=targets_.empty()?target_:targets_[target_];++target_;
++            const auto w=order_[position];
+             if(w==source_.root||w==p||pruned_[w]||(radius_&&distance_[w]>radius_)) continue;
+             const auto parent=w==v?g:*source_.nodes[w].parent;
+             for(auto id:{u,p,g,v,w,parent}) if(std::none_of(undo_.begin(),undo_.end(),[&](const auto& item){return item.first==id;})) {undo_.emplace_back(id,candidate_.nodes[id]);traversal_.touch(id);}

@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py", line 593, in <module>
+    main()
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py", line 510, in main
+    data = datasets(cfg)
+           ^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py", line 185, in datasets
+    relative = str(p.relative_to(base))
+                   ^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/python/lib/python3.12/pathlib.py", line 682, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/inside-reuse-heldout/data/pure-00/species.nwk' is not in the subpath of '/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout'

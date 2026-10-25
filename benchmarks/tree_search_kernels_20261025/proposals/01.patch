@@ -1,0 +1,25 @@
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -99,13 +99,15 @@
+         if(!ready_) {
+             std::fill(pruned_.begin(),pruned_.end(),false);std::vector<NodeId> stack{u};
+             while(!stack.empty()) {const auto id=stack.back();stack.pop_back();pruned_[id]=true;for(auto child:source_.nodes[id].children) stack.push_back(child);}
+-            std::fill(distance_.begin(),distance_.end(),source_.nodes.size());distance_[p]=0;
+-            std::queue<NodeId> pending;pending.push(p);
+-            while(!pending.empty()) {
+-                const auto id=pending.front();pending.pop();
+-                if(radius_&&distance_[id]>=radius_) continue;
+-                auto adjacent=source_.nodes[id].children;if(source_.nodes[id].parent) adjacent.push_back(*source_.nodes[id].parent);
+-                for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
++            if(radius_) {
++                std::fill(distance_.begin(),distance_.end(),source_.nodes.size());distance_[p]=0;
++                std::queue<NodeId> pending;pending.push(p);
++                while(!pending.empty()) {
++                    const auto id=pending.front();pending.pop();
++                    if(distance_[id]>=radius_) continue;
++                    auto adjacent=source_.nodes[id].children;if(source_.nodes[id].parent) adjacent.push_back(*source_.nodes[id].parent);
++                    for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
++                }
+             }
+             target_=0;ready_=true;
+         }

@@ -1,0 +1,27 @@
+--- a/src/search/nni_candidates.cpp
++++ b/src/search/nni_candidates.cpp
+@@ -16,7 +16,13 @@
+ NniCandidates::NniCandidates(const Tree& tree):candidate_(tree),order_(postorder(tree)) {
+     TimingScope timing(TimingPhase::nni_generation);
+     std::set<std::string> labels;
+-    for(auto id:order_) if(tree.nodes[id].leaf()&&!labels.insert(tree.nodes[id].label).second) deduplicate_=true;
++    std::size_t eligible=0;
++    for(auto id:order_) {
++        const auto& node=tree.nodes[id];
++        if(node.leaf()) {if(!labels.insert(node.label).second) deduplicate_=true;}
++        else if(node.parent) order_[eligible++]=id;
++    }
++    order_.resize(eligible);
+ }
+ bool NniCandidates::next() {
+     TimingScope timing(TimingPhase::nni_generation);
+@@ -24,8 +30,7 @@
+     auto edit=[&] {traversal_.touch(move_.child);traversal_.touch(*candidate_.nodes[move_.child].parent);apply_nni(candidate_,move_);};
+     while(index_<order_.size()) {
+         if(active_) {edit();active_=false;}
+-        const auto id=order_[index_];const auto& node=candidate_.nodes[id];
+-        if(node.leaf()||!node.parent) {++index_;which_=0;continue;}
++        const auto id=order_[index_];
+         move_={id,which_++};if(which_==2) {++index_;which_=0;}
+         edit();active_=true;
+         if(deduplicate_&&!keys_.insert(canonical_newick(candidate_,false)).second) continue;

@@ -1,0 +1,46 @@
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -30,7 +30,7 @@
+     struct ShapeHash {std::uint64_t mask=~std::uint64_t{0};std::size_t operator()(const ShapeKey&) const noexcept;};
+     Tree source_,candidate_;
+     std::vector<NodeId> order_;
+-    std::vector<bool> pruned_;
++    std::vector<std::size_t> subtree_begin_;
+     std::vector<std::size_t> distance_;
+     std::vector<std::pair<NodeId,Node>> undo_;
+     std::vector<ShapeKey> dependencies_;
+@@ -50,9 +50,15 @@
+     return hash&mask;
+ }
+ SprCandidates::Impl::Impl(const Tree& tree,std::size_t radius,std::uint64_t fingerprint_mask):source_(tree),candidate_(tree),
+-    order_(postorder(tree)),pruned_(tree.nodes.size()),distance_(tree.nodes.size()),
++    order_(postorder(tree)),subtree_begin_(tree.nodes.size()),distance_(tree.nodes.size()),
+     dependencies_(tree.nodes.size()),tokens_(tree.nodes.size()),leaves_(tree.nodes.size()),shapes_(0,ShapeHash{fingerprint_mask}),radius_(radius) {
+     TimingScope timing(TimingPhase::spr_generation);
++    // Every subtree occupies a contiguous interval in this DFS postorder.
++    // Retain its first index; its final index is cut_ during enumeration.
++    for(std::size_t i=0;i<order_.size();++i) {
++        const auto id=order_[i];subtree_begin_[id]=i;
++        for(auto child:tree.nodes[id].children) subtree_begin_[id]=std::min(subtree_begin_[id],subtree_begin_[child]);
++    }
+     std::unordered_map<std::string,std::uint64_t> labels;
+     for(auto id:order_) if(tree.nodes[id].leaf()) {
+         const auto [entry,inserted]=labels.emplace(tree.nodes[id].label,next_token_);
+@@ -97,8 +103,6 @@
+         const auto p=*source_.nodes[u].parent,g=*source_.nodes[p].parent;
+         const auto v=source_.nodes[p].children[source_.nodes[p].children[0]==u?1:0];
+         if(!ready_) {
+-            std::fill(pruned_.begin(),pruned_.end(),false);std::vector<NodeId> stack{u};
+-            while(!stack.empty()) {const auto id=stack.back();stack.pop_back();pruned_[id]=true;for(auto child:source_.nodes[id].children) stack.push_back(child);}
+             std::fill(distance_.begin(),distance_.end(),source_.nodes.size());distance_[p]=0;
+             std::queue<NodeId> pending;pending.push(p);
+             while(!pending.empty()) {
+@@ -111,7 +115,7 @@
+         }
+         while(target_<order_.size()) {
+             rollback();const auto w=order_[target_++];
+-            if(w==source_.root||w==p||pruned_[w]||(radius_&&distance_[w]>radius_)) continue;
++            if(w==source_.root||w==p||(target_-1>=subtree_begin_[u]&&target_-1<=cut_)||(radius_&&distance_[w]>radius_)) continue;
+             const auto parent=w==v?g:*source_.nodes[w].parent;
+             for(auto id:{u,p,g,v,w,parent}) if(std::none_of(undo_.begin(),undo_.end(),[&](const auto& item){return item.first==id;})) {undo_.emplace_back(id,candidate_.nodes[id]);traversal_.touch(id);}
+             move_={u,w};apply_spr(candidate_,move_);

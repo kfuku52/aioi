@@ -1,0 +1,45 @@
+[
+  {
+    "name": "sanitize-configure",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/worktrees/snapshot/aioi",
+      "-B",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-sanitize",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-O1 -g",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_SANITIZERS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "sanitize-build",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-sanitize",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0
+  },
+  {
+    "name": "sanitize-ctest",
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-sanitize",
+      "--output-on-failure",
+      "--parallel",
+      "2",
+      "-R",
+      "compact|sequence_|aa_correctness|model_correctness|beagle_kernel|edge_exact|shared_root"
+    ],
+    "exit_code": 0
+  }
+]

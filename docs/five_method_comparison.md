@@ -171,6 +171,186 @@ AA対照のtimeoutはAA-16のaioi DTLX。時間・RFの共通組列はAA-8だけ
 
 # 5手法の共通比較
 
+<!-- BEGIN GCC15 REPAIR 0.1.12 -->
+## 2026-10-26 GCC15互換修正後（0.1.12-dev）
+
+AVXの命令セット指定と、積和を融合しない算術規約を分離した実0.1.12-devの新規比較。既存112入力/20family・全5手法、macOS arm64/CPU1、各1反復、60秒whole-command上限、aioi総評価上限500000、SPR半径5/K24/100 rounds、seed0。560/560 success、partial/timeout/failed/missing/other各0、reuse/import0、共通success112/112。時間はfamily等重みの記述値で、Intelの速度予測に使わない。共通wall上限は同じ消費CPU・評価回数ではない。
+
+| 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1734 | 11.2630 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1808 | 11.3091 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3132 | 6.6036 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3172 | 6.6275 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9544 | 8.2713 | 0.1716 |
+
+[全readout](validation/beagle-gcc15-repair-20261026/five-comparison.md)、[実engine/library/input hash](validation/beagle-gcc15-repair-20261026/five-protocol.json)、[修正・検証](beagle_gcc15_repair_20261026.md)。直前0.1.11の追加AA比較は9成功/1 AA16-DTLX timeout、共通success1/2、独立監査570 keys/1138 RF/341 fresh状態を通過した。これは0.1.11の結果として保持し、0.1.12のAA timingに読み替えない。
+<!-- END GCC15 REPAIR 0.1.12 -->
+
+<!-- BEGIN INTEL COMPACT DELIVERY 0.1.11 -->
+## 2026-10-25 compact/AVXと最新mainの統合検証（0.1.11-dev）
+
+main `13b0270`（0.1.10-dev）の改善を保持して統合した実0.1.11-devで、既存112入力/20familyの全五手法を新規実行した。macOS arm64・CPU1、各1反復、共通60秒wall上限、aioi総評価上限500000、SPR半径5/K24/100 rounds、seed0。560/560 success、partial/timeout/failed/missing/other各0、再利用/import0、五手法共通success組112/112。共通wall上限は同じ消費CPU・評価回数を意味しない。時間はfamily内平均後のfamily等重みで、この統合版からIntelの高速化倍率を推測しない。
+
+| 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1717 | 11.2650 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1787 | 11.3073 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3060 | 6.5454 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3095 | 6.5711 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9323 | 8.2029 | 0.1716 |
+
+[全条件readout](validation/intel-beagle-push-20261025/five-comparison.md)、[実engine/library/input/collector hash](validation/intel-beagle-push-20261025/five-protocol.json)、[配布検証](validation/intel-beagle-push-20261025.json)。先行0.1.8-devのIntel対応測定・AA補助比較は下の履歴に保持する。
+<!-- END INTEL COMPACT DELIVERY 0.1.11 -->
+
+<!-- BEGIN INTEL COMPACT 20261025 -->
+<a id="intel-compact-20261025"></a>
+## 2026-10-25 Intel向けcompact tip・AVX改良後（0.1.8-dev）
+
+Intelで検証したsourceと同じ改良を含む実installed candidateで、既存の全5手法を新しいtiming epochで再実行した。ここは**Apple M2 Max・macOS arm64での科学回帰**であり、IntelのGeneRax速度比較ではない。各入力1反復、CPU1、共通60秒wall上限、aioi総評価上限500000（探索499971＋最終予約）、SPR半径5、100 rounds/K24、seed0。共通wall上限は同じ消費時間・CPU時間・評価回数を意味しない。既存cohortの再検証で、新しい独立accuracy cohortではない。
+
+standing112入力/20family＝560/560 success、partial/timeout/failed/missing/unavailable/late-output各0。5手法共通success組112/112、過去timing再利用・import各0。平均はfamily内平均後のfamily等重み。
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通組RF | quartet誤り | 共通組wall s | peak MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.1300 | 0.0628 | 0.1836 | 11.2783 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.0981 | 0.0466 | 0.1974 | 11.3160 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.1336 | 0.0667 | 0.3273 | 6.6552 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.1046 | 0.0510 | 0.3234 | 6.6748 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.0866 | 0.0426 | 0.9721 | 8.2193 |
+
+AAは既存LG+G4+Iの8/16taxaの2入力/2family、10枠中9 success・1 timeout、partial/failed/missing/other各0、再利用・import各0。AA16のaioi DTLXが60秒timeoutであり、検証済みsuccess出力へ置き換えていない。5手法共通success組は1/2（AA8）。下表の共通組値はAA8だけ、全attempt中央値は2入力を含む。
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通組RF | 共通組wall s | 全attempt wall中央値 s |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 7.7647 | 18.8279 |
+| GeneRax_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 7.6548 | 18.2990 |
+| aioi_DL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 13.7583 | 21.8672 |
+| aioi_DTL | 2 / 0 / 0 / 0 / 0 / 0 | 0.0000 | 13.6065 | 21.9763 |
+| aioi_DTLX | 1 / 0 / 1 / 0 / 0 / 0 | 0.0000 | 28.9264 | 44.4658 |
+
+独立監査は570 execution key/inventory、1138 RF、228 GeneRax model/rate契約、341 native schema/budget/trace/最終DTL、336独立JC、5独立AA/Gamma-I、341 fresh固定状態を通過した。原bundle21 hashesとbaseline2037ファイルも維持した。collector生成AA表の冒頭にある「DNA LG」はテンプレートの表示誤記で、suite・入力・実行モデル・独立AA検査はAAである。
+
+[standing全条件](validation/intel-beagle-compact-20261025/five-comparison.md)、[AA全枠](validation/intel-beagle-compact-20261025/five-aa-comparison.md)、[厳密なengine/library/input/collector hash](validation/intel-beagle-compact-20261025/five-protocol.json)、[独立監査](validation/intel-beagle-compact-20261025/five-audit.json)。生結果と出力inventoryは `benchmarks/results/intel-beagle-compact-20261025/five-v4/`・`five-cache-v4/`、AAは `five-aa-v4/`・`five-aa-cache-v4/`。Intelでのbaseline対応反復・実際の効果・限界は[実装報告](intel_beagle_compact_20261025.md)を参照。過去の表は維持した。
+<!-- END INTEL COMPACT 20261025 -->
+
+<!-- BEGIN CI REPAIR 20261025 -->
+## 0.1.10-dev CI追補（2026-10-25）
+
+推論数値コードは0.1.9-devと同一で、版情報と安全性CIのassert有効Debug-O1指定を更新。
+実際の新バイナリで全560枠success、再利用0、partial/failed/timeout/missing/late/unavailable各0。
+既存112入力・20family、5手法共通112組、各入力1回・CPU1・JC/ML/SPR5/K24/100round、
+共通wall60秒、aioi評価上限500000。平均はfamily等重みである。
+
+| 手法 | success/予定 | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .1300 | .1724 | 11.2665 |
+| GeneRax DTL | 112/112 | .0981 | .1791 | 11.3063 |
+| aioi DL | 112/112 | .1336 | .3100 | 6.6878 |
+| aioi DTL | 112/112 | .1046 | .3116 | 6.7180 |
+| aioi DTLX | 112/112 | .0866 | .9360 | 8.2442 |
+
+wall/RSSは記述値で、共通上限は消費時間・CPU・評価数の一致を意味しない。
+RF改善や推論全体の速度優位は確認していない。独立RF1120、native336のpruning/replayがpass。
+通常59/59・参照込み72/72・Mac full ASan/UBSan59/59、installed空PATH契約もpass。
+0.1.9のLinux GTR timeoutを保存し、全test・60秒制限・sanitizer/leak検査を保持したCIを追補した。
+[全条件](accuracy_12_20261025/ci_repair_five_method_comparison.md) ·
+[実行証拠とCI修正範囲](accuracy_12_20261025/ci_repair_evidence.json)
+<!-- END CI REPAIR 20261025 -->
+
+<!-- BEGIN COMBINED DELIVERY 20261025 -->
+## 0.1.9-dev共通統合版（2026-10-25）
+
+固定main `0ac8c26` に速度3案・RAM4案・HKY/GTR境界修正を統合した実Releaseを使用。
+既存112入力・20family、全560枠success、partial/failed/timeout/missing/late/unavailable各0、
+再利用0、5手法共通組112。各入力1回、JC/ML/seed0/SPR5/K24/100round/CPU1、
+共通wall60秒・aioi総評価上限500000。平均はfamily等重みである。
+
+| 手法 | success/予定 | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .1300 | .1755 | 11.2703 |
+| GeneRax DTL | 112/112 | .0981 | .1833 | 11.3131 |
+| aioi DL | 112/112 | .1336 | .3159 | 6.7146 |
+| aioi DTL | 112/112 | .1046 | .3240 | 6.7360 |
+| aioi DTLX | 112/112 | .0866 | .9540 | 8.3039 |
+
+同じwall上限は同じ実消費時間・CPU・評価回数ではない。wall/RSSは記述値であり、
+旧表との差から推論全体の速度・RAM優位を主張しない。一般RF改善も確認していない。
+全560 key/inventory、独立RF1120、native336 pruning/fresh-stateの監査がpass。
+通常59/59・数学参照込み72/72・full Debug-O1 ASan/UBSan59/59、installed空PATH契約もpass。
+初回版契約失敗と不足archive試行は保存し、成功結果へ置き換えていない。
+[全条件と限界](accuracy_12_20261025/integrated_five_method_comparison.md) ·
+[共通検証証拠](accuracy_12_20261025/integrated_evidence.json) ·
+[精度12案の採否](accuracy_12_20261025/report.md)
+<!-- END COMBINED DELIVERY 20261025 -->
+
+<!-- BEGIN ACCURACY TWELVE 20261025 -->
+## 推定精度12案の評価と0.1.7-dev回帰（2026-10-25）
+
+12サブエージェントの独立評価から、実際に再現したHKY/GTRの内部境界丸めによる
+推定失敗を修正した。一般的なRF改善は確認していない。
+並行main統合前の単独修正バイナリのstandingは112入力・20family、全560枠success、再利用0。
+失敗・部分結果・timeout・missing・late・unavailableはすべて0。
+
+| 手法 | 成功/予定 | family平均RF↓ | 平均wall秒 | 平均peak RSS MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .129993 | .274448 | 11.2980 |
+| GeneRax DTL | 112/112 | .098071 | .279517 | 11.3397 |
+| aioi DL | 112/112 | .133551 | .418134 | 6.8447 |
+| aioi DTL | 112/112 | .104577 | .413673 | 6.8553 |
+| aioi DTLX | 112/112 | .086614 | 1.263088 | 8.2408 |
+
+各入力1反復、JC/ML/seed0/SPR5/K24/100round/1worker、共通wall60秒、
+native上限500000評価。全手法の出力がある112/112入力を保持し、familyを等重みとした。
+上限の一致は実際の消費時間・CPU・評価数の一致ではない。背景の長時間推論があり、
+新しいwall/RSSは記述値で、速度・メモリ優位を主張しない。
+
+別途、新規20family・112入力にも全5手法を適用し、基準版とNNI隣接枝追加版を比較した。
+両パネル560/560 success。実験版のGeneRax224枠だけは、同日の基準実行とexact key・
+完全inventoryが一致するため再利用した。native336枠は実験版でも新規実行。
+この同一cohort内のfamily平均RFは以下のとおり。
+
+| 手法 | 基準RF↓ | NNI実験版RF↓ | 実験版−基準 |
+|---|---:|---:|---:|
+| GeneRax DL | .107531 | .107531 | 0 |
+| GeneRax DTL | .041065 | .041065 | 0 |
+| aioi DL | .111138 | .111138 | 0 |
+| aioi DTL | .043478 | .049247 | +.005769 |
+| aioi DTLX | .038381 | .038381 | 0 |
+
+新規cohortのDTL悪化で事前条件を満たさず、NNI案は本体へ入れない。
+3パネル計1680枠（1456新規実行、224 exact再利用）を保持した。
+古い日付のタイミングは再利用していない。新規とstandingは異なるcohortで、
+両者の平均RFを直接比較して改善と判断しない。
+[12案・採否・検証と限界](accuracy_12_20261025/report.md) ·
+[再現手順](../benchmarks/accuracy_12_20261025/README.md)
+<!-- END ACCURACY TWELVE 20261025 -->
+
+<!-- BEGIN TREE SEARCH KERNELS 20261025 -->
+## 2026-10-25 樹形候補生成の改善後（0.1.8-dev）
+
+比較元main `3d825c9b5753b2a47c93d69879f5966c7b5d1ee8` に5案を適用した実installed binaryで、新規timing epochの全5手法を実行した。既存112入力/20familyの回帰suiteであり、新しい独立accuracy cohortではない。560/560 success、partial/failed/timeout/missing/unavailable/late-output各0、過去結果再利用0、共通組112。各入力1反復、CPU1、60秒whole-command上限、aioi総評価上限500000、SPR半径5、100 rounds/K24、seed0。同じwall上限は同じ実消費時間・CPU時間・評価回数ではない。平均はfamily内平均後のfamily等重み。
+
+| 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.2078 | 11.2718 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.2131 | 11.3187 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3290 | 6.7329 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3316 | 6.7519 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9816 | 8.3844 | 0.1716 |
+
+全keyとinventory560、独立RF1120、GeneRax契約224、native schema/budget/trace/最終DTL336、独立JC336、fresh fixed-state336を監査し通過した。kernelでは最大52.49%短縮したが、実CLI対応7組の全体時間比はDL1.0061/DTL1.0132/DTLX1.0050で、この小規模入力に全推論高速化の証拠はない。過去の表は削除・上書きしていない。
+
+[条件別・全readout](tree_search_kernels_20261025/evidence/five-comparison.md)、[protocol/engine/library hash](tree_search_kernels_20261025/evidence/five-protocol.json)、[独立監査](tree_search_kernels_20261025/evidence/five-audit.json)、[12案と性能の限界](tree_search_kernels_20261025/report.md)。生結果は `benchmarks/results/tree-search-kernels-20261025/five/`、厳密な実行keyと出力inventoryは同 `five-cache/`。
+<!-- END TREE SEARCH KERNELS 20261025 -->
+<!-- BEGIN RAM 20261025 -->
+## RAM adoption gate (2026-10-25)
+
+Twelve individual reviews selected four RAM changes. Native 52/52;18 cells,90 measured pairs (108 including warmups),216 successful attempts, exact scientific outputs and the registered RAM/CPU gates pass. This is a setup/kernel comparison against3d825c9, not a new full-inference or maximum-scale claim. Common merged-source verification and its actual-binary five-method comparison are pending; historical panels below remain unchanged. RQ-09/M6 remains partial.
+
+[Report](ram_20261025/report.md) · [Evidence](ram_20261025/evidence.json)
+<!-- END RAM 20261025 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
 
@@ -301,3 +481,18 @@ XはX1不一致モデルでありMSCと同一視しない。
 共有前0.1.5候補の別1120件も保存しており、最終候補の1120件に混ぜない。
 未採用の全サイズ共有候補は5手法測定前に置き換え、計画1120件をnot-run-supersededとして別記した。
 旧時間を新規対応付き測定として扱わない。
+
+
+## 2026-10-25: candidate-frontier sequence preparation
+
+Actual new binary `04c86051ee2e1c0de154ed678140a0a3c8ffe85aab2e06973340f015a5394cf8` (0.1.7-dev). Standing112 inputs/20 independent families; all-five common outputs112, all-five-success112. Fresh measurements for all methods; reused/imported0. Same60-second wall ceilings, aioi500000 evaluations, one repetition, CPU1worker. Equal ceilings do not imply equal consumed time or evaluation work.
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通組 RF↓ | 共通組 平均wall秒 | 共通組 平均peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.129993 | 0.185876 | 11.269531 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.098071 | 0.193222 | 11.317676 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.133551 | 0.323723 | 6.727734 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.104577 | 0.327535 | 6.744824 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.086614 | 0.975489 | 8.345020 |
+
+Family-balanced common-output means; all statuses and denominators, baseline comparison, exact-output/SciPy/fixed-state audits and timing limits are in [the study](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). Single-repetition full-inference times are descriptive.

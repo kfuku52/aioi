@@ -1,0 +1,86 @@
+{
+  "compiler": "x86_64-conda-linux-gnu-g++ (conda-forge gcc 15.2.0-20) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "source_sha256": "683d7e52409f8405353159b6729874ac9a04626ef357de5fff2276adc02e9baf",
+  "results": [
+    {
+      "name": "original",
+      "command": [
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++20",
+        "-O3",
+        "-fPIC",
+        "-DPACKAGE_VERSION=\"4.1.0\"",
+        "-DPLUGIN_VERSION=\"41\"",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4/beagle-overlay",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle/libhmsbeagle",
+        "-c",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-candidate-v4/cmake/beagle_avx20.cpp",
+        "-o",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15-probe/original.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "original-v3",
+      "command": [
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++20",
+        "-O3",
+        "-fPIC",
+        "-DPACKAGE_VERSION=\"4.1.0\"",
+        "-DPLUGIN_VERSION=\"41\"",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4/beagle-overlay",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle/libhmsbeagle",
+        "-march=x86-64-v3",
+        "-c",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-candidate-v4/cmake/beagle_avx20.cpp",
+        "-o",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15-probe/original-v3.o"
+      ],
+      "exit_code": 1
+    },
+    {
+      "name": "contract-off",
+      "command": [
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++20",
+        "-O3",
+        "-fPIC",
+        "-DPACKAGE_VERSION=\"4.1.0\"",
+        "-DPLUGIN_VERSION=\"41\"",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4/beagle-overlay",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle/libhmsbeagle",
+        "-ffp-contract=off",
+        "-c",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15-probe/beagle_avx20-fp-contract.cpp",
+        "-o",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15-probe/contract-off.o"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "contract-off-v3",
+      "command": [
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15/bin/x86_64-conda-linux-gnu-g++",
+        "-std=c++20",
+        "-O3",
+        "-fPIC",
+        "-DPACKAGE_VERSION=\"4.1.0\"",
+        "-DPLUGIN_VERSION=\"41\"",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4/beagle-overlay",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle",
+        "-I/opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/source-beagle/libhmsbeagle",
+        "-march=x86-64-v3",
+        "-ffp-contract=off",
+        "-c",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15-probe/beagle_avx20-fp-contract.cpp",
+        "-o",
+        "/opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/gcc15-probe/contract-off-v3.o"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

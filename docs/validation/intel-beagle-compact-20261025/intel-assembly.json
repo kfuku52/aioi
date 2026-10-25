@@ -1,0 +1,14 @@
+{
+  "symbol": "000000000007c070 <(anonymous namespace)::Avx20::calcStatesPartials(double*, int const*, double const*, double const*, double const*, int, int)>:",
+  "instruction_counts": {
+    "vmulpd": 21,
+    "vaddpd": 21,
+    "vfmadd132pd": 0,
+    "vfmadd213pd": 0,
+    "vfmadd231pd": 0,
+    "vzeroupper": 1
+  },
+  "avx_without_fma": true,
+  "disassembly_file": "benchmarks/results/intel-beagle-compact-20261025/avx-v4-disassembly.txt",
+  "note": "Function-local inspection; CPU dispatch also exercised by native Intel exact-resource tests. No physical pre-AVX machine tested."
+}

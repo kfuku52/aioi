@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-26",
+  "version": "0.1.12-dev",
+  "pre_push_remote_sha": "91ed26d1fbdede2a6fcb1b7d31ff24503d6cdc92",
+  "failed_CI_run": "https://github.com/kfuku52/aioi/actions/runs/40202308314",
+  "cause": "A no-fma function target rejects always_inline AVX intrinsics under an FMA-enabled baseline. Reproduced using GCC15.2 -march=x86-64-v3; default GCC15.2 original also compiles, so no general GCC15 failure is claimed.",
+  "repair": "target(avx) plus x86-only -ffp-contract=off propagated through BEAGLE/core to their numerical reference consumers; no global AVX flag or model fallback. ARM arithmetic unchanged.",
+  "checks": {
+    "mac_native": "62/62",
+    "mac_reference": "75/75",
+    "mac_full_Debug_O1_ASan_UBSan": "62/62, detect_leaks=0",
+    "installed_version_contract": "pass",
+    "gcc15_x86_64_v3_native": "61/61",
+    "gcc15_x86_64_v3_ASan_UBSan_LSan": "13/13, detect_leaks=1",
+    "standing_five_methods": {
+      "planned": 560,
+      "success": 560,
+      "partial": 0,
+      "timeout": 0,
+      "failed": 0,
+      "missing": 0,
+      "other": 0,
+      "reused": 0,
+      "common_inputs": 112,
+      "families": 20
+    }
+  },
+  "source_manifest_sha256": "ad040048392ce33af5caac5f47ff592d9d090ea33731d6446a6db6722e372554",
+  "repair_archive_sha256": "50f9c954f6984e36f083e47f562e2232e4a5c640a823fe4ee6f23538f77a0ab6",
+  "gnu15_raw_archive_sha256": "46defb48870d7dbe9d1892122b508f652c3fa2495032f38b2a189e108ba8d22a",
+  "native_leaf_optimization": "Excluded from this bounded repair/publication source; preserved as separate uncommitted work.",
+  "input_retry": "Validation source initially nested below benchmarks/results collided with historical relocation. Move to ignored .validation and rerun unchanged required entrypoint. Preserve failed pre-timing log.",
+  "evidence": {
+    "source-manifest.json": "ad040048392ce33af5caac5f47ff592d9d090ea33731d6446a6db6722e372554",
+    "ci-failure-excerpt.log": "5e8b8a7f1fa598078bbd9409fb8db341f2ad665cb17ff26fcba5a7d184e88118",
+    "retained-input-failure.log": "478ecc76da32c39c4fc08ea2d08a159e5c3bb717e9aae53cdedf5d2301a73120",
+    "five-protocol.json": "804d57ecb977048f3e760dc706060e44913f9dd2fb88c5a613ed0a64da93e205",
+    "mac-native.log": "704a190a77df8b730cffc0f69399ae492bc43bd08817523af88f4c382cfe12af",
+    "five-summary.json": "3fba8cda77e13d05df82d1d93a713b2306590ef83e410865e5761e4a74c481a2",
+    "mac-safety.log": "1ad9be30e9fa3d0eee27b998fe4cf351abfa4af5dc5a695b9e382f2eb00df4eb",
+    "cpu-flags.make": "37ead455c90a83d2b62a1b5294a08ce0ebbbdf97c0688dc5521981d6654d8755",
+    "release.json": "fb0061687a523a4349974ce3cfbe6994e029e06d41a6f53ba481656df995ecec",
+    "gcc15-native.log": "0d08fc8bea3f61f9369eb0853d1da9d70e56355002774832c02c3fb0ec153862",
+    "mac-reference.log": "d15086857be51a0bc47c3c4edf4308915c4d68274ded59d45d7c163691a0f09b",
+    "core-flags.make": "086ed5ef2e91f2aba58c30989345236bc21a35fe4d04f397932f58dc78209be6",
+    "five-comparison.md": "e60cb12f75c14bd4324cd6524cfba757fcee0a900f50e81ae69472db60945359",
+    "gcc15-probe.json": "761d8794d66563032c7d6996ab5ceb8572df30933cac40166b5f5b19c94d0626",
+    "gcc15-safety.log": "5795bad4d562c7249f2f4373aa391ecbcc47dbfe9ae649de27a50feb12c95162",
+    "safety.json": "992f55573ba304f163e5de431a55e6ff839cafc61ca777af5ceacdd5765f4b9d"
+  }
+}

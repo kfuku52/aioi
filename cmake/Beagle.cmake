@@ -77,6 +77,38 @@ file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/Plugin.cpp" CONTENT "$
 # any numerical operation or source archive.
 file(READ "${beagle_src}/CPU/BeagleCPUImpl.hpp" cpu_source)
 string(REPLACE "    for(unsigned int i=0; i<kMatrixCount; i++) {" "    free(gCategoryWeights);\n    free(gStateFrequencies);\n\n    for(unsigned int i=0; i<kMatrixCount; i++) {" cpu_source "${cpu_source}")
+# Compact tips now exercise setTipStates. Preserve the previous owner on
+# allocation failure, return the C API error, and release it on replacement.
+# Use the same 32-byte POSIX alignment without mallocAligned's debug abort.
+set(aioi_tip_states_old [=[    gTipStates[tipIndex] = (int*) mallocAligned(sizeof(int) * kPaddedPatternCount);
+    // TODO: What if this throws a memory full error?
+    for (int j = 0; j < kPatternCount; j++) {
+        gTipStates[tipIndex][j] = (inStates[j] < kStateCount ? inStates[j] : kStateCount);
+    }
+    for (int j = kPatternCount; j < kPaddedPatternCount; j++) {
+        gTipStates[tipIndex][j] = kStateCount;
+    }]=])
+string(FIND "${cpu_source}" "${aioi_tip_states_old}" aioi_tip_states_begin)
+if(aioi_tip_states_begin LESS 0)
+    message(FATAL_ERROR "Audited BEAGLE compact tip allocation changed")
+endif()
+string(REPLACE "${aioi_tip_states_old}" [=[    void* storage = NULL;
+#if defined(WIN32)
+    storage = malloc(sizeof(int) * kPaddedPatternCount);
+#else
+    if (posix_memalign(&storage, 32, sizeof(int) * kPaddedPatternCount) != 0)
+        return BEAGLE_ERROR_OUT_OF_MEMORY;
+#endif
+    if (storage == NULL) return BEAGLE_ERROR_OUT_OF_MEMORY;
+    int* nextStates = static_cast<int*>(storage);
+    for (int j = 0; j < kPatternCount; j++) {
+        nextStates[j] = (inStates[j] < kStateCount ? inStates[j] : kStateCount);
+    }
+    for (int j = kPatternCount; j < kPaddedPatternCount; j++) {
+        nextStates[j] = kStateCount;
+    }
+    free(gTipStates[tipIndex]);
+    gTipStates[tipIndex] = nextStates;]=] cpu_source "${cpu_source}")
 # setPatternPartitions replaces four derivative scratch buffers. Upstream
 # overwrites their owners without freeing the previous allocations. Allocate
 # replacements under scoped ownership, then release the old buffers together.
@@ -182,7 +214,15 @@ foreach(target IN ITEMS aioi_beagle aioi_beagle_cpu)
 endforeach()
 target_include_directories(aioi_beagle INTERFACE "${AIOI_BEAGLE_SOURCE_DIR}")
 target_link_libraries(aioi_beagle PRIVATE ${CMAKE_DL_LIBS})
-target_link_libraries(aioi_beagle_cpu PRIVATE aioi_beagle)
+target_link_libraries(aioi_beagle_cpu PRIVATE aioi_beagle Threads::Threads)
+# Keep separate multiply/add operations without disabling the FMA ISA feature.
+# A no-fma target can reject always_inline intrinsics from an FMA-enabled
+# compiler baseline. Consumers include independent dense-reference tests.
+set(aioi_x86_ordered_fp OFF)
+if(CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    set(aioi_x86_ordered_fp ON)
+    target_compile_options(aioi_beagle PUBLIC -ffp-contract=off)
+endif()
 set_target_properties(aioi_beagle PROPERTIES OUTPUT_NAME hmsbeagle VERSION 1)
 if(APPLE)
     set_target_properties(aioi_beagle_cpu PROPERTIES OUTPUT_NAME hmsbeagle-cpu SUFFIX ".41.so")

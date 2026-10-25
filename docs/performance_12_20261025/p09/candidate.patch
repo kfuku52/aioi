@@ -1,0 +1,17 @@
+diff --git a/src/search/spr_candidates.cpp b/src/search/spr_candidates.cpp
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -107,8 +107,11 @@ bool SprCandidates::Impl::next() {
+             while(!pending.empty()) {
+                 const auto id=pending.front();pending.pop();
+                 if(radius_&&distance_[id]>=radius_) continue;
+-                auto adjacent=source_.nodes[id].children;if(source_.nodes[id].parent) adjacent.push_back(*source_.nodes[id].parent);
+-                for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
++                auto enqueue=[&](NodeId neighbor) {
++                    if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
++                };
++                for(auto child:source_.nodes[id].children) enqueue(child);
++                if(source_.nodes[id].parent) enqueue(*source_.nodes[id].parent);
+             }
+             target_=0;ready_=true;
+         }

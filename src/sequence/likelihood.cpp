@@ -1,4 +1,5 @@
 #include "aioi/likelihood.hpp"
+#include "aioi/tree_update.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
 #include "aioi/detail/empirical_aa.hpp"
@@ -12,6 +13,7 @@
 #include <limits>
 #include <map>
 #include <numeric>
+#include <set>
 #include <sstream>
 #include <span>
 #include <stdexcept>
@@ -200,6 +202,8 @@ std::string canonical_newick(const Tree& tree,bool lengths) {
         } else if(node.children.size()==2) {
             auto left=self(self,node.children[0]),right=self(self,node.children[1]);
             if(right<left) std::swap(left,right);
+            if(!lengths && left.size()<=result.max_size()-3 && right.size()<=result.max_size()-3-left.size())
+                result.reserve(left.size()+right.size()+3);
             result="(";result+=left;result+=",";result+=right;result+=")";
         } else {
             std::vector<std::string> children; for(auto c:node.children) children.push_back(self(self,c));
@@ -285,17 +289,28 @@ Patterns compress_patterns(const Alignment& alignment) {
     Patterns p;std::vector<const std::vector<std::uint64_t>*> sequences;
     p.taxa.reserve(alignment.masks.size());sequences.reserve(alignment.masks.size());
     for(const auto& [label,masks]:alignment.masks) {p.taxa.push_back(label);sequences.push_back(&masks);}
-    std::map<std::vector<std::uint64_t>,std::size_t> index;
+    // Store indices instead of duplicating every full mask column in the
+    // search tree. The comparator refers to the vector object, so growing its
+    // row storage cannot invalidate the index; existing rows stay immutable.
+    struct PatternLess {
+        using is_transparent=void;
+        const std::vector<std::vector<std::uint64_t>>* masks;
+        bool operator()(std::size_t a,std::size_t b) const {return (*masks)[a]<(*masks)[b];}
+        bool operator()(std::size_t a,const std::vector<std::uint64_t>& b) const {return (*masks)[a]<b;}
+        bool operator()(const std::vector<std::uint64_t>& a,std::size_t b) const {return a<(*masks)[b];}
+    };
+    std::set<std::size_t,PatternLess> index(PatternLess{&p.masks});
     std::vector<std::uint64_t> pattern(sequences.size());
     for(std::size_t site=0;site<alignment.sites;++site) {
         for(std::size_t taxon=0;taxon<sequences.size();++taxon) pattern[taxon]=sequences[taxon]->at(site);
-        // Retain first-occurrence ordering without allocating a map node or a
-        // new column buffer for every repeated site.
+        // Retain first-occurrence ordering and the existing lexicographic
+        // lookup, without a second owned copy of each unique column.
         auto it=index.lower_bound(pattern);
-        if(it==index.end()||it->first!=pattern) {
-            it=index.emplace_hint(it,pattern,p.masks.size());p.masks.push_back(pattern);p.weights.push_back(0);
+        if(it==index.end()||p.masks[*it]!=pattern) {
+            const auto id=p.masks.size();p.masks.push_back(pattern);p.weights.push_back(0);
+            it=index.emplace_hint(it,id);
         }
-        p.weights[it->second]+=1;
+        p.weights[*it]+=1;
     }
     return p;
 }
@@ -350,6 +365,7 @@ struct SequenceLikelihood::Impl {
     Patterns patterns;Substitution substitution;int handle=-1;std::string backend;
     bool incremental;
     bool shared_root; // Conservative measured large-family path; cache policy remains independent.
+    std::vector<unsigned char> compact_root_pending;
     std::vector<double> matrix_lengths,native_lengths;
     // A per-node exact signature, not a hash of a serialized subtree. Tokens
     // are never recycled, including across rollback, resizing or model updates.
@@ -388,6 +404,8 @@ struct SequenceLikelihood::Impl {
     bool native_branch_ready=false,beagle_branch_ready=false;
     std::vector<NodeId> branch_rank,native_dirty,beagle_dirty;
     std::vector<unsigned char> native_marked,beagle_marked;
+    std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
+    std::uint64_t candidate_revision=0;
     void end_branch() noexcept {
         branch_tree=nullptr;native_branch_ready=beagle_branch_ready=false;
         branch_rank.clear();native_dirty.clear();beagle_dirty.clear();
@@ -427,7 +445,7 @@ struct SequenceLikelihood::Impl {
         if(next_token==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::resource,"Sequence dependency token space exhausted");
         return ++next_token;
     }
-    void keys(const Tree& tree,const std::vector<NodeId>& order) {
+    void keys(const Tree& tree,std::span<const NodeId> order) {
         const auto n=tree.nodes.size();
         if(node_tokens.size()!=n) {
             dependencies.assign(n,{});node_tokens.assign(n,0);leaf_labels.assign(n,"");
@@ -453,7 +471,7 @@ struct SequenceLikelihood::Impl {
     }
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
-    void prepare_native(const Tree& tree) {
+    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr) {
         TimingScope timing(TimingPhase::native_prepare);
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
         if(!native_layout_valid||native_keys.size()!=n) {
@@ -478,11 +496,13 @@ struct SequenceLikelihood::Impl {
             native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());
             native_layout_valid=true;
         }
-        const bool frontier=branch_matches(tree)&&native_branch_ready;
-        if(frontier) sort_branch(native_dirty);
-        else {sequence_postorder(tree,native_order);rank_branch(tree,native_order);}
-        const auto& order=frontier?native_dirty:native_order;keys(tree,order);
-        timing_count(frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+        const bool frontier=candidate_order||(branch_matches(tree)&&native_branch_ready);
+        if(!candidate_order) {
+            if(frontier) sort_branch(native_dirty);
+            else {sequence_postorder(tree,native_order);rank_branch(tree,native_order);}
+        }
+        const std::span<const NodeId> order=candidate_order?*candidate_order:frontier?std::span<const NodeId>(native_dirty):std::span<const NodeId>(native_order);keys(tree,order);
+        timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
         for(auto id:order) {
             const auto& node=tree.nodes[id];
             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
@@ -655,30 +675,52 @@ struct SequenceLikelihood::Impl {
     void initialize_backend() {
         if(handle>=0) return;
         const int tips=static_cast<int>(patterns.taxa.size());
+        std::vector<unsigned char> compact(static_cast<std::size_t>(tips),0);
+#if AIOI_ENABLE_COMPACT_TIPS
+        for(int tip=0;tip<tips;++tip) {
+            compact[static_cast<std::size_t>(tip)]=std::all_of(patterns.masks.begin(),patterns.masks.end(),[&](const auto& column) {
+                const auto mask=column[static_cast<std::size_t>(tip)];
+                return std::has_single_bit(mask)&&static_cast<std::size_t>(std::countr_zero(mask))<substitution.states;
+            });
+        }
+#endif
+        const int compact_count=static_cast<int>(std::count(compact.begin(),compact.end(),1));
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
-        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1),0,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips,nullptr,0,flags,flags,&info);
+        // Keep every buffer ID and the internal workspace unchanged. Only tip
+        // storage and the exact state/state or state/partial kernel differ.
+        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips,nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
             for(int tip=0;tip<tips;++tip) {
+                if(compact[static_cast<std::size_t>(tip)]) {
+                    std::vector<int> states(patterns.masks.size());
+                    for(std::size_t site=0;site<states.size();++site)
+                        states[site]=std::countr_zero(patterns.masks[site][static_cast<std::size_t>(tip)]);
+                    checked(beagleSetTipStates(handle,tip,states.data()),"compact tip states");
+                    continue;
+                }
                 std::vector<double> partial(patterns.masks.size()*substitution.states);
                 for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<substitution.states;++state)
                     partial[site*substitution.states+state]=(patterns.masks[site][static_cast<std::size_t>(tip)]&(std::uint64_t{1}<<state))?1:0;
                 checked(beagleSetTipPartials(handle,tip,partial.data()),"tip partials");
             }
+            compact_root_pending=std::move(compact);
             checked(beagleSetPatternWeights(handle,patterns.weights.data()),"pattern weights");
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
         } catch(...) {beagleFinalizeInstance(handle);handle=-1;throw;}
     }
     void release_workspace() noexcept {
+        candidate_owner.reset();
         end_branch();
         native_layout_valid=false;
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
         drop(matrix_lengths);drop(native_lengths);drop(dependencies);drop(node_tokens);
+        drop(compact_root_pending);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);
@@ -705,6 +747,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
         unsupported("Updating a substitution model cannot change its state/category count");
     Impl::FailureGuard recovery{*impl_};
+    impl_->candidate_owner.reset();
     impl_->end_branch();
     if(!impl_->shared_root) {
         impl_->initialize_backend();
@@ -718,6 +761,7 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
     EdgeLikelihood profile;prepare_edge_likelihood(tree,edge,profile);return profile;
 }
 void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,EdgeLikelihood& profile) const {
+    impl_->candidate_owner.reset();
     TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
     Impl::FailureGuard recovery{*impl_};
@@ -855,40 +899,56 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     return result;
 }
 double SequenceLikelihood::evaluate(const Tree& tree) {
+    return evaluate_impl(tree,nullptr);
+}
+double SequenceLikelihood::evaluate(const CandidateTreeView& view) {
+    return evaluate_impl(view.tree(),&view);
+}
+double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view) {
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
     Impl::FailureGuard recovery{*impl_};
+    const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
+    const bool consecutive=impl_->incremental&&owner&&owner==impl_->candidate_owner.lock()&&
+        (view->revision_==impl_->candidate_revision||view->revision_-impl_->candidate_revision==1);
+    const std::span<const NodeId> changed=consecutive&&view->revision_!=impl_->candidate_revision?view->changed_:std::span<const NodeId>{};
+    impl_->candidate_owner.reset();
+    if(view) impl_->end_branch();
+    auto remember=[&] {impl_->candidate_owner=owner;if(view) impl_->candidate_revision=view->revision_;};
     if(impl_->shared_root) {
         // The search and edge profiles own one scaled pruning workspace.
         // Nonincremental final verification below uses fresh full BEAGLE
         // partials and scaling independently of this native arithmetic.
-        impl_->prepare_native(tree);
+        impl_->prepare_native(tree,consecutive?&changed:nullptr);
         const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
         const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
+        std::vector<double> log_weights(cats);
+        for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) log_weights[cat]=std::log(s.weights[cat]);
         double result=0;
         for(std::size_t site=0;site<sites;++site) {
             double mixture=-std::numeric_limits<double>::infinity();
             for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
                 const auto k=site*cats+cat,offset=k*s.states;double probability=0;
                 for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
-                if(probability>0) mixture=logadd(mixture,std::log(s.weights[cat])+std::log(probability)+scales[k]);
+                if(probability>0) mixture=logadd(mixture,log_weights[cat]+std::log(probability)+scales[k]);
             }
             result+=impl_->patterns.weights[site]*mixture;
         }
         if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
-        return result;
+        remember();return result;
     }
     impl_->initialize_backend();
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
-    const bool frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
-    if(frontier) impl_->sort_branch(impl_->beagle_dirty);
+    const bool branch_frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
+    const bool frontier=consecutive||branch_frontier;
+    if(branch_frontier) impl_->sort_branch(impl_->beagle_dirty);
     else {sequence_postorder(tree,impl_->evaluation_order);impl_->rank_branch(tree,impl_->evaluation_order);}
-    const auto& order=frontier?impl_->beagle_dirty:impl_->evaluation_order;
-    timing_count(frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+    const std::span<const NodeId> order=consecutive?changed:branch_frontier?std::span<const NodeId>(impl_->beagle_dirty):std::span<const NodeId>(impl_->evaluation_order);
+    timing_count(consecutive?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
     const int tips=static_cast<int>(patterns.taxa.size());
     if(impl_->matrix_lengths.size()!=tree.nodes.size()) impl_->matrix_lengths.assign(tree.nodes.size(),std::numeric_limits<double>::quiet_NaN());
     auto& buffer=impl_->evaluation_buffer;if(!frontier) buffer.assign(tree.nodes.size(),-1);
-    auto& operations=impl_->operations;operations.clear();auto& scale_indices=impl_->scale_indices;if(!frontier) scale_indices.clear();
+    auto& operations=impl_->operations;operations.clear();auto& scale_indices=impl_->scale_indices;if(!branch_frontier) scale_indices.clear();
     impl_->keys(tree,order);
     if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),0);
     if(!frontier) {
@@ -896,6 +956,9 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
         if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
         impl_->buffer_layout=buffer;
     }
+    // BEAGLE's scale sum must retain the full current postorder, including its
+    // floating-point addition order. Only keys/matrices/partials use the frontier.
+    if(consecutive) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
     for(auto id:order) {
         const auto& node=tree.nodes[id];
@@ -921,15 +984,24 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
     if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
     const int root=buffer[tree.root],zero=0;double result=0;
+    // A leaf may itself be the root, including a public-API subtree query.
+    // BEAGLE's root integrator reads partials, even when pruning uses states.
+    if(tree.nodes[tree.root].leaf()&&impl_->compact_root_pending[static_cast<std::size_t>(root)]) {
+        std::vector<double> partial(patterns.masks.size()*s.states);
+        for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<s.states;++state)
+            partial[site*s.states+state]=(patterns.masks[site][static_cast<std::size_t>(root)]&(std::uint64_t{1}<<state))?1:0;
+        checked(beagleSetTipPartials(impl_->handle,root,partial.data()),"root tip partials");
+        impl_->compact_root_pending[static_cast<std::size_t>(root)]=0;
+    }
     checked(beagleCalculateRootLogLikelihoods(impl_->handle,&root,&zero,&zero,&cumulative,1,&result),"root likelihood");
     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
-    return result;
+    remember();return result;
 }
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.6-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.12-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

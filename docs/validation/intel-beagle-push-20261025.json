@@ -1,0 +1,112 @@
+{
+  "version": "0.1.11-dev",
+  "pre_push_remote_sha": "13b02700474ec4ad9fbe7c257eb60a9d927561cd",
+  "destination": "origin refs/heads/main",
+  "standalone_commit": "cffa32f",
+  "integration": "Preserve latest main including its0.1.10-dev fixes, and merge compact/AVX changes; version bumped across product metadata. Historical Intel timing remains scoped to standalone0.1.8 source.",
+  "checks": {
+    "release_native": "62/62",
+    "release_with_references": "75/75",
+    "debug_O1_ASan_UBSan": "62/62, macOS detect_leaks=0",
+    "installed_version_contract": "pass",
+    "standing_five_methods": {
+      "planned": 560,
+      "success": 560,
+      "partial": 0,
+      "timeout": 0,
+      "failed": 0,
+      "missing": 0,
+      "other": 0,
+      "reused": 0,
+      "common_success_inputs": 112,
+      "inputs": 112,
+      "families": 20
+    },
+    "intel_integrated_native": {
+      "job_id": 130502570,
+      "passed": 61,
+      "total": 61,
+      "host": "node-d614ei",
+      "compiler": "GCC13.2.0"
+    }
+  },
+  "initial_failed_delivery": {
+    "directory": "benchmarks/results/intel-beagle-push-20261025/release",
+    "failed_step": "five-standing",
+    "reason": "Original-source symlink resolves outside worktree base; mixed relocated paths rejected before timing. Retry copies all declared inputs and checks SHA-256; required delivery entrypoint rerun unchanged.",
+    "retained": true
+  },
+  "supplemental_AA_and_independent_audit": "Pending auxiliary follow-up; not claimed passed in this publication receipt. Existing standalone AA evidence remains dated to its original source.",
+  "source_manifest_sha256": "9f004307399b62f1e34aa02c6632dff4369b6230c110fb44b4e037d7fd55b5fc",
+  "source_tree_before_documentation": "be3d5a4bee52263e76ed03583fe4ff8b92ec6a13",
+  "intel_source_archive_sha256": "d076927babd88c76bc6d0fadb0159b8d341db8f7078f7837914862bbad79e588",
+  "evidence": {
+    "source-manifest.json": "9f004307399b62f1e34aa02c6632dff4369b6230c110fb44b4e037d7fd55b5fc",
+    "five-protocol.json": "fe1ef2a4099c8d23cd758b03be0952c71b9e8f243f91bccd07cc03c473194f48",
+    "initial-input-failure.log": "687fa687e7713d69a5e8104823ac9f86e7e531c98cfd147657ec426793970cb9",
+    "five-summary.json": "81314d1f8ffa593a3587e4bf0b865f7a813708bcff75dd6753a498be7fa2e506",
+    "verified-inputs.json": "97ac5fcf2db8091fcb6f2d54fac49884fbf47f52eee7801580d93a03ed569f82",
+    "release.json": "ef925fb58acd436e1b24496f9706f9b86bc8cba1b895309d28a619f608fdbad7",
+    "reference.log": "4662226278788b722a4b60c0bfeb3196396172750bca4b224aded10acdd966d6",
+    "safety.log": "794797e79fe3f23f18e5f2794dec1fe2ec817d25167b763bdd035a52c11d315c",
+    "five-comparison.md": "57b1472d6cccb370947336d9529e5d626dd99c52c4130865e9fadba1e55e821a",
+    "safety.json": "67e1b3ff798dbf385d64f68abbda3349975771a99cea069f6ce7bada372dc638",
+    "release-native.log": "3aabf9dfd194ba74c0ee1efb07653a0009104d3a3e9e511e99adbbbc00860303",
+    "intel-native.log": "8bc4200d176fa244ababb100ede524c8a06959d94d1746f5c22326b58c2a3d3c"
+  },
+  "supplemental_follow_up": {
+    "AA": {
+      "planned": 10,
+      "success": 9,
+      "timeout": 1,
+      "reused": 0,
+      "common_success_inputs": 1,
+      "inputs": 2
+    },
+    "audit": {
+      "status": "pass",
+      "checks": {
+        "exact_keys_complete_inventories": 570,
+        "independent_RF": 1138,
+        "GeneRax_saved_model_rate_contract": 228,
+        "native_schema_budget_trace_final_DTL": 341,
+        "independent_JC": 336,
+        "fresh_fixed_final_state": 341,
+        "independent_AA": 5,
+        "independent_gamma_I": 5
+      },
+      "panels": {
+        "standing": {
+          "rows": 560,
+          "datasets": 112,
+          "families": 20,
+          "statuses": {
+            "success": 560
+          },
+          "reused": 0
+        },
+        "aa": {
+          "rows": 10,
+          "datasets": 2,
+          "families": 2,
+          "statuses": {
+            "success": 9,
+            "timeout": 1
+          },
+          "reused": 0
+        }
+      },
+      "maximum_absolute_errors": {
+        "independent_JC": 1.1823431123048067e-11,
+        "independent_AA": 2.9103830456733704e-11,
+        "fresh_state": 1.8189894035458565e-12
+      },
+      "audit_script_sha256": "1058d1becd9d0f14a610bdfa8b26f93526fb9ca1861473d4bea89eac0d8dc9ac",
+      "replay_inventory_sha256": "e0f2ad68bd85aec72a04b185ca67106531dd9656bd4919f92a33d0decfb7889d",
+      "unchanged_frozen_files": 2037,
+      "preserved_original_bundle_files": 21
+    },
+    "failed_audit_dependency": "Initial adapter lacked independent-oracle import path; retained error; same scientific checks pass with explicit existing oracle source path.",
+    "source_scope": "Actual0.1.11 binaries; separate from0.1.12 repair and native-leaf work."
+  }
+}

@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/repair-sanitize
+Test project /opt/benchmark/storage/benchmark_work/aioi-intel-native-leaf-20261025/repair-sanitize
+      Start  1: sequence_compact_correctness
+ 1/13 Test  #1: sequence_compact_correctness ...........   Passed    8.29 sec
+      Start  2: beagle_compact_allocation_recovery
+ 2/13 Test  #2: beagle_compact_allocation_recovery .....   Passed    0.02 sec
+      Start  4: sequence_preparation_correctness
+ 3/13 Test  #4: sequence_preparation_correctness .......   Passed    0.92 sec
+      Start  7: sequence_branch_correctness
+ 4/13 Test  #7: sequence_branch_correctness ............   Passed    0.69 sec
+      Start  8: sequence_transaction_recovery
+ 5/13 Test  #8: sequence_transaction_recovery ..........   Passed    1.71 sec
+      Start  9: sequence_candidate_correctness
+ 6/13 Test  #9: sequence_candidate_correctness .........   Passed  132.09 sec
+      Start 38: model_correctness
+ 7/13 Test #38: model_correctness ......................   Passed   29.07 sec
+      Start 46: aa_correctness
+ 8/13 Test #46: aa_correctness .........................   Passed    0.90 sec
+      Start 48: sequence_allocation_recovery
+ 9/13 Test #48: sequence_allocation_recovery ...........   Passed   19.24 sec
+      Start 49: edge_exact_regression
+10/13 Test #49: edge_exact_regression ..................   Passed   17.58 sec
+      Start 53: beagle_kernel_exact_regression
+11/13 Test #53: beagle_kernel_exact_regression .........   Passed    2.70 sec
+      Start 54: beagle_state_kernel_exact_regression
+12/13 Test #54: beagle_state_kernel_exact_regression ...   Passed    0.10 sec
+      Start 56: shared_root_correctness
+13/13 Test #56: shared_root_correctness ................   Passed   38.24 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) = 251.56 sec

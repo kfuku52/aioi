@@ -1,0 +1,17 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1158,6 +1158,14 @@
+             terms.push_back({eta*wa,wa,join_dual(join_dual(f[a],f[c]),f[b])});
+             terms.push_back({eta*wb,wb,join_dual(join_dual(f[b],f[c]),f[a])});
+         }
++        // Terms own their numeric values. A stored inside is last consumed
++        // by its parent without X1, or by its grandparent for X1 rotations.
++        // Free only after all rotations have read children/grandchildren;
++        // eta=0 still needs those terms when differentiating eta.
++        if(eta>0||differentiate_eta) {
++            for(auto child:node.children) for(auto grandchild:tree.nodes[child].children) f[grandchild]=Dual{};
++            if(id==tree.root) for(auto child:node.children) f[child]=Dual{};
++        } else for(auto child:node.children) f[child]=Dual{};
+         auto& d=f[id];d.value.counts=terms.front().value.value.counts;d.value.values.assign(p.n,0);for(auto& a:d.derivative) a.assign(p.n,0);
+         d.value.log_scale=negative_infinity;
+         for(const auto& t:terms) d.value.log_scale=std::max(d.value.log_scale,t.value.value.log_scale);

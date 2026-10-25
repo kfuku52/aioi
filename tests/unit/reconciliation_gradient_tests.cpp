@@ -3,11 +3,21 @@
 #include "aioi/parameters.hpp"
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 
 using namespace aioi;
 namespace {
 std::string balanced(unsigned a,unsigned b) {if(b-a==1) return "S"+std::to_string(a);const auto m=(a+b)/2;return "("+balanced(a,m)+","+balanced(m,b)+")";}
+Tree reverse_ids(const Tree& tree) {
+    auto result=tree;const auto last=tree.nodes.size()-1;result.root=last-tree.root;
+    for(NodeId i=0;i<tree.nodes.size();++i) {
+        auto node=tree.nodes[i];if(node.parent) node.parent=last-*node.parent;
+        for(auto& child:node.children) child=last-child;
+        result.nodes[last-i]=std::move(node);
+    }
+    return result;
+}
 }
 int main() {try {
     std::size_t checks=0;double max_error=0;
@@ -19,6 +29,14 @@ int main() {try {
             QualityResult quality;for(const auto& s:species.leaf_labels()) quality.species[s].detection=rho;
             DtlParameters rates{.02,.01,.3};UndatedDtl fast(species,quality,mapping,rates,"uniform",condition);
             const auto v=fast.evaluate_gradient(tree,eta);
+            const auto without_eta=fast.evaluate_gradient(tree,eta,false);
+            if(std::abs(without_eta.score.log_likelihood-v.score.log_likelihood)>1e-9)
+                throw std::runtime_error("Skipping eta derivative changed gradient score");
+            for(unsigned axis=0;axis<3;++axis) {
+                if(std::abs(without_eta.gradient[axis]-v.gradient[axis])>1e-8*(1+std::abs(v.gradient[axis])))
+                    throw std::runtime_error("Skipping eta derivative changed rate gradient");
+                ++checks;
+            }
             UndatedDtl oracle(species,quality,mapping,rates,"uniform",condition,false,false);
             if(std::abs(v.score.log_likelihood-oracle.evaluate(tree,eta).log_likelihood)>1e-9) throw std::runtime_error("gradient likelihood differs from dense reference");
             for(unsigned axis=0;axis<4;++axis) {
@@ -41,6 +59,42 @@ int main() {try {
                 for(unsigned k=0;k<4;++k) if(!std::isfinite(v.gradient[k])) throw std::runtime_error("nonfinite boundary derivative");
                 UndatedDtl oracle(species,q,mapping,{0,0,.3},"crown",true,false,false);
                 if(std::abs(v.score.log_likelihood-oracle.evaluate(single,eta).log_likelihood)>1e-9) throw std::runtime_error("boundary score mismatch");++checks;
+            }
+        }
+    }
+    { // Last-use reclamation must also cover shallow trees and arbitrary IDs.
+        const auto species=parse_newick("((S0,S1),(S2,S3));",true);
+        const std::map<std::string,std::string> mapping{{"a","S0"},{"b","S1"},{"c","S2"},{"d","S3"},{"e","S0"},{"f","S1"}};
+        QualityResult q;for(const auto& s:species.leaf_labels()) q.species[s].detection=.8;
+        const DtlParameters rates{.02,.01,.3};
+        for(const auto& text:{"a;","(a,b);","((a,b),(c,d));","(((a,c),b),(d,(e,f)));"}) {
+            const auto original=parse_newick(text,false);
+            for(const auto& gene:{original,reverse_ids(original)}) for(double eta:{0.,.3,1.}) for(bool differentiate:{false,true}) {
+                UndatedDtl fast(species,q,mapping,rates),dense(species,q,mapping,rates,"uniform",true,false,false);
+                const auto value=fast.evaluate_gradient(gene,eta,differentiate);
+                if(std::abs(value.score.log_likelihood-dense.evaluate(gene,eta).log_likelihood)>1e-9)
+                    throw std::runtime_error("Gradient lifetime score failed shallow/permuted reference");
+                for(unsigned axis=0;axis<3;++axis) {
+                    auto plus=rates,minus=rates;constexpr double h=1e-6;
+                    (axis==0?plus.duplication:axis==1?plus.transfer:plus.loss)+=h;
+                    (axis==0?minus.duplication:axis==1?minus.transfer:minus.loss)-=h;
+                    UndatedDtl a(species,q,mapping,plus,"uniform",true,false,false),b(species,q,mapping,minus,"uniform",true,false,false);
+                    const double expected=(a.evaluate(gene,eta).log_likelihood-b.evaluate(gene,eta).log_likelihood)/(2*h);
+                    if(!std::isfinite(value.gradient[axis])||std::abs(value.gradient[axis]-expected)>2e-5*(1+std::abs(expected)))
+                        throw std::runtime_error("Gradient lifetime failed independent shallow/permuted finite difference");
+                    ++checks;
+                }
+            }
+        }
+        for(auto& [label,quality]:q.species) {static_cast<void>(label);quality.detection=0;}
+        UndatedDtl impossible(species,q,mapping,rates,"uniform",false);
+        for(double eta:{0.,.3,1.}) for(bool differentiate:{false,true}) {
+            const auto value=impossible.evaluate_gradient(tree,eta,differentiate);
+            if(value.score.log_likelihood!=-std::numeric_limits<double>::infinity())
+                throw std::runtime_error("Impossible gradient state changed feasibility");
+            for(unsigned axis=0;axis<(differentiate?4U:3U);++axis) {
+                if(!std::isnan(value.gradient[axis])) throw std::runtime_error("Impossible gradient lost undefined-derivative classification");
+                ++checks;
             }
         }
     }

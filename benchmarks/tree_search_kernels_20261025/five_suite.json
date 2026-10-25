@@ -1,0 +1,29 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "2026-10-25 tree-search optimization: unchanged standing 112-input/20-family regression, all five methods, fresh serial timings; not an independent accuracy cohort.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/inside-reuse-heldout",
+      "select": "all",
+      "namespace": "inside"
+    },
+    {
+      "directory": "benchmarks/results/generax-ml-heldout",
+      "select": "DL-first-four-families",
+      "namespace": "dl"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "tree-search-kernels-20261025-v1",
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ]
+}

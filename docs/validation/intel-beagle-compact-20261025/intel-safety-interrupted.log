@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4
+Test project /opt/benchmark/compute/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4
+      Start  1: sequence_compact_correctness
+      Start  2: beagle_compact_allocation_recovery
+ 1/13 Test  #2: beagle_compact_allocation_recovery .....   Passed    0.02 sec
+      Start  4: sequence_preparation_correctness
+ 2/13 Test  #4: sequence_preparation_correctness .......   Passed    3.13 sec
+      Start  6: sequence_branch_correctness

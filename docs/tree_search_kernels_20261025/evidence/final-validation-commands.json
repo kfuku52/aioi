@@ -1,0 +1,164 @@
+[
+  {
+    "name": "baseline-final-configure",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/main-0.1.7-source",
+      "-B",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/main-0.1.7-build",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=OFF",
+      "-DAIOI_BUILD_BENCHMARKS=OFF",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF"
+    ],
+    "exit_code": 0,
+    "seconds": 0.44526337499999996
+  },
+  {
+    "name": "selected-final-configure",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-source",
+      "-B",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-release",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+      "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+    ],
+    "exit_code": 0,
+    "seconds": 0.913034916
+  },
+  {
+    "name": "baseline-final-build",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/main-0.1.7-build",
+      "--parallel",
+      "4",
+      "--target",
+      "aioi"
+    ],
+    "exit_code": 0,
+    "seconds": 16.315617875
+  },
+  {
+    "name": "selected-final-build",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-release",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "seconds": 32.2880795
+  },
+  {
+    "name": "selected-safety-configure",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-source",
+      "-B",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-sanitize-o1",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-g -O1",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_BUILD_BENCHMARKS=ON",
+      "-DAIOI_ENABLE_SANITIZERS=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF"
+    ],
+    "exit_code": 0,
+    "seconds": 0.7672665830000014
+  },
+  {
+    "name": "selected-final-tests",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-release",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0,
+    "seconds": 44.775396582999996
+  },
+  {
+    "name": "selected-safety-build",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-sanitize-o1",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "seconds": 64.689006958
+  },
+  {
+    "name": "selected-safety-tests",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-sanitize-o1",
+      "--output-on-failure",
+      "--no-tests=error",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0,
+    "seconds": 292.047330541
+  },
+  {
+    "name": "engine-before-main-0.1.7-install",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--install",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/main-0.1.7-build",
+      "--prefix",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-before-main-0.1.7"
+    ],
+    "exit_code": 0,
+    "seconds": 0.03718420800004196
+  },
+  {
+    "name": "engine-before-main-0.1.7-version",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-before-main-0.1.7/bin/aioi",
+      "--version"
+    ],
+    "exit_code": 0,
+    "seconds": 0.636717458000021
+  },
+  {
+    "name": "engine-after-0.1.8-install",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--install",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-release",
+      "--prefix",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-after-0.1.8"
+    ],
+    "exit_code": 0,
+    "seconds": 0.053989666000006764
+  },
+  {
+    "name": "engine-after-0.1.8-version",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-after-0.1.8/bin/aioi",
+      "--version"
+    ],
+    "exit_code": 0,
+    "seconds": 0.24098299999997153
+  }
+]

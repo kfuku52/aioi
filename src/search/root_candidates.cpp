@@ -51,7 +51,7 @@ bool RootCandidates::next() {
             }
             initialized_=true;
         } else {
-            const auto old=candidate_.nodes[root_].children;
+            const std::array<NodeId,2> old{candidate_.nodes[root_].children[0],candidate_.nodes[root_].children[1]};
             // Reroot only the old-root path. All off-path subtrees keep their
             // orientation. Immutable adjacency supplies exact legacy ordering
             // and the joined old-root edge length without reversed arithmetic.

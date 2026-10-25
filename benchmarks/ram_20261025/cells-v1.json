@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "2814e623f442e142275b6ba9ccd88cc2b7c87614",
+  "registered_before_measurement": true,
+  "warmups": 1, "repetitions": 5, "timeout_seconds": 180,
+  "order": "AB on even pairs; BA on odd pairs",
+  "cells": [
+    ["edges",100,512,"GTR+G4+I","balanced","unique"],
+    ["edges",100,256,"LG+G4+I","balanced","unique"],
+    ["branches",32,128,"LG+G4+I","balanced","unique"],
+    ["edges",64,256,"LG+G4+I","ladder","unique"],
+    ["edges",1000,32,"JC","balanced","unique"],
+    ["edges",100,1024,"LG+G4+I","balanced","repeat"],
+    ["context",1000,0,"JC","balanced","unique"],
+    ["context",2000,0,"JC","balanced","unique"],
+    ["context",128,0,"JC","ladder","unique"],
+    ["dense-context",256,0,"JC","balanced","unique"],
+    ["dense-context",512,0,"JC","balanced","unique"],
+    ["compress",1000,1024,"JC","balanced","unique"],
+    ["compress",10000,1024,"JC","balanced","unique"],
+    ["compress",1000,1024,"JC","balanced","repeat"]
+  ]
+}

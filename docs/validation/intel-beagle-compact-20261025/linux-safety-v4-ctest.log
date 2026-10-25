@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4
+Test project /opt/benchmark/storage/benchmark_work/aioi-intel-beagle-20261025/sanitize-candidate-v4
+      Start  1: sequence_compact_correctness
+ 1/13 Test  #1: sequence_compact_correctness ...........   Passed    8.62 sec
+      Start  2: beagle_compact_allocation_recovery
+ 2/13 Test  #2: beagle_compact_allocation_recovery .....   Passed    0.02 sec
+      Start  4: sequence_preparation_correctness
+ 3/13 Test  #4: sequence_preparation_correctness .......   Passed    0.91 sec
+      Start  6: sequence_branch_correctness
+ 4/13 Test  #6: sequence_branch_correctness ............   Passed    0.67 sec
+      Start  7: sequence_transaction_recovery
+ 5/13 Test  #7: sequence_transaction_recovery ..........   Passed    1.50 sec
+      Start  8: sequence_candidate_correctness
+ 6/13 Test  #8: sequence_candidate_correctness .........   Passed  137.82 sec
+      Start 37: model_correctness
+ 7/13 Test #37: model_correctness ......................   Passed   24.56 sec
+      Start 45: aa_correctness
+ 8/13 Test #45: aa_correctness .........................   Passed    0.97 sec
+      Start 47: sequence_allocation_recovery
+ 9/13 Test #47: sequence_allocation_recovery ...........   Passed   19.23 sec
+      Start 48: edge_exact_regression
+10/13 Test #48: edge_exact_regression ..................   Passed   19.39 sec
+      Start 50: beagle_kernel_exact_regression
+11/13 Test #50: beagle_kernel_exact_regression .........   Passed    2.91 sec
+      Start 51: beagle_state_kernel_exact_regression
+12/13 Test #51: beagle_state_kernel_exact_regression ...   Passed    0.09 sec
+      Start 53: shared_root_correctness
+13/13 Test #53: shared_root_correctness ................   Passed   38.25 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) = 254.92 sec

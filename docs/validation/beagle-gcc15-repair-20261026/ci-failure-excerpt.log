@@ -1,0 +1,18 @@
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:00.0599243Z [  4%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/cmake/beagle_avx20.cpp.o
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6397252Z In file included from /usr/lib/gcc/x86_64-linux-gnu/15/include/immintrin.h:43,
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6406764Z                  from ../cmake/beagle_avx20.cpp:5:
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6424015Z /usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h: In member function ‘virtual void {anonymous}::Avx20::calcPartialsPartials(double*, const double*, const double*, const double*, const double*, int, int)’:
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6438260Z /usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:841:1: error: inlining failed in call to ‘always_inline’ ‘void _mm256_storeu_pd(double*, __m256d)’: target specific option mismatch
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6463197Z   841 | _mm256_storeu_pd (double *__P, __m256d __A)
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6476787Z       | ^~~~~~~~~~~~~~~~
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6500040Z ../cmake/beagle_avx20.cpp:65:37: note: called from here
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6503777Z    65 |                     _mm256_storeu_pd(dest+v,_mm256_add_pd(_mm256_mul_pd(_mm256_loadu_pd(p1+v),_mm256_loadu_pd(p2+v)),_mm256_setzero_pd()));
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6517192Z       |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6543573Z /usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:125:1: error: inlining failed in call to ‘always_inline’ ‘__m256d _mm256_add_pd(__m256d, __m256d)’: target specific option mismatch
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6556784Z   125 | _mm256_add_pd (__m256d __A, __m256d __B)
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6576340Z       | ^~~~~~~~~~~~~
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6579928Z ../cmake/beagle_avx20.cpp:65:37: note: called from here
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6580916Z [  4%] Building CXX object CMakeFiles/aioi_beagle_plugin_tests.dir/tests/unit/beagle_plugin_tests.cpp.o
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6582493Z    65 |                     _mm256_storeu_pd(dest+v,_mm256_add_pd(_mm256_mul_pd(_mm256_loadu_pd(p1+v),_mm256_loadu_pd(p2+v)),_mm256_setzero_pd()));
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6583944Z       |                     ~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+native (ubuntu-latest)	Run cmake --build build --parallel 2	2026-10-25T14:28:03.6586760Z /usr/lib/gcc/x86_64-linux-gnu/15/include/avxintrin.h:296:1: error: inlining failed in call to ‘always_inline’ ‘__m256d _mm256_mul_pd(__m256d, __m256d)’: target specific option mismatch

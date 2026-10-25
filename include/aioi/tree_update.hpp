@@ -5,7 +5,7 @@
 #include <span>
 
 namespace aioi {
-class NniCandidates;class SprCandidates;class RootCandidates;class UndatedDtl;
+class NniCandidates;class SprCandidates;class RootCandidates;class UndatedDtl;class SequenceLikelihood;
 namespace detail {
 struct CandidateEpoch {std::uint64_t revision=0;bool ready=false,roots=false;};
 class CandidateTraversal;
@@ -17,7 +17,7 @@ class CandidateTreeView {
 public:
     const Tree& tree() const;
 private:
-    friend class detail::CandidateTraversal;friend class UndatedDtl;
+    friend class detail::CandidateTraversal;friend class UndatedDtl;friend class SequenceLikelihood;
     CandidateTreeView(const Tree*,std::weak_ptr<const detail::CandidateEpoch>,std::uint64_t,std::span<const NodeId>);
     const Tree* tree_;
     std::weak_ptr<const detail::CandidateEpoch> owner_;

@@ -170,6 +170,202 @@ external probes. The completed new1000WAGDL diagnostic retains exact scientific/
 reconciliation preparation/recurrence/aggregation occupy53.4% and native preparation
 31.6% of976.955s. This identifies a remaining bottleneck without overriding the
 failed eager-plan gate. [Scope, limits and evidence](large_aa_full_performance_20261023.md).
+<!-- BEGIN GCC15 REPAIR 0.1.12 -->
+## GCC15/FMA baseline compatibility repair, 0.1.12-dev (2026-10-26)
+
+Published0.1.11 CI fails while compiling AVX with GCC15. The same target mismatch
+is reproduced using GCC15.2 with an FMA-enabled x86-64-v3 baseline. Default
+GCC15.2 without that baseline still compiles. Use target(avx) and explicitly
+disable FP contraction on x86 BEAGLE/core and their numerical reference
+consumers, retaining separate multiply/add without disabling an ISA feature
+required by inline headers. No global AVX, model fallback or workflow change.
+ARM arithmetic is unchanged. Version metadata is consistently0.1.12-dev.
+
+Actual checks: Mac Release62/62, with references75/75, full Debug-O1 ASan/UBSan
+62/62 (leaks off), installed version/history/trace contracts; GCC15.2 v3
+Linux Release61/61 and affected ASan/UBSan/LSan13/13 (leaks on). Fresh standing
+five-method560/560 success, all112 inputs/20families, reuse/import0; failed
+initial path-relocation attempt is preserved. Equal wall ceilings are distinct
+from equal consumed work. Native-leaf optimization remains separate work.
+[Repair and limits](beagle_gcc15_repair_20261026.md),
+[evidence](validation/beagle-gcc15-repair-20261026.json).
+<!-- END GCC15 REPAIR 0.1.12 -->
+
+<!-- BEGIN INTEL COMPACT DELIVERY 0.1.11 -->
+## Intel compact/AVX integration delivery, 0.1.11-dev (2026-10-25)
+
+Latest main `13b0270` and its0.1.10-dev fixes are preserved. Product/version
+metadata is consistently0.1.11-dev. The repository delivery entrypoint passes
+native Release62/62, Release with development references75/75, full Debug-O1
+ASan/UBSan62/62 (macOS, leaks off), installed CLI/JSON/history/trace version
+contracts, and fresh standing five-method560/560 with no reuse/import.
+All112 inputs/20families and five methods are retained. The first delivery's
+input-relocation failure is preserved; verified input copies fix the cause and
+the same required entrypoint passes on retry. Original specification hashes
+and the fixed-source manifest are intact.
+
+Historical13% fixed-work/3–4% AA Intel savings belong to standalone0.1.8 source;
+this integrated source has separate validation and does not inherit those exact
+speed estimates. Supplemental AA/audit follow-up is recorded separately.
+[Delivery evidence](validation/intel-beagle-push-20261025.json),
+[updated all-five readout](five_method_comparison.md).
+<!-- END INTEL COMPACT DELIVERY 0.1.11 -->
+
+<!-- BEGIN INTEL COMPACT 20261025 -->
+## 2026-10-25 Intel compact tips and exact AVX state/partial (0.1.8-dev)
+
+Implemented in an isolated worktree from `0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f`:
+compact BEAGLE tips for fully unambiguous observations, safe singleton-root
+materialization, allocation-failure/replacement ownership repair, and the
+runtime-guarded20-state AVX state/partial kernel with unchanged even/odd sum
+order and no FMA. Ambiguous tips retain partials. The CPU plugin now owns its
+thread linkage; the verified RHEL8 prerequisite is applied to both timing engines.
+`AIOI_ENABLE_COMPACT_TIPS=OFF` preserves the old tip representation. No public
+model/default, candidate order or evaluation budget changes. No commit/push.
+
+Actual Intel Xeon6966P-C/GCC13.2/CPU1 evidence: fixed24 conditions,288/288
+success,120 measured pairs with exact work/numeric checks, inner time ratio
+0.8698 and whole-process ratio0.9113. Every condition median improves; max
+median RSS ratio1.0. The compact-only predecessor is rejected and preserved
+(288 success but inner ratio1.1143). Complete inference60/60 success,25 measured
+pairs plus5 warmup pairs, identical scientific JSON/tree/trace/work. AA8/16 DL
+wall ratios0.9699/0.9610 and RSS ratios0.8872/0.8688; DNA DL/DTL/DTLX
+0.9938/1.0022/1.0129 gives no material whole-inference improvement. These small
+registered controls do not establish general AA/large-family or GeneRax parity.
+Native outside remains24–32% in separate single-run AA diagnostics.
+
+Validation: Intel Release58/58, Intel compact-OFF/SIMD-OFF Release53/53,
+macOS Release plus development references72/72, auxiliary Ubuntu x86_64
+ASan+UBSan+LSan13/13 with active assertions/leak detection. The Intel sanitizer
+job is explicitly interrupted (SGE virtual-shadow limit, accounting exit152),
+not a pass. macOS relocated empty-PATH likelihood evaluation passes. Native
+builds do not require Python; Intel relocated packaging and physical pre-AVX
+hardware remain unverified. Original bundle21 hashes and baseline2037 files
+are preserved. The standalone measurement source matches its recorded checkpoint hashes;
+the subsequent main integration has a separate delivery manifest.
+
+Fresh actual-candidate five-method scientific regression on macOS: standing112
+inputs/20families,560 success; existing AA2 controls,9 success and1 AA16-DTLX
+60s timeout. Reuse/import0; all570 keys/inventories,1138 independent RF and341
+fresh final-state checks pass. Equal wall limits are distinct from equal
+consumed CPU/evaluation counts. macOS timings are not Intel forecasts.
+
+[Implementation and measured limits](intel_beagle_compact_20261025.md),
+[machine-readable evidence](validation/intel-beagle-compact-20261025.json),
+[all-five-method readout](five_method_comparison.md#intel-compact-20261025),
+[registered reproduction workflow](../benchmarks/intel_beagle_compact_20261025/README.md).
+<!-- END INTEL COMPACT 20261025 -->
+
+<!-- BEGIN CI REPAIR 20261025 -->
+## 0.1.10-dev CI follow-up (2026-10-25)
+
+The0.1.9 hosted native macOS/Ubuntu and reference jobs pass; Linux safety is
+57/58, with only the GTR regression stopped by its60.07-second process timeout
+under Debug-O0. Preserve that failure and its2479.39-second CTest log. Safety
+now uses assert-enabled `-g -O1`; ASan/UBSan, Linux leak detection, all tests,
+60-second process/45-minute job ceilings, hosted runners, events and permissions
+are retained. Parsed workflow equality and an independent review pass.
+
+All33 numerical-source files match0.1.9 after version-string normalization;
+headers/tests are unchanged. Actual0.1.10 Mac native59/59, reference-inclusive72/72,
+full Debug-O1 ASan/UBSan59/59 and installed empty-PATH contracts pass. The GTR
+contract completes in7.30 seconds. Fresh actual-binary all-five refresh560/560,
+reused0, all other statuses0,112 inputs/20 families. Independent RF1120 and
+native336 pruning/fixed-state checks pass; RF/objective/work deltas are zero.
+The17/18 kernel panels remain actual0.1.9 measurements, separately preserved.
+Mac leak detection is off; hosted post-push results remain a separate record.
+
+[CI follow-up evidence](accuracy_12_20261025/ci_repair_evidence.json) ·
+[Actual0.1.10 five methods](accuracy_12_20261025/ci_repair_five_method_comparison.md) ·
+[Preserved0.1.9 CI failure](accuracy_12_20261025/ci_0.1.9_result.json)
+<!-- END CI REPAIR 20261025 -->
+
+<!-- BEGIN COMBINED DELIVERY 20261025 -->
+## Combined 0.1.9-dev delivery (2026-10-25)
+
+Preserve fixed main `0ac8c26` and integrate the separately reviewed runtime
+P02/P11/P12, RAM04/06/09/11 and reproduced HKY/GTR bounded-log repair.
+The experimental adjacent-branch NNI change is excluded after fresh-family RF
+regression. External bounds, models, public formats and schemas are preserved.
+CLI version now derives from CMake PROJECT_VERSION after a preserved initial
+58/59 metadata-contract failure; no numerical code was changed for that retry.
+
+Actual final-source Release native59/59, mathematical-reference plus native72/72,
+assert-enabled Debug-O1 full core/BEAGLE/CPU-plugin ASan+UBSan59/59, installed
+version/JSON/history/trace and empty-PATH contracts pass. macOS leak detection
+is off. The 17-cell runtime gate and 18-cell/216-process RAM gate pass with
+exact scientific outputs; these are kernel benefits, not general whole-inference
+runtime or process-peak guarantees. Original bundle21 hashes match.
+
+Actual final-binary standing five-method refresh: 112 inputs/20 families,
+560 success, reused0, all partial/failed/timeout/missing/late/unavailable0.
+Independent key/inventory560, RF1120 and native336 pruning/fixed-state audits
+pass. Compared with the standalone repair, all560 RF pairs and native336
+objectives/evaluation counts match exactly. GTR/HKY recovery is independently
+verified again. Common60-second ceilings do not match consumed time/CPU/work;
+no general RF improvement is established. Baseline-archive setup failure and
+superseded missing workflows remain separately documented.
+
+[Final evidence and provenance](accuracy_12_20261025/integrated_evidence.json) ·
+[Five methods](accuracy_12_20261025/integrated_five_method_comparison.md) ·
+[Twelve accuracy decisions](accuracy_12_20261025/report.md) ·
+[Runtime decisions](performance_12_20261025/report.md) ·
+[RAM decisions](ram_20261025/report.md)
+<!-- END COMBINED DELIVERY 20261025 -->
+
+<!-- BEGIN ACCURACY TWELVE 20261025 -->
+## Twelve inference-accuracy proposals (2026-10-25)
+
+Twelve distinct subagents assessed the proposals against published main
+`2814e62` (0.1.6-dev). Adopt only the reproduced HKY/GTR internal-bound repair:
+`exp(log(upper))` can round outside the strict declared domain and make the next
+estimator reject its own fitted state. Internal setters now retain the declared
+bounds; external input validation and the probability model are unchanged.
+The known GTR+G4/auto-DTLX failure changes from exit2 to verified exit0.
+The new HKY producer/reconstruction regression fails before and passes after
+the repair, retaining independent pruning and strict invalid-input rejection.
+
+The local-branch NNI proposal is not adopted. Its 336-case local probe improves
+266 likelihoods but worsens30; the fresh20-family/112-input paired panel worsens
+aioi-DTL family RF .043478→.049247, with DL/DTLX means unchanged. More local
+likelihood work is not demonstrated general tree-accuracy improvement.
+
+Standalone-repair checks before the concurrent main integration: baseline Release55/55;
+repair Release57/57; development mathematical
+references plus native70/70; full-core and BEAGLE Debug ASan/UBSan57/57; installed
+version/output contracts pass. macOS leak detection is off. The actual0.1.7-dev
+standalone binary completes the standing112-input/20-family five-method refresh560/560,
+reused0. Fresh baseline and experimental panels each retain560/560 success;
+224 exact external keys/inventories are reused only within the current fresh
+study. All1680 planned slots are explicit; failures/partials/timeouts/missing0.
+Common60s ceilings do not match consumed time, CPU or evaluation counts.
+
+This repair establishes no general RF accuracy or speed advantage. Native builds remain
+independent of Python/Rust/nwkit; all21 original bundle manifest checks pass.
+The original checkout's unrelated changes and historical runs are preserved.
+[Twelve decisions, evidence and limits](accuracy_12_20261025/report.md) ·
+[Protocol](accuracy_12_20261025/protocol.md) ·
+[Five methods](five_method_comparison.md)
+<!-- END ACCURACY TWELVE 20261025 -->
+
+<!-- BEGIN TREE SEARCH KERNELS 20261025 -->
+## 2026-10-25 樹形探索12案の選別（0.1.8-dev）
+
+公開済みmain `3d825c9b5753b2a47c93d69879f5966c7b5d1ee8`（0.1.7-dev）を比較元に、12サブエージェント案から5案を採用した。SPRの不要BFS省略、再利用FIFO、最大6 IDのundo、元順を保つ局所target列挙、rootの固定children配列。候補順・tree/科学JSON/trace・評価回数を維持し、1000葉平衡木のSPR半径2・4096候補で時間比0.4751（52.49%短縮）、全root候補で5.16〜6.61%短縮した。実CLI3モデルの比は1.0061/1.0132/1.0050で、今回の小規模入力では全推論の高速化は示せていない。有限半径先頭候補の小幅悪化と追加O(N)領域も記録した。
+
+clean exportのRelease CTest 69/69（native56＋reference13）、assert有効Debug-O1 ASAN/UBSAN 56/56、installed空PATHとversion契約、Apple leaks 0、原仕様21 SHA一致。macOS arm64で実行し、Linuxはローカル未実施。既存未コミット変更は公開差分から除外した。候補生成kernelの測定であり、完全な大規模推論やM4/M6全体の完了を主張しない。
+
+実installed 0.1.8-devで既存112入力/20familyの五手法560枠を再実行し全success、partial/failed/timeout/missing/unavailable/late-output各0、再利用0。独立RF1120、JC336、fixed-state再評価336、全execution key/inventory監査が通過。共通60秒wall上限は同じ消費CPU/評価回数ではない。
+
+[全12案・採否・反復値・制限](tree_search_kernels_20261025/report.md)、[検証記録](tree_search_kernels_20261025/evidence/provenance.json)、[五手法readout](tree_search_kernels_20261025/evidence/five-comparison.md)。
+<!-- END TREE SEARCH KERNELS 20261025 -->
+<!-- BEGIN RAM 20261025 -->
+## RAM adoption gate (2026-10-25)
+
+Twelve individual reviews selected four RAM changes. Native 52/52;18 cells,90 measured pairs (108 including warmups),216 successful attempts, exact scientific outputs and the registered RAM/CPU gates pass. This is a setup/kernel comparison against3d825c9, not a new full-inference or maximum-scale claim. Common merged-source verification and its actual-binary five-method comparison are pending; historical panels below remain unchanged. RQ-09/M6 remains partial.
+
+[Report](ram_20261025/report.md) · [Evidence](ram_20261025/evidence.json)
+<!-- END RAM 20261025 -->
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
@@ -3557,3 +3753,8 @@ f4a1の109標本、f869の30標本は全てこの呼出元で、当該採取時�
 これは1秒の統計標本の呼出元確認で、全時間のCPU割合や進捗率ではない。
 別object/debug情報は実行中binaryに読み込ませず、製品の命令・状態は変更しない。
 rawは`phase-symbolization/`。全MLの完全停止は未確認である。
+
+
+### 2026-10-25: certified sequence candidate frontiers
+
+RAxML-NG/IQ-TREE/GeneRax search research led to reuse of native candidate edit frontiers in sequence preparation. Candidate coverage, full joint scoring, refinement, acceptance, and evaluation budgets are preserved. Release native56/56, development reference13/13, and macOS Debug ASan/UBSan56/56 pass; installed no-PATH contracts and the original bundle hashes pass. The registered repeated kernel/native-search measurements pass the exact-output and performance gates. Both versions refresh the complete standing112-input20-family five-method comparison with fresh timings. See [research, measurements and limits](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). No general joint-inference speed or accuracy gain, Linux/LSan result, or maximum-scale convergence is implied.

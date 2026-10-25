@@ -1,0 +1,32 @@
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:44:42.2963044Z 50/58 Test #51: sequence_allocation_recovery ..........   Passed  114.28 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:44:42.2982635Z       Start 52: edge_exact_regression
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:45:56.4867366Z 51/58 Test #31: tree_transfer_correctness .............   Passed  774.16 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:45:56.4883193Z       Start 53: parameter_bounds_correctness
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:45:56.6153133Z 52/58 Test #53: parameter_bounds_correctness ..........   Passed    0.13 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:45:56.6188373Z       Start 54: ml_bounds_contract
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:27.9766256Z 53/58 Test #52: edge_exact_regression .................   Passed  105.68 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:27.9782996Z       Start 55: version_contract
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:28.8113240Z 54/58 Test #55: version_contract ......................   Passed    0.83 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:28.8152916Z       Start 56: beagle_kernel_exact_regression
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:41.4932234Z 55/58 Test #56: beagle_kernel_exact_regression ........   Passed   12.68 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:41.4962700Z       Start 57: native_workspace_correctness
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6819925Z 56/58 Test #54: ml_bounds_contract ....................***Failed   60.07 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6833794Z CMake Error at /home/runner/work/aioi/aioi/tests/integration/ml_bounds_contract.cmake:11 (message):
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6853187Z   Internally fitted ML state failed reconstruction: Process terminated due to
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6872828Z   timeout
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6882650Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6892661Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6912503Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6922423Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:46:56.6942663Z       Start 58: shared_root_correctness
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:50:35.0648930Z 57/58 Test #58: shared_root_correctness ...............   Passed  218.38 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8406221Z 58/58 Test #57: native_workspace_correctness ..........   Passed  445.35 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8411915Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8412795Z 98% tests passed, 1 tests failed out of 58
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8413481Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8413772Z Total Test time (real) = 2479.39 sec
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8414142Z
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8414305Z The following tests FAILED:
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8415962Z 	 54 - ml_bounds_contract (Failed)
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.8417016Z Errors while running CTest
+safety	Run ctest --test-dir build --output-on-failure --parallel 2	2026-10-25T07:54:06.9893181Z ##[error]Process completed with exit code 8.

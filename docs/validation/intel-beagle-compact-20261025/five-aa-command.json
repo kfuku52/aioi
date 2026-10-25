@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/benchmark/python/bin/python3",
+    "/opt/benchmark/user/repos/aioi/benchmarks/generax/fair_compare.py",
+    "--aioi",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/candidate-install/bin/aioi",
+    "--suite",
+    "/opt/benchmark/user/repos/aioi/benchmarks/generax/fair_performance_adoption_20261022_fresh_before_suite.json",
+    "--directory",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/five-aa-v4",
+    "--cache",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/intel-beagle-compact-20261025/five-aa-cache-v4",
+    "--timing-epoch",
+    "intel-compact-v4-mac-AA-science-regression-20261025",
+    "--no-import"
+  ],
+  "host_scope": "macOS arm64 existing AA8/AA16 all-five science regression; not Intel timing evidence"
+}
