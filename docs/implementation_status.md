@@ -1,5 +1,29 @@
 # Implementation status
 
+<!-- BEGIN CI REPAIR 20261025 -->
+## 0.1.10-dev CI follow-up (2026-10-25)
+
+The0.1.9 hosted native macOS/Ubuntu and reference jobs pass; Linux safety is
+57/58, with only the GTR regression stopped by its60.07-second process timeout
+under Debug-O0. Preserve that failure and its2479.39-second CTest log. Safety
+now uses assert-enabled `-g -O1`; ASan/UBSan, Linux leak detection, all tests,
+60-second process/45-minute job ceilings, hosted runners, events and permissions
+are retained. Parsed workflow equality and an independent review pass.
+
+All33 numerical-source files match0.1.9 after version-string normalization;
+headers/tests are unchanged. Actual0.1.10 Mac native59/59, reference-inclusive72/72,
+full Debug-O1 ASan/UBSan59/59 and installed empty-PATH contracts pass. The GTR
+contract completes in7.30 seconds. Fresh actual-binary all-five refresh560/560,
+reused0, all other statuses0,112 inputs/20 families. Independent RF1120 and
+native336 pruning/fixed-state checks pass; RF/objective/work deltas are zero.
+The17/18 kernel panels remain actual0.1.9 measurements, separately preserved.
+Mac leak detection is off; hosted post-push results remain a separate record.
+
+[CI follow-up evidence](accuracy_12_20261025/ci_repair_evidence.json) ·
+[Actual0.1.10 five methods](accuracy_12_20261025/ci_repair_five_method_comparison.md) ·
+[Preserved0.1.9 CI failure](accuracy_12_20261025/ci_0.1.9_result.json)
+<!-- END CI REPAIR 20261025 -->
+
 <!-- BEGIN COMBINED DELIVERY 20261025 -->
 ## Combined 0.1.9-dev delivery (2026-10-25)
 

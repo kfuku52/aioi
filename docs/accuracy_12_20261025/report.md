@@ -1,5 +1,8 @@
 # 推定精度の12案と採否（2026-10-25）
 
+最新の配布検証は、数値コードを保持した0.1.10-devの
+[CI追補証拠](ci_repair_evidence.json)と[五手法表](ci_repair_five_method_comparison.md)を参照。
+
 基準は公開済みmain `2814e62`、0.1.6-dev。各案を別々のサブエージェントが
 評価した。既存の未コミット変更は別checkoutに保全し、この検討では変更しない。
 `assessments/` は各サブエージェントの初期評価時点の記録であり、追加実験後の採否と
@@ -168,3 +171,28 @@ fresh-state差0だった。一般的なRF改善の主張は追加しない。
 `322bf7703808e2e2efd341ae8a10e2ec7ef00da435046898b1f1bdab7cb5aacc`。
 製品数値sourceは `659e750` から不変で、配布前に全source manifestを再照合した。
 初回版契約失敗とbenchmark用archiveの初回不足は別試行として保存している。
+
+## CI追補0.1.10-dev
+
+0.1.9-devのホストCIは通常macOS・Ubuntu・数学参照が成功し、Linux安全性は
+57/58件が通過した。GTR回帰だけが未最適化Debugで60.07秒のprocess timeoutに達した。
+[元のCI結果](ci_0.1.9_result.json)と[失敗抜粋](ci_0.1.9_failure_excerpt.log)を保持した。
+全CTestは2479.39秒で、sanitizerの不正アクセス報告はなかった。
+
+安全性jobのDebug CXX flagsを `-g -O1` とした。assert、ASan/UBSan、Linux leak検査、
+全test、GTRの60秒制限、jobの45分制限、runner・権限・eventsは保持した。
+YAMLを解析し、このflagを除く旧構造との完全一致を確認した。独立レビューもclear。
+推論src全33ファイルは版文字列の置換後に0.1.9-devと一致し、header・testも不変である。
+
+実際の0.1.10-devはMac Release59/59、数学参照込み72/72、full Debug-O1
+ASan/UBSan59/59とinstalled空PATH契約を通過した。GTR回帰は同じ制限内で7.30秒。
+新しい実バイナリの全五手法は560/560 success、再利用0、各112入力・20family、
+partial/failed/timeout/missing/late/unavailable各0。独立RF1120、native336の
+DNA pruning・最終固定状態replay、GTR/HKY回復もpassした。
+単独修正版との全560 RFとnative336 objective・評価数は差0である。
+
+速度17条件・RAM18条件は0.1.9-devの実測として保持し、今回の新測定とは区別する。
+0.1.10-devのRelease SHA-256は
+`b60bf1cf46912faab2d332f7dcc8adfa4f4c3d09ad91b493bd9e015e2b2a37e9`。
+[追補のcommand・source証拠・制限](ci_repair_evidence.json)。公開後のホストCIは
+当該commitの実行結果として別途確認する。

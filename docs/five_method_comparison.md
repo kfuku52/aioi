@@ -1,5 +1,29 @@
 # 5手法の共通比較
 
+<!-- BEGIN CI REPAIR 20261025 -->
+## 0.1.10-dev CI追補（2026-10-25）
+
+推論数値コードは0.1.9-devと同一で、版情報と安全性CIのassert有効Debug-O1指定を更新。
+実際の新バイナリで全560枠success、再利用0、partial/failed/timeout/missing/late/unavailable各0。
+既存112入力・20family、5手法共通112組、各入力1回・CPU1・JC/ML/SPR5/K24/100round、
+共通wall60秒、aioi評価上限500000。平均はfamily等重みである。
+
+| 手法 | success/予定 | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | .1300 | .1724 | 11.2665 |
+| GeneRax DTL | 112/112 | .0981 | .1791 | 11.3063 |
+| aioi DL | 112/112 | .1336 | .3100 | 6.6878 |
+| aioi DTL | 112/112 | .1046 | .3116 | 6.7180 |
+| aioi DTLX | 112/112 | .0866 | .9360 | 8.2442 |
+
+wall/RSSは記述値で、共通上限は消費時間・CPU・評価数の一致を意味しない。
+RF改善や推論全体の速度優位は確認していない。独立RF1120、native336のpruning/replayがpass。
+通常59/59・参照込み72/72・Mac full ASan/UBSan59/59、installed空PATH契約もpass。
+0.1.9のLinux GTR timeoutを保存し、全test・60秒制限・sanitizer/leak検査を保持したCIを追補した。
+[全条件](accuracy_12_20261025/ci_repair_five_method_comparison.md) ·
+[実行証拠とCI修正範囲](accuracy_12_20261025/ci_repair_evidence.json)
+<!-- END CI REPAIR 20261025 -->
+
 <!-- BEGIN COMBINED DELIVERY 20261025 -->
 ## 0.1.9-dev共通統合版（2026-10-25）
 

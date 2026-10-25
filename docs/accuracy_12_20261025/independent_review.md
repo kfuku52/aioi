@@ -46,3 +46,12 @@ with reuse0,1,120 RF checks,336 native audits,RAM18/216 and GTR/HKY recovery
 agree. All560 RF deltas and native336 objective/work deltas are zero. The runtime
 panel has17 checked cells and13 qualifying benefit cells; historical failures
 remain a separate scope. This was read-only and launched no new measurements.
+
+## CI follow-up review
+
+The p12_cache reviewer found commit `db8cc5b` clear. Only safety's Debug CXX
+flags add `-g -O1`, as a single shell argument, alongside version metadata.
+ASan/UBSan/leaks/asserts, the complete test set,60-second/45-minute ceilings,
+hosted runners, permissions and events remain. All changed src files match the
+base after version-string normalization. This review ran no build or CI; the
+actual0.1.10 local checks and subsequent hosted result are separate evidence.
