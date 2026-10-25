@@ -58,7 +58,7 @@ RFは20familyを等重みとした正規化無根RF。各手法112/112入力を�
 今回の規則は事前の「ほかのnativeモデルの平均RFを悪化させない」条件を満たさないため、
 本体へ入れない。局所尤度probeの266改善を樹形精度の改善として読み替えない。
 
-## 最終バイナリの既存5手法回帰
+## 単独修正時点の0.1.7-dev・既存5手法回帰
 
 0.1.7-devの実際のReleaseバイナリで560/560 success、再利用0。
 各手法112/112入力・20family、partial/timeout/failed/missing/late/unavailableはすべて0。
@@ -76,7 +76,7 @@ RFは以前の公開版0.1.6-devの集計と同値であり、一般的なRF精�
 共通60秒、nativeは最大500000評価、JC/ML/SPR5/K24/seed0/100round/1worker。
 新規family比較と最終回帰の計1680枠に、欠落や失敗の行はない。
 
-## 実際の配布検証
+## 単独修正時点の配布検証
 
 | 検証 | 結果 |
 |---|---|
@@ -98,4 +98,28 @@ Linuxでのleak検証を実行したという意味ではない。通常buildと
 `benchmarks/results/accuracy12-20261025/` と `benchmarks/results/accuracy12-20261025-v1/`
 に保持する。[再現手順](../../benchmarks/accuracy_12_20261025/README.md)。
 
-最終独立監査の数値証拠は完了後に付記する。
+単独修正時点の[独立監査・command・数値証拠](standalone_evidence.json)はすべてpass。
+1680 exact key・完全inventory・command、3360件の独立RF照合、native1008件の
+schema/予算/trace/独立DNA pruningと別プロセスでの最終固定状態replayを確認した。
+これらはチェック件数であり、生物学的な独立family数を増やすものではない。
+最大誤差は独立DNA pruning1.73e-11、fresh-state1.82e-12、最終dense調停1.14e-13。
+公開済み0.1.6-devと比べたstanding native336組は、model/search/木のbyte/版以外のtraceが
+全組一致し、score差0だった。一般RF改善の主張にはしない。
+
+既知GTR+G4と同入力のHKYで、修正後の独立pruning差はそれぞれ2.28e-13、5.69e-13、
+最終固定状態replay差はいずれも0。インストール済みCLIの版・出力契約は、
+PATHを空にしてPython/loader overrideを除いた環境でもpassした。
+
+NNI案で変化したのはMSC control `msc-03` の500サイト・DTLの1入力。
+尤度は+.697225上がったが、RFは+.230769悪化し、評価数も+90572だった。
+DL/DTLXは全112入力でRFが同じだった。
+
+## 並行main更新の統合
+
+上記の単独修正を検証した後、mainにcertified sequence candidate frontierの
+`3d825c9b5753b2a47c93d69879f5966c7b5d1ee8`（0.1.7-dev）が公開された。
+その変更を通常のmergeで保全し、統合版を0.1.8-devへ更新した。
+単独修正の結果と、統合版の検証を区別して保持する。
+統合版は新しい出力ディレクトリでCMake/CTestと実バイナリの5手法比較を再実行する。
+配布検証の各段階でorigin/mainがこの固定baseから進んだ場合は、その先の検証を止め、
+再統合してから進める。古い検証結果を新しいsourceの結果として扱わない。

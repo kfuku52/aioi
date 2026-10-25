@@ -5,7 +5,7 @@
 
 12サブエージェントの独立評価から、実際に再現したHKY/GTRの内部境界丸めによる
 推定失敗を修正した。一般的なRF改善は確認していない。
-最終実バイナリのstandingは112入力・20family、全560枠success、再利用0。
+並行main統合前の単独修正バイナリのstandingは112入力・20family、全560枠success、再利用0。
 失敗・部分結果・timeout・missing・late・unavailableはすべて0。
 
 | 手法 | 成功/予定 | family平均RF↓ | 平均wall秒 | 平均peak RSS MiB |

@@ -17,16 +17,17 @@ The local-branch NNI proposal is not adopted. Its 336-case local probe improves
 aioi-DTL family RF .043478→.049247, with DL/DTLX means unchanged. More local
 likelihood work is not demonstrated general tree-accuracy improvement.
 
-Actual checks: baseline Release55/55; final Release57/57; development mathematical
+Standalone-repair checks before the concurrent main integration: baseline Release55/55;
+repair Release57/57; development mathematical
 references plus native70/70; full-core and BEAGLE Debug ASan/UBSan57/57; installed
 version/output contracts pass. macOS leak detection is off. The actual0.1.7-dev
-binary completes the standing112-input/20-family five-method refresh560/560,
+standalone binary completes the standing112-input/20-family five-method refresh560/560,
 reused0. Fresh baseline and experimental panels each retain560/560 success;
 224 exact external keys/inventories are reused only within the current fresh
 study. All1680 planned slots are explicit; failures/partials/timeouts/missing0.
 Common60s ceilings do not match consumed time, CPU or evaluation counts.
 
-No general RF accuracy or speed advantage is established. Native builds remain
+This repair establishes no general RF accuracy or speed advantage. Native builds remain
 independent of Python/Rust/nwkit; all21 original bundle manifest checks pass.
 The original checkout's unrelated changes and historical runs are preserved.
 [Twelve decisions, evidence and limits](accuracy_12_20261025/report.md) ·

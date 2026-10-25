@@ -22,9 +22,18 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("dependencies_root", type=Path)
     parser.add_argument("--version", default="0.1.7-dev")
+    parser.add_argument("--expected-upstream", help="Stop before further checks if origin/main advances")
     parser.add_argument("--standing-suite", type=Path,
                         default=ROOT / "benchmarks/results/accuracy12-20261025-v1/standing/five-suite.json")
     args = parser.parse_args()
+
+    def upstream_guard():
+        if args.expected_upstream:
+            actual = subprocess.check_output(["git", "ls-remote", "origin", "refs/heads/main"], cwd=ROOT, text=True).split()[0]
+            if actual != args.expected_upstream:
+                raise SystemExit("origin/main advanced: expected " + args.expected_upstream + ", actual " + actual + "; integrate before continuing delivery")
+
+    upstream_guard()
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
     files = [ROOT / "CMakeLists.txt", ROOT / "dependencies.lock.json"]
@@ -41,6 +50,7 @@ def main():
         environment.update(ASAN_OPTIONS="detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
                            UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
     receipt = dict(status="incomplete", phase=args.phase, commands=[],
+                   expected_upstream=args.expected_upstream, version=args.version,
                    source_manifest_sha256=sha(out / "source-manifest.json"),
                    driver_sha256=sha(Path(__file__)), python=sys.executable,
                    environment={k: environment[k] for k in ("PYTHONPATH", "ASAN_OPTIONS", "UBSAN_OPTIONS") if k in environment})
@@ -49,6 +59,7 @@ def main():
         (out / "delivery.json").write_text(json.dumps(receipt, indent=2) + "\n")
 
     def run(name, command, env=environment):
+        upstream_guard()
         assert all(sha(ROOT / name) == value for name, value in frozen.items()), "Product/test source changed during delivery"
         start = time.monotonic()
         with (out / (name + ".log")).open("x") as log:
