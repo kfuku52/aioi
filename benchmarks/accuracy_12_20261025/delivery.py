@@ -21,7 +21,7 @@ def main():
     parser.add_argument("phase", choices=("release", "safety"))
     parser.add_argument("output", type=Path)
     parser.add_argument("dependencies_root", type=Path)
-    parser.add_argument("--version", default="0.1.7-dev")
+    parser.add_argument("--version", required=True)
     parser.add_argument("--expected-upstream", help="Stop before further checks if origin/main advances")
     parser.add_argument("--standing-suite", type=Path,
                         default=ROOT / "benchmarks/results/accuracy12-20261025-v1/standing/five-suite.json")
@@ -47,6 +47,9 @@ def main():
               str(args.dependencies_root.resolve() / ".deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412")]
     environment = dict(os.environ)
     if args.phase == "safety":
+        # Keep assertions and full instrumentation; avoid unoptimized sanitizer
+        # runtime dominating the final integration checks.
+        common += ["-DCMAKE_CXX_FLAGS_DEBUG=-g -O1"]
         environment.update(ASAN_OPTIONS="detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
                            UBSAN_OPTIONS="halt_on_error=1:print_stacktrace=1")
     receipt = dict(status="incomplete", phase=args.phase, commands=[],

@@ -34,7 +34,8 @@ attempts and use a new output directory for retries.
 6. `delivery.py release NEW_OUTPUT ORIGINAL_CHECKOUT --version VERSION` runs
    native Release, install/version, mathematical-reference entrypoints and the
    standing all-five refresh using its actual newly built binary. `delivery.py
-   safety NEW_OUTPUT ORIGINAL_CHECKOUT` runs the full native ASan/UBSan suite.
+   safety NEW_OUTPUT ORIGINAL_CHECKOUT --version VERSION` runs the full native
+   ASan/UBSan suite in assert-enabled Debug with `-g -O1`.
    Both freeze product/test source hashes and stop on failed checks. macOS leak
    detection is disabled; do not describe this as Linux leak validation.
 7. After all timed commands finish, `audit.py --panel PANEL --output NEW_JSON`
