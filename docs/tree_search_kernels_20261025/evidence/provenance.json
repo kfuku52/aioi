@@ -1,0 +1,52 @@
+{
+  "comparison_base": "3d825c9b5753b2a47c93d69879f5966c7b5d1ee8",
+  "comparison_base_version": "0.1.7-dev",
+  "initial_prototype_base": "2814e623f442e142275b6ba9ccd88cc2b7c87614",
+  "selected_version": "0.1.8-dev",
+  "selected_ideas": [
+    1,
+    2,
+    6,
+    8,
+    9
+  ],
+  "raw_results": "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025",
+  "measurement_scope": "Kernel candidate generation; real CLI descriptive control; inherited standing accuracy regression",
+  "source_manifest_scope": "Tested src/include/cmake and CMakeLists; later additions are documentation and benchmark records only",
+  "serialized_with": [
+    "benchmarks/results/performance-adoption-20261022/execution.lock",
+    "benchmarks/results/performance-round2-20261023/execution.lock"
+  ],
+  "initial_exploratory_runs": "704 successful attempts; not performance adoption evidence: no shared lock, short noisy cases and observed concurrent build",
+  "confirmation_counts": {
+    "isolated": 448,
+    "five_spr": 256,
+    "minimal": 256,
+    "final_kernel": 320,
+    "final_cli": 48
+  },
+  "five_statuses": {
+    "success": 560,
+    "partial": 0,
+    "failed": 0,
+    "timeout": 0,
+    "missing": 0,
+    "unavailable": 0,
+    "late_output": 0,
+    "reused": 0
+  },
+  "local_environment": "Apple M2 Max / macOS 27.0.1 arm64 / Apple clang 21.0.0 / CMake 3.31.8 / Release -O3 -DNDEBUG / C++20",
+  "limits": [
+    "No whole-inference speedup demonstrated in the selected small CLI input",
+    "Extra O(N) finite-radius metadata; no general RSS reduction claimed",
+    "1000-leaf prefixes are candidate workloads, not completed 1000-leaf inference",
+    "One host, 7 paired kernel/CLI repetitions; standing five-method run is one repetition",
+    "No local Linux verification; Linux remains the existing CI job",
+    "Input cohort is the unchanged 112-input/20-family regression, not independent new accuracy data",
+    "Source collector snapshot and all raw output inventories remain in immutable local five/sessions and five-cache directories; their hashes are recorded in protocol/audit"
+  ],
+  "log_copy_normalization": {
+    "final-spr-leaks.log": "Only trailing blank lines removed in versioned display copy; exact raw log retained in raw_results",
+    "raw_sha256": "935b442879210bd9b849d8711f7a9e495ff64dca770a24ac412bf642943c4ede"
+  }
+}

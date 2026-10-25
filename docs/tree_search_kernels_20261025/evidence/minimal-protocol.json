@@ -1,0 +1,179 @@
+{
+  "started": "2026-10-25T15:04:05+0900",
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "processor": "Apple M2 Max",
+  "load_average": [
+    7.18017578125,
+    8.98388671875,
+    10.53955078125
+  ],
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)\nTarget: arm64-apple-darwin27.0.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+  "binaries": {
+    "0": {
+      "path": "/private/tmp/aioi-tree-search-20261025/kernel00",
+      "sha256": "bcd3c23cb5d384be00d47f1d899dc60f52c7abda89cbe258617d5bbb96217857"
+    },
+    "101": {
+      "path": "/private/tmp/aioi-tree-search-20261025/kernel101",
+      "sha256": "38f89d52c655e2bc1e7b2a21cc1b5b281aa92f77ec7ca17fa72c3ca7998f5158"
+    }
+  },
+  "calibration_sha256": "f36e9506c284a9a562808670e61fffcf91876953c07d662abc79a2455e964b78",
+  "minimum_seconds": 0.25,
+  "driver_sha256": "335a9dc1ef138e1a014808455eae604eceffaf9bac2f6a77beb5a56dc4dfb5f5",
+  "kernel_source_sha256": "15dcecb42bd28a30bf26ffe436f63d0cc2303ad861c3da0b7341ea81b619099e",
+  "repetitions": 7,
+  "warmups": 1,
+  "deadline_seconds": 60,
+  "plan": {
+    "101": [
+      [
+        "spr",
+        64,
+        "balanced",
+        0,
+        1000000,
+        9,
+        "full"
+      ],
+      [
+        "spr",
+        64,
+        "balanced",
+        2,
+        1000000,
+        285,
+        "full"
+      ],
+      [
+        "spr",
+        64,
+        "balanced",
+        5,
+        1000000,
+        39,
+        "full"
+      ],
+      [
+        "spr",
+        64,
+        "ladder",
+        0,
+        1000000,
+        6,
+        "full"
+      ],
+      [
+        "spr",
+        64,
+        "ladder",
+        2,
+        1000000,
+        93,
+        "full"
+      ],
+      [
+        "spr",
+        64,
+        "ladder",
+        5,
+        1000000,
+        33,
+        "full"
+      ],
+      [
+        "spr",
+        1000,
+        "balanced",
+        2,
+        4096,
+        13,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "balanced",
+        5,
+        4096,
+        33,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "ladder",
+        2,
+        4096,
+        1,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "ladder",
+        5,
+        4096,
+        1,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "balanced",
+        0,
+        1,
+        650,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "balanced",
+        2,
+        1,
+        850,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "balanced",
+        5,
+        1,
+        1150,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "ladder",
+        0,
+        1,
+        600,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "ladder",
+        2,
+        1,
+        750,
+        "local"
+      ],
+      [
+        "spr",
+        1000,
+        "ladder",
+        5,
+        1,
+        850,
+        "local"
+      ]
+    ]
+  },
+  "order": "Serial AB/BA alternating; no builds/tests/audits overlap",
+  "scope": "Candidate generation plus declared checksum, not inference",
+  "gate": "Every checksum/count identical; reproducible time benefit; inspect prefix/RSS tradeoffs"
+}

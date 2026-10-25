@@ -1,0 +1,86 @@
+[
+  {
+    "name": "final-kernels-build",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/tree_search_kernels_20261025/build.py",
+      "--source",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/main-0.1.7-source",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/main-0.1.7-build",
+      "--candidate-build",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-release",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-kernels"
+    ],
+    "exit_code": 0,
+    "seconds": 6.619421042
+  },
+  {
+    "name": "final-kernel-measurements",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/tree_search_kernels_20261025/measure.py",
+      "--kernels",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-kernels",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-kernel-measurements",
+      "--integrated",
+      "--include-roots",
+      "--calibration",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-calibration.json"
+    ],
+    "exit_code": 0,
+    "seconds": 71.540528292
+  },
+  {
+    "name": "final-cli-pairs",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/tree_search_kernels_20261025/cli_pairs.py",
+      "--baseline",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-before-main-0.1.7/bin/aioi",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-after-0.1.8/bin/aioi",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-cli-pairs"
+    ],
+    "exit_code": 0,
+    "seconds": 38.49178208299999
+  },
+  {
+    "name": "final-five",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/generax/fair_compare.py",
+      "--suite",
+      "/opt/benchmark/user/repos/aioi/benchmarks/tree_search_kernels_20261025/five_suite.json",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-after-0.1.8/bin/aioi",
+      "--generax",
+      "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/five",
+      "--cache",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/five-cache",
+      "--no-import"
+    ],
+    "exit_code": 0,
+    "seconds": 245.02017291599998
+  },
+  {
+    "name": "final-five-audit",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/tree_search_kernels_20261025/audit.py",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/five",
+      "--source",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-source",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/five-audit.json"
+    ],
+    "exit_code": 0,
+    "seconds": 21.217643457999998
+  }
+]

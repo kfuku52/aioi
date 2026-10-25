@@ -1,0 +1,12 @@
+{
+  "argv": [
+    "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+    "-DAIOI_EXECUTABLE=/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/engine-after-0.1.8/bin/aioi",
+    "-DAIOI_EXPECTED_VERSION=0.1.8-dev",
+    "-P",
+    "/opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-source/tests/integration/version_contract.cmake"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "CMake Warning (dev) at /opt/benchmark/user/repos/aioi/benchmarks/results/tree-search-kernels-20261025/final-source/tests/integration/version_contract.cmake:40 (if):\n  Policy CMP0054 is not set: Only interpret if() arguments as variables or\n  keywords when unquoted.  Run \"cmake --help-policy CMP0054\" for policy\n  details.  Use the cmake_policy command to set the policy and suppress this\n  warning.\n\n  Quoted variables like \"models\" will no longer be dereferenced when the\n  policy is set to NEW.  Since the policy is not set the OLD behavior will be\n  used.\nThis warning is for project developers.  Use -Wno-dev to suppress it.\n\n"
+}

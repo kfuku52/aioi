@@ -1,5 +1,23 @@
 # 5手法の共通比較
 
+<!-- BEGIN TREE SEARCH KERNELS 20261025 -->
+## 2026-10-25 樹形候補生成の改善後（0.1.8-dev）
+
+比較元main `3d825c9b5753b2a47c93d69879f5966c7b5d1ee8` に5案を適用した実installed binaryで、新規timing epochの全5手法を実行した。既存112入力/20familyの回帰suiteであり、新しい独立accuracy cohortではない。560/560 success、partial/failed/timeout/missing/unavailable/late-output各0、過去結果再利用0、共通組112。各入力1反復、CPU1、60秒whole-command上限、aioi総評価上限500000、SPR半径5、100 rounds/K24、seed0。同じwall上限は同じ実消費時間・CPU時間・評価回数ではない。平均はfamily内平均後のfamily等重み。
+
+| 手法 | success / partial / その他 | 再利用（旧測定） | 共通組 RF ↓ | quartet誤り ↓ | 時間 s | peak MiB | η MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.2078 | 11.2718 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.2131 | 11.3187 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.3290 | 6.7329 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.3316 | 6.7519 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.9816 | 8.3844 | 0.1716 |
+
+全keyとinventory560、独立RF1120、GeneRax契約224、native schema/budget/trace/最終DTL336、独立JC336、fresh fixed-state336を監査し通過した。kernelでは最大52.49%短縮したが、実CLI対応7組の全体時間比はDL1.0061/DTL1.0132/DTLX1.0050で、この小規模入力に全推論高速化の証拠はない。過去の表は削除・上書きしていない。
+
+[条件別・全readout](tree_search_kernels_20261025/evidence/five-comparison.md)、[protocol/engine/library hash](tree_search_kernels_20261025/evidence/five-protocol.json)、[独立監査](tree_search_kernels_20261025/evidence/five-audit.json)、[12案と性能の限界](tree_search_kernels_20261025/report.md)。生結果は `benchmarks/results/tree-search-kernels-20261025/five/`、厳密な実行keyと出力inventoryは同 `five-cache/`。
+<!-- END TREE SEARCH KERNELS 20261025 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
 

@@ -1,0 +1,622 @@
+[
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      64,
+      "balanced",
+      0,
+      1000000,
+      9,
+      "full"
+    ],
+    "median_ratio": 0.932874342249554,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9439224126834336,
+      0.9490433370757057,
+      0.932874342249554,
+      0.8884182834632662,
+      0.918399841079716,
+      0.9117928049574524,
+      0.9360069693132538
+    ],
+    "before_seconds": 0.288365958,
+    "before_peak_rss": 9797632,
+    "after_seconds": 0.267995167,
+    "after_peak_rss": 9977856
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      64,
+      "balanced",
+      2,
+      1000000,
+      285,
+      "full"
+    ],
+    "median_ratio": 0.8377984222937211,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.8146328061596448,
+      0.8190537575231885,
+      0.8377984222937211,
+      0.8443835975814464,
+      0.8628230333691471,
+      0.8437922863943391,
+      0.8324942944250232
+    ],
+    "before_seconds": 0.188064375,
+    "before_peak_rss": 2654208,
+    "after_seconds": 0.155741875,
+    "after_peak_rss": 2588672
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      64,
+      "balanced",
+      5,
+      1000000,
+      39,
+      "full"
+    ],
+    "median_ratio": 0.9063889052804873,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9004491618664185,
+      0.9063889052804873,
+      0.9154539286247707,
+      0.9095476739660912,
+      0.9000428589676399,
+      0.8996538941106086,
+      0.9221953218235784
+    ],
+    "before_seconds": 0.223831875,
+    "before_peak_rss": 4194304,
+    "after_seconds": 0.203797667,
+    "after_peak_rss": 4128768
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      64,
+      "ladder",
+      0,
+      1000000,
+      6,
+      "full"
+    ],
+    "median_ratio": 0.9676065873878462,
+    "wins": 6,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9477499966979699,
+      0.9337535931377166,
+      0.9724375247154323,
+      0.9676065873878462,
+      1.0047089977716694,
+      0.9890136437194879,
+      0.9407096696663523
+    ],
+    "before_seconds": 0.290632125,
+    "before_peak_rss": 26951680,
+    "after_seconds": 0.277128875,
+    "after_peak_rss": 27639808
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      64,
+      "ladder",
+      2,
+      1000000,
+      93,
+      "full"
+    ],
+    "median_ratio": 0.9255163547790947,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9436862348505398,
+      0.9387683247704373,
+      0.9273456840381794,
+      0.9205902530384027,
+      0.9255163547790947,
+      0.9206209161266918,
+      0.915464829455554
+    ],
+    "before_seconds": 0.142857042,
+    "before_peak_rss": 3342336,
+    "after_seconds": 0.132193875,
+    "after_peak_rss": 3293184
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      64,
+      "ladder",
+      5,
+      1000000,
+      33,
+      "full"
+    ],
+    "median_ratio": 0.9499054975631114,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.951635177985049,
+      0.9216045370395161,
+      0.9218468428837531,
+      0.9578128327416155,
+      0.9444260569186338,
+      0.9499054975631114,
+      0.9614407130474405
+    ],
+    "before_seconds": 0.201805667,
+    "before_peak_rss": 6324224,
+    "after_seconds": 0.19103075,
+    "after_peak_rss": 6242304
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "balanced",
+      2,
+      4096,
+      15,
+      "local"
+    ],
+    "median_ratio": 0.4750906693494037,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.4750906693494037,
+      0.48774684357493203,
+      0.4699874575039745,
+      0.47470372616131484,
+      0.4715713090456785,
+      0.48544026902630993,
+      0.48769214375345304
+    ],
+    "before_seconds": 0.206259583,
+    "before_peak_rss": 6815744,
+    "after_seconds": 0.099264667,
+    "after_peak_rss": 7159808
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "balanced",
+      5,
+      4096,
+      36,
+      "local"
+    ],
+    "median_ratio": 0.7779410609696421,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.7774804164328907,
+      0.7700845588345818,
+      0.7218735995741575,
+      0.7899693427241209,
+      0.7853958902791205,
+      0.7779410609696421,
+      0.8275673227084743
+    ],
+    "before_seconds": 0.2005125,
+    "before_peak_rss": 7307264,
+    "after_seconds": 0.157840417,
+    "after_peak_rss": 7241728
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "ladder",
+      2,
+      4096,
+      1,
+      "local"
+    ],
+    "median_ratio": 0.9590843771359436,
+    "wins": 5,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9188073234541545,
+      0.9238216252929475,
+      1.0170523315405056,
+      0.9590843771359436,
+      0.9696941535442447,
+      1.0227283721208993,
+      0.9410771187067478
+    ],
+    "before_seconds": 0.377313083,
+    "before_peak_rss": 152387584,
+    "after_seconds": 0.366233083,
+    "after_peak_rss": 152305664
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "ladder",
+      5,
+      4096,
+      1,
+      "local"
+    ],
+    "median_ratio": 0.9832186338529247,
+    "wins": 5,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9832186338529247,
+      0.9517330448704991,
+      0.9871487129675499,
+      1.0420112188240658,
+      0.9318051136125538,
+      1.0503152203029924,
+      0.9486585691612642
+    ],
+    "before_seconds": 0.500030125,
+    "before_peak_rss": 287571968,
+    "after_seconds": 0.48553425,
+    "after_peak_rss": 287473664
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "balanced",
+      0,
+      1,
+      800,
+      "local"
+    ],
+    "median_ratio": 0.690029023339626,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.6866479438000176,
+      0.6871611397408953,
+      0.693827793957213,
+      0.7035009204757187,
+      0.7194369684939641,
+      0.690029023339626,
+      0.6816095184808855
+    ],
+    "before_seconds": 0.187747959,
+    "before_peak_rss": 3686400,
+    "after_seconds": 0.129734542,
+    "after_peak_rss": 3555328
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "balanced",
+      2,
+      1,
+      850,
+      "local"
+    ],
+    "median_ratio": 1.001326802024219,
+    "wins": 3,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9948687230879266,
+      0.9934157664838381,
+      1.0283522681515092,
+      1.0229290897888699,
+      1.0052602525144312,
+      0.9810085230957252,
+      1.001326802024219
+    ],
+    "before_seconds": 0.140375125,
+    "before_peak_rss": 3702784,
+    "after_seconds": 0.140298584,
+    "after_peak_rss": 3637248
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "balanced",
+      5,
+      1,
+      1150,
+      "local"
+    ],
+    "median_ratio": 1.009250241085449,
+    "wins": 3,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      1.0242036936756826,
+      1.0365568489548582,
+      0.9472307329155615,
+      1.009250241085449,
+      1.0100856236902396,
+      0.9940051866228428,
+      0.9863647815740649
+    ],
+    "before_seconds": 0.189377875,
+    "before_peak_rss": 3670016,
+    "after_seconds": 0.191129666,
+    "after_peak_rss": 3653632
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "ladder",
+      0,
+      1,
+      650,
+      "local"
+    ],
+    "median_ratio": 0.7798767643593326,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.7497648497085996,
+      0.7771150780541722,
+      0.776182626620227,
+      0.7809521559952188,
+      0.7820716255181224,
+      0.7798767643593326,
+      0.7845684581130778
+    ],
+    "before_seconds": 0.20609275,
+    "before_peak_rss": 3964928,
+    "after_seconds": 0.15969725,
+    "after_peak_rss": 3751936
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "ladder",
+      2,
+      1,
+      750,
+      "local"
+    ],
+    "median_ratio": 1.0037017838149382,
+    "wins": 2,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      1.0456854882519282,
+      0.9697180852876695,
+      0.974346887720862,
+      1.0007283717922484,
+      1.0037017838149382,
+      1.0198417715622141,
+      1.068477268614529
+    ],
+    "before_seconds": 0.183976708,
+    "before_peak_rss": 3899392,
+    "after_seconds": 0.182853125,
+    "after_peak_rss": 3833856
+  },
+  {
+    "variant": 99,
+    "work": [
+      "spr",
+      1000,
+      "ladder",
+      5,
+      1,
+      850,
+      "local"
+    ],
+    "median_ratio": 1.0105302072916826,
+    "wins": 2,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      1.0062837627546524,
+      1.0140653059795157,
+      0.998153034385871,
+      1.0208374804869773,
+      1.017456712348025,
+      1.0105302072916826,
+      0.9800374586804572
+    ],
+    "before_seconds": 0.206672875,
+    "before_peak_rss": 3883008,
+    "after_seconds": 0.209423542,
+    "after_peak_rss": 3801088
+  },
+  {
+    "variant": 99,
+    "work": [
+      "root",
+      1000,
+      "balanced",
+      0,
+      32,
+      780,
+      "local"
+    ],
+    "median_ratio": 0.9641300661669894,
+    "wins": 6,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9671888040931468,
+      0.9614757809957215,
+      0.9641300661669894,
+      0.9626754826424581,
+      1.0600405407960207,
+      0.9049273744146313,
+      0.993240542064302
+    ],
+    "before_seconds": 0.221168292,
+    "before_peak_rss": 3063808,
+    "after_seconds": 0.215462917,
+    "after_peak_rss": 3031040
+  },
+  {
+    "variant": 99,
+    "work": [
+      "root",
+      1000,
+      "ladder",
+      0,
+      32,
+      720,
+      "local"
+    ],
+    "median_ratio": 1.0026243091101115,
+    "wins": 2,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.994966094729665,
+      1.0017065814135702,
+      1.0058994974106632,
+      1.0120097167850357,
+      1.025436388182296,
+      1.0026243091101115,
+      0.981517276415006
+    ],
+    "before_seconds": 0.181772166,
+    "before_peak_rss": 3194880,
+    "after_seconds": 0.182082375,
+    "after_peak_rss": 3227648
+  },
+  {
+    "variant": 99,
+    "work": [
+      "root",
+      1000,
+      "balanced",
+      0,
+      1000000,
+      396,
+      "local"
+    ],
+    "median_ratio": 0.9484197713387691,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9185731496162487,
+      0.92825274156558,
+      0.886699405811738,
+      0.9541893475559603,
+      0.9541830317008391,
+      0.9484197713387691,
+      0.9764267386914511
+    ],
+    "before_seconds": 0.193938167,
+    "before_peak_rss": 3080192,
+    "after_seconds": 0.18228225,
+    "after_peak_rss": 3047424
+  },
+  {
+    "variant": 99,
+    "work": [
+      "root",
+      1000,
+      "ladder",
+      0,
+      1000000,
+      414,
+      "local"
+    ],
+    "median_ratio": 0.9339036627023334,
+    "wins": 7,
+    "pairs": 7,
+    "planned_pairs": 7,
+    "warmup_valid": true,
+    "checksums_match": true,
+    "ratios": [
+      0.9339036627023334,
+      0.9445700612711821,
+      0.8995474222608607,
+      0.9170349717724328,
+      0.9332108175054665,
+      0.953826594638433,
+      0.9476245854382588
+    ],
+    "before_seconds": 0.18490525,
+    "before_peak_rss": 3227648,
+    "after_seconds": 0.171088791,
+    "after_peak_rss": 3194880
+  }
+]

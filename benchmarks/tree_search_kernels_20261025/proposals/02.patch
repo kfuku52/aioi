@@ -1,0 +1,40 @@
+--- a/src/search/spr_candidates.cpp
++++ b/src/search/spr_candidates.cpp
+@@ -3,7 +3,6 @@
+ #include "aioi/timing.hpp"
+ #include <algorithm>
+ #include <limits>
+-#include <queue>
+ 
+ namespace aioi {
+ void apply_spr(Tree& tree,SprMove move) {
+@@ -29,7 +28,7 @@
+     using ShapeKey=std::array<std::uint64_t,3>;
+     struct ShapeHash {std::uint64_t mask=~std::uint64_t{0};std::size_t operator()(const ShapeKey&) const noexcept;};
+     Tree source_,candidate_;
+-    std::vector<NodeId> order_;
++    std::vector<NodeId> order_,pending_;
+     std::vector<bool> pruned_;
+     std::vector<std::size_t> distance_;
+     std::vector<std::pair<NodeId,Node>> undo_;
+@@ -100,12 +99,15 @@
+             std::fill(pruned_.begin(),pruned_.end(),false);std::vector<NodeId> stack{u};
+             while(!stack.empty()) {const auto id=stack.back();stack.pop_back();pruned_[id]=true;for(auto child:source_.nodes[id].children) stack.push_back(child);}
+             std::fill(distance_.begin(),distance_.end(),source_.nodes.size());distance_[p]=0;
+-            std::queue<NodeId> pending;pending.push(p);
+-            while(!pending.empty()) {
+-                const auto id=pending.front();pending.pop();
++            pending_.clear();pending_.push_back(p);
++            for(std::size_t head=0;head<pending_.size();++head) {
++                const auto id=pending_[head];
+                 if(radius_&&distance_[id]>=radius_) continue;
+-                auto adjacent=source_.nodes[id].children;if(source_.nodes[id].parent) adjacent.push_back(*source_.nodes[id].parent);
+-                for(auto neighbor:adjacent) if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending.push(neighbor);}
++                const auto visit=[&](NodeId neighbor) {
++                    if(distance_[neighbor]==source_.nodes.size()) {distance_[neighbor]=distance_[id]+1;pending_.push_back(neighbor);}
++                };
++                for(auto child:source_.nodes[id].children) visit(child);
++                if(source_.nodes[id].parent) visit(*source_.nodes[id].parent);
+             }
+             target_=0;ready_=true;
+         }
