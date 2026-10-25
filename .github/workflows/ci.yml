@@ -63,7 +63,7 @@ jobs:
           key: aioi-safety-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-${{ github.sha }}
           restore-keys: |
             aioi-safety-${{ runner.os }}-${{ runner.arch }}-${{ steps.compiler.outputs.digest }}-${{ hashFiles('cmake/Beagle.cmake', 'dependencies.lock.json') }}-
-      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
+      - run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug -DCMAKE_CXX_FLAGS_DEBUG="-g -O1" -DAIOI_BUILD_BENCHMARKS=ON -DAIOI_ENABLE_SANITIZERS=ON -DAIOI_ENABLE_REFERENCE_TESTS=OFF -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
       - run: cmake --build build --parallel 2
       - run: ctest --test-dir build --output-on-failure --parallel 2
   reference:
