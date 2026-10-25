@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.7 LANGUAGES CXX)
+project(aioi VERSION 0.1.8 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -52,7 +52,7 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.7-dev")
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.8-dev")
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
