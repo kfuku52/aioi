@@ -52,7 +52,7 @@ target_compile_options(aioi_core PRIVATE
 
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
-target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="0.1.8-dev")
+target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="${PROJECT_VERSION}-dev")
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_spr_stream_benchmark benchmarks/spr_stream.cpp)
     target_link_libraries(aioi_spr_stream_benchmark PRIVATE aioi_core)
