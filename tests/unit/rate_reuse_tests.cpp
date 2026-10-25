@@ -56,8 +56,9 @@ int main() {try {
     {
         // Three dense working backends already exceed the byte bound before
         // the four-entry bound. Exercise accounting on actual rare-detection
-        // rate trials, not just small-model entry-count eviction.
-        std::vector<std::string> names;for(unsigned i=0;i<128;++i) names.push_back("S"+std::to_string(i));
+        // rate trials, not just small-model entry-count eviction. The160-species
+        // fixture still crosses this bound with only two retained LU matrices.
+        std::vector<std::string> names;for(unsigned i=0;i<160;++i) names.push_back("S"+std::to_string(i));
         auto r=report;r.species_tree=aioi::parse_newick(balanced(names,0,names.size())+";",true);r.quality=quality(r.species_tree,1e-6);r.reconciliation="DTLX";
         const std::map<std::string,std::string> m{{"a","S0"},{"b","S8"},{"c","S16"},{"d","S24"},{"e","S31"},{"f","S0"}};
         aioi::SubstitutionParameters sub;aioi::DtlParameters p{.1,.04,.2};aioi::SequenceLikelihood seq(r.alignment,aioi::make_substitution(r.model,aioi::Datatype::dna));

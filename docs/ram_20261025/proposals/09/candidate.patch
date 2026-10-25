@@ -1,0 +1,22 @@
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -502,7 +502,7 @@
+             }
+             // Same exact model/equation, numerical fallback only. The dense
+             // factorization is created lazily and then reused for this model.
+-            if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(dense_system,!optimized);}
++            if(!solver) {prepare_dense_system();TimingScope factorization_timing(TimingPhase::dtl_hidden_factorization);solver=std::make_unique<Lu>(std::move(dense_system),!optimized);}
+             ++statistics.dense;timing_count(TimingCounter::dtl_dense_solves);return solver->solve(std::move(source));
+         }
+         ++statistics.triangular;timing_count(TimingCounter::dtl_triangular_solves);auto result=source;
+@@ -642,7 +642,9 @@
+                 }
+             }
+             if(!tree_solver&&(!optimized||n<31||hidden_bound>=.95)) prepare_dense_system();
+-            if(!optimized) solver=std::make_unique<Lu>(dense_system,true);
++            // DenseLu owns both the original coefficients and their factorization.
++            // Transfer this assembly buffer rather than retaining a third matrix.
++            if(!optimized) solver=std::make_unique<Lu>(std::move(dense_system),true);
+         }
+         if(ascertainment&&std::all_of(rho.begin(),rho.end(),[](auto value){return value==0;}))invalid("At-least-one ascertainment has zero detection probability");
+         z=0;for(std::size_t i=0;i<n;++i) z+=q[i]*(1-e[i]);

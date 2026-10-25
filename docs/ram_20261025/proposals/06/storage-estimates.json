@@ -1,0 +1,90 @@
+[
+  {
+    "leaves": 50,
+    "nodes": 99,
+    "shape": "balanced",
+    "old_recipient_payload_bytes": 70032,
+    "new_metadata_bytes": 2376,
+    "old_row_metadata_bytes": 2376,
+    "directed_members": 8754,
+    "payload_reduction_MiB": 0.0667877197265625,
+    "scan_to_member_ratio": 1.1082933516106923
+  },
+  {
+    "leaves": 50,
+    "nodes": 99,
+    "shape": "ladder",
+    "old_recipient_payload_bytes": 38416,
+    "new_metadata_bytes": 2376,
+    "old_row_metadata_bytes": 2376,
+    "directed_members": 4802,
+    "payload_reduction_MiB": 0.0366363525390625,
+    "scan_to_member_ratio": 2.020408163265306
+  },
+  {
+    "leaves": 100,
+    "nodes": 199,
+    "shape": "balanced",
+    "old_recipient_payload_bytes": 296880,
+    "new_metadata_bytes": 4776,
+    "old_row_metadata_bytes": 4776,
+    "directed_members": 37110,
+    "payload_reduction_MiB": 0.2831268310546875,
+    "scan_to_member_ratio": 1.0617623282134196
+  },
+  {
+    "leaves": 100,
+    "nodes": 199,
+    "shape": "ladder",
+    "old_recipient_payload_bytes": 156816,
+    "new_metadata_bytes": 4776,
+    "old_row_metadata_bytes": 4776,
+    "directed_members": 19602,
+    "payload_reduction_MiB": 0.1495513916015625,
+    "scan_to_member_ratio": 2.01010101010101
+  },
+  {
+    "leaves": 1000,
+    "nodes": 1999,
+    "shape": "balanced",
+    "old_recipient_payload_bytes": 31664752,
+    "new_metadata_bytes": 47976,
+    "old_row_metadata_bytes": 47976,
+    "directed_members": 3958094,
+    "payload_reduction_MiB": 30.197860717773438,
+    "scan_to_member_ratio": 1.0090720432612261
+  },
+  {
+    "leaves": 1000,
+    "nodes": 1999,
+    "shape": "ladder",
+    "old_recipient_payload_bytes": 15968016,
+    "new_metadata_bytes": 47976,
+    "old_row_metadata_bytes": 47976,
+    "directed_members": 1996002,
+    "payload_reduction_MiB": 15.228286743164062,
+    "scan_to_member_ratio": 2.001001001001001
+  },
+  {
+    "leaves": 10000,
+    "nodes": 19999,
+    "shape": "balanced",
+    "old_recipient_payload_bytes": 3195564272,
+    "new_metadata_bytes": 479976,
+    "old_row_metadata_bytes": 479976,
+    "directed_members": 399445534,
+    "payload_reduction_MiB": 3047.527572631836,
+    "scan_to_member_ratio": 1.0012378859141282
+  },
+  {
+    "leaves": 10000,
+    "nodes": 19999,
+    "shape": "ladder",
+    "old_recipient_payload_bytes": 1599680016,
+    "new_metadata_bytes": 479976,
+    "old_row_metadata_bytes": 479976,
+    "directed_members": 199960002,
+    "payload_reduction_MiB": 1525.573745727539,
+    "scan_to_member_ratio": 2.0001000100010002
+  }
+]

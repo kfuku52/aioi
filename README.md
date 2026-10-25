@@ -130,6 +130,8 @@ window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretat
 overhead controls and the separate fixed-work `aioi_timing_benchmark`.
 See [huge-family workspace performance](docs/native_workspace_performance_20261023.md)
 for native kernels, exact site repeats and shared root/edge partials.
+See the [twelve-proposal RAM review](docs/ram_20261025/report.md) for measured
+storage reductions, rejected tradeoffs and validation scope.
 See [DTLX implementation and independent X1/ILS/DTL+ILS comparison](docs/dtlx_evaluation.md),
 [resumed four/eight-species MSC search study](docs/msc_search_evaluation.md),
 [expanded fresh MSC/DTL/DTLX/GeneRax comparison](docs/msc_expanded_comparison.md),

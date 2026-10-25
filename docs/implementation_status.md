@@ -46,6 +46,13 @@ clean exportのRelease CTest 69/69（native56＋reference13）、assert有効Deb
 
 [全12案・採否・反復値・制限](tree_search_kernels_20261025/report.md)、[検証記録](tree_search_kernels_20261025/evidence/provenance.json)、[五手法readout](tree_search_kernels_20261025/evidence/five-comparison.md)。
 <!-- END TREE SEARCH KERNELS 20261025 -->
+<!-- BEGIN RAM 20261025 -->
+## RAM adoption gate (2026-10-25)
+
+Twelve individual reviews selected four RAM changes. Native 52/52;18 cells,90 measured pairs (108 including warmups),216 successful attempts, exact scientific outputs and the registered RAM/CPU gates pass. This is a setup/kernel comparison against3d825c9, not a new full-inference or maximum-scale claim. Common merged-source verification and its actual-binary five-method comparison are pending; historical panels below remain unchanged. RQ-09/M6 remains partial.
+
+[Report](ram_20261025/report.md) · [Evidence](ram_20261025/evidence.json)
+<!-- END RAM 20261025 -->
 
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)

@@ -1,0 +1,44 @@
+[
+  {
+    "tips": 100,
+    "patterns": 1000,
+    "model": "JC",
+    "conservative_numeric_bytes": 7193600,
+    "MiB": 6.8603515625
+  },
+  {
+    "tips": 100,
+    "patterns": 1000,
+    "model": "DNA+G4+I",
+    "conservative_numeric_bytes": 32768000,
+    "MiB": 31.25
+  },
+  {
+    "tips": 100,
+    "patterns": 1000,
+    "model": "AA+G4+I",
+    "conservative_numeric_bytes": 163200000,
+    "MiB": 155.6396484375
+  },
+  {
+    "tips": 1000,
+    "patterns": 1000,
+    "model": "JC",
+    "conservative_numeric_bytes": 72224000,
+    "MiB": 68.878173828125
+  },
+  {
+    "tips": 1000,
+    "patterns": 1000,
+    "model": "DNA+G4+I",
+    "conservative_numeric_bytes": 329120000,
+    "MiB": 313.873291015625
+  },
+  {
+    "tips": 1000,
+    "patterns": 1000,
+    "model": "AA+G4+I",
+    "conservative_numeric_bytes": 1639200000,
+    "MiB": 1563.262939453125
+  }
+]
