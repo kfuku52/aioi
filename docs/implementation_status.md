@@ -1,5 +1,39 @@
 # Implementation status
 
+<!-- BEGIN ACCURACY TWELVE 20261025 -->
+## Twelve inference-accuracy proposals (2026-10-25)
+
+Twelve distinct subagents assessed the proposals against published main
+`2814e62` (0.1.6-dev). Adopt only the reproduced HKY/GTR internal-bound repair:
+`exp(log(upper))` can round outside the strict declared domain and make the next
+estimator reject its own fitted state. Internal setters now retain the declared
+bounds; external input validation and the probability model are unchanged.
+The known GTR+G4/auto-DTLX failure changes from exit2 to verified exit0.
+The new HKY producer/reconstruction regression fails before and passes after
+the repair, retaining independent pruning and strict invalid-input rejection.
+
+The local-branch NNI proposal is not adopted. Its 336-case local probe improves
+266 likelihoods but worsens30; the fresh20-family/112-input paired panel worsens
+aioi-DTL family RF .043478→.049247, with DL/DTLX means unchanged. More local
+likelihood work is not demonstrated general tree-accuracy improvement.
+
+Actual checks: baseline Release55/55; final Release57/57; development mathematical
+references plus native70/70; full-core and BEAGLE Debug ASan/UBSan57/57; installed
+version/output contracts pass. macOS leak detection is off. The actual0.1.7-dev
+binary completes the standing112-input/20-family five-method refresh560/560,
+reused0. Fresh baseline and experimental panels each retain560/560 success;
+224 exact external keys/inventories are reused only within the current fresh
+study. All1680 planned slots are explicit; failures/partials/timeouts/missing0.
+Common60s ceilings do not match consumed time, CPU or evaluation counts.
+
+No general RF accuracy or speed advantage is established. Native builds remain
+independent of Python/Rust/nwkit; all21 original bundle manifest checks pass.
+The original checkout's unrelated changes and historical runs are preserved.
+[Twelve decisions, evidence and limits](accuracy_12_20261025/report.md) ·
+[Protocol](accuracy_12_20261025/protocol.md) ·
+[Five methods](five_method_comparison.md)
+<!-- END ACCURACY TWELVE 20261025 -->
+
 <!-- BEGIN PERFORMANCE ROUND2 PUSH 20261023 -->
 ## Performance round2 delivery, 0.1.6-dev (2026-10-23)
 

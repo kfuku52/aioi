@@ -1,0 +1,30 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Fresh seed2026102519: 112 inputs / 20 independent DL, pure-X1, DTLX and MSC families; frozen metadata-only admission; all five methods, no accuracy selection.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/accuracy12-20261025-v1/fresh",
+      "select": "all",
+      "namespace": "fresh",
+      "manifest": "five-datasets.json"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "candidate_refinements": 24,
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "timing_epoch": "accuracy12-20261025-fresh-v1",
+  "budget_interpretation": "Matched wall ceilings; not matched consumed time, CPU or evaluation counts.",
+  "fresh_family_seed": 2026102519,
+  "admission": "DL/DTLX count6..24 and observed_species>=4 only; eta/sites share family; MSC eta truth undefined.",
+  "datasets_manifest": "five-datasets.json"
+}
