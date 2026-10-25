@@ -1,5 +1,21 @@
 # Implementation status
 
+## Large-AA adoption after explicit user resource stop (2026-10-26)
+
+OldLG1000DTLX21585200 and its unstarted audit21585201 are CANCELLED at the
+user’s explicit request. Old39/40 and experimental new40/40 are normally complete
+and independently audited. The unchanged v4 comparator verifies23/24 native
+pairs exactly; only old34 lacks a normal result. Its final science and final
+equivalence remain unknown. No partial/timeout output becomes a normal result;
+all failed/resource attempts remain. The user authorized proceeding with this
+explicit limitation. Two selected patches are separately committed onto main
+throughba7e678;0.1.14-dev final integrated checks and actual-binary all-five
+refresh are submitted to NIG21607719 and remain pending. Historical0.1.7 results
+are not source-identical final-product evidence.
+
+[Gate amendment and cancellation proof](validation/large-aa-user-cancellation-20261026.json) ·
+[Full study](large_aa_full_performance_20261023.md).
+
 ## Experimental large-AA all40 normal/audited (2026-10-25)
 
 The selected-two experimental0.1.7-dev GNU binary completes its LG1000 DTLX

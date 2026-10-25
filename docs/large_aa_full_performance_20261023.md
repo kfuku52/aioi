@@ -1,6 +1,8 @@
 # Large-AA full inference follow-up, 2026-10-23
 
-This is an ongoing study, not an adoption or speed/accuracy-win report. The
+This study preserves both the original full-run protocol and subsequent user
+resource amendments. Historical timing scopes are kept distinct from final
+integration validation. The
 [registered suite](../benchmarks/generax/fair_large_aa_full_20261023_suite.json)
 retains GeneRax DL/DTL and aioi DL/DTL/DTLX on eight inputs: three Fig.5 families
 selected prospectively by descending gene count/site count/ID, plus one
@@ -8,6 +10,36 @@ selected prospectively by descending gene count/site count/ID, plus one
 primary analyses. The synthetic generating tree is the initial tree and its
 alignment uses LG+G4+I, shape.45, invariant fraction.3, seed2026102305. It is a
 scale fixture, not a DTL simulation or a fourth biological Fig.5 replicate.
+
+## User stops the final frozen baseline, 2026-10-26
+
+The user explicitly requested stopping the remaining old case and proceeding.
+Inference21585200 is CANCELLED after26h50m35s; its unstarted dependent audit
+21585201 is also CANCELLED. All steps terminate with signal15 and the queue is
+empty. Checkpoint19 retains19 hashed files, including raw partial progress,
+resource/command/preflight records, cancellation accounting and the comparison.
+No normal result or scientific output seal is invented for the cancelled run.
+
+The unchanged v4 comparator rechecks every eligible input/key/output inventory:
+**23/24 native pairs match exactly**, including scientific state, tree, trace and
+work. Its only pending pair is34 (baseline-not-normal). Baseline remains
+**39/40 normal and independently audited**; the experimental two-patch binary
+remains**40/40 normal and independently audited**. The cancelled oldLG1000DTLX
+final likelihood, RF, eta and final pair equivalence remain unknown. Original
+6h/12h/23h timeouts, parser failures and resource-only retries remain recorded.
+This explicit user resource stop amends the former40baseline/24pair adoption
+prerequisite; it does not establish the missing scientific result.
+
+The two selected changes are separately committed after integrating main through
+`ba7e678` (0.1.13-dev). The native AVX helper uses main's `target("avx")` and
+`-ffp-contract=off` compatibility contract. Rejected experimental frontier/eager
+patches are absent. Existing independently published main improvements remain.
+Final integration is prepared as0.1.14-dev; its source differs from the historical
+experimental0.1.7 measurement, so current-source delivery checks and a fresh
+actual-binary five-method refresh are required before push. NIGjob21607719 is
+submitted for these checks; it is not yet a passing validation record.
+
+[Cancellation,23pair hashes and source/delivery provenance](validation/large-aa-user-cancellation-20261026.json).
 
 ## Experimental LG1000 DTLX completes, 2026-10-25 13:29 JST
 
@@ -43,7 +75,7 @@ These1CPU/8GiB, single-repeat shared-node observations retain distinct exact
 ELF contexts/resource epochs and tool-specific work. Ratios are not causal
 optimization speedups or matched consumed-compute comparisons.
 
-Baseline remains39/40normal/audited: resource72 oldDTLX21585200 is still running
+At this historical checkpoint baseline remained39/40normal/audited: resource72 oldDTLX21585200 was still running
 on m03. Native equivalence remains23/24; final comparatorv4 is not run until
 both variants have40 normal independently audited results. No production
 adoption or push occurs. Checkpoint18 contains98 locally SHA-verified files,

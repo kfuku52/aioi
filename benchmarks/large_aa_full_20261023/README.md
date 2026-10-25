@@ -19,6 +19,20 @@ An instrumented canary and a shared-Mac supplement are separate from the
 uninstrumented primary measurements. Statuses and limits must be read from the
 actual receipts; registered rows alone are not completed analyses.
 
+On2026-10-26 the user stopped the remaining frozen LG1000 DTLX run and
+authorized proceeding: old39/40 and experimental new40/40 are normally complete
+and independently audited;23/24 native pairs match exactly. The cancelled case
+has no final science or verified final equivalence. The
+[explicit gate amendment](../../docs/validation/large-aa-user-cancellation-20261026.json)
+preserves every attempt and the unchanged v4 completed-subset comparison.
+
+`delivery.py` runs the current CMake/CTest release, strict Linux sanitizer and
+SIMD-OFF contracts against a frozen integration source. Give each phase a new
+output directory and explicit dependency source/version. Reference tests use
+the invoking development Python. Run inference timing and its independent audit
+after builds/tests finish; a passing historical experiment is not evidence for
+a different integrated product source.
+
 From a data checkout containing the verified frozen inputs, run the explicit
 suite and binary; use fresh output/cache directories:
 
