@@ -63,7 +63,8 @@ def build_record(source, build):
     home = Path(re.search(r"^CMAKE_HOME_DIRECTORY:INTERNAL=(.*)$", text, re.MULTILINE).group(1)).resolve()
     if home != source:
         raise RuntimeError("CMake build/source mismatch: " + str(build))
-    compiler = Path(re.search(r"^CMAKE_CXX_COMPILER:FILEPATH=(.*)$", text, re.MULTILINE).group(1)).resolve()
+    # Preserve argv[0]: c++ may resolve to clang, which changes automatic C++ linking.
+    compiler = Path(re.search(r"^CMAKE_CXX_COMPILER:FILEPATH=(.*)$", text, re.MULTILINE).group(1))
     settings = {key: shlex.split(re.search(r"^" + key + r" = (.*)$", flags.read_text(), re.MULTILINE).group(1))
                 for key in ("CXX_DEFINES", "CXX_INCLUDES", "CXX_FLAGS")}
     files = [cache, flags, build / "libaioi_core.a", compiler]
