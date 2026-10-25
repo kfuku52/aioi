@@ -130,3 +130,18 @@ XはX1不一致モデルでありMSCと同一視しない。
 共有前0.1.5候補の別1120件も保存しており、最終候補の1120件に混ぜない。
 未採用の全サイズ共有候補は5手法測定前に置き換え、計画1120件をnot-run-supersededとして別記した。
 旧時間を新規対応付き測定として扱わない。
+
+
+## 2026-10-25: candidate-frontier sequence preparation
+
+Actual new binary `04c86051ee2e1c0de154ed678140a0a3c8ffe85aab2e06973340f015a5394cf8` (0.1.7-dev). Standing112 inputs/20 independent families; all-five common outputs112, all-five-success112. Fresh measurements for all methods; reused/imported0. Same60-second wall ceilings, aioi500000 evaluations, one repetition, CPU1worker. Equal ceilings do not imply equal consumed time or evaluation work.
+
+| 手法 | success / partial / timeout / failed / missing / other | 共通組 RF↓ | 共通組 平均wall秒 | 共通組 平均peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.129993 | 0.185876 | 11.269531 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.098071 | 0.193222 | 11.317676 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.133551 | 0.323723 | 6.727734 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.104577 | 0.327535 | 6.744824 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.086614 | 0.975489 | 8.345020 |
+
+Family-balanced common-output means; all statuses and denominators, baseline comparison, exact-output/SciPy/fixed-state audits and timing limits are in [the study](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). Single-repetition full-inference times are descriptive.

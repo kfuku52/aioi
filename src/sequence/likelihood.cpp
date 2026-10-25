@@ -1,4 +1,5 @@
 #include "aioi/likelihood.hpp"
+#include "aioi/tree_update.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
 #include "aioi/detail/empirical_aa.hpp"
@@ -388,6 +389,8 @@ struct SequenceLikelihood::Impl {
     bool native_branch_ready=false,beagle_branch_ready=false;
     std::vector<NodeId> branch_rank,native_dirty,beagle_dirty;
     std::vector<unsigned char> native_marked,beagle_marked;
+    std::weak_ptr<const detail::CandidateEpoch> candidate_owner;
+    std::uint64_t candidate_revision=0;
     void end_branch() noexcept {
         branch_tree=nullptr;native_branch_ready=beagle_branch_ready=false;
         branch_rank.clear();native_dirty.clear();beagle_dirty.clear();
@@ -427,7 +430,7 @@ struct SequenceLikelihood::Impl {
         if(next_token==std::numeric_limits<std::uint64_t>::max()) throw Error(ExitCode::resource,"Sequence dependency token space exhausted");
         return ++next_token;
     }
-    void keys(const Tree& tree,const std::vector<NodeId>& order) {
+    void keys(const Tree& tree,std::span<const NodeId> order) {
         const auto n=tree.nodes.size();
         if(node_tokens.size()!=n) {
             dependencies.assign(n,{});node_tokens.assign(n,0);leaf_labels.assign(n,"");
@@ -453,7 +456,7 @@ struct SequenceLikelihood::Impl {
     }
     // Zero-rate categories have identity transitions, with unchanged positive
     // state products, normalization and log-scale addition order.
-    void prepare_native(const Tree& tree) {
+    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr) {
         TimingScope timing(TimingPhase::native_prepare);
         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
         if(!native_layout_valid||native_keys.size()!=n) {
@@ -478,11 +481,13 @@ struct SequenceLikelihood::Impl {
             native_keys.assign(n,0);native_lengths.assign(n,std::numeric_limits<double>::quiet_NaN());
             native_layout_valid=true;
         }
-        const bool frontier=branch_matches(tree)&&native_branch_ready;
-        if(frontier) sort_branch(native_dirty);
-        else {sequence_postorder(tree,native_order);rank_branch(tree,native_order);}
-        const auto& order=frontier?native_dirty:native_order;keys(tree,order);
-        timing_count(frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+        const bool frontier=candidate_order||(branch_matches(tree)&&native_branch_ready);
+        if(!candidate_order) {
+            if(frontier) sort_branch(native_dirty);
+            else {sequence_postorder(tree,native_order);rank_branch(tree,native_order);}
+        }
+        const std::span<const NodeId> order=candidate_order?*candidate_order:frontier?std::span<const NodeId>(native_dirty):std::span<const NodeId>(native_order);keys(tree,order);
+        timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
         for(auto id:order) {
             const auto& node=tree.nodes[id];
             if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
@@ -674,6 +679,7 @@ struct SequenceLikelihood::Impl {
         } catch(...) {beagleFinalizeInstance(handle);handle=-1;throw;}
     }
     void release_workspace() noexcept {
+        candidate_owner.reset();
         end_branch();
         native_layout_valid=false;
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
@@ -705,6 +711,7 @@ void SequenceLikelihood::set_substitution(Substitution s) {
     if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
         unsupported("Updating a substitution model cannot change its state/category count");
     Impl::FailureGuard recovery{*impl_};
+    impl_->candidate_owner.reset();
     impl_->end_branch();
     if(!impl_->shared_root) {
         impl_->initialize_backend();
@@ -718,6 +725,7 @@ EdgeLikelihood SequenceLikelihood::edge_likelihood(const Tree& tree,NodeId edge)
     EdgeLikelihood profile;prepare_edge_likelihood(tree,edge,profile);return profile;
 }
 void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,EdgeLikelihood& profile) const {
+    impl_->candidate_owner.reset();
     TimingScope timing(TimingPhase::edge_prepare);
     if(edge==tree.root||tree.unrooted) invalid("An edge likelihood requires a non-root edge of a rooted tree");
     Impl::FailureGuard recovery{*impl_};
@@ -855,14 +863,27 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     return result;
 }
 double SequenceLikelihood::evaluate(const Tree& tree) {
+    return evaluate_impl(tree,nullptr);
+}
+double SequenceLikelihood::evaluate(const CandidateTreeView& view) {
+    return evaluate_impl(view.tree(),&view);
+}
+double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeView* view) {
     TimingScope timing(TimingPhase::sequence_evaluate);
     if(tree.unrooted) unsupported("Baseline likelihood needs a rooted binary gene tree; unrooted root search is pending");
     Impl::FailureGuard recovery{*impl_};
+    const auto owner=view?view->owner_.lock():std::shared_ptr<const detail::CandidateEpoch>{};
+    const bool consecutive=impl_->incremental&&owner&&owner==impl_->candidate_owner.lock()&&
+        (view->revision_==impl_->candidate_revision||view->revision_-impl_->candidate_revision==1);
+    const std::span<const NodeId> changed=consecutive&&view->revision_!=impl_->candidate_revision?view->changed_:std::span<const NodeId>{};
+    impl_->candidate_owner.reset();
+    if(view) impl_->end_branch();
+    auto remember=[&] {impl_->candidate_owner=owner;if(view) impl_->candidate_revision=view->revision_;};
     if(impl_->shared_root) {
         // The search and edge profiles own one scaled pruning workspace.
         // Nonincremental final verification below uses fresh full BEAGLE
         // partials and scaling independently of this native arithmetic.
-        impl_->prepare_native(tree);
+        impl_->prepare_native(tree,consecutive?&changed:nullptr);
         const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
         const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
         double result=0;
@@ -876,19 +897,20 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
             result+=impl_->patterns.weights[site]*mixture;
         }
         if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
-        return result;
+        remember();return result;
     }
     impl_->initialize_backend();
     const auto& s=impl_->substitution;const auto& patterns=impl_->patterns;
-    const bool frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
-    if(frontier) impl_->sort_branch(impl_->beagle_dirty);
+    const bool branch_frontier=impl_->branch_matches(tree)&&impl_->beagle_branch_ready;
+    const bool frontier=consecutive||branch_frontier;
+    if(branch_frontier) impl_->sort_branch(impl_->beagle_dirty);
     else {sequence_postorder(tree,impl_->evaluation_order);impl_->rank_branch(tree,impl_->evaluation_order);}
-    const auto& order=frontier?impl_->beagle_dirty:impl_->evaluation_order;
-    timing_count(frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+    const std::span<const NodeId> order=consecutive?changed:branch_frontier?std::span<const NodeId>(impl_->beagle_dirty):std::span<const NodeId>(impl_->evaluation_order);
+    timing_count(consecutive?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
     const int tips=static_cast<int>(patterns.taxa.size());
     if(impl_->matrix_lengths.size()!=tree.nodes.size()) impl_->matrix_lengths.assign(tree.nodes.size(),std::numeric_limits<double>::quiet_NaN());
     auto& buffer=impl_->evaluation_buffer;if(!frontier) buffer.assign(tree.nodes.size(),-1);
-    auto& operations=impl_->operations;operations.clear();auto& scale_indices=impl_->scale_indices;if(!frontier) scale_indices.clear();
+    auto& operations=impl_->operations;operations.clear();auto& scale_indices=impl_->scale_indices;if(!branch_frontier) scale_indices.clear();
     impl_->keys(tree,order);
     if(impl_->beagle_keys.size()!=tree.nodes.size()) impl_->beagle_keys.assign(tree.nodes.size(),0);
     if(!frontier) {
@@ -896,6 +918,9 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
         if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
         impl_->buffer_layout=buffer;
     }
+    // BEAGLE's scale sum must retain the full current postorder, including its
+    // floating-point addition order. Only keys/matrices/partials use the frontier.
+    if(consecutive) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
     for(auto id:order) {
         const auto& node=tree.nodes[id];
@@ -924,12 +949,12 @@ double SequenceLikelihood::evaluate(const Tree& tree) {
     checked(beagleCalculateRootLogLikelihoods(impl_->handle,&root,&zero,&zero,&cumulative,1,&result),"root likelihood");
     if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
     if(impl_->branch_matches(tree)) {impl_->beagle_branch_ready=true;Impl::clean_branch(impl_->beagle_dirty,impl_->beagle_marked);}
-    return result;
+    remember();return result;
 }
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.6-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.7-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

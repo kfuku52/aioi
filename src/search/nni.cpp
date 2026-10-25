@@ -154,15 +154,16 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     }
     SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);result.evaluations=1;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.6-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.7-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr) {
         if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
         // Undated reconciliation does not depend on substitution branch lengths.
         if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);score.objective=score.sequence+score.reconciliation+score.parameter_prior;}
-        else if(view&&model.reconciliation) {
-            score.sequence=seq.evaluate(candidate);const auto r=model.reconciliation->evaluate(*view,model.eta);
-            score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;
+        else if(view) {
+            score.sequence=seq.evaluate(*view);
+            if(model.reconciliation) {const auto r=model.reconciliation->evaluate(*view,model.eta);
+                score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
             score.parameter_prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
             score.objective=score.sequence+score.reconciliation+score.parameter_prior;
         } else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);

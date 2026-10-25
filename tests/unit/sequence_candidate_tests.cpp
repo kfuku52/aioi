@@ -1,0 +1,111 @@
+#include "aioi/search.hpp"
+#include "aioi/error.hpp"
+#include "aioi/timing.hpp"
+#include <bit>
+#include <cmath>
+#include <iostream>
+#include <random>
+#include <stdexcept>
+
+namespace {
+std::size_t checks=0;
+void expect(bool ok,const char* message) {++checks;if(!ok) throw std::runtime_error(message);}
+void exact(double a,double b) {
+    expect(std::bit_cast<std::uint64_t>(a)==std::bit_cast<std::uint64_t>(b),"Candidate sequence arithmetic differs from full traversal");
+}
+std::string balanced(unsigned first,unsigned last) {
+    if(last-first==1) return "g"+std::to_string(first)+":0.1";
+    const auto mid=(first+last)/2;
+    return "("+balanced(first,mid)+","+balanced(mid,last)+"):0.1";
+}
+aioi::Alignment alignment(unsigned tips,bool aa) {
+    std::string fasta;const std::string alphabet=aa?"ARNDCQEGHILKMFPSTWYVX?-":"ACGTRYSWKMBDHVN?-";
+    for(unsigned tip=0;tip<tips;++tip) {
+        fasta+=">g"+std::to_string(tip)+"\n";
+        for(unsigned site=0;site<17;++site) fasta+=alphabet[(site*7+tip*(site%5+1))%alphabet.size()];
+        fasta+='\n';
+    }
+    return aioi::parse_fasta(fasta,aa?"aa":"dna");
+}
+template<class Producer>
+void scan(Producer& producer,aioi::SequenceLikelihood& full,aioi::SequenceLikelihood& fresh,
+          const aioi::Substitution& substitution,std::size_t limit=100000) {
+    std::size_t i=0;
+    while(i<limit&&producer.next()) {
+        const auto view=producer.view();const auto& tree=view.tree();
+        if(i%13==3) {++i;continue;} // A missed revision must force a full pass.
+        if(i%17==5) {full.set_substitution(substitution);fresh.set_substitution(substitution);}
+        if(i%19==6) {full.release_workspace();fresh.release_workspace();}
+        exact(full.evaluate(tree),fresh.evaluate(view));
+        exact(full.evaluate(tree),fresh.evaluate(view)); // Same revision is safe.
+        if(i%11==4) {
+            auto other=tree;for(auto& node:other.nodes) if(node.parent) node.length=.23;
+            exact(full.evaluate(other),fresh.evaluate(other));
+            exact(full.evaluate(tree),fresh.evaluate(view));
+        }
+        if(i%23==7&&tree.nodes.size()>1) {
+            const auto edge=tree.nodes[tree.root].children[0];
+            exact(full.edge_likelihood(tree,edge).evaluate(tree.nodes[edge].length.value_or(.1)),
+                  fresh.edge_likelihood(tree,edge).evaluate(tree.nodes[edge].length.value_or(.1)));
+            exact(full.evaluate(tree),fresh.evaluate(view));
+        }
+        ++i;
+    }
+}
+}
+int main() {try {
+    std::mt19937 rng(2026102501);
+    for(const std::string model:{"JC","GTR+G4+I","LG+G4+I"}) {
+        const bool aa=model[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
+        aioi::SubstitutionParameters parameters;parameters.gamma_shape=.4;parameters.invariant_fraction=.2;
+        const auto substitution=aioi::make_substitution(aioi::parse_model(model,type),type,parameters);
+        for(bool cache:{false,true}) {
+            auto tree=aioi::parse_newick(balanced(0,8)+";",false);
+            aioi::SequenceLikelihood full(alignment(8,aa),substitution,cache),fresh(alignment(8,aa),substitution,cache);
+            for(unsigned iteration=0;iteration<40;++iteration) {
+                aioi::NniCandidates nni(tree);scan(nni,full,fresh,substitution);
+                aioi::SprCandidates spr(tree,iteration%2?1:5);scan(spr,full,fresh,substitution);
+                aioi::RootCandidates roots(tree);scan(roots,full,fresh,substitution);
+                auto neighbors=aioi::nni_neighbors(tree);tree=neighbors[rng()%neighbors.size()];
+                for(auto id:aioi::postorder(tree)) if(id!=tree.root) {
+                    if((id+iteration)%7==0) tree.nodes[id].length.reset();
+                    else tree.nodes[id].length=double((id+iteration)%11)/37.;
+                }
+            }
+            aioi::NniCandidates first(tree),second(tree);expect(first.next()&&second.next(),"Missing interleaved proposals");
+            for(unsigned i=0;i<8;++i) {
+                exact(full.evaluate(first.tree()),fresh.evaluate(first.view()));
+                exact(full.evaluate(second.tree()),fresh.evaluate(second.view()));
+                expect(first.next()&&second.next(),"Missing interleaved continuation");
+            }
+            const auto expired=first.view();expect(first.next(),"Missing expiry continuation");bool rejected=false;
+            try {fresh.evaluate(expired);}catch(const aioi::Error&) {rejected=true;}
+            expect(rejected,"Expired sequence candidate view accepted");
+            std::optional<aioi::CandidateTreeView> orphan;
+            {aioi::NniCandidates temporary(tree);expect(temporary.next(),"Missing temporary candidate");orphan=temporary.view();}
+            rejected=false;try {fresh.evaluate(*orphan);}catch(const aioi::Error&) {rejected=true;}
+            expect(rejected,"Destroyed producer view accepted");
+        }
+    }
+    // The shared native root/edge path must agree bit for bit, too.
+    const auto tree=aioi::parse_newick(balanced(0,1000)+";",false);
+    for(const std::string model:{"JC","GTR+G4+I","LG+G4+I"}) {
+        const bool aa=model[0]=='L';const auto type=aa?aioi::Datatype::aa:aioi::Datatype::dna;
+        const auto substitution=aioi::make_substitution(aioi::parse_model(model,type),type);
+        aioi::SequenceLikelihood full(alignment(1000,aa),substitution,true,true),fresh(alignment(1000,aa),substitution,true,true);
+        aioi::NniCandidates nni(tree);scan(nni,full,fresh,substitution,64);
+        aioi::SprCandidates spr(tree,5);scan(spr,full,fresh,substitution,64);
+        aioi::RootCandidates roots(tree);scan(roots,full,fresh,substitution,64);
+    }
+    {
+        aioi::SequenceLikelihood sequence(alignment(1000,false),aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna),true,true);
+        aioi::TimingSession timing(true);aioi::NniCandidates candidates(tree);
+        for(unsigned i=0;i<64;++i) {expect(candidates.next(),"Missing measured candidate");sequence.evaluate(candidates.view());}
+        const auto& counts=timing.counters();
+        expect(counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_checked_rows)]==tree.nodes.size(),"Consecutive candidates performed full dependency scans");
+        const auto rows=counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_candidate_rows)];
+        expect(rows>0&&rows<64*tree.nodes.size()/10,"Candidate frontier did not reduce visited dependency rows");
+        expect(counts[static_cast<std::size_t>(aioi::TimingCounter::sequence_branch_rows)]==0,"Candidate rows were mislabeled as branch rows");
+    }
+    std::cout<<"Candidate sequence checks="<<checks<<"; full traversal bits, model/workspace resets, skipped/interleaved/expired views verified\n";
+}catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

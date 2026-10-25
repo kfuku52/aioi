@@ -3386,3 +3386,8 @@ f4a1の109標本、f869の30標本は全てこの呼出元で、当該採取時�
 これは1秒の統計標本の呼出元確認で、全時間のCPU割合や進捗率ではない。
 別object/debug情報は実行中binaryに読み込ませず、製品の命令・状態は変更しない。
 rawは`phase-symbolization/`。全MLの完全停止は未確認である。
+
+
+### 2026-10-25: certified sequence candidate frontiers
+
+RAxML-NG/IQ-TREE/GeneRax search research led to reuse of native candidate edit frontiers in sequence preparation. Candidate coverage, full joint scoring, refinement, acceptance, and evaluation budgets are preserved. Release native56/56, development reference13/13, and macOS Debug ASan/UBSan56/56 pass; installed no-PATH contracts and the original bundle hashes pass. The registered repeated kernel/native-search measurements pass the exact-output and performance gates. Both versions refresh the complete standing112-input20-family five-method comparison with fresh timings. See [research, measurements and limits](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). No general joint-inference speed or accuracy gain, Linux/LSan result, or maximum-scale convergence is implied.
