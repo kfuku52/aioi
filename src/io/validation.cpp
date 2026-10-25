@@ -139,7 +139,7 @@ std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
 std::string validation_json(const ValidationReport& report) {
     std::ostringstream out;
     out << std::setprecision(17);
-    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.8-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
+    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.9-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
     out << ",\n  \"report_kind\": \"validation\",\n  \"status\": \"valid\",\n  \"validation_scope\": \"input_and_model_syntax\",\n  \"analysis_supported\": false,\n";
     out << "  \"datatype\": " << json_string(datatype_name(report.alignment.datatype)) << ",\n  \"model\": " << json_string(report.model.text);
     out << ",\n  \"resolved_frequency_mode\": " << json_string(report.model.frequencies) << ",\n  \"species_count\": " << report.species_tree.leaf_labels().size();
