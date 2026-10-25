@@ -25,3 +25,15 @@ read the report, versioned standalone evidence and actual final-audit JSON. The
 maximum errors, NNI rejection and GTR/HKY recovery claims agree with the saved
 evidence. No new execution or editing was performed by the reviewer. This
 review covers the standalone repair; subsequent integration checks are separate.
+
+## Common integration reviews
+
+The independent p12_cache reviewer read runtime commit `dd4601c6` and found no
+concrete defect in the category-weight log reuse, bounded Newick reservation or
+fully reset optimizer scratch vectors. Numeric order, calls and budgets remain
+unchanged. The independent p06_substitution reviewer read the RAM changes
+against `3d825c9` and found no concrete defect in LU buffer transfer, child and
+grandchild Dual last-use reclamation (including the eta derivative at zero),
+pattern-comparator lifetime, or ascending recipient membership/counts. Both
+reviews were read-only; actual final integration measurements and tests are
+recorded separately.
