@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "base": "989f37b2968d18d1ba234b8561191229efc58194",
+  "files": 157,
+  "matched": 157,
+  "version_patch_sha256": "7e497979ebcf0505dc86ce5df4dae42c3c34b589610075ac02b8d8d17ae095cc",
+  "proposal_patch_sha256": "a13501563068429ce7c613777708ab5b20666761835d4f8879ab79dc3adf0a2e",
+  "method": "Alternate Git index; apply version patch with --unidiff-zero, then proposal; all compiled/test/reference/schema source hashes match the measured snapshot"
+}

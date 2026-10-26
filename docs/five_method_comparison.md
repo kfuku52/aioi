@@ -1,3 +1,33 @@
+<!-- BEGIN AA TRANSITION TRIAL 20261026 -->
+## 検証記録の公開、0.1.18-dev（2026-10-26）
+
+AA共通積再利用候補は、測定時main989f37b2で5%の速度基準を満たさず**不採用**。
+本公開で計算処理は変更しない。以下は最終版表記を反映した実バイナリ
+`cfe935e49805bf4643580520893e538ed1689e0b8f34a257beba820d7c6340a7` の新規測定。
+既存112入力・20family、全5手法、各1反復・1worker、wall60秒上限、aioi総評価500000。
+共通出力112/112、全手法success112/112。reuse/importは0。
+共通組の値はfamily内平均後の20family等重み平均。共有M2 Max上の単反復であり、
+速度改善や新しい精度改善の証明には使わない。共通上限は消費CPU/wall・評価回数の一致を意味しない。
+
+| 手法 | success / partial / timeout / failed / missing / other | RF↓ | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.129993 | 0.172928 | 11.266211 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.098071 | 0.178834 | 11.309570 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.133551 | 0.299164 | 6.609180 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.104577 | 0.301243 | 6.621289 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.086614 | 0.915582 | 8.142090 |
+
+560/560正常。独立監査は560の完全cache inventory・コマンド・RSS、1120のRF、
+336のnative schema/予算/traceを照合。最終バイナリ336件の独立配列尤度照合も通過し、
+最大絶対差は `1.1823431123048067e-11`。
+候補側の別560件も全て保持し、この最終公開表に混ぜない。
+候補160件・中断した旧試行・全status/母数・source/binary/library hash・再現手順は
+[試験記録](aa_transition_optimization_20261026.md)、
+[最終公開receipt](validation/aa-transition-delivery-20261026/final-publication.json)、
+[全560行](validation/aa-transition-delivery-20261026/final-five-results.json)、
+[登録protocol](validation/aa-transition-delivery-20261026/final-five-protocol.json) を参照。
+<!-- END AA TRANSITION TRIAL 20261026 -->
+
 <!-- BEGIN SEQUENCE PERFORMANCE 20261026 -->
 ## 配列尤度更新、0.1.17-dev（2026-10-26）
 

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "planned": 160,
+  "statuses": {
+    "success": 160
+  },
+  "exact_completed_pairs": 80,
+  "scientific_differences": [],
+  "incomplete_commands": 0,
+  "protocol_sha256": "9b336c9114c2ebbdd5b8f8270c5d0bd84cacca84444f4843b0aeb2aefb2297d7",
+  "attempts_sha256": "ede28178c6992b94ecf191bdb3b0eeaa15d64bc60d74487fcb9255d87e89f8bc",
+  "summary_sha256": "16b2a98abfd555fc141311132bad9a3f433c792211ccb847b219e1b9179f4d56"
+}

@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "native_records": 336,
+  "maximum_absolute_sequence_error": 1.1823431123048067e-11,
+  "statuses": {
+    "success": 560
+  }
+}

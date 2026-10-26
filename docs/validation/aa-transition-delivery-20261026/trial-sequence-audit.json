@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "checks": {
+    "cli_output_inventories": 160,
+    "schema_and_independent_sequence": 496
+  },
+  "maximum_absolute_sequence_error": 1.6370904631912708e-11,
+  "independent_states": 338,
+  "cli_statuses": {
+    "success": 160
+  },
+  "five_statuses": {
+    "success": 560
+  }
+}

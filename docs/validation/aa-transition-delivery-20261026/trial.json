@@ -1,0 +1,3982 @@
+{
+  "status": "rejected-performance-gate",
+  "adopted": false,
+  "version": "0.1.17-dev",
+  "started_utc": "2026-10-26T10:46:13.010811+00:00",
+  "completed_utc": null,
+  "raw_directory": "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2",
+  "artifact_sha256": {
+    "receipt.json": "b80fe019ae9ef2a0d1a880eb6b7e137906938502bafbe3e2ac028b578c0c8b5f",
+    "release/receipt.json": "92681409994c8ba2dbffc146739326dede70cedd846681cd44fc16ddb613fbc6",
+    "scalar/receipt.json": "1093c8dd0c46cd7ccb3e6a38bb4884c3dd0cf7b5663524643bd70576548f6a46",
+    "cli/protocol.json": "9b336c9114c2ebbdd5b8f8270c5d0bd84cacca84444f4843b0aeb2aefb2297d7",
+    "cli/attempts.json": "ede28178c6992b94ecf191bdb3b0eeaa15d64bc60d74487fcb9255d87e89f8bc",
+    "cli/summary.json": "16b2a98abfd555fc141311132bad9a3f433c792211ccb847b219e1b9179f4d56",
+    "cli/receipt.json": "6ff1c10bb1b14ba182ec09d71e6042a40c2f69aaebe5a1dd01cfbe77c8bf549a",
+    "five/protocol.json": "7df8daa6552dfeedff91865774d63029d5e05ab47cba3415ac6e04c3280819be",
+    "five/results.json": "eb1077ecae5a97488f558ffb7f586842ad95b6b3a3528808ddb63107cd84f371",
+    "five/summary.json": "5878e5c7946f948fd16b51bcc1b7a67460a91a613f75b99fa49082e9d6b03423",
+    "five-audit.json": "31623b77604c59f92620acf901dba467b90ab2b397bb8f7cd8b6576faee145f0",
+    "sequence-audit.json": "6c119ea141d70cc267647abc0bf2b101ff06d8b89f55906ba172260c4f62d4b3"
+  },
+  "source": {
+    "CMakeLists.txt": "0793fa407998b39a7025de66e7f89df934acfcb7e452249eab0beec20ca2b5bd",
+    "cmake/Beagle.cmake": "2cabbf871835ca3a9ba77c5279ef75c8dfbd95b8b6b936c9f19e99a76bce742a",
+    "cmake/beagle_avx20.cpp": "5c5080d53353a1864913064984622683f2d642d074e168f8765349502befa97b",
+    "dependencies.lock.json": "6947f5b381afbf0eb01ca2c73b908541d36de402406111e5f013f351e249891d",
+    "include/aioi/analysis.hpp": "a3cf369fd8640f30b87630616f2158d649e7c0051f01a02b93eef9ebf243f8df",
+    "include/aioi/dated.hpp": "e70ec0a7bd91f8e90b7245972730c60769cecade4449a388fe4ad0c0c875dc6f",
+    "include/aioi/derivation.hpp": "e1b6f4fda6d008ae4f1e55f025f1deeed815cbf67a7d35bc4ffdd8027f79c555",
+    "include/aioi/detail/dense_lu.hpp": "12b75c2a3fe21fa7c02766604385b59272eec0a975a89e12c5429a96aae6eca8",
+    "include/aioi/detail/empirical_aa.hpp": "84637418b39c81cea18e5aaf09d94ec3f9eafb2bb6f4280bf9d12b154cf1e91a",
+    "include/aioi/detail/paired_recipients.hpp": "b10aeed3bb3ba4ab939595525cbbb8845a872fee898170ac89cf9d8857be1843",
+    "include/aioi/detail/positive_recipients.hpp": "d6afe60603632d704766905783c6a6b1f2cd8cdc2fc4b732c1022c28ff3620d6",
+    "include/aioi/detail/recipient_ranges.hpp": "0744ab29539a394f7e64fac2856f8851477177096f047089e23ec3c6b87578ec",
+    "include/aioi/detail/tree_transfer_solve.hpp": "d4ddbda6eda9b4ea6b0bd963ebaffd538bceb637e49241dd0e422f76015defe7",
+    "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+    "include/aioi/history.hpp": "00b32d72fbedd61deb37f02008bcf7a5cee12a676a5497703e316d510a11990a",
+    "include/aioi/history_io.hpp": "b805c6402a85b0ef65391c325a9b9092dfc35a01d097bdd7e2d78272f5e478cf",
+    "include/aioi/input.hpp": "e9b37a08b2cb8344d930986b1d7861f15c581758c05ca1ef68fb20e82ff9f498",
+    "include/aioi/json.hpp": "05e855604a982d4d90564c26f2b0a63709c21cf4b57fe6722b417b42b8e2b3a3",
+    "include/aioi/likelihood.hpp": "c434ff643a2fdd5e600ea57c5ff888d744f1bc6a19dc0635a2b396ccbd0454d4",
+    "include/aioi/local_msc.hpp": "305f100d7d7587ebb7e59cbaa002a22d50e4756c9d5ea5e08d2646a6bce8f02b",
+    "include/aioi/optimize.hpp": "2d6820055025fe30e1837d2bcf1ae65ce90c838d0a2eb78d660be28b41a7c4ec",
+    "include/aioi/parameters.hpp": "8370f617551e0707235571152cadc27202bf7be5ee4ea9e0ea08d445913dcdbc",
+    "include/aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+    "include/aioi/reconciliation.hpp": "158a34ff0a2a028ea6283941afe432e21d613e3a6e3e816eee674e7b854f8e78",
+    "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+    "include/aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+    "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+    "include/aioi/search.hpp": "b967add52577aa7ae8f85002ea39b2bfc7ab3896aeee7a86624aad762335e34e",
+    "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+    "include/aioi/timing.hpp": "fb506ab9710cb7d7d3a9f292353f3677ed65b2824e2835f4797c3e25ed54a29d",
+    "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+    "include/aioi/tree_update.hpp": "cccdc181c4d0947bec2b064536b76954640b16abd6e0d021a992182e24417437",
+    "reference/dated_ode_verify.py": "9a1247caaa1d6f895406286396c5692c916f5116f0aef4a7c949af048c7c05ed",
+    "reference/requirements-ci.txt": "a8245379a16dd62e99157238ce858d6f522ef7b3a9d6aea57399c612dfe05457",
+    "reference/requirements-coalescent-dev.txt": "da3ea532fadb16c6f05b4f5130b1cf509740502e9edfe83d5b53e36478e500e5",
+    "reference/requirements-dated-dev.txt": "464df0933c6722085185dd63d1a2e3879e2ee8f1b8045b3aaea20e7ef5c028f1",
+    "reference/requirements-dev.txt": "e554f046edfbb0f8959e5e3bfcd90f16d3b511ebe881d25301a40936c46b6b31",
+    "reference/validate_package.py": "2381b7c632f7ac3a8e6c8b0d8615372ba340313202741be8e833c2b0590d8d36",
+    "reference/verification_result.json": "e9a2b5ed6436a74b7b0234627ac5a2a2bda6bcb02d3836e84d5cd55a98a4c600",
+    "reference/verify_aa_cli.py": "ec37edaf7eeab70778a7c9ef168f3d8cd1fd62b8b2eca1b3cbd054ef07f649ec",
+    "reference/verify_dl_traceback_cli.py": "ad5086d85f58ec6e4176c672b282b46fcfdda52a0d3f9df5244f560e1e2ed71c",
+    "reference/verify_document_contract.py": "acf4be342a962098e7217866de1f16f696227bbe3b3bdb58f726cdc5fc7e86a8",
+    "reference/verify_history_cli.py": "a695dbf36455f721d1129d0a5a4e99e3cec79f4857f3550c357afee783c53635",
+    "reference/verify_native_history.py": "f3edf890ccc776d5971bb97edda8a7f859bcb318709bd3cac441c69fd8a19298",
+    "reference/verify_representative_derivation.py": "57d5afce8d2206154b057d99fffea7afb591a289ec1cf13a5ce082062d7e3efa",
+    "reference/verify_x1_channel.py": "2d61c08ea66e9a4dd904a7ecd9fd09ca051afa01d826e80b943c40fde2a72962",
+    "schemas/dl_derivation.schema.json": "9b96cae0bf380224d1c6a7ca3c356b9e2899c008c2fc630c991a1f68b206779b",
+    "schemas/fixed_reconciliation_state.schema.json": "956f0e4040a1dc44eb760065183be77d9024761f0464d01ad2434864854a190a",
+    "schemas/reconciliation_comparison.schema.json": "74b47ec17a7ffe80b863ae22ca77edfbaa06acba33128f499f6a86f4745fe787",
+    "schemas/reconciliation_contract_manifest.json": "f70913673c596a4e077e41423576982f360b4c61f79e61848e66ea15eff60e43",
+    "schemas/reconciliation_document.schema.json": "b518b2264c1eef39d72e70cf190a85882a232fb7479a455248def59aa1142ba7",
+    "schemas/reconciliation_view.schema.json": "c0a2f843d436a2c0a67808639700df7f5b1d8dd06d6b79cc38fdbcb6e661fc45",
+    "schemas/run.schema.json": "a11c6e570035b4128fa8100750ee878e9e9c1444a2818106373f74b8299761dd",
+    "src/cli/analysis.cpp": "578b53c0968d925201570945aced4057027f36fff7682ae517558989cf71ba8b",
+    "src/cli/history_io.cpp": "dcfebd7a0f49cb7b92c5c1533158b8478185eab6eee56bf2aebfbb9d78995077",
+    "src/cli/main.cpp": "4c05b5544c81f1ea8e3def1f113897b48cd65d3b01204462134cfb943dd07f0c",
+    "src/io/input.cpp": "3a645efdaa56e0f3f88739e1cb438baf92172bf234f7ad09e4b90b0eb6351271",
+    "src/io/json.cpp": "200845be5dd52eb7af3b403de0bfd791375a8877c2d8d69a3f7977811fc00de0",
+    "src/io/sha256.cpp": "4ac21965cf041dc6340b83fc80d2947629d8c85ef4bd9f788178bf24321370a4",
+    "src/io/validation.cpp": "b1ff6731fb2ccbea22836180849a47e2a5547a10d4e250fc04969bce78c4f2f7",
+    "src/numerics/dense_lu.cpp": "c1e5b18e643587fa74cbe67d848919df3ba0cd0d8902e406172a26e9acae19c4",
+    "src/numerics/progress.cpp": "9037a456ed4b95b8adb6d44b5eb01884e1875b16be49bb88e1bd733d00287e9a",
+    "src/numerics/timing.cpp": "d235d96d7f6a290c414206994da74f392a1e794edd9fdd23c5805266612350bf",
+    "src/numerics/tree_transfer_solve.cpp": "7bf9f927a3a7faa0533dcbce48f1a26d661d1f7f3e1e12197ef5a2f66d241332",
+    "src/observation/quality.cpp": "08f8ef693732ef592dc21ceb9f2a8fdcce08fd71355225dd357871857fa8acea",
+    "src/reconciliation/dated.cpp": "3b351951e460ad8ba3abf236189143992bf03293a5b020b2d218f9e3bc959886",
+    "src/reconciliation/dl_derivation.cpp": "6004a7416d63374579849bd20dbca3f8bbee8cfdaf3d693c11b7e25037fe2726",
+    "src/reconciliation/dl_replay.cpp": "44351dcd2dca56694d9d4d19c0bdd3007b11e5f2ec38708621b7c93af43605ff",
+    "src/reconciliation/history.cpp": "a952103e2ac74e95515621d03d0a1504bc57ef89101e92b7b8b4111a15057537",
+    "src/reconciliation/history_document.cpp": "e5e2235d5239b2994aef5f5e96851db45bc4a605671f7754e2d55381d662e8e7",
+    "src/reconciliation/history_replay.cpp": "644688bc4305de4cd7d7a2826c28cf7e1f7bc1368fc2a6a1297869b244f1907d",
+    "src/reconciliation/paired_recipients.cpp": "c050b61f4c6b3e20d2743be3a65f891e2a7deb8ab188e85607e41c82d58ec086",
+    "src/reconciliation/positive_recipients.cpp": "e4d235431feaf596b6456f1045c11d0716aa148fef5686a21ff8730debcae8aa",
+    "src/reconciliation/undated.cpp": "521c64b3f0c582bcd52c2078ab6b0bb96294e7e6f6bd159994382871c6110bac",
+    "src/research/coalescent.cpp": "d48db4d6847a81342cc18f343a59f60dadaa5bb9f1591682266f14a782060160",
+    "src/research/local_msc.cpp": "6cad9de19c683b58282f464f718ede606417e22cab2a73954c17065b7dafd65f",
+    "src/research/locus_coalescent.cpp": "fe9ea2c8e55466f88a9301376f136a28db43427c862052375574b381c1de7490",
+    "src/search/nni.cpp": "1ab133ea1b7f068a24524e1dd69bef1af39c2cda178c74789f564f4878701263",
+    "src/search/nni_candidates.cpp": "a56fe081ebd633aabb4783d5fea660378cdf13e7e3d6da8ea5ed7bbec3de66f3",
+    "src/search/optimize.cpp": "0faa48dcfd8f37bce0e66951e22d789caf0b1308967cdd62ecfa1962177c5d61",
+    "src/search/parameters.cpp": "9fa4691c247e6339b0b0c2630674c563474c7d06d435e0825c650538c70fabe3",
+    "src/search/root_candidates.cpp": "b1a61a653a47517c69540502d3459d3b8b9e6bad6ba7ddef5f23623543fef800",
+    "src/search/spr_candidates.cpp": "dd4fa55789307395f8d8e1d4505b44752465eceba71deb380d5861212ccf6593",
+    "src/search/tree_update.cpp": "ac97d624079a9edafc777c0c201dbbf1cbc07f8b8ae12aa4f2168512c3a5230e",
+    "src/sequence/likelihood.cpp": "c35f38e9aedbf248d84a659d3bdbc718a92ac8b908ab3078cc0d5e47e0c7fb0c",
+    "src/tree/newick.cpp": "9384e62ab8e1c816a66fc64a77012c3a6ddad8c25a141a6767fbbd6ff9dc4287",
+    "tests/fixtures/ml_bounds/README.md": "bf763efad9a971579acdd07f684483156f4cd03a53b99d8ed98da0651aa35095",
+    "tests/fixtures/ml_bounds/alignment.fasta": "7938f5ad6d07e2b01ca3ca73a8b687df3f5487351c5d64cd28e48eeaa4249fad",
+    "tests/fixtures/ml_bounds/gene.nwk": "f214f5e9e5ebac9326facfdd6ecd60639e75cd377f86369d6815d67a7969c6c1",
+    "tests/fixtures/ml_bounds/mapping.tsv": "549fe5b9340b56c3802ef59edccceb508b1ef1bf0f0aa7f96a336ac1a4d39346",
+    "tests/fixtures/ml_bounds/sha256.json": "b8aaf8aa112c21d561f11df93020f0275923b2fd8c9e5bbbebfb3520df8021c8",
+    "tests/fixtures/ml_bounds/species.nwk": "0099036f99978769f2d6d6af38aaf709a674c373f63e7f69027564442f1a5e48",
+    "tests/integration/analysis_contract.cmake": "6c3ebebf08fb8fd090b265119b09945f0672c7fef1dd0da3b4ef846f5a28e0f9",
+    "tests/integration/cli_contract.cmake": "931e3c9096b2d112d4570a8d2173de827b98a7ff129a247061d8bc72d51d8275",
+    "tests/integration/dated_contract.cmake": "63ea92d88636ddac6d4d7ee4c7d97919bf6163827f4e5efd5b77a2bd751d58d6",
+    "tests/integration/dl_traceback_contract.cmake": "929bfc2a38c06da9698c7d3ee8a777f511813731c1b361341f55809ea9395f3a",
+    "tests/integration/history_fs_faults.cpp": "7879a5fd1cf3e63e84747f8e67ddaa503c694a23103c0c37a44e2bfc3f341415",
+    "tests/integration/history_restoration_contract.cmake": "ee6993ffb86e1adcca2d9510eab9616518bc174092169d09ec25ee2177d7a4d5",
+    "tests/integration/history_transaction_faults.cmake": "4b2cb26661d2dd4d89947c4ca1f371aeaa58ffd43fb679a89777e02d57d964ca",
+    "tests/integration/local_msc_contract.cmake": "b352198f21d778487ef108f032f417a67dc3813cca907cd37d0b96fb601c492f",
+    "tests/integration/locus_msc_contract.cmake": "f88f8d5dad05de3ffd572347957f761bcabb1142da758d63a74a3537c3d1633e",
+    "tests/integration/ml_bounds_contract.cmake": "e23491b052e888b2d8ce905060e0f4492be5ae751d4debc670091b62ecd2d9b1",
+    "tests/integration/msc_eta_contract.cmake": "a8d5760d6746a3528ac0ac2e73766224e77af1109d96fd54eefb778b009c0eb4",
+    "tests/integration/msc_search_contract.cmake": "b534c133b0baa7b17fc9bf479a1feb48016eda4e4e7ceeb7a3b706331b7b5ae3",
+    "tests/integration/msc_unknown_contract.cmake": "a84155b890e1951c2361d22c84e89554708702cd1ad072295760a0d0f313c810",
+    "tests/integration/progress_contract.cmake": "abbdf3886de70e85fc9f28bd51aaf6e502d9fb81ba873bcae85676d3fb7f387f",
+    "tests/integration/timing_contract.cmake": "0862cc6c516111467b22f6796b28d2d98a810b23bfce70acc6f0e2bf77c958fa",
+    "tests/integration/version_contract.cmake": "4cd1d58380202cedc7da2952b07cccf61bbc31d34fe179aa637236f92e7a2c19",
+    "tests/reference/legacy_tree_transfer_solve.cpp": "f59f311ce81a673bd0f3f54a73d2ec09953cd41debb794758b10c29a530a9965",
+    "tests/reference/legacy_tree_transfer_solve.hpp": "215d728eae35aeeaedd469287022fbd1744bdbc5b455fd0cab69258ca941cef8",
+    "tests/unit/aa_tests.cpp": "5e759bcced5f5628e1af68f2cea561f69f28005b131106f3c5446d0cdca44b92",
+    "tests/unit/beagle_compact_allocation_tests.cpp": "30d6980fe35ef6a029c5d0e9d884aade41817bcb102f92bf338f3d714c695273",
+    "tests/unit/beagle_kernel_tests.cpp": "4e35fec98851fa7242b280ee72e9a5e434f334998dd7e29d4aecb443c649930f",
+    "tests/unit/beagle_plugin_tests.cpp": "cda0b8f952987b43987ab83e78d963a760e0f1fb6e94ff517ec72ef5511488a9",
+    "tests/unit/beagle_state_kernel_tests.cpp": "e354ffc84325ac9e0bc12b2496d1cf42a30567ff5a4e6c156d3a227c77ec7133",
+    "tests/unit/candidate_dp_tests.cpp": "fabb2188e59942790f2375cbec7f6539d5d773f6a95e897cb1813bff49ec3057",
+    "tests/unit/coalescent_tests.cpp": "7134e58d78d40f8f8731187d532b4597426d242a7c19c997629fb082addd782e",
+    "tests/unit/dated_tests.cpp": "2f01284cccb420398eb93557c48d801383f06694cfbc53dd56fbe33526d79fa0",
+    "tests/unit/directional_root_tests.cpp": "5d4db6e91da92799073b903202d869381b403e60db745efe0717914b38c68ef4",
+    "tests/unit/dl_derivation_tests.cpp": "7e5af2197ab297f0d216bc6c0559ecb5b3577376bcd6bbff044e92b7c27c83d4",
+    "tests/unit/edge_exact_tests.cpp": "83a79f8b64c9b46be27fc3dd1167e0e811c6d066fb8a3e8a1cd3101a30d92a0d",
+    "tests/unit/history_tests.cpp": "9cd600f3a317217041c3667e3a6d2ea3b044a61e23ffb09e672a49bad1af6840",
+    "tests/unit/input_tests.cpp": "ea4853e9a36b73571182f2d0fd25717432ab166c47772b6c5b9bb9c370b79ea9",
+    "tests/unit/inside_reuse_tests.cpp": "15c6cae6447814b3f427fa6cc64d50a667716775d8ab4b68ad93a0a3ded3b12a",
+    "tests/unit/json_tests.cpp": "3fae61ecd56149fd8321f305ead51ad845aec81a61d21cdd6e32eb329bf57478",
+    "tests/unit/large_native_workspace_tests.cpp": "9b27a7c20e438a7c69057c413e980214f156ca3948a89eeacb92abcde48b4e2a",
+    "tests/unit/legacy_edge_reference.cpp": "fd8ed3fe6657cd896512eb30d5b8e0e084bf457ad6e71c6bbcbbacf090fbb6c0",
+    "tests/unit/local_msc_tests.cpp": "755b41abc308f55b6aeb6e92fe66865bc0ac808b969e2373e0687e42cad34152",
+    "tests/unit/locus_coalescent_tests.cpp": "8ec8c0da1ea2b016880236fdaf401010ebd6a593e51be4a03ab5edd8b816f529",
+    "tests/unit/lu_batch_tests.cpp": "79e12955ad4892c6399cb83c24d987611d5351488e61dacb5d258b328aaa8cd3",
+    "tests/unit/model_tests.cpp": "3cb10dc15499f72e032fe75679b12ae88ff9b82ae032c9f3699caedfad544b4a",
+    "tests/unit/native_leaf_projection_tests.cpp": "e0a42f6b2755afc6543b187fa1124a0f5283a7c45691ced6f248892cc685214b",
+    "tests/unit/native_workspace_tests.cpp": "8c1534435299b6e9e7120f03eab534a66f0f5fb8749fea498141a89f4b287cb9",
+    "tests/unit/paired_recipients_tests.cpp": "a52bf1188ad0b09174b0ed819829ed86e6c671eb9d809a56cf6c23a8fa0a1edc",
+    "tests/unit/parameter_bounds_tests.cpp": "2730ec0f27a84e8bcc32a2ea1de9a6c3cc95af63b060030439f643836449d0bc",
+    "tests/unit/positive_recipients_tests.cpp": "14d2d1bc9fdfd4d1f7f239a234fd0840c7f2d6691e548048eacc0d583158a237",
+    "tests/unit/progress_tests.cpp": "e6706adc837d18a9beef6b7e01998d4578bb46dcc2b848602d7d06a554f809ba",
+    "tests/unit/rate_reuse_tests.cpp": "af15eb56b4d069669d086aadfabbafe2f4e26e90044e34de1628f75ddb5deffa",
+    "tests/unit/recipient_nni_tests.cpp": "6c2d8ace003af1e94fb5f42a1bc4b452eb3f1730fa26faa768ca0394c503eab9",
+    "tests/unit/recipient_ranges_tests.cpp": "d2f0125f18a03a0ec4294420d451b276fe35b5fcc8ea7b056dfa71930e283534",
+    "tests/unit/reconciliation_gradient_tests.cpp": "55003d44d31facf7c31596b3984bf2dc907fc10619c2a0a5ecb36690c22e4b24",
+    "tests/unit/reconciliation_reuse_tests.cpp": "a12134ebd4c3ab4a37068bc1219d373be0305c6431b3f018b75d6bb78b2f4f91",
+    "tests/unit/root_stream_tests.cpp": "5a2b1ab1173ebfc2e0c9753de0f1e9452cb667aec6fb86d96c99ee71b0437a71",
+    "tests/unit/sequence_allocation_tests.cpp": "cfcf68699a6b892b1945c65b69f640ccdb7dc336cbcad77a83d4732f7e8aa62d",
+    "tests/unit/sequence_branch_tests.cpp": "0aca832d6f851331627f924f76be5b1d4b4fbf3137e8acb639dfbec4eb4f1661",
+    "tests/unit/sequence_candidate_tests.cpp": "2483ca18e39e1e7aea9a501541aad6b0275c6738eb80b6af0c8d640c5c44a4cc",
+    "tests/unit/sequence_compact_tests.cpp": "6f39da4dd6509296ada0398180be2bf1e9050f92260f3601be4808922454dd7f",
+    "tests/unit/sequence_preparation_tests.cpp": "3de36f091fef26fc98b527b0fef10da30604294ac3372ba9758ebf2438c0a6ab",
+    "tests/unit/sequence_transaction_tests.cpp": "0b49a19ac7e811388805a1099756547fea3f5fb4e3176c6f96c45e3166798076",
+    "tests/unit/shared_root_tests.cpp": "dc1471d530e3b9da5d9a594c239a4b3064e079509290008307a37ea4fae435ee",
+    "tests/unit/solver_layout_tests.cpp": "1b03a0953706df3b4a5a1bd1b504b9d691d6a2e673c9f67ae499b6304e74e34b",
+    "tests/unit/spr_compatibility_tests.cpp": "ca32121f7aae568b27d48e5050bae6eeee77d8457eb62bbfc9ad90b5d01c658b",
+    "tests/unit/spr_stream_tests.cpp": "2a1c0a7f8503fd773c6f56accccd2cee152d364ca33c4bc962bff263cad5f2af",
+    "tests/unit/subcritical_certificate_tests.cpp": "d57ef7955875ff70c7dfebc764b8e5dd152f9a40089732500ba9b9c94b0c3014",
+    "tests/unit/timing_tests.cpp": "f4921a07fce8d47a5c94116ca61560f45e8fa7016bdb4be8a789d134acb42fe9",
+    "tests/unit/tree_transfer_tests.cpp": "684dc66657e24c1ae1e256288b53f947c1208a47acf3b8b1c658a999d659be16",
+    "tests/unit/tree_workspace_tests.cpp": "e1d698689c30c2a5f7c49b1502a5cf5a5f313294fd4259e849224b75a5095ba0"
+  },
+  "original_bundle": {
+    "files": 21,
+    "manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa"
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "engines": {
+    "candidate": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/aioi",
+      "executable_sha256": "91fc7646f452552eafc4bea90e9b82f495f5748d0840504d93b12118b10d2bc6",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib/libhmsbeagle-cpu.41.so": "6583c5b73b35015ac63edf96eafb68b90b5c1c86ad15379e4ef6f1310d2529fe",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      }
+    },
+    "baseline": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/aioi",
+      "executable_sha256": "c62baf3c038876513eba224c88a284d217b6dd037f4ef84667d5d5c93c963dcb",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib/libhmsbeagle-cpu.41.so": "6583c5b73b35015ac63edf96eafb68b90b5c1c86ad15379e4ef6f1310d2529fe",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      }
+    },
+    "removed_branch_lines": 17,
+    "control_source_sha256": "65cd265477189b7c3bd7aa591a2c323522f9239e896620731f6266d0a4478448",
+    "link_map_sha256": "7bba14c43b6032311150efe7e83a2e91a4fdede19905408dceadc16381c06598",
+    "source_matched": true
+  },
+  "cpu_plugin_inventory": {
+    "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib/libhmsbeagle-cpu.41.so": "6583c5b73b35015ac63edf96eafb68b90b5c1c86ad15379e4ef6f1310d2529fe"
+  },
+  "retained_preflight_failure": null,
+  "collector_library_layout": {
+    "link": "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/lib",
+    "target": "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib"
+  },
+  "tests": {
+    "release/native-tests.log": {
+      "passed": 64,
+      "total": 64,
+      "log_sha256": "ad67fa193aaeb4e40e8e5646fbf461e1d10c11a17e89999da70d984a85995ca0"
+    },
+    "release/reference-tests.log": {
+      "passed": 79,
+      "total": 79,
+      "log_sha256": "06c62c61c6edbba1c6350017895e17242cdc6ced777eb3b2a18872d7724212df"
+    },
+    "scalar/native-tests.log": {
+      "passed": 64,
+      "total": 64,
+      "log_sha256": "04b73f9e2226c5e9a317f13e5b1d965477c64a89cd508b3298bf0102e00f8c5c"
+    },
+    "safety-tests.log": {
+      "passed": 64,
+      "total": 64,
+      "log_sha256": "f782439aaaaedcbff4c4ab1717759c0a58d57955d3e82bc70de7bdce6df8c000"
+    }
+  },
+  "commands": [
+    {
+      "name": "release",
+      "argv": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/large_aa_full_20261023/delivery.py",
+        "release",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release",
+        "--beagle",
+        "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "--version",
+        "0.1.17-dev",
+        "--cmake",
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--ctest",
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 70.0172168329591,
+      "log_sha256": "b89315f70638ec4639fe511a0f875e7032f53c17bf3e6c5f84ac49bf1fe2bed3"
+    },
+    {
+      "name": "scalar",
+      "argv": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/large_aa_full_20261023/delivery.py",
+        "scalar",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/scalar",
+        "--beagle",
+        "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "--version",
+        "0.1.17-dev",
+        "--cmake",
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--ctest",
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 50.80750170792453,
+      "log_sha256": "d54c18a59218e7322cb8757f3774e868b76fa9aac51a947f7aca76f844850aab"
+    },
+    {
+      "name": "safety-configure",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/worktrees/snapshot/aioi",
+        "-B",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/safety/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g -O1",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_ENABLE_CPU_SIMD=ON",
+        "-DAIOI_ENABLE_SANITIZERS=ON",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.7456113749649376,
+      "log_sha256": "d92423cd1a1309afe77620ecf5ee3f46e7eb20edb773a4f2eba0fdfecaa96866"
+    },
+    {
+      "name": "safety-build",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/safety/build",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 57.641263833036646,
+      "log_sha256": "565e48c35289e29d1f83c2c49fb0ed2ad582a689a608bc0e4ba5dc84a1f69867"
+    },
+    {
+      "name": "safety-tests",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/safety/build",
+        "--output-on-failure",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 156.66833791707177,
+      "log_sha256": "f782439aaaaedcbff4c4ab1717759c0a58d57955d3e82bc70de7bdce6df8c000"
+    },
+    {
+      "name": "control-compile",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/c++",
+        "-DAIOI_ENABLE_COMPACT_TIPS=1",
+        "-DAIOI_NATIVE_AVX20_ENABLED=0",
+        "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+        "-I/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "-O3",
+        "-DNDEBUG",
+        "-std=c++20",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-Wall",
+        "-Wextra",
+        "-Wpedantic",
+        "-Wconversion",
+        "-Wshadow",
+        "-c",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/likelihood.cpp",
+        "-o",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/likelihood.o"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.7609047919977456,
+      "log_sha256": "b4f5c6d07bd7dfe032eb08c652ce3b8a4265ee7631fba3d7ca2745eb8ec6fdce"
+    },
+    {
+      "name": "control-link",
+      "argv": [
+        "/Library/Developer/CommandLineTools/usr/bin/c++",
+        "-O3",
+        "-DNDEBUG",
+        "-arch",
+        "arm64",
+        "-isysroot",
+        "/Library/Developer/CommandLineTools/SDKs/MacOSX27.0.sdk",
+        "-Wl,-search_paths_first",
+        "-Wl,-headerpad_max_install_names",
+        "CMakeFiles/aioi.dir/src/cli/main.cpp.o",
+        "-o",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/aioi",
+        "-Wl,-rpath,/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/lib",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/likelihood.o",
+        "libaioi_core.a",
+        "lib/libhmsbeagle.1.dylib",
+        "-Wl,-map,/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/link.map"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.05287191702518612,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cli-pairs",
+      "argv": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/aa_transition_20261026/cli_pairs.py",
+        "--baseline",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/control/aioi",
+        "--aioi",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/aioi",
+        "--directory",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/cli"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 517.0616216670023,
+      "log_sha256": "8299da16bbb7c969c2ea3e38e4ce3c246775d866c00303cd2cf7f34893364be7"
+    },
+    {
+      "name": "five-method",
+      "argv": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py",
+        "--aioi",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/release/build/aioi",
+        "--generax",
+        "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+        "--suite",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/fair_suite.json",
+        "--directory",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/five",
+        "--cache",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/five-cache",
+        "--no-import"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 234.31254029204138,
+      "log_sha256": "97f38992cb942be9fd649c16b66778fd717110366df84030c605f0f44d3a7403"
+    },
+    {
+      "name": "five-audit",
+      "argv": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare_verify.py",
+        "--directory",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/five",
+        "--cache",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/five-cache",
+        "--output",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2/five-audit.json"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.316964332945645,
+      "log_sha256": "4f5c69b75f57f1e194e2612cda9bca5e5deadd0d507974aaeda8f159a73e8b80"
+    },
+    {
+      "name": "sequence-audit",
+      "argv": [
+        "/opt/benchmark/python/bin/python3",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/aa_transition_20261026/verify.py",
+        "--directory",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 7.824737292015925,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "safety_environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "cli_receipt": {
+    "status": "passed",
+    "planned": 160,
+    "statuses": {
+      "success": 160
+    },
+    "exact_completed_pairs": 80,
+    "scientific_differences": [],
+    "incomplete_commands": 0,
+    "protocol_sha256": "9b336c9114c2ebbdd5b8f8270c5d0bd84cacca84444f4843b0aeb2aefb2297d7",
+    "attempts_sha256": "ede28178c6992b94ecf191bdb3b0eeaa15d64bc60d74487fcb9255d87e89f8bc",
+    "summary_sha256": "16b2a98abfd555fc141311132bad9a3f433c792211ccb847b219e1b9179f4d56"
+  },
+  "paired_cells": [
+    {
+      "cell": "standing-aioi_DL",
+      "series": [
+        {
+          "cell": "standing-aioi_DL",
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DL",
+          "series": 0,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.6615728330798447
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.64
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9830400
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.6599239589413628
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.64
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9748480
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                1.0046909299274076,
+                1.0112220921683897,
+                0.9968309040910034,
+                0.987085042858634,
+                0.9941913060985528,
+                0.9921743164368431,
+                1.0051791002860593
+              ],
+              "median": 0.9968309040910034,
+              "unavailable_pairs": [],
+              "faster_pairs": 4
+            },
+            "cpu_seconds": {
+              "ratios": [
+                1.0,
+                1.0,
+                1.0,
+                0.984375,
+                1.0,
+                1.0149253731343284,
+                1.0151515151515151
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 1
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.9916247906197655,
+                0.9833333333333333,
+                1.005050505050505,
+                0.9818481848184818,
+                0.9882943143812709,
+                0.9884488448844885,
+                0.988391376451078
+              ],
+              "median": 0.988391376451078,
+              "unavailable_pairs": [],
+              "faster_pairs": 6
+            }
+          }
+        },
+        {
+          "cell": "standing-aioi_DL",
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DL",
+          "series": 1,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.6580556250410154
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.64
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9781248
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.6584265829296783
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.64
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9682944
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                1.0060032281897857,
+                1.016340935002249,
+                1.0127922524564734,
+                0.9982770612416506,
+                0.9959370197002922,
+                1.0123990464202677,
+                0.9855582127054456
+              ],
+              "median": 1.0060032281897857,
+              "unavailable_pairs": [],
+              "faster_pairs": 3
+            },
+            "cpu_seconds": {
+              "ratios": [
+                1.0,
+                1.0158730158730158,
+                1.0158730158730158,
+                1.0,
+                1.0,
+                1.015625,
+                0.9846153846153846
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 1
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                1.001675041876047,
+                0.986644407345576,
+                1.0169204737732656,
+                0.9801324503311258,
+                0.9916107382550335,
+                0.9932773109243698,
+                0.9783333333333334
+              ],
+              "median": 0.9916107382550335,
+              "unavailable_pairs": [],
+              "faster_pairs": 5
+            }
+          }
+        }
+      ],
+      "combined": "14/14",
+      "resources": {
+        "baseline": {
+          "wall_seconds": 0.6597074375604279,
+          "cpu_seconds": 0.64,
+          "process_peak_rss_bytes": 9805824.0
+        },
+        "candidate": {
+          "wall_seconds": 0.6594872089335695,
+          "cpu_seconds": 0.64,
+          "process_peak_rss_bytes": 9699328.0
+        }
+      }
+    },
+    {
+      "cell": "standing-aioi_DTL",
+      "series": [
+        {
+          "cell": "standing-aioi_DTL",
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DTL",
+          "series": 0,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.3041277080774307
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.29
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9633792
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.30363475007470697
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.29
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9682944
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                0.9998257180722989,
+                1.0004359446553874,
+                1.0108682780463263,
+                0.9978040401265955,
+                0.9688995310622339,
+                0.9893313367360543,
+                1.0047244110934233
+              ],
+              "median": 0.9998257180722989,
+              "unavailable_pairs": [],
+              "faster_pairs": 4
+            },
+            "cpu_seconds": {
+              "ratios": [
+                1.0,
+                1.0,
+                1.0,
+                1.0,
+                0.9666666666666667,
+                1.0,
+                1.0
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 1
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.9982964224872232,
+                1.0224913494809689,
+                0.9966329966329966,
+                0.9866666666666667,
+                1.0119047619047619,
+                0.9898648648648649,
+                1.006861063464837
+              ],
+              "median": 0.9982964224872232,
+              "unavailable_pairs": [],
+              "faster_pairs": 4
+            }
+          }
+        },
+        {
+          "cell": "standing-aioi_DTL",
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DTL",
+          "series": 1,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.29785729094874114
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.28
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9601024
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 0.29604208294767886
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 0.28
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 9568256
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                0.997234044177673,
+                0.9751673716677796,
+                0.9711837229949674,
+                1.0010349855775917,
+                1.0231392994804422,
+                1.0118700147494983,
+                1.004790237320236
+              ],
+              "median": 1.0010349855775917,
+              "unavailable_pairs": [],
+              "faster_pairs": 3
+            },
+            "cpu_seconds": {
+              "ratios": [
+                1.0,
+                0.9655172413793105,
+                0.9655172413793105,
+                1.0,
+                1.0357142857142856,
+                1.0357142857142856,
+                1.0
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 2
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.988155668358714,
+                1.018835616438356,
+                0.9914675767918089,
+                0.9982993197278912,
+                1.0017152658662092,
+                1.0278745644599303,
+                0.9716666666666667
+              ],
+              "median": 0.9982993197278912,
+              "unavailable_pairs": [],
+              "faster_pairs": 4
+            }
+          }
+        }
+      ],
+      "combined": "14/14",
+      "resources": {
+        "baseline": {
+          "wall_seconds": 0.3028982914984226,
+          "cpu_seconds": 0.29,
+          "process_peak_rss_bytes": 9625600.0
+        },
+        "candidate": {
+          "wall_seconds": 0.3020610205712728,
+          "cpu_seconds": 0.29,
+          "process_peak_rss_bytes": 9617408.0
+        }
+      }
+    },
+    {
+      "cell": "standing-aioi_DTLX",
+      "series": [
+        {
+          "cell": "standing-aioi_DTLX",
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DTLX",
+          "series": 0,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 1.4408327919663861
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.43
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 12009472
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 1.4468152080662549
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.43
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 11960320
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                0.996197522888918,
+                0.9920842216736296,
+                1.002986287771832,
+                1.004152054376625,
+                1.009743310186171,
+                1.0027932656500906,
+                1.0079545595938657
+              ],
+              "median": 1.002986287771832,
+              "unavailable_pairs": [],
+              "faster_pairs": 2
+            },
+            "cpu_seconds": {
+              "ratios": [
+                0.993006993006993,
+                0.9929577464788732,
+                1.0,
+                1.0,
+                1.006993006993007,
+                1.0,
+                1.006896551724138
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 2
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.9823609226594301,
+                1.0181311018131103,
+                1.0,
+                0.9986338797814208,
+                1.0040983606557377,
+                0.977088948787062,
+                0.9931787175989086
+              ],
+              "median": 0.9986338797814208,
+              "unavailable_pairs": [],
+              "faster_pairs": 4
+            }
+          }
+        },
+        {
+          "cell": "standing-aioi_DTLX",
+          "dataset": "inside:dtlx-03-eta0-n100",
+          "method": "aioi_DTLX",
+          "series": 1,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 1.4090705839917064
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.39
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 12025856
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 1.4099819579860196
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.39
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 11927552
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                1.0101191493051647,
+                0.990156883862295,
+                1.008957323645105,
+                0.9927948807579154,
+                1.0054496318825898,
+                0.9808979643216356,
+                1.0197800444127296
+              ],
+              "median": 1.0054496318825898,
+              "unavailable_pairs": [],
+              "faster_pairs": 3
+            },
+            "cpu_seconds": {
+              "ratios": [
+                1.0071942446043165,
+                0.9928571428571429,
+                1.0,
+                1.0,
+                1.0,
+                0.9857142857142859,
+                1.0215827338129497
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 2
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                1.0209205020920502,
+                0.9743935309973046,
+                0.966078697421981,
+                0.9836512261580381,
+                0.9904891304347826,
+                0.9931787175989086,
+                1.0252100840336134
+              ],
+              "median": 0.9904891304347826,
+              "unavailable_pairs": [],
+              "faster_pairs": 5
+            }
+          }
+        }
+      ],
+      "combined": "14/14",
+      "resources": {
+        "baseline": {
+          "wall_seconds": 1.4263456874759868,
+          "cpu_seconds": 1.41,
+          "process_peak_rss_bytes": 12017664.0
+        },
+        "candidate": {
+          "wall_seconds": 1.4294599584536627,
+          "cpu_seconds": 1.415,
+          "process_peak_rss_bytes": 11935744.0
+        }
+      }
+    },
+    {
+      "cell": "AA-LG+G4+I-aioi_DL",
+      "series": [
+        {
+          "cell": "AA-LG+G4+I-aioi_DL",
+          "dataset": "aa-control:AA-8.fit-LG+G4+I",
+          "method": "aioi_DL",
+          "series": 0,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 11.672036083997227
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 11.64
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 38371328
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 11.628537958022207
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 11.59
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 38338560
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                0.9979252469781099,
+                0.9969655421535286,
+                0.9933384540153495,
+                1.0093928582906357,
+                0.9961077079359544,
+                1.0028176709449623,
+                0.9941217064725292
+              ],
+              "median": 0.9969655421535286,
+              "unavailable_pairs": [],
+              "faster_pairs": 5
+            },
+            "cpu_seconds": {
+              "ratios": [
+                0.9982993197278912,
+                0.9974182444061961,
+                0.9931330472103004,
+                1.0042808219178083,
+                0.995700773860705,
+                1.003439380911436,
+                0.9939862542955327
+              ],
+              "median": 0.9974182444061961,
+              "unavailable_pairs": [],
+              "faster_pairs": 5
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.9876174210076858,
+                0.9876174210076858,
+                1.0092807424593968,
+                0.998766447368421,
+                1.0034246575342465,
+                1.034025629695095,
+                1.0012804097311139
+              ],
+              "median": 1.0012804097311139,
+              "unavailable_pairs": [],
+              "faster_pairs": 3
+            }
+          }
+        },
+        {
+          "cell": "AA-LG+G4+I-aioi_DL",
+          "dataset": "aa-control:AA-8.fit-LG+G4+I",
+          "method": "aioi_DL",
+          "series": 1,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 11.695075709023513
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 11.65
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 38338560
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 11.681874749949202
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 11.63
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 38305792
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                0.9976691429142945,
+                0.9809267613664295,
+                0.99446008998667,
+                0.9997823998720977,
+                0.990687151909069,
+                0.9862118643445461,
+                1.0128911049940916
+              ],
+              "median": 0.99446008998667,
+              "unavailable_pairs": [],
+              "faster_pairs": 6
+            },
+            "cpu_seconds": {
+              "ratios": [
+                0.9982773471145563,
+                0.9814032121724431,
+                0.9948497854077253,
+                1.0,
+                0.9897872340425533,
+                0.9873203719357567,
+                1.0128865979381443
+              ],
+              "median": 0.9948497854077253,
+              "unavailable_pairs": [],
+              "faster_pairs": 5
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                1.0021367521367521,
+                1.0200348432055748,
+                0.9872177247550064,
+                1.012387868432294,
+                0.9752559726962458,
+                1.0700228832951946,
+                0.9610270518110958
+              ],
+              "median": 1.0021367521367521,
+              "unavailable_pairs": [],
+              "faster_pairs": 3
+            }
+          }
+        }
+      ],
+      "combined": "14/14",
+      "resources": {
+        "baseline": {
+          "wall_seconds": 11.68853385397233,
+          "cpu_seconds": 11.65,
+          "process_peak_rss_bytes": 38346752.0
+        },
+        "candidate": {
+          "wall_seconds": 11.6657460834831,
+          "cpu_seconds": 11.620000000000001,
+          "process_peak_rss_bytes": 38322176.0
+        }
+      }
+    },
+    {
+      "cell": "AA-WAG-aioi_DL",
+      "series": [
+        {
+          "cell": "AA-WAG-aioi_DL",
+          "dataset": "aa-control:AA-8.fit-WAG",
+          "method": "aioi_DL",
+          "series": 0,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 2.009018416982144
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.99
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 11173888
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 1.9967446670634672
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.98
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 11796480
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                0.9941471870984363,
+                0.9894830631696889,
+                1.0013083919387218,
+                0.9951710158902362,
+                0.9974862939565503,
+                0.9935082930046328,
+                0.994162072225708
+              ],
+              "median": 0.994162072225708,
+              "unavailable_pairs": [],
+              "faster_pairs": 6
+            },
+            "cpu_seconds": {
+              "ratios": [
+                0.9949748743718593,
+                0.99,
+                1.0050251256281406,
+                0.9949748743718593,
+                0.9949748743718593,
+                0.9949748743718593,
+                0.9949748743718593
+              ],
+              "median": 0.9949748743718593,
+              "unavailable_pairs": [],
+              "faster_pairs": 6
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.889030612244898,
+                1.1733931240657698,
+                1.0557184750733137,
+                1.0315186246418337,
+                0.8656126482213439,
+                1.150227617602428,
+                1.0577507598784195
+              ],
+              "median": 1.0557184750733137,
+              "unavailable_pairs": [],
+              "faster_pairs": 2
+            }
+          }
+        },
+        {
+          "cell": "AA-WAG-aioi_DL",
+          "dataset": "aa-control:AA-8.fit-WAG",
+          "method": "aioi_DL",
+          "series": 1,
+          "planned_measured_commands": 14,
+          "planned_warmup_commands": 2,
+          "measured_statuses": {
+            "success": 14
+          },
+          "warmup_statuses": {
+            "success": 2
+          },
+          "completed_pairs": 7,
+          "comparisons": [
+            {
+              "repetition": -1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 0,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 1,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 2,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 3,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 4,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            },
+            {
+              "repetition": 5,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "baseline": "success",
+                "candidate": "success"
+              }
+            },
+            {
+              "repetition": 6,
+              "complete": true,
+              "exact": true,
+              "differences": [],
+              "statuses": {
+                "candidate": "success",
+                "baseline": "success"
+              }
+            }
+          ],
+          "resources": {
+            "baseline": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 2.0100150830112398
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.99
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 11911168
+              }
+            },
+            "candidate": {
+              "wall_seconds": {
+                "observed": 7,
+                "median": 2.0053402909543365
+              },
+              "cpu_seconds": {
+                "observed": 7,
+                "median": 1.99
+              },
+              "process_peak_rss_bytes": {
+                "observed": 7,
+                "median": 11403264
+              }
+            }
+          },
+          "paired_ratios": {
+            "wall_seconds": {
+              "ratios": [
+                1.00036931466342,
+                1.0145238133958516,
+                0.9946923065527475,
+                1.0004946459379052,
+                0.9836271846959653,
+                0.996316101705413,
+                1.000963852582332
+              ],
+              "median": 1.00036931466342,
+              "unavailable_pairs": [],
+              "faster_pairs": 3
+            },
+            "cpu_seconds": {
+              "ratios": [
+                1.005050505050505,
+                1.0150753768844218,
+                0.9949748743718593,
+                1.0,
+                0.9851485148514854,
+                1.0,
+                1.0
+              ],
+              "median": 1.0,
+              "unavailable_pairs": [],
+              "faster_pairs": 2
+            },
+            "process_peak_rss_bytes": {
+              "ratios": [
+                0.9721059972105998,
+                0.8929936305732484,
+                1.0,
+                0.9213793103448276,
+                0.9317269076305221,
+                0.9491059147180193,
+                0.8716645489199492
+              ],
+              "median": 0.9317269076305221,
+              "unavailable_pairs": [],
+              "faster_pairs": 6
+            }
+          }
+        }
+      ],
+      "combined": "14/14",
+      "resources": {
+        "baseline": {
+          "wall_seconds": 2.009516749996692,
+          "cpu_seconds": 1.99,
+          "process_peak_rss_bytes": 11812864.0
+        },
+        "candidate": {
+          "wall_seconds": 2.0027054789825343,
+          "cpu_seconds": 1.9849999999999999,
+          "process_peak_rss_bytes": 11411456.0
+        }
+      }
+    }
+  ],
+  "performance_gates": [
+    {
+      "cell": "standing-aioi_DL",
+      "series": 0,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTL",
+      "series": 0,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTLX",
+      "series": 0,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-LG+G4+I-aioi_DL",
+      "series": 0,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-WAG-aioi_DL",
+      "series": 0,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DL",
+      "series": 1,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTL",
+      "series": 1,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTLX",
+      "series": 1,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-LG+G4+I-aioi_DL",
+      "series": 1,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-WAG-aioi_DL",
+      "series": 1,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    }
+  ],
+  "five": {
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.1725081184951705,
+        "process_peak_rss_bytes": 11808870.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.1791590346940211,
+        "process_peak_rss_bytes": 11854131.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.31541370573904715,
+        "process_peak_rss_bytes": 6891622.4,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.31011559136459255,
+        "process_peak_rss_bytes": 6920089.6,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.9363831804577785,
+        "process_peak_rss_bytes": 8611737.6,
+        "eta_absolute_error": 0.17163938692496686,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "comparisons": [
+      {
+        "first": "aioi_DL",
+        "second": "GeneRax_DL",
+        "families": 20,
+        "rf_delta": 0.0035576923076923073,
+        "exploratory_95_ci": [
+          -0.003558634992458525,
+          0.012019230769230772
+        ]
+      },
+      {
+        "first": "aioi_DTL",
+        "second": "GeneRax_DTL",
+        "families": 20,
+        "rf_delta": 0.006506410256410258,
+        "exploratory_95_ci": [
+          -3.4694469519536144e-19,
+          0.014198717948717956
+        ]
+      },
+      {
+        "first": "aioi_DTLX",
+        "second": "aioi_DTL",
+        "families": 20,
+        "rf_delta": -0.017962858220211163,
+        "exploratory_95_ci": [
+          -0.03232277526395174,
+          -0.006136877828054298
+        ]
+      }
+    ],
+    "datasets": 112,
+    "families": 20,
+    "common_pairs": 112,
+    "complete_pairs": 112,
+    "common_pair_ids": [
+      [
+        "dl:dl-00-100",
+        0
+      ],
+      [
+        "dl:dl-00-500",
+        0
+      ],
+      [
+        "dl:dl-01-100",
+        0
+      ],
+      [
+        "dl:dl-01-500",
+        0
+      ],
+      [
+        "dl:dl-02-100",
+        0
+      ],
+      [
+        "dl:dl-02-500",
+        0
+      ],
+      [
+        "dl:dl-03-100",
+        0
+      ],
+      [
+        "dl:dl-03-500",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-00-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-01-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-02-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-03-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-04-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-05-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-06-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0-n100",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0-n500",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:dtlx-07-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:msc-00-etaNone-n100",
+        0
+      ],
+      [
+        "inside:msc-00-etaNone-n500",
+        0
+      ],
+      [
+        "inside:msc-01-etaNone-n100",
+        0
+      ],
+      [
+        "inside:msc-01-etaNone-n500",
+        0
+      ],
+      [
+        "inside:msc-02-etaNone-n100",
+        0
+      ],
+      [
+        "inside:msc-02-etaNone-n500",
+        0
+      ],
+      [
+        "inside:msc-03-etaNone-n100",
+        0
+      ],
+      [
+        "inside:msc-03-etaNone-n500",
+        0
+      ],
+      [
+        "inside:pure-00-eta0-n100",
+        0
+      ],
+      [
+        "inside:pure-00-eta0-n500",
+        0
+      ],
+      [
+        "inside:pure-00-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:pure-00-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:pure-00-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:pure-00-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:pure-00-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:pure-00-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:pure-01-eta0-n100",
+        0
+      ],
+      [
+        "inside:pure-01-eta0-n500",
+        0
+      ],
+      [
+        "inside:pure-01-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:pure-01-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:pure-01-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:pure-01-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:pure-01-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:pure-01-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:pure-02-eta0-n100",
+        0
+      ],
+      [
+        "inside:pure-02-eta0-n500",
+        0
+      ],
+      [
+        "inside:pure-02-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:pure-02-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:pure-02-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:pure-02-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:pure-02-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:pure-02-eta0.6-n500",
+        0
+      ],
+      [
+        "inside:pure-03-eta0-n100",
+        0
+      ],
+      [
+        "inside:pure-03-eta0-n500",
+        0
+      ],
+      [
+        "inside:pure-03-eta0.15-n100",
+        0
+      ],
+      [
+        "inside:pure-03-eta0.15-n500",
+        0
+      ],
+      [
+        "inside:pure-03-eta0.3-n100",
+        0
+      ],
+      [
+        "inside:pure-03-eta0.3-n500",
+        0
+      ],
+      [
+        "inside:pure-03-eta0.6-n100",
+        0
+      ],
+      [
+        "inside:pure-03-eta0.6-n500",
+        0
+      ]
+    ],
+    "strata": {
+      "DL": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.025,
+            "quartet_error": 0.01818181818181818,
+            "root_correct": 1,
+            "wall_seconds": 0.1203225988720078,
+            "process_peak_rss_bytes": 11898880,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.025
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.025,
+            "quartet_error": 0.01818181818181818,
+            "root_correct": 1,
+            "wall_seconds": 0.12621675011178013,
+            "process_peak_rss_bytes": 11921408,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.025
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.037500000000000006,
+            "quartet_error": 0.026573426573426574,
+            "root_correct": 1,
+            "wall_seconds": 0.15802508337947074,
+            "process_peak_rss_bytes": 5623808,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.037500000000000006
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.037500000000000006,
+            "quartet_error": 0.026573426573426574,
+            "root_correct": 1,
+            "wall_seconds": 0.16337455723260064,
+            "process_peak_rss_bytes": 5724160,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.037500000000000006
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.037500000000000006,
+            "quartet_error": 0.026573426573426574,
+            "root_correct": 1,
+            "wall_seconds": 0.41762322396971285,
+            "process_peak_rss_bytes": 7026688,
+            "eta_absolute_error": 0,
+            "complete_only_rf": 0.037500000000000006
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 4,
+            "rf_delta": 0.012500000000000004,
+            "exploratory_95_ci": [
+              0.0,
+              0.03750000000000001
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 4,
+            "rf_delta": 0.012500000000000004,
+            "exploratory_95_ci": [
+              0.0,
+              0.03750000000000001
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 8,
+        "families": 4,
+        "common_pairs": 8,
+        "complete_pairs": 8,
+        "common_pair_ids": [
+          [
+            "dl:dl-00-100",
+            0
+          ],
+          [
+            "dl:dl-00-500",
+            0
+          ],
+          [
+            "dl:dl-01-100",
+            0
+          ],
+          [
+            "dl:dl-01-500",
+            0
+          ],
+          [
+            "dl:dl-02-100",
+            0
+          ],
+          [
+            "dl:dl-02-500",
+            0
+          ],
+          [
+            "dl:dl-03-100",
+            0
+          ],
+          [
+            "dl:dl-03-500",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "DTLX": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.13411811840120663,
+            "quartet_error": 0.067353332189826,
+            "root_correct": 0.328125,
+            "wall_seconds": 0.20487066727764613,
+            "process_peak_rss_bytes": 12054272,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.13411811840120663
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.0639269890648567,
+            "quartet_error": 0.029698539334762245,
+            "root_correct": 0.375,
+            "wall_seconds": 0.21044282681395998,
+            "process_peak_rss_bytes": 12103424,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.0639269890648567
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.1379642722473605,
+            "quartet_error": 0.0730441063064902,
+            "root_correct": 0.328125,
+            "wall_seconds": 0.39165342253181734,
+            "process_peak_rss_bytes": 7111680,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.1379642722473605
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.06913532239819005,
+            "quartet_error": 0.03416958213784839,
+            "root_correct": 0.375,
+            "wall_seconds": 0.3266490214955411,
+            "process_peak_rss_bytes": 7089152,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.06913532239819005
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 64,
+            "statuses": {
+              "success": 64
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 64,
+            "common_pairs": 64,
+            "complete_pairs": 64,
+            "unrooted_rf_normalized": 0.04994933069381599,
+            "quartet_error": 0.024255293801056184,
+            "root_correct": 0.390625,
+            "wall_seconds": 1.0410610670078313,
+            "process_peak_rss_bytes": 8908288,
+            "eta_absolute_error": 0.24034629329205157,
+            "complete_only_rf": 0.04994933069381599
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 8,
+            "rf_delta": 0.0038461538461538455,
+            "exploratory_95_ci": [
+              -0.009815705128205131,
+              0.019869438159879342
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 8,
+            "rf_delta": 0.005208333333333333,
+            "exploratory_95_ci": [
+              -0.0018382352941176483,
+              0.016544117647058824
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 8,
+            "rf_delta": -0.01918599170437406,
+            "exploratory_95_ci": [
+              -0.03910020739064857,
+              -0.005797511312217194
+            ]
+          }
+        ],
+        "datasets": 64,
+        "families": 8,
+        "common_pairs": 64,
+        "complete_pairs": 64,
+        "common_pair_ids": [
+          [
+            "inside:dtlx-00-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-00-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-01-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-02-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-03-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-04-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-05-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-06-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:dtlx-07-eta0.6-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "MSC": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.3038461538461539,
+            "quartet_error": 0.14828296703296703,
+            "root_correct": 0.25,
+            "wall_seconds": 0.16012457823671866,
+            "process_peak_rss_bytes": 11020288,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.3038461538461539
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.2846153846153846,
+            "quartet_error": 0.14278846153846153,
+            "root_correct": 0.25,
+            "wall_seconds": 0.17178798461100087,
+            "process_peak_rss_bytes": 11073536,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.2846153846153846
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.3038461538461539,
+            "quartet_error": 0.14828296703296703,
+            "root_correct": 0.25,
+            "wall_seconds": 0.3430542238493217,
+            "process_peak_rss_bytes": 7325696,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.3038461538461539
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.29423076923076924,
+            "quartet_error": 0.14718406593406594,
+            "root_correct": 0.25,
+            "wall_seconds": 0.40183576550043654,
+            "process_peak_rss_bytes": 7376896,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.29423076923076924
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 8,
+            "statuses": {
+              "success": 8
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 8,
+            "common_pairs": 8,
+            "complete_pairs": 8,
+            "unrooted_rf_normalized": 0.2692307692307692,
+            "quartet_error": 0.13124999999999998,
+            "root_correct": 0.125,
+            "wall_seconds": 1.3570277396356687,
+            "process_peak_rss_bytes": 9099264,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.2692307692307692
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 4,
+            "rf_delta": 0.009615384615384623,
+            "exploratory_95_ci": [
+              0.0,
+              0.02884615384615387
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 4,
+            "rf_delta": -0.02500000000000001,
+            "exploratory_95_ci": [
+              -0.07500000000000002,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 8,
+        "families": 4,
+        "common_pairs": 8,
+        "complete_pairs": 8,
+        "common_pair_ids": [
+          [
+            "inside:msc-00-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-00-etaNone-n500",
+            0
+          ],
+          [
+            "inside:msc-01-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-01-etaNone-n500",
+            0
+          ],
+          [
+            "inside:msc-02-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-02-etaNone-n500",
+            0
+          ],
+          [
+            "inside:msc-03-etaNone-n100",
+            0
+          ],
+          [
+            "inside:msc-03-etaNone-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      },
+      "pure-X1": {
+        "methods": [
+          {
+            "method": "GeneRax_DL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.05288461538461539,
+            "quartet_error": 0.012637362637362638,
+            "root_correct": 0.6875,
+            "wall_seconds": 0.17235208081183373,
+            "process_peak_rss_bytes": 12016640,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.05288461538461539
+          },
+          {
+            "method": "GeneRax_DTL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.052884615384615384,
+            "quartet_error": 0.012826236263736263,
+            "root_correct": 0.625,
+            "wall_seconds": 0.17690478511940455,
+            "process_peak_rss_bytes": 12068864,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.052884615384615384
+          },
+          {
+            "method": "aioi_DL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.05048076923076923,
+            "quartet_error": 0.012414148351648351,
+            "root_correct": 0.6875,
+            "wall_seconds": 0.2926823764028086,
+            "process_peak_rss_bytes": 7285248,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.05048076923076923
+          },
+          {
+            "method": "aioi_DTL",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.052884615384615384,
+            "quartet_error": 0.012826236263736263,
+            "root_correct": 0.625,
+            "wall_seconds": 0.3320695910988434,
+            "process_peak_rss_bytes": 7321088,
+            "eta_absolute_error": null,
+            "complete_only_rf": 0.052884615384615384
+          },
+          {
+            "method": "aioi_DTLX",
+            "runs": 32,
+            "statuses": {
+              "success": 32
+            },
+            "reused": 0,
+            "imported": 0,
+            "eligible": 32,
+            "common_pairs": 32,
+            "complete_pairs": 32,
+            "unrooted_rf_normalized": 0.026442307692307696,
+            "quartet_error": 0.006541895604395604,
+            "root_correct": 0.6875,
+            "wall_seconds": 0.8251428046678484,
+            "process_peak_rss_bytes": 9116160,
+            "eta_absolute_error": 0.2058649611157643,
+            "complete_only_rf": 0.026442307692307696
+          }
+        ],
+        "comparisons": [
+          {
+            "first": "aioi_DL",
+            "second": "GeneRax_DL",
+            "families": 4,
+            "rf_delta": -0.002403846153846159,
+            "exploratory_95_ci": [
+              -0.0072115384615384776,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTL",
+            "second": "GeneRax_DTL",
+            "families": 4,
+            "rf_delta": 0.0,
+            "exploratory_95_ci": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "first": "aioi_DTLX",
+            "second": "aioi_DTL",
+            "families": 4,
+            "rf_delta": -0.02644230769230769,
+            "exploratory_95_ci": [
+              -0.05769230769230768,
+              0.0
+            ]
+          }
+        ],
+        "datasets": 32,
+        "families": 4,
+        "common_pairs": 32,
+        "complete_pairs": 32,
+        "common_pair_ids": [
+          [
+            "inside:pure-00-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-00-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-01-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-02-eta0.6-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.15-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.15-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.3-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.3-n500",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.6-n100",
+            0
+          ],
+          [
+            "inside:pure-03-eta0.6-n500",
+            0
+          ]
+        ],
+        "strata": {}
+      }
+    }
+  },
+  "five_audit": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "7df8daa6552dfeedff91865774d63029d5e05ab47cba3415ac6e04c3280819be"
+  },
+  "sequence_audit": {
+    "status": "pass",
+    "checks": {
+      "cli_output_inventories": 160,
+      "schema_and_independent_sequence": 496
+    },
+    "maximum_absolute_sequence_error": 1.6370904631912708e-11,
+    "independent_states": 338,
+    "cli_statuses": {
+      "success": 160
+    },
+    "five_statuses": {
+      "success": 560
+    }
+  },
+  "trial_base_main": "989f37b2968d18d1ba234b8561191229efc58194",
+  "postmeasurement_helper_changes": [
+    "Emit an explicit rejected-performance-gate receipt instead of stopping with an incomplete receipt after the final assertion.",
+    "Allow historical reproduction without checking current remote main.",
+    "Export a rejected trial; no inference command, result, execution key or scientific check was changed."
+  ],
+  "recorded_driver_sha256": "cf72b1ead9fdfd04f45d363a90eb60d5f883e1bf8993d55846f573be0d91e6d8"
+}

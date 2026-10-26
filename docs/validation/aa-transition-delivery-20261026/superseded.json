@@ -1,0 +1,30 @@
+{
+  "interruption": {
+    "status": "cancelled-on-main-advance",
+    "old_main": "44c2fed7a4949dca11471a2b8bd0d0119127bc36",
+    "new_main": "989f37b2968d18d1ba234b8561191229efc58194",
+    "planned": 160,
+    "completed": 115,
+    "five_method_planned": 560,
+    "five_method_executed": 0,
+    "terminated_processes": [
+      36285,
+      36580,
+      43178,
+      43179
+    ]
+  },
+  "statuses": {
+    "success": 115,
+    "cancelled-inflight": 1,
+    "not-run-main-advanced": 44
+  },
+  "collector_repair": {
+    "scope": "Before first timing; native/reference/scalar/sanitizer checks already passed",
+    "error": "Baseline collector could not resolve @rpath/libhmsbeagle.1.dylib outside the build tree",
+    "fix": "Expose the same immutable build/lib directory through output/lib; no loader environment override, source or binary change",
+    "original_driver_sha256": "9770db24e529d87d5d082e8b162207aee2b3911ecbbe2e52d2dbf2f17b42a9b2",
+    "original_receipt_sha256": "19d5bb078e037f3985467a7b166597481229c0990668f76b83762535b848f004"
+  },
+  "raw_directory": "/opt/benchmark/user/worktrees/snapshot/aioi/.validation/aa-transition-delivery-20261026/run-v1"
+}

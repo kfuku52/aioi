@@ -1,0 +1,78 @@
+{
+  "status": "rejected-performance-gate",
+  "adopted": false,
+  "reason": "All four AA series/model wall medians exceed the preregistered0.95limit on current main; all scientific checks pass.",
+  "raw_receipt_sha256": "b80fe019ae9ef2a0d1a880eb6b7e137906938502bafbe3e2ac028b578c0c8b5f",
+  "performance_gates": [
+    {
+      "cell": "standing-aioi_DL",
+      "series": 0,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTL",
+      "series": 0,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTLX",
+      "series": 0,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-LG+G4+I-aioi_DL",
+      "series": 0,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-WAG-aioi_DL",
+      "series": 0,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DL",
+      "series": 1,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTL",
+      "series": 1,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "standing-aioi_DTLX",
+      "series": 1,
+      "wall_limit": 1.05,
+      "pass_wall": true,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-LG+G4+I-aioi_DL",
+      "series": 1,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    },
+    {
+      "cell": "AA-WAG-aioi_DL",
+      "series": 1,
+      "wall_limit": 0.95,
+      "pass_wall": false,
+      "pass_memory": true
+    }
+  ]
+}

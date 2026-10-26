@@ -1,0 +1,44 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -318,6 +318,23 @@
+     if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
+     std::vector<double> result(states*states,0);
+     if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
++    // Share the already rounded first spectral product across columns while
++    // preserving each entry's multiplication and accumulation order.
++    if(states==20) {
++        std::array<double,20> decay,weighted;
++        for(std::size_t k=0;k<states;++k) decay[k]=std::exp(eigenvalues[k]*length);
++        for(std::size_t i=0;i<states;++i) {
++            for(std::size_t k=0;k<states;++k) weighted[k]=eigenvectors[i*states+k]*decay[k];
++            for(std::size_t j=0;j<states;++j) {
++                double value=0;
++                for(std::size_t k=0;k<states;++k) value+=weighted[k]*eigenvectors[j*states+k];
++                value*=std::sqrt(frequencies[j]/frequencies[i]);
++                if(value < -1e-12) throw Error(ExitCode::numerical,"Negative transition probability");
++                result[i*states+j]=std::max(0.0,value);
++            }
++        }
++        return result;
++    }
+     std::array<double,4> small_decay;std::vector<double> large_decay;
+     double* decay=small_decay.data();
+     if(states>small_decay.size()) {large_decay.resize(states);decay=large_decay.data();}
+--- a/tests/unit/sequence_branch_tests.cpp
++++ b/tests/unit/sequence_branch_tests.cpp
+@@ -80,6 +80,15 @@
+             }
+         }
+     }
++    // Protect empirical AA transitions against changes in spectral rounding,
++    // including extremely short branches and zero-rate invariant categories.
++    for(const auto* name:{"LG","WAG","LG+G4+I","WAG+G8+I","LG+G16+I"}) {
++        aioi::SubstitutionParameters parameters;parameters.gamma_shape=.45;parameters.invariant_fraction=.27;
++        const auto sub=aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::aa),aioi::Datatype::aa,parameters);
++        for(double length:{0.,-0.,std::numeric_limits<double>::denorm_min(),1e-300,1e-200,1e-12,.001,.05,.7,10.,1e4})
++            for(double rate:sub.rates)
++                expect(bits(sub.transition(length*rate),legacy_transition(sub,length*rate)),"AA transition changed frozen scalar bits");
++    }
+     all.finish();std::uint64_t exclusive=0;for(const auto& p:session.phases()) exclusive+=p.exclusive_ns;
+     expect(exclusive==session.phases()[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Branch timing exclusive partition failed");
+     std::cout<<"Sequence branch checks="<<checks<<"; saved preparation rows="<<saved_rows<<"; frozen transition bits, independent pruning, budgets, public mutation/model/release and private frontier verified\n";

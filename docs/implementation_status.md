@@ -1,5 +1,26 @@
 # Implementation status
 
+<!-- BEGIN AA TRANSITION TRIAL 20261026 -->
+## AA遷移行列の候補検証と0.1.18-dev公開検証（2026-10-26）
+
+測定時のmain `989f37b2` に対するAA共通積再利用候補は**不採用**。
+AA全体実行の短縮は最大約0.6%で、登録済みの5%基準を全4系列・モデル条件で満たさなかった。
+160/160コマンド成功、80/80組の科学出力一致と独立尤度検査は通過した。
+候補は未適用パッチと全測定記録として保存し、本番の計算処理・テストは変更しない。
+
+最終公開0.1.18-devはmain `21363d8a0d8a49a7aef728fe1dadfbe8c12fe782` を基準とし、
+製品ソースの差分は版表記だけ。通常64/64、参照込み79/79、インストール後の版契約を通過。
+原仕様bundle21ファイルのSHA-256も一致。最終バイナリの5手法比較は560/560正常、
+共通完走112/112入力・20family、再利用/import 0。失敗・partial・timeout・missing・その他は各0。
+最終版ではRelease検証と5手法比較を再実行し、scalar/ASan/UBSanは候補だけの検証として区別する。
+新たなLinux/LSanの結果は主張しない。
+
+[候補・不採用理由・中断履歴](aa_transition_optimization_20261026.md) ·
+[候補の完全な測定値](validation/aa-transition-delivery-20261026/trial.json) ·
+[最終公開検証](validation/aa-transition-delivery-20261026/final-publication.json) ·
+[5手法比較](five_method_comparison.md)
+<!-- END AA TRANSITION TRIAL 20261026 -->
+
 <!-- BEGIN SEQUENCE PERFORMANCE 20261026 -->
 ## 配列尤度の反復計算削減、0.1.17-dev（2026-10-26）
 
