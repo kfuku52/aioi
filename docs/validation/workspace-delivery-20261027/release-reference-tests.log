@@ -1,0 +1,179 @@
+Test project /opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build
+      Start 35: tree_transfer_correctness
+      Start 15: sequence_candidate_correctness
+      Start 34: recipient_nni_correctness
+      Start 77: native_workspace_correctness
+ 1/87 Test #77: native_workspace_correctness ...........   Passed    5.28 sec
+      Start 33: directional_root_correctness
+ 2/87 Test #34: recipient_nni_correctness ..............   Passed    7.01 sec
+      Start 12: dated_correctness
+ 3/87 Test #15: sequence_candidate_correctness .........   Passed    7.95 sec
+      Start 79: large_native_workspace_correctness
+ 4/87 Test #33: directional_root_correctness ...........   Passed    4.56 sec
+      Start 45: model_correctness
+ 5/87 Test #12: dated_correctness ......................   Passed    3.37 sec
+      Start 78: shared_root_correctness
+ 6/87 Test #79: large_native_workspace_correctness .....   Passed    2.56 sec
+      Start 29: positive_recipients_correctness
+ 7/87 Test #35: tree_transfer_correctness ..............   Passed   11.33 sec
+      Start 71: edge_exact_regression
+ 8/87 Test #45: model_correctness ......................   Passed    1.88 sec
+      Start 70: sequence_allocation_recovery
+ 9/87 Test #29: positive_recipients_correctness ........   Passed    1.61 sec
+      Start 32: inside_reuse_correctness
+10/87 Test #78: shared_root_correctness ................   Passed    1.86 sec
+      Start 18: candidate_dp_correctness
+11/87 Test #71: edge_exact_regression ..................   Passed    1.35 sec
+      Start 25: dl_derivation_correctness
+12/87 Test #70: sequence_allocation_recovery ...........   Passed    1.32 sec
+      Start 38: rate_reuse_correctness
+13/87 Test #32: inside_reuse_correctness ...............   Passed    1.27 sec
+      Start 73: ml_bounds_contract
+14/87 Test #18: candidate_dp_correctness ...............   Passed    1.26 sec
+      Start 24: history_correctness
+15/87 Test #25: dl_derivation_correctness ..............   Passed    0.86 sec
+      Start 41: reconciliation_reuse_correctness
+16/87 Test #38: rate_reuse_correctness .................   Passed    0.73 sec
+      Start 37: reconciliation_gradient
+17/87 Test #41: reconciliation_reuse_correctness .......   Passed    0.70 sec
+      Start  4: locus_msc_contract
+18/87 Test #24: history_correctness ....................   Passed    0.74 sec
+      Start  7: sequence_compact_correctness
+19/87 Test #73: ml_bounds_contract .....................   Passed    0.96 sec
+      Start  3: msc_search_contract
+20/87 Test  #4: locus_msc_contract .....................   Passed    0.17 sec
+      Start 11: recipient_ranges_correctness
+21/87 Test #37: reconciliation_gradient ................   Passed    0.63 sec
+      Start 51: dated_contract
+22/87 Test  #3: msc_search_contract ....................   Passed    0.04 sec
+      Start 69: spr_public_compatibility
+23/87 Test #69: spr_public_compatibility ...............   Passed    0.20 sec
+      Start 20: progress_contract
+24/87 Test #11: recipient_ranges_correctness ...........   Passed    0.21 sec
+      Start  2: locus_coalescent_correctness
+25/87 Test  #2: locus_coalescent_correctness ...........   Passed    0.00 sec
+      Start  1: coalescent_correctness
+26/87 Test  #1: coalescent_correctness .................   Passed    0.00 sec
+      Start 87: sequence_workspace_recovery
+27/87 Test  #7: sequence_compact_correctness ...........   Passed    0.39 sec
+      Start 75: beagle_kernel_exact_regression
+28/87 Test #87: sequence_workspace_recovery ............   Passed    0.18 sec
+      Start 28: lu_batch_correctness
+29/87 Test #75: beagle_kernel_exact_regression .........   Passed    0.16 sec
+      Start 80: candidate_selection_correctness
+30/87 Test #20: progress_contract ......................   Passed    0.23 sec
+      Start 31: root_stream_correctness
+31/87 Test #51: dated_contract .........................   Passed    0.45 sec
+      Start 85: beagle_singleton_allocator_recovery
+32/87 Test #31: root_stream_correctness ................   Passed    0.06 sec
+      Start 14: sequence_transaction_recovery
+33/87 Test #80: candidate_selection_correctness ........   Passed    0.11 sec
+      Start 36: spr_stream_correctness
+34/87 Test #28: lu_batch_correctness ...................   Passed    0.15 sec
+      Start 68: aa_correctness
+35/87 Test #85: beagle_singleton_allocator_recovery ....   Passed    0.11 sec
+      Start 23: history_transaction_faults
+36/87 Test #14: sequence_transaction_recovery ..........   Passed    0.10 sec
+      Start 16: paired_recipients_correctness
+37/87 Test #36: spr_stream_correctness .................   Passed    0.10 sec
+      Start 52: analysis_contract
+38/87 Test #68: aa_correctness .........................   Passed    0.09 sec
+      Start 83: beagle_tip_allocator_recovery
+39/87 Test #83: beagle_tip_allocator_recovery ..........   Passed    0.01 sec
+      Start 30: solver_layout_correctness
+40/87 Test #23: history_transaction_faults .............   Passed    0.09 sec
+      Start 10: sequence_preparation_correctness
+41/87 Test #30: solver_layout_correctness ..............   Passed    0.02 sec
+      Start  6: native_leaf_projection_exact
+42/87 Test #16: paired_recipients_correctness ..........   Passed    0.08 sec
+      Start 43: local_msc_correctness
+43/87 Test #43: local_msc_correctness ..................   Passed    0.00 sec
+      Start 13: sequence_branch_correctness
+44/87 Test #10: sequence_preparation_correctness .......   Passed    0.06 sec
+      Start 17: tree_workspace_correctness
+45/87 Test #13: sequence_branch_correctness ............   Passed    0.05 sec
+      Start  9: beagle_plugin_exception_ownership
+46/87 Test  #9: beagle_plugin_exception_ownership ......   Passed    0.00 sec
+      Start 81: sequence_specialization_correctness
+47/87 Test  #6: native_leaf_projection_exact ...........   Passed    0.06 sec
+      Start 19: progress_correctness
+48/87 Test #19: progress_correctness ...................   Passed    0.03 sec
+      Start  5: msc_unknown_contract
+49/87 Test #81: sequence_specialization_correctness ....   Passed    0.04 sec
+      Start 46: input_contract
+50/87 Test #17: tree_workspace_correctness .............   Passed    0.06 sec
+      Start 39: timing_correctness
+51/87 Test #39: timing_correctness .....................   Passed    0.00 sec
+      Start 27: subcritical_certificate_correctness
+52/87 Test #27: subcritical_certificate_correctness ....   Passed    0.01 sec
+      Start 21: json_transport_correctness
+53/87 Test #46: input_contract .........................   Passed    0.02 sec
+      Start 84: beagle_sequence_allocator_recovery
+54/87 Test  #5: msc_unknown_contract ...................   Passed    0.03 sec
+      Start 72: parameter_bounds_correctness
+55/87 Test #21: json_transport_correctness .............   Passed    0.01 sec
+      Start 76: beagle_state_kernel_exact_regression
+56/87 Test #72: parameter_bounds_correctness ...........   Passed    0.00 sec
+      Start 86: optimizer_workspace_correctness
+57/87 Test #86: optimizer_workspace_correctness ........   Passed    0.00 sec
+      Start  8: beagle_compact_allocation_recovery
+58/87 Test #76: beagle_state_kernel_exact_regression ...   Passed    0.01 sec
+      Start 82: beagle_mixed_tip_correctness
+59/87 Test  #8: beagle_compact_allocation_recovery .....   Passed    0.00 sec
+      Start 22: history_restoration_contract
+60/87 Test #82: beagle_mixed_tip_correctness ...........   Passed    0.00 sec
+      Start 26: dl_traceback_contract
+61/87 Test #84: beagle_sequence_allocator_recovery .....   Passed    0.01 sec
+      Start 40: timing_contract
+62/87 Test #40: timing_contract ........................   Passed    0.06 sec
+      Start 44: local_msc_contract
+63/87 Test #26: dl_traceback_contract ..................   Passed    0.08 sec
+      Start 50: cli_contract
+64/87 Test #52: analysis_contract ......................   Passed    0.28 sec
+      Start 42: msc_eta_contract
+65/87 Test #50: cli_contract ...........................   Passed    0.04 sec
+      Start 74: version_contract
+66/87 Test #44: local_msc_contract .....................   Passed    0.06 sec
+      Start 47: validate_dna
+67/87 Test #47: validate_dna ...........................   Passed    0.00 sec
+      Start 49: validate_codon
+68/87 Test #49: validate_codon .........................   Passed    0.00 sec
+      Start 48: validate_aa
+69/87 Test #48: validate_aa ............................   Passed    0.00 sec
+      Start 53: five_method_cache_reference
+70/87 Test #42: msc_eta_contract .......................   Passed    0.04 sec
+      Start 54: five_method_aa_linux_reference
+71/87 Test #22: history_restoration_contract ...........   Passed    0.14 sec
+      Start 55: dated_independent_reference
+72/87 Test #74: version_contract .......................   Passed    0.04 sec
+      Start 56: document_contract_reference
+73/87 Test #54: five_method_aa_linux_reference .........   Passed    0.09 sec
+      Start 57: native_history_reference
+74/87 Test #56: document_contract_reference ............   Passed    0.09 sec
+      Start 58: representative_derivation_reference
+75/87 Test #53: five_method_cache_reference ............   Passed    0.19 sec
+      Start 59: aa_cli_independent_reference
+76/87 Test #57: native_history_reference ...............   Passed    0.62 sec
+      Start 60: x1_exact_reference
+77/87 Test #59: aa_cli_independent_reference ...........   Passed    1.26 sec
+      Start 61: local_msc_independent_reference
+78/87 Test #61: local_msc_independent_reference ........   Passed    0.36 sec
+      Start 62: msc_eta_independent_reference
+79/87 Test #58: representative_derivation_reference ....   Passed    2.39 sec
+      Start 63: coalescent_dense_reference
+80/87 Test #62: msc_eta_independent_reference ..........   Passed    0.77 sec
+      Start 64: DLMSC_lattice_reference
+81/87 Test #64: DLMSC_lattice_reference ................   Passed    0.11 sec
+      Start 65: DLMSC_continuous_reference
+82/87 Test #65: DLMSC_continuous_reference .............   Passed    0.12 sec
+      Start 66: DTLMSC_lattice_reference
+83/87 Test #60: x1_exact_reference .....................   Passed    2.15 sec
+      Start 67: DTLMSC_continuous_reference
+84/87 Test #63: coalescent_dense_reference .............   Passed    0.43 sec
+85/87 Test #66: DTLMSC_lattice_reference ...............   Passed    0.15 sec
+86/87 Test #67: DTLMSC_continuous_reference ............   Passed    0.14 sec
+87/87 Test #55: dated_independent_reference ............   Passed    3.06 sec
+
+100% tests passed out of 87
+
+Total Test time (real) =  18.40 sec

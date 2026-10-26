@@ -1,0 +1,124 @@
+{
+  "registered_before_timing": true,
+  "cells": [
+    {
+      "name": "optimizer-quadratic-4",
+      "kind": "optimizer",
+      "function": "quadratic",
+      "dimensions": 4,
+      "count": 387513,
+      "iterations": 60,
+      "calibrated_baseline_cpu": 1.246783
+    },
+    {
+      "name": "optimizer-quadratic-12",
+      "kind": "optimizer",
+      "function": "quadratic",
+      "dimensions": 12,
+      "count": 74641,
+      "iterations": 60,
+      "calibrated_baseline_cpu": 1.231486
+    },
+    {
+      "name": "optimizer-analytic-4",
+      "kind": "optimizer",
+      "function": "analytic",
+      "dimensions": 4,
+      "count": 676644,
+      "iterations": 60,
+      "calibrated_baseline_cpu": 1.238077
+    },
+    {
+      "name": "optimizer-analytic-12",
+      "kind": "optimizer",
+      "function": "analytic",
+      "dimensions": 12,
+      "count": 180766,
+      "iterations": 60,
+      "calibrated_baseline_cpu": 1.245148
+    },
+    {
+      "name": "optimizer-curved-4",
+      "kind": "optimizer",
+      "function": "curved",
+      "dimensions": 4,
+      "count": 90248,
+      "iterations": 60,
+      "calibrated_baseline_cpu": 1.240778
+    },
+    {
+      "name": "optimizer-curved-12",
+      "kind": "optimizer",
+      "function": "curved",
+      "dimensions": 12,
+      "count": 31408,
+      "iterations": 60,
+      "calibrated_baseline_cpu": 1.264181
+    },
+    {
+      "name": "beagle-dna-64",
+      "kind": "sequence",
+      "mode": "beagle",
+      "datatype": "dna",
+      "taxa": 64,
+      "sites": 512,
+      "count": 1120,
+      "edits": "all",
+      "calibrated_baseline_cpu": 1.051507
+    },
+    {
+      "name": "beagle-aa-32",
+      "kind": "sequence",
+      "mode": "beagle",
+      "datatype": "aa",
+      "taxa": 32,
+      "sites": 256,
+      "count": 272,
+      "edits": "all",
+      "calibrated_baseline_cpu": 1.25982
+    },
+    {
+      "name": "native-dna-all-128",
+      "kind": "sequence",
+      "mode": "native",
+      "datatype": "dna",
+      "taxa": 128,
+      "sites": 512,
+      "count": 200,
+      "edits": "all",
+      "calibrated_baseline_cpu": 1.177407
+    },
+    {
+      "name": "native-dna-single-128",
+      "kind": "sequence",
+      "mode": "native",
+      "datatype": "dna",
+      "taxa": 128,
+      "sites": 512,
+      "count": 4200,
+      "edits": "single",
+      "calibrated_baseline_cpu": 2.998258999999999
+    },
+    {
+      "name": "native-aa-control",
+      "kind": "sequence",
+      "mode": "native",
+      "datatype": "aa",
+      "taxa": 32,
+      "sites": 256,
+      "count": 177,
+      "edits": "all",
+      "calibrated_baseline_cpu": 1.2717899999999998
+    }
+  ],
+  "series": "Two independent panels; warmup1 and7 alternating fresh-process pairs in every cell",
+  "gate": "Each changed family needs CPU ratio<=.95 and>=6 wins in both panels in an affected cell; investigate consistent>3% regression in controls. Output/work equality mandatory.",
+  "metric": "CPU and wall separately; process peak RSS. Calibrate only baseline CPU>=1s before candidate timing.",
+  "flags": [
+    "/usr/bin/c++",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "-I/opt/benchmark/user/worktrees/snapshot/aioi/include"
+  ]
+}

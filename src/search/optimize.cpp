@@ -95,14 +95,14 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
     };
     std::vector<double> g;if(!gradient(x,g)) return best;
     std::vector<double> h(n*n,0);auto reset=[&]() {std::fill(h.begin(),h.end(),0);for(std::size_t i=0;i<n;++i) h[i*n+i]=1;};reset();
-    std::vector<double> projected,direction,y,hy;
+    std::vector<double> projected,direction,next,step,next_g,y,hy;
     for(std::size_t iteration=0;iteration<iterations;++iteration) {
         projected=g;for(std::size_t i=0;i<n;++i) if((x[i]<=lower[i]&&g[i]<0)||(x[i]>=upper[i]&&g[i]>0)) projected[i]=0;
         double norm=0;for(double v:projected) norm=std::max(norm,std::abs(v));if(norm<1e-4) break;
         direction.assign(n,0);for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) direction[i]+=h[i*n+j]*projected[j];
         if(dot(direction,projected)<=0) {direction=projected;reset();}
         double magnitude=0;for(double v:direction) magnitude=std::max(magnitude,std::abs(v));if(magnitude>1) for(double& v:direction) v/=magnitude;
-        std::vector<double> next(n),step(n);double f=0;bool accepted=false;
+        next.resize(n);step.resize(n);double f=0;bool accepted=false;
         for(unsigned line=0;line<24;++line) {
             const double t=std::ldexp(1.,-static_cast<int>(line));
             for(std::size_t i=0;i<n;++i) {next[i]=std::clamp(x[i]+t*direction[i],lower[i],upper[i]);step[i]=next[i]-x[i];}
@@ -111,7 +111,7 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
             if(std::isfinite(f)&&f>=value+1e-4*slope) {accepted=true;break;}
         }
         if(!accepted) break;
-        std::vector<double> next_g;if(!gradient(next,next_g)) return best;
+        next_g.clear();if(!gradient(next,next_g)) return best;
         y.resize(n);hy.assign(n,0);for(std::size_t i=0;i<n;++i) y[i]=g[i]-next_g[i];
         const double sy=dot(step,y);
         if(sy>1e-12) {
@@ -119,7 +119,7 @@ VectorMaximum maximize_quasi_newton(std::vector<double> x,double value,
             const double factor=(sy+dot(y,hy))/(sy*sy);
             for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) h[i*n+j]+=factor*step[i]*step[j]-(hy[i]*step[j]+step[i]*hy[j])/sy;
         } else reset();
-        x=std::move(next);g=std::move(next_g);value=f;
+        x.swap(next);g.swap(next_g);value=f;
     }
     return best;
 }

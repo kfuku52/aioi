@@ -1,0 +1,5549 @@
+[
+  {
+    "label": "baseline-optimizer-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/optimizer_driver.cpp",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-source/src/search/optimize.cpp",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050355.503358
+  },
+  {
+    "label": "baseline-optimizer-alloc-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "-DALLOCATION_PROBE",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/optimizer_driver.cpp",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-source/src/search/optimize.cpp",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050356.7620769
+  },
+  {
+    "label": "baseline-sequence-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/sequence_driver.cpp",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build/libaioi_core.a",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build/lib/libhmsbeagle.1.dylib",
+      "-Wl,-rpath,/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build/lib",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050358.052843
+  },
+  {
+    "label": "baseline-sequence-verify",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "verify"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050359.128087
+  },
+  {
+    "label": "candidate-optimizer-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/optimizer_driver.cpp",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/src/search/optimize.cpp",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050362.163975
+  },
+  {
+    "label": "candidate-optimizer-alloc-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "-DALLOCATION_PROBE",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/optimizer_driver.cpp",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/src/search/optimize.cpp",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050363.3988428
+  },
+  {
+    "label": "candidate-sequence-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/sequence_driver.cpp",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/libaioi_core.a",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/lib/libhmsbeagle.1.dylib",
+      "-Wl,-rpath,/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/lib",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050364.654609
+  },
+  {
+    "label": "candidate-sequence-verify",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "verify"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050365.719698
+  },
+  {
+    "label": "optimizer-exact-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "-DVERIFY_BASELINE",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/optimizer_driver.cpp",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/src/search/optimize.cpp",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-opt.cpp",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/optimizer-exact"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050368.4593642
+  },
+  {
+    "label": "optimizer-exact",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/optimizer-exact"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050370.438196
+  },
+  {
+    "label": "optimizer-append-build",
+    "argv": [
+      "/usr/bin/c++",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/append_gradient.cpp",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/src/search/optimize.cpp",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-opt.cpp",
+      "-o",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/optimizer-append"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050370.674639
+  },
+  {
+    "label": "optimizer-append",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/optimizer-append"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050372.461556
+  },
+  {
+    "label": "calibrate-optimizer-quadratic-4-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "100",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050372.743316
+  },
+  {
+    "label": "calibrate-optimizer-quadratic-4-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "57000",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050372.9659379
+  },
+  {
+    "label": "calibrate-optimizer-quadratic-4-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050373.1521332
+  },
+  {
+    "label": "calibrate-optimizer-quadratic-12-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "100",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050374.4031029
+  },
+  {
+    "label": "calibrate-optimizer-quadratic-12-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "36338",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050374.4086359
+  },
+  {
+    "label": "calibrate-optimizer-quadratic-12-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050375.020437
+  },
+  {
+    "label": "calibrate-optimizer-analytic-4-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "100",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050376.256015
+  },
+  {
+    "label": "calibrate-optimizer-analytic-4-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "55213",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050376.26031
+  },
+  {
+    "label": "calibrate-optimizer-analytic-4-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050376.364592
+  },
+  {
+    "label": "calibrate-optimizer-analytic-12-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "100",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050377.606875
+  },
+  {
+    "label": "calibrate-optimizer-analytic-12-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "47857",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050377.61135
+  },
+  {
+    "label": "calibrate-optimizer-analytic-12-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050377.944988
+  },
+  {
+    "label": "calibrate-optimizer-curved-4-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "100",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050379.1950731
+  },
+  {
+    "label": "calibrate-optimizer-curved-4-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "37070",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050379.20045
+  },
+  {
+    "label": "calibrate-optimizer-curved-4-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050379.7171211
+  },
+  {
+    "label": "calibrate-optimizer-curved-12-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "100",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050380.962377
+  },
+  {
+    "label": "calibrate-optimizer-curved-12-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "21306",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050380.9703412
+  },
+  {
+    "label": "calibrate-optimizer-curved-12-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050381.821892
+  },
+  {
+    "label": "calibrate-beagle-dna-64-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050383.090971
+  },
+  {
+    "label": "calibrate-beagle-aa-32-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050385.208898
+  },
+  {
+    "label": "calibrate-native-dna-all-128-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050387.763425
+  },
+  {
+    "label": "calibrate-native-dna-single-128-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050390.169924
+  },
+  {
+    "label": "calibrate-native-aa-control-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "128",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050396.218016
+  },
+  {
+    "label": "calibrate-native-aa-control-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050398.082858
+  },
+  {
+    "label": "alloc-optimizer-quadratic-4-baseline",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc",
+      "quadratic",
+      "4",
+      "10",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050400.6784918
+  },
+  {
+    "label": "alloc-optimizer-quadratic-4-candidate",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc",
+      "quadratic",
+      "4",
+      "10",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050400.881869
+  },
+  {
+    "label": "alloc-optimizer-quadratic-12-baseline",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc",
+      "quadratic",
+      "12",
+      "10",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.081019
+  },
+  {
+    "label": "alloc-optimizer-quadratic-12-candidate",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc",
+      "quadratic",
+      "12",
+      "10",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.08749
+  },
+  {
+    "label": "alloc-optimizer-analytic-4-baseline",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc",
+      "analytic",
+      "4",
+      "10",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.0938828
+  },
+  {
+    "label": "alloc-optimizer-analytic-4-candidate",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc",
+      "analytic",
+      "4",
+      "10",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.09962
+  },
+  {
+    "label": "alloc-optimizer-analytic-12-baseline",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc",
+      "analytic",
+      "12",
+      "10",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.106009
+  },
+  {
+    "label": "alloc-optimizer-analytic-12-candidate",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc",
+      "analytic",
+      "12",
+      "10",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.1121159
+  },
+  {
+    "label": "alloc-optimizer-curved-4-baseline",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc",
+      "curved",
+      "4",
+      "10",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.117995
+  },
+  {
+    "label": "alloc-optimizer-curved-4-candidate",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc",
+      "curved",
+      "4",
+      "10",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.123866
+  },
+  {
+    "label": "alloc-optimizer-curved-12-baseline",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer-alloc",
+      "curved",
+      "12",
+      "10",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.129689
+  },
+  {
+    "label": "alloc-optimizer-curved-12-candidate",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer-alloc",
+      "curved",
+      "12",
+      "10",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.1360269
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050401.1426492
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050402.417669
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050403.651378
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050404.8898802
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050405.9530811
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050407.033083
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050408.295949
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050409.543839
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050410.5931048
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050411.6435041
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050412.863016
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050414.089217
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050415.132877
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050416.178431
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050417.404309
+  },
+  {
+    "label": "panel1-optimizer-quadratic-4-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050418.6264908
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050419.68079
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050420.828466
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050422.064797
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050423.30169
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050424.460151
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050425.609339
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050426.843092
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050428.0896761
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050429.2433548
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050430.4200451
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050431.6847308
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050432.956325
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050434.1298418
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050435.3025122
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050436.569613
+  },
+  {
+    "label": "panel1-optimizer-quadratic-12-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050437.846696
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050439.02805
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050439.919852
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050441.163779
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050442.424633
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050443.312379
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050444.208887
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050445.458229
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050446.710647
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050447.605016
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050448.4926279
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050449.748907
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050451.0100029
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050452.106605
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050453.000041
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050454.2727098
+  },
+  {
+    "label": "panel1-optimizer-analytic-4-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050455.532043
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050456.4270332
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050457.463804
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050458.731381
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050460.004371
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050461.0475378
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050462.0914009
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050463.382061
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050464.673182
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050465.7239249
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050466.7863622
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050468.062071
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050469.348459
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050470.396002
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050471.432832
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050472.711728
+  },
+  {
+    "label": "panel1-optimizer-analytic-12-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050473.985606
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050475.031743
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050476.04157
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050477.305672
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050478.584068
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050479.593488
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050480.630954
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050481.914356
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050483.2071722
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050484.234336
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050485.25619
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050486.536169
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050487.822669
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050488.854507
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050489.893322
+  },
+  {
+    "label": "panel1-optimizer-curved-4-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050491.192111
+  },
+  {
+    "label": "panel1-optimizer-curved-4-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050492.490419
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050493.524117
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050494.6806788
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050495.963592
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050497.2523289
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050498.405704
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050499.5606358
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050500.8388622
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050502.106414
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050503.2641642
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050504.436126
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050505.701797
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050506.970939
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050508.1385002
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050509.3048708
+  },
+  {
+    "label": "panel1-optimizer-curved-12-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050510.571607
+  },
+  {
+    "label": "panel1-optimizer-curved-12-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050511.855875
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050513.027343
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050515.170327
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050517.30645
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050519.503556
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050521.69961
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050523.907081
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050526.073002
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050528.257231
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050530.427941
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050532.595433
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050534.777523
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050536.957263
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050539.11694
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050541.2877
+  },
+  {
+    "label": "panel1-beagle-dna-64-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050543.442455
+  },
+  {
+    "label": "panel1-beagle-dna-64-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050545.6023521
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050547.759341
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050550.3595798
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050552.965863
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050555.557517
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050558.166647
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050560.766179
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050563.411565
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050566.0309
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050569.450651
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050572.069569
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050574.695935
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050577.3223228
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050579.953994
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050582.586399
+  },
+  {
+    "label": "panel1-beagle-aa-32-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050585.2315671
+  },
+  {
+    "label": "panel1-beagle-aa-32-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050587.8713422
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050590.4887402
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050592.360298
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050594.767114
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050597.2224152
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050599.097739
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050600.952599
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050603.397619
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050605.840936
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050607.722178
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050609.564458
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050612.0088189
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050614.458654
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050616.323426
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050618.2121248
+  },
+  {
+    "label": "panel1-native-dna-all-128-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050620.657612
+  },
+  {
+    "label": "panel1-native-dna-all-128-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050623.138174
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050625.0076852
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050630.689019
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050636.91242
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050643.034004
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050648.75148
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050654.4281049
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050660.606056
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050666.788043
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050672.4508731
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050678.036466
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050684.33812
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050690.5842931
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050696.18084
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050702.17598
+  },
+  {
+    "label": "panel1-native-dna-single-128-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050708.398242
+  },
+  {
+    "label": "panel1-native-dna-single-128-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050714.644402
+  },
+  {
+    "label": "panel1-native-aa-control-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050720.336929
+  },
+  {
+    "label": "panel1-native-aa-control-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050722.984156
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050725.63495
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050728.288146
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050730.9146838
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050733.5431979
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050736.209874
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050738.8552341
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050741.4937222
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050744.0976279
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050746.7092748
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050749.321024
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050751.926859
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050754.518945
+  },
+  {
+    "label": "panel1-native-aa-control-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050757.139775
+  },
+  {
+    "label": "panel1-native-aa-control-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050759.742923
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050762.368363
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050763.44227
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050764.697104
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050765.9680629
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050767.044713
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050768.112472
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050769.371961
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050770.6326249
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050771.708195
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050772.781892
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050774.044018
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050775.309176
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050776.390798
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050777.462812
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050778.736568
+  },
+  {
+    "label": "panel2-optimizer-quadratic-4-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "4",
+      "387513",
+      "60",
+      "optimizer-quadratic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050779.997519
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050781.063479
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050782.237329
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050783.5296419
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050784.8011699
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050785.973977
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050787.14737
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050788.417121
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050789.6850219
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050790.857885
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050792.0478
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050793.3203049
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050794.585737
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050795.762361
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050796.940344
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050798.222125
+  },
+  {
+    "label": "panel2-optimizer-quadratic-12-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "quadratic",
+      "12",
+      "74641",
+      "60",
+      "optimizer-quadratic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050799.4971561
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050800.6724858
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050801.572962
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050802.83339
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050804.097887
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050804.98831
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050805.882615
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050807.1481159
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050808.3990011
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050809.2878861
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050810.182595
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050811.433219
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050812.684913
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050813.569055
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050814.4818308
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050815.761195
+  },
+  {
+    "label": "panel2-optimizer-analytic-4-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "4",
+      "676644",
+      "60",
+      "optimizer-analytic-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050817.029996
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050817.925361
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050818.9604979
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050820.230072
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050821.513521
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050822.5615711
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050823.604372
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050824.889933
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050826.184532
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050827.2675378
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050828.313955
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050829.596719
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050830.879083
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050831.927779
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050832.97865
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050834.267066
+  },
+  {
+    "label": "panel2-optimizer-analytic-12-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "analytic",
+      "12",
+      "180766",
+      "60",
+      "optimizer-analytic-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050835.549749
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050836.59744
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050837.6213608
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050838.8996348
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050840.187135
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050841.211364
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050842.2369971
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050843.5258582
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050844.806256
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050845.828448
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050846.852891
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050848.1212249
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050849.3912919
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050850.4125319
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050851.4480782
+  },
+  {
+    "label": "panel2-optimizer-curved-4-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050852.733275
+  },
+  {
+    "label": "panel2-optimizer-curved-4-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "4",
+      "90248",
+      "60",
+      "optimizer-curved-4"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050854.028255
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050855.0592341
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050856.226794
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050857.514791
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050858.809729
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050859.979151
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050861.144635
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050862.426507
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050863.720916
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050864.906205
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050866.074226
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050867.3636322
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050868.6573062
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050869.824373
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050870.990349
+  },
+  {
+    "label": "panel2-optimizer-curved-12-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050872.278156
+  },
+  {
+    "label": "panel2-optimizer-curved-12-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-optimizer",
+      "curved",
+      "12",
+      "31408",
+      "60",
+      "optimizer-curved-12"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050873.5589252
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050874.7193038
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050876.912069
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050879.076353
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050881.278327
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050883.448032
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050885.658551
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050887.850286
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050890.020169
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050892.1905248
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050894.370919
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050896.5496268
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050898.719408
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050900.888439
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050903.064267
+  },
+  {
+    "label": "panel2-beagle-dna-64-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050905.241224
+  },
+  {
+    "label": "panel2-beagle-dna-64-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "dna",
+      "64",
+      "512",
+      "1120",
+      "all",
+      "beagle-dna-64"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050907.409936
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050909.591177
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050912.220934
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050914.8401248
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050917.481726
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050920.126517
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050922.7809541
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050925.4418728
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050928.084471
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050930.712789
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050933.334084
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050936.092284
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050938.8106198
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050941.521889
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050944.22692
+  },
+  {
+    "label": "panel2-beagle-aa-32-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050946.96313
+  },
+  {
+    "label": "panel2-beagle-aa-32-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "beagle",
+      "aa",
+      "32",
+      "256",
+      "272",
+      "all",
+      "beagle-aa-32"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050949.71246
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050953.232946
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050955.162069
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050957.670031
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050960.1796842
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050962.120002
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050964.067399
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050966.6054971
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050969.11794
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050971.020262
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050972.9265652
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050975.411506
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050977.9226182
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050979.8588428
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050981.770897
+  },
+  {
+    "label": "panel2-native-dna-all-128-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050984.261811
+  },
+  {
+    "label": "panel2-native-dna-all-128-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "200",
+      "all",
+      "native-dna-all-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050986.757303
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050988.6654851
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793050994.584595
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051001.183425
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051007.5055208
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051013.2842371
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051019.184989
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051025.5000792
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051031.908409
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051037.7819881
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051043.6215281
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051049.921834
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051056.463676
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051062.219521
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051068.039179
+  },
+  {
+    "label": "panel2-native-dna-single-128-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051074.293029
+  },
+  {
+    "label": "panel2-native-dna-single-128-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "dna",
+      "128",
+      "512",
+      "4200",
+      "single",
+      "native-dna-single-128"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051080.479703
+  },
+  {
+    "label": "panel2-native-aa-control-candidate--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051086.1621492
+  },
+  {
+    "label": "panel2-native-aa-control-baseline--1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051088.785293
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051091.44645
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-0",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051094.0948212
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051096.7095392
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-1",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051099.323421
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051101.944649
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-2",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051104.568446
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051107.171842
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-3",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051109.7708218
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051112.385826
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-4",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051114.993282
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051117.611248
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-5",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051120.2107542
+  },
+  {
+    "label": "panel2-native-aa-control-baseline-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/baseline-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051122.8312519
+  },
+  {
+    "label": "panel2-native-aa-control-candidate-6",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels/candidate-sequence",
+      "native",
+      "aa",
+      "32",
+      "256",
+      "177",
+      "all",
+      "native-aa-control"
+    ],
+    "returncode": 0,
+    "started_unix": 1793051125.4406972
+  }
+]

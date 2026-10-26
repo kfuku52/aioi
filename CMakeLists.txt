@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.20 LANGUAGES CXX)
+project(aioi VERSION 0.1.21 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -465,4 +465,47 @@ if(BUILD_TESTING)
     add_executable(aioi_sequence_specialization_tests tests/unit/sequence_specialization_tests.cpp)
     target_link_libraries(aioi_sequence_specialization_tests PRIVATE aioi_core)
     add_test(NAME sequence_specialization_correctness COMMAND aioi_sequence_specialization_tests)
+endif()
+
+# Development-only compact-tip API and real C allocator failure checks.
+if(BUILD_TESTING)
+    add_executable(aioi_beagle_tip_state_tests tests/integration/beagle_tip_state_faults.cpp)
+    target_link_libraries(aioi_beagle_tip_state_tests PRIVATE aioi_core aioi_beagle)
+    add_test(NAME beagle_mixed_tip_correctness COMMAND aioi_beagle_tip_state_tests --no-fault)
+    if(APPLE)
+        add_library(aioi_beagle_tip_allocator_faults SHARED tests/integration/beagle_tip_state_allocator_faults.cpp)
+        target_compile_features(aioi_beagle_tip_allocator_faults PRIVATE cxx_std_20)
+        target_link_libraries(aioi_beagle_tip_allocator_faults PRIVATE aioi_beagle)
+        set(aioi_allocator_test_libraries "$<TARGET_FILE:aioi_beagle_tip_allocator_faults>")
+        if(AIOI_ENABLE_SANITIZERS AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+            # Load ASan before the fault interposer so its malloc replacement
+            # does not override the real allocation failure under test.
+            execute_process(COMMAND "${CMAKE_CXX_COMPILER}" -print-file-name=libclang_rt.asan_osx_dynamic.dylib
+                OUTPUT_VARIABLE aioi_allocator_asan_runtime OUTPUT_STRIP_TRAILING_WHITESPACE
+                RESULT_VARIABLE aioi_allocator_asan_status)
+            if(NOT aioi_allocator_asan_status EQUAL 0 OR NOT EXISTS "${aioi_allocator_asan_runtime}")
+                message(FATAL_ERROR "Cannot locate Clang ASan runtime for Darwin allocator fault tests")
+            endif()
+            set(aioi_allocator_test_libraries "${aioi_allocator_asan_runtime}:${aioi_allocator_test_libraries}")
+        endif()
+        add_executable(aioi_beagle_tip_recovery_tests tests/integration/beagle_tip_state_recovery.cpp)
+        target_link_libraries(aioi_beagle_tip_recovery_tests PRIVATE aioi_core)
+        add_test(NAME beagle_tip_allocator_recovery COMMAND "${CMAKE_COMMAND}" -E env
+            "DYLD_INSERT_LIBRARIES=${aioi_allocator_test_libraries}" $<TARGET_FILE:aioi_beagle_tip_state_tests>)
+        add_test(NAME beagle_sequence_allocator_recovery COMMAND "${CMAKE_COMMAND}" -E env
+            "DYLD_INSERT_LIBRARIES=${aioi_allocator_test_libraries}" $<TARGET_FILE:aioi_beagle_tip_recovery_tests>)
+        add_executable(aioi_beagle_singleton_recovery_tests tests/integration/beagle_singleton_allocator_recovery.cpp)
+        target_link_libraries(aioi_beagle_singleton_recovery_tests PRIVATE aioi_core)
+        add_test(NAME beagle_singleton_allocator_recovery COMMAND "${CMAKE_COMMAND}" -E env
+            "DYLD_INSERT_LIBRARIES=${aioi_allocator_test_libraries}" $<TARGET_FILE:aioi_beagle_singleton_recovery_tests>)
+    endif()
+endif()
+
+if(BUILD_TESTING)
+    add_executable(aioi_optimizer_workspace_tests tests/unit/optimizer_workspace_tests.cpp)
+    target_link_libraries(aioi_optimizer_workspace_tests PRIVATE aioi_core)
+    add_test(NAME optimizer_workspace_correctness COMMAND aioi_optimizer_workspace_tests)
+    add_executable(aioi_sequence_workspace_recovery_tests tests/unit/sequence_workspace_recovery_tests.cpp)
+    target_link_libraries(aioi_sequence_workspace_recovery_tests PRIVATE aioi_core)
+    add_test(NAME sequence_workspace_recovery COMMAND aioi_sequence_workspace_recovery_tests)
 endif()

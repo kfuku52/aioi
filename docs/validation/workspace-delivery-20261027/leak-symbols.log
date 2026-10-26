@@ -1,0 +1,19 @@
+/usr/bin/addr2line
+beagleCreateInstance
+/work/output/safety/build/beagle-overlay/beagle.cpp:557
+beagleCreateInstance
+/work/output/safety/build/beagle-overlay/beagle.cpp:544
+std::__new_allocator<std::_List_node<std::pair<int, std::pair<int, beagle::BeagleImplFactory*> > > >::allocate(unsigned long, void const*)
+/usr/bin/../lib/gcc/aarch64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151
+rankResourceImplementationPairs(long, long, std::__cxx11::list<std::pair<int, int>, std::allocator<std::pair<int, int> > >*, std::__cxx11::list<std::pair<int, std::pair<int, beagle::BeagleImplFactory*> >, std::allocator<std::pair<int, std::pair<int, beagle::BeagleImplFactory*> > > >*)
+/usr/bin/../lib/gcc/aarch64-linux-gnu/13/../../../../include/c++/13/bits/stl_list.h:1311
+std::__new_allocator<std::_List_node<std::pair<int, int> > >::allocate(unsigned long, void const*)
+/usr/bin/../lib/gcc/aarch64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151
+filterResources(int*, int, long, long, std::__cxx11::list<std::pair<int, int>, std::allocator<std::pair<int, int> > >*)
+/usr/bin/../lib/gcc/aarch64-linux-gnu/13/../../../../include/c++/13/bits/stl_list.h:1311
+aioi::SequenceLikelihood::Impl::initialize_backend()
+/work/source/src/sequence/likelihood.cpp:769
+aioi::SequenceLikelihood::evaluate_impl(aioi::Tree const&, aioi::CandidateTreeView const*)
+/work/source/src/sequence/likelihood.cpp:1047
+main
+/work/source/tests/unit/sequence_workspace_recovery_tests.cpp:132

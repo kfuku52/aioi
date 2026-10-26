@@ -807,3 +807,32 @@ Actual new binary `04c86051ee2e1c0de154ed678140a0a3c8ffe85aab2e06973340f015a5394
 | aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.086614 | 0.975489 | 8.345020 |
 
 Family-balanced common-output means; all statuses and denominators, baseline comparison, exact-output/SciPy/fixed-state audits and timing limits are in [the study](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). Single-repetition full-inference times are descriptive.
+
+<!-- BEGIN WORKSPACE DELIVERY 0.1.21 -->
+## Workspace optimization delivery (0.1.21)
+
+常設112入力/20familyに全5手法を実行した。最終installed0.1.21 binaryを使用し、
+新しい計時日は2026-10-27（JST）。過去の計時再利用0、import0。
+statusはsuccess/partial/failed/timeout/missing/other。費用・正規化unrooted RFはfamily平均。
+
+| 手法 | status（予定） | 共通組RF↓ | wall秒 | peak MiB |
+|---|---|---:|---:|---:|
+| GeneRax_DL | 112/0/0/0/0/0（112） | 0.129993 | 0.1728 | 11.262 |
+| GeneRax_DTL | 112/0/0/0/0/0（112） | 0.098071 | 0.1791 | 11.305 |
+| aioi_DL | 112/0/0/0/0/0（112） | 0.133551 | 0.2933 | 6.625 |
+| aioi_DTL | 112/0/0/0/0/0（112） | 0.104577 | 0.2995 | 6.650 |
+| aioi_DTLX | 112/0/0/0/0/0（112） | 0.086614 | 0.9201 | 8.148 |
+
+全5手法で共通112/112組、全560実行成功。独立監査は560のkey/inventory、RF1120、
+GeneRax model/rate224、native schema/budget/trace/final DTL336、独立JC336、
+fresh固定状態再評価336、元仕様bundle21ファイルを確認した。
+
+各1反復、worker1、JC、command全体60秒上限/native総500000評価、seed0、SPR半径5。
+上限の一致は実消費時間や尤度評価数の一致ではない。既知cohortの回帰確認であり、
+新たな精度cohortや単一反復からの速度優位は主張しない。全状態の分母と歴史的比較を保持した。
+
+[変更・対応比較・限界](workspace_performance_20261027.md)、
+[全結果](validation/workspace-delivery-20261027/five-comparison.md)、
+[独立監査](validation/workspace-delivery-20261027/five-audit.json)、
+[key/schema監査](validation/workspace-delivery-20261027/five-cache-audit.json)。
+<!-- END WORKSPACE DELIVERY 0.1.21 -->

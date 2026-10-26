@@ -157,7 +157,7 @@ void native_propagated_rows(double* out,double* scales,const double* source,cons
 }
 
 void checked(int code, const char* operation) {
-    if (code < 0) throw Error(ExitCode::numerical,std::string("BEAGLE ")+operation+" failed: "+std::to_string(code));
+    if (code < 0) throw Error(code==BEAGLE_ERROR_OUT_OF_MEMORY?ExitCode::resource:ExitCode::numerical,std::string("BEAGLE ")+operation+" failed: "+std::to_string(code));
 }
 double gamma_cdf(double a, double x) {
     if (x<=0) return 0;
@@ -506,8 +506,12 @@ struct SequenceLikelihood::Impl {
     void keys(const Tree& tree,std::span<const NodeId> order) {
         const auto n=tree.nodes.size();
         if(node_tokens.size()!=n) {
-            dependencies.assign(n,{});node_tokens.assign(n,0);leaf_labels.assign(n,"");
+            // Publish the layout certificate only after every parallel array
+            // is ready. A failed allocation must force initialization on retry.
+            node_tokens.clear();
+            dependencies.assign(n,{});leaf_labels.assign(n,"");
             incoming.assign(n,{});outgoing.assign(n,{});
+            node_tokens.assign(n,0);
         }
         for(auto id:order) {
             const auto& node=tree.nodes[id];
@@ -624,6 +628,8 @@ struct SequenceLikelihood::Impl {
                     double maximum=0;
                     if(substitution.rates[cat]==0) {
                         for(unsigned i=0;i<substitution.states;++i) {const double value=native_partials[a][offset+i]*native_partials[b][offset+i];values[offset+i]=value;maximum=std::max(maximum,value);}
+                    } else if(substitution.states==4) {
+                        for(unsigned i=0;i<4;++i) {double x=0,y=0;for(unsigned j=0;j<4;++j) {x+=native_matrices[a][cat*16+i*4+j]*native_partials[a][offset+j];y+=native_matrices[b][cat*16+i*4+j]*native_partials[b][offset+j];}values[offset+i]=x*y;maximum=std::max(maximum,x*y);}
                     } else {
                         for(unsigned i=0;i<substitution.states;++i) {double x=0,y=0;for(unsigned j=0;j<substitution.states;++j) {x+=native_matrices[a][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[a][offset+j];y+=native_matrices[b][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[b][offset+j];}values[offset+i]=x*y;maximum=std::max(maximum,x*y);}
                     }
@@ -1102,7 +1108,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.20-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.21-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

@@ -1,0 +1,133 @@
+[
+  {
+    "stage": "mac-extra-build",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety",
+      "--target",
+      "aioi_beagle_compact_allocation_tests",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "mac-extra-test",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety",
+      "--output-on-failure",
+      "-R",
+      "^beagle_compact_allocation_recovery$"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "control-configure",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-source",
+      "-B",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=OFF",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "control-build",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build",
+      "--target",
+      "aioi",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "paired-kernels",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/measure.py",
+      "--baseline-source",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-source",
+      "--baseline-build",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build",
+      "--candidate-source",
+      "/opt/benchmark/user/worktrees/snapshot/aioi",
+      "--candidate-build",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/kernels"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "paired-cli",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/cli_pairs.py",
+      "--baseline",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/control-build/aioi",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/install/bin/aioi",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/cli"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "five",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/install/bin/aioi",
+      "--suite",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/five_suite.json",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five",
+      "--cache",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five-cache",
+      "--no-import",
+      "--generax",
+      "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "five-audit",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/workspace_performance_20261027/audit.py",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five",
+      "--source",
+      "/opt/benchmark/user/worktrees/snapshot/aioi",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five-audit.json"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "five-cache-audit",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare_verify.py",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five",
+      "--cache",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five-cache",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/five-cache-audit.json"
+    ],
+    "returncode": 0
+  }
+]

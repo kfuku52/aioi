@@ -1,0 +1,54 @@
+Test project /opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety
+    Start  3: beagle_compact_allocation_recovery
+Could not find executable /opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/aioi_beagle_compact_allocation_tests
+Looked in the following places:
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Release/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Release/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Debug/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Debug/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/MinSizeRel/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/MinSizeRel/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/RelWithDebInfo/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/RelWithDebInfo/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Deployment/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Deployment/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Development/aioi_beagle_compact_allocation_tests
+/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Development/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Release/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Release/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Debug/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Debug/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/MinSizeRel/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/MinSizeRel/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/RelWithDebInfo/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/RelWithDebInfo/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Deployment/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Deployment/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Development/aioi_beagle_compact_allocation_tests
+Users/kf/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/Development/aioi_beagle_compact_allocation_tests
+Unable to find executable: /opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety/aioi_beagle_compact_allocation_tests
+1/7 Test  #3: beagle_compact_allocation_recovery ....***Not Run   0.00 sec
+    Start 62: beagle_mixed_tip_correctness
+2/7 Test #62: beagle_mixed_tip_correctness ..........   Passed    0.61 sec
+    Start 63: beagle_tip_allocator_recovery
+3/7 Test #63: beagle_tip_allocator_recovery .........   Passed    0.25 sec
+    Start 64: beagle_sequence_allocator_recovery
+4/7 Test #64: beagle_sequence_allocator_recovery ....   Passed    0.26 sec
+    Start 65: beagle_singleton_allocator_recovery
+5/7 Test #65: beagle_singleton_allocator_recovery ...   Passed    1.78 sec
+    Start 66: optimizer_workspace_correctness
+6/7 Test #66: optimizer_workspace_correctness .......   Passed    0.21 sec
+    Start 67: sequence_workspace_recovery
+7/7 Test #67: sequence_workspace_recovery ...........   Passed    3.04 sec
+
+86% tests passed, 1 tests failed out of 7
+
+Total Test time (real) =   6.16 sec
+
+The following tests FAILED:
+	  3 - beagle_compact_allocation_recovery (Not Run)
+Errors while running CTest

@@ -1,0 +1,127 @@
+[
+  {
+    "stage": "release-v2",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/large_aa_full_20261023/delivery.py",
+      "release",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2",
+      "--beagle",
+      "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "--version",
+      "0.1.21-dev",
+      "--cmake",
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "--ctest",
+      "/tmp/aioi-event-tools/cmake/data/bin/ctest",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "safety-v2",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--env",
+      "CC=/usr/bin/clang",
+      "--env",
+      "CXX=/usr/bin/clang++",
+      "--user",
+      "501:20",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/worktrees/snapshot/aioi,dst=/work/source,readonly",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412,dst=/work/beagle,readonly",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027,dst=/work/output",
+      "--entrypoint",
+      "/opt/conda/bin/python3",
+      "local/aioi-safety-clang:20261026",
+      "/work/source/benchmarks/large_aa_full_20261023/delivery.py",
+      "safety",
+      "/work/output/safety-v2",
+      "--beagle",
+      "/work/beagle",
+      "--version",
+      "0.1.21-dev",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "scalar",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/large_aa_full_20261023/delivery.py",
+      "scalar",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/scalar",
+      "--beagle",
+      "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "--version",
+      "0.1.21-dev",
+      "--cmake",
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "--ctest",
+      "/tmp/aioi-event-tools/cmake/data/bin/ctest",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "mac-fault-configure",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/worktrees/snapshot/aioi",
+      "-B",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety",
+      "-DCMAKE_BUILD_TYPE=Debug",
+      "-DCMAKE_CXX_FLAGS_DEBUG=-g -O1",
+      "-DBUILD_TESTING=ON",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+      "-DAIOI_BUILD_BENCHMARKS=OFF",
+      "-DAIOI_ENABLE_SANITIZERS=ON",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "mac-fault-build",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety",
+      "--target",
+      "aioi_beagle_tip_state_tests",
+      "aioi_beagle_tip_recovery_tests",
+      "aioi_beagle_singleton_recovery_tests",
+      "aioi_beagle_tip_allocator_faults",
+      "aioi_optimizer_workspace_tests",
+      "aioi_sequence_workspace_recovery_tests",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "mac-fault-tests",
+    "argv": [
+      "/tmp/aioi-event-tools/cmake/data/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/mac-safety",
+      "--output-on-failure",
+      "-R",
+      "^(beagle_.*(correctness|recovery)|optimizer_workspace_correctness|sequence_workspace_recovery)$",
+      "-j",
+      "1"
+    ],
+    "returncode": 8
+  }
+]

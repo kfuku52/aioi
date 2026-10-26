@@ -1,0 +1,442 @@
+[
+  {
+    "panel": 1,
+    "cell": "optimizer-quadratic-4",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.8512556057850639,
+      "optimizer_wall_seconds": 0.854678999342614,
+      "process_wall": 0.8551804623623022,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.221299,
+      "optimizer_wall_seconds": 1.221240917,
+      "process_wall": 1.2259534579934552,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "optimizer-quadratic-12",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9256843957290419,
+      "optimizer_wall_seconds": 0.9254709165039375,
+      "process_wall": 0.9254749738791994,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.2580959999999999,
+      "optimizer_wall_seconds": 1.260115333,
+      "process_wall": 1.264378041960299,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "optimizer-analytic-4",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.7085201078627891,
+      "optimizer_wall_seconds": 0.7093116547950862,
+      "process_wall": 0.7104300658754746,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.254186,
+      "optimizer_wall_seconds": 1.2544665,
+      "process_wall": 1.2588890419574454,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "optimizer-analytic-12",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.8135789943146182,
+      "optimizer_wall_seconds": 0.8135940867426805,
+      "process_wall": 0.8142636686684026,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.273378,
+      "optimizer_wall_seconds": 1.273688792,
+      "process_wall": 1.2783124580746517,
+      "peak_rss_bytes": 1851392
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "optimizer-curved-4",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.7974796236078814,
+      "optimizer_wall_seconds": 0.7972540621308618,
+      "process_wall": 0.7981964511304349,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.279984,
+      "optimizer_wall_seconds": 1.280886958,
+      "process_wall": 1.2859107920667157,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "optimizer-curved-12",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9135165526204978,
+      "optimizer_wall_seconds": 0.912896158615089,
+      "process_wall": 0.9132899958221401,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.262857,
+      "optimizer_wall_seconds": 1.263247042,
+      "process_wall": 1.2683962079463527,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "beagle-dna-64",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 1.0009885098328786,
+      "public_call_seconds": 1.002139567703862,
+      "process_wall": 0.998568778440087,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 2,
+    "cpu_losses": 5,
+    "baseline_median": {
+      "cpu_seconds": 1.0740309999999995,
+      "public_call_seconds": 1.075275625,
+      "process_wall": 2.1788549589691684,
+      "peak_rss_bytes": 9732096
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "beagle-aa-32",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9996340071906825,
+      "public_call_seconds": 0.99904537688877,
+      "process_wall": 0.997187164716353,
+      "peak_rss_bytes": 0.9985074626865672
+    },
+    "cpu_wins": 4,
+    "cpu_losses": 3,
+    "baseline_median": {
+      "cpu_seconds": 1.2909920000000004,
+      "public_call_seconds": 1.293229416,
+      "process_wall": 2.625390875036828,
+      "peak_rss_bytes": 10960896
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "native-dna-all-128",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.756127178918799,
+      "public_call_seconds": 0.755566016359244,
+      "process_wall": 0.7610487741505029,
+      "peak_rss_bytes": 1.0004950495049505
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.198186,
+      "public_call_seconds": 1.201278,
+      "process_wall": 2.4443478329339996,
+      "peak_rss_bytes": 33095680
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "native-dna-single-128",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9192751419242682,
+      "public_call_seconds": 0.9182050097331749,
+      "process_wall": 0.9159924888447953,
+      "peak_rss_bytes": 0.9995056846267919
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 3.0884139999999993,
+      "public_call_seconds": 3.095328583,
+      "process_wall": 6.220853416016325,
+      "peak_rss_bytes": 33144832
+    }
+  },
+  {
+    "panel": 1,
+    "cell": "native-aa-control",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9894419504338906,
+      "public_call_seconds": 0.9890834275277417,
+      "process_wall": 0.9970092183363146,
+      "peak_rss_bytes": 0.9984836997725549
+    },
+    "cpu_wins": 5,
+    "cpu_losses": 2,
+    "baseline_median": {
+      "cpu_seconds": 1.2900840000000002,
+      "public_call_seconds": 1.29269525,
+      "process_wall": 2.6195292500779033,
+      "peak_rss_bytes": 21626880
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "optimizer-quadratic-4",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.8473742633083644,
+      "optimizer_wall_seconds": 0.847035056569936,
+      "process_wall": 0.8476022040397803,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.254956,
+      "optimizer_wall_seconds": 1.255351542,
+      "process_wall": 1.260662083979696,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "optimizer-quadratic-12",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9240508133171176,
+      "optimizer_wall_seconds": 0.9238182753877061,
+      "process_wall": 0.9240610175551814,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.264043,
+      "optimizer_wall_seconds": 1.26469325,
+      "process_wall": 1.270072958082892,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "optimizer-analytic-4",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.705934118698273,
+      "optimizer_wall_seconds": 0.7051511932750939,
+      "process_wall": 0.7063357194582341,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.257112,
+      "optimizer_wall_seconds": 1.257493917,
+      "process_wall": 1.2629135000752285,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "optimizer-analytic-12",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.81523979370965,
+      "optimizer_wall_seconds": 0.8150855273273723,
+      "process_wall": 0.816169099588485,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.276411,
+      "optimizer_wall_seconds": 1.276552042,
+      "process_wall": 1.2818292919546366,
+      "peak_rss_bytes": 1851392
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "optimizer-curved-4",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.7980027189189741,
+      "optimizer_wall_seconds": 0.7972331646454595,
+      "process_wall": 0.7979207555082077,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.278079,
+      "optimizer_wall_seconds": 1.277747167,
+      "process_wall": 1.2833032910712063,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "optimizer-curved-12",
+    "kind": "optimizer",
+    "wall_metric": "optimizer_wall_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.905614192766847,
+      "optimizer_wall_seconds": 0.9050854584040993,
+      "process_wall": 0.905395954390808,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.280464,
+      "optimizer_wall_seconds": 1.280826833,
+      "process_wall": 1.287144250003621,
+      "peak_rss_bytes": 1835008
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "beagle-dna-64",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9978623359210317,
+      "public_call_seconds": 0.9973881243661274,
+      "process_wall": 1.0002482132656825,
+      "peak_rss_bytes": 1.0
+    },
+    "cpu_wins": 4,
+    "cpu_losses": 3,
+    "baseline_median": {
+      "cpu_seconds": 1.075473,
+      "public_call_seconds": 1.077418834,
+      "process_wall": 2.174915749928914,
+      "peak_rss_bytes": 9732096
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "beagle-aa-32",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9986952117970108,
+      "public_call_seconds": 1.0003439871068933,
+      "process_wall": 0.9973623431566576,
+      "peak_rss_bytes": 0.9985074626865672
+    },
+    "cpu_wins": 4,
+    "cpu_losses": 3,
+    "baseline_median": {
+      "cpu_seconds": 1.3127980000000001,
+      "public_call_seconds": 1.324792041,
+      "process_wall": 2.7162369589786977,
+      "peak_rss_bytes": 10977280
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "native-dna-all-128",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.7662178249121993,
+      "public_call_seconds": 0.7669284379080363,
+      "process_wall": 0.7669163255213938,
+      "peak_rss_bytes": 0.9995051954477981
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 1.2149010000000005,
+      "public_call_seconds": 1.220786,
+      "process_wall": 2.507459291955456,
+      "peak_rss_bytes": 33128448
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "native-dna-single-128",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9270978954012862,
+      "public_call_seconds": 0.9226787827368453,
+      "process_wall": 0.918398976527192,
+      "peak_rss_bytes": 0.9985177865612648
+    },
+    "cpu_wins": 7,
+    "cpu_losses": 0,
+    "baseline_median": {
+      "cpu_seconds": 3.091287,
+      "public_call_seconds": 3.116918916,
+      "process_wall": 6.312650542007759,
+      "peak_rss_bytes": 33144832
+    }
+  },
+  {
+    "panel": 2,
+    "cell": "native-aa-control",
+    "kind": "sequence",
+    "wall_metric": "public_call_seconds",
+    "median_ratio": {
+      "cpu_seconds": 0.9928228803380119,
+      "public_call_seconds": 0.9925284755940148,
+      "process_wall": 0.9939293161641455,
+      "peak_rss_bytes": 0.9977220956719818
+    },
+    "cpu_wins": 6,
+    "cpu_losses": 1,
+    "baseline_median": {
+      "cpu_seconds": 1.278176,
+      "public_call_seconds": 1.280651083,
+      "process_wall": 2.6181204579770565,
+      "peak_rss_bytes": 21626880
+    }
+  }
+]

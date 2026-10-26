@@ -4034,4 +4034,45 @@ rawは`phase-symbolization/`。全MLの完全停止は未確認である。
 
 ### 2026-10-25: certified sequence candidate frontiers
 
-RAxML-NG/IQ-TREE/GeneRax search research led to reuse of native candidate edit frontiers in sequence preparation. Candidate coverage, full joint scoring, refinement, acceptance, and evaluation budgets are preserved. Release native56/56, development reference13/13, and macOS Debug ASan/UBSan56/56 pass; installed no-PATH contracts and the original bundle hashes pass. The registered repeated kernel/native-search measurements pass the exact-output and performance gates. Both versions refresh the complete standing112-input20-family five-method comparison with fresh timings. See [research, measurements and limits](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). No general joint-inference speed or accuracy gain, Linux/LSan result, or maximum-scale convergence is implied.
+Native candidate edit frontiers are reused in sequence preparation. Candidate coverage, full joint scoring, refinement, acceptance, and evaluation budgets are preserved. Release native56/56, development reference13/13, and macOS Debug ASan/UBSan56/56 pass; installed no-PATH contracts and the original bundle hashes pass. The registered repeated kernel/native-search measurements pass the exact-output and performance gates. Both versions refresh the complete standing112-input20-family five-method comparison with fresh timings. See [research, measurements and limits](tree_search_20261025.md) and [evidence](validation/tree-search-20261025.json). No general joint-inference speed or accuracy gain, Linux/LSan result, or maximum-scale convergence is implied.
+
+<!-- BEGIN WORKSPACE DELIVERY 0.1.21 -->
+## Workspace reuse and scalar DNA4 (0.1.21)
+
+[Changes, measurements and limits](workspace_performance_20261027.md).
+The fixed comparison base is c555fc397ffe8c4fc795f820dd08e52e7941e2c5/0.1.20.
+BFGS reuses the remaining trial/step/next-gradient capacity with empty analytic
+callback output preserved. Scalar DNA4 keeps the zero-rate branch and exact
+sum/normalization order. Existing workspace/SIMD/AA optimizations are common.
+Two independent seven-pair panels cover all11 registered cells: optimizer CPU
+7.4-29.4% lower on six synthetic cases; native DNA all-branch23.4-24.4% and
+single-branch7.3-8.1% lower. Every affected cell wins7/7 in each panel; all352
+processes match scientific/work digests, with no consistent>3% control regression.
+CPU, wall, whole-process RSS and allocation counts remain separate.
+
+Release native72/72, reference-enabled87/87, SIMD-OFF72/72, strict Linux arm64
+ASan/UBSan/LSan68/68 and Darwin sanitizer recovery7/7 cumulatively pass.
+An initial2784-byte/96-allocation interrupted-creation leak is retained and
+fixed using scoped resource lists/pending instance ownership. Pointer-table
+cleanup, aligned allocation errors and metadata retry are covered; no skipped
+fault is counted as success. A missing Mac test executable was built and its
+previously unstarted test rerun. The fixed dependency and original bundle stay
+immutable.720 exact optimizer traces and105 append-gradient traces agree;
+2058 boundary checks pass, with468 Linux/459 macOS recreation faults recovered.
+
+Installed DL/DTL/DTLX each pass7 CLI pairs after warmup,48 commands total, same
+scientific JSON/trace/work/status and tree bytes (float atol1e-8,rtol1e-11).
+Wall medians on the one metadata-selected20-gene100-site input improve5.1/2.2/1.3%;
+these descriptive single-input results are not broad inference speed claims.
+
+The final installed0.1.21 binary refreshes the unchanged112-input/20-family suite:
+GeneRax DL112/112, GeneRax DTL112/112, aioi DL112/112, aioi DTL112/112,
+aioi DTLX112/112 success. All560 planned/success; partial/failed/timeout/missing/
+other0; reused/imported0, fresh dates2026-10-27 JST. All five methods/inputs were
+preselected. Independent audits verify560 keys/inventories,1120 RF,224 external
+model/rate contracts,336 native schema/budget/trace/final DTL,336 JC,336 fresh
+fixed-state replays and21 bundle files. Max errors JC1.19e-11/fresh1.82e-12.
+[Full comparison](five_method_comparison.md). One worker/repetition,60-second
+ceilings and native500000 evaluations do not imply matched consumed work/time.
+No new accuracy cohort, x86 performance or maximum-scale completion is claimed.
+<!-- END WORKSPACE DELIVERY 0.1.21 -->

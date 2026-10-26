@@ -1,0 +1,57 @@
+[
+  {
+    "stage": "release",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/large_aa_full_20261023/delivery.py",
+      "release",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release",
+      "--beagle",
+      "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "--version",
+      "0.1.21-dev",
+      "--cmake",
+      "/tmp/aioi-event-tools/cmake/data/bin/cmake",
+      "--ctest",
+      "/tmp/aioi-event-tools/cmake/data/bin/ctest",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 0
+  },
+  {
+    "stage": "safety",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--env",
+      "CC=/usr/bin/clang",
+      "--env",
+      "CXX=/usr/bin/clang++",
+      "--user",
+      "501:20",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/worktrees/snapshot/aioi,dst=/work/source,readonly",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412,dst=/work/beagle,readonly",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027,dst=/work/output",
+      "--entrypoint",
+      "/opt/conda/bin/python3",
+      "local/aioi-safety-clang:20261026",
+      "/work/source/benchmarks/large_aa_full_20261023/delivery.py",
+      "safety",
+      "/work/output/safety",
+      "--beagle",
+      "/work/beagle",
+      "--version",
+      "0.1.21-dev",
+      "--parallel",
+      "4"
+    ],
+    "returncode": 8
+  }
+]

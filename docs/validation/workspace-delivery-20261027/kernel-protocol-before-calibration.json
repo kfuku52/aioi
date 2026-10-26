@@ -1,0 +1,113 @@
+{
+  "registered_before_timing": true,
+  "cells": [
+    {
+      "name": "optimizer-quadratic-4",
+      "kind": "optimizer",
+      "function": "quadratic",
+      "dimensions": 4,
+      "count": 100,
+      "iterations": 60
+    },
+    {
+      "name": "optimizer-quadratic-12",
+      "kind": "optimizer",
+      "function": "quadratic",
+      "dimensions": 12,
+      "count": 100,
+      "iterations": 60
+    },
+    {
+      "name": "optimizer-analytic-4",
+      "kind": "optimizer",
+      "function": "analytic",
+      "dimensions": 4,
+      "count": 100,
+      "iterations": 60
+    },
+    {
+      "name": "optimizer-analytic-12",
+      "kind": "optimizer",
+      "function": "analytic",
+      "dimensions": 12,
+      "count": 100,
+      "iterations": 60
+    },
+    {
+      "name": "optimizer-curved-4",
+      "kind": "optimizer",
+      "function": "curved",
+      "dimensions": 4,
+      "count": 100,
+      "iterations": 60
+    },
+    {
+      "name": "optimizer-curved-12",
+      "kind": "optimizer",
+      "function": "curved",
+      "dimensions": 12,
+      "count": 100,
+      "iterations": 60
+    },
+    {
+      "name": "beagle-dna-64",
+      "kind": "sequence",
+      "mode": "beagle",
+      "datatype": "dna",
+      "taxa": 64,
+      "sites": 512,
+      "count": 1120,
+      "edits": "all"
+    },
+    {
+      "name": "beagle-aa-32",
+      "kind": "sequence",
+      "mode": "beagle",
+      "datatype": "aa",
+      "taxa": 32,
+      "sites": 256,
+      "count": 272,
+      "edits": "all"
+    },
+    {
+      "name": "native-dna-all-128",
+      "kind": "sequence",
+      "mode": "native",
+      "datatype": "dna",
+      "taxa": 128,
+      "sites": 512,
+      "count": 200,
+      "edits": "all"
+    },
+    {
+      "name": "native-dna-single-128",
+      "kind": "sequence",
+      "mode": "native",
+      "datatype": "dna",
+      "taxa": 128,
+      "sites": 512,
+      "count": 4200,
+      "edits": "single"
+    },
+    {
+      "name": "native-aa-control",
+      "kind": "sequence",
+      "mode": "native",
+      "datatype": "aa",
+      "taxa": 32,
+      "sites": 256,
+      "count": 128,
+      "edits": "all"
+    }
+  ],
+  "series": "Two independent panels; warmup1 and7 alternating fresh-process pairs in every cell",
+  "gate": "Each changed family needs CPU ratio<=.95 and>=6 wins in both panels in an affected cell; investigate consistent>3% regression in controls. Output/work equality mandatory.",
+  "metric": "CPU and wall separately; process peak RSS. Calibrate only baseline CPU>=1s before candidate timing.",
+  "flags": [
+    "/usr/bin/c++",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "-I/opt/benchmark/user/worktrees/snapshot/aioi/include"
+  ]
+}

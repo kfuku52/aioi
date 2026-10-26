@@ -63,6 +63,21 @@ if(benchmark_begin LESS 0 OR benchmark_end LESS benchmark_begin)
 endif()
 string(SUBSTRING "${core_source}" 0 ${benchmark_begin} core_prefix)
 string(SUBSTRING "${core_source}" ${benchmark_end} -1 core_suffix)
+# Resource ranking can allocate and throw. Keep its lists on the stack so
+# partial rankings are released before the C API reports out-of-memory.
+string(REPLACE "#include <vector>" "#include <vector>\n#include <memory>" core_prefix "${core_prefix}")
+string(REPLACE "PairedList* possibleResources = new PairedList;" "PairedList possibleResources;" core_suffix "${core_suffix}")
+string(REPLACE "RsrcImplList* possibleResourceImplementations = new RsrcImplList;" "RsrcImplList possibleResourceImplementations;" core_suffix "${core_suffix}")
+string(REPLACE "                                    possibleResources);" "                                    &possibleResources);" core_suffix "${core_suffix}")
+string(REPLACE "                                                    possibleResources," "                                                    &possibleResources," core_suffix "${core_suffix}")
+string(REPLACE "                                                    possibleResourceImplementations);" "                                                    &possibleResourceImplementations);" core_suffix "${core_suffix}")
+string(REPLACE "possibleResourceImplementations->" "possibleResourceImplementations." core_suffix "${core_suffix}")
+string(REPLACE "delete possibleResources;" "// Resource list is scoped." core_suffix "${core_suffix}")
+string(REPLACE "delete possibleResourceImplementations;" "// Ranked implementations are scoped." core_suffix "${core_suffix}")
+# If the instance registry grows unsuccessfully, the newly created CPU
+# implementation has not yet acquired a public handle and still needs an owner.
+string(REPLACE "            int instance = instances->size();\n            instances->push_back(bestBeagle);"
+    "            std::unique_ptr<beagle::BeagleImpl> pendingInstance(bestBeagle);\n            int instance = instances->size();\n            instances->push_back(bestBeagle);\n            pendingInstance.release();" core_suffix "${core_suffix}")
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/beagle.cpp" CONTENT "${core_prefix}\n// Resource benchmarking API excluded in the aioi CPU subset.\n${core_suffix}" @ONLY)
 # findPlugin allocates PluginInfo before dlopen. Optional absent plugins throw,
 # so retain ownership until successful map insertion rather than leaking each
@@ -165,6 +180,66 @@ string(REPLACE "        for (int k = startPattern; k < endPattern; k++) {" [=[  
         }
         for (int k = startPattern; k < endPattern; k++) {]=] aioi_pp_body "${aioi_pp_body}")
 set(cpu_source "${aioi_pp_prefix}${aioi_pp_body}${aioi_pp_suffix}")
+# Return failures in assertion-enabled builds too. Preserve other assertions.
+string(FIND "${cpu_source}" "void* BeagleCPUImpl<BEAGLE_CPU_GENERIC>::mallocAligned(size_t size) {" aioi_alloc_begin)
+string(FIND "${cpu_source}" "void BeagleCPUImpl<BEAGLE_CPU_GENERIC>::threadWaiting(" aioi_alloc_end)
+if(aioi_alloc_begin LESS 0 OR aioi_alloc_end LESS aioi_alloc_begin)
+    message(FATAL_ERROR "Audited BEAGLE aligned-allocation helper changed")
+endif()
+math(EXPR aioi_alloc_size "${aioi_alloc_end}-${aioi_alloc_begin}")
+string(SUBSTRING "${cpu_source}" 0 ${aioi_alloc_begin} aioi_alloc_prefix)
+string(SUBSTRING "${cpu_source}" ${aioi_alloc_begin} ${aioi_alloc_size} aioi_alloc_body)
+string(SUBSTRING "${cpu_source}" ${aioi_alloc_end} -1 aioi_alloc_suffix)
+string(REGEX MATCHALL "assert[(]0[)]" aioi_alloc_assertions "${aioi_alloc_body}")
+list(LENGTH aioi_alloc_assertions aioi_alloc_assertion_count)
+if(NOT aioi_alloc_assertion_count EQUAL 2)
+    message(FATAL_ERROR "Audited BEAGLE allocation-failure assertions changed")
+endif()
+string(REPLACE "assert(0);" "return NULL;" aioi_alloc_body "${aioi_alloc_body}")
+set(cpu_source "${aioi_alloc_prefix}${aioi_alloc_body}${aioi_alloc_suffix}")
+
+# The CPU factory deletes an implementation when createInstance throws. Its
+# counts are already published before the first EigenDecomposition allocation,
+# while the owning pointer arrays can still be null. Keep cleanup valid then.
+string(FIND "${cpu_source}" "BeagleCPUImpl<BEAGLE_CPU_GENERIC>::~BeagleCPUImpl() {" aioi_cleanup_begin)
+string(FIND "${cpu_source}" "int BeagleCPUImpl<BEAGLE_CPU_GENERIC>::createInstance(" aioi_cleanup_end)
+if(aioi_cleanup_begin LESS 0 OR aioi_cleanup_end LESS aioi_cleanup_begin)
+    message(FATAL_ERROR "Audited BEAGLE CPU cleanup markers changed")
+endif()
+math(EXPR aioi_cleanup_size "${aioi_cleanup_end}-${aioi_cleanup_begin}")
+string(SUBSTRING "${cpu_source}" 0 ${aioi_cleanup_begin} aioi_cleanup_prefix)
+string(SUBSTRING "${cpu_source}" ${aioi_cleanup_begin} ${aioi_cleanup_size} aioi_cleanup_body)
+string(SUBSTRING "${cpu_source}" ${aioi_cleanup_end} -1 aioi_cleanup_suffix)
+foreach(owner IN ITEMS gCategoryWeights gStateFrequencies gTransitionMatrices gPartials gTipStates gAutoScaleBuffers gScaleBuffers)
+    set(aioi_cleanup_old "if (${owner}[i] != NULL)")
+    string(FIND "${aioi_cleanup_body}" "${aioi_cleanup_old}" aioi_cleanup_found)
+    if(aioi_cleanup_found LESS 0)
+        message(FATAL_ERROR "Audited BEAGLE CPU cleanup owner ${owner} changed")
+    endif()
+    string(REPLACE "${aioi_cleanup_old}" "if (${owner} != NULL && ${owner}[i] != NULL)" aioi_cleanup_body "${aioi_cleanup_body}")
+endforeach()
+string(REPLACE "if (gScaleBuffers[0] != NULL)" "if (gScaleBuffers != NULL && gScaleBuffers[0] != NULL)" aioi_cleanup_body "${aioi_cleanup_body}")
+set(cpu_source "${aioi_cleanup_prefix}${aioi_cleanup_body}${aioi_cleanup_suffix}")
+
+# Row owners also need zeroed entries if allocation fails between two rows.
+# Restrict these replacements to creation; no numerical buffer is zero-filled.
+string(FIND "${cpu_source}" "int BeagleCPUImpl<BEAGLE_CPU_GENERIC>::createInstance(" aioi_creation_begin)
+string(FIND "${cpu_source}" "int BeagleCPUImpl<BEAGLE_CPU_GENERIC>::setTipStates(" aioi_creation_end)
+if(aioi_creation_begin LESS 0 OR aioi_creation_end LESS aioi_creation_begin)
+    message(FATAL_ERROR "Audited BEAGLE CPU creation markers changed")
+endif()
+math(EXPR aioi_creation_size "${aioi_creation_end}-${aioi_creation_begin}")
+string(SUBSTRING "${cpu_source}" 0 ${aioi_creation_begin} aioi_creation_prefix)
+string(SUBSTRING "${cpu_source}" ${aioi_creation_begin} ${aioi_creation_size} aioi_creation_body)
+string(SUBSTRING "${cpu_source}" ${aioi_creation_end} -1 aioi_creation_suffix)
+string(REPLACE "gPartials = (REALTYPE**) malloc(sizeof(REALTYPE*) * kBufferCount);" "gPartials = (REALTYPE**) calloc(kBufferCount, sizeof(REALTYPE*));" aioi_creation_body "${aioi_creation_body}")
+string(REPLACE "gTipStates = (int**) malloc(sizeof(int*) * kBufferCount);" "gTipStates = (int**) calloc(kBufferCount, sizeof(int*));" aioi_creation_body "${aioi_creation_body}")
+string(REPLACE "gTransitionMatrices = (REALTYPE**) malloc(sizeof(REALTYPE*) * kMatrixCount);" "gTransitionMatrices = (REALTYPE**) calloc(kMatrixCount, sizeof(REALTYPE*));" aioi_creation_body "${aioi_creation_body}")
+string(REPLACE "gScaleBuffers = (REALTYPE**) malloc(sizeof(REALTYPE*) * kScaleBufferCount);" "gScaleBuffers = (REALTYPE**) calloc(kScaleBufferCount, sizeof(REALTYPE*));" aioi_creation_body "${aioi_creation_body}")
+string(REPLACE "gScaleBuffers = (REALTYPE**) malloc(sizeof(REALTYPE*));" "gScaleBuffers = (REALTYPE**) calloc(1, sizeof(REALTYPE*));" aioi_creation_body "${aioi_creation_body}")
+string(REPLACE "gAutoScaleBuffers = (signed short**) malloc(sizeof(signed short*) * kScaleBufferCount);" "gAutoScaleBuffers = (signed short**) calloc(kScaleBufferCount, sizeof(signed short*));" aioi_creation_body "${aioi_creation_body}")
+set(cpu_source "${aioi_creation_prefix}${aioi_creation_body}${aioi_creation_suffix}")
+
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU")
 file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp" CONTENT "${cpu_source}" @ONLY)
 add_library(aioi_beagle SHARED
