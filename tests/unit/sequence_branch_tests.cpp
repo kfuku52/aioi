@@ -80,10 +80,6 @@ int main() {try {
             }
         }
     }
-    // Public algebra helper dimensions beyond the DNA stack-storage fast path.
-    aioi::Substitution wide;wide.states=6;wide.frequencies.assign(6,1./6);wide.eigenvalues={-1,-2,-3,-4,-5,-6};wide.eigenvectors.assign(36,0);
-    for(unsigned i=0;i<6;++i) wide.eigenvectors[i*6+i]=1;
-    expect(bits(wide.transition(.2),legacy_transition(wide,.2)),"Wide transition storage changed scalar bits");
     all.finish();std::uint64_t exclusive=0;for(const auto& p:session.phases()) exclusive+=p.exclusive_ns;
     expect(exclusive==session.phases()[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Branch timing exclusive partition failed");
     std::cout<<"Sequence branch checks="<<checks<<"; saved preparation rows="<<saved_rows<<"; frozen transition bits, independent pruning, budgets, public mutation/model/release and private frontier verified\n";

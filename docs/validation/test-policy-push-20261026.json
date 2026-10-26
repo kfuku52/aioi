@@ -1,0 +1,153 @@
+{
+  "status": "pass",
+  "date_jst": "2026-10-26",
+  "destination": "https://github.com/kfuku52/aioi.git refs/heads/main",
+  "base_commit": "6d0c03f20374d9f92b4316e7dfd90c3fac114cb8",
+  "base_version": "0.1.14-dev",
+  "version": "0.1.15-dev",
+  "entrypoint": "benchmarks/large_aa_full_20261023/delivery.py release",
+  "entrypoint_sha256": "5f392661744403a07883038bcb6a9f337c9d4e42886f33b80cd88239ccebb78c",
+  "platform": "macOS arm64",
+  "native_ctest": {
+    "passed": 64,
+    "total": 64
+  },
+  "reference_enabled_ctest": {
+    "passed": 79,
+    "total": 79,
+    "independent_reference_registrations": 15
+  },
+  "installed_version_contract": "pass",
+  "assertion_sites_removed": 15,
+  "changed_test_files": 7,
+  "production_source_changes": "10 software-version literals in 7 src files; all other production/schema/bundle bytes match the fixed base",
+  "original_bundle_files_verified": 21,
+  "original_bundle_manifest_sha256": "08cfe1fd80278e79652e7382d6fa82f73a723119967c8521fc0ab654725c00fa",
+  "initial_delivery_attempt": {
+    "status": "failed",
+    "stage": "native-tests",
+    "passed": 63,
+    "total": 64,
+    "failure": "version_contract: --help and serialized metadata retained 0.1.14-dev after the CMake project version became 0.1.15",
+    "resolution": "Updated all 10 native version literals; preserved the contract and reran the complete release entrypoint in a new output directory.",
+    "retained_raw_directory": "/tmp/aioi-test-policy-20261026-j28o9n/push-release"
+  },
+  "commands": [
+    {
+      "name": "configure",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/delivery-source",
+        "-B",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "-DCMAKE_CXX_FLAGS=",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_ENABLE_SANITIZERS=OFF",
+        "-DAIOI_ENABLE_CPU_SIMD=ON"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.3377689169719815
+    },
+    {
+      "name": "build",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 56.9361062500393
+    },
+    {
+      "name": "native-tests",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "--output-on-failure",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 22.05753258394543
+    },
+    {
+      "name": "install",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--install",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "--prefix",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/install"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06814095890149474
+    },
+    {
+      "name": "installed-version-contract",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-DAIOI_EXECUTABLE=/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/install/bin/aioi",
+        "-DAIOI_EXPECTED_VERSION=0.1.15-dev",
+        "-P",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/delivery-source/tests/integration/version_contract.cmake"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.6811782500008121
+    },
+    {
+      "name": "reference-configure",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/delivery-source",
+        "-B",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+        "-DPython3_EXECUTABLE=/opt/benchmark/python/bin/python3"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.6782689999090508
+    },
+    {
+      "name": "reference-build",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 1.8424022920662537
+    },
+    {
+      "name": "reference-tests",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/private/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/build",
+        "--output-on-failure",
+        "--parallel",
+        "4"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 20.31879095803015
+    }
+  ],
+  "binary_sha256": "bcb8b6110b35ee3bb257e3bc882b290d7f54c8e5675a2fbec0fd073582beca3b",
+  "retained_final_receipt": "/tmp/aioi-test-policy-20261026-j28o9n/push-release-final/receipt.json",
+  "not_rerun": [
+    "Linux-specific strict sanitizer phase",
+    "SIMD-OFF phase",
+    "five-method inference benchmark (test and version-metadata changes only)"
+  ],
+  "original_worktree": "Existing main checkout and all unrelated edits preserved; delivery source exported from the fixed remote base."
+}

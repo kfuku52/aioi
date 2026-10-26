@@ -69,12 +69,6 @@ int main() {try {
             try {model.solve_inplace(source);}catch(const aioi::Error&) {caught=true;}
             expect(caught&&exact(source,original),"Nonfinite failure changed original RHS");
         }
-        std::vector<double> source(n,1);const auto original=source;bool caught=false;
-        try {model.solve_inplace(source,0);}catch(const aioi::Error&) {caught=true;}
-        expect(caught&&exact(source,original),"Invalid tolerance changed RHS");
-        source.push_back(0);const auto wrong_shape=source;caught=false;
-        try {model.solve_inplace(source);}catch(const aioi::Error&) {caught=true;}
-        expect(caught&&exact(source,wrong_shape),"Invalid RHS shape changed input");
         expect(model.working_memory_bytes()<legacy.working_memory_bytes(),"Compact sweeps/dead scratch reuse did not reduce retained bytes");
     }
     expect(restored>100,"Insufficient genuine residual failures for restoration test");

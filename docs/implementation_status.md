@@ -1,5 +1,39 @@
 # Implementation status
 
+## Test contract reduction (2026-10-26 JST)
+
+Removed 15 assertion sites across seven native test files. Internal recipient and
+linear-solver helpers no longer have tests that fabricate aliased outputs, corrupt
+layout counts, wrong RHS dimensions or an invalid tolerance: their callers supply
+the immutable context, separate output storage and correctly sized numeric inputs.
+Removed exact legacy cache-hit/eviction/build-counter comparisons and the fixed
+LU tile-width assertion. Numerical results, cache bounds and exercised reuse remain
+checked. Also removed heap-allocated cache-budget scopes destroyed out of order
+(production uses lexical scopes) and a fabricated six-state substitution model
+outside the implemented DNA/AA models.
+
+Input/CLI validation, public mutations and expired candidate views, numerical
+failure recovery, independent dense/pruning comparisons and all 10,000 inside
+move/rollback sequences remain covered. Nested budget scopes and exception
+unwinding are retained. All existing native CTest registrations remain active.
+
+Initial local-worktree evidence: isolated macOS Release configure/build succeeded;
+native CTest
+passed **52/52 before and 52/52 after** with reference tests and benchmarks disabled.
+All 96 pre-task production/configuration/schema/original-bundle hashes match,
+including all 21 preserved bundle files. Existing unrelated edits are preserved.
+[Commands, before/after assertions and full CTest logs](validation/test-policy-reduction-20261026.log).
+Push validation on remote main `6d0c03f20374d9f92b4316e7dfd90c3fac114cb8`
+uses **0.1.15-dev**: the existing release delivery entrypoint passes native CTest
+**64/64**, reference-enabled CTest **79/79**, installation and the installed
+version contract on macOS arm64. All 21 bundle hashes match. The initial attempt
+caught incomplete version metadata (63/64); all ten native version literals were
+updated and the full entrypoint passed in a fresh output directory. Product
+source differences are limited to those version strings. Linux sanitizer,
+SIMD-OFF and inference benchmark phases were not rerun for this test/metadata
+change. [Push receipt](validation/test-policy-push-20261026.json) ·
+[Full CTest logs](validation/test-policy-push-20261026.log).
+
 ## Final large-AA integration,0.1.14-dev (2026-10-26)
 
 Selected structural-class retention and guarded nativeAVX20 are separate

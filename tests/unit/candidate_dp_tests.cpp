@@ -12,9 +12,6 @@ std::string balanced(unsigned a,unsigned b) {if(b-a==1) return "g"+std::to_strin
 void compare(const aioi::UndatedDtl& fast,const aioi::UndatedDtl& checked,const aioi::CandidateTreeView& view,double eta) {
     const auto a=fast.evaluate(view,eta),b=checked.evaluate(view.tree(),eta);
     expect(a.log_likelihood==b.log_likelihood&&a.log_unconditional==b.log_unconditional&&a.log_ascertainment_correction==b.log_ascertainment_correction,"Frontier changed exact likelihood");
-    expect(a.bilinear_operations==b.bilinear_operations,"Frontier changed numerical operand reuse");
-    const auto x=fast.cache_statistics(),y=checked.cache_statistics();
-    expect(x.joins==y.joins&&x.raw_join_hits==y.raw_join_hits&&x.subtree_hits==y.subtree_hits&&x.clears==y.clears&&x.entries==y.entries&&x.bytes==y.bytes&&x.directional_hits==y.directional_hits&&x.directional_stores==y.directional_stores&&x.directional_evictions==y.directional_evictions&&x.topology_builds==y.topology_builds&&x.topology_reuses==y.topology_reuses,"Frontier changed cache provenance/counters");
 }
 template<class Producer> void scan(Producer& candidates,const aioi::UndatedDtl& fast,const aioi::UndatedDtl& checked,const aioi::UndatedDtl& oracle) {
     unsigned n=0;
@@ -61,5 +58,5 @@ int main() {try {
         expect(moved.view().tree().nodes.size()==gene.nodes.size(),"Moved producer lost tree");
         auto temporary=std::make_unique<RootCandidates>(gene);expect(temporary->next(),"No temporary root");const auto dead=temporary->view();temporary.reset();expired=false;try {dead.tree();}catch(const Error&) {expired=true;}expect(expired,"Destroyed producer view accepted");
     }
-    std::cout<<"Candidate frontier checks="<<checks<<"; exact scores/caches, independent dense replay, skipped/repeated views, invalid public edits, rates, copy/move/lifetime verified\n";
+    std::cout<<"Candidate frontier checks="<<checks<<"; exact scores, independent dense replay, skipped/repeated views, invalid public edits, rates, copy/move/lifetime verified\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

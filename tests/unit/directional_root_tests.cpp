@@ -78,10 +78,6 @@ int main() {try {
                 if(limits.entries==2) expect(stats.directional_evictions>0,"Configured entry cap did not evict");
             }
             expect(aioi::RootCacheBudget::current_for(&reused).bytes==128*1024*1024,"Budget scope was not restored");
-            auto first=std::make_unique<aioi::RootCacheBudget>(&reused,aioi::RootCacheLimits{1024,2});
-            auto second=std::make_unique<aioi::RootCacheBudget>(&reused,aioi::RootCacheLimits{2048,4});first.reset();
-            expect(aioi::RootCacheBudget::current_for(&reused).bytes==2048,"Independent budget destruction corrupted nesting");
-            second.reset();
         }
     }
     std::cout<<"Directional root checks="<<checks<<", retained hits="<<hits<<"; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified\n";
