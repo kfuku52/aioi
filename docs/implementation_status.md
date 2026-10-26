@@ -1,5 +1,28 @@
 # Implementation status
 
+<!-- BEGIN SEQUENCE PERFORMANCE 20261026 -->
+## 配列尤度の反復計算削減、0.1.17-dev（2026-10-26）
+
+モデルの固有基底を更新tokenで再利用し、距離0の枝評価を単位行列の対角和で計算する。
+微分と正距離のcancellation処理は維持。backendごとに配列6400 bytesと8-byte tokenを追加する。
+公開前main989f37b2を基準とした関連6条件の完了推定は、独立2系列それぞれ
+96/96、96/96正常、科学出力・探索trace・評価回数が一致。
+確認系列のwall比幾何平均0.858874、約14.1%短縮。最大規模・x86・全般的な精度優位は未検証。
+
+既存delivery entrypointのRelease native64/64、reference有効79/79、
+SIMD-OFF64/64、install/version contractが通過。macOS Debug-O1 ASan/UBSan64/64も通過した。
+macOS非対応のLSanは無効で、Linux ASan/UBSan/LSanはpush後の既存CI対象。
+移設したinstalled nativeの空PATH下version/resources/DNA/AA推定も通過。
+元bundleとmanifestは公開前mainとbyte一致。通常native buildはreference Pythonを無効にする。
+実バイナリによる共通5手法は560/560正常、112/112共通入力・20family、reuse/import0。
+partial/failed/timeout/missing/unavailable/late-output/cache-errorは各0。計時は各1反復、
+共通60秒wall上限で、消費CPU・評価回数を揃えた比較ではない。
+
+[実装・対応計時](sequence_performance_20261026.md) ·
+[5手法と限界](five_method_comparison.md) ·
+[公開前検証receipt](validation/sequence-performance-20261026/delivery.json)。
+<!-- END SEQUENCE PERFORMANCE 20261026 -->
+
 <!-- BEGIN CSUBST PERFORMANCE 20261026 -->
 ## Portable AA publication,0.1.16-dev (2026-10-26)
 

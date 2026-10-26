@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/runtime_check.py", line 28, in <module>
+    assert run('version', ['--version']).strip() == 'aioi 0.1.17-dev'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

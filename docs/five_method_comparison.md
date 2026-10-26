@@ -1,3 +1,36 @@
+<!-- BEGIN SEQUENCE PERFORMANCE 20261026 -->
+## 配列尤度更新、0.1.17-dev（2026-10-26）
+
+公開する実バイナリで、登録済み112入力・20family・全5手法を更新した。
+全560/560枠が正常、5手法共通完走は112/112入力。各手法112/112正常で、
+partial/failed/timeout/missing/unavailable/late-output/cache-errorは各0。
+reuse/importは0で、過去の計時は流用していない。
+
+| 手法 | 正常 / 予定 | 正規化非根付きRF | wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.1752 | 11.26 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.1814 | 11.31 |
+| aioi_DL | 112/112 | 0.133551 | 0.2990 | 6.64 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3026 | 6.65 |
+| aioi_DTLX | 112/112 | 0.086614 | 0.9215 | 8.33 |
+
+値は入力内で集計してから20familyを等重み平均した。各入力1反復、seed0、
+1worker/1thread、共通wall上限60秒。aioiは総評価上限500000、100rounds、
+SPR半径5、candidate refinements24、ML/JC、root全探索。登録suiteのモデルと手法を維持した。
+Apple M2 Max/64GiB、macOS27.0.1、Apple Clang21の新規計時で、他の日付・hostの表とは合算しない。
+共通wall上限は消費時間・CPU・評価回数の一致ではなく、この1反復から速度優越性を主張しない。
+
+独立監査は560実行キー・inventory・資源receipt、1120RF、336件のnative schema/
+ML/独立JC/最終dense reconciliation、224件のGeneRax出力を確認した。
+独立JC差の最大は1.18e-11。
+
+[登録suite](../benchmarks/sequence_performance_20261026/five_suite.json) ·
+[全結果と分母](validation/sequence-performance-20261026/five-results.json) ·
+[計測protocol](validation/sequence-performance-20261026/five-protocol.json) ·
+[独立監査](validation/sequence-performance-20261026/five-audit.json) ·
+[対応比較と検証](sequence_performance_20261026.md)。
+<!-- END SEQUENCE PERFORMANCE 20261026 -->
+
 既存の無作為100 family AA、最新DNA、複雑モデルの勝敗をfamily単位で再集計した
 
 <!-- BEGIN CSUBST PERFORMANCE 20261026 -->

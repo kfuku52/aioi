@@ -439,6 +439,18 @@ struct SequenceLikelihood::Impl {
     std::vector<Key> native_representative_keys;
     std::vector<std::uint64_t> native_representative_tokens;
     bool native_layout_valid=false;
+    std::array<double,400> left_basis{},right_basis{};
+    std::uint64_t basis_token=0;
+    void prepare_basis() {
+        if(basis_token==model_token) return;
+        const auto n=substitution.states;
+        for(unsigned i=0;i<n;++i) for(unsigned k=0;k<n;++k) {
+            const double root=std::sqrt(substitution.frequencies[i]);
+            left_basis[i*n+k]=substitution.eigenvectors[i*n+k]/root;
+            right_basis[i*n+k]=substitution.eigenvectors[i*n+k]*root;
+        }
+        basis_token=model_token;
+    }
     struct Message {
         Key key{};std::uint64_t token=0;
         std::vector<double> values,scales;
@@ -838,8 +850,8 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     auto& path=impl_->edge_path;path.clear();for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
     timing_count(TimingCounter::edge_path_hops,path.size()+1);
     timing_count(TimingCounter::edge_path_pattern_categories,(path.size()+1)*count*categories);
-    std::array<double,400> left_basis{},right_basis{};
-    for(unsigned i=0;i<n;++i) for(unsigned k=0;k<n;++k) {const double root=std::sqrt(s.frequencies[i]);left_basis[i*n+k]=s.eigenvectors[i*n+k]/root;right_basis[i*n+k]=s.eigenvectors[i*n+k]*root;}
+    impl_->prepare_basis();
+    const auto& left_basis=impl_->left_basis;const auto& right_basis=impl_->right_basis;
     auto normalize=[n](double* values) {const double maximum=*std::max_element(values,values+n);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<n;++i) values[i]/=maximum;return std::log(maximum);};
     TimingScope outside_timing(TimingPhase::edge_outside);
     if(impl_->incremental) {
@@ -931,10 +943,11 @@ double EdgeLikelihood::evaluate(double length) const {
             if(s.rates[cat]!=0) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
             // Cancellation at very short edges can obscure a genuinely zero
             // probability. Recompute as a sum of positive transition products.
-            if(s.rates[cat]==0) {
+            if(length*s.rates[cat]==0) {
+                // The transition is exactly identity at zero distance.
                 probability=0;
                 for(std::size_t i=0;i<s.states;++i) probability+=outside[offset+i]*inside[offset+i];
-            } else if(probability<1e-9||length*s.rates[cat]==0) {
+            } else if(probability<1e-9) {
                 if(fallback[cat].empty()) fallback[cat]=s.transition(length*s.rates[cat]);probability=0;
                 for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) probability+=outside[offset+i]*fallback[cat][i*n+j]*inside[offset+j];
             }
@@ -1089,7 +1102,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.16-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.17-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

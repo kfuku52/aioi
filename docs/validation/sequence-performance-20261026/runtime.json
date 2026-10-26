@@ -1,0 +1,115 @@
+{
+  "status": "pass",
+  "version": "0.1.17-dev",
+  "environment": {
+    "PATH": "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/empty-path-retry1"
+  },
+  "binary_sha256": "9d5774a15ee4d1e2521b29243a7d086fdc7321d52d6b399fce8ea963382d0572",
+  "checks": [
+    {
+      "name": "version",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/relocated-runtime-retry1/bin/aioi",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "resources",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/relocated-runtime-retry1/bin/aioi",
+        "resources"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "dna",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/relocated-runtime-retry1/bin/aioi",
+        "infer",
+        "--species-tree",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/dna/species.nwk",
+        "--gene-tree",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/dna/initial.nwk",
+        "--alignment",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/dna/alignment.fasta",
+        "--mapping",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/dna/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+G4+I",
+        "--parameter-mode",
+        "ml",
+        "--reconciliation",
+        "none",
+        "--root-search",
+        "fixed",
+        "--root-support",
+        "off",
+        "--topology-moves",
+        "nni",
+        "--candidate-refinements",
+        "8",
+        "--max-evaluations",
+        "499971",
+        "--max-rounds",
+        "100",
+        "--branch-optimization",
+        "on",
+        "--threads",
+        "1",
+        "--seed",
+        "0",
+        "--prefix",
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/runtime-dna/aioi"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "aa",
+      "argv": [
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/relocated-runtime-retry1/bin/aioi",
+        "infer",
+        "--species-tree",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+        "--gene-tree",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+        "--alignment",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta",
+        "--mapping",
+        "/tmp/benchmark/T/aioi-sequence-v017-x_wx4iny/source/benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+G4+I",
+        "--parameter-mode",
+        "ml",
+        "--reconciliation",
+        "none",
+        "--root-search",
+        "fixed",
+        "--root-support",
+        "off",
+        "--topology-moves",
+        "nni",
+        "--candidate-refinements",
+        "8",
+        "--max-evaluations",
+        "499971",
+        "--max-rounds",
+        "100",
+        "--branch-optimization",
+        "on",
+        "--threads",
+        "1",
+        "--seed",
+        "0",
+        "--prefix",
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/sequence-push-20261026-v017/runtime-aa/aioi"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "scope": "Relocated installed native binary; development tools absent from PATH"
+}
