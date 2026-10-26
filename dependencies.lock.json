@@ -26,7 +26,8 @@
         "libhmsbeagle/plugin/Plugin.cpp": "85085e099597be7e5c1ce23066b0549b214f02ce7a5cfd9b67d501857d2468af",
         "libhmsbeagle/CPU/BeagleCPUPlugin.cpp": "8efd00f6f274872dbc50349fa6206abb22b517bc174ce5ca731011702a6650ee",
         "libhmsbeagle/CPU/BeagleCPUImpl.h": "7a3c8c6d5c10495cf673d56c691b33707eeaebbac313d37476d3fb9fcb898428",
-        "libhmsbeagle/BeagleImpl.h": "1e29ad85b43d3e3f51ce882430726ac90e2bcab199983596fce37343ba502c80"
+        "libhmsbeagle/BeagleImpl.h": "1e29ad85b43d3e3f51ce882430726ac90e2bcab199983596fce37343ba502c80",
+        "libhmsbeagle/CPU/BeagleCPUPlugin.h": "90400024a15200142b892c5af13c460076b5207bd579e64bb308e9b07af0b0de"
       },
       "required_runtime_flags": [
         "BEAGLE_FLAG_PROCESSOR_CPU",
@@ -41,10 +42,11 @@
         "release CPU category-weight and state-frequency pointer arrays after their rows",
         "runtime CPU feature guard and own MIT 20-state AVX factory in the existing CPU plugin",
         "exact identity-category shortcut in generic20-state partial/partial updates; original scalar path retained for aliases",
-        "release replaced partition derivative scratch buffers using scoped ownership; repeated partition configuration covered by strict LeakSanitizer regression"
+        "release replaced partition derivative scratch buffers using scoped ownership; repeated partition configuration covered by strict LeakSanitizer regression",
+        "CPU plugin factory declaration and definition match the loader's Plugin* function type, with a compile-time type assertion"
       ],
       "excluded_provenance_source": "benchmark/linalg.cpp: MrBayes/PAUP notes; not compiled or shipped",
-      "build_file_manifest": "docs/validation/beagle-sequence-kernels-built-files-20261023.json"
+      "build_file_manifest": "docs/validation/beagle-candidate-selection-built-files-20261026.json"
     }
   ],
   "development_tools": [

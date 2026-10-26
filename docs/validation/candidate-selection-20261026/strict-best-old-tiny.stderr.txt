@@ -1,0 +1,3 @@
+initial_kappa=99.999999000000003 strict_endpoint_gain=3.9212295632751193e-09
+fitted_kappa=99.999999000000003 fitted_sequence=-106.76107834924665
+Transition-only fixture failed to fit exact kappa upper bound

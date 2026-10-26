@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Candidate prefix selection: existing registered cohort, all five methods and all statuses retained; no new independent accuracy cohort.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/performance-adoption-20261022/fresh-aa",
+      "select": "all",
+      "namespace": "fresh-aa-adoption"
+    }
+  ],
+  "substitution_models": [
+    "LG+G4+I"
+  ],
+  "budget_seconds": 60,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "aioi_threads": 1,
+  "timing_epoch": "candidate-selection-publication-20261026-aa-v1",
+  "admission": "Fresh synthetic full-completion controls after original47-AA scope proves too long for180s. Registration precedes generation/outcomes; retain both8/16taxa datasets regardlessresult. Same native code/model, allfive methods; not the original Fig5 population."
+}

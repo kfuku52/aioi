@@ -226,6 +226,8 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
+    // Retain every strictly better evaluated state. Convergence and update-count
+    // tolerances must not discard the best sampled parameter state.
     struct Coordinate {std::string name;double low,high;std::function<double(const SubstitutionParameters&)> get;std::function<void(SubstitutionParameters&,double)> set;};
     std::vector<Coordinate> axes;
     if(report_.alignment.datatype==Datatype::dna&&report_.model.base!="JC") for(unsigned i=0;i<3;++i) axes.push_back({"frequency_logratio",-11.5,11.5,
@@ -245,7 +247,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
             model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
             auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
-            if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
+            if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
         };
         const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
         if(best_score.objective>score.objective+1e-8) ++updates_;
@@ -260,7 +262,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
                 if(!consume()) return false;
                 auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
                 auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
-                if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
+                if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
             };
             const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);
             if(best_score.objective>score.objective+1e-8) ++updates_;

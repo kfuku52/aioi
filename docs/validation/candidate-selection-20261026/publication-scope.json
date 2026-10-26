@@ -1,0 +1,68 @@
+{
+  "schema": "aioi-publication-scope-1",
+  "published_base": "4d037f7f52777900b8e9d5dc4838647b144e23b8",
+  "published_base_version": "0.1.18-dev",
+  "target_version": "0.1.19-dev",
+  "recorded_utc": "2026-10-26T12:01:28.529161+00:00",
+  "product_changes": [
+    {
+      "area": "candidate ranking",
+      "change": "Exact bounded prefixes with inherited tie keys; existing ordered union, exploration, and local-MSC selection retained."
+    },
+    {
+      "area": "CPU dependency factory",
+      "change": "Generated declaration/definition return Plugin* consistently with the loader type, with a compile-time assertion and explicit generated-header build/cache dependencies."
+    },
+    {
+      "area": "sequence parameter fitting",
+      "change": "Retain every strictly better evaluated state in the two fit_sequence best-state callbacks; add a meaningful near-bound regression for a strict gain below 1e-8.",
+      "production_conditions_changed": 2
+    }
+  ],
+  "paired_baseline": {
+    "published_base": "4d037f7f52777900b8e9d5dc4838647b144e23b8",
+    "published_base_version": "0.1.18-dev",
+    "construction": "Published base plus the shared CPU-factory and strict-best sequence parameter retention repairs.",
+    "byte_identical_to_published_base": false,
+    "common_source_sha256": {
+      "cmake/Beagle.cmake": "d20d7684991de27dec130a067a52229229279ec8f7ab7dc35e22a767d29752ed",
+      "src/search/parameters.cpp": "4c7b38455a6a3f611bc87b491762b5bdd0b7691a71baa7796c912d3f6e44877f",
+      "tests/unit/parameter_bounds_tests.cpp": "4cab3b9eb190f13fdaec65aeae18753243b484a68a2e429fc9e7770386ba858c"
+    },
+    "paired_scope": "Prefix ranking and software-version metadata differ; the two correctness repairs are common to both sides."
+  },
+  "parameter_fix": {
+    "baseline_native_and_independent_endpoint_gain": 2.883837169065373e-09,
+    "tiny_fixture_gain": 3.921229563275119e-09,
+    "unchanged": [
+      "parameter bounds",
+      "optimizer stopping tolerances",
+      "update-count thresholds",
+      "evaluation budgets",
+      "scientific objective/model mathematics",
+      "input validation and existing assertions"
+    ],
+    "diagnostic_evidence_sha256": {
+      "strict-best-fix.patch": "89bc9ea83c58a45cf845f5126e45ed38d6137e49ecf761326570da23f21075e2",
+      "strict-best-proof-receipt.json": "5e9ca4c246a469ef5d9c3c9cd182d1e7bc23f814df36c663a3cbfd1fb9ecd1f0",
+      "final-unit-receipt.json": "8bc8410939e4411fa6243465286e0df20e6216ed7f7c42c8c763a660157ae8e6",
+      "fix-applied.json": "1962c3c0bd122681311a9e6d58868acc07839c6edf939cf08a487c8221ef62b4",
+      "probe-run.stderr.log": "30fba1e5faa0f76146b69fd322b054d2c55a16e76375d88746162845209986b0"
+    }
+  },
+  "validation": {
+    "current_delivery": "Only fresh target-version release/reference, strict Clang sanitizer, scalar, input-equivalence, paired CLI, five-method and build-closure receipts establish current completion.",
+    "excluded_history": "validation-history.json",
+    "predecessor_ci": "No predecessor CI success is asserted or substituted for current-source validation.",
+    "analysis_preflight_repair": {
+      "receipt": "audit-import-repair.json",
+      "failed_initial_ledger": "delivery-steps-before-audit-repair.json",
+      "first_attempt_status": "failed-before-row-checks",
+      "before_auditor_sha256": "0ed022fda97ca2ce7ae2172ddc374818cd2a133b3a76245d3d1ea97e93b68154",
+      "after_auditor_sha256": "d7b31e52485db4dd6536bff1b4984c3f5d7218bc513e02e2b8fd66c0f1bf9734",
+      "compiled_source_binaries_libraries_inputs_timings": "unchanged",
+      "numerical_acceptance_criteria": "unchanged",
+      "final_completion": "Read from fresh completed retry receipts; not inferred from the failed initial attempt."
+    }
+  }
+}

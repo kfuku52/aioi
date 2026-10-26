@@ -1,0 +1,8 @@
+{
+  "status": "post-timing-required-audit-repair",
+  "reason": "Unpublished oracle modules absent in fresh source export; use existing published independent Pade pruning and equivalent SciPy Gamma/I validation",
+  "before_sha256": "0ed022fda97ca2ce7ae2172ddc374818cd2a133b3a76245d3d1ea97e93b68154",
+  "after_sha256": "d7b31e52485db4dd6536bff1b4984c3f5d7218bc513e02e2b8fd66c0f1bf9734",
+  "native_binaries_libraries_inputs_and_timing_rows": "unchanged",
+  "repaired_utc": "2026-10-26T12:15:37.591450+00:00"
+}

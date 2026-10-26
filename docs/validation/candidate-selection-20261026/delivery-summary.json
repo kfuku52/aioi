@@ -1,0 +1,130 @@
+{
+  "status": "pass",
+  "version": "0.1.19-dev",
+  "publication_base": "4d037f7f52777900b8e9d5dc4838647b144e23b8",
+  "completed_utc": "2026-10-26T11:56:29.070035+00:00",
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "test_counts": {
+    "release/native-tests": 66,
+    "release/reference-tests": 81,
+    "safety/native-tests": 65,
+    "scalar/native-tests": 66
+  },
+  "installed_engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/bin/aioi",
+    "executable_sha256": "a09245e5cd0b35d39d49e56ede751a4518d21ff1225d63ea6e901e505e442960",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/lib/libhmsbeagle-cpu.41.so": "5d5b6680c0eea49a53a97647f879ff7773701e871dd81d1080fa6cd0a665c1f0",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/lib/libhmsbeagle.1.dylib": "1284a5aca4bb735dee372d9ab37dcc4f6b5659c6c7a98eeead022143debeb69a"
+    }
+  },
+  "paired_baseline": "Published source plus shared CPU-factory and strict-best retention repairs",
+  "control_repair_source_sha256": {
+    "cmake/Beagle.cmake": "d20d7684991de27dec130a067a52229229279ec8f7ab7dc35e22a767d29752ed",
+    "src/search/parameters.cpp": "4c7b38455a6a3f611bc87b491762b5bdd0b7691a71baa7796c912d3f6e44877f",
+    "tests/unit/parameter_bounds_tests.cpp": "4cab3b9eb190f13fdaec65aeae18753243b484a68a2e429fc9e7770386ba858c"
+  },
+  "parameter_retention_conditions_changed": 2,
+  "historical_attempts_excluded_from_current_counts": [
+    "A",
+    "B",
+    "C18",
+    "C19-analysis-preflight"
+  ],
+  "analysis_auditor_sha256": "d7b31e52485db4dd6536bff1b4984c3f5d7218bc513e02e2b8fd66c0f1bf9734",
+  "analysis_helper_sha256": {
+    "conditions_verify.py": "de02db292cc9b624c026d12dc76ac7af3d383660de2e0e533b6e690a495ed653",
+    "edge_speed_aa_verify.py": "02914cded5c4e358c84209625406ef9e5522252fbb7bc9e087c8711e27039001"
+  },
+  "timing_start_utc": {
+    "cli-pairs": "2026-10-26T12:02:06.201252+00:00",
+    "five": "2026-10-26T12:02:44.348066+00:00",
+    "five-aa": "2026-10-26T12:06:34.706000+00:00"
+  },
+  "reused_rows": {
+    "five": 0,
+    "five-aa": 0
+  },
+  "audit_checks": {
+    "five": {
+      "exact_keys_complete_inventories": 560,
+      "independent_RF": 1120,
+      "GeneRax_model_rate_contract": 224,
+      "native_schema_budget_trace_final_DTL": 336,
+      "independent_JC": 336,
+      "fresh_fixed_state": 336,
+      "original_bundle_files": 21
+    },
+    "five-aa": {
+      "exact_keys_complete_inventories": 10,
+      "independent_RF": 20,
+      "GeneRax_model_rate_contract": 4,
+      "native_schema_budget_trace_final_DTL": 6,
+      "independent_AA": 6,
+      "gamma_I": 6,
+      "fresh_fixed_state": 6,
+      "original_bundle_files": 21
+    }
+  },
+  "input_evidence_sha256": {
+    "audit-before-import-repair.py": "0ed022fda97ca2ce7ae2172ddc374818cd2a133b3a76245d3d1ea97e93b68154",
+    "audit-import-failure.log": "de1ea4acf4602d4b343d6439d9ad3e40eb3f85d9e787a005d65468d9f2a985ab",
+    "audit-import-repair.json": "11317584960318ed55653b0f17cca19beb81c61fad3af43a31c9d2bc55e4a9c7",
+    "beagle-built-files.json": "b218928ce057c89d88f3c918c564c2f3873cad545c038b64e5a5cfd245b42576",
+    "cli-attempts.json": "cbdad35f0ea6b8274e431e20236c0db2edefc4d1b13be55da094b4019ab6ad07",
+    "cli-protocol.json": "8ed89a8b1f189fcea7cd13e2f9ce6dc00e666bac28e2e6167c9ef68af22d280d",
+    "cli-summary.json": "d9a412e88abdc339d06d717017f9582dc5305e4c67d59cf3e95d523321e8f3d4",
+    "control-repairs.json": "8e03dfde5563ea2395974f63982f4122ac5ea2976c89ecaafe6a4dd7fbd169bf",
+    "delivery-steps-before-audit-repair.json": "14e9b18951591f7adfb0804f3ab35f8b8f1c68a96b9cc3a50b364a4220bf37d3",
+    "delivery-steps.json": "ada68b512e53b4c84d9990fc2c5291c43df821b87b3ffb99d1aafaaacea6a507",
+    "five-aa-audit.json": "dba42b8ff8758c8a1370bd77a5c911635e7ca370cb92be83c0af27f8842e3db0",
+    "five-aa-protocol.json": "1e11703277b820a1a1e837c29a0eb638554624db2388a58c716d88e6a26456e4",
+    "five-aa-results.json": "b2d2b135622bda6748a1fb08b7d7f56df2e2e34e293a13c3f0867cc3bf95bb20",
+    "five-aa-summary.json": "20c13e25cd3228db2597f93d003f0d849287a79d6d89d0d1eae85d8e1bd3e146",
+    "five-audit.json": "c2b4b4217a51436e7cc76993ada5f0a6447987e70a760a2d55d3cd68ae3a3a81",
+    "five-protocol.json": "65852a15a9187826a72fadc1f416267db12c75e14d60a97305932a06df838e89",
+    "five-results.json": "25a2d1e5381625590977a0ba588f264ccd0bf9a6c88896d456dfa698758f0fd7",
+    "five-summary.json": "b6ef6ab30950c8203ba949780be57abf5616e77f7120c4cc00612364e818b043",
+    "input-equivalence.json": "4c76905a1f6831cf199faaff67ef778edd69c6a5d8ef53871d917c89d0242abe",
+    "input-relocation.json": "d82dbf110b6241e830fdcef53210e2594cf7b0f3c25d669f942c48cbaa418269",
+    "kernel.json": "558aeaa1e4efcb0f1db928077f728c9592cbdedf59651659df84274c15cc0f25",
+    "publication-base.json": "bc751acbc0d887a359acc966e2abb9d5f70bc7eef5fb0966e419462c57fd94bf",
+    "publication-scope.json": "1c37d6907d57570a328200d8eafae542b1e54ca3a42bad081b9a1678f4bcd911",
+    "release-receipt.json": "5821f2d5dfb83af424372e0eb61a8da4fdc9ceb9173d102e4c5621f5d62ee24c",
+    "safety-receipt.json": "7a90846bc428fcd93984f28db7794d28b4fdfa221772988465f104358db5c9df",
+    "safety-toolchain.json": "df82cf868aaba902c7aad387b60ae4ca5abbffe9ccb04be597739e37021cd9ac",
+    "safety.Dockerfile": "9f065cf26f64927703f3ad7e209c71a933375b3561d32407d084a7c904f327a2",
+    "scalar-receipt.json": "bc5f5b8a6fb4c5dfaf08403a14b9b345b9dbe2f28a014c8bff20e65e7b3f95e3",
+    "strict-best-application.json": "1962c3c0bd122681311a9e6d58868acc07839c6edf939cf08a487c8221ef62b4",
+    "strict-best-endpoint-probe.txt": "30fba1e5faa0f76146b69fd322b054d2c55a16e76375d88746162845209986b0",
+    "strict-best-final-unit.json": "8bc8410939e4411fa6243465286e0df20e6216ed7f7c42c8c763a660157ae8e6",
+    "strict-best-fix.patch": "89bc9ea83c58a45cf845f5126e45ed38d6137e49ecf761326570da23f21075e2",
+    "strict-best-fixed-tiny.stderr.txt": "8d95d5c88381de0bb0f7fc7af5423082fa08d05347c3d298975e74a804ec2ca3",
+    "strict-best-old-tiny.stderr.txt": "26f34277b32355e91fa4a0e4b1c28c98c62909102b0b724824a7c22384b41af8",
+    "strict-best-proof.json": "5e9ca4c246a469ef5d9c3c9cd182d1e7bc23f814df36c663a3cbfd1fb9ecd1f0",
+    "validation-history.json": "b85484d6d657a866764191e326467a06a5dc1983d0ccbd05cb0659ad125a1c10"
+  },
+  "benchmark_sha256": {
+    "driver.cpp": "c325a352106ee8bf9901a54818889d487d262b279236c0d9d704a3e384e9512d",
+    "measure_kernel.py": "a681aa5a1559f2fef2478407972b6e71e048f3480e7550f8ef5592b331d0b682",
+    "cli_pairs.py": "f7fc818ffac491d3ddb365f62074a490da7966e3b47b1d169509704a086f43ff",
+    "audit.py": "d7b31e52485db4dd6536bff1b4984c3f5d7218bc513e02e2b8fd66c0f1bf9734",
+    "five_suite.json": "25bc016f9f2f63fe38e352cb15649c2183f6b876b12de446c3a8021e7a326b57",
+    "five_aa_suite.json": "c5c7851d75974f3a1c7572bd37c3e1acfa67703091bc0fd615b67acb2abf4487",
+    "beagle_manifest.py": "2ceb8ceb362092e337db3301b19e5b1a4dcb00ca91016ba3549811b4847539ef",
+    "verify_input_equivalence.py": "6a28ddb5b59e92175d8e44c7ebc97dcfebd04b09e83d4d06f1e4b5e2952f77fb",
+    "common_repairs.patch": "5f1dc6d2258b55ae07026278a7a99d0e4c5ef337afc65d239a5d714c9f494f99"
+  },
+  "renderer_sha256": "3be35a24586fe9f0205fea9d7be2ccaa86483ef2f8388186465470fe9237a5a9"
+}

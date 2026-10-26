@@ -150,12 +150,32 @@ def engine(path):
 
 
 def relocated(p, base):
-    """Historical manifests may name the previous repository location."""
+    """Relocate historical names while preserving verified cohort file links."""
     p = Path(p)
+    base = Path(base).resolve()
+
+    def current_cohort(path):
+        try:
+            return base / path.relative_to(base)
+        except ValueError:
+            pass
+        # Resolve only a cohort-directory alias. Keep the remaining lexical
+        # tail, whose file or directory links are checked against saved hashes.
+        for prefix in (path, *path.parents):
+            if prefix.resolve() == base:
+                return base / path.relative_to(prefix)
+        return None
+
+    if p.is_absolute():
+        current = current_cohort(p)
+        if current is not None:
+            return current
     marker = '/benchmarks/results/'
     if marker in str(p):
-        p = ROOT / 'benchmarks/results' / str(p).split(marker, 1)[1]
-    return p if p.is_absolute() else base / p
+        p = ROOT / 'benchmarks/results' / str(p).rsplit(marker, 1)[1]
+    p = p if p.is_absolute() else base / p
+    current = current_cohort(p)
+    return p if current is None else current
 
 
 def datasets(recipe):

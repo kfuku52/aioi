@@ -1,0 +1,37 @@
+{
+  "status": "matched-corrected-control",
+  "published_base": "4d037f7f52777900b8e9d5dc4838647b144e23b8",
+  "recorded_utc": "2026-10-26T11:55:12.663704+00:00",
+  "scope": "Control and candidate share CPU factory function-type and strict-best sequence parameter retention repairs; paired timing isolates prefix ranking and version metadata. Control is not byte-unchanged published main.",
+  "common_source_sha256": {
+    "cmake/Beagle.cmake": "d20d7684991de27dec130a067a52229229279ec8f7ab7dc35e22a767d29752ed",
+    "src/search/parameters.cpp": "4c7b38455a6a3f611bc87b491762b5bdd0b7691a71baa7796c912d3f6e44877f",
+    "tests/unit/parameter_bounds_tests.cpp": "4cab3b9eb190f13fdaec65aeae18753243b484a68a2e429fc9e7770386ba858c"
+  },
+  "diagnostic_evidence": {
+    "strict_best": "5e9ca4c246a469ef5d9c3c9cd182d1e7bc23f814df36c663a3cbfd1fb9ecd1f0",
+    "strict_best_patch": "89bc9ea83c58a45cf845f5126e45ed38d6137e49ecf761326570da23f21075e2",
+    "strict_best_final_unit": "8bc8410939e4411fa6243465286e0df20e6216ed7f7c42c8c763a660157ae8e6"
+  },
+  "unchanged": "Parameter bounds, stopping and update-count thresholds, model mathematics, evaluation budgets and input validation",
+  "reproducer_patch": {
+    "path": "benchmarks/candidate_selection_20261026/common_repairs.patch",
+    "base_sha": "4d037f7f52777900b8e9d5dc4838647b144e23b8",
+    "sha256": "5f1dc6d2258b55ae07026278a7a99d0e4c5ef337afc65d239a5d714c9f494f99",
+    "paths": [
+      "cmake/Beagle.cmake",
+      "src/search/parameters.cpp",
+      "tests/unit/parameter_bounds_tests.cpp"
+    ],
+    "published_file_sha256": {
+      "cmake/Beagle.cmake": "2cabbf871835ca3a9ba77c5279ef75c8dfbd95b8b6b936c9f19e99a76bce742a",
+      "src/search/parameters.cpp": "9fa4691c247e6339b0b0c2630674c563474c7d06d435e0825c650538c70fabe3",
+      "tests/unit/parameter_bounds_tests.cpp": "2730ec0f27a84e8bcc32a2ea1de9a6c3cc95af63b060030439f643836449d0bc"
+    },
+    "corrected_file_sha256": {
+      "cmake/Beagle.cmake": "d20d7684991de27dec130a067a52229229279ec8f7ab7dc35e22a767d29752ed",
+      "src/search/parameters.cpp": "4c7b38455a6a3f611bc87b491762b5bdd0b7691a71baa7796c912d3f6e44877f",
+      "tests/unit/parameter_bounds_tests.cpp": "4cab3b9eb190f13fdaec65aeae18753243b484a68a2e429fc9e7770386ba858c"
+    }
+  }
+}

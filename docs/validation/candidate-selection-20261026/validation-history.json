@@ -1,0 +1,103 @@
+{
+  "schema": "aioi-validation-history-1",
+  "status": "historical-excluded",
+  "current_version": "0.1.19-dev",
+  "current_delivery_receipts_only": true,
+  "recorded_utc": "2026-10-26T12:01:28.527209+00:00",
+  "scope": "Earlier unsuccessful source configurations and the current source analysis-import preflight failure; none is counted as a successful final check.",
+  "attempts": [
+    {
+      "id": "A",
+      "workspace": "cpu-selection-push-20261026",
+      "source_version": "0.1.17-dev",
+      "compiler": "GNU 13.3.0, Linux arm64",
+      "status": "abandoned-unpublished-composite",
+      "planned_tests": 65,
+      "completed_delivery": false,
+      "counts_toward_current_delivery": false,
+      "failure": "ml_bounds_contract reached its existing 60-second reconstruction subprocess ceiling (60.08 seconds observed).",
+      "completion": "Abandoned composite configuration; no complete successful CTest/delivery claim.",
+      "evidence_sha256": {
+        "abandoned-safety-attempt.json": "c2a907b0f63cf745ae15f2c04c7c65333062b4a979dddac6d9013455a26e6217",
+        "superseded.json": "1b0b1f58f93e8cefa02d834f396166960b79440a62ab3ad3c31b61a26ffa4e4e"
+      }
+    },
+    {
+      "id": "B",
+      "workspace": "candidate-selection-publication-20261026",
+      "source_version": "0.1.16-dev",
+      "compiler": "Clang 18, Linux aarch64, AddressSanitizer/UndefinedBehaviorSanitizer",
+      "status": "failed-cpu-factory-function-type",
+      "planned_tests": 65,
+      "test_results": {
+        "passed": 29,
+        "failed": 36,
+        "unfinished": 0
+      },
+      "completed_delivery": false,
+      "counts_toward_current_delivery": false,
+      "failure": "CPU plugin initializer returned void* while the loader called it through a Plugin* function pointer; strict function-type UBSan failed.",
+      "native_tests_exit_code": 8,
+      "evidence_sha256": {
+        "safety/receipt.json": "1b3c326ba3146bda086c3b7cdb5606272d820f7aeb5c28f046b9f29f6112973b",
+        "safety/native-tests.log": "735afe7e6dc5e8d7f9b35ca998de46c5ac47c4d6c3c383e9de3685c272763d83",
+        "safety-toolchain.json": "df82cf868aaba902c7aad387b60ae4ca5abbffe9ccb04be597739e37021cd9ac"
+      }
+    },
+    {
+      "id": "C18",
+      "workspace": "candidate-selection-release-20261026",
+      "source_version": "0.1.18-dev",
+      "compiler": "Clang 18, Linux aarch64, AddressSanitizer/UndefinedBehaviorSanitizer",
+      "status": "failed-parameter-best-state-retention",
+      "planned_tests": 65,
+      "test_results": {
+        "passed": 64,
+        "failed": 1,
+        "unfinished": 0
+      },
+      "completed_delivery": false,
+      "counts_toward_current_delivery": false,
+      "failure": "parameter_bounds_correctness did not retain the exact kappa upper-bound state. The factory repair was present, but a valid strict gain below 1e-8 was discarded by best-state retention.",
+      "native_tests_exit_code": 8,
+      "evidence_sha256": {
+        "safety/receipt.json": "dbcca402bd029963d583427b163c81eeeb519bbf9642d281093d2444a909d5ed",
+        "safety/native-tests.log": "357dc7f090bfd80292c60e5323111b55b5b672d9e254a7471eedbe59669868c5",
+        "safety-toolchain.json": "df82cf868aaba902c7aad387b60ae4ca5abbffe9ccb04be597739e37021cd9ac"
+      }
+    },
+    {
+      "id": "C19-analysis-preflight",
+      "workspace": "candidate-selection-release-v19-20261026",
+      "source_version": "0.1.19-dev",
+      "stage": "five-method post-timing audit import preflight",
+      "status": "failed-analysis-import-preflight",
+      "planned_rows": 560,
+      "row_checks_completed": 0,
+      "exit_code": 1,
+      "completed_delivery": false,
+      "counts_toward_current_delivery": false,
+      "failure": "A missing development-only oracle import stopped the initial auditor before any row checks.",
+      "repair": "Use the existing published independent AA pruning helper and equivalent SciPy Gamma/I calculation; keep numerical acceptance criteria unchanged.",
+      "before_auditor_sha256": "0ed022fda97ca2ce7ae2172ddc374818cd2a133b3a76245d3d1ea97e93b68154",
+      "after_auditor_sha256": "d7b31e52485db4dd6536bff1b4984c3f5d7218bc513e02e2b8fd66c0f1bf9734",
+      "unchanged": [
+        "native binaries",
+        "runtime libraries",
+        "registered inputs",
+        "timing rows",
+        "numerical acceptance criteria"
+      ],
+      "successful_retry_policy": "Only newly completed required audit receipts with the repaired auditor count toward final delivery.",
+      "evidence_sha256": {
+        "audit-before-import-repair.py": "0ed022fda97ca2ce7ae2172ddc374818cd2a133b3a76245d3d1ea97e93b68154",
+        "audit-import-repair.json": "11317584960318ed55653b0f17cca19beb81c61fad3af43a31c9d2bc55e4a9c7",
+        "five-audit.log": "de1ea4acf4602d4b343d6439d9ad3e40eb3f85d9e787a005d65468d9f2a985ab",
+        "delivery-steps-before-audit-repair.json": "14e9b18951591f7adfb0804f3ab35f8b8f1c68a96b9cc3a50b364a4220bf37d3"
+      },
+      "published_evidence_names": {
+        "five-audit.log": "audit-import-failure.log"
+      }
+    }
+  ]
+}

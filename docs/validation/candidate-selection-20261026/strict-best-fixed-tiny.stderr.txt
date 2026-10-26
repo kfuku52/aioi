@@ -1,0 +1,2 @@
+initial_kappa=99.999999000000003 strict_endpoint_gain=3.9212295632751193e-09
+fitted_kappa=100 fitted_sequence=-106.76107834532542

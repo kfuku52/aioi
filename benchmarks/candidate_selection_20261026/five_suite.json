@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "Candidate prefix selection: existing registered cohort, all five methods and all statuses retained; no new independent accuracy cohort.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/inside-reuse-heldout",
+      "select": "all",
+      "namespace": "inside"
+    },
+    {
+      "directory": "benchmarks/results/generax-ml-heldout",
+      "select": "DL-first-four-families",
+      "namespace": "dl"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "candidate-selection-publication-20261026-standing-v1"
+}

@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/audit.py", line 9, in <module>
+    from fig5_pilot_verify import likelihood, gamma_error
+ModuleNotFoundError: No module named 'fig5_pilot_verify'

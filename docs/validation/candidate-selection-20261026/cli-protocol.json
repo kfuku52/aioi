@@ -1,0 +1,85 @@
+{
+  "config": {
+    "schema": "aioi-five-method-suite-1",
+    "description": "\u56fa\u5b9a\u3055\u308c\u305f\u56de\u5e30\u6bd4\u8f03\u3002\u65e2\u5b58\u30b3\u30db\u30fc\u30c8\u306e\u518d\u5229\u7528\u3067\u3042\u308a\u3001\u65b0\u3057\u3044\u672a\u4f7f\u7528\u30c7\u30fc\u30bf\u3067\u306f\u306a\u3044\u3002",
+    "sources": [
+      {
+        "directory": "benchmarks/results/inside-reuse-heldout",
+        "select": "all",
+        "namespace": "inside"
+      },
+      {
+        "directory": "benchmarks/results/generax-ml-heldout",
+        "select": "DL-first-four-families",
+        "namespace": "dl"
+      }
+    ],
+    "budget_seconds": 60.0,
+    "aioi_total_cap": 500000,
+    "repetitions": 1,
+    "seed": 0,
+    "spr_radius": 5,
+    "timing_epoch": "candidate-selection-publication-cli-20261026-v1"
+  },
+  "dataset": {
+    "id": "inside:dtlx-03-eta0-n100",
+    "family": "inside:dtlx-03",
+    "suite": "DTLX",
+    "sites": 100,
+    "start": "NJ",
+    "eta_true": 0,
+    "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03",
+    "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.fasta",
+    "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.NJ.nwk",
+    "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.G.nwk",
+    "genes": 20,
+    "species": 16,
+    "original_id": "dtlx-03-eta0-n100",
+    "paths": {
+      "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/species.nwk",
+      "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/mapping.tsv",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.NJ.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.fasta",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.G.nwk"
+    },
+    "model": "JC",
+    "mapping_link": "g000 S09\ng001 S04\ng002 S05\ng003 S05\ng004 S05\ng005 S06\ng006 S06\ng007 S06\ng008 S06\ng009 S06\ng010 S08\ng011 S06\ng012 S10\ng013 S03\ng014 S04\ng015 S05\ng016 S00\ng017 S14\ng018 S13\ng019 S06\n"
+  },
+  "engines": {
+    "baseline": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build/aioi",
+      "executable_sha256": "c50e46c49659afd2df2abbc8a35d85bf257670ac7122bc6999095336956cd687",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build/lib/libhmsbeagle-cpu.41.so": "b3b06e4b7abc2f8b051552d6dc1e3e3a2e98500d3615f6026dce4f62e74647a6",
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      }
+    },
+    "candidate": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/bin/aioi",
+      "executable_sha256": "a09245e5cd0b35d39d49e56ede751a4518d21ff1225d63ea6e901e505e442960",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/lib/libhmsbeagle-cpu.41.so": "5d5b6680c0eea49a53a97647f879ff7773701e871dd81d1080fa6cd0a665c1f0",
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/lib/libhmsbeagle.1.dylib": "1284a5aca4bb735dee372d9ab37dcc4f6b5659c6c7a98eeead022143debeb69a"
+      }
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "repetitions": 7,
+  "warmups": 1,
+  "selection": "Maximum genes among 100-site standing inputs, then lexical ID; all native methods",
+  "scope": "Inherited standing inputs; fixed identical work/evaluation budget; no new accuracy cohort",
+  "driver_sha256": "f7fc818ffac491d3ddb365f62074a490da7966e3b47b1d169509704a086f43ff",
+  "collector_sha256": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049"
+}

@@ -1,0 +1,101 @@
+--- a/cmake/Beagle.cmake
++++ b/cmake/Beagle.cmake
+@@ -174,6 +174,24 @@
+ option(AIOI_ENABLE_CPU_SIMD "Enable runtime guarded 20-state CPU SIMD" ON)
+ set(aioi_beagle_avx20 OFF)
+ file(READ "${beagle_src}/CPU/BeagleCPUPlugin.cpp" cpu_plugin_source)
++# Match the CPU factory declaration and definition to its loader function type.
++file(SHA256 "${beagle_src}/CPU/BeagleCPUPlugin.h" aioi_cpu_plugin_header_hash)
++if(NOT aioi_cpu_plugin_header_hash STREQUAL "90400024a15200142b892c5af13c460076b5207bd579e64bb308e9b07af0b0de")
++    message(FATAL_ERROR "BEAGLE CPU plugin declaration differs from audited commit")
++endif()
++file(READ "${beagle_src}/CPU/BeagleCPUPlugin.h" cpu_plugin_header)
++string(REPLACE "void* plugin_init(void);" "beagle::plugin::Plugin* plugin_init(void);"
++    cpu_plugin_header "${cpu_plugin_header}")
++file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h"
++    CONTENT "${cpu_plugin_header}" @ONLY)
++string(REPLACE "void* plugin_init(void){" "beagle::plugin::Plugin* plugin_init(void){"
++    cpu_plugin_source "${cpu_plugin_source}")
++string(REPLACE "#include <iostream>" "#include <iostream>\n#include <type_traits>"
++    cpu_plugin_source "${cpu_plugin_source}")
++string(APPEND cpu_plugin_source [=[
++static_assert(std::is_same<decltype(&plugin_init), beagle::plugin::plugin_init_func>::value,
++              "BEAGLE CPU plugin factory must match its loader function type");
++]=])
+ if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+     include(CheckCXXCompilerFlag)
+     check_cxx_compiler_flag("-mavx" aioi_has_mavx)
+@@ -192,11 +210,12 @@
+ # A newly introduced include overlay is not in an existing Ninja/Make depfile.
+ # Explicitly invalidate the CPU object when the generated header changes.
+ set_property(SOURCE "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
+-    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
++    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp"
++    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h")
+ if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "(^|/)ccache$")
+     # A direct-mode manifest from before this include overlay existed can still
+     # point at the upstream header. Bind the generated input explicitly too.
+-    set(beagle_ccache_inputs "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
++    set(beagle_ccache_inputs "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp:${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h")
+     if(DEFINED ENV{CCACHE_EXTRAFILES} AND NOT "$ENV{CCACHE_EXTRAFILES}" STREQUAL "")
+         string(APPEND beagle_ccache_inputs ":$ENV{CCACHE_EXTRAFILES}")
+     endif()
+--- a/src/search/parameters.cpp
++++ b/src/search/parameters.cpp
+@@ -226,6 +226,8 @@
+     auto consume=[&]() {if(evaluations>=budget) return false;++evaluations;++trials_;progress_poll();return true;};
+     // Sequence likelihood is independent of reconciliation parameters. Updating
+     // Q/ASRV invalidates every transition matrix before the next pruning pass.
++    // Retain every strictly better evaluated state. Convergence and update-count
++    // tolerances must not discard the best sampled parameter state.
+     struct Coordinate {std::string name;double low,high;std::function<double(const SubstitutionParameters&)> get;std::function<void(SubstitutionParameters&,double)> set;};
+     std::vector<Coordinate> axes;
+     if(report_.alignment.datatype==Datatype::dna&&report_.model.base!="JC") for(unsigned i=0;i<3;++i) axes.push_back({"frequency_logratio",-11.5,11.5,
+@@ -245,7 +247,7 @@
+             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
+             model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
+             auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
+-            if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
++            if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
+         };
+         const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
+         if(best_score.objective>score.objective+1e-8) ++updates_;
+@@ -260,7 +262,7 @@
+                 if(!consume()) return false;
+                 auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
+                 auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
+-                if(f>best_score.objective+1e-8) {best_parameters=candidate;best_score=s;}return true;
++                if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
+             };
+             const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);
+             if(best_score.objective>score.objective+1e-8) ++updates_;
+--- a/tests/unit/parameter_bounds_tests.cpp
++++ b/tests/unit/parameter_bounds_tests.cpp
+@@ -24,6 +24,20 @@
+     const auto independent=aioi::reference_sequence_log_likelihood(tree,aioi::compress_patterns(report.alignment),
+         aioi::make_substitution(report.model,aioi::Datatype::dna,parameters));
+     if(std::abs(score.sequence-independent)>1e-8) throw std::runtime_error("Bounded parameter score differs from independent pruning");
++    // A strict likelihood gain below the convergence threshold must still
++    // retain the best evaluated boundary state, rather than the near-bound seed.
++    parameters=aioi::SubstitutionParameters{};parameters.kappa=99.999999;
++    sequence.set_substitution(aioi::make_substitution(report.model,aioi::Datatype::dna,parameters));
++    score=aioi::score_tree(tree,sequence,nullptr,0);used=1;
++    auto endpoint=parameters;endpoint.kappa=100;
++    const auto endpoint_score=aioi::reference_sequence_log_likelihood(tree,aioi::compress_patterns(report.alignment),
++        aioi::make_substitution(report.model,aioi::Datatype::dna,endpoint));
++    const double small_gain=endpoint_score-score.sequence;
++    if(!(small_gain>0&&small_gain<1e-8)) throw std::runtime_error("Near-bound fixture must have a strict sub-threshold improvement");
++    aioi::ParameterEstimator near_bound(report,{},"uniform",true,false,parameters,rates,backend,model);
++    if(!near_bound.fit_sequence(tree,score,used,10000)) throw std::runtime_error("Near-bound fixture exhausted its budget");
++    if(parameters.kappa!=100) throw std::runtime_error("Strict sub-threshold gain discarded the exact kappa upper bound");
++    if(std::abs(score.sequence-endpoint_score)>1e-10) throw std::runtime_error("Near-bound fitted score differs from independent endpoint pruning");
+     // Clipping belongs to the internal producer, not external input validation.
+     parameters.kappa=100.0000001;bool rejected=false;
+     try {aioi::ParameterEstimator invalid(report,{},"uniform",true,false,parameters,rates,backend,model);}
+@@ -36,5 +50,5 @@
+         catch(const aioi::Error& e) {rejected=e.code()==aioi::ExitCode::input;}
+         if(!rejected) throw std::runtime_error("Out-of-range user exchangeability was accepted");
+     }
+-    std::cout<<"HKY boundary fit/reconstruction/independent pruning and strict external bounds verified\n";
++    std::cout<<"HKY boundary fit/reconstruction/sub-threshold best state/independent pruning and strict external bounds verified\n";
+ }catch(const std::exception& error) {std::cerr<<error.what()<<'\n';return 1;}}

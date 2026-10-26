@@ -14,6 +14,10 @@ with guarded AVX. benchmark/linalg.cpp, with MrBayes/PAUP
 provenance notes, is not compiled or shipped. See docs/dependency_audit.md and
 cmake/Beagle.cmake for the exact build boundary.
 
+The generated CPU plugin declaration and definition return Plugin*,
+matching the dynamic loader function type; a compile-time type assertion
+guards that contract. The pinned upstream archive remains unchanged.
+
 Other linked dependencies are the C++ standard library and OS runtime.
 CMake and optional development-only Python oracles are not runtime dependencies.
 No nwkit, binding, Rust or GPL/AGPL product source is linked in the final subset.

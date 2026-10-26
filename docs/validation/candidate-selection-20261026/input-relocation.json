@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "mode": "symlink-original-cohorts",
+  "copied_or_rewritten_manifests": false,
+  "links": [
+    {
+      "path": "benchmarks/results/inside-reuse-heldout",
+      "target": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout"
+    },
+    {
+      "path": "benchmarks/results/generax-ml-heldout",
+      "target": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout"
+    },
+    {
+      "path": "benchmarks/results/performance-adoption-20261022/fresh-aa",
+      "target": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa"
+    }
+  ]
+}

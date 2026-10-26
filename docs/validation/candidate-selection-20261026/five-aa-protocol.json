@@ -1,0 +1,110 @@
+{
+  "config": {
+    "schema": "aioi-five-method-suite-1",
+    "description": "Candidate prefix selection: existing registered cohort, all five methods and all statuses retained; no new independent accuracy cohort.",
+    "sources": [
+      {
+        "directory": "benchmarks/results/performance-adoption-20261022/fresh-aa",
+        "select": "all",
+        "namespace": "fresh-aa-adoption"
+      }
+    ],
+    "substitution_models": [
+      "LG+G4+I"
+    ],
+    "budget_seconds": 60,
+    "aioi_total_cap": 500000,
+    "repetitions": 1,
+    "seed": 0,
+    "spr_radius": 5,
+    "aioi_threads": 1,
+    "timing_epoch": "candidate-selection-publication-20261026-aa-v1",
+    "admission": "Fresh synthetic full-completion controls after original47-AA scope proves too long for180s. Registration precedes generation/outcomes; retain both8/16taxa datasets regardlessresult. Same native code/model, allfive methods; not the original Fig5 population."
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/bin/aioi",
+      "executable_sha256": "a09245e5cd0b35d39d49e56ede751a4518d21ff1225d63ea6e901e505e442960",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/lib/libhmsbeagle-cpu.41.so": "5d5b6680c0eea49a53a97647f879ff7773701e871dd81d1080fa6cd0a665c1f0",
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/lib/libhmsbeagle.1.dylib": "1284a5aca4bb735dee372d9ab37dcc4f6b5659c6c7a98eeead022143debeb69a"
+      }
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+      "libraries": {}
+    }
+  },
+  "datasets": [
+    {
+      "id": "fresh-aa-adoption:AA-8",
+      "family": "fresh-aa-adoption:AA-8",
+      "suite": "synthetic-AA-completion",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "sites": 1024,
+      "genes": 8,
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/truth.nwk",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta",
+      "original_id": "AA-8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/truth.nwk"
+      },
+      "species": 8,
+      "mapping_link": "g0 s0\ng1 s1\ng2 s2\ng3 s3\ng4 s4\ng5 s5\ng6 s6\ng7 s7\n"
+    },
+    {
+      "id": "fresh-aa-adoption:AA-16",
+      "family": "fresh-aa-adoption:AA-16",
+      "suite": "synthetic-AA-completion",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "sites": 1024,
+      "genes": 16,
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/truth.nwk",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/initial.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/alignment.fasta",
+      "original_id": "AA-16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa16/truth.nwk"
+      },
+      "species": 16,
+      "mapping_link": "g0 s0\ng1 s1\ng2 s2\ng3 s3\ng4 s4\ng5 s5\ng6 s6\ng7 s7\ng8 s8\ng9 s9\ng10 s10\ng11 s11\ng12 s12\ng13 s13\ng14 s14\ng15 s15\n"
+    }
+  ],
+  "source_sha256": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+  "analysis_sha256": {
+    "conditions_metrics.py": "978a4ec349469cd42fe3e14da61bc5a7c2aed845e11280e01debdb1b402158f8",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943"
+  },
+  "wall_protocol": "Single process, common deadline; convergence allowed; no extraction from killed/late runs",
+  "reuse": "Exact execution key and complete output checksum inventory. Analysis/true tree excluded from inference identity.",
+  "input_selection": "Fresh synthetic full-completion controls after original47-AA scope proves too long for180s. Registration precedes generation/outcomes; retain both8/16taxa datasets regardlessresult. Same native code/model, allfive methods; not the original Fig5 population."
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Both candidate and published-control exports receive the same common optimizer correctness repair and regression",
+  "changed_files": [
+    "source/src/search/parameters.cpp",
+    "source/tests/unit/parameter_bounds_tests.cpp",
+    "control-source/src/search/parameters.cpp",
+    "control-source/tests/unit/parameter_bounds_tests.cpp"
+  ],
+  "production_conditions_changed": 2,
+  "baseline_native_and_independent_endpoint_gain": 2.883837169065373e-09,
+  "tiny_fixture_gain": 3.921229563275119e-09,
+  "proof": "strict-best-proof-receipt.json"
+}

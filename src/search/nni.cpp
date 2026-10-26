@@ -4,6 +4,7 @@
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
 #include "aioi/optimize.hpp"
+#include "aioi/detail/candidate_selection.hpp"
 #include <algorithm>
 #include <cmath>
 #include <set>
@@ -154,7 +155,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     }
     SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);result.evaluations=1;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.18-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.19-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr) {
         if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
@@ -339,8 +340,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             std::iota(indices.begin(),indices.end(),0);
             auto add=[&](std::size_t id) {if(std::find(selected.begin(),selected.end(),id)==selected.end()) selected.push_back(id);};
             for(unsigned criterion=0;criterion<3;++criterion) {
-                std::stable_sort(indices.begin(),indices.end(),[&](auto a,auto b) {const auto& x=ranked[a].score;const auto& y=ranked[b].score;return criterion==0?x.objective>y.objective:criterion==1?x.sequence>y.sequence:x.reconciliation>y.reconciliation;});
                 const auto count=criterion==0?options.candidate_refinements:std::min<std::size_t>(4,options.candidate_refinements);
+                detail::candidate_score_prefix(indices,ranked,criterion,count);
                 for(std::size_t i=0;i<std::min(count,indices.size());++i) add(indices[i]);
             }
             if(options.candidate_refinements&&model.local_msc&&!ranked.empty()) {
@@ -401,8 +402,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // is still a bounded neighborhood check, not a global certificate.
             std::vector<std::size_t> ids(ranked.size()),rescue;std::iota(ids.begin(),ids.end(),0);
             for(unsigned criterion=0;criterion<3;++criterion) {
-                std::stable_sort(ids.begin(),ids.end(),[&](auto a,auto b) {const auto& x=ranked[a].score;const auto& y=ranked[b].score;return criterion==0?x.objective>y.objective:criterion==1?x.sequence>y.sequence:x.reconciliation>y.reconciliation;});
                 const auto count=criterion==0?std::size_t{32}:std::size_t{8};
+                detail::candidate_score_prefix(ids,ranked,criterion,count);
                 for(std::size_t j=0;j<std::min(count,ids.size());++j) if(std::find(rescue.begin(),rescue.end(),ids[j])==rescue.end()) rescue.push_back(ids[j]);
             }
             for(auto i:rescue) {

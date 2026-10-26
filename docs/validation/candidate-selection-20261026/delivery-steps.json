@@ -1,0 +1,259 @@
+[
+  {
+    "name": "release",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/large_aa_full_20261023/delivery.py",
+      "release",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release",
+      "--beagle",
+      "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "--version",
+      "0.1.19-dev",
+      "--cmake",
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--ctest",
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T11:55:13.830110+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release.log"
+  },
+  {
+    "name": "control-configure",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "-S",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-source",
+      "-B",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build",
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_TESTING=OFF",
+      "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+      "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T11:56:29.075105+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-configure.log"
+  },
+  {
+    "name": "control-build",
+    "argv": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build",
+      "--target",
+      "aioi",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T11:56:29.465363+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build.log"
+  },
+  {
+    "name": "safety-toolchain",
+    "argv": [
+      "docker",
+      "build",
+      "--progress=plain",
+      "--file",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/toolchain/Dockerfile",
+      "--tag",
+      "local/aioi-safety-clang:20261026",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/toolchain"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T11:56:46.411455+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/safety-toolchain.log"
+  },
+  {
+    "name": "safety",
+    "argv": [
+      "docker",
+      "run",
+      "--rm",
+      "--network",
+      "none",
+      "--env",
+      "CC=/usr/bin/clang",
+      "--env",
+      "CXX=/usr/bin/clang++",
+      "--user",
+      "501:20",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source,dst=/work/source,readonly",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412,dst=/work/beagle,readonly",
+      "--mount",
+      "type=bind,src=/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026,dst=/work/output",
+      "--entrypoint",
+      "/opt/conda/bin/python3",
+      "local/aioi-safety-clang:20261026",
+      "/work/source/benchmarks/large_aa_full_20261023/delivery.py",
+      "safety",
+      "/work/output/safety",
+      "--beagle",
+      "/work/beagle",
+      "--version",
+      "0.1.19-dev",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T11:56:46.965895+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/safety.log"
+  },
+  {
+    "name": "scalar",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/large_aa_full_20261023/delivery.py",
+      "scalar",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/scalar",
+      "--beagle",
+      "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "--version",
+      "0.1.19-dev",
+      "--cmake",
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--ctest",
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--parallel",
+      "4"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:01:10.673271+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/scalar.log"
+  },
+  {
+    "name": "input-equivalence",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/verify_input_equivalence.py",
+      "--source",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source",
+      "--control",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-source",
+      "--assets",
+      "/opt/benchmark/user/repos/aioi",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/input-equivalence.json"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:02:05.915973+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/input-equivalence.log"
+  },
+  {
+    "name": "cli-pairs",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/cli_pairs.py",
+      "--baseline",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/control-build/aioi",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/bin/aioi",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/cli-pairs"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:02:06.201252+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/cli-pairs.log"
+  },
+  {
+    "name": "five",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/generax/fair_compare.py",
+      "--suite",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/five_suite.json",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/bin/aioi",
+      "--generax",
+      "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five",
+      "--cache",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-cache",
+      "--no-import"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:02:44.348066+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five.log"
+  },
+  {
+    "name": "five-aa",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/generax/fair_compare.py",
+      "--suite",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/five_aa_suite.json",
+      "--aioi",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/install/bin/aioi",
+      "--generax",
+      "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-aa",
+      "--cache",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-aa-cache",
+      "--no-import"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:06:34.706000+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-aa.log"
+  },
+  {
+    "name": "five-audit",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/audit.py",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five",
+      "--source",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-audit.json"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:16:23.486857+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-audit-retry1.log"
+  },
+  {
+    "name": "five-aa-audit",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/audit.py",
+      "--directory",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-aa",
+      "--source",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-aa-audit.json"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:16:39.500552+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/five-aa-audit-retry1.log"
+  },
+  {
+    "name": "beagle-manifest",
+    "argv": [
+      "/opt/benchmark/python/bin/python3",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/benchmarks/candidate_selection_20261026/beagle_manifest.py",
+      "--source",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source",
+      "--beagle",
+      "/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "--release",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/release/build",
+      "--safety",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/safety/build",
+      "--output",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/source/docs/validation/beagle-candidate-selection-built-files-20261026.json"
+    ],
+    "exit_code": 0,
+    "started_utc": "2026-10-26T12:16:40.573278+00:00",
+    "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/candidate-selection-release-v19-20261026/beagle-manifest-retry1.log"
+  }
+]

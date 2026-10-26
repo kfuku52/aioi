@@ -158,3 +158,20 @@ RHEL8 `pthread_create` loader failure. The same linkage prerequisite is applied
 to the frozen timing baseline. No external likelihood-library code is copied
 or linked. See the [Intel report](intel_beagle_compact_20261025.md) for source
 hashes, measurements, validation and platform limits.
+
+
+## CPU plugin factory type (2026-10-26)
+
+The generated CPU plugin header and implementation both return
+`beagle::plugin::Plugin*` from `plugin_init(void)`, matching the pinned loader's
+`plugin_init_func` type. A compile-time type assertion guards the declaration
+and definition. The original header SHA-256 is checked before generating the
+overlay; the original pinned archive is unchanged. The generated header is an
+explicit object dependency and an additional ccache input.
+
+The current source/object/overlay/library closure is recorded in
+`validation/beagle-candidate-selection-built-files-20261026.json`. Its reducer
+checks that the generated header, rather than the original declaration, appears
+in active compiler dependencies. It records actual Darwin arm64 Release and
+Linux aarch64 Clang18 ASan/UBSan phases; historical x86 builds are not evidence
+for this publication.

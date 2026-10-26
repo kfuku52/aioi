@@ -1,3 +1,37 @@
+## Candidate prefix ranking (0.1.19-dev, 2026-10-26)
+
+Actual installed binary SHA-256 `a09245e5cd0b35d39d49e56ede751a4518d21ff1225d63ea6e901e505e442960`. Host: Apple M2 Max; macOS-27.0.1-arm64-arm-64bit; one worker. Timing start dates, source/dependency fingerprints, and reuse provenance are preserved in the [delivery summary](validation/candidate-selection-20261026/delivery-summary.json).
+
+The measured candidate includes exact prefix ranking, the CPU-factory function-type repair, and the two-condition strict-best parameter-retention repair. Separate paired timings use a matched corrected control based on published 0.1.18-dev with both correctness repairs shared; those timings are not a comparison against byte-unchanged published main ([control record](validation/candidate-selection-20261026/control-repairs.json)). Only this source's fresh receipts and successful final audits supply current pass counts. Earlier A/B/C18 failures and the initial C19 analysis-import failure remain [excluded attempts](validation/candidate-selection-20261026/validation-history.json); the [analysis repair](validation/candidate-selection-20261026/audit-import-repair.json) changed no binaries, inputs, timing rows, or numerical acceptance criteria.
+
+112 inputs / 20 families, 560 planned slots. States: success=560, partial=0, failed=0, timeout=0, missing=0, unavailable=0, late-output=0, output-error=0, cache-error=0. Reused rows=0. Common eligible input/repetition pairs=112 across 20 families; all-success pairs=112.
+
+| Method | Success / partial / other / planned | Reused | Common RF | Family-mean wall s | Family-mean peak MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 0 / 0 / 112 | 0 | 0.1300 | 0.1757 | 11.265 |
+| GeneRax DTL | 112 / 0 / 0 / 112 | 0 | 0.0981 | 0.1819 | 11.308 |
+| aioi DL | 112 / 0 / 0 / 112 | 0 | 0.1336 | 0.2987 | 6.645 |
+| aioi DTL | 112 / 0 / 0 / 112 | 0 | 0.1046 | 0.3048 | 6.642 |
+| aioi DTLX | 112 / 0 / 0 / 112 | 0 | 0.0866 | 0.9199 | 8.254 |
+
+[Protocol](validation/candidate-selection-20261026/five-protocol.json), [all rows](validation/candidate-selection-20261026/five-results.json), [full summary](validation/candidate-selection-20261026/five-summary.json), [independent audit](validation/candidate-selection-20261026/five-audit.json).
+
+Existing registered LG+G4+I controls:
+
+2 inputs / 2 families, 10 planned slots. States: success=10, partial=0, failed=0, timeout=0, missing=0, unavailable=0, late-output=0, output-error=0, cache-error=0. Reused rows=0. Common eligible input/repetition pairs=2 across 2 families; all-success pairs=2.
+
+| Method | Success / partial / other / planned | Reused | Common RF | Family-mean wall s | Family-mean peak MiB |
+|---|---:|---:|---:|---:|---:|
+| GeneRax DL | 2 / 0 / 0 / 2 | 0 | 0.0000 | 18.1934 | 19.242 |
+| GeneRax DTL | 2 / 0 / 0 / 2 | 0 | 0.0000 | 17.9607 | 19.719 |
+| aioi DL | 2 / 0 / 0 / 2 | 0 | 0.0000 | 15.9669 | 62.008 |
+| aioi DTL | 2 / 0 / 0 / 2 | 0 | 0.0000 | 16.1970 | 61.789 |
+| aioi DTLX | 2 / 0 / 0 / 2 | 0 | 0.0000 | 35.3378 | 65.320 |
+
+[Protocol](validation/candidate-selection-20261026/five-aa-protocol.json), [all rows](validation/candidate-selection-20261026/five-aa-results.json), [full summary](validation/candidate-selection-20261026/five-aa-summary.json), [independent audit](validation/candidate-selection-20261026/five-aa-audit.json).
+
+One worker; a common 60-second whole-command wall ceiling; aioi total counted-evaluation cap 500,000, 100 rounds, K=24, SPR radius=5, seed=0; one repeat per input. RF, wall time, and per-command peak RSS first average within each family on the common eligible set, then weight families equally. A common wall ceiling does not match consumed wall time, CPU time, or likelihood-evaluation counts. Every status and denominator is retained; verified partial outputs are explicit, while killed/late outputs are excluded from metrics. These inherited cohorts are regression/control comparisons, not a new independent accuracy cohort. Common eligible sets may include verified partial output; all-success denominators are shown separately. All non-success slots, if any, remain visible; this AA run has 0 timeouts. Any reused rows are counted above and retain their original timing provenance in the full row inventory. One-repeat panels do not establish a general speed ranking. See the [performance report](candidate_selection_performance_20261026.md) for fresh paired controls and separate historical kernel evidence.
+
 <!-- BEGIN AA TRANSITION TRIAL 20261026 -->
 ## 検証記録の公開、0.1.18-dev（2026-10-26）
 

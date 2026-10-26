@@ -1,0 +1,10 @@
+{
+  "base_sha": "4d037f7f52777900b8e9d5dc4838647b144e23b8",
+  "base_version": "0.1.18-dev",
+  "version": "0.1.19-dev",
+  "remote": "origin",
+  "destination": "refs/heads/main",
+  "local_head": "0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f",
+  "recorded_utc": "2026-10-26T11:39:19.698533+00:00",
+  "scope": "Exact candidate prefix selection, regression coverage, and CPU factory function type contract; actual published main is the baseline; strict-best sequence parameter retention repair and matched corrected control"
+}

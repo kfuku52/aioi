@@ -174,6 +174,24 @@ add_library(aioi_beagle SHARED
 option(AIOI_ENABLE_CPU_SIMD "Enable runtime guarded 20-state CPU SIMD" ON)
 set(aioi_beagle_avx20 OFF)
 file(READ "${beagle_src}/CPU/BeagleCPUPlugin.cpp" cpu_plugin_source)
+# Match the CPU factory declaration and definition to its loader function type.
+file(SHA256 "${beagle_src}/CPU/BeagleCPUPlugin.h" aioi_cpu_plugin_header_hash)
+if(NOT aioi_cpu_plugin_header_hash STREQUAL "90400024a15200142b892c5af13c460076b5207bd579e64bb308e9b07af0b0de")
+    message(FATAL_ERROR "BEAGLE CPU plugin declaration differs from audited commit")
+endif()
+file(READ "${beagle_src}/CPU/BeagleCPUPlugin.h" cpu_plugin_header)
+string(REPLACE "void* plugin_init(void);" "beagle::plugin::Plugin* plugin_init(void);"
+    cpu_plugin_header "${cpu_plugin_header}")
+file(CONFIGURE OUTPUT "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h"
+    CONTENT "${cpu_plugin_header}" @ONLY)
+string(REPLACE "void* plugin_init(void){" "beagle::plugin::Plugin* plugin_init(void){"
+    cpu_plugin_source "${cpu_plugin_source}")
+string(REPLACE "#include <iostream>" "#include <iostream>\n#include <type_traits>"
+    cpu_plugin_source "${cpu_plugin_source}")
+string(APPEND cpu_plugin_source [=[
+static_assert(std::is_same<decltype(&plugin_init), beagle::plugin::plugin_init_func>::value,
+              "BEAGLE CPU plugin factory must match its loader function type");
+]=])
 if(AIOI_ENABLE_CPU_SIMD AND CMAKE_SYSTEM_PROCESSOR MATCHES "^(x86_64|AMD64|amd64)$" AND CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     include(CheckCXXCompilerFlag)
     check_cxx_compiler_flag("-mavx" aioi_has_mavx)
@@ -192,11 +210,12 @@ endif()
 # A newly introduced include overlay is not in an existing Ninja/Make depfile.
 # Explicitly invalidate the CPU object when the generated header changes.
 set_property(SOURCE "${CMAKE_BINARY_DIR}/beagle-overlay/BeagleCPUPlugin.cpp" APPEND PROPERTY OBJECT_DEPENDS
-    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
+    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp"
+    "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h")
 if(CMAKE_CXX_COMPILER_LAUNCHER MATCHES "(^|/)ccache$")
     # A direct-mode manifest from before this include overlay existed can still
     # point at the upstream header. Bind the generated input explicitly too.
-    set(beagle_ccache_inputs "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp")
+    set(beagle_ccache_inputs "${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUImpl.hpp:${CMAKE_BINARY_DIR}/beagle-overlay/libhmsbeagle/CPU/BeagleCPUPlugin.h")
     if(DEFINED ENV{CCACHE_EXTRAFILES} AND NOT "$ENV{CCACHE_EXTRAFILES}" STREQUAL "")
         string(APPEND beagle_ccache_inputs ":$ENV{CCACHE_EXTRAFILES}")
     endif()

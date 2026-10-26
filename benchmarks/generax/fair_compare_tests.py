@@ -55,6 +55,117 @@ class FairComparisonTests(unittest.TestCase):
             cfg['sources'][0]['manifest']='../five-datasets.json'
             with self.assertRaises(ValueError):f.datasets(cfg)
 
+    def relocation_dataset(self, folder, absolute=False):
+        family = folder / 'family'
+        family.mkdir(parents=True)
+        texts = {'species.nwk': '(A,B);', 'initial.nwk': '(a,b);',
+                 'truth.nwk': '(a,b);', 'mapping.tsv': 'gene\tspecies\na\tA\nb\tB\n',
+                 'alignment.fasta': '>a\nACGT\n>b\nAGGT\n'}
+        for name, text in texts.items():
+            (family / name).write_text(text)
+        directory = family if absolute else Path('family')
+        # Omit truth to exercise its default from the already relocated folder.
+        record = dict(id='default', family='f', suite='DL', sites=4, genes=2,
+                      directory=str(directory), alignment=str(directory / 'alignment.fasta'),
+                      initial=str(directory / 'initial.nwk'), eta_true=0)
+        f.dump(folder / 'datasets.json', [record])
+        f.dump(folder / 'input-sha256.json',
+               {'family/' + name: f.sha(family / name) for name in texts})
+        return dict(sources=[dict(directory='benchmarks/results/cohort',
+                                  select='all', namespace='test')])
+
+    def test_relocation_keeps_ordinary_paths_and_lexical_tails(self):
+        base = (self.root / 'ordinary').resolve()
+        expected = base / 'family/alignment.fasta'
+        for path in ['family/alignment.fasta', expected]:
+            self.assertEqual(f.relocated(path, base), expected)
+        lexical = base / 'family/../family/alignment.fasta'
+        self.assertEqual(f.relocated(lexical, base), lexical)
+        outside = (self.root / 'outside.nwk').resolve()
+        self.assertEqual(f.relocated(outside, base), outside)
+
+    def test_nested_export_default_truth_relocation_is_idempotent(self):
+        root = self.root / 'benchmarks/results/publication/source'
+        base = root / 'benchmarks/results/cohort'
+        cfg = self.relocation_dataset(base)
+        with patch.object(f, 'ROOT', root):
+            row = f.datasets(cfg)[0]
+            self.assertEqual(Path(row['paths']['truth']), (base / 'family/truth.nwk').resolve())
+            for path in row['paths'].values():
+                once = f.relocated(path, base)
+                self.assertEqual(once, Path(path))
+                self.assertEqual(f.relocated(once, base), once)
+
+    def test_symlinked_cohort_relocation_keeps_hash_validation(self):
+        base = (self.root / 'benchmarks/results/cohort').resolve()
+        cfg = self.relocation_dataset(base, absolute=True)
+        root = self.root / 'benchmarks/results/publication/source'
+        alias = root / 'benchmarks/results/cohort'
+        alias.parent.mkdir(parents=True)
+        alias.symlink_to(base, target_is_directory=True)
+        with patch.object(f, 'ROOT', root):
+            row = f.datasets(cfg)[0]
+            for path in row['paths'].values():
+                self.assertEqual(Path(path).parent, base / 'family')
+                self.assertEqual(f.relocated(path, alias), Path(path))
+            alignment = base / 'family/alignment.fasta'
+            original = alignment.read_bytes()
+            alignment.write_bytes(original + b'changed')
+            with self.assertRaisesRegex(ValueError, 'Input mutation'):
+                f.datasets(cfg)
+            alignment.write_bytes(original)
+            alignment.unlink()
+            with self.assertRaises(FileNotFoundError):
+                f.datasets(cfg)
+
+    def test_historical_nested_relocation_uses_last_cohort_marker(self):
+        root = self.root / 'benchmarks/results/publication/source'
+        base = root / 'benchmarks/results/cohort'
+        with patch.object(f, 'ROOT', root):
+            for old in ['/prior/repo/benchmarks/results/cohort/family/truth.nwk',
+                        '/prior/repo/benchmarks/results/old-export/source/benchmarks/results/cohort/family/truth.nwk',
+                        'saved/benchmarks/results/cohort/family/truth.nwk']:
+                expected = base.resolve() / 'family/truth.nwk'
+                self.assertEqual(f.relocated(old, base), expected)
+                self.assertEqual(f.relocated(expected, base), expected)
+
+    def test_external_file_link_preserves_registered_bytes(self):
+        base = (self.root / 'cohort').resolve()
+        cfg = self.relocation_dataset(base, absolute=True)
+        cfg['sources'][0]['directory'] = 'cohort'
+        alignment = base / 'family/alignment.fasta'
+        original = alignment.read_bytes()
+        external = self.root / 'shared/alignment.fasta'
+        external.parent.mkdir()
+        external.write_bytes(original)
+        alignment.unlink()
+        alignment.symlink_to(external.resolve())
+        with patch.object(f, 'ROOT', self.root):
+            row = f.datasets(cfg)[0]
+            self.assertEqual(Path(row['paths']['alignment']), alignment)
+            self.assertTrue(Path(row['paths']['alignment']).is_symlink())
+            external.write_bytes(original + b'changed')
+            with self.assertRaisesRegex(ValueError, 'Input mutation'):
+                f.datasets(cfg)
+            external.unlink()
+            with self.assertRaises(FileNotFoundError):
+                f.datasets(cfg)
+
+    def test_registered_source_alias_outside_root_keeps_absolute_paths(self):
+        base = (self.root / 'shared-cohort').resolve()
+        cfg = self.relocation_dataset(base, absolute=True)
+        alias = self.root / 'cohort-alias'
+        alias.symlink_to(base, target_is_directory=True)
+        cfg['sources'][0]['directory'] = str(alias)
+        root = self.root / 'export'
+        root.mkdir()
+        with patch.object(f, 'ROOT', root):
+            row = f.datasets(cfg)[0]
+            for path in row['paths'].values():
+                self.assertEqual(Path(path).parent, base / 'family')
+            alias_path = alias / 'family/alignment.fasta'
+            self.assertEqual(f.relocated(alias_path, base), base / 'family/alignment.fasta')
+
     def test_truth_and_aliases_do_not_invalidate_inference(self):
         before = self.key()
         Path(self.d['paths']['truth']).write_text('different truth')

@@ -1,0 +1,58 @@
+{
+  "started_utc": "2026-10-26T11:47:12.179570+00:00",
+  "source_sha256": {
+    "src/search/parameters.cpp": "4c7b38455a6a3f611bc87b491762b5bdd0b7691a71baa7796c912d3f6e44877f",
+    "tests/unit/parameter_bounds_tests.cpp": "4cab3b9eb190f13fdaec65aeae18753243b484a68a2e429fc9e7770386ba858c"
+  },
+  "commands": [
+    {
+      "label": "final-compile-object",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/work/newsource/include",
+        "-c",
+        "/work/newsource/src/search/parameters.cpp",
+        "-o",
+        "/work/diag/final_parameters.o"
+      ],
+      "exit_code": 0,
+      "seconds": 2.554909084000002
+    },
+    {
+      "label": "final-compile-unit",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/work/newsource/include",
+        "/work/newsource/tests/unit/parameter_bounds_tests.cpp",
+        "/work/diag/final_parameters.o",
+        "/work/output/safety/build/libaioi_core.a",
+        "/work/output/safety/build/lib/libhmsbeagle.so.1",
+        "-Wl,-rpath,/work/output/safety/build/lib",
+        "-ldl",
+        "-o",
+        "/work/diag/final_parameter_bounds_tests"
+      ],
+      "exit_code": 0,
+      "seconds": 1.123299166999999
+    },
+    {
+      "label": "final-run-unit",
+      "argv": [
+        "/work/diag/final_parameter_bounds_tests"
+      ],
+      "exit_code": 0,
+      "seconds": 0.017970999999988635
+    }
+  ],
+  "status": "pass"
+}

@@ -1,0 +1,125 @@
+{
+  "started_utc": "2026-10-26T11:45:59.426973+00:00",
+  "source_sha256": {
+    "parameters_strict_best.cpp": "120bfaa00c2fbe6cdecc4d9d9562d6cf5227e5a54e3be23cfa430f881cf1aa21",
+    "parameter_bounds_original.cpp": "2730ec0f27a84e8bcc32a2ea1de9a6c3cc95af63b060030439f643836449d0bc",
+    "parameter_bounds_tiny_gain.cpp": "615f4210ac3da312f3faf74c7232123dca62065ee9ebe237794db67d6ce3f2c3"
+  },
+  "commands": [
+    {
+      "label": "compile-fixed-object",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/work/source/include",
+        "-c",
+        "/work/diag/parameters_strict_best.cpp",
+        "-o",
+        "/work/diag/parameters_strict_best.o"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "seconds": 2.6009320840000214
+    },
+    {
+      "label": "compile-baseline-tiny",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/work/source/include",
+        "/work/diag/parameter_bounds_tiny_gain.cpp",
+        "/work/output/safety/build/libaioi_core.a",
+        "/work/output/safety/build/lib/libhmsbeagle.so.1",
+        "-Wl,-rpath,/work/output/safety/build/lib",
+        "-ldl",
+        "-o",
+        "/work/diag/baseline-tiny"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "seconds": 1.10436787499998
+    },
+    {
+      "label": "run-baseline-tiny",
+      "argv": [
+        "/work/diag/baseline-tiny"
+      ],
+      "exit_code": 1,
+      "expected": 1,
+      "seconds": 0.017221791999986635
+    },
+    {
+      "label": "compile-fixed-original",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/work/source/include",
+        "/work/diag/parameter_bounds_original.cpp",
+        "/work/diag/parameters_strict_best.o",
+        "/work/output/safety/build/libaioi_core.a",
+        "/work/output/safety/build/lib/libhmsbeagle.so.1",
+        "-Wl,-rpath,/work/output/safety/build/lib",
+        "-ldl",
+        "-o",
+        "/work/diag/fixed-original"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "seconds": 1.0706246669999757
+    },
+    {
+      "label": "run-fixed-original",
+      "argv": [
+        "/work/diag/fixed-original"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "seconds": 0.01871783300001084
+    },
+    {
+      "label": "compile-fixed-tiny",
+      "argv": [
+        "/usr/bin/clang++",
+        "-std=c++20",
+        "-g",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/work/source/include",
+        "/work/diag/parameter_bounds_tiny_gain.cpp",
+        "/work/diag/parameters_strict_best.o",
+        "/work/output/safety/build/libaioi_core.a",
+        "/work/output/safety/build/lib/libhmsbeagle.so.1",
+        "-Wl,-rpath,/work/output/safety/build/lib",
+        "-ldl",
+        "-o",
+        "/work/diag/fixed-tiny"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "seconds": 1.0599515010000005
+    },
+    {
+      "label": "run-fixed-tiny",
+      "argv": [
+        "/work/diag/fixed-tiny"
+      ],
+      "exit_code": 0,
+      "expected": 0,
+      "seconds": 0.017380791999983103
+    }
+  ],
+  "status": "pass"
+}

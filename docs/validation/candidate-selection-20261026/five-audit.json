@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "rows": 560,
+  "datasets": 112,
+  "families": 20,
+  "statuses": {
+    "success": 560
+  },
+  "reused": 0,
+  "checks": {
+    "exact_keys_complete_inventories": 560,
+    "independent_RF": 1120,
+    "GeneRax_model_rate_contract": 224,
+    "native_schema_budget_trace_final_DTL": 336,
+    "independent_JC": 336,
+    "fresh_fixed_state": 336,
+    "original_bundle_files": 21
+  },
+  "maximum_absolute_errors": {
+    "independent_JC": 1.1823431123048067e-11,
+    "independent_AA": 0.0,
+    "gamma_I": 0.0,
+    "fresh_state": 1.8189894035458565e-12
+  },
+  "audit_sha256": "d7b31e52485db4dd6536bff1b4984c3f5d7218bc513e02e2b8fd66c0f1bf9734",
+  "sequence_helper_sha256": "de02db292cc9b624c026d12dc76ac7af3d383660de2e0e533b6e690a495ed653",
+  "inventory_sha256": "348e2b2dcca192f0ea6625fe2b5d15ab7a5cc55df9bccdb43240379b3dc35e46"
+}

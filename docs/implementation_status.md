@@ -1,5 +1,15 @@
 # Implementation status
 
+## Candidate prefix ranking (0.1.19-dev, 2026-10-26)
+
+Native refinement/rescue use exact bounded prefix ranking with inherited tie keys; ordered union, exploration, and the separate local-MSC stable-sort path remain unchanged. NaN candidate scores return numerical error exit 4 before indices change. The portable regression covers 5,762 ordered-prefix/union comparisons plus 180 NaN checks.
+
+Delivered against predecessor `4d037f7f52777900b8e9d5dc4838647b144e23b8`: release/native-tests: 66/66 passed; release/reference-tests: 81/81 passed; safety/native-tests: 65/65 passed; scalar/native-tests: 66/66 passed; release/scalar installation contracts and strict Linux sanitizer checks passed. All 24 fresh paired CLI controls, including warmups, preserved scientific records, trees, and search transcripts. Historical isolated-kernel reduction was 50.6–97.8%; this is not a whole-inference speedup claim.
+
+This version also fixes two sequence-fitting best-state retention conditions and adds a regression for a strict likelihood gain below `1e-8`; bounds, stopping/update-count tolerances, and budgets remain unchanged. Paired timing uses published 0.1.18-dev plus the same CPU-factory and retention repairs on both sides ([control record](validation/candidate-selection-20261026/control-repairs.json)). Earlier A/B/C18 failures and C19's failed analysis-import preflight are [excluded history](validation/candidate-selection-20261026/validation-history.json), not passed checks. The successful final audits use the repaired auditor recorded in the report.
+
+Fresh standing panel: success=560, partial=0, failed=0, timeout=0, missing=0, unavailable=0, late-output=0, output-error=0, cache-error=0; 112/112 common pairs, 0 reused rows. Existing AA controls: success=10, partial=0, failed=0, timeout=0, missing=0, unavailable=0, late-output=0, output-error=0, cache-error=0; 2/2 common pairs, 0 reused rows. All ten AA slots are retained. The [report](candidate_selection_performance_20261026.md) contains actual paired ratios, full five-method tables, evidence, budgets, and limits.
+
 <!-- BEGIN AA TRANSITION TRIAL 20261026 -->
 ## AA遷移行列の候補検証と0.1.18-dev公開検証（2026-10-26）
 
