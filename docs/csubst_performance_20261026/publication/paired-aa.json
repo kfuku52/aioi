@@ -1,0 +1,425 @@
+{
+  "raw_pairs": [
+    {
+      "tips": 16,
+      "sites": 512,
+      "rep": 0,
+      "wall_ratio": 0.8655505643116103,
+      "values": {
+        "before": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.646180042
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        },
+        "after": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.5593015
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        }
+      }
+    },
+    {
+      "tips": 16,
+      "sites": 512,
+      "rep": 1,
+      "wall_ratio": 0.8856560609684426,
+      "values": {
+        "after": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.552673959
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        },
+        "before": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.62402775
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        }
+      }
+    },
+    {
+      "tips": 16,
+      "sites": 512,
+      "rep": 2,
+      "wall_ratio": 0.8463150850079361,
+      "values": {
+        "before": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.629762791
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        },
+        "after": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.53297775
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        }
+      }
+    },
+    {
+      "tips": 16,
+      "sites": 512,
+      "rep": 3,
+      "wall_ratio": 0.8801459000466805,
+      "values": {
+        "after": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.548435083
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        },
+        "before": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.623118375
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        }
+      }
+    },
+    {
+      "tips": 16,
+      "sites": 512,
+      "rep": 4,
+      "wall_ratio": 0.8399074635731953,
+      "values": {
+        "before": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.639700084
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        },
+        "after": {
+          "mode": "measure",
+          "tips": 16,
+          "sites": 512,
+          "patterns": 512,
+          "edits": 177,
+          "count": 1416,
+          "digest": 8136256653057910994,
+          "seconds": [
+            0.537288875
+          ],
+          "digests": [
+            7245383470781950801
+          ]
+        }
+      }
+    },
+    {
+      "tips": 64,
+      "sites": 1024,
+      "rep": 0,
+      "wall_ratio": 0.8961149799177192,
+      "values": {
+        "before": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.595987833
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        },
+        "after": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.534073625
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        }
+      }
+    },
+    {
+      "tips": 64,
+      "sites": 1024,
+      "rep": 1,
+      "wall_ratio": 0.925444002208607,
+      "values": {
+        "after": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.54654575
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        },
+        "before": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.590576792
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        }
+      }
+    },
+    {
+      "tips": 64,
+      "sites": 1024,
+      "rep": 2,
+      "wall_ratio": 0.9171061995827051,
+      "values": {
+        "before": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.594268917
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        },
+        "after": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.545007708
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        }
+      }
+    },
+    {
+      "tips": 64,
+      "sites": 1024,
+      "rep": 3,
+      "wall_ratio": 1.0197294207770626,
+      "values": {
+        "after": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.602522
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        },
+        "before": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.590864584
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        }
+      }
+    },
+    {
+      "tips": 64,
+      "sites": 1024,
+      "rep": 4,
+      "wall_ratio": 0.9111223175442954,
+      "values": {
+        "before": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.594704042
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        },
+        "after": {
+          "mode": "measure",
+          "tips": 64,
+          "sites": 1024,
+          "patterns": 1024,
+          "edits": 58,
+          "count": 464,
+          "digest": 9933322411538331770,
+          "seconds": [
+            0.541848125
+          ],
+          "digests": [
+            11366891579302624249
+          ]
+        }
+      }
+    }
+  ],
+  "summary": [
+    {
+      "tips": 16,
+      "sites": 512,
+      "pairs": 5,
+      "before_median": 0.629762791,
+      "after_median": 0.548435083,
+      "ratio_median": 0.8655505643116103,
+      "repeat_95_ci": [
+        0.8399074635731953,
+        0.8856560609684426
+      ],
+      "ratios": [
+        0.8655505643116103,
+        0.8856560609684426,
+        0.8463150850079361,
+        0.8801459000466805,
+        0.8399074635731953
+      ]
+    },
+    {
+      "tips": 64,
+      "sites": 1024,
+      "pairs": 5,
+      "before_median": 0.594268917,
+      "after_median": 0.545007708,
+      "ratio_median": 0.9171061995827051,
+      "repeat_95_ci": [
+        0.8961149799177192,
+        1.0197294207770626
+      ],
+      "ratios": [
+        0.8961149799177192,
+        0.925444002208607,
+        0.9171061995827051,
+        1.0197294207770626,
+        0.9111223175442954
+      ]
+    }
+  ],
+  "scope": "Fixed work, one excluded identical warmup round per process, five alternating process pairs per size. Inner wall only."
+}

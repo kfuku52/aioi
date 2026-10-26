@@ -1,0 +1,49 @@
+{
+  "registered_utc": "2026-10-26T05:56:07.275246+00:00",
+  "baseline": "frozen current dirty aioi tree; baseline-manifest.json",
+  "candidates": [
+    "01_propagation",
+    "02_row_schedule",
+    "03_projection"
+  ],
+  "cells": {
+    "models": [
+      "JC",
+      "GTR+G4+I",
+      "LG+G4+I"
+    ],
+    "tip_site_sizes": [
+      [
+        16,
+        512
+      ],
+      [
+        64,
+        1024
+      ]
+    ],
+    "seed": 2026102637
+  },
+  "calibration": "baseline-only8 edits; set edits ceil(8*0.25/measured seconds), clamp8..512",
+  "repetitions": {
+    "selection": 7,
+    "confirmation": 7,
+    "warmup": "one excluded identical operation round per process"
+  },
+  "correctness": "raw full-profile IEEE bits and returned values equal baseline; independent pruning and derivative finite differences; all timed output digests/work match",
+  "selection_gate": "at least one cell paired median inner wall ratio<=0.95 and bootstrap median95% upper<1; no cell median>1.05",
+  "confirmation_gate": "same gates on independent confirmation; combined changes require their own confirmation; reject numerically differing variants before timing",
+  "host": "Apple M2 Max, AppleClang21 Release -O3 -DNDEBUG; shared host with preserved aioi PID7913 and desktop activity; no idle/pinned claim",
+  "boundaries": "edge kernel improvement not total inference claim; all560 five-method regression after adoption; paired CLI controls separately; no product deps/model changes",
+  "files": {
+    "99_combined.patch": "5289fd5092a546a4462e31e0e52667d063200173c59699bf43bf44f541e77b0f",
+    "03_projection.patch": "998fd7fa541fb7c48f2e98624307cb7ced9d8561cbb65b8ea3fe7a0cd4b30cff",
+    "experiment.py": "60dd7408811053c356f806e2787ee57f0396de386458712d22f26c76d600c51f",
+    "01_propagation.patch": "7cefe090b5523047cba6a5871936d0fa8cb85ab0283ec8a2c584b9aace30c41c",
+    "02_row_schedule.patch": "2a767c9725f2b08566ee83ecaada9a77d78b509ca834e7fc2327b4dfc0005136",
+    "prepare_contractions.py": "b05d3bcfed5dcfccb6c2ad7adf3c161d51133f51a0d88b60d9ee47896787de93",
+    "csubst_audit.md": "e13700aaf625b63282f80a434c8ab37c0d694300dcea7e3ef2c2116b0c610b42",
+    "contraction_replay.cpp": "d8fc333e7a297bb4cfc45998888640a9e8cb21ea654791fb7305d20883cbde29",
+    "standing.py": "80e437bff91d0edc76a2026eed9db4af58ad7e5aed0e45b3563aa8d3be0b006a"
+  }
+}

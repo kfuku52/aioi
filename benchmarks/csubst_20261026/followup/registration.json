@@ -1,0 +1,47 @@
+{
+  "registered_utc": "2026-10-26T06:13:54.457455+00:00",
+  "stage": "new followup based on original failed/inconclusive selection; preserve all126pairs",
+  "baseline": "../csubst-20261026/baseline-source and build-csubst-baseline-20261026 immutable; identical original harness object and baseline binary reused",
+  "variants": [
+    "01_aa_propagation",
+    "02_aa_propagation_projection"
+  ],
+  "scope": "AA-only20state loop specialization; exact original DNA computation retained; no model/scientific defaults or dependencies changed",
+  "cells": {
+    "models": [
+      "JC",
+      "GTR+G4+I",
+      "LG+G4+I"
+    ],
+    "tip_site_sizes": [
+      [
+        16,
+        512
+      ],
+      [
+        64,
+        1024
+      ]
+    ],
+    "seed": 2026102637
+  },
+  "calibration": "baseline-only8edits, ceil(8*1.0/measured_inner_seconds),clamp8..8192",
+  "repetitions": {
+    "selection": 9,
+    "confirmation": 9,
+    "excluded_warmup_round_per_process": 1
+  },
+  "numerical_gate": "full raw IEEE profile/evaluate/gradient/Hessian bit identity plus independent pruning and finite differences on same8models2shapes3phases",
+  "performance_gate": "at least one of6cells median paired inner wall ratio<=0.95 with95% bootstrap upper<1; no cell median>1.05; unchanged gate for independent confirmation",
+  "choice_among_passing": "minimum geometric mean of median ratios on both AA cells, then lexical variantID; model/methods never selected by accuracy",
+  "planned_selection_pairs": 108,
+  "planned_confirmation_pairs_if_passing": 54,
+  "timing_conditions": "Shared M2 Max host; same compiler flags/deterministic inputs/work; serialized via shared gateway; unrelated running jobs preserved. Processwall/CPU/RSS separate from inner wall. No total inference or population claim.",
+  "files": {
+    "experiment.py": "09f5387c0b3117da1386b3c67cde8ec9ec67553d34c1697b1a5ff9f790513790",
+    "01_aa_propagation.patch": "ae21347ed75fa1e8b29cabbc1e550a664e71153c1c7a942fca22b4093dc65695",
+    "pipeline.py": "8fc4fb410b0b9f4c80839b34b84e17b1390414e82aeeb498bdf3d42478d507e7",
+    "02_aa_propagation_projection.patch": "34da4e830d18831e63a653122ffe2abfd8b737c7b719f8089b8260789a8899c9",
+    "prepare.py": "4c7e95fae402ff2763057d044df419be708b07338d204278763d60d625b13256"
+  }
+}

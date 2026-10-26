@@ -1,0 +1,11 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -444,7 +444,7 @@
+         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
+         for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+             const auto k=site*cats+cat,offset=k*substitution.states;
+-            for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
++            for(unsigned i=0;i<substitution.states;++i) for(unsigned j=0;j<substitution.states;++j) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
+             m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
+         }
+         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);

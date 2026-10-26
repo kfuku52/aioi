@@ -1,5 +1,66 @@
 # Implementation status
 
+<!-- BEGIN CSUBST PERFORMANCE 20261026 -->
+## Portable AA publication,0.1.16-dev (2026-10-26)
+
+Ported only the selected fixed20-state propagation/projection loops to published
+main 44c2fed7a494, preserving its x86 kernels, leaf specialization,
+caches and APIs. Release native 64/64, additional development-only
+references 10/10, full Debug-O1 ASan/UBSan 64/64 and the installed
+CLI/JSON/trace/history version contract pass on macOS arm64. Leak detection is off;
+Linux remains a CI check. All21 original-bundle hashes match. The first standing
+launch failed before inference on symlink path validation; exact input copies
+repair the fixture, and only that stage is retried. Its failure log is retained.
+Sixteen complete-profile comparisons (8,861,832 values) are bit-identical
+to the published-base control. Two prespecified AA sizes each have five new paired
+process measurements; the detailed report preserves every ratio and limitation.
+The actual publication binary refreshes all560 standing all-five rows with reuse0;
+statuses are {'success': 560, 'partial': 0, 'failed': 0, 'timeout': 0, 'missing': 0, 'unavailable': 0, 'late-output': 0, 'cache-error': 0}. [Publication evidence](csubst_performance_20261026/publication/receipt.json)
+and [report](csubst_performance_20261026.md) distinguish this epoch from the original
+worktree experiment retained below. No original whole-inference speed percentage
+is reassigned to this later base.
+
+### Original frozen-workspace study (separate historical epoch)
+
+## CSUBST layout optimization (2026-10-26 JST)
+
+Adopted fixed20-state propagation and projection loops after three generic trials
+failed their preregistered gates. Original/follow-up experiments retain288 paired
+fixed-work measurements, all exact. The complete-profile comparison covers
+53,170,992 values across eight DNA/AA models, two tree shapes, cache/model/release
+and zero/denormal boundaries. Independent nine-pair confirmation reduces AA
+edge-profile workload wall time11.54%/10.52%; DNA ratios are1.011–1.022.
+
+Actual Release native52/52 and all10 reference tests pass: the first run was61/62;
+its document reference failed solely because the snapshot omitted the preserved
+bundle. An unchanged22-file validation copy in both snapshots repairs that test;
+only the failed1/1 was rerun. Focused ASan/UBSan4/4 pass, leak detection off on Mac.
+Native product build/runtime retain no Python dependency; reference Python is
+explicitly development-only.
+
+Complete JC controls finish216/216 commands,90 measured plus18 warmup exact pairs.
+A separately registered existing AA8/256 family finishes48/48 commands,15 measured
+plus3 warmup native exact pairs and12 GeneRax runs. Five paired repeats show
+DL/DTL/DTLX whole-command wall reductions8.72%/7.26%/7.36%, with repeat intervals
+below1; model, tree, trace and work remain exact. Independent Pade AA pruning
+max error3.18e-12 and Gamma/I4.44e-16. One family is not population replication.
+JC median slowdowns reach4.09%; both3%-review cells and their wide intervals are
+retained. This is an explicit tradeoff, not a universal DNA speed improvement.
+
+Actual frozen candidate SHA256792f3fca…ff9231 completes the standing five-method
+panel560/560,112 inputs/20 families, reuse0 and all incomplete/failure statuses0.
+Audits verify560 keys/inventories/resources,1120 independent RF,224 GeneRax and
+336 native JC/schema/final-DTL contracts; max independent JC error1.18e-11.
+The paired engines share a concurrent transition optimization; only our two
+likelihood changes differ. All541×2 source hashes and22×2 validation assets pass.
+Later concurrent working-tree changes are outside this specific timing epoch.
+Linux, multiworker scaling and maximum-size families are untested here.
+
+[Full report, conditions and all rejected cells](csubst_performance_20261026.md) ·
+[Final evidence](csubst_performance_20261026/evidence/final-summary.json) ·
+[Standing five methods](five_method_comparison.md).
+<!-- END CSUBST PERFORMANCE 20261026 -->
+
 ## Test contract reduction (2026-10-26 JST)
 
 Removed 15 assertion sites across seven native test files. Internal recipient and

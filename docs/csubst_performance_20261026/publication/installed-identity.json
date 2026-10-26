@@ -1,0 +1,80 @@
+{
+  "build_sha256": "aed908f9787406140fcb7598160e97bcfbc6fa28110bfe3fff91f9e3ee1f35b4",
+  "installed_sha256": "a68d040f5d973f227c3310ad94ba290c499de61e6031f32bec01a3a04692346c",
+  "all_code_data_sections_identical": true,
+  "sections": {
+    "__TEXT.__text": {
+      "bytes": 941540,
+      "address": 4294972200,
+      "flags": 2147484672,
+      "sha256": "a9e08cc352d6b940420ec5e945c450964d488c12b797fbc9ddf68560fe9a9218"
+    },
+    "__TEXT.__stubs": {
+      "bytes": 1836,
+      "address": 4295913740,
+      "flags": 2147484680,
+      "sha256": "65d0532078c3a4f71bd29544626a8d77313635ac31c9cce6734bee699befa14e"
+    },
+    "__TEXT.__gcc_except_tab": {
+      "bytes": 53036,
+      "address": 4295915576,
+      "flags": 0,
+      "sha256": "e88b83c8ad0ae4a995bf1513e71315c3774cdbb42464473f06b37070644f53e3"
+    },
+    "__TEXT.__const": {
+      "bytes": 14312,
+      "address": 4295968624,
+      "flags": 0,
+      "sha256": "06c24f805c504261cc5bbd6c56efc91068ce1511e80cf9cecab8143f4a386fa7"
+    },
+    "__TEXT.__cstring": {
+      "bytes": 47116,
+      "address": 4295982936,
+      "flags": 2,
+      "sha256": "4b1d9eee176eb3ba042f9bd8fb48e056adc7cb5be7b72f17b09ef17ea4d8f702"
+    },
+    "__TEXT.__unwind_info": {
+      "bytes": 7864,
+      "address": 4296030052,
+      "flags": 0,
+      "sha256": "f74920ba39565afa7958b64a44d4cb62a73d681d2f2c0e585d50cf11ffa7c8ef"
+    },
+    "__DATA_CONST.__const": {
+      "bytes": 6600,
+      "address": 4296048640,
+      "flags": 0,
+      "sha256": "51633fcb18fbf53e9c8479e4c85b7dabba3fdfcd7a7029361e2545008009c229"
+    },
+    "__DATA_CONST.__got": {
+      "bytes": 1584,
+      "address": 4296055240,
+      "flags": 6,
+      "sha256": "97fb90942ab6c412ae8d51cfe37f42336420634242120b14d9834874e61b4514"
+    },
+    "__DATA.__thread_vars": {
+      "bytes": 120,
+      "address": 4296065024,
+      "flags": 19,
+      "sha256": "59be6647e0732ff44942c017c0c20d0b1ab1523996adcb9d5b1f8f604e032b5c"
+    },
+    "__DATA.__thread_bss": {
+      "bytes": 40,
+      "address": 4296065144,
+      "flags": 18,
+      "sha256": null
+    },
+    "__DATA.__bss": {
+      "bytes": 32,
+      "address": 4296065184,
+      "flags": 1,
+      "sha256": null
+    }
+  },
+  "build_rpaths": [
+    "/opt/benchmark/user/repos/aioi/.validation/csubst-push-20261026/build/lib"
+  ],
+  "installed_rpaths": [
+    "@executable_path/../lib"
+  ],
+  "install_script_sha256": "deb48dc4bedf098e9c7d6f125b75a6c85b244ac43f04c60f5993527f0a603d2f"
+}

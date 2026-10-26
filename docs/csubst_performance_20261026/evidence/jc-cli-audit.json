@@ -1,0 +1,334 @@
+{
+  "status": "passed",
+  "planned_commands": 216,
+  "observed_commands": 216,
+  "statuses": {
+    "success": 216
+  },
+  "checks": {
+    "execution_key_inventory_row_resource": 216,
+    "exact_warmup_pairs": 18,
+    "exact_measured_pairs": 90
+  },
+  "measured_pair_denominator": 90,
+  "warmup_pair_denominator": 18,
+  "exclusions": [
+    "git_commit",
+    "software_version",
+    "local_msc_profile_seconds",
+    "runtime.seconds",
+    "runtime.peak_rss_bytes"
+  ],
+  "cells": [
+    {
+      "dataset": "dl:dl-00-100",
+      "genes": 6,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0173065485853618,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.011070110701107
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-00-100",
+      "genes": 6,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0054715233813607,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 0.996415770609319
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-00-100",
+      "genes": 6,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0104056776987953,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0094043887147335
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-00-500",
+      "genes": 6,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0124899504542872,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 0.9965753424657534
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-00-500",
+      "genes": 6,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0165577753378137,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 0.98989898989899
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-00-500",
+      "genes": 6,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0084545896692314,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.011764705882353
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-01-100",
+      "genes": 9,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0115128472951564,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 0.9942857142857143
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-01-100",
+      "genes": 9,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0108985309547052,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0028011204481793
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-01-100",
+      "genes": 9,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0409335566675535,
+        "cpu_seconds": 1.0333333333333334,
+        "process_peak_rss_bytes": 1.0182232346241458
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-01-500",
+      "genes": 9,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0273856077384382,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 0.9897435897435898
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-01-500",
+      "genes": 9,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0092957462248253,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "dl:dl-01-500",
+      "genes": 9,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.020820333477205,
+        "cpu_seconds": 1.0140845070422535,
+        "process_peak_rss_bytes": 0.9979338842975206
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "genes": 20,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0097706663860155,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.006568144499179
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "genes": 20,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0012567812886066,
+        "cpu_seconds": 1.0,
+        "process_peak_rss_bytes": 1.0
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n100",
+      "genes": 20,
+      "sites": 100,
+      "model": "JC",
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.003016995219767,
+        "cpu_seconds": 1.006993006993007,
+        "process_peak_rss_bytes": 0.9919246298788694
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n500",
+      "genes": 20,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0151871224711642,
+        "cpu_seconds": 1.014018691588785,
+        "process_peak_rss_bytes": 1.0080645161290323
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n500",
+      "genes": 20,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0346836423644798,
+        "cpu_seconds": 1.025,
+        "process_peak_rss_bytes": 1.009575923392613
+      },
+      "statuses": {
+        "success": 12
+      }
+    },
+    {
+      "dataset": "inside:dtlx-03-eta0-n500",
+      "genes": 20,
+      "sites": 500,
+      "model": "JC",
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "median_ratios": {
+        "wall_seconds": 1.0244050518713244,
+        "cpu_seconds": 1.0179104477611942,
+        "process_peak_rss_bytes": 1.0057670126874279
+      },
+      "statuses": {
+        "success": 12
+      }
+    }
+  ],
+  "differences": [],
+  "limits": "One worker,60s whole-command ceiling,500000 native total cap,SPR5/K24,100 rounds,seed0; common ceilings do not match consumed time or work.",
+  "scope": "Existing standing JC inputs only; CLI regression controls, not an independent accuracy cohort or population-wide speed claim. No AA control is implied.",
+  "protocol_sha256": "5d0679660d380e839b25b0c0ce1826a5b611914849c0f8e938a70d53db39f37a"
+}

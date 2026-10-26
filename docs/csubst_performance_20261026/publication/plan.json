@@ -1,0 +1,10 @@
+{
+  "prepared_utc": "2026-10-26T09:38:51.724945+00:00",
+  "remote": "origin",
+  "destination": "refs/heads/main",
+  "pre_push_sha": "44c2fed7a4949dca11471a2b8bd0d0119127bc36",
+  "local_head": "0ac8c26f4b2db20b79852f0f8eee50ebf7823f6f",
+  "version": "0.1.16-dev",
+  "scope": "Only CSUBST AA boundary contractions and own historical records; published x86 kernels, leaf specialization, caches and public APIs preserved.",
+  "publication_method": "Commit from isolated tree parented to refreshed origin/main; preserve dirty local checkout and branch without switching or stashing."
+}

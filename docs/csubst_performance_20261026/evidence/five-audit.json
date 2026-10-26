@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "rows": 560,
+  "inputs": 112,
+  "families": 20,
+  "statuses": {
+    "success": 560
+  },
+  "reused": 0,
+  "checks": {
+    "execution_key_inventory_row": 560,
+    "resource_receipt": 560,
+    "independent_RF": 1120,
+    "GeneRax_output_contract": 224,
+    "native_schema_default_JC_final_DTL": 336
+  },
+  "maximum_independent_JC_error": 1.1823431123048067e-11,
+  "protocol_sha256": "e7dc1ade5236debc8ea1e67d0a7b56d84d6941e36e055789cb79c0ae114db991"
+}

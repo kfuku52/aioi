@@ -1,0 +1,48 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -442,10 +442,19 @@
+         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
+-        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+-            const auto k=site*cats+cat,offset=k*substitution.states;
+-            for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
+-            m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
++        if(substitution.states==20) {
++            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++                const auto k=site*cats+cat,offset=k*20;
++                // Each output retains ascending input-state additions; matrix rows are contiguous.
++                for(unsigned i=0;i<20;++i) for(unsigned j=0;j<20;++j) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*400+i*20+j];
++                m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
++            }
++        } else {
++            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++                const auto k=site*cats+cat,offset=k*substitution.states;
++                for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
++                m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
++            }
+         }
+         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
+     }
+@@ -558,9 +567,18 @@
+             if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
+             profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
+             for(unsigned i=0;i<n;++i) {profile.inside[offset+i]=partial[edge][offset+i];profile.outside[offset+i]=outside[i];}
+-            for(unsigned k=0;k<n;++k) {
+-                double left=0,right=0;for(unsigned i=0;i<n;++i) {left+=outside[i]*left_basis[i*n+k];right+=partial[edge][offset+i]*right_basis[i*n+k];}
+-                profile.coefficients[offset+k]=left*right;
++            if(n==20) {
++                std::array<double,20> projected_left{},projected_right{};
++                for(unsigned i=0;i<20;++i) for(unsigned k=0;k<20;++k) {
++                    projected_left[k]+=outside[i]*left_basis[i*20+k];
++                    projected_right[k]+=partial[edge][offset+i]*right_basis[i*20+k];
++                }
++                for(unsigned k=0;k<20;++k) profile.coefficients[offset+k]=projected_left[k]*projected_right[k];
++            } else {
++                for(unsigned k=0;k<n;++k) {
++                    double left=0,right=0;for(unsigned i=0;i<n;++i) {left+=outside[i]*left_basis[i*n+k];right+=partial[edge][offset+i]*right_basis[i*n+k];}
++                    profile.coefficients[offset+k]=left*right;
++                }
+             }
+         }
+     }

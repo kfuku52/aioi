@@ -1,0 +1,251 @@
+{
+  "status": "passed",
+  "planned_commands": 48,
+  "observed_commands": 48,
+  "statuses": {
+    "success": 48
+  },
+  "checks": {
+    "execution_key_inventory_row_resource": 48,
+    "independent_RF": 96,
+    "native_schema_AA_gamma_final_dense": 36,
+    "GeneRax_contract": 12,
+    "exact_warmup_pairs": 3,
+    "exact_measured_pairs": 15
+  },
+  "native_measured_pair_denominator": 15,
+  "native_warmup_pair_denominator": 3,
+  "independent_pruning_unique_states": 3,
+  "maximum_errors": {
+    "AA": 3.183231456205249e-12,
+    "gamma": 4.440892098500626e-16
+  },
+  "pairs": [
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTLX",
+      "repetition": -1,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.8909812910888525,
+      "cpu_seconds_ratio": 0.8976377952755906,
+      "process_peak_rss_bytes_ratio": 0.9982238010657194
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DL",
+      "repetition": -1,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.892645257044098,
+      "cpu_seconds_ratio": 0.9076517150395779,
+      "process_peak_rss_bytes_ratio": 1.0159521435692922
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTL",
+      "repetition": -1,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9251500539168587,
+      "cpu_seconds_ratio": 0.9201877934272301,
+      "process_peak_rss_bytes_ratio": 1.0927505330490406
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DL",
+      "repetition": 0,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.8779885879448858,
+      "cpu_seconds_ratio": 0.9232804232804231,
+      "process_peak_rss_bytes_ratio": 0.9305962854349951
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTL",
+      "repetition": 0,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.879018336714213,
+      "cpu_seconds_ratio": 0.9099307159353348,
+      "process_peak_rss_bytes_ratio": 0.9790076335877863
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTLX",
+      "repetition": 0,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.926374315381168,
+      "cpu_seconds_ratio": 0.9324169530355098,
+      "process_peak_rss_bytes_ratio": 1.029918404351768
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DL",
+      "repetition": 1,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.912839932585397,
+      "cpu_seconds_ratio": 0.9076517150395779,
+      "process_peak_rss_bytes_ratio": 1.0738396624472575
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTL",
+      "repetition": 1,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9273568069100656,
+      "cpu_seconds_ratio": 0.9270588235294117,
+      "process_peak_rss_bytes_ratio": 1.0029239766081872
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTLX",
+      "repetition": 1,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9635989287270808,
+      "cpu_seconds_ratio": 0.9347581552305961,
+      "process_peak_rss_bytes_ratio": 0.9505358615004122
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DL",
+      "repetition": 2,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9141394718819722,
+      "cpu_seconds_ratio": 0.9126984126984126,
+      "process_peak_rss_bytes_ratio": 1.0324543610547667
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTL",
+      "repetition": 2,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9268464825650753,
+      "cpu_seconds_ratio": 0.9265402843601893,
+      "process_peak_rss_bytes_ratio": 1.0030895983522141
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTLX",
+      "repetition": 2,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9211732590183096,
+      "cpu_seconds_ratio": 0.925840092699884,
+      "process_peak_rss_bytes_ratio": 1.015356820234869
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTL",
+      "repetition": 3,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9459304225079758,
+      "cpu_seconds_ratio": 0.9320843091334894,
+      "process_peak_rss_bytes_ratio": 0.9844054580896686
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTLX",
+      "repetition": 3,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9235313446487085,
+      "cpu_seconds_ratio": 0.9205983889528194,
+      "process_peak_rss_bytes_ratio": 0.9894829097283085
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DL",
+      "repetition": 3,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.8962005314911538,
+      "cpu_seconds_ratio": 0.909814323607427,
+      "process_peak_rss_bytes_ratio": 0.904950495049505
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTLX",
+      "repetition": 4,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9315146220768821,
+      "cpu_seconds_ratio": 0.9112627986348123,
+      "process_peak_rss_bytes_ratio": 1.0322003577817531
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DL",
+      "repetition": 4,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9166397745836925,
+      "cpu_seconds_ratio": 0.9168900804289544,
+      "process_peak_rss_bytes_ratio": 0.9980411361410382
+    },
+    {
+      "dataset": "csubst-aa-control:AA8-first256",
+      "method": "aioi_DTL",
+      "repetition": 4,
+      "exact": true,
+      "differences": [],
+      "wall_seconds_ratio": 0.9298343887205812,
+      "cpu_seconds_ratio": 0.9307875894988068,
+      "process_peak_rss_bytes_ratio": 1.079748163693599
+    }
+  ],
+  "native_cells": [
+    {
+      "method": "aioi_DL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "medians": {
+        "wall_seconds": 0.912839932585397,
+        "cpu_seconds": 0.9126984126984126,
+        "process_peak_rss_bytes": 0.9980411361410382
+      },
+      "wall_median_ci95": [
+        0.8779885879448858,
+        0.9166397745836925
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "medians": {
+        "wall_seconds": 0.9273568069100656,
+        "cpu_seconds": 0.9270588235294117,
+        "process_peak_rss_bytes": 1.0029239766081872
+      },
+      "wall_median_ci95": [
+        0.879018336714213,
+        0.9459304225079758
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "planned_pairs": 5,
+      "exact_pairs": 5,
+      "medians": {
+        "wall_seconds": 0.926374315381168,
+        "cpu_seconds": 0.925840092699884,
+        "process_peak_rss_bytes": 1.015356820234869
+      },
+      "wall_median_ci95": [
+        0.9211732590183096,
+        0.9635989287270808
+      ]
+    }
+  ],
+  "scope": "Derived first256sites of one previously used syntheticAA8family,original1024source untouched/hash-retained; repeats do not create biological replication. JC216 separate. Never rank raw joint likelihood across tools.",
+  "protocol_sha256": "f1a969963628c366d2d71249d75ff9ac064838772952d7c0f2bcea519c77c76d"
+}

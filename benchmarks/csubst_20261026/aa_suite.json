@@ -1,0 +1,20 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "CSUBST AA8/256 affected-scope regression: first256sites of metadata-selected existingAA-8; all five methods; no new independent accuracy family.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/csubst-20261026-followup/aa-input",
+      "select": "all",
+      "namespace": "csubst-aa-control"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 5,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "csubst-aa8-256-control-20261026-v1",
+  "substitution_models": [
+    "LG+G4+I"
+  ]
+}

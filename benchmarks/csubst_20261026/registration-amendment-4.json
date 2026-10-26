@@ -1,0 +1,8 @@
+{
+  "registered_utc": "2026-10-26T06:07:18.311228+00:00",
+  "before_measurement": true,
+  "reason": "Revert the amendment3 additive hash field: selection program had already loaded amendment2 code before its baseline tests. Current source again exactly matches executed amendment2 bytes. Candidate numerical/timing code is unchanged, and measurements have not begun. Amendment3 remains a recorded unexecuted tooling edit.",
+  "files": {
+    "select_candidates.py": "a91dbe32271433dbfcd3857bc1229c9c7839f7e0a8cd4f8beb451d49f23db387"
+  }
+}

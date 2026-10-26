@@ -1,0 +1,104 @@
+[
+  {
+    "cell": "JC-16-512",
+    "variant": "02_aa_propagation_projection",
+    "pairs": 9,
+    "exact": true,
+    "median_ratio": 1.0111447006539942,
+    "bootstrap_median_ci95": [
+      1.0072448209947555,
+      1.0246055780983045
+    ],
+    "process_wall_ratio": 1.0106152475444263,
+    "cpu_ratio": 1.010592247120572,
+    "baseline_seconds": 0.886863458,
+    "candidate_seconds": 0.899775833,
+    "baseline_peak_rss_bytes": 5160960,
+    "candidate_peak_rss_bytes": 5160960
+  },
+  {
+    "cell": "JC-64-1024",
+    "variant": "02_aa_propagation_projection",
+    "pairs": 9,
+    "exact": true,
+    "median_ratio": 1.022207352068117,
+    "bootstrap_median_ci95": [
+      0.9809498952377073,
+      1.051516291653078
+    ],
+    "process_wall_ratio": 1.014302872154723,
+    "cpu_ratio": 1.012199457020645,
+    "baseline_seconds": 0.759115458,
+    "candidate_seconds": 0.773699,
+    "baseline_peak_rss_bytes": 21659648,
+    "candidate_peak_rss_bytes": 21643264
+  },
+  {
+    "cell": "GTR+G4+I-16-512",
+    "variant": "02_aa_propagation_projection",
+    "pairs": 9,
+    "exact": true,
+    "median_ratio": 1.0196419537468357,
+    "bootstrap_median_ci95": [
+      0.9989386186353231,
+      1.0365421819069554
+    ],
+    "process_wall_ratio": 1.0160992423810802,
+    "cpu_ratio": 1.023111890918949,
+    "baseline_seconds": 0.861360334,
+    "candidate_seconds": 0.880915791,
+    "baseline_peak_rss_bytes": 12615680,
+    "candidate_peak_rss_bytes": 12713984
+  },
+  {
+    "cell": "GTR+G4+I-64-1024",
+    "variant": "02_aa_propagation_projection",
+    "pairs": 9,
+    "exact": true,
+    "median_ratio": 1.0211663102074746,
+    "bootstrap_median_ci95": [
+      0.8795580565880505,
+      1.0715145175672336
+    ],
+    "process_wall_ratio": 1.0208863856784982,
+    "cpu_ratio": 1.0210032277687695,
+    "baseline_seconds": 0.688289166,
+    "candidate_seconds": 0.709314875,
+    "baseline_peak_rss_bytes": 83460096,
+    "candidate_peak_rss_bytes": 83640320
+  },
+  {
+    "cell": "LG+G4+I-16-512",
+    "variant": "02_aa_propagation_projection",
+    "pairs": 9,
+    "exact": true,
+    "median_ratio": 0.8846390439275887,
+    "bootstrap_median_ci95": [
+      0.8654759085098247,
+      0.9042655054016644
+    ],
+    "process_wall_ratio": 0.8800469104639049,
+    "cpu_ratio": 0.8803507159600928,
+    "baseline_seconds": 0.905710208,
+    "candidate_seconds": 0.795926875,
+    "baseline_peak_rss_bytes": 45006848,
+    "candidate_peak_rss_bytes": 46071808
+  },
+  {
+    "cell": "LG+G4+I-64-1024",
+    "variant": "02_aa_propagation_projection",
+    "pairs": 9,
+    "exact": true,
+    "median_ratio": 0.8948491315408115,
+    "bootstrap_median_ci95": [
+      0.879329566225582,
+      0.9108157064362651
+    ],
+    "process_wall_ratio": 0.9103686444139322,
+    "cpu_ratio": 0.9145806709542043,
+    "baseline_seconds": 0.836049208,
+    "candidate_seconds": 0.749414959,
+    "baseline_peak_rss_bytes": 305315840,
+    "candidate_peak_rss_bytes": 304398336
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "registered_utc": "2026-10-26T06:00:09.889501+00:00",
+  "before_measurement": true,
+  "reason": "Predeclare automatic gate-based composition of disjoint passing variants, exact verification and independent7-pair confirmation while retaining one shared serialization lease. No first-stage process has started. No workload, threshold or repetition changes.",
+  "files": {
+    "experiment.py": "0a067ebfe704844114a435ea1c1df2d12e0f1f63c9d01d73304c3c7c22a85190",
+    "select_candidates.py": "a91dbe32271433dbfcd3857bc1229c9c7839f7e0a8cd4f8beb451d49f23db387",
+    "cli_pairs.py": "71bdb2bb0544cfb4adefeccbe3d8a6827aa8fbe53f40adddccd4343b5cc1363a",
+    "prepare_contractions.py": "b05d3bcfed5dcfccb6c2ad7adf3c161d51133f51a0d88b60d9ee47896787de93",
+    "standing.py": "80e437bff91d0edc76a2026eed9db4af58ad7e5aed0e45b3563aa8d3be0b006a"
+  }
+}

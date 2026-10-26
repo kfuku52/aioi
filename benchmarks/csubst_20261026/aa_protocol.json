@@ -1,0 +1,98 @@
+{
+  "registered_utc": "2026-10-26T06:35:20.514325+00:00",
+  "selection": "Existing fresh-AA manifest;6\u20138genes,>=256sites,LG+G4+I; minimumgenes/sites/ID; deterministic first256columns. Dimension decided before followup/AA outcomes.",
+  "source_dataset": {
+    "id": "fresh-aa-adoption:AA-8",
+    "family": "fresh-aa-adoption:AA-8",
+    "suite": "synthetic-AA-completion",
+    "datatype": "aa",
+    "model": "LG+G4+I",
+    "sites": 1024,
+    "genes": 8,
+    "eta_true": 0,
+    "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8",
+    "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/truth.nwk",
+    "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk",
+    "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta",
+    "original_id": "AA-8",
+    "paths": {
+      "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/species.nwk",
+      "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/mapping.tsv",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/truth.nwk"
+    },
+    "species": 8,
+    "mapping_link": "g0 s0\ng1 s1\ng2 s2\ng3 s3\ng4 s4\ng5 s5\ng6 s6\ng7 s7\n"
+  },
+  "source_input_sha256": {
+    "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+    "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+    "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+    "alignment": "f8ac280c29fb504b0cef4ca13a940ee78059756bcfc413eb67488a4f573a4f5a",
+    "truth": "ededd16273421e745e2ea942dd2a860f0da9d0cec6d10a07c04ba799e69a9f76"
+  },
+  "datasets": [
+    {
+      "id": "csubst-aa-control:AA8-first256",
+      "family": "csubst-aa-control:AA-8",
+      "suite": "synthetic-AA-prefix-regression",
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "sites": 256,
+      "genes": 8,
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/initial.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/truth.nwk",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/alignment.fasta",
+      "original_id": "AA8-first256",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/csubst-20261026-followup/aa-input/AA8-first256/truth.nwk"
+      },
+      "species": 8,
+      "mapping_link": "g0 s0\ng1 s1\ng2 s2\ng3 s3\ng4 s4\ng5 s5\ng6 s6\ng7 s7\n",
+      "input_sha256": {
+        "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+        "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+        "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+        "alignment": "a5d6dc97f774eb11a849cd672d6df45429dafaae0d6bd201abb89614bf657a64",
+        "truth": "ededd16273421e745e2ea942dd2a860f0da9d0cec6d10a07c04ba799e69a9f76"
+      }
+    }
+  ],
+  "suite_sha256": "34cc4c3936c5b9e9552a03e902e155f90c518668979fb45ac09187b28a661e20",
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "repetitions": 5,
+  "warmups": 1,
+  "planned_commands": 48,
+  "native_measured_pairs": 15,
+  "native_warmup_pairs": 3,
+  "external_measured_commands": 10,
+  "external_warmup_commands": 2,
+  "comparison": "Exact full native scientific model/tree/trace/work via original cli_pairs explicit exclusions. Every input also receives both GeneRax methods.",
+  "preflight": "If a warmup method is incomplete, retain its rows and mark its remaining planned commands not-run-preflight-incomplete; never infer success.",
+  "ceilings": "Each command60s;native total500000,100rounds,SPR5/K24,seed0,oneworker. Equal ceilings differ from matched consumed time/CPU/evaluations.",
+  "review": "All native measured/warmup pairs must complete exactly. Investigate median wall ratio>1.03; whole-inference improvement requires>=5% median wall reduction and repeat-bootstrap upper<1.",
+  "scope": "Derived first256sites of one previously used syntheticAA8family,original1024source untouched/hash-retained; repeats do not create biological replication. JC216 separate. Never rank raw joint likelihood across tools.",
+  "audit": "Independent Pade AA pruning/Gamma-I,schemas,allkeys/inventories/resources,finaldense,independentRF; all failures/timeouts/missing retained.",
+  "driver_sha256": "af92df4f96a60cba8441a4fac99be932cf3869db6ada51e36f640973c3a8a895",
+  "helpers": {
+    "benchmarks/csubst_20261026/cli_pairs.py": "71bdb2bb0544cfb4adefeccbe3d8a6827aa8fbe53f40adddccd4343b5cc1363a",
+    "benchmarks/generax/fair_compare.py": "fca614965f8733d22b9a743d871b1d123a4467af82d8f2e5cdb6cfa224978ccc",
+    "benchmarks/generax/fig5_pilot_verify.py": "484f8cbcef93ea56858939bd932fd5b270e6acc95baae93e7c42b3b567070ccc",
+    "benchmarks/generax/fig5_pilot_study.py": "9b4a1fea48b23579612b2f78003331bb723e3251b470ddf011473ace801be4c3",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "schemas/run.schema.json": "70c1d13e6424e0a50c510965e9d47d630d0b014bbd4ab88922454a132d52f2e8"
+  }
+}

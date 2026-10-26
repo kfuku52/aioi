@@ -1,0 +1,58 @@
+{
+  "completed_utc": "2026-10-26T08:52:07.898453+00:00",
+  "local_fixed_work_pairs": 288,
+  "local_scientific_outputs_exact": true,
+  "full_profile_compared_values": 53170992,
+  "release_native": {
+    "passed": 52,
+    "planned": 52
+  },
+  "release_reference": {
+    "initial_passed": 9,
+    "initial_planned": 10,
+    "failed_fixture_repair_passed": 1,
+    "failed_fixture_repair_planned": 1
+  },
+  "asan_ubsan": {
+    "passed": 4,
+    "planned": 4,
+    "leak_detection": false
+  },
+  "jc_cli": {
+    "success": 216,
+    "planned": 216,
+    "exact_measured_pairs": 90,
+    "exact_warmup_pairs": 18
+  },
+  "aa_cli": {
+    "success": 48,
+    "planned": 48,
+    "exact_measured_native_pairs": 15,
+    "exact_warmup_native_pairs": 3,
+    "external_GeneRax_runs": 12
+  },
+  "standing_five": {
+    "success": 560,
+    "planned": 560,
+    "reused": 0,
+    "common_inputs": 112,
+    "families": 20,
+    "partial": 0,
+    "failed": 0,
+    "timeout": 0,
+    "missing": 0,
+    "unavailable": 0,
+    "late_output": 0
+  },
+  "binary_sha256": {
+    "build-csubst-common-baseline-20261026/aioi": "b6c58835c79c3d5ee6bc7e418a048f0d7c1a2a99f62de3cde61a5a35005790b8",
+    "build-csubst-20261026/aioi": "792f3fcae2c8730fc104fe972facaf5fccab6f29ad529de5072be90eb0ff9231"
+  },
+  "current_chat_only_after_user_steering": true,
+  "limits": [
+    "Shared M2 Max64GiB host, AppleClang21, single worker, no idle/pinning claim",
+    "AA full-inference control is one previously used8-gene256-site family with5paired repeats; no population accuracy/general speed claim",
+    "JC measured median slowdowns up to4.1%; full frozen source and concurrent-change scope explicit",
+    "Linux, multiworker scaling and maximum family sizes not tested in this epoch"
+  ]
+}

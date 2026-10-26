@@ -1,0 +1,10 @@
+{
+  "selection_passing": [
+    "01_aa_propagation",
+    "02_aa_propagation_projection"
+  ],
+  "confirmation_status": "pass",
+  "selected_variant": "02_aa_propagation_projection",
+  "selected_source_sha256": "a2c302d64d51d8d5355e7df6eff0e29c40298644dfdc2b1efec7a5dc6c9e2db6",
+  "selected_binary_sha256": "f6d20d9ecd5af864fc5ab73bd58280a8f94106ee4b2fc78e2e7656a34f44ac3f"
+}

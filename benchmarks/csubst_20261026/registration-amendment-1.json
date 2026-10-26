@@ -1,0 +1,19 @@
+{
+  "registered_utc": "2026-10-26T05:59:10.435856+00:00",
+  "before_measurement": true,
+  "reason": "Rename select.py to select_candidates.py to avoid shadowing stdlib select; reset balanced/ladder tree per incremental-mode verification, restoring ordinary uncached coverage. No build/verification/timing phase had started; queued wrappers alone cancelled. Gates, workloads and repetitions unchanged.",
+  "files": {
+    "99_combined.patch": "5289fd5092a546a4462e31e0e52667d063200173c59699bf43bf44f541e77b0f",
+    "03_projection.patch": "998fd7fa541fb7c48f2e98624307cb7ced9d8561cbb65b8ea3fe7a0cd4b30cff",
+    "experiment.py": "60dd7408811053c356f806e2787ee57f0396de386458712d22f26c76d600c51f",
+    "01_propagation.patch": "7cefe090b5523047cba6a5871936d0fa8cb85ab0283ec8a2c584b9aace30c41c",
+    "02_row_schedule.patch": "2a767c9725f2b08566ee83ecaada9a77d78b509ca834e7fc2327b4dfc0005136",
+    "select_candidates.py": "766712a96812e48e05e161643b01f4958d9cd08734f9e765d273007ee937c4ed",
+    "cli_pairs.py": "71bdb2bb0544cfb4adefeccbe3d8a6827aa8fbe53f40adddccd4343b5cc1363a",
+    "prepare_contractions.py": "b05d3bcfed5dcfccb6c2ad7adf3c161d51133f51a0d88b60d9ee47896787de93",
+    "cli_protocol.json": "c29941344d2349f9fab9025ac0969e5fb663c40541ad0beec4bc817ab6f65745",
+    "csubst_audit.md": "e13700aaf625b63282f80a434c8ab37c0d694300dcea7e3ef2c2116b0c610b42",
+    "contraction_replay.cpp": "066a6e7240742c1b4ec5e1c400147c2d5c8188f74a991fa25b0fc6e8f7c5df36",
+    "standing.py": "80e437bff91d0edc76a2026eed9db4af58ad7e5aed0e45b3563aa8d3be0b006a"
+  }
+}

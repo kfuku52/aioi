@@ -1,0 +1,31 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -425,7 +425,7 @@
+         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
+-        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++        for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+             const auto k=site*cats+cat,offset=k*substitution.states;
+             for(unsigned i=0;i<substitution.states;++i) {
+                 double value=0;for(unsigned j=0;j<substitution.states;++j) value+=native_matrices[sibling][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[sibling][offset+j];
+@@ -442,7 +442,7 @@
+         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
+-        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++        for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+             const auto k=site*cats+cat,offset=k*substitution.states;
+             for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
+             m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
+@@ -534,8 +534,8 @@
+         for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
+         impl_->sibling_message(tree,edge);
+     }
+-    for(std::size_t cat=0;cat<categories;++cat) {
+-        for(std::size_t site=0;site<count;++site) {
++    for(std::size_t site=0;site<count;++site) {
++        for(std::size_t cat=0;cat<categories;++cat) {
+             const auto k=site*categories+cat,offset=k*n;
+             const auto& matrices=impl_->native_matrices;
+             const auto& partial=impl_->native_partials;

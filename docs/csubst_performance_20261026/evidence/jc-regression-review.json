@@ -1,0 +1,36 @@
+[
+  {
+    "dataset": "dl:dl-01-100",
+    "method": "aioi_DTLX",
+    "ratios": [
+      0.9924740214804416,
+      1.0409335566675535,
+      1.1455392559413478,
+      1.0101605935180573,
+      1.1280233063616187
+    ],
+    "median": 1.0409335566675535,
+    "bootstrap_ci95": [
+      0.9924740214804416,
+      1.1455392559413478
+    ],
+    "assessment": "Observed median slowdown below preregistered5% ceiling; retain all samples and disclose the tradeoff. Intervals are repeat-level and wide; no universal DNA non-regression claim."
+  },
+  {
+    "dataset": "inside:dtlx-03-eta0-n500",
+    "method": "aioi_DTL",
+    "ratios": [
+      1.0346836423644798,
+      1.0200233263680782,
+      1.0303626502433083,
+      1.049746984499829,
+      1.0776604295886145
+    ],
+    "median": 1.0346836423644798,
+    "bootstrap_ci95": [
+      1.0200233263680782,
+      1.0776604295886145
+    ],
+    "assessment": "Observed median slowdown below preregistered5% ceiling; retain all samples and disclose the tradeoff. Intervals are repeat-level and wide; no universal DNA non-regression claim."
+  }
+]

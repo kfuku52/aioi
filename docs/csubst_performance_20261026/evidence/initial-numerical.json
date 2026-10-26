@@ -1,0 +1,450 @@
+[
+  {
+    "model": "JC",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 29736
+  },
+  {
+    "model": "JC+I",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "JC+I",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 54684
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "GTR+G4+I",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 129528
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "HKY+G8+I",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 229320
+  },
+  {
+    "model": "LG",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 129024
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "LG+G4+I",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 624960
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "WAG+G8+I",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 1120896
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "balanced",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "balanced",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "balanced",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "balanced",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "ladder",
+    "variant": "01_propagation",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "ladder",
+    "variant": "02_row_schedule",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "ladder",
+    "variant": "03_projection",
+    "exact": true,
+    "values": 2112768
+  },
+  {
+    "model": "LG+G16+I",
+    "shape": "ladder",
+    "variant": "99_combined",
+    "exact": true,
+    "values": 2112768
+  }
+]

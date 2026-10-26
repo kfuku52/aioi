@@ -1,5 +1,67 @@
 既存の無作為100 family AA、最新DNA、複雑モデルの勝敗をfamily単位で再集計した
 
+<!-- BEGIN CSUBST PERFORMANCE 20261026 -->
+## CSUBST publication refresh,0.1.16-dev (2026-10-26)
+
+Published-base control 44c2fed7a494; actual new binary SHA256
+`aed908f9787406140fcb7598160e97bcfbc6fa28110bfe3fff91f9e3ee1f35b4`. All560 planned rows are fresh (reuse/import0),
+112 inputs/20 families, common pairs 112/112, statuses `{'success': 560, 'partial': 0, 'failed': 0, 'timeout': 0, 'missing': 0, 'unavailable': 0, 'late-output': 0, 'cache-error': 0}`.
+Every method is retained. Partial/failed/timeout/missing/unavailable/late-output/
+cache-error rows are counted separately, never imputed as success.
+CPU1,60s whole-command ceiling,native total cap500000/100rounds/K24/SPR5/seed0,
+one repetition per input; first average within family, then equally over20 families.
+A matched ceiling does not match consumed wall/CPU time or evaluations. These
+one-repeat measurements do not establish inter-tool speed superiority; raw joint
+likelihood is not used for ranking.
+
+| Method | Success/planned | Common RF | Family-mean wall s | Peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.12999 | 0.17964 | 11.27 |
+| GeneRax_DTL | 112/112 | 0.09807 | 0.18762 | 11.32 |
+| aioi_DL | 112/112 | 0.13355 | 0.31746 | 6.64 |
+| aioi_DTL | 112/112 | 0.10458 | 0.31840 | 6.66 |
+| aioi_DTLX | 112/112 | 0.08661 | 0.96587 | 8.31 |
+
+[Fresh readout](csubst_performance_20261026/publication/five-comparison.md) ·
+[Protocol/hashes](csubst_performance_20261026/publication/five-protocol.json) ·
+[Independent RF/schema/inventory audit](csubst_performance_20261026/publication/five-audit.json).
+The original source epoch and its paired AA/JC inference controls remain below;
+their7.3–8.7% AA gains are not measurements of this later publication base.
+
+### Original frozen-workspace study (separate historical epoch)
+
+## CSUBST由来のAA向け最適化後（2026-10-26 JST）
+
+実binary `build-csubst-20261026/aioi`（SHA256 `792f3fcae2c8730fc104fe972facaf5fccab6f29ad529de5072be90eb0ff9231`）で常設112入力/20家族を新規測定した。
+**560/560成功、再利用0、partial/failed/timeout/missing/unavailable/late-output各0、共通組112/112。**
+CPU1、60秒whole-command上限、native総評価500000、100rounds/K24/SPR5/seed0、各入力1反復。
+共通wall上限は同じ消費時間・CPU・尤度評価回数ではなく、GeneRax固有の停止規則を保持する。
+raw joint likelihoodでツールを順位付けしない。共有M2 Maxホストの1反復表から速度優越性は主張しない。
+
+| 手法 | 成功/予定 | 共通RF | family平均wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax DL |112/112|0.12999|0.18561|11.28|
+| GeneRax DTL |112/112|0.09807|0.19300|11.31|
+| aioi DL |112/112|0.13355|0.33152|6.85|
+| aioi DTL |112/112|0.10458|0.32557|6.87|
+| aioi DTLX |112/112|0.08661|0.97444|8.58|
+
+family内平均の後に20家族を等重みで集計。全560 key/inventoryと資源receipt、1120独立RF、
+224 GeneRax契約、336 native schema/既定JC/最終DTLを監査し、独立JC最大誤差1.18e−11。
+旧結果・旧timing条件は上書きせず保存した。
+
+別登録のAA8配列/256サイト対照は全5手法を含む48/48成功。native変更前後の全15測定組と3warmup組で
+モデル・樹・trace・作業量が完全一致し、5反復のwall中央値はDL8.72%/DTL7.26%/DTLX7.36%短縮した。
+これは既存1家族の速度対照であり、独立AA accuracy cohortではない。JC216コマンドの対照には
+最大4.09%の遅延があり、全入力への速度改善を主張しない。局所AA workloadの独立9組確認は10.5–11.5%短縮。
+
+[全報告と全条件](csubst_performance_20261026.md) ·
+[全readout](csubst_performance_20261026/evidence/five-comparison.md) ·
+[protocol/実engineとlibrary hashes](csubst_performance_20261026/evidence/five-protocol.json) ·
+[独立監査](csubst_performance_20261026/evidence/five-audit.json)。
+raw証拠は `benchmarks/results/csubst-20261026/{five,five-cache}/`。
+<!-- END CSUBST PERFORMANCE 20261026 -->
+
 ## Final integrated delivery,0.1.14-dev (2026-10-26)
 
 Two selected improvements are separate commits07c7527/ cfebc80 on main through

@@ -1,0 +1,285 @@
+{
+  "registered_utc": "2026-10-26T05:59:01.031884+00:00",
+  "selection": "Unique standing gene-count min/median/max(6/9/20),100/500 sites; lexical firstID per size; input metadata only, before outcomes.",
+  "config": {
+    "schema": "aioi-five-method-suite-1",
+    "description": "\u56fa\u5b9a\u3055\u308c\u305f\u56de\u5e30\u6bd4\u8f03\u3002\u65e2\u5b58\u30b3\u30db\u30fc\u30c8\u306e\u518d\u5229\u7528\u3067\u3042\u308a\u3001\u65b0\u3057\u3044\u672a\u4f7f\u7528\u30c7\u30fc\u30bf\u3067\u306f\u306a\u3044\u3002",
+    "sources": [
+      {
+        "directory": "benchmarks/results/inside-reuse-heldout",
+        "select": "all",
+        "namespace": "inside"
+      },
+      {
+        "directory": "benchmarks/results/generax-ml-heldout",
+        "select": "DL-first-four-families",
+        "namespace": "dl"
+      }
+    ],
+    "budget_seconds": 60.0,
+    "aioi_total_cap": 500000,
+    "repetitions": 1,
+    "seed": 0,
+    "spr_radius": 5,
+    "timing_epoch": "csubst-cli-20261026-v1"
+  },
+  "datasets": [
+    {
+      "id": "dl:dl-00-100",
+      "family": "dl:dl-00",
+      "regime": "DL",
+      "sites": 100,
+      "seed": 20261015,
+      "genes": 6,
+      "directory": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-00",
+      "alignment": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-00/sites-100.fasta",
+      "initial": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-00/sites-100.initial.nwk",
+      "initial_metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 0.5,
+        "unrooted_rf": 0,
+        "unrooted_rf_normalized": 0.0,
+        "quartet_error": 0.0,
+        "quartets": 15,
+        "root_correct": false,
+        "topology_exact": true,
+        "rooted_tree_exact": false
+      },
+      "original_id": "dl-00-100",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/sites-100.initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/sites-100.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/truth.nwk"
+      },
+      "suite": "DL",
+      "model": "JC",
+      "species": 8,
+      "mapping_link": "g000 S11\ng001 S11\ng002 S10\ng003 S12\ng004 S13\ng005 S6\n",
+      "eta_true": 0,
+      "input_sha256": {
+        "species": "e8e9d3bcab4d0d0bba89721f3a908443c70913f76ae3df8f8f07adca02c3d045",
+        "mapping": "b1208ccd5596861bd27c0cfab11d2722d7494d76fa94872fd2e956f41b950d39",
+        "initial": "07e6b5e1915695d1a9a7dc1bdeaa386c6663a61e591a577799493a42528947cc",
+        "alignment": "84690d3473055628b2c4f1e7f907035e3262a28cab05dbe26e21d1610af366d2",
+        "truth": "accfd7928aa913861cf00282bb3e4814bac13b9df7fe14e8414da8de288b4323"
+      }
+    },
+    {
+      "id": "dl:dl-00-500",
+      "family": "dl:dl-00",
+      "regime": "DL",
+      "sites": 500,
+      "seed": 20261015,
+      "genes": 6,
+      "directory": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-00",
+      "alignment": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-00/sites-500.fasta",
+      "initial": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-00/sites-500.initial.nwk",
+      "initial_metrics": {
+        "rooted_rf": 4,
+        "rooted_rf_normalized": 0.5,
+        "unrooted_rf": 0,
+        "unrooted_rf_normalized": 0.0,
+        "quartet_error": 0.0,
+        "quartets": 15,
+        "root_correct": false,
+        "topology_exact": true,
+        "rooted_tree_exact": false
+      },
+      "original_id": "dl-00-500",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/sites-500.initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/sites-500.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-00/truth.nwk"
+      },
+      "suite": "DL",
+      "model": "JC",
+      "species": 8,
+      "mapping_link": "g000 S11\ng001 S11\ng002 S10\ng003 S12\ng004 S13\ng005 S6\n",
+      "eta_true": 0,
+      "input_sha256": {
+        "species": "e8e9d3bcab4d0d0bba89721f3a908443c70913f76ae3df8f8f07adca02c3d045",
+        "mapping": "b1208ccd5596861bd27c0cfab11d2722d7494d76fa94872fd2e956f41b950d39",
+        "initial": "903cd9f34baef3d0bbaa61f937c3c757fd6ae15d693704aca2e465663171b5a1",
+        "alignment": "c816185007d4b9c3d121d138d167b8262b5aa19ff4591a01f3e332d12e41458e",
+        "truth": "accfd7928aa913861cf00282bb3e4814bac13b9df7fe14e8414da8de288b4323"
+      }
+    },
+    {
+      "id": "dl:dl-01-100",
+      "family": "dl:dl-01",
+      "regime": "DL",
+      "sites": 100,
+      "seed": 20261115,
+      "genes": 9,
+      "directory": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-01",
+      "alignment": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-01/sites-100.fasta",
+      "initial": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-01/sites-100.initial.nwk",
+      "initial_metrics": {
+        "rooted_rf": 12,
+        "rooted_rf_normalized": 0.8571428571428571,
+        "unrooted_rf": 4,
+        "unrooted_rf_normalized": 0.3333333333333333,
+        "quartet_error": 0.1746031746031746,
+        "quartets": 126,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "original_id": "dl-01-100",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/sites-100.initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/sites-100.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/truth.nwk"
+      },
+      "suite": "DL",
+      "model": "JC",
+      "species": 8,
+      "mapping_link": "g000 S14\ng001 S15\ng002 S8\ng003 S6\ng004 S12\ng005 S12\ng006 S13\ng007 S11\ng008 S2\n",
+      "eta_true": 0,
+      "input_sha256": {
+        "species": "4e479bf28b8ef478d97176df55e4452556e037672f980d6252464c5936370849",
+        "mapping": "4674c89ee1becfbc4a358fbde14df3ba76bfb67126df9f371501e4bc4925c18c",
+        "initial": "c2a06e9f34b91ebae0c000abb1f5ebb58a6b05d96e264961b03d58d673abe241",
+        "alignment": "9b5158aa5cb83546e43470a08efa7d9ec3f1eb246813f15f28e41c9279018cb2",
+        "truth": "92d46e144624d91852142f7fb9a29544324c8f76a3ea5764266515e8fa099fce"
+      }
+    },
+    {
+      "id": "dl:dl-01-500",
+      "family": "dl:dl-01",
+      "regime": "DL",
+      "sites": 500,
+      "seed": 20261115,
+      "genes": 9,
+      "directory": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-01",
+      "alignment": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-01/sites-500.fasta",
+      "initial": "/opt/benchmark/user/benchmark/import/benchmarks/results/generax-ml-heldout/data/dl-01/sites-500.initial.nwk",
+      "initial_metrics": {
+        "rooted_rf": 10,
+        "rooted_rf_normalized": 0.7142857142857143,
+        "unrooted_rf": 4,
+        "unrooted_rf_normalized": 0.3333333333333333,
+        "quartet_error": 0.1746031746031746,
+        "quartets": 126,
+        "root_correct": false,
+        "topology_exact": false,
+        "rooted_tree_exact": false
+      },
+      "original_id": "dl-01-500",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/sites-500.initial.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/sites-500.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/generax-ml-heldout/data/dl-01/truth.nwk"
+      },
+      "suite": "DL",
+      "model": "JC",
+      "species": 8,
+      "mapping_link": "g000 S14\ng001 S15\ng002 S8\ng003 S6\ng004 S12\ng005 S12\ng006 S13\ng007 S11\ng008 S2\n",
+      "eta_true": 0,
+      "input_sha256": {
+        "species": "4e479bf28b8ef478d97176df55e4452556e037672f980d6252464c5936370849",
+        "mapping": "4674c89ee1becfbc4a358fbde14df3ba76bfb67126df9f371501e4bc4925c18c",
+        "initial": "459fe89129931bff1ed12b7736d035a2f660276621362b6c06db6dc349dd619d",
+        "alignment": "9fc2197edfb130eb5ec489af472af13242aef760f396df28c48a557f993ee631",
+        "truth": "92d46e144624d91852142f7fb9a29544324c8f76a3ea5764266515e8fa099fce"
+      }
+    },
+    {
+      "id": "inside:dtlx-03-eta0-n100",
+      "family": "inside:dtlx-03",
+      "suite": "DTLX",
+      "sites": 100,
+      "start": "NJ",
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.G.nwk",
+      "genes": 20,
+      "species": 16,
+      "original_id": "dtlx-03-eta0-n100",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n100.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.G.nwk"
+      },
+      "model": "JC",
+      "mapping_link": "g000 S09\ng001 S04\ng002 S05\ng003 S05\ng004 S05\ng005 S06\ng006 S06\ng007 S06\ng008 S06\ng009 S06\ng010 S08\ng011 S06\ng012 S10\ng013 S03\ng014 S04\ng015 S05\ng016 S00\ng017 S14\ng018 S13\ng019 S06\n",
+      "input_sha256": {
+        "species": "0099036f99978769f2d6d6af38aaf709a674c373f63e7f69027564442f1a5e48",
+        "mapping": "62a0eba1cc2435e32401547fd1e814b4744be506c336aaa60b5ae29f3a368875",
+        "initial": "123f7f6effdf57e9def32ba98fc87cbda044036909faab16f753363a38392131",
+        "alignment": "f27a88b39ee9b41972f889a5c2ee9e7a35f45e073ed2fa8660cdfd7aff799ce2",
+        "truth": "5a906f11ddaa0582e84a9036ef0c2a480ef588c4260899029b6f97bfd817ed70"
+      }
+    },
+    {
+      "id": "inside:dtlx-03-eta0-n500",
+      "family": "inside:dtlx-03",
+      "suite": "DTLX",
+      "sites": 500,
+      "start": "NJ",
+      "eta_true": 0,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n500.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n500.NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.G.nwk",
+      "genes": 20,
+      "species": 16,
+      "original_id": "dtlx-03-eta0-n500",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n500.NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.n500.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-03/eta-0.G.nwk"
+      },
+      "model": "JC",
+      "mapping_link": "g000 S09\ng001 S04\ng002 S05\ng003 S05\ng004 S05\ng005 S06\ng006 S06\ng007 S06\ng008 S06\ng009 S06\ng010 S08\ng011 S06\ng012 S10\ng013 S03\ng014 S04\ng015 S05\ng016 S00\ng017 S14\ng018 S13\ng019 S06\n",
+      "input_sha256": {
+        "species": "0099036f99978769f2d6d6af38aaf709a674c373f63e7f69027564442f1a5e48",
+        "mapping": "62a0eba1cc2435e32401547fd1e814b4744be506c336aaa60b5ae29f3a368875",
+        "initial": "a732703d44402bd8b819ee89e1f7fcb8570b328655f7aeab9cf505a301ed8041",
+        "alignment": "afffe86fb2b929f8d40ecf84d898b87da8cf1be5354ea6e579a83133161fe89a",
+        "truth": "5a906f11ddaa0582e84a9036ef0c2a480ef588c4260899029b6f97bfd817ed70"
+      }
+    }
+  ],
+  "methods": [
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "repetitions": 5,
+  "warmup_pairs": 1,
+  "planned_commands": 216,
+  "planned_measured_pairs": 90,
+  "planned_warmup_pairs": 18,
+  "method_order": "Cyclic by dataset index and repetition; each pair alternates baseline/candidate first.",
+  "scope": "Existing standing JC inputs only; CLI regression controls, not an independent accuracy cohort or population-wide speed claim. No AA control is implied.",
+  "comparison": "Exact full scientific run JSON, input hashes, model, backend, optimizer/search/work counters, tree bytes and parsed trace; only explicit metadata/timing exclusions.",
+  "exclusions": [
+    "git_commit",
+    "software_version",
+    "local_msc_profile_seconds",
+    "runtime.seconds",
+    "runtime.peak_rss_bytes"
+  ],
+  "argument_normalization": "Only argv0 becomes /ENGINE and --prefix value becomes /OUTPUT; every other option/value remains exact.",
+  "limits": "One worker,60s whole-command ceiling,500000 native total cap,SPR5/K24,100 rounds,seed0; common ceilings do not match consumed time or work.",
+  "status_policy": "Retain every failed/partial/timeout/late/missing/unrun slot; speed ratios only for completed scientifically exact pairs.",
+  "regression_review": "Report every cell. Investigate paired median wall regressions above3%; this is not a whole-inference speed adoption gate by itself.",
+  "host_condition": "Shared Apple M2 Max host; preserve unrelated long-running one-worker aioi job.",
+  "driver_sha256": "71bdb2bb0544cfb4adefeccbe3d8a6827aa8fbe53f40adddccd4343b5cc1363a",
+  "collector_sha256": "fca614965f8733d22b9a743d871b1d123a4467af82d8f2e5cdb6cfa224978ccc"
+}

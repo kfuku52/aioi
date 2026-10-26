@@ -1,0 +1,26 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -442,10 +442,19 @@
+         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
+-        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+-            const auto k=site*cats+cat,offset=k*substitution.states;
+-            for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
+-            m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
++        if(substitution.states==20) {
++            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++                const auto k=site*cats+cat,offset=k*20;
++                // Each output retains ascending input-state additions; matrix rows are contiguous.
++                for(unsigned i=0;i<20;++i) for(unsigned j=0;j<20;++j) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*400+i*20+j];
++                m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
++            }
++        } else {
++            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++                const auto k=site*cats+cat,offset=k*substitution.states;
++                for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
++                m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
++            }
+         }
+         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
+     }

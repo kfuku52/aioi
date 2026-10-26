@@ -1,0 +1,8 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-csubst-20261026
+Test project /opt/benchmark/user/repos/aioi/build-csubst-20261026
+    Start 53: document_contract_reference
+1/1 Test #53: document_contract_reference ......   Passed    0.10 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.10 sec

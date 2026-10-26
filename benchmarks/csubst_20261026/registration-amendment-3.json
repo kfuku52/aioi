@@ -1,0 +1,8 @@
+{
+  "registered_utc": "2026-10-26T06:06:25.807993+00:00",
+  "before_measurement": true,
+  "reason": "Also seal selected binary SHA256 before confirmation; no check, selection or workload change. Baseline CTests are active; candidate builds, numerical verification and measurements have not started.",
+  "files": {
+    "select_candidates.py": "177d2e38bd78145f61d006eaea8add81622090cbe5853f0c6834e0ac86c298d1"
+  }
+}

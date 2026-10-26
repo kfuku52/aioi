@@ -1,0 +1,135 @@
+{
+  "comparisons": 16,
+  "values": 8861832,
+  "all_ieee_transcripts_equal": true,
+  "profiles": [
+    {
+      "model": "JC",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "1e390b7ed186d6c0a17ad1bbdd4ae7622089036327e79dc8bf4712dd065144ff",
+      "values": 29736,
+      "digest": 7953102844245095158
+    },
+    {
+      "model": "JC",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "461c68f44dfe1ff950a0b0cf684836174ed721e5b0aca202ee468d46a93ad967",
+      "values": 29736,
+      "digest": 11120034437634928300
+    },
+    {
+      "model": "JC+I",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "e9542f596af74140869faffc42776fecbbf8e1ec36a48fcda2ec2f37440f2324",
+      "values": 54684,
+      "digest": 5752274114160845176
+    },
+    {
+      "model": "JC+I",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "19889246376faa3b4b049e67cac6f8d5d54c2fcf378295e60ea4ef1a45d827f4",
+      "values": 54684,
+      "digest": 11005992054102231718
+    },
+    {
+      "model": "GTR+G4+I",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "481029aa380a95633688ef1714939b811f2e5bb805d454a4205991dd27a96ef7",
+      "values": 129528,
+      "digest": 9896164902636900503
+    },
+    {
+      "model": "GTR+G4+I",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "4862d277857c8d83502c7ecb19995d99987b7e86a84777865a4a77d13bea436a",
+      "values": 129528,
+      "digest": 8693236303100525125
+    },
+    {
+      "model": "HKY+G8+I",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "c6dffcdb413afedb9d7a41d6c710ab5728d0c86325b2f3a11593025adc5f3a1d",
+      "values": 229320,
+      "digest": 3259787908248333911
+    },
+    {
+      "model": "HKY+G8+I",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "c160b2948ebb3e9e88414e5a3c4549cbf274865fb26d4bd90835f9e57bf94bac",
+      "values": 229320,
+      "digest": 5557832798102066865
+    },
+    {
+      "model": "LG",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "264678dcd95c5d6e5ba10838766325280b10ea0fc9740722fe4e58271c82ab23",
+      "values": 129024,
+      "digest": 1041912501912887862
+    },
+    {
+      "model": "LG",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "e12cb4b1d3e2e43562cf0cde76595c7217c53a5d83aa34b46582843f0a26cc48",
+      "values": 129024,
+      "digest": 10308732190368392813
+    },
+    {
+      "model": "LG+G4+I",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "40e18bbe49f03c8a33a0b9c3fd9674496ce02957f9a09e7ad64f7ff4d5c6a526",
+      "values": 624960,
+      "digest": 13147014598405408087
+    },
+    {
+      "model": "LG+G4+I",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "4c1357096b626c7472b060bf31ad9dece920ce2d8695dc6a61f7c4c0258eb1c3",
+      "values": 624960,
+      "digest": 8417446327861953829
+    },
+    {
+      "model": "WAG+G8+I",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "959061ced6ab669ce3d633e34e7ebcf6d198ef3817a0046cd1e2fc09c1a2e768",
+      "values": 1120896,
+      "digest": 4872954420663580819
+    },
+    {
+      "model": "WAG+G8+I",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "f2642d2b67b1ec7502e389a54d1c4c00c85b69a20a5339d088853e2d68bd5624",
+      "values": 1120896,
+      "digest": 4459844465546888712
+    },
+    {
+      "model": "LG+G16+I",
+      "shape": "balanced",
+      "exact": true,
+      "transcript_sha256": "447a4c95da6dccee1105f248dc808dc04ed3b004087f0e1113e28b502ea85aae",
+      "values": 2112768,
+      "digest": 12819619209750407110
+    },
+    {
+      "model": "LG+G16+I",
+      "shape": "ladder",
+      "exact": true,
+      "transcript_sha256": "cabbbee17605d43a36e2e280e7060b930cf68ef5a53b1cf0fa163be9144d4301",
+      "values": 2112768,
+      "digest": 265020908375563507
+    }
+  ]
+}

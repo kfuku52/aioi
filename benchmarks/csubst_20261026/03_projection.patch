@@ -1,0 +1,19 @@
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -558,10 +558,12 @@
+             if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
+             profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
+             for(unsigned i=0;i<n;++i) {profile.inside[offset+i]=partial[edge][offset+i];profile.outside[offset+i]=outside[i];}
+-            for(unsigned k=0;k<n;++k) {
+-                double left=0,right=0;for(unsigned i=0;i<n;++i) {left+=outside[i]*left_basis[i*n+k];right+=partial[edge][offset+i]*right_basis[i*n+k];}
+-                profile.coefficients[offset+k]=left*right;
+-            }
++            std::array<double,20> projected_left{},projected_right{};
++            for(unsigned i=0;i<n;++i) for(unsigned k=0;k<n;++k) {
++                projected_left[k]+=outside[i]*left_basis[i*n+k];
++                projected_right[k]+=partial[edge][offset+i]*right_basis[i*n+k];
++            }
++            for(unsigned k=0;k<n;++k) profile.coefficients[offset+k]=projected_left[k]*projected_right[k];
+         }
+     }
+     outside_timing.finish();
