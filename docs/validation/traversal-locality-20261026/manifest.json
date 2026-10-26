@@ -1,0 +1,90 @@
+{
+  "receipt.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/receipt.json",
+    "sha256": "8572fe95cc383ae0700271fc3f08d235bd4bcfd15848a2af32846c94661fc1ba"
+  },
+  "control.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/control.json",
+    "sha256": "197555d62ed860df47852eede8c30028fd0890cb3b7dddb8fbccc5a7d6f73439"
+  },
+  "release-receipt.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/release/receipt.json",
+    "sha256": "a1b7189203b967fd5cc236512d035f749afc9c950dc471baa4e4cf2e81c57eb2"
+  },
+  "scalar-receipt.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/scalar/receipt.json",
+    "sha256": "b8056c368af3c8397c15be000920903d17067ae8d72a0255a4ec0c2ab173e31b"
+  },
+  "release-native-tests.log": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/release/native-tests.log",
+    "sha256": "3939ebd573010b90b7de2c6855c133b22b6c8f9fbdbe058de09e74e2cf5e5d4a"
+  },
+  "release-reference-tests.log": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/release/reference-tests.log",
+    "sha256": "15a606414c1895e91169aa06226963a304456d0bc52751311731c6ddc516a9c1"
+  },
+  "scalar-native-tests.log": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/scalar/native-tests.log",
+    "sha256": "21a343d9e8da1cd4d8aa4458b2bb82ae6bd0859b2506e4a6953a136ef45ac6e3"
+  },
+  "safety-tests.log": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/safety-tests.log",
+    "sha256": "f27d075c0ff7dd579d47a8f1f6a445b064ba31fc9cc0b13186952e4c56d09080"
+  },
+  "profile-audit-summary.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/profile-audit/summary.json",
+    "sha256": "7bcfe81c3863e0f3b85cc3b00724fba147bae8f51182089ce933488389f4129e"
+  },
+  "profile-audit-protocol.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/profile-audit/protocol.json",
+    "sha256": "3f2f4d2b333c78980fba9aa3c29bf58e45a091e089a60c548bbf2f7e8bb15aea"
+  },
+  "kernel-pairs-summary.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/kernel-pairs/summary.json",
+    "sha256": "6be738fdac71a106b2eaf996bdd8f6768ca284cb29bce0f704eb27bec15f667a"
+  },
+  "kernel-pairs-protocol.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/kernel-pairs/protocol.json",
+    "sha256": "979bb8f27b480f671fb11b41efcb2aa85035819ce37ce500b657a3fc6dbb2d7c"
+  },
+  "kernel-pairs-calibration.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/kernel-pairs/calibration.json",
+    "sha256": "4520d5d6d42bb53c986269904cf9e5f860c3bda96b426241a8f54bb8fed4f9f8"
+  },
+  "standing-cli-summary.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/standing-cli/summary.json",
+    "sha256": "a7c50c28d72d5cecaef188c02a7d84eff9e23d0b657a0e2c2683a223a74195a3"
+  },
+  "standing-cli-protocol.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/standing-cli/protocol.json",
+    "sha256": "9e3b890af549a18b53fe0e93eb9263d082a9b9ef82a2df746a4aca2d0ea09b62"
+  },
+  "supplemental-cli-summary.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/supplemental-cli/summary.json",
+    "sha256": "73b71139eb06e53270619407e4f83b3b866749474c4c4733c9092388f069a48c"
+  },
+  "supplemental-cli-protocol.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/supplemental-cli/protocol.json",
+    "sha256": "e718cb03dfd3eac8dc290df4e46eda93250fb891ac198a5519f2a313043dfacb"
+  },
+  "five-suite.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/five-suite.json",
+    "sha256": "d6cb363423a9bdfac00a66f6e1fab21242e66b70746eb30bee16681ed40fbc6f"
+  },
+  "five-protocol.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/five/protocol.json",
+    "sha256": "8bc2ac486c4b99248163318b731b541fe2984ea7c1b4cdde4a7b5cea5d6aa4d3"
+  },
+  "five-summary.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/five/summary.json",
+    "sha256": "d68e9e096f2a2493c55574ae633b7f3fca4f507bea1f3830291ba96ba2348c55"
+  },
+  "five-comparison.md": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/five/comparison.md",
+    "sha256": "42511d2b8c860e17f9d57937c7d625659a842d6f1e6c89c6319dce097915a433"
+  },
+  "five-audit.json": {
+    "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/site-category-delivery-20261026-v0.1.20/five-audit.json",
+    "sha256": "f5024a7f5dee13a899853d104e8185bbe5073e4b1b1007f5cb4ff66b2918e8ba"
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "aioi-traversal-locality-1",
+  "intended_cells": [
+    {
+      "model": "JC",
+      "tips": 16,
+      "sites": 256,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "JC",
+      "tips": 16,
+      "sites": 256,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "JC",
+      "tips": 64,
+      "sites": 512,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "JC",
+      "tips": 64,
+      "sites": 512,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "ladder",
+      "incremental": true
+    }
+  ],
+  "input_seed": 2026102607,
+  "numerical_requirement": "all emitted double bit patterns identical to immutable baseline, including profiles, scales, edge likelihoods and gradients; preserve reduction order",
+  "audit_extra": "full recomputation cache disabled; release and substitution replacement; zero/short edges; all arrays emitted as uint64 in binary output",
+  "warmup_pairs": 1,
+  "measured_pairs": 7,
+  "gates": {
+    "kernel_wall_at_most": 0.95,
+    "kernel_cpu_below": 1.0,
+    "whole_cli_wall_at_most": 1.03,
+    "peak_rss_at_most": 1.1
+  },
+  "scope": "Published-base increment; local kernels and complete CLI regression guards; no new accuracy cohort"
+}

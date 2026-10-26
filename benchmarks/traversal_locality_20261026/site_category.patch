@@ -1,0 +1,42 @@
+diff --git a/src/sequence/likelihood.cpp b/src/sequence/likelihood.cpp
+index 682b6b2c..26d02190 100644
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -680,7 +680,7 @@ struct SequenceLikelihood::Impl {
+         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
+         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
+         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+-        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++        for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+             const auto k=site*cats+cat,offset=k*substitution.states;
+             if(substitution.rates[cat]==0) {
+                 for(unsigned i=0;i<substitution.states;++i) m.values[offset+i]=source.values[offset+i]*native_partials[sibling][offset+i];
+@@ -712,7 +712,7 @@ struct SequenceLikelihood::Impl {
+         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
+         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+         if(substitution.states==20) {
+-            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                 const auto k=site*cats+cat,offset=k*20;
+                 // Traverse contiguous rows while preserving every output's ascending-input sum.
+                 if(substitution.rates[cat]==0) std::copy_n(source.values.data()+offset,20,m.values.data()+offset);
+@@ -720,7 +720,7 @@ struct SequenceLikelihood::Impl {
+                 m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
+             }
+         } else {
+-            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
++            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                 const auto k=site*cats+cat,offset=k*substitution.states;
+                 if(substitution.rates[cat]==0) std::copy_n(source.values.data()+offset,substitution.states,m.values.data()+offset);
+                 else for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
+@@ -859,8 +859,8 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
+         for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
+         impl_->sibling_message(tree,edge);
+     }
+-    for(std::size_t cat=0;cat<categories;++cat) {
+-        for(std::size_t site=0;site<count;++site) {
++    for(std::size_t site=0;site<count;++site) {
++        for(std::size_t cat=0;cat<categories;++cat) {
+             const auto k=site*categories+cat,offset=k*n;
+             const auto& matrices=impl_->native_matrices;
+             const auto& partial=impl_->native_partials;

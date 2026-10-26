@@ -1,3 +1,19 @@
+<!-- BEGIN TRAVERSAL LOCALITY 20261026 -->
+## Traversal locality 0.1.20-dev (2026-10-26 JST)
+
+The actual 0.1.20-dev executable refreshes all five methods: 560/560 success, 112/112 common inputs, 20 existing families, reuse/import0. Status denominators: `{'success': 560, 'partial': 0, 'failed': 0, 'timeout': 0, 'missing': 0, 'unavailable': 0, 'late-output': 0, 'cache-error': 0}`. All methods were fixed before outcomes. The panel has one repeat and 60s whole-command ceilings, 500000 native evaluations, 100 rounds/K24/SPR5/seed0. Family means receive equal weight. Equal wall ceilings do not match consumed CPU or evaluation counts and tool-specific stopping rules remain distinct. No cross-tool speed superiority or new accuracy cohort is claimed.
+
+| Method | Success/planned | Common RF | Family-mean wall s | Family-mean peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.12999 | 0.17474 | 11.2607 |
+| GeneRax_DTL | 112/112 | 0.09807 | 0.18138 | 11.3098 |
+| aioi_DL | 112/112 | 0.13355 | 0.29985 | 6.5646 |
+| aioi_DTL | 112/112 | 0.10458 | 0.30289 | 6.5890 |
+| aioi_DTLX | 112/112 | 0.08661 | 0.91872 | 8.1285 |
+
+[Detailed conditions, tradeoffs and evidence](traversal_locality_20261026.md).
+<!-- END TRAVERSAL LOCALITY 20261026 -->
+
 ## Candidate prefix ranking (0.1.19-dev, 2026-10-26)
 
 Actual installed binary SHA-256 `a09245e5cd0b35d39d49e56ede751a4518d21ff1225d63ea6e901e505e442960`. Host: Apple M2 Max; macOS-27.0.1-arm64-arm-64bit; one worker. Timing start dates, source/dependency fingerprints, and reuse provenance are preserved in the [delivery summary](validation/candidate-selection-20261026/delivery-summary.json).

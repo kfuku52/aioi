@@ -1,0 +1,111 @@
+{
+  "mode": "measure",
+  "variants": [
+    "candidate"
+  ],
+  "cells": [
+    {
+      "model": "JC",
+      "tips": 16,
+      "sites": 256,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "JC",
+      "tips": 16,
+      "sites": 256,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "JC",
+      "tips": 64,
+      "sites": 512,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "JC",
+      "tips": 64,
+      "sites": 512,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "GTR+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 16,
+      "sites": 256,
+      "shape": "ladder",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "balanced",
+      "incremental": true
+    },
+    {
+      "model": "LG+G4+I",
+      "tips": 64,
+      "sites": 512,
+      "shape": "ladder",
+      "incremental": true
+    }
+  ],
+  "pairs": 7,
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "driver_sha256": "2afb27376680bd36db679135babf3a518b734a7adcc62c438f25103868147379",
+  "baseline_variant": "baseline",
+  "binaries": {
+    "baseline": "73df29e4d99bbe586bdb71bbb6b55246822963e87c0328e10d5ff61b28fe2769",
+    "candidate": "a66e81d784eaaaebcad8b3e5d1838f2ca7f5cf1a5dc3b1f483f85f52f12c2c28"
+  },
+  "audit_scope": "All edges, 3 rounds, release/replacement, zero/short branches; 16 tips/31 sites or 64 tips/17 sites; cached and full"
+}

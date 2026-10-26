@@ -1,0 +1,1882 @@
+{
+  "schema": "aioi-traversal-locality-supplemental-cli-summary-1",
+  "scope": "Input-only synthetic bounded sequence-only regression prefix; no accuracy cohort or full ML convergence claim",
+  "planned_attempts": 32,
+  "attempts": 32,
+  "comparisons": [
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": -1,
+      "warmup": true,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 0,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 1,
+      "warmup": false,
+      "statuses": {
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 2,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 3,
+      "warmup": false,
+      "statuses": {
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 4,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 5,
+      "warmup": false,
+      "statuses": {
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "repetition": 6,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 18,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": -1,
+      "warmup": true,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 0,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 1,
+      "warmup": false,
+      "statuses": {
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 2,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 3,
+      "warmup": false,
+      "statuses": {
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 4,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 5,
+      "warmup": false,
+      "statuses": {
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "repetition": 6,
+      "warmup": false,
+      "statuses": {
+        "baseline": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        },
+        "candidate": {
+          "status": "partial",
+          "exit_code": 6,
+          "finished_before_deadline": true
+        }
+      },
+      "status_equal": true,
+      "exit_code_equal": true,
+      "record": true,
+      "tree": true,
+      "trace": true,
+      "evaluation_work": true,
+      "work": {
+        "baseline": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        },
+        "candidate": {
+          "seed": 0,
+          "exhaustive": false,
+          "stop_reason": "max-evaluations",
+          "evaluations": 300,
+          "accepted_moves": 0,
+          "branch_updates": 11,
+          "rounds": 0,
+          "root_search_mode": "fixed",
+          "root_scan": "all_edges_when_enabled",
+          "topology_moves": "nni",
+          "spr_radius": 0,
+          "candidate_refinements": 8,
+          "root_moves": 0,
+          "spr_moves": 0,
+          "root_candidates": 0,
+          "root_eta_profile_enabled": false,
+          "root_eta_evaluations": 0,
+          "topology_candidates": 0,
+          "stall_rescue_candidates": 0,
+          "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+          "local_msc_selected_extra": 0,
+          "local_msc_selection_rounds": 0,
+          "local_msc_profile_evaluations_charged": 0,
+          "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+          "parameter_schedule": "initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml",
+          "parameter_warmup_round_cap": 5,
+          "final_verification_evaluations": 1,
+          "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+          "branch_trial_bounds": [
+            0,
+            10
+          ],
+          "initialized_branches": 0
+        }
+      },
+      "run_status": {
+        "baseline": "budget_exhausted",
+        "candidate": "budget_exhausted"
+      },
+      "equivalent": true
+    }
+  ],
+  "summaries": [
+    {
+      "datatype": "dna",
+      "model": "GTR+G4+I",
+      "planned_measured_pairs": 7,
+      "equivalent_measured_pairs": 7,
+      "paired_ratios": {
+        "wall": [
+          {
+            "repetition": 0,
+            "candidate_over_baseline": 0.9817847599746862
+          },
+          {
+            "repetition": 1,
+            "candidate_over_baseline": 0.9676962373855409
+          },
+          {
+            "repetition": 2,
+            "candidate_over_baseline": 1.0114045749924463
+          },
+          {
+            "repetition": 3,
+            "candidate_over_baseline": 1.0193108291686617
+          },
+          {
+            "repetition": 4,
+            "candidate_over_baseline": 0.9608389337514613
+          },
+          {
+            "repetition": 5,
+            "candidate_over_baseline": 0.951678733964091
+          },
+          {
+            "repetition": 6,
+            "candidate_over_baseline": 0.9947341640248606
+          }
+        ],
+        "cpu": [
+          {
+            "repetition": 0,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 1,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 2,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 3,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 4,
+            "candidate_over_baseline": 0.5
+          },
+          {
+            "repetition": 5,
+            "candidate_over_baseline": 0.5
+          },
+          {
+            "repetition": 6,
+            "candidate_over_baseline": 0.5
+          }
+        ],
+        "rss": [
+          {
+            "repetition": 0,
+            "candidate_over_baseline": 0.9112554112554112
+          },
+          {
+            "repetition": 1,
+            "candidate_over_baseline": 0.9744376278118609
+          },
+          {
+            "repetition": 2,
+            "candidate_over_baseline": 1.1559523809523808
+          },
+          {
+            "repetition": 3,
+            "candidate_over_baseline": 1.1353919239904988
+          },
+          {
+            "repetition": 4,
+            "candidate_over_baseline": 1.046875
+          },
+          {
+            "repetition": 5,
+            "candidate_over_baseline": 1.0017825311942958
+          },
+          {
+            "repetition": 6,
+            "candidate_over_baseline": 0.8844746471510716
+          }
+        ]
+      },
+      "median_ratios": {
+        "wall": 0.9817847599746862,
+        "cpu": 1.0,
+        "rss": 1.0017825311942958
+      },
+      "median_resources": {
+        "baseline": {
+          "wall_seconds": 0.028467916999943554,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 30277632
+        },
+        "candidate": {
+          "wall_seconds": 0.02845708397217095,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 31227904
+        }
+      },
+      "statuses": {
+        "baseline": {
+          "partial": 8
+        },
+        "candidate": {
+          "partial": 8
+        }
+      },
+      "differences": [],
+      "regression_gt_3pct": false,
+      "partials_are_not_ml_convergence": true
+    },
+    {
+      "datatype": "aa",
+      "model": "LG+G4+I",
+      "planned_measured_pairs": 7,
+      "equivalent_measured_pairs": 7,
+      "paired_ratios": {
+        "wall": [
+          {
+            "repetition": 0,
+            "candidate_over_baseline": 1.0136181165989353
+          },
+          {
+            "repetition": 1,
+            "candidate_over_baseline": 1.0012512062216483
+          },
+          {
+            "repetition": 2,
+            "candidate_over_baseline": 0.9820360725051277
+          },
+          {
+            "repetition": 3,
+            "candidate_over_baseline": 0.9722617969191808
+          },
+          {
+            "repetition": 4,
+            "candidate_over_baseline": 0.9887373945090422
+          },
+          {
+            "repetition": 5,
+            "candidate_over_baseline": 1.00151859889621
+          },
+          {
+            "repetition": 6,
+            "candidate_over_baseline": 1.0070211714953616
+          }
+        ],
+        "cpu": [
+          {
+            "repetition": 0,
+            "candidate_over_baseline": 1.0833333333333335
+          },
+          {
+            "repetition": 1,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 2,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 3,
+            "candidate_over_baseline": 0.923076923076923
+          },
+          {
+            "repetition": 4,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 5,
+            "candidate_over_baseline": 1.0
+          },
+          {
+            "repetition": 6,
+            "candidate_over_baseline": 1.0
+          }
+        ],
+        "rss": [
+          {
+            "repetition": 0,
+            "candidate_over_baseline": 1.1688902840998274
+          },
+          {
+            "repetition": 1,
+            "candidate_over_baseline": 0.9904491481672689
+          },
+          {
+            "repetition": 2,
+            "candidate_over_baseline": 0.9707210112214627
+          },
+          {
+            "repetition": 3,
+            "candidate_over_baseline": 0.8488877188363828
+          },
+          {
+            "repetition": 4,
+            "candidate_over_baseline": 0.9922113622480146
+          },
+          {
+            "repetition": 5,
+            "candidate_over_baseline": 1.031606947269598
+          },
+          {
+            "repetition": 6,
+            "candidate_over_baseline": 0.8371443089430894
+          }
+        ]
+      },
+      "median_ratios": {
+        "wall": 1.0012512062216483,
+        "cpu": 1.0,
+        "rss": 0.9904491481672689
+      },
+      "median_resources": {
+        "baseline": {
+          "wall_seconds": 0.1378463750006631,
+          "cpu_seconds": 0.12,
+          "process_peak_rss_bytes": 124469248
+        },
+        "candidate": {
+          "wall_seconds": 0.13647391693666577,
+          "cpu_seconds": 0.12,
+          "process_peak_rss_bytes": 108019712
+        }
+      },
+      "statuses": {
+        "baseline": {
+          "partial": 8
+        },
+        "candidate": {
+          "partial": 8
+        }
+      },
+      "differences": [],
+      "regression_gt_3pct": false,
+      "partials_are_not_ml_convergence": true
+    }
+  ],
+  "engines_unchanged": true,
+  "inputs_unchanged": true,
+  "all_planned_slots_executed": true,
+  "all_scientific_pairs_equivalent": true
+}

@@ -680,7 +680,7 @@ struct SequenceLikelihood::Impl {
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
-        for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+        for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
             const auto k=site*cats+cat,offset=k*substitution.states;
             if(substitution.rates[cat]==0) {
                 for(unsigned i=0;i<substitution.states;++i) m.values[offset+i]=source.values[offset+i]*native_partials[sibling][offset+i];
@@ -712,7 +712,7 @@ struct SequenceLikelihood::Impl {
         m.values.assign(sites*cats*substitution.states,0);m.scales.resize(sites*cats);
         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
         if(substitution.states==20) {
-            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*20;
                 // Traverse contiguous rows while preserving every output's ascending-input sum.
                 if(substitution.rates[cat]==0) std::copy_n(source.values.data()+offset,20,m.values.data()+offset);
@@ -720,7 +720,7 @@ struct SequenceLikelihood::Impl {
                 m.scales[k]=source.scales[k];m.scales[k]+=normalize(m.values.data()+offset);
             }
         } else {
-            for(std::size_t cat=0;cat<cats;++cat) for(std::size_t site=0;site<sites;++site) {
+            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*substitution.states;
                 if(substitution.rates[cat]==0) std::copy_n(source.values.data()+offset,substitution.states,m.values.data()+offset);
                 else for(unsigned j=0;j<substitution.states;++j) for(unsigned i=0;i<substitution.states;++i) m.values[offset+j]+=source.values[offset+i]*native_matrices[child][cat*(substitution.states*substitution.states)+i*substitution.states+j];
@@ -859,8 +859,8 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
         impl_->sibling_message(tree,edge);
     }
-    for(std::size_t cat=0;cat<categories;++cat) {
-        for(std::size_t site=0;site<count;++site) {
+    for(std::size_t site=0;site<count;++site) {
+        for(std::size_t cat=0;cat<categories;++cat) {
             const auto k=site*categories+cat,offset=k*n;
             const auto& matrices=impl_->native_matrices;
             const auto& partial=impl_->native_partials;
@@ -1102,7 +1102,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.19-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.20-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

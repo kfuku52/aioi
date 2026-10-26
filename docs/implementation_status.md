@@ -1,5 +1,17 @@
 # Implementation status
 
+<!-- BEGIN TRAVERSAL LOCALITY 20261026 -->
+## Traversal locality 0.1.20-dev (2026-10-26 JST)
+
+Four loop interchanges align sequence message/profile traversal with existing site/category/state storage. Against published base `2d65b50f211d09d337326bb9383f6f226c685f3b`, the best fixed branch-profile workload (GTR+G4+I, 64 leaves/512 sites, balanced) has wall/CPU ratios 0.91929/0.91932, 8.07% shorter wall time. JC local kernels can regress by 3.13%. Complete standing inference timings remain descriptive; general or maximum-scale inference speedup is not established.
+
+Release native 66/66, reference-enabled 81/81 (including 15 development references), SIMD-OFF 66/66, Debug-O1 ASan/UBSan 66/66 pass. macOS LeakSanitizer is unavailable; Linux/x86 safety and timing are separate. Install/version contracts pass. All 21 original bundle files and the manifest match the publication predecessor byte-for-byte.
+
+The actual 0.1.20-dev executable refreshes all five methods: 560/560 success, 112/112 common inputs, 20 existing families, reuse/import0. Status denominators: `{'success': 560, 'partial': 0, 'failed': 0, 'timeout': 0, 'missing': 0, 'unavailable': 0, 'late-output': 0, 'cache-error': 0}`. All methods were fixed before outcomes. The panel has one repeat and 60s whole-command ceilings, 500000 native evaluations, 100 rounds/K24/SPR5/seed0. Family means receive equal weight. Equal wall ceilings do not match consumed CPU or evaluation counts and tool-specific stopping rules remain distinct. No cross-tool speed superiority or new accuracy cohort is claimed.
+
+[Detailed conditions, tradeoffs and evidence](traversal_locality_20261026.md).
+<!-- END TRAVERSAL LOCALITY 20261026 -->
+
 ## Candidate prefix ranking (0.1.19-dev, 2026-10-26)
 
 Native refinement/rescue use exact bounded prefix ranking with inherited tie keys; ordered union, exploration, and the separate local-MSC stable-sort path remain unchanged. NaN candidate scores return numerical error exit 4 before indices change. The portable regression covers 5,762 ordered-prefix/union comparisons plus 180 NaN checks.
