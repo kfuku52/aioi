@@ -1,0 +1,21 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "budget_seconds": 60,
+  "aioi_total_cap": 1000000000,
+  "seed": 0,
+  "spr_radius": 5,
+  "initial_tree_description": "\u5171\u901a\u306e\u751f\u6210balanced\u521d\u671f\u6728\uff08\u679d\u9577\u3082\u540c\u4e00\u3001NJ\u3067\u306f\u306a\u3044\uff09",
+  "description": "Whole-command size stress, DNA JC100; fixed sizes and all five methods; no biological accuracy claim. Corrected common safe-label Newick, identical parsed trees; nonbinding1e9 native trial ceiling to measure completion under60s rather than the pilot500000-trial prefix.",
+  "sources": [
+    {
+      "directory": "benchmarks/results/large-runtime-20261027/source-safe",
+      "select": "all",
+      "namespace": "scale",
+      "dataset_ids": [
+        "s50-g100"
+      ]
+    }
+  ],
+  "repetitions": 3,
+  "timing_epoch": "large-runtime-20261027-safe-wall-typical"
+}

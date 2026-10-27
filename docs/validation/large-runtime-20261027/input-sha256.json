@@ -1,0 +1,23 @@
+{
+  "data/s50-g100/gene.nwk": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc",
+  "data/s50-g100/species.nwk": "cfe629f6710d73a37606c91ae336a2b8a48000b335d960e49abdc06af64bf1b8",
+  "data/s50-g100/mapping.tsv": "78dd9954835b41c76d560259663b3ff366a0a9726660d015393a2433900f01dc",
+  "data/s50-g100/alignment.fasta": "778462f4e9cd273ae51e6eacc1b0f375c61aa6ba09e0dc4990f7d7aa93e89015",
+  "data/s50-g100/initial.nwk": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc",
+  "data/s50-g100/quality.tsv": "71d04b1603dd112d2d21a59a5f40a26ac5028bf0c7eb29c2af10e09374e96ec5",
+  "data/s50-g100/truth.nwk": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc",
+  "data/s200-g500/gene.nwk": "1574be980fd5fc66a91f60a42bf304336634b5baa41b4a1fec711f997ff66444",
+  "data/s200-g500/species.nwk": "fda165500baeae6f617d579d562ac9f35dcc4714aff27f9c5cb01f3a2373e3b6",
+  "data/s200-g500/mapping.tsv": "3c3545e4fb28463cbcdd93c0460b885f4c1f007c42b7f45f555640ebe9c51dfd",
+  "data/s200-g500/alignment.fasta": "24b022f82fe049d608fb2069892416ed1c3f35164ee65c4d46b44010d9c086bf",
+  "data/s200-g500/initial.nwk": "1574be980fd5fc66a91f60a42bf304336634b5baa41b4a1fec711f997ff66444",
+  "data/s200-g500/quality.tsv": "c41827ec664d086fd46232c26daccf7308b969d85fba890d4541cf00f99536f0",
+  "data/s200-g500/truth.nwk": "1574be980fd5fc66a91f60a42bf304336634b5baa41b4a1fec711f997ff66444",
+  "data/s1000-g10000/gene.nwk": "c2a6b3f23aab52276bfccc67026c856afacda7266738281e9053adb59a01c5da",
+  "data/s1000-g10000/species.nwk": "e00d6b3b7a468bf0bb5bfa9e19258fd236c7aca090ae85c1d9780939af294971",
+  "data/s1000-g10000/mapping.tsv": "78c7fcfab0ba478744248c32d60842cf9f3f50d106ca670514de6391d0834921",
+  "data/s1000-g10000/alignment.fasta": "336308ad57eb8d5d302d89ac2deae98a5fab0663cd5dc49066a921a4e89d0d2f",
+  "data/s1000-g10000/initial.nwk": "c2a6b3f23aab52276bfccc67026c856afacda7266738281e9053adb59a01c5da",
+  "data/s1000-g10000/quality.tsv": "d2007d2ba3380406bf11923c8aaa0b391a73e5cff6e5c9c030edfc6d8d59df8b",
+  "data/s1000-g10000/truth.nwk": "c2a6b3f23aab52276bfccc67026c856afacda7266738281e9053adb59a01c5da"
+}

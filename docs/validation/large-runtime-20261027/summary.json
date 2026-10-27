@@ -1,0 +1,579 @@
+{
+  "panels": {
+    "typical-safe-wall": {
+      "protocol_sha256": "f6bb58af60c024b352627cf80e3aebd2d8b27716294634905414856d71ca567f",
+      "result_sha256": "f16540e9b9931af2b3a3acb188f3f3764da9e2e97a53d30464af1a768b190518",
+      "audit_sha256": "603b897d0b39c9be1a47b4adac2757696c8cf5f63468462541373e078fd45dd8",
+      "config": {
+        "schema": "aioi-five-method-suite-1",
+        "budget_seconds": 60,
+        "aioi_total_cap": 1000000000,
+        "seed": 0,
+        "spr_radius": 5,
+        "initial_tree_description": "\u5171\u901a\u306e\u751f\u6210balanced\u521d\u671f\u6728\uff08\u679d\u9577\u3082\u540c\u4e00\u3001NJ\u3067\u306f\u306a\u3044\uff09",
+        "description": "Whole-command size stress, DNA JC100; fixed sizes and all five methods; no biological accuracy claim. Corrected common safe-label Newick, identical parsed trees; nonbinding1e9 native trial ceiling to measure completion under60s rather than the pilot500000-trial prefix.",
+        "sources": [
+          {
+            "directory": "benchmarks/results/large-runtime-20261027/source-safe",
+            "select": "all",
+            "namespace": "scale",
+            "dataset_ids": [
+              "s50-g100"
+            ]
+          }
+        ],
+        "repetitions": 3,
+        "timing_epoch": "large-runtime-20261027-safe-wall-typical"
+      },
+      "statuses": {
+        "success": 15
+      },
+      "audit": {
+        "status": "audit-passed",
+        "all_inferences_success": true,
+        "rows": 15,
+        "inputs": 1,
+        "families": 1,
+        "repetitions": 3,
+        "statuses": {
+          "success": 15,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 0,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0,
+          "output-error": 0
+        },
+        "by_method": {
+          "GeneRax_DL": {
+            "planned": 3,
+            "statuses": {
+              "success": 3,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 0,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "GeneRax_DTL": {
+            "planned": 3,
+            "statuses": {
+              "success": 3,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 0,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "aioi_DL": {
+            "planned": 3,
+            "statuses": {
+              "success": 3,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 0,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "aioi_DTL": {
+            "planned": 3,
+            "statuses": {
+              "success": 3,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 0,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "aioi_DTLX": {
+            "planned": 3,
+            "statuses": {
+              "success": 3,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 0,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          }
+        },
+        "reused": 0,
+        "checks": {
+          "planned_slot": 15,
+          "execution_key_inventory_row": 15,
+          "resource_receipt": 15,
+          "independent_RF": 30,
+          "GeneRax_output_contract": 6,
+          "native_schema_default_ML_JC_final_DTL": 9
+        },
+        "maximum_independent_JC_error": 0.0,
+        "protocol_sha256": "f6bb58af60c024b352627cf80e3aebd2d8b27716294634905414856d71ca567f",
+        "limits": "Registered repetitions; bounded synthetic size stress, no biological accuracy claim; equal ceilings do not match consumed CPU/time/evaluations"
+      }
+    },
+    "scale-safe-wall": {
+      "protocol_sha256": "24434e78425f3b5295032f96961304c872b8d5127655dc433da5eda9380b3b65",
+      "result_sha256": "2395d280364f8d29334d52bff77156facce606241acc025e6e2960b2f7e09f0f",
+      "audit_sha256": "2ec43da3b3e9a96ef2cc93a18c9a19073d9b21755f277886a9577d2b6eea7a14",
+      "config": {
+        "schema": "aioi-five-method-suite-1",
+        "budget_seconds": 60,
+        "aioi_total_cap": 1000000000,
+        "seed": 0,
+        "spr_radius": 5,
+        "initial_tree_description": "\u5171\u901a\u306e\u751f\u6210balanced\u521d\u671f\u6728\uff08\u679d\u9577\u3082\u540c\u4e00\u3001NJ\u3067\u306f\u306a\u3044\uff09",
+        "description": "Whole-command size stress, DNA JC100; fixed sizes and all five methods; no biological accuracy claim. Corrected common safe-label Newick, identical parsed trees; nonbinding1e9 native trial ceiling to measure completion under60s rather than the pilot500000-trial prefix.",
+        "sources": [
+          {
+            "directory": "benchmarks/results/large-runtime-20261027/source-safe",
+            "select": "all",
+            "namespace": "scale",
+            "dataset_ids": [
+              "s200-g500",
+              "s1000-g10000"
+            ]
+          }
+        ],
+        "repetitions": 1,
+        "timing_epoch": "large-runtime-20261027-safe-wall-scale"
+      },
+      "statuses": {
+        "success": 1,
+        "timeout": 9
+      },
+      "audit": {
+        "status": "audit-passed",
+        "all_inferences_success": false,
+        "rows": 10,
+        "inputs": 2,
+        "families": 2,
+        "repetitions": 1,
+        "statuses": {
+          "success": 1,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 9,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0,
+          "output-error": 0
+        },
+        "by_method": {
+          "GeneRax_DL": {
+            "planned": 2,
+            "statuses": {
+              "success": 1,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 1,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "GeneRax_DTL": {
+            "planned": 2,
+            "statuses": {
+              "success": 0,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 2,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "aioi_DL": {
+            "planned": 2,
+            "statuses": {
+              "success": 0,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 2,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "aioi_DTL": {
+            "planned": 2,
+            "statuses": {
+              "success": 0,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 2,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          },
+          "aioi_DTLX": {
+            "planned": 2,
+            "statuses": {
+              "success": 0,
+              "partial": 0,
+              "failed": 0,
+              "timeout": 2,
+              "missing": 0,
+              "unavailable": 0,
+              "late-output": 0,
+              "cache-error": 0,
+              "output-error": 0
+            },
+            "reused": 0
+          }
+        },
+        "reused": 0,
+        "checks": {
+          "planned_slot": 10,
+          "execution_key_inventory_row": 10,
+          "resource_receipt": 10,
+          "independent_RF": 2,
+          "GeneRax_output_contract": 1
+        },
+        "maximum_independent_JC_error": 0.0,
+        "protocol_sha256": "24434e78425f3b5295032f96961304c872b8d5127655dc433da5eda9380b3b65",
+        "limits": "Registered repetitions; bounded synthetic size stress, no biological accuracy claim; equal ceilings do not match consumed CPU/time/evaluations"
+      }
+    }
+  },
+  "planned": 25,
+  "statuses": {
+    "success": 16,
+    "timeout": 9
+  },
+  "sizes": {
+    "scale:s50-g100": {
+      "species": 50,
+      "genes": 100,
+      "sites": 100,
+      "methods": {
+        "GeneRax_DL": {
+          "planned": 3,
+          "statuses": {
+            "success": 3
+          },
+          "all_success": true,
+          "median_wall_seconds": 1.4524822080275044,
+          "median_cpu_seconds": 1.4600000000000002,
+          "median_peak_mib": 14.234375,
+          "seconds": [
+            1.4497485840693116,
+            1.585860582999885,
+            1.4524822080275044
+          ],
+          "stop_reasons": [
+            null,
+            null,
+            null
+          ]
+        },
+        "GeneRax_DTL": {
+          "planned": 3,
+          "statuses": {
+            "success": 3
+          },
+          "all_success": true,
+          "median_wall_seconds": 1.5632889999542385,
+          "median_cpu_seconds": 1.56,
+          "median_peak_mib": 15.703125,
+          "seconds": [
+            1.5162062500603497,
+            1.835700249997899,
+            1.5632889999542385
+          ],
+          "stop_reasons": [
+            null,
+            null,
+            null
+          ]
+        },
+        "aioi_DL": {
+          "planned": 3,
+          "statuses": {
+            "success": 3
+          },
+          "all_success": true,
+          "median_wall_seconds": 2.921534667024389,
+          "median_cpu_seconds": 2.56,
+          "median_peak_mib": 23.453125,
+          "seconds": [
+            2.921534667024389,
+            3.756651791976765,
+            2.822734583984129
+          ],
+          "stop_reasons": [
+            "no-improving-tested-move",
+            "no-improving-tested-move",
+            "no-improving-tested-move"
+          ]
+        },
+        "aioi_DTL": {
+          "planned": 3,
+          "statuses": {
+            "success": 3
+          },
+          "all_success": true,
+          "median_wall_seconds": 2.341655957978219,
+          "median_cpu_seconds": 2.28,
+          "median_peak_mib": 23.203125,
+          "seconds": [
+            2.243830041959882,
+            2.6068173330277205,
+            2.341655957978219
+          ],
+          "stop_reasons": [
+            "no-improving-tested-move",
+            "no-improving-tested-move",
+            "no-improving-tested-move"
+          ]
+        },
+        "aioi_DTLX": {
+          "planned": 3,
+          "statuses": {
+            "success": 3
+          },
+          "all_success": true,
+          "median_wall_seconds": 8.204253040952608,
+          "median_cpu_seconds": 7.96,
+          "median_peak_mib": 31.28125,
+          "seconds": [
+            8.204253040952608,
+            8.099898166023195,
+            8.83309683308471
+          ],
+          "stop_reasons": [
+            "no-improving-tested-move",
+            "no-improving-tested-move",
+            "no-improving-tested-move"
+          ]
+        }
+      },
+      "paired_time_ratios_to_GeneRax_DTL": {
+        "aioi_DTL": 1.4798976338941818,
+        "aioi_DTLX": 5.4110402464216545
+      }
+    },
+    "scale:s200-g500": {
+      "species": 200,
+      "genes": 500,
+      "sites": 100,
+      "methods": {
+        "GeneRax_DL": {
+          "planned": 1,
+          "statuses": {
+            "success": 1
+          },
+          "all_success": true,
+          "median_wall_seconds": 49.66214154101908,
+          "median_cpu_seconds": 44.97,
+          "median_peak_mib": 47.765625,
+          "seconds": [
+            49.66214154101908
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "GeneRax_DTL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.04029749997426,
+          "median_cpu_seconds": 37.39,
+          "median_peak_mib": 75.609375,
+          "seconds": [
+            60.04029749997426
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "aioi_DL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.00851529208012,
+          "median_cpu_seconds": 39.32,
+          "median_peak_mib": 71.71875,
+          "seconds": [
+            60.00851529208012
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "aioi_DTL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.0037350829225,
+          "median_cpu_seconds": 46.26,
+          "median_peak_mib": 73.609375,
+          "seconds": [
+            60.0037350829225
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "aioi_DTLX": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.00426183291711,
+          "median_cpu_seconds": 57.74,
+          "median_peak_mib": 76.125,
+          "seconds": [
+            60.00426183291711
+          ],
+          "stop_reasons": [
+            null
+          ]
+        }
+      },
+      "paired_time_ratios_to_GeneRax_DTL": {
+        "aioi_DTL": null,
+        "aioi_DTLX": null
+      }
+    },
+    "scale:s1000-g10000": {
+      "species": 1000,
+      "genes": 10000,
+      "sites": 100,
+      "methods": {
+        "GeneRax_DL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.0696407079231,
+          "median_cpu_seconds": 46.04,
+          "median_peak_mib": 2547.296875,
+          "seconds": [
+            60.0696407079231
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "GeneRax_DTL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.10289720806759,
+          "median_cpu_seconds": 55.34,
+          "median_peak_mib": 3906.265625,
+          "seconds": [
+            60.10289720806759
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "aioi_DL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.02615462499671,
+          "median_cpu_seconds": 48.49,
+          "median_peak_mib": 473.453125,
+          "seconds": [
+            60.02615462499671
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "aioi_DTL": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.01209087506868,
+          "median_cpu_seconds": 47.75,
+          "median_peak_mib": 430.234375,
+          "seconds": [
+            60.01209087506868
+          ],
+          "stop_reasons": [
+            null
+          ]
+        },
+        "aioi_DTLX": {
+          "planned": 1,
+          "statuses": {
+            "timeout": 1
+          },
+          "all_success": false,
+          "median_wall_seconds": 60.01829995797016,
+          "median_cpu_seconds": 46.77,
+          "median_peak_mib": 444.515625,
+          "seconds": [
+            60.01829995797016
+          ],
+          "stop_reasons": [
+            null
+          ]
+        }
+      },
+      "paired_time_ratios_to_GeneRax_DTL": {
+        "aioi_DTL": null,
+        "aioi_DTLX": null
+      }
+    }
+  }
+}

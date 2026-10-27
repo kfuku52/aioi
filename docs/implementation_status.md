@@ -1,3 +1,24 @@
+<!-- BEGIN LARGE RUNTIME 20261027 -->
+## 大きい入力のGeneRax比較（2026-10-27）
+
+M6の合成size-stressを新たに登録し、前回検証済みinstalled7fa4ae40…を実行。
+DNA JC100 sites/100 patterns、共通balanced初期樹、ML、seed0、1worker、60秒wall。
+native評価上限10^9、100rounds/SPR5/K24、cache既定128/64MiB。
+50種/100geneの3反復中央値はGeneRax DTL1.563秒、aioi DTL2.342秒、DTLX8.204秒。
+対応時間比中央値はaioi DTL/GeneRax DTL1.480、DTLX/GeneRax DTL5.411。
+200/500と1000/10000はこれら3手法全てtimeoutのため完了時間比は未確定。
+全5手法25枠は16success/9timeout、partial/failed/missing/late/unavailable/cache-error/output-error0、reuse0。
+GeneRax DLだけ200/500で49.662秒success、1000/10000は全5手法timeout。
+全25key/inventory/resources、独立RF32、外部契約7、native JC/schema/final-DTL9を監査済み。
+各サイズ1入力、50/100のみ3反復で、生物学的精度cohortや最大規模ML完遂ではない。
+初回のquoted-label不受理と500000評価partialの全25枠を保全し、共通入力表記と予算を記録後に全件再実行した。
+製品コードの追加変更なし。先行LRU修正53f1ab6、検証記録b01f55cをlocal commit、pushなし。
+
+[時間・状態・条件と限界](large_runtime_comparison_20261027.md) ·
+[登録suite](../benchmarks/large_runtime_20261027/README.md) ·
+[集計・監査](validation/large-runtime-20261027/summary.json)。
+<!-- END LARGE RUNTIME 20261027 -->
+
 <!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
 ## DTLX高速化の検証とLRU確保失敗時の復元（2026-10-27）
 

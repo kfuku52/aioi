@@ -1,3 +1,29 @@
+<!-- BEGIN LARGE RUNTIME 20261027 -->
+## 大きい入力のwhole-command比較（2026-10-27）
+
+前回検証済みinstalled7fa4ae40…を明示し、3つの固定size-stress入力に全5手法を新規実行した。
+DNA JC100 sites/100 patterns、共通の生成balanced初期木（NJではない）、1worker、seed0、60秒wall。
+aioiは評価上限10^9、100rounds/SPR5/K24、cache既定。通常112入力の500000評価回帰とは別suiteである。
+
+| 方法 | 50種/100gene（3反復中央値） | 200種/500gene（1反復） | 1000種/10000gene（1反復） |
+|---|---:|---:|---:|
+| GeneRax DL | 1.452秒・success3/3 | 49.662秒・success1/1 | >60秒・timeout1/1 |
+| GeneRax DTL | 1.563秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+| aioi DL | 2.922秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+| aioi DTL | 2.342秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+| aioi DTLX | 8.204秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+
+25/25枠実行、16success/9timeout、partial/failed/missing/unavailable/late-output/cache-error/output-error0、reuse0。
+50/100の対応時間比中央値はaioi DTL/GeneRax DTL1.480、DTLX/GeneRax DTL5.411。
+大きい2条件はDTL/DTLXの完了時間比を出せず、同じ60秒を同じ速度と解釈しない。
+各サイズ1入力で合成sequenceの性能試験であり、一般的な速度・精度優位は主張しない。
+共通wall上限は同じ消費CPU、評価回数、探索量ではない。初回の引用ラベル不受理・低評価上限試行は別に保全した。
+独立監査は25key/inventory/resources、RF32、GeneRax契約7、native JC/schema/final-DTL9を通過。
+[条件・全状態・RSS](large_runtime_comparison_20261027.md) ·
+[再現suite](../benchmarks/large_runtime_20261027/README.md) ·
+[監査](validation/large-runtime-20261027/summary.json)。
+<!-- END LARGE RUNTIME 20261027 -->
+
 <!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
 ## DTLX速度案は未採用、最小LRU復元修正後（2026-10-27）
 

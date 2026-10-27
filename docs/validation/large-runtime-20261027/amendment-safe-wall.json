@@ -1,0 +1,15 @@
+{
+  "reason": "GeneRax cannot parse quoted generated labels; remove only safe label quotes in common input to every method, assert parsed trees identical. Pilot native large cases reached500000 evaluations and returned partials, so use1e9 ceiling on every corrected size to prioritize completion under the shared60s wall budget.",
+  "preserved": [
+    "source",
+    "typical",
+    "scale",
+    "cache"
+  ],
+  "new_source": "/opt/benchmark/user/repos/aioi/benchmarks/results/large-runtime-20261027/source-safe",
+  "same_cases": true,
+  "all_five_methods": true,
+  "aioi_total_cap": 1000000000,
+  "wall_seconds": 60,
+  "no_pilot_timing_reuse": true
+}
