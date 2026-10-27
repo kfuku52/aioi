@@ -1,3 +1,39 @@
+<!-- BEGIN MEMORY BUDGET FINAL 20261027 -->
+## RAM予算・workspace再利用・均等な末尾block（0.1.26-dev）
+
+Release native79、reference20、ASan/UBSan79、installed empty-PATH契約が通過。
+最終AAのDTL/DTLX完全推論16/16success・8/8科学比較exact。対応wall比はDTL0.8581 / DTLX0.8573。
+最終実行物の常設560/560success・reuse0。partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1710 |
+| GeneRax_DTL | 112/112 | 0.1771 |
+| aioi_DL | 112/112 | 0.2854 |
+| aioi_DTL | 112/112 | 0.2933 |
+| aioi_DTLX | 112/112 | 0.8987 |
+
+[修正・比較・RAM・全状態と限界](memory_budget_uniform_tail_20261027.md)。共通wall ceilingと同一消費時間/評価数を区別する。
+<!-- END MEMORY BUDGET FINAL 20261027 -->
+
+<!-- BEGIN MEMORY BUDGET AUDIT 20261027 -->
+## RAM制御・block再利用の初回候補（0.1.26-dev）
+
+Release native79、reference20、ASan/UBSan79、installed empty-PATH契約を通過。
+対応256実行は244success/12partial、128/128科学比較exact。partialは固定予算のprefixである。
+常設5手法560/560success・reuse0、partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1732 |
+| GeneRax_DTL | 112/112 | 0.1807 |
+| aioi_DL | 112/112 | 0.2896 |
+| aioi_DTL | 112/112 | 0.2965 |
+| aioi_DTLX | 112/112 | 0.9110 |
+
+[修正・速度・RAM・全状態と限界](memory_budget_audit_20261027.md)。共通wall ceilingと同一消費時間/評価数を区別する。
+<!-- END MEMORY BUDGET AUDIT 20261027 -->
+
 <!-- BEGIN DP REUSE CACHE 20261027 -->
 ## DP再計算・cache検証の共通5手法更新（2026-10-27）
 

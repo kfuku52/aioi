@@ -68,4 +68,4 @@ dated、traceback、event inference、local MSCとの併用は、予算計画未
 明示的にexit3にする。モデルの暗黙の置換や探索予算の縮小は行わない。
 
 実測・比較条件と未完了例は
-[メモリ制御の検証記録](memory_budget_validation_20261027.md)に記す。
+[メモリ制御の監査・修正記録](memory_budget_uniform_tail_20261027.md)に記す。
