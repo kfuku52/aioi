@@ -1,0 +1,228 @@
+{
+  "planned": 320,
+  "statuses": {
+    "success": 320
+  },
+  "cells": {
+    "DL8-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 0.7520687134743421,
+      "cpu_seconds_ratio": 0.7499999999999999,
+      "process_peak_rss_bytes_ratio": 0.9717514124293786,
+      "inner_ratio": 0.721240410682838
+    },
+    "DL50-SPR": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 0.6078283558394678,
+      "cpu_seconds_ratio": 0.5769230769230769,
+      "process_peak_rss_bytes_ratio": 0.9595141700404858,
+      "inner_ratio": 0.5904994299580165
+    },
+    "DL1000-cold": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 0.6060922563253905,
+      "cpu_seconds_ratio": 0.5925925925925926,
+      "process_peak_rss_bytes_ratio": 0.9547581903276131,
+      "inner_ratio": 0.5913367993053285
+    },
+    "DL64-comb-NNI": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 0.5346307883723014,
+      "cpu_seconds_ratio": 0.52,
+      "process_peak_rss_bytes_ratio": 0.9875968992248062,
+      "inner_ratio": 0.5189584254108618
+    },
+    "DTL8-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9335331342530626,
+      "cpu_seconds_ratio": 0.9047619047619048,
+      "process_peak_rss_bytes_ratio": 0.9836065573770492,
+      "inner_ratio": 0.9323649561185261
+    },
+    "DTL50-SPR": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9457435175182264,
+      "cpu_seconds_ratio": 0.9130434782608695,
+      "process_peak_rss_bytes_ratio": 0.98,
+      "inner_ratio": 0.9273276678226369
+    },
+    "DTL128-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9119246375415095,
+      "cpu_seconds_ratio": 0.92,
+      "process_peak_rss_bytes_ratio": 0.977491961414791,
+      "inner_ratio": 0.9179260993408704
+    },
+    "DTL1000-cold": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9718216437923246,
+      "cpu_seconds_ratio": 0.9259259259259258,
+      "process_peak_rss_bytes_ratio": 1.0046367851622875,
+      "inner_ratio": 0.980247984423399
+    },
+    "DTLX32-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "c"
+      ],
+      "wall_seconds_ratio": 0.9678982591266667,
+      "cpu_seconds_ratio": 0.8928571428571428,
+      "process_peak_rss_bytes_ratio": 0.9787234042553191,
+      "inner_ratio": 0.8779058037657226
+    },
+    "DTLX128-NNI": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "c"
+      ],
+      "wall_seconds_ratio": 0.9778890791962739,
+      "cpu_seconds_ratio": 0.88,
+      "process_peak_rss_bytes_ratio": 1.0164835164835164,
+      "inner_ratio": 0.9749737794053074
+    },
+    "DTLX32-eta1": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "c"
+      ],
+      "wall_seconds_ratio": 1.0164194116005787,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9914529914529915,
+      "inner_ratio": 1.0269261575872832
+    },
+    "DTLX32-T0": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a"
+      ],
+      "wall_seconds_ratio": 0.6839242731681825,
+      "cpu_seconds_ratio": 0.6521739130434782,
+      "process_peak_rss_bytes_ratio": 0.9570815450643777,
+      "inner_ratio": 0.6615043425260606
+    },
+    "partial-DTL50-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9572251799960418,
+      "cpu_seconds_ratio": 0.9583333333333334,
+      "process_peak_rss_bytes_ratio": 0.9783549783549783,
+      "inner_ratio": 0.9558348277762071
+    },
+    "complete-context8": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.8703332700030315,
+      "cpu_seconds_ratio": 0.888888888888889,
+      "process_peak_rss_bytes_ratio": 0.99375,
+      "inner_ratio": 0.8520580366667644
+    },
+    "complete-context50": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.9858968314322918,
+      "cpu_seconds_ratio": 0.8461538461538461,
+      "process_peak_rss_bytes_ratio": 0.9887640449438202,
+      "inner_ratio": 0.9931875130367345
+    },
+    "complete-context1000": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.7724585596287081,
+      "cpu_seconds_ratio": 0.7692307692307693,
+      "process_peak_rss_bytes_ratio": 0.9800664451827242,
+      "inner_ratio": 0.7579585058184696
+    },
+    "partial-context50": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [],
+      "wall_seconds_ratio": 1.3084238721304788,
+      "cpu_seconds_ratio": 1.08,
+      "process_peak_rss_bytes_ratio": 0.9943502824858758,
+      "inner_ratio": 1.2783850707740303
+    },
+    "complete-T0-context8": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.9158008311064981,
+      "cpu_seconds_ratio": 0.888888888888889,
+      "process_peak_rss_bytes_ratio": 0.9745222929936306,
+      "inner_ratio": 0.8792144496802804
+    },
+    "DTLX32-warm": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [],
+      "wall_seconds_ratio": 0.7832909847116725,
+      "cpu_seconds_ratio": 0.8846153846153846,
+      "process_peak_rss_bytes_ratio": 0.9808612440191388,
+      "inner_ratio": 0.7624928842836949
+    },
+    "near-complete-context50": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [],
+      "wall_seconds_ratio": 0.9359929654690197,
+      "cpu_seconds_ratio": 0.96,
+      "process_peak_rss_bytes_ratio": 0.9776536312849162,
+      "inner_ratio": 0.9342913267742928
+    }
+  },
+  "target_wall_ratio": 0.8324949659919553,
+  "gate": false
+}

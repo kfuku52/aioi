@@ -1,0 +1,162 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-recipient-means-candidate-20261027
+Test project /opt/benchmark/user/repos/aioi/build-recipient-means-candidate-20261027
+      Start  1: event_decision_signature
+      Start  2: dlx_contract
+ 1/78 Test  #2: dlx_contract .............................   Passed    0.30 sec
+      Start  3: event_decision_contract
+ 2/78 Test  #1: event_decision_signature .................   Passed    0.33 sec
+      Start  4: aa_correctness
+ 3/78 Test  #3: event_decision_contract ..................   Passed    0.03 sec
+      Start  5: candidate_policy_scores_contract
+ 4/78 Test  #5: candidate_policy_scores_contract .........   Passed    0.22 sec
+      Start  6: fixed_topology_ml_contract
+ 5/78 Test  #4: aa_correctness ...........................   Passed    0.25 sec
+      Start  7: rate_profile_contract
+ 6/78 Test  #6: fixed_topology_ml_contract ...............   Passed    0.24 sec
+      Start  8: coalescent_correctness
+ 7/78 Test  #8: coalescent_correctness ...................   Passed    0.25 sec
+      Start  9: locus_coalescent_correctness
+ 8/78 Test  #7: rate_profile_contract ....................   Passed    0.46 sec
+      Start 10: msc_search_contract
+ 9/78 Test  #9: locus_coalescent_correctness .............   Passed    0.20 sec
+      Start 11: locus_msc_contract
+10/78 Test #10: msc_search_contract ......................   Passed    0.23 sec
+      Start 12: msc_unknown_contract
+11/78 Test #12: msc_unknown_contract .....................   Passed    0.31 sec
+      Start 13: perturb_correctness
+12/78 Test #11: locus_msc_contract .......................   Passed    0.36 sec
+      Start 14: perturb_contract
+13/78 Test #13: perturb_correctness ......................   Passed    0.20 sec
+      Start 15: sequence_preparation_correctness
+14/78 Test #14: perturb_contract .........................   Passed    0.42 sec
+      Start 16: dated_correctness
+15/78 Test #15: sequence_preparation_correctness .........   Passed    0.26 sec
+      Start 17: sequence_branch_correctness
+16/78 Test #17: sequence_branch_correctness ..............   Passed    0.25 sec
+      Start 18: sequence_transaction_recovery
+17/78 Test #18: sequence_transaction_recovery ............   Passed    0.30 sec
+      Start 19: paired_recipients_correctness
+18/78 Test #19: paired_recipients_correctness ............   Passed    0.27 sec
+      Start 20: tree_workspace_correctness
+19/78 Test #20: tree_workspace_correctness ...............   Passed    0.32 sec
+      Start 21: candidate_dp_correctness
+20/78 Test #21: candidate_dp_correctness .................   Passed    1.56 sec
+      Start 22: progress_correctness
+21/78 Test #22: progress_correctness .....................   Passed    0.23 sec
+      Start 23: progress_contract
+22/78 Test #23: progress_contract ........................   Passed    0.24 sec
+      Start 24: search_deadline_correctness
+23/78 Test #24: search_deadline_correctness ..............   Passed    0.21 sec
+      Start 25: time_limit_contract
+24/78 Test #25: time_limit_contract ......................   Passed    0.12 sec
+      Start 26: rate_boundary_contract
+25/78 Test #26: rate_boundary_contract ...................   Passed    0.20 sec
+      Start 27: json_transport_correctness
+26/78 Test #16: dated_correctness ........................   Passed    3.87 sec
+      Start 28: history_restoration_contract
+27/78 Test #27: json_transport_correctness ...............   Passed    0.19 sec
+      Start 29: history_transaction_faults
+28/78 Test #28: history_restoration_contract .............   Passed    0.15 sec
+      Start 30: history_correctness
+29/78 Test #29: history_transaction_faults ...............   Passed    0.27 sec
+      Start 31: dl_derivation_correctness
+30/78 Test #30: history_correctness ......................   Passed    1.02 sec
+      Start 32: dl_traceback_contract
+31/78 Test #32: dl_traceback_contract ....................   Passed    0.08 sec
+      Start 33: lu_batch_correctness
+32/78 Test #31: dl_derivation_correctness ................   Passed    1.07 sec
+      Start 34: positive_recipients_correctness
+33/78 Test #33: lu_batch_correctness .....................   Passed    0.36 sec
+      Start 35: descendant_transfer_correctness
+34/78 Test #35: descendant_transfer_correctness ..........   Passed    0.26 sec
+      Start 36: descendant_transfer_contract
+35/78 Test #36: descendant_transfer_contract .............   Passed    0.07 sec
+      Start 37: solver_layout_correctness
+36/78 Test #37: solver_layout_correctness ................   Passed    0.21 sec
+      Start 38: root_stream_correctness
+37/78 Test #38: root_stream_correctness ..................   Passed    0.27 sec
+      Start 39: inside_reuse_correctness
+38/78 Test #34: positive_recipients_correctness ..........   Passed    1.88 sec
+      Start 40: directional_root_correctness
+39/78 Test #39: inside_reuse_correctness .................   Passed    1.51 sec
+      Start 41: recipient_nni_correctness
+40/78 Test #40: directional_root_correctness .............   Passed    4.83 sec
+      Start 42: tree_transfer_correctness
+41/78 Test #41: recipient_nni_correctness ................   Passed    7.30 sec
+      Start 43: subcritical_certificate_correctness
+42/78 Test #43: subcritical_certificate_correctness ......   Passed    0.36 sec
+      Start 44: spr_stream_correctness
+43/78 Test #44: spr_stream_correctness ...................   Passed    0.97 sec
+      Start 45: reconciliation_gradient
+44/78 Test #45: reconciliation_gradient ..................   Passed    1.07 sec
+      Start 46: rate_reuse_correctness
+45/78 Test #46: rate_reuse_correctness ...................   Passed    1.08 sec
+      Start 47: timing_correctness
+46/78 Test #47: timing_correctness .......................   Passed    0.19 sec
+      Start 48: timing_contract
+47/78 Test #48: timing_contract ..........................   Passed    0.06 sec
+      Start 49: reconciliation_reuse_correctness
+48/78 Test #49: reconciliation_reuse_correctness .........   Passed    0.99 sec
+      Start 50: msc_eta_contract
+49/78 Test #50: msc_eta_contract .........................   Passed    0.04 sec
+      Start 51: local_msc_correctness
+50/78 Test #51: local_msc_correctness ....................   Passed    0.19 sec
+      Start 52: local_msc_contract
+51/78 Test #52: local_msc_contract .......................   Passed    0.08 sec
+      Start 53: model_correctness
+52/78 Test #53: model_correctness ........................   Passed    2.14 sec
+      Start 54: input_contract
+53/78 Test #54: input_contract ...........................   Passed    0.21 sec
+      Start 55: validate_dna
+54/78 Test #55: validate_dna .............................   Passed    0.00 sec
+      Start 56: validate_aa
+55/78 Test #56: validate_aa ..............................   Passed    0.00 sec
+      Start 57: validate_codon
+56/78 Test #57: validate_codon ...........................   Passed    0.00 sec
+      Start 58: cli_contract
+57/78 Test #58: cli_contract .............................   Passed    0.05 sec
+      Start 59: dated_contract
+58/78 Test #59: dated_contract ...........................   Passed    0.46 sec
+      Start 60: analysis_contract
+59/78 Test #60: analysis_contract ........................   Passed    0.29 sec
+      Start 61: spr_public_compatibility
+60/78 Test #61: spr_public_compatibility .................   Passed    0.51 sec
+      Start 62: edge_likelihood_exact
+61/78 Test #42: tree_transfer_correctness ................   Passed   11.98 sec
+      Start 63: sequence_allocation_recovery
+62/78 Test #63: sequence_allocation_recovery .............   Passed    0.78 sec
+      Start 64: optimizer_workspace_correctness
+63/78 Test #64: optimizer_workspace_correctness ..........   Passed    0.20 sec
+      Start 65: sequence_specialization_correctness
+64/78 Test #65: sequence_specialization_correctness ......   Passed    0.22 sec
+      Start 66: candidate_selection_correctness
+65/78 Test #62: edge_likelihood_exact ....................   Passed    1.52 sec
+      Start 67: beagle_tip_allocation_recovery
+66/78 Test #66: candidate_selection_correctness ..........   Passed    0.29 sec
+      Start 68: beagle_mixed_tip_correctness
+67/78 Test #67: beagle_tip_allocation_recovery ...........   Passed    0.23 sec
+      Start 69: beagle_tip_allocator_recovery
+68/78 Test #68: beagle_mixed_tip_correctness .............   Passed    0.19 sec
+      Start 70: beagle_sequence_allocator_recovery
+69/78 Test #69: beagle_tip_allocator_recovery ............   Passed    0.27 sec
+      Start 71: beagle_singleton_allocator_recovery
+70/78 Test #70: beagle_sequence_allocator_recovery .......   Passed    0.21 sec
+      Start 72: raxml2_sequence_recovery
+71/78 Test #71: beagle_singleton_allocator_recovery ......   Passed    0.34 sec
+      Start 73: sequence_candidate_correctness
+72/78 Test #72: raxml2_sequence_recovery .................   Passed    0.34 sec
+      Start 74: large_native_workspace_correctness
+73/78 Test #74: large_native_workspace_correctness .......   Passed    2.50 sec
+      Start 75: native_leaf_projection_exact
+74/78 Test #75: native_leaf_projection_exact .............   Passed    0.27 sec
+      Start 76: sequence_workspace_allocation_recovery
+75/78 Test #76: sequence_workspace_allocation_recovery ...   Passed    0.33 sec
+      Start 77: recipient_ranges_correctness
+76/78 Test #77: recipient_ranges_correctness .............   Passed    0.49 sec
+      Start 78: beagle_plugin_exception_ownership
+77/78 Test #78: beagle_plugin_exception_ownership ........   Passed    0.19 sec
+78/78 Test #73: sequence_candidate_correctness ...........   Passed    6.80 sec
+
+100% tests passed, 0 tests failed out of 78
+
+Total Test time (real) =  35.02 sec

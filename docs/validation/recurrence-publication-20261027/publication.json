@@ -1,0 +1,57 @@
+{
+  "status": "pass",
+  "version": "0.1.25-dev",
+  "destination": "origin refs/heads/main",
+  "pre_push_base": "354f58aae045f08a61220539c7e462933005a6c9",
+  "production_scope": "Software-version literals and CMake version only; no experimental inference/cache/solver code adopted",
+  "production_version_only_files": [
+    "src/cli/analysis.cpp",
+    "src/cli/main.cpp",
+    "src/io/validation.cpp",
+    "src/reconciliation/dl_derivation.cpp",
+    "src/reconciliation/history_document.cpp",
+    "src/search/nni.cpp",
+    "src/sequence/likelihood.cpp"
+  ],
+  "software_version_normalized_source_identical_to_base": true,
+  "historical_payload_files": 127,
+  "historical_payload_sha256": "db91d11ad086a35cf79d6fcd68e714d9f24adb2a094ba89475e5ee5a2de6dab9",
+  "original_bundle_hashes_verified": 22,
+  "compressed_logs": {
+    "initial-version-failure.log.gz": {
+      "raw_sha256": "d5f81e461d9829e27405dc514fa83e7fec04980e4eeb5e11a049851eb7d6bdc1",
+      "gzip_sha256": "4b8c38736e78981953fc238ead89af29260029134963ddf86a7a18a5e4afbcc5"
+    },
+    "installed-version-contract.log.gz": {
+      "raw_sha256": "6ebabf6b01ff895d36d9b9b9f948f9c4de3505a833af6b103e25f5d43a646720",
+      "gzip_sha256": "b2b7d2aa0c17a5da5035dee12c51708bd75901157fe08c8d02a9c13cf3a9dd16"
+    },
+    "native-tests.log.gz": {
+      "raw_sha256": "93a1502811844bea79c50c5afb99ea34e2b567222eccf2a179404f8a8b46f46e",
+      "gzip_sha256": "f4a539d838067e2db1245152fcb2900667ad1a373a699b81c1b25674760abd96"
+    },
+    "patch-format-initial-check.log.gz": {
+      "raw_sha256": "71767c5125f1e334aaea6f0b13b82046d40d8fe29568e4c3b6108f4a2d049e23",
+      "gzip_sha256": "9538837c4b7f7c935457a8133fd535dea02209cab824dbfeb57a9615dde04646"
+    },
+    "reference-tests.log.gz": {
+      "raw_sha256": "ce68e6cf746982bdbf613bba756bf42ca01d10fe1bf5dfad2ede2568c4abcee6",
+      "gzip_sha256": "306078a1b7d61806246c7da71998c9f11460abedfdb45f42247a4a3f34d4d3ef"
+    }
+  },
+  "checks": {
+    "native": 75,
+    "reference": 95
+  },
+  "installed_version_contract": "pass",
+  "preserved_failures": [
+    "Initial 74/75 native tests: --help retained old version metadata; all software-version producers updated; full release entrypoint rerun",
+    "Intermediate incomplete delivery cancelled before completion to update all version JSON producers",
+    "Unified diff literal context space initially flagged by git diff --check; only this .patch artifact receives a scoped blank-at-eol attribute; its audited bytes remain unchanged"
+  ],
+  "checks_not_rerun": [
+    "Publication ASan/UBSan: production edits are version metadata; historical prototype ASan73/73 kept separately",
+    "New publication timing/five-method inference: no inference/optimizer/performance code adopted; historical 560/560 tables retain original versions/dates and explicit limitations"
+  ],
+  "branch_handling": "Isolated detached worktree on refreshed GitHub main; preserve unrelated local main commits and all shared dirty files; normal fast-forward push only"
+}

@@ -1,0 +1,25 @@
+[
+  {
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+      "--build",
+      "/opt/benchmark/user/repos/aioi/build-recurrence-release-v4-20261027",
+      "--parallel",
+      "2",
+      "--target",
+      "aioi_tree_transfer_batch_tests"
+    ],
+    "exit_code": 0
+  },
+  {
+    "command": [
+      "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+      "--test-dir",
+      "/opt/benchmark/user/repos/aioi/build-recurrence-release-v4-20261027",
+      "--output-on-failure",
+      "--parallel",
+      "2"
+    ],
+    "exit_code": 0
+  }
+]

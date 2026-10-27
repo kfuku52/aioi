@@ -1,0 +1,112 @@
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -119,6 +119,7 @@
+     friend class RootInsideReuse;
+     void begin_root_reuse(const Tree&) const;
+     void end_root_reuse() const;
++    Inside join_with_means(const Inside&,const Inside&,const std::vector<double>&,const std::vector<double>&) const;
+     struct Impl;
+     ReconciliationScore evaluate_legacy(const Tree&,double) const;
+     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -124,7 +124,7 @@
+     // Unique tokens distinguish channel-applied F from raw B, even if the
+     // associated values or observed clades happen to be equal. No X is applied
+     // by a raw-cache lookup. Tokens never restart after eviction.
+-    struct CachedInside {Inside inside;std::uint64_t token=0;};
++    struct CachedInside {Inside inside;std::uint64_t token=0;mutable std::shared_ptr<const std::vector<double>> recipient_summary;};
+     mutable std::map<std::string,CachedInside> cache;
+     mutable std::map<std::pair<std::uint64_t,std::uint64_t>,CachedInside> raw_cache;
+     using Value=std::shared_ptr<const CachedInside>;
+@@ -306,8 +306,11 @@
+         }
+         return true;
+     }
+-    static std::size_t inside_bytes(const Inside& value) {
+-        return sizeof(CachedInside)+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
++    std::size_t inside_bytes(const Inside& value) const {
++        // Reserve the full sidecar before retention, even while its computation
++        // is deferred. Each numeric owner is private to one rate generation.
++        const auto summary=triangular?0:value.values.size()*sizeof(double)+sizeof(std::vector<double>)+32;
++        return sizeof(CachedInside)+summary+value.values.size()*sizeof(double)+value.counts.size()*sizeof(unsigned)+64;
+     }
+     void finish_inside_build() const {
+         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
+@@ -766,6 +769,12 @@
+     result.values=p.solve(std::move(source));normalize(result);return result;
+ }
+ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
++    const auto& p=*impl_;std::vector<double> um_storage,vm_storage;
++    auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
++    p.recipient_pair_means(u.values,v.values,um,vm);
++    return join_with_means(u,v,um,vm);
++}
++Inside UndatedDtl::join_with_means(const Inside& u,const Inside& v,const std::vector<double>& um,const std::vector<double>& vm) const {
+     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
+     for(std::size_t i=0;i<u.counts.size();++i) {
+         result.counts[i]=u.counts[i]+v.counts[i];
+@@ -780,9 +789,7 @@
+         } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
+     }
+     result.log_scale=u.log_scale+v.log_scale+label_scale;
+-    std::vector<double> source(p.n,0),um_storage,vm_storage;
+-    auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
+-    p.recipient_pair_means(u.values,v.values,um,vm);
++    std::vector<double> source(p.n,0);
+     for(std::size_t i=0;i<p.n;++i) {
+         const double wu=um[i],wv=vm[i];
+         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
+@@ -945,9 +952,23 @@
+         const auto key=std::make_pair(u->token,v->token);
+         if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
+         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
+-        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join(u->inside,v->inside),impl_->next_token++});
++        auto joined=[&]() {
++            if(impl_->triangular) return join(u->inside,v->inside);
++            // Summaries follow the same scalar/paired arithmetic as a fresh join.
++            // Raw B and channel-applied F have distinct immutable owners.
++            if(!u->recipient_summary&&!v->recipient_summary) {
++                std::vector<double> um,vm;impl_->recipient_pair_means(u->inside.values,v->inside.values,um,vm);
++                u->recipient_summary=std::make_shared<const std::vector<double>>(std::move(um));
++                v->recipient_summary=std::make_shared<const std::vector<double>>(std::move(vm));
++            } else {
++                if(!u->recipient_summary) u->recipient_summary=std::make_shared<const std::vector<double>>(impl_->recipient_means(u->inside.values));
++                if(!v->recipient_summary) v->recipient_summary=std::make_shared<const std::vector<double>>(impl_->recipient_means(v->inside.values));
++            }
++            return join_with_means(u->inside,v->inside,*u->recipient_summary,*v->recipient_summary);
++        };
++        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{joined(),impl_->next_token++});
+         if(eta>0) {
+-            const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
++            const auto bytes=impl_->inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
+             if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
+         }
+         return value;
+@@ -1014,7 +1035,7 @@
+         }
+         // Charge the legacy canonical key's byte length to keep numerical
+         // eviction cadence and cached operand provenance exactly comparable.
+-        const auto bytes=Impl::inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
++        const auto bytes=impl_->inside_bytes(f[id]->inside)+shape->text_bytes+(node.leaf()?0:constant_cherry?2:eta_text_bytes)+(impl_->use_lru?128:0);
+         impl_->reserve_cache(bytes,inside_limits);
+         if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_cache.emplace(key,Impl::CompactEntry{shape,f[id]});impl_->cache_stats.bytes+=bytes;impl_->remember_cache(false,key,bytes);}
+         if(directional&&direction_missing) impl_->store_direction(direction_key,shape,f[id],root_limits);
+@@ -1043,7 +1064,7 @@
+         // At eta=0 there are no virtual joins: the F cache already stores the
+         // one raw join per clade. Avoid a redundant map allocation/lookup.
+         if(impl_->optimized&&eta>0) {
+-            const auto bytes=Impl::inside_bytes(value.inside)+sizeof(key);impl_->reserve_cache(bytes,inside_limits);
++            const auto bytes=impl_->inside_bytes(value.inside)+sizeof(key);impl_->reserve_cache(bytes,inside_limits);
+             if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->raw_cache.emplace(key,value);impl_->cache_stats.bytes+=bytes;}
+         }
+         return value;
+@@ -1057,7 +1078,7 @@
+         const bool constant_cherry=cache_constant_cherries&&node.children.size()==2&&
+             tree.nodes[node.children[0]].leaf()&&tree.nodes[node.children[1]].leaf();
+         const auto cache_key=(node.leaf()?std::string{}:constant_cherry?"0:":eta_key)+keys[id];
+-        auto store=[&]() {if(impl_->optimized) {const auto bytes=Impl::inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes,inside_limits);if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
++        auto store=[&]() {if(impl_->optimized) {const auto bytes=impl_->inside_bytes(f[id].inside)+cache_key.size();impl_->reserve_cache(bytes,inside_limits);if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->cache.emplace(cache_key,f[id]);impl_->cache_stats.bytes+=bytes;}}};
+         if(impl_->optimized) {auto found=impl_->cache.find(cache_key);if(found!=impl_->cache.end()) {f[id]=found->second;++impl_->cache_stats.subtree_hits;timing_count(TimingCounter::dtl_subtree_hits);continue;}}
+         if(node.leaf()) {f[id]={leaf(node.label),impl_->next_token++};store();continue;}
+         if(node.children.size()!=2) unsupported("Undated DTLX requires binary gene tree");

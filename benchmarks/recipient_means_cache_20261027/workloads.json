@@ -1,0 +1,175 @@
+{
+  "calibration_rule": "ceil(original passes * 0.4 seconds / instrumented baseline seconds), at least original and at most 1000; frozen before candidate timings",
+  "cells": [
+    {
+      "id": "DTL-s8-g16-roots",
+      "args": [
+        "8",
+        "16",
+        "balanced",
+        "roots",
+        "16",
+        "1000",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 8,
+      "calibration_seconds": 0.002830458
+    },
+    {
+      "id": "DTL-s32-g64-roots",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "32",
+        "959",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 4,
+      "calibration_seconds": 0.0016695
+    },
+    {
+      "id": "DTL-s50-g100-roots",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "roots",
+        "32",
+        "544",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 2,
+      "calibration_seconds": 0.001472334
+    },
+    {
+      "id": "DTL-s128-g128-roots",
+      "args": [
+        "128",
+        "128",
+        "balanced",
+        "roots",
+        "32",
+        "164",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 2,
+      "calibration_seconds": 0.004903167
+    },
+    {
+      "id": "DTL-s64-g128-comb-nni",
+      "args": [
+        "64",
+        "128",
+        "comb",
+        "nni",
+        "32",
+        "24",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 2,
+      "calibration_seconds": 0.034274542
+    },
+    {
+      "id": "DTL-s1000-g1000-roots",
+      "args": [
+        "1000",
+        "1000",
+        "balanced",
+        "roots",
+        "4",
+        "5",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 1,
+      "calibration_seconds": 0.093295041
+    },
+    {
+      "id": "DTL-s32-g64-spr",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "spr",
+        "32",
+        "606",
+        "0",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 4,
+      "calibration_seconds": 0.002643291
+    },
+    {
+      "id": "DTL-s128-g128-small-cache",
+      "args": [
+        "128",
+        "128",
+        "balanced",
+        "nni",
+        "32",
+        "9",
+        "0",
+        ".01",
+        "262144",
+        "128"
+      ],
+      "original_passes": 2,
+      "calibration_seconds": 0.097004791
+    },
+    {
+      "id": "DTLX-s50-g100-roots",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "roots",
+        "16",
+        "264",
+        ".3",
+        ".01",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 2,
+      "calibration_seconds": 0.003038209
+    },
+    {
+      "id": "DL-s50-g100-roots",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "roots",
+        "32",
+        "731",
+        "0",
+        "0",
+        "67108864",
+        "4096"
+      ],
+      "original_passes": 2,
+      "calibration_seconds": 0.001095292
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "audit-passed",
+  "adopted": false,
+  "reason": "Both DTL primary series fail the prospective 3% minimum benefit; large-species time/RSS regressions; complete CLI control also fails speed gate",
+  "changed_prototype_sources": [
+    "include/aioi/reconciliation.hpp",
+    "src/reconciliation/undated.cpp"
+  ],
+  "native_CTest": {
+    "passed": 78,
+    "planned": 78
+  },
+  "checks": {
+    "baseline_source_hash": 232,
+    "original_bundle_hash": 22,
+    "fixed_process_inventory": 320,
+    "exact_fixed_scores_and_join_hit_counts": 160,
+    "recomputed_cell_ratio": 20,
+    "CLI_inventory_and_canonical_scientific_signature": 144
+  },
+  "fixed_processes": 320,
+  "baseline_profile_processes": 10,
+  "post_profile_processes": 20,
+  "complete_CLI_processes": 144,
+  "standing_five_processes": 560,
+  "standing_five_statuses": {
+    "success": 560,
+    "partial": 0,
+    "failed": 0,
+    "timeout": 0,
+    "missing": 0,
+    "unavailable": 0,
+    "late-output": 0,
+    "cache-error": 0
+  },
+  "reuse": 0,
+  "primary_DTL_wall_ratios": {
+    "pilot": 0.9910278419492778,
+    "confirmation": 0.9899700135221691
+  },
+  "six_cell_control_wall_ratio": 0.997928659786033,
+  "retained_pre_inference_failures": [
+    {
+      "stage": "transfer-cli harness import",
+      "count": 1,
+      "log": "/opt/benchmark/user/repos/aioi/benchmarks/results/recipient-means-cache-20261027/transfer-cli-first-import-failure.log",
+      "reason": "Generic module name run resolved to benchmarks/generax/run.py after sys.path insertion; import order corrected before any inference"
+    }
+  ],
+  "scope": "Frozen unpublished working-tree baseline and an isolated rejected prototype; no production source adoption; concurrent eta/cache-lookup study excluded",
+  "limitations": [
+    "Synthetic fixed-reconciliation cells are not converged inference",
+    "Whole-command transfer panel has two existing families and three repeats",
+    "Standing five panel has one repeat and shared wall ceilings, not matched consumed time/evaluations",
+    "Shared Apple arm64 host retains an unrelated one-CPU long inference",
+    "ASan/UBSan, Linux/x86 and full 1000-species/10000-gene ML convergence not tested in this experiment"
+  ]
+}

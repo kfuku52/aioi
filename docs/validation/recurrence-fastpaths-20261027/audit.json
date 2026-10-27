@@ -1,0 +1,58 @@
+{
+  "status": "audit-passed",
+  "eligible_for_adoption": false,
+  "adopted": false,
+  "changed_prototype_sources": [
+    "include/aioi/detail/tree_transfer_solve.hpp",
+    "include/aioi/reconciliation.hpp",
+    "src/numerics/tree_transfer_solve.cpp",
+    "src/reconciliation/undated.cpp"
+  ],
+  "checks": {
+    "baseline_source_hash": 233,
+    "original_bundle_hash": 22,
+    "final_source_hash": 593,
+    "process_inventory": 6720,
+    "CLI_scientific_signature": 1728,
+    "exact_pair": 3360,
+    "recomputed_cell_ratio": 378,
+    "fixed_result_reread": 4992,
+    "differential_inventory": 22,
+    "exact_differential_transcript": 11,
+    "strict_batch_verification": 4
+  },
+  "paired_process_statuses": {
+    "success": 6720
+  },
+  "standing_statuses": {
+    "success": 560,
+    "partial": 0,
+    "failed": 0,
+    "timeout": 0,
+    "missing": 0,
+    "unavailable": 0,
+    "late-output": 0,
+    "cache-error": 0
+  },
+  "standing_reused": 0,
+  "final_release_CTest": 85,
+  "final_sanitizer_CTest": 73,
+  "sanitizer_settings": {
+    "build": "Debug -O1 -g",
+    "ASAN_OPTIONS": "detect_leaks=0:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1"
+  },
+  "retained_failures": [
+    "Initial Release82/85: scalar cold retained-memory regression; isolated bundle fixture omission; first-order boundary derivative truncation (also in baseline). Logs/source preserved; all3 resolved in finalv4.",
+    "V4 additional copy test assumed unconditional acceptance of a uniform RHS; failure retained. That exact RHS was added to scalar/batch acceptance/recovery corpus. Copy checks now use equations accepted by the scalar gate; final85/85 passes. Two dependent finish attempts stopped before inference on failed prerequisite receipts; the queued intermediate finish was cancelled before starting.",
+    "All failed performance gates remain in series summaries; no excluded timing samples."
+  ],
+  "limits": [
+    "Shared macOS arm64 M2 Max host retains an unrelated one-CPU inference",
+    "Fixed panels are synthetic work, not ML convergence; baseline-calibrated pass cap20000 may leave fast cells short",
+    "Complete15-cell panel reuses4 archived DNA families and1AA fixture; two series,35/7 measured pairs",
+    "32-species derived control is performance-only, not a new accuracy cohort",
+    "Standing112-input/20-family/all-five panel has1repeat; equal60s wall ceilings do not match consumed CPU/time/evaluations",
+    "Linux/x86 and full1000-species/10000-gene convergence not tested"
+  ]
+}

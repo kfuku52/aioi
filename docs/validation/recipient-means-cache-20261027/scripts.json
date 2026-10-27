@@ -1,0 +1,17 @@
+{
+  "benchmarks/recipient_means_cache_20261027/README.md": "2af55c3775c00855041c268d2da561de3fc28c4986a77f07d40f47222446618c",
+  "benchmarks/recipient_means_cache_20261027/audit.py": "6549ac7144d31af81361911997ffdb323df97dc24caf960c1b66cbb9131811e1",
+  "benchmarks/recipient_means_cache_20261027/build.py": "3076657b158c63a2fd2a0ff956a52fbf52105d0cd53b96c7a5b01b3e1cd1a66d",
+  "benchmarks/recipient_means_cache_20261027/check.py": "07eb168e9a5d4584ca5f050563d48db82f834c5cdcb3d0a102319a9e544a53d6",
+  "benchmarks/recipient_means_cache_20261027/cli.py": "2ae86943cc9fe21c13a37de2170a5b285ac99f2d1f26a3cb83e071e077390131",
+  "benchmarks/recipient_means_cache_20261027/cli_transfer_suite.json": "97f28374bc8ad11ce7ffd13759c826895a55b322d8ab95f27688b3bbc0653bb8",
+  "benchmarks/recipient_means_cache_20261027/driver.cpp": "dcec2c13afcb5ce0b1c482fdcb52cd3e447c96f0beac1ee51e5736e38d1e1bf1",
+  "benchmarks/recipient_means_cache_20261027/five_suite.json": "04e954ae00cddaec07202a7719d9b9717f850bbeb4c9ac1fd25718105777e303",
+  "benchmarks/recipient_means_cache_20261027/prepare_candidate.py": "b583dddbaf0fcf29bb709a8840b27a1f5b340ffa33f819bd2c78fbadbde1d2b9",
+  "benchmarks/recipient_means_cache_20261027/profile.py": "3192fd8f210d0ea2da28b089bf53b4e1265cb935bc4a4a7d17551de0709fe8bc",
+  "benchmarks/recipient_means_cache_20261027/readout.py": "61963a63bd4aa5beec2dcbcecff59db7ad0e83aa94f675f1ba00361f6ae0231b",
+  "benchmarks/recipient_means_cache_20261027/run.py": "f7371579df0f107d7dc8949cdfcc35b164df5985a15762d304c719b0c5b5f185",
+  "benchmarks/recipient_means_cache_20261027/setup.py": "9a7b7de5d51d77de8158b474b6a9c020457e4bccfc89a97dc4f21f164fd76b48",
+  "benchmarks/recipient_means_cache_20261027/transfer_cli.py": "aec87eaebb0b011f546d64859b9149aade101c720ac1d5619d648a2d6198d761",
+  "benchmarks/recipient_means_cache_20261027/workloads.json": "0f3dc4e12d7ce07b0a16e4e05373d6002d17d0dae36386e83b1732ae43ef07be"
+}

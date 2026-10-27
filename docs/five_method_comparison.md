@@ -900,3 +900,54 @@ X は X1 不一致モデルであり MSC と同一視しない。
 [独立監査](validation/interaction-publication-20261027/five-audit.json)、
 [対応性能比較・限界](interaction_optimization_20261027.md)。
 <!-- END INTERACTION PUBLICATION 0.1.24 -->
+
+
+<!-- BEGIN RECIPIENT MEANS CACHE 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 転送先平均キャッシュの隔離試作（2026-10-27、未採用）
+
+これは未採用prototypeの回帰比較であり、既定コードの最新速度への置き換えではない。
+112入力/20family・全5手法560/560成功、共通組112、reuse/import0。
+partial/failed/timeout/missing/unavailable/late-output/cache-errorは全0。
+各入力1反復、ML/JC、seed0、1thread、共通60秒上限、native評価500000/100rounds/K24/SPR5。
+family内平均後に20familyを等重み集計。同じwall上限は同じ消費時間・CPU・評価回数ではない。
+
+| 手法 | 成功/予定 | normalized unrooted RF | family平均wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.1842 | 11.27 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.1912 | 11.32 |
+| aioi_DL | 112/112 | 0.133551 | 0.2977 | 6.79 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3044 | 7.18 |
+| aioi_DTLX | 112/112 | 0.086614 | 0.9237 | 8.85 |
+
+固定DTLの独立確認では約1%短縮にとどまり、1000種で時間/RSSが増えたため採用しない。
+[全条件・全ペア・採否](recipient_means_cache_20261027.md) ·
+[実行protocol](validation/recipient-means-cache-20261027/five-protocol.json) ·
+[独立監査](validation/recipient-means-cache-20261027/five-audit.json)。
+<!-- END RECIPIENT MEANS CACHE 20261027 -->
+
+
+<!-- BEGIN RECURRENCE FASTPATHS 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 調停再帰4案の最終隔離試作（2026-10-27、未採用）
+
+112入力/20family/all-five、1反復/seed0/ML/JC/1thread、共通60秒whole-command上限、
+native500000評価/100rounds/K24/SPR5。最終通常Release試作で560/560成功、共通組112、
+reuse/import0。failed/partial/timeout/missing/unavailable/late-output/cache-errorは全0。
+全体速度の採用gateを通過しなかった未採用試作の回帰表であり、既定版の速度表を置き換えない。
+family内平均後に20familyを等重み集計。同じwall上限は同じ消費時間や評価数ではない。
+
+| 手法 | 成功/予定 | normalized unrooted RF | family平均wall秒 | family平均peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.2650 | 11.29 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.2850 | 11.33 |
+| aioi_DL | 112/112 | 0.133551 | 0.3745 | 6.76 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3856 | 6.89 |
+| aioi_DTLX | 112/112 | 0.086614 | 1.1922 | 8.48 |
+
+[結果・全体性能](recurrence_fastpaths_20261027.md) ·
+[実行protocol](validation/recurrence-fastpaths-20261027/five-protocol.json) ·
+[独立監査](validation/recurrence-fastpaths-20261027/five-audit.json)。
+<!-- END RECURRENCE FASTPATHS 20261027 -->

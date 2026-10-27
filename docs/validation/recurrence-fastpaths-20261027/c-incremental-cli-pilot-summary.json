@@ -1,0 +1,37 @@
+{
+  "planned": 48,
+  "statuses": {
+    "success": 48
+  },
+  "cells": [
+    {
+      "dataset": "derived-s32-g16",
+      "method": "aioi_DL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 1.0111878295636696,
+      "cpu_seconds_ratio": 1.0151515151515151,
+      "process_peak_rss_bytes_ratio": 1.0031347962382444
+    },
+    {
+      "dataset": "derived-s32-g16",
+      "method": "aioi_DTL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 1.0024790052589414,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9984126984126984
+    },
+    {
+      "dataset": "derived-s32-g16",
+      "method": "aioi_DTLX",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.9764333763704514,
+      "cpu_seconds_ratio": 0.9844961240310077,
+      "process_peak_rss_bytes_ratio": 1.0025839793281655
+    }
+  ],
+  "aggregate_wall_ratio": 0.996590122993294,
+  "gate": false
+}

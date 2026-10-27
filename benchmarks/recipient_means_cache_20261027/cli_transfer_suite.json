@@ -1,0 +1,16 @@
+{
+  "selection": "First two family IDs in standing DTLX suite, eta_true=0.3 and sites=100; metadata only, no fitted outcomes or accuracy used",
+  "dataset_ids": [
+    "inside:dtlx-00-eta0.3-n100",
+    "inside:dtlx-01-eta0.3-n100"
+  ],
+  "methods": [
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "repeats": 3,
+  "warmups": 1,
+  "scope": "Paired complete native inference auxiliary control on existing regression families, not an independent accuracy cohort",
+  "limits": "Common sixty-second deadlines do not equalize consumed time/evaluation counts across models; compare each model only with its exact baseline"
+}

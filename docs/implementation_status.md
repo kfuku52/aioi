@@ -4162,3 +4162,47 @@ partial/failed/timeout/missing/other0、再利用/import0。独立監査は560 k
 [5手法比較](five_method_comparison.md)、
 [最終検証receipt](validation/interaction-publication-20261027/publication-receipt.json)。
 <!-- END INTERACTION PUBLICATION 0.1.24 -->
+
+
+<!-- BEGIN RECIPIENT MEANS CACHE 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 転送先平均キャッシュの試作検証（2026-10-27、未採用）
+
+M6の隔離実験。公開Inside形式・尤度・探索契約を保って数値ownerに転送先平均を遅延保存した。
+DTL固定8条件のwall比幾何平均は初回0.991028、独立確認0.989970で3%改善基準未達。
+1000種では4.24%遅延・RSS46.36→78.02MiB。DTLX50種/100配列固定η対照は11.23%短縮。
+製品への採用なし。別チャットのη共通処理/キャッシュ検索変更は含まない。
+固定320/320、6条件CLI96/96、DL/DTL/DTLX補助CLI48/48成功、全ペアの科学出力一致。
+Release native78/78、全5手法560/560（112入力/20family、reuse0、失敗/部分/timeout/欠損0）、独立監査通過。
+原本22ファイル不変。新規sanitizer/reference全体/Linux/最大規模ML/install試験は未実施。
+[全条件・採否・限界](recipient_means_cache_20261027.md) · [監査](validation/recipient-means-cache-20261027/audit.json)。
+<!-- END RECIPIENT MEANS CACHE 20261027 -->
+
+
+<!-- BEGIN RECURRENCE FASTPATHS 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 調停再帰4案の実装・検証（2026-10-27、未採用）
+
+正確なT=0/η=0/全ρ=1の専用経路と、独立raw joinの複数右辺solverを隔離実装。
+最終通常Releaseのnative＋reference85/85、ASan/UBSan73/73、bit transcript78132と
+小規模dense1008が基準と一致した。完了推論15条件の独立2系列は各576/576成功・288/288ペア一致。
+全体wall比0.972950/0.964892で採用gateを通過せず、既定製品ソースへ採用しない。
+常設112入力/20family/全5手法は最終試作binaryで560/560成功、reuse/import0。
+原本bundle22hash不変。最大10000配列ML完遂・Linux/x86・install検証は今回未実施。
+[全結果・失敗・限界](recurrence_fastpaths_20261027.md) · [監査](validation/recurrence-fastpaths-20261027/audit.json)。
+<!-- END RECURRENCE FASTPATHS 20261027 -->
+
+
+<!-- BEGIN RECURRENCE PUBLICATION 0.1.25 -->
+## 再帰高速化の未採用実験を記録（0.1.25-dev）
+
+転送先平均cacheと4つの再帰高速化の履歴、再現コード、監査を公開用に保存。
+計時は当時の0.1.8-dev表示の未公開snapshotのものであり、0.1.25-devの新規計時ではない。
+製品コードの変更は版番号のみ。最新GitHub mainを基に、他の作業の未公開変更を混ぜず検証した。
+既存release entrypointはnative 75/75、reference 95/95、
+install/版情報契約を通過。旧版helpに起因する初回74/75の失敗と中断記録も保持。
+原本bundle22hash不変。公開段階の新規ASan/速度優位の主張はしない。
+[公開検証](validation/recurrence-publication-20261027/publication.json)。
+<!-- END RECURRENCE PUBLICATION 0.1.25 -->

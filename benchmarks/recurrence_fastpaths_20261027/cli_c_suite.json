@@ -1,0 +1,83 @@
+{
+  "selection": "Archived 16-species/16-gene DTLX performance input plus sixteen unobserved sister-clade tips; original alignment/mapping/start retained, no accuracy claim",
+  "inputs": [
+    {
+      "id": "derived-s32-g16",
+      "family": "derived-performance-only",
+      "suite": "DTLX",
+      "sites": 100,
+      "start": "NJ",
+      "eta_true": 0.3,
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.n100.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.n100.NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.G.nwk",
+      "genes": 16,
+      "species": 16,
+      "original_id": "dtlx-01-eta0.3-n100",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/c-performance-input/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.n100.NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.n100.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.G.nwk"
+      },
+      "model": "JC",
+      "mapping_link": "g000 S00\ng001 S01\ng002 S08\ng003 S02\ng004 S02\ng005 S04\ng006 S05\ng007 S06\ng008 S07\ng009 S07\ng010 S08\ng011 S09\ng012 S09\ng013 S09\ng014 S08\ng015 S08\n",
+      "sha256": {
+        "species": "32700225fb54618567a44c3128977301539c1067c8f1def0f871767248c5bbce",
+        "mapping": "55b2485c1152bd449d28832dce21a66047520349ddf86d8aacf44e91d3f518b5",
+        "initial": "c8231e18598c057d110f42347d7dfeca03c70380302456ad67d44d31e009a4b6",
+        "alignment": "d2578aa3deaedf5242b289794609172af91a5a33f87de7cf24038ac05b9f38ae",
+        "truth": "0a37f58e27326f6605ddce3ef8dd8e4571642a4f237c8faecba2e8535b4f882d"
+      },
+      "derivation": "Archived 16-species/16-gene DTLX performance input plus sixteen unobserved sister-clade tips; original alignment/mapping/start retained, no accuracy claim"
+    }
+  ],
+  "methods": [
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "config": {
+    "schema": "aioi-five-method-suite-1",
+    "description": "\u56fa\u5b9a\u3055\u308c\u305f\u56de\u5e30\u6bd4\u8f03\u3002\u65e2\u5b58\u30b3\u30db\u30fc\u30c8\u306e\u518d\u5229\u7528\u3067\u3042\u308a\u3001\u65b0\u3057\u3044\u672a\u4f7f\u7528\u30c7\u30fc\u30bf\u3067\u306f\u306a\u3044\u3002",
+    "sources": [
+      {
+        "directory": "benchmarks/results/inside-reuse-heldout",
+        "select": "all",
+        "namespace": "inside"
+      },
+      {
+        "directory": "benchmarks/results/generax-ml-heldout",
+        "select": "DL-first-four-families",
+        "namespace": "dl"
+      }
+    ],
+    "budget_seconds": 60.0,
+    "aioi_total_cap": 500000,
+    "repetitions": 1,
+    "seed": 0,
+    "spr_radius": 5,
+    "timing_epoch": "recorded-host-v1"
+  },
+  "warmups": 1,
+  "repeats": 7,
+  "timeout_seconds": 60,
+  "gate": {
+    "geomean_max": 0.97,
+    "per_cell_max": 1.05,
+    "peak_rss_max": 1.1,
+    "independent_confirmation": true
+  },
+  "exclusions": [
+    "arguments",
+    "runtime.seconds",
+    "runtime.peak_rss_bytes",
+    "DTL_rate_cache_peak_accounted_bytes",
+    "accounted_bytes",
+    "peak_accounted_bytes"
+  ],
+  "scope": "Explicit derived performance fixture, not independent biological simulation/cohort; all three native models, seven pairs",
+  "C_primary": "aioi_DTLX only; DL/DTL controls retained; compare ABD with ABCD to isolate C"
+}

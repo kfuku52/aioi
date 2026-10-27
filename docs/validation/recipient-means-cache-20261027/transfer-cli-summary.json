@@ -1,0 +1,62 @@
+{
+  "planned": 48,
+  "statuses": {
+    "success": 48
+  },
+  "cells": [
+    {
+      "dataset": "inside:dtlx-00-eta0.3-n100",
+      "method": "aioi_DL",
+      "pairs": 3,
+      "exact": 3,
+      "wall_seconds_ratio": 0.9959970994210272,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.025179856115108
+    },
+    {
+      "dataset": "inside:dtlx-00-eta0.3-n100",
+      "method": "aioi_DTL",
+      "pairs": 3,
+      "exact": 3,
+      "wall_seconds_ratio": 1.0266497525392013,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0246478873239437
+    },
+    {
+      "dataset": "inside:dtlx-00-eta0.3-n100",
+      "method": "aioi_DTLX",
+      "pairs": 3,
+      "exact": 3,
+      "wall_seconds_ratio": 0.9796663894056472,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0454545454545454
+    },
+    {
+      "dataset": "inside:dtlx-01-eta0.3-n100",
+      "method": "aioi_DL",
+      "pairs": 3,
+      "exact": 3,
+      "wall_seconds_ratio": 0.9957913647540982,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0036764705882353
+    },
+    {
+      "dataset": "inside:dtlx-01-eta0.3-n100",
+      "method": "aioi_DTL",
+      "pairs": 3,
+      "exact": 3,
+      "wall_seconds_ratio": 1.0167829000348478,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.1081081081081081
+    },
+    {
+      "dataset": "inside:dtlx-01-eta0.3-n100",
+      "method": "aioi_DTLX",
+      "pairs": 3,
+      "exact": 3,
+      "wall_seconds_ratio": 0.9565416375284094,
+      "cpu_seconds_ratio": 0.9617021276595743,
+      "process_peak_rss_bytes_ratio": 1.1265822784810127
+    }
+  ]
+}

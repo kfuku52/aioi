@@ -1,0 +1,45 @@
+{
+  "reason": "Cancelled before delivery completion: version-only metadata also appears in JSON writers; update all producers before rebuilding",
+  "terminated": [
+    {
+      "pid": 90200,
+      "command": "/Library/Developer/CommandLineTools/usr/bin/clang -cc1 -triple arm64-apple-macosx27.0.0 -O3 -Wundef-prefix=TARGET_OS_ -Wdeprecated-objc-isa-usage -Werror=deprecated-objc-isa-usage -Werror=implicit-function-declaration -emit-obj -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name msc_unknown_search.cpp -mrelocation-model pic -pic-level 2 -mframe-pointer=non-leaf -mllvm -extra-vectorizer-passes -fno-strict-return -ffp-contract=on -fno-rounding-math -funwind-tables=1 -fobjc-msgsend-selector-stubs -fno-sized-deallocation -target-sdk-version=27.0 -fdepfile-entry=/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/SDKSettings.json -fvisibility-inlines-hidden-static-local-var -fno-modulemap-allow-subdirectory-search -fdefine-target-os-macros -fno-assume-unique-vtables -fno-modulemap-allow-subdirectory-search -enable-tlsdesc -target-cpu apple-m1 -target-feature +v8.5a -target-feature +aes -target-feature +altnzcv -target-feature +ccdp -target-feature +ccpp -target-feature +complxnum -target-feature +crc -target-feature +dotprod -target-feature +flagm -target-feature +fp-armv8 -target-feature +fp16fml -target-feature +fptoint -target-feature +fullfp16 -target-feature +jsconv -target-feature +lse -target-feature +neon -target-feature +pauth -target-feature +perfmon -target-feature +predres -target-feature +ras -target-feature +rcpc -target-feature +rdm -target-feature +sb -target-feature +sha2 -target-feature +sha3 -target-feature +specrestrict -target-feature +ssbs -target-abi darwinpcs -debugger-tuning=lldb -fdebug-compilation-dir=/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/publication/release-v2/build -target-linker-version 1166.2 -fcoverage-compilation-dir=/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/publication/release-v2/build -resource-dir /Library/Developer/CommandLineTools/usr/lib/clang/21 -dependency-file CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o.d -skip-unused-modulemap-deps -MT CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o -sys-header-deps -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -I /opt/benchmark/user/worktrees/snapshot/aioi/include -D NDEBUG -I/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1 -internal-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/local/include -internal-isystem /Library/Developer/CommandLineTools/usr/lib/clang/21/include -internal-externc-isystem /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include -internal-externc-isystem /Library/Developer/CommandLineTools/usr/include -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/Frameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/System/Library/SubFrameworks -internal-iframework /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/Library/Frameworks -Wno-elaborated-enum-base -std=gnu++20 -fdeprecated-macro -ferror-limit 19 -stack-protector 1 -fstack-check -mdarwin-stkchk-strong-link -fblocks -fencode-extended-block-signature -fregister-global-dtors-with-atexit -fgnuc-version=4.2.1 -fno-cxx-modules -fno-implicit-modules -fskip-odr-check-in-gmf -fcxx-exceptions -fexceptions -fmax-type-align=16 -fcommon -vectorize-loops -vectorize-slp -clang-vendor-feature=+disableNonDependentMemberExprInCurrentInstantiation -fno-odr-hash-protocols -clang-vendor-feature=+enableAggressiveVLAFolding -clang-vendor-feature=+revert09abecef7bbf -clang-vendor-feature=+thisNoAlignAttr -clang-vendor-feature=+thisNoNullAttr -clang-vendor-feature=+disableAtImportPrivateFrameworkInImplementationError -Wno-error=allocator-wrappers -fdwarf2-cfi-asm -o CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o -x c++ /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/msc_unknown_search.cpp"
+    },
+    {
+      "pid": 90199,
+      "command": "/Library/Developer/CommandLineTools/usr/bin/c++ -I/opt/benchmark/user/worktrees/snapshot/aioi/include -O3 -DNDEBUG -std=gnu++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -MD -MT CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o -MF CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o.d -o CMakeFiles/aioi_msc_unknown_search.dir/benchmarks/msc_unknown_search.cpp.o -c /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/msc_unknown_search.cpp"
+    },
+    {
+      "pid": 90192,
+      "command": "/Library/Developer/CommandLineTools/usr/bin/make -s -f CMakeFiles/aioi_msc_unknown_search.dir/build.make CMakeFiles/aioi_msc_unknown_search.dir/build"
+    },
+    {
+      "pid": 90364,
+      "command": "(cmake)"
+    },
+    {
+      "pid": 90197,
+      "command": "(gnumake)"
+    },
+    {
+      "pid": 84712,
+      "command": "/Library/Developer/CommandLineTools/usr/bin/make -s -f CMakeFiles/Makefile2 all"
+    },
+    {
+      "pid": 84704,
+      "command": "/Library/Developer/CommandLineTools/usr/bin/make -f Makefile -j2"
+    },
+    {
+      "pid": 84702,
+      "command": "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake --build /opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/publication/release-v2/build --parallel 2"
+    },
+    {
+      "pid": 84524,
+      "command": "/opt/benchmark/python/bin/python3 benchmarks/large_aa_full_20261023/delivery.py release /opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/publication/release-v2 --beagle /opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412 --version 0.1.25-dev --cmake /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake --ctest /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest --parallel 2"
+    },
+    {
+      "pid": 84503,
+      "command": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python /opt/benchmark/user/repos/aioi/benchmarks/performance_round2_20261023/run_serial.py /opt/benchmark/python/bin/python3 benchmarks/large_aa_full_20261023/delivery.py release /opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/publication/release-v2 --beagle /opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412 --version 0.1.25-dev --cmake /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake --ctest /opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest --parallel 2"
+    }
+  ]
+}
