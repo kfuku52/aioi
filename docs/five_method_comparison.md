@@ -1,3 +1,20 @@
+<!-- BEGIN DP REUSE CACHE 20261027 -->
+## DP再計算・cache検証の共通5手法更新（2026-10-27）
+
+既存ソースを固定し、DTL/DTLXの全体時間を比較。初回280/280成功・出力一致。独立確認と大規模8枠の打切りを全て保持。
+製品へのprototype採用はなく、既定設定は維持。native71/71、全inventory/科学出力監査と既存112入力・20family・全5手法の新規比較を実行。
+
+| 方法 | 状態 | family平均wall秒 |
+|---|---|---:|
+| GeneRax_DL | {'success': 112} / 112 | 0.1757 |
+| GeneRax_DTL | {'success': 112} / 112 | 0.1830 |
+| aioi_DL | {'success': 112} / 112 | 0.2880 |
+| aioi_DTL | {'success': 112} / 112 | 0.2943 |
+| aioi_DTLX | {'success': 112} / 112 | 0.9055 |
+
+[候補別・独立確認・全状態・限界](dp_reuse_cache_20261027.md) · [機械可読の監査](validation/dp-reuse-cache-20261027/summary.json)。
+<!-- END DP REUSE CACHE 20261027 -->
+
 <!-- BEGIN LARGE RUNTIME 20261027 -->
 ## 大きい入力のwhole-command比較（2026-10-27）
 

@@ -1,0 +1,167 @@
+{
+  "schema": "aioi-dp-reuse-cache-whole-inference-suite-1",
+  "cells": [
+    {
+      "id": "inside:pure-00-eta0.3-n100",
+      "family": "inside:pure-00",
+      "species": 8,
+      "genes": 8,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/inside-reuse-heldout/data/pure-00/species.nwk",
+        "mapping": "benchmarks/results/inside-reuse-heldout/data/pure-00/mapping.tsv",
+        "initial": "benchmarks/results/inside-reuse-heldout/data/pure-00/eta-0.3.n100.NJ.nwk",
+        "alignment": "benchmarks/results/inside-reuse-heldout/data/pure-00/eta-0.3.n100.fasta",
+        "truth": "benchmarks/results/inside-reuse-heldout/data/pure-00/eta-0.3.G.nwk"
+      },
+      "sha256": {
+        "species": "7b510ae50345a414c23020055260efcf74e3de0764598175d7e77565da7805b4",
+        "mapping": "3370b08d24bc243f3750dd026bec2830c6d46676ef25c72f171e483c877d6020",
+        "initial": "ed2add159ed37b62d1248ff38060b33195fc5976450132fa1bd6f2a605f69939",
+        "alignment": "9734481e0b05efadad63097a4e80a039db6ce876fe66b5c08da3729f321402e6",
+        "truth": "193988e221e72648d12eb7d75bbb7c0e968c3e60390455e1cfe71caa04b5d819"
+      }
+    },
+    {
+      "id": "inside:pure-01-eta0.3-n100",
+      "family": "inside:pure-01",
+      "species": 16,
+      "genes": 16,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/inside-reuse-heldout/data/pure-01/species.nwk",
+        "mapping": "benchmarks/results/inside-reuse-heldout/data/pure-01/mapping.tsv",
+        "initial": "benchmarks/results/inside-reuse-heldout/data/pure-01/eta-0.3.n100.NJ.nwk",
+        "alignment": "benchmarks/results/inside-reuse-heldout/data/pure-01/eta-0.3.n100.fasta",
+        "truth": "benchmarks/results/inside-reuse-heldout/data/pure-01/eta-0.3.G.nwk"
+      },
+      "sha256": {
+        "species": "0099036f99978769f2d6d6af38aaf709a674c373f63e7f69027564442f1a5e48",
+        "mapping": "a193c8a0c6ca04a318aa52297a3282a783b702d9c651ee0825beb0f156026536",
+        "initial": "8bc1b6f030c9bcf8d4a0df346128e15c2a8e04f851f8604f09de02ef2a14ec2d",
+        "alignment": "204a29ed48300b7066fc8b95b8fd4ef196e387505cb271cd42dab4fde10ea78a",
+        "truth": "7343268cbb224c167e3000bb12502aad61a2c1d616f4a8729f252081a4812033"
+      }
+    },
+    {
+      "id": "inside:dtlx-00-eta0.3-n100",
+      "family": "inside:dtlx-00",
+      "species": 8,
+      "genes": 6,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/inside-reuse-heldout/data/dtlx-00/species.nwk",
+        "mapping": "benchmarks/results/inside-reuse-heldout/data/dtlx-00/mapping.tsv",
+        "initial": "benchmarks/results/inside-reuse-heldout/data/dtlx-00/eta-0.3.n100.NJ.nwk",
+        "alignment": "benchmarks/results/inside-reuse-heldout/data/dtlx-00/eta-0.3.n100.fasta",
+        "truth": "benchmarks/results/inside-reuse-heldout/data/dtlx-00/eta-0.3.G.nwk"
+      },
+      "sha256": {
+        "species": "7b510ae50345a414c23020055260efcf74e3de0764598175d7e77565da7805b4",
+        "mapping": "bca3389e31cbc6e654e587c44ba17faf668045e211d17eb19587e9b130d7f72f",
+        "initial": "624857e0f500940bf03688d8cc0d7b9ad1cddd25139cad1b878fbfb132d50ac0",
+        "alignment": "6a4f7637608a7c3d1b4d3689e5b2fcba6acba4165e68d5f5ce379af68772e398",
+        "truth": "bc346c72371435db0ec76b756d1e271e65e17df5d5e002ae0c57f04be34c7094"
+      }
+    },
+    {
+      "id": "inside:dtlx-01-eta0.3-n100",
+      "family": "inside:dtlx-01",
+      "species": 16,
+      "genes": 16,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/inside-reuse-heldout/data/dtlx-01/species.nwk",
+        "mapping": "benchmarks/results/inside-reuse-heldout/data/dtlx-01/mapping.tsv",
+        "initial": "benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.n100.NJ.nwk",
+        "alignment": "benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.n100.fasta",
+        "truth": "benchmarks/results/inside-reuse-heldout/data/dtlx-01/eta-0.3.G.nwk"
+      },
+      "sha256": {
+        "species": "0099036f99978769f2d6d6af38aaf709a674c373f63e7f69027564442f1a5e48",
+        "mapping": "55b2485c1152bd449d28832dce21a66047520349ddf86d8aacf44e91d3f518b5",
+        "initial": "c8231e18598c057d110f42347d7dfeca03c70380302456ad67d44d31e009a4b6",
+        "alignment": "d2578aa3deaedf5242b289794609172af91a5a33f87de7cf24038ac05b9f38ae",
+        "truth": "0a37f58e27326f6605ddce3ef8dd8e4571642a4f237c8faecba2e8535b4f882d"
+      }
+    },
+    {
+      "id": "inside:msc-00-etaNone-n100",
+      "family": "inside:msc-00",
+      "species": 8,
+      "genes": 8,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/inside-reuse-heldout/data/msc-00/species.nwk",
+        "mapping": "benchmarks/results/inside-reuse-heldout/data/msc-00/mapping.tsv",
+        "initial": "benchmarks/results/inside-reuse-heldout/data/msc-00/eta-None.n100.NJ.nwk",
+        "alignment": "benchmarks/results/inside-reuse-heldout/data/msc-00/eta-None.n100.fasta",
+        "truth": "benchmarks/results/inside-reuse-heldout/data/msc-00/eta-None.G.nwk"
+      },
+      "sha256": {
+        "species": "7b510ae50345a414c23020055260efcf74e3de0764598175d7e77565da7805b4",
+        "mapping": "910fbbad0929af73e91d02d859a945b16e434dcd20563fbed561ffef4ccb1e40",
+        "initial": "810a73b0843fe3490847fe699d06b4daa81cfaf016e52a2271af94e66238c42c",
+        "alignment": "6e1260bef1c866057da86b08f2a6b2de6e5393bbcd0aa43832ad54eb9c79325f",
+        "truth": "fcc5439c43a3de4371635e06860cabab2d97f72f7610d1d72cda97614d0f1ab1"
+      }
+    },
+    {
+      "id": "inside:msc-01-etaNone-n100",
+      "family": "inside:msc-01",
+      "species": 16,
+      "genes": 16,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/inside-reuse-heldout/data/msc-01/species.nwk",
+        "mapping": "benchmarks/results/inside-reuse-heldout/data/msc-01/mapping.tsv",
+        "initial": "benchmarks/results/inside-reuse-heldout/data/msc-01/eta-None.n100.NJ.nwk",
+        "alignment": "benchmarks/results/inside-reuse-heldout/data/msc-01/eta-None.n100.fasta",
+        "truth": "benchmarks/results/inside-reuse-heldout/data/msc-01/eta-None.G.nwk"
+      },
+      "sha256": {
+        "species": "0099036f99978769f2d6d6af38aaf709a674c373f63e7f69027564442f1a5e48",
+        "mapping": "11a6d0a3acac670c9599537089b3cd40231c2e04aab6fd7404cfbaf6b1957ec6",
+        "initial": "b8b46690eff7c0dcf792ade1bc441e63474d4f11dcc868a290517984b30cc5b9",
+        "alignment": "699bb1deffd3b232f3a39a5ace2b16ae5e8164507b9f7dc0595a468742b369c0",
+        "truth": "e28232284ac585098c7c7bc9cd9d9d8a64cc22ebcc51da0ecf2d3797f213c91d"
+      }
+    },
+    {
+      "id": "scale:s50-g100",
+      "family": "scale:s50-g100",
+      "species": 50,
+      "genes": 100,
+      "sites": 100,
+      "paths": {
+        "species": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/species.nwk",
+        "mapping": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/mapping.tsv",
+        "initial": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/initial.nwk",
+        "alignment": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/alignment.fasta",
+        "truth": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/truth.nwk"
+      },
+      "sha256": {
+        "species": "cfe629f6710d73a37606c91ae336a2b8a48000b335d960e49abdc06af64bf1b8",
+        "mapping": "78dd9954835b41c76d560259663b3ff366a0a9726660d015393a2433900f01dc",
+        "initial": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc",
+        "alignment": "778462f4e9cd273ae51e6eacc1b0f375c61aa6ba09e0dc4990f7d7aa93e89015",
+        "truth": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc"
+      }
+    }
+  ],
+  "models": [
+    "DTL",
+    "DTLX"
+  ],
+  "substitution": "DNA JC",
+  "observation": "complete assumption; no quality file passed",
+  "root_search": "all",
+  "spr_radius": 5,
+  "candidate_refinements": 24,
+  "max_rounds": 100,
+  "max_evaluations": 1000000000,
+  "seed": 0,
+  "threads": 1,
+  "wall_seconds": 120,
+  "scope": "Prespecified known performance controls; no biological accuracy inference"
+}
