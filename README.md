@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.20-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.23-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -44,18 +44,19 @@ results are retained. Their stable additional accuracy benefit has not been
 established; [conclusions and restart conditions](docs/dated_and_exposure_models.md#closeout-decision-and-restart-conditions-2026-10-14)
 record the decision and the work required before another broad comparison.
 
-The figures below use fixed illustrative inputs and selected representative
-histories. X1 leaves the biological cause of discordance unspecified.
+The figures below use fixed illustrative histories. X1 leaves the biological
+cause unspecified; its embedded G preserves the gene-tree topology, with
+schematic ancestral spacing. [Sources and regeneration](assets/readme/README.md).
 
 Duplication, transfer, loss and topological discordance
 ([PDF](assets/readme/four-scenarios-compact.pdf)):
 
-![Illustrative duplication, transfer, loss and X1 discordance histories](assets/readme/four-scenarios-compact.png)
+![Duplication, transfer, loss and observed X1 gene-tree topology inside the species tree](assets/readme/four-scenarios-compact.png)
 
 The same observed species and gene trees explained by DL, DTL and DTLX
 ([PDF](assets/readme/discordance-dl-dtl-dtlx-compact.pdf)):
 
-![The same observed S and G under DL, DTL and DTLX](assets/readme/discordance-dl-dtl-dtlx-compact.png)
+![The same observed S and G under DL, DTL and DTLX, with G embedded schematically for X1](assets/readme/discordance-dl-dtl-dtlx-compact.png)
 
 Build with a C++20 compiler and CMake >=3.20:
 

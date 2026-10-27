@@ -1,0 +1,48 @@
+{
+  "source_files_unchanged": 7,
+  "source_events": 48,
+  "visible_events": 36,
+  "x_details_events": 12,
+  "visible_sd_forks": 9,
+  "observed_nodes": 39,
+  "shared_gene_tips": 20,
+  "transfer_arrows": 5,
+  "no_h_comparison": true,
+  "exact_g": true,
+  "source_only_simple_speciations": 2,
+  "species_branches": 23,
+  "pdf_pages": [
+    1,
+    1,
+    1
+  ],
+  "pdf_font_size": 8,
+  "native_documents_checked": [
+    "native-x1.reconciliation.json"
+  ],
+  "native_source_events": 6,
+  "readme_byte_reproduction": true,
+  "pdf_dimensions_points": {
+    "assets/readme/four-scenarios-compact.pdf": [
+      640.0,
+      342.0
+    ],
+    "assets/readme/discordance-dl-dtl-dtlx-compact.pdf": [
+      640.0,
+      460.0
+    ],
+    "examples/reconciliation/complex-dtlx/complex-dtlx.pdf": [
+      1128.0,
+      984.0
+    ]
+  },
+  "sources_sha256": {
+    "assets/readme/sources/comparison-dl.json": "62027ee884a67dd44914bd690cfe622901c9e55df8fb535ec4adf71de2cf6158",
+    "assets/readme/sources/comparison-dtl.json": "2d6fa2d241b48f4f9778fd3ffe999cf948f91fa6ab1d153b49547854b36db436",
+    "assets/readme/sources/discordance.json": "644198fa43034139060a6f46b098c860509c47244d5dd85609436f2667763ebc",
+    "assets/readme/sources/duplication.json": "2131bea2ce8992f9b8e44bc0e28089b3242af016d3fa06302bffb5735ee6fe34",
+    "assets/readme/sources/loss.json": "cfb7b98f5ab45e618ecc8b09c19a1345ad743a02da3ef7e5225fd79962f31d34",
+    "assets/readme/sources/transfer.json": "599d2df9d9bd88fc238368adfe7f33f5d04c39c91e060c683f13d92c23318a1e",
+    "examples/reconciliation/complex-dtlx/complex-dtlx.json": "e95bb9228c01e14abc9ed1eb33e80385f44ce1c56c5d6b42f81fa8cf03823e69"
+  }
+}

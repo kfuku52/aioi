@@ -1,5 +1,36 @@
 # Implementation status
 
+## Reconciliation viewer and figures, 0.1.23-dev (2026-10-27 JST)
+
+Published-source preparation is based on refreshed main
+`0679e371452af5c076409202ac16a80616798a66`. Native source changes are software-version
+literals only; the inference/optimizer code normalizes byte-identically to that
+parent. Display schema 0.2.0 retains legacy views; scientific document 0.1.0 and
+all 21 original specification-bundle files are unchanged.
+
+The NWKIT 0.45.2 default X1 scene draws one exact G with compatible D/T/L,
+fresh transfer arrivals, opposite-arm S/D forks, centered uniform turns and
+square, equal-width sibling species corridors. X-replaced source records remain
+in JSON/HTML details. Both README figures and the curated complex example are
+regenerated one-page vector PDFs with 8 pt text. Seven source documents remain
+byte-identical; the complex example retains all 48 source events (36 visible,
+12 in X details), five transfer arrows and exact observed G.
+
+Actual native conditional inference at the pure-X fixture's fixed S/G/rates
+selects H=((a,b),c), one X1 block and zero explicit D/T/L markers. Independent
+replay difference is zero. This is a partially marginalized representative,
+not full-R MAP, marginal-H MAP or new joint ML from biological sequences.
+
+Delivery: native CTest 75/75, reference-enabled CTest 95/95, install and installed
+version contract pass. The reference retry followed installation of missing
+DendroPy 5.0.8; the earlier version-literal failure and its correction are recorded.
+NWKIT full release: 5,484 passed, 130 skipped, 86.21% branch coverage; static,
+security, maintainability and reproducible distribution checks pass. No new
+inference/performance/five-method benchmark or local Linux/x86 sanitizer result
+is claimed for this drawing and version-metadata publication.
+
+[Scope, figures, native check and exact validation receipts](reconciliation_viewer_20261027.md).
+
 ## DLX and experimental event inference, 0.1.22-dev (2026-10-27 JST)
 
 Native DLX fixes transfer at zero while estimating D/L/X1. Explicit opt-in event

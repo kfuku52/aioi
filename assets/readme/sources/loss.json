@@ -1,0 +1,170 @@
+{
+  "schema_version": "0.1.0",
+  "kind": "reconciliation_document",
+  "provenance": {
+    "description": "Fixed illustrative history transcribed from the original README diagrams; no inference or probability estimation.",
+    "source": "README reconciliation illustrations (2026-10-16)",
+    "figure_case": "loss"
+  },
+  "trees": [
+    {
+      "id": "S",
+      "role": "standalone",
+      "root": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0",
+      "branch_length_unit": "unspecified",
+      "nodes": [
+        {
+          "id": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0",
+          "label": "",
+          "children": [
+            "n:299c6cb4fd0ea26e6e1ab673349a66684c015cf93ce704bc1f246db12d9927b7",
+            "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:299c6cb4fd0ea26e6e1ab673349a66684c015cf93ce704bc1f246db12d9927b7",
+          "label": "",
+          "children": [
+            "n:5e65fe89c7f34f27742e606509dfe4819e0549eb45e02e0eef8246ee683c3703",
+            "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:5e65fe89c7f34f27742e606509dfe4819e0549eb45e02e0eef8246ee683c3703",
+          "label": "B",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "B"
+          }
+        },
+        {
+          "id": "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d",
+          "label": "A",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "A"
+          }
+        },
+        {
+          "id": "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e",
+          "label": "C",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "C"
+          }
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "role": "standalone",
+      "root": "n:17ac237265d89262b36d24cc8d2bfd10e4d1edb49797f73013a23a4027ce359f",
+      "branch_length_unit": "unspecified",
+      "nodes": [
+        {
+          "id": "n:17ac237265d89262b36d24cc8d2bfd10e4d1edb49797f73013a23a4027ce359f",
+          "label": "",
+          "children": [
+            "n:a6f6bb50c1116762b3870d1ad03b33ac6455510609241130e129c7f1a7cca2b8",
+            "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70"
+          ],
+          "branch_length": null,
+          "annotations": {}
+        },
+        {
+          "id": "n:a6f6bb50c1116762b3870d1ad03b33ac6455510609241130e129c7f1a7cca2b8",
+          "label": "c",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "c"
+          }
+        },
+        {
+          "id": "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70",
+          "label": "a",
+          "children": [],
+          "branch_length": null,
+          "annotations": {
+            "name": "a"
+          }
+        }
+      ]
+    }
+  ],
+  "reconciliations": [
+    {
+      "id": "R",
+      "upper_tree": "S",
+      "lower_tree": "H",
+      "history_kind": "representative",
+      "selection": {
+        "method": "fixed_illustrative_derivation",
+        "measurement": "partially_marginalized_ordered_derivation_v1"
+      },
+      "model": {
+        "id": "undated_DL",
+        "conditions": {
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0.1,
+          "eta": 0,
+          "detection": {
+            "A": 1,
+            "B": 1,
+            "C": 1
+          },
+          "mapping": {
+            "c": "C",
+            "a": "A"
+          },
+          "origin": "crown"
+        }
+      },
+      "events": [
+        {
+          "id": "e0",
+          "type": "origin",
+          "lower_node": "n:17ac237265d89262b36d24cc8d2bfd10e4d1edb49797f73013a23a4027ce359f",
+          "upper_node": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0"
+        },
+        {
+          "id": "e1",
+          "type": "speciation",
+          "lower_node": "n:17ac237265d89262b36d24cc8d2bfd10e4d1edb49797f73013a23a4027ce359f",
+          "upper_node": "n:792844b9533b49ba86cb6c7fb86e4a095fff84a6035d27d868c957e8550ed0b0"
+        },
+        {
+          "id": "e2",
+          "type": "speciation",
+          "lower_node": "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70",
+          "upper_node": "n:299c6cb4fd0ea26e6e1ab673349a66684c015cf93ce704bc1f246db12d9927b7",
+          "annotations": {
+            "observed_arity": 1,
+            "marginalized_species": "n:5e65fe89c7f34f27742e606509dfe4819e0549eb45e02e0eef8246ee683c3703"
+          }
+        },
+        {
+          "id": "e3",
+          "type": "leaf",
+          "lower_node": "n:c1ffd490272cf241f6e64a549ac8bf5e5ede8ff94e9eea3c59354d1451510b70",
+          "upper_node": "n:c146deafb8df1da8ef47853470102968f4820a52c02bf2867e62e276f4c93f5d"
+        },
+        {
+          "id": "e4",
+          "type": "leaf",
+          "lower_node": "n:a6f6bb50c1116762b3870d1ad03b33ac6455510609241130e129c7f1a7cca2b8",
+          "upper_node": "n:a6216430ffa88030bf89d355f253d77c4a9ac21b2dbd970201757536b322892e"
+        }
+      ]
+    }
+  ],
+  "transformations": []
+}

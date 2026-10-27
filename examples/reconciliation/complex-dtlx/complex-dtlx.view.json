@@ -1,0 +1,14 @@
+{
+  "schema_version": "0.2.0",
+  "kind": "reconciliation_view",
+  "layout": "observed_embedded",
+  "font": {
+    "family": "DejaVu Sans",
+    "size": 8.0
+  },
+  "output": {
+    "format": "html",
+    "pdf_pages": "auto",
+    "pdf_page_size": "A4"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "schemas": {
+    "reconciliation_comparison.schema.json": "f5dd32d61ed5b42759e81e70bd4192e312818fbed11664d9235cd5b046b11437",
+    "reconciliation_document.schema.json": "b518b2264c1eef39d72e70cf190a85882a232fb7479a455248def59aa1142ba7",
+    "reconciliation_view.schema.json": "65939a6ef5294604f62865b8c78d24df94e228411f9d653f226bb1bb55181ed0"
+  },
+  "peer_bytes_checked": true,
+  "preserved_bundle_files_checked": 21,
+  "fixture": "synthetic display document, not an aioi output"
+}

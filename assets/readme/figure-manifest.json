@@ -1,0 +1,59 @@
+{
+  "source_kind": "fixed illustrative documents transcribed from the original README diagrams; no inference",
+  "renderer": "nwkit observed_topology_scene and recorded reconciliation scenes",
+  "sources": {
+    "comparison-dl.json": "62027ee884a67dd44914bd690cfe622901c9e55df8fb535ec4adf71de2cf6158",
+    "comparison-dtl.json": "2d6fa2d241b48f4f9778fd3ffe999cf948f91fa6ab1d153b49547854b36db436",
+    "discordance.json": "644198fa43034139060a6f46b098c860509c47244d5dd85609436f2667763ebc",
+    "duplication.json": "2131bea2ce8992f9b8e44bc0e28089b3242af016d3fa06302bffb5735ee6fe34",
+    "loss.json": "cfb7b98f5ab45e618ecc8b09c19a1345ad743a02da3ef7e5225fd79962f31d34",
+    "transfer.json": "599d2df9d9bd88fc238368adfe7f33f5d04c39c91e060c683f13d92c23318a1e"
+  },
+  "outputs": {
+    "discordance-dl-dtl-dtlx-compact.pdf": "c2f3489f86092805e2f38e3b4232de1826a6499842a0ce48ed69ac1a82577bea",
+    "discordance-dl-dtl-dtlx-compact.png": "e3f58caba9867eef25b58917fd6ae56f708c7468a38abfbc6cae2024f9a7f2f0",
+    "four-scenarios-compact.pdf": "b665f482596465e8de8cc4e0ab0b65875e84a1221f1a0ec64fa0ecf3b964cd68",
+    "four-scenarios-compact.png": "43292aa7c495524bca015f4e08667e6cbeaeb7522dfc59cb1f8b2ce16400eeaf"
+  },
+  "scientific_documents_unchanged": true,
+  "gene_colors": {
+    "ordinary_embedded_branches": "#287d8e",
+    "x1": "#a03faa",
+    "x1_scope": "internal branch joining each consumed pair, plus its G nodes; incoming and boundary branches keep their ordinary colors",
+    "event_routes": "one G with compatible source forks and fresh transfer entries; X-replaced events in details only; no H comparison or dashed routes"
+  },
+  "species_junctions": "equal sibling widths at each split; flat caps and square joins; no round internal-node swellings",
+  "display_layouts": {
+    "discordance": {
+      "counting": "event-expanded G polylines before crossing gaps; transfer arcs excluded; genuine shared nodes excluded",
+      "horizontal_pitch_scene_units": 12.0,
+      "vertical_bundle_alignment": "centered on the species branch; overlapping turns share distinct tracks",
+      "gene_root_branch": "display stem extends into the species root corridor; no inferred origin",
+      "previous": {
+        "overlapping_segments": 0,
+        "intersections": 3,
+        "stem_intersections": 2,
+        "drawn_length": 887.33333333
+      },
+      "current": {
+        "overlapping_segments": 0,
+        "intersections": 1,
+        "stem_intersections": 0,
+        "drawn_length": 875.33333333
+      },
+      "root_orientation_reversed": true,
+      "orientations_evaluated": 4,
+      "exhaustive_rotations": true
+    }
+  },
+  "main_panel_layouts": {
+    "four-scenarios": {
+      "main_scale": 0.4218345864661654,
+      "main_left_scene_units": -11.0
+    },
+    "dl-dtl-dtlx": {
+      "main_scale": 0.5215827338129496,
+      "main_left_scene_units": -11.0
+    }
+  }
+}

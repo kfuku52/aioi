@@ -1,0 +1,319 @@
+{
+  "kind": "reconciliation_document",
+  "provenance": {
+    "format": "native_fixed_state",
+    "side_histories": "integrated_in_E",
+    "software": "aioi",
+    "software_version": "0.1.23-dev"
+  },
+  "reconciliations": [
+    {
+      "events": [
+        {
+          "id": "origin",
+          "lower_node": "H:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477",
+          "support": null,
+          "time": null,
+          "type": "origin",
+          "upper_node": "S:0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a"
+        },
+        {
+          "annotations": {
+            "empty_observation_is_loss": false,
+            "marginalized_species": null,
+            "observed_arity": 2,
+            "ordered_gene_children": [
+              "H:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9",
+              "H:0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13"
+            ],
+            "ordered_species_children": [
+              "S:2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+              "S:b64e3448a83a5b86466465080361c1a7e1157a27ddccd4b68069cb18caffb74a"
+            ]
+          },
+          "id": "event:0",
+          "lower_node": "H:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477",
+          "support": null,
+          "time": null,
+          "type": "speciation",
+          "upper_node": "S:0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a"
+        },
+        {
+          "annotations": {
+            "empty_observation_is_loss": false,
+            "marginalized_species": null,
+            "observed_arity": 0,
+            "ordered_gene_children": [],
+            "ordered_species_children": []
+          },
+          "id": "event:1",
+          "lower_node": "H:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9",
+          "support": null,
+          "time": null,
+          "type": "leaf",
+          "upper_node": "S:2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e"
+        },
+        {
+          "annotations": {
+            "empty_observation_is_loss": false,
+            "marginalized_species": null,
+            "observed_arity": 2,
+            "ordered_gene_children": [
+              "H:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b",
+              "H:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002"
+            ],
+            "ordered_species_children": [
+              "S:a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+              "S:d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce"
+            ]
+          },
+          "id": "event:2",
+          "lower_node": "H:0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13",
+          "support": null,
+          "time": null,
+          "type": "speciation",
+          "upper_node": "S:b64e3448a83a5b86466465080361c1a7e1157a27ddccd4b68069cb18caffb74a"
+        },
+        {
+          "annotations": {
+            "empty_observation_is_loss": false,
+            "marginalized_species": null,
+            "observed_arity": 0,
+            "ordered_gene_children": [],
+            "ordered_species_children": []
+          },
+          "id": "event:3",
+          "lower_node": "H:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b",
+          "support": null,
+          "time": null,
+          "type": "leaf",
+          "upper_node": "S:a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3"
+        },
+        {
+          "annotations": {
+            "empty_observation_is_loss": false,
+            "marginalized_species": null,
+            "observed_arity": 0,
+            "ordered_gene_children": [],
+            "ordered_species_children": []
+          },
+          "id": "event:4",
+          "lower_node": "H:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+          "support": null,
+          "time": null,
+          "type": "leaf",
+          "upper_node": "S:d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce"
+        }
+      ],
+      "history_kind": "representative",
+      "id": "H_to_S",
+      "lower_tree": "H",
+      "model": {
+        "conditions": {
+          "ascertainment": "at-least-one",
+          "detection": {
+            "A": 1,
+            "B": 1,
+            "C": 1
+          },
+          "duplication": 0.05,
+          "eta": 0.6,
+          "loss": 0.1,
+          "mapping": {
+            "a": "A",
+            "b": "B",
+            "c": "C"
+          },
+          "origin": "crown",
+          "time": "undated",
+          "transfer": 0.08
+        },
+        "id": "undated_DTLX"
+      },
+      "selection": {
+        "is_full_R_MAP": false,
+        "is_marginal_H_MAP": false,
+        "measurement": "partially_marginalized_ordered_derivation_v1",
+        "method": "viterbi_derivation",
+        "tie_rule": "strict_double_then_stable_clade_event_order_v1"
+      },
+      "summary": {
+        "cells": 45,
+        "hidden_contraction_bound": 0.155589083375959,
+        "log_ascertainment_correction": 0.09825411316387363,
+        "log_unconditional": -2.1717914242384,
+        "log_weight": -2.0735373110745265
+      },
+      "upper_tree": "S"
+    }
+  ],
+  "schema_version": "0.1.0",
+  "title": "aioi DTLX representative derivation",
+  "transformations": [
+    {
+      "blocks": [
+        {
+          "boundaries": [
+            {
+              "source_node": "H:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+              "target_node": "G:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002"
+            },
+            {
+              "source_node": "H:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b",
+              "target_node": "G:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b"
+            },
+            {
+              "source_node": "H:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9",
+              "target_node": "G:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9"
+            }
+          ],
+          "id": "X1:0",
+          "resolution": 1,
+          "source_nodes": [
+            "H:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477",
+            "H:0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13"
+          ],
+          "target_nodes": [
+            "G:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477",
+            "G:87494a1b580146b76dc4a0a3dba956cf3dc59c5a1d1e55bc177a29f47beb0c81"
+          ]
+        }
+      ],
+      "id": "H_to_G",
+      "model_id": "X1",
+      "source_tree": "H",
+      "target_tree": "G"
+    }
+  ],
+  "trees": [
+    {
+      "branch_length_unit": "topology",
+      "id": "S",
+      "nodes": [
+        {
+          "branch_length": null,
+          "children": [
+            "S:2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+            "S:b64e3448a83a5b86466465080361c1a7e1157a27ddccd4b68069cb18caffb74a"
+          ],
+          "id": "S:0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a",
+          "label": ""
+        },
+        {
+          "branch_length": null,
+          "children": [],
+          "id": "S:2ad97e2df80496508ed3df0a1571e0b904b1d6377195bfb24f221a2e7359835e",
+          "label": "C"
+        },
+        {
+          "branch_length": null,
+          "children": [],
+          "id": "S:a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+          "label": "B"
+        },
+        {
+          "branch_length": null,
+          "children": [
+            "S:a1c69ab8192836489304dbe2e21027d59850019ee150fdefba58d5b9bb3a14a3",
+            "S:d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce"
+          ],
+          "id": "S:b64e3448a83a5b86466465080361c1a7e1157a27ddccd4b68069cb18caffb74a",
+          "label": ""
+        },
+        {
+          "branch_length": null,
+          "children": [],
+          "id": "S:d2a4b37cac0a57e42b1fe002a68c2449a7e41646eec1a92a0f0acd39fae589ce",
+          "label": "A"
+        }
+      ],
+      "root": "S:0a2b4ad995acc6f5a040c90e6daa08ca78405335b76027f3fd2889b714991a1a"
+    },
+    {
+      "branch_length_unit": "unspecified",
+      "id": "H",
+      "nodes": [
+        {
+          "branch_length": null,
+          "children": [
+            "H:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+            "H:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b"
+          ],
+          "id": "H:0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13",
+          "label": ""
+        },
+        {
+          "branch_length": null,
+          "children": [],
+          "id": "H:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+          "label": "a"
+        },
+        {
+          "branch_length": null,
+          "children": [],
+          "id": "H:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b",
+          "label": "b"
+        },
+        {
+          "branch_length": null,
+          "children": [
+            "H:0473ef2dc0d324ab659d3580c1134e9d812035905c4781fdd6d529b0c6860e13",
+            "H:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9"
+          ],
+          "id": "H:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477",
+          "label": ""
+        },
+        {
+          "branch_length": null,
+          "children": [],
+          "id": "H:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9",
+          "label": "c"
+        }
+      ],
+      "root": "H:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477"
+    },
+    {
+      "branch_length_unit": "substitutions_per_site",
+      "id": "G",
+      "nodes": [
+        {
+          "branch_length": 0.1,
+          "children": [],
+          "id": "G:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+          "label": "a"
+        },
+        {
+          "branch_length": 0.1,
+          "children": [
+            "G:0eb5b8d6f81bc677da8a08567cc4fa9a06a57e9ec8da85ed73a7f62727996002",
+            "G:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9"
+          ],
+          "id": "G:87494a1b580146b76dc4a0a3dba956cf3dc59c5a1d1e55bc177a29f47beb0c81",
+          "label": ""
+        },
+        {
+          "branch_length": 0.1,
+          "children": [],
+          "id": "G:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b",
+          "label": "b"
+        },
+        {
+          "branch_length": null,
+          "children": [
+            "G:87494a1b580146b76dc4a0a3dba956cf3dc59c5a1d1e55bc177a29f47beb0c81",
+            "G:a8950f05d3443e7921e7ec6fbe06c8febe40966a5db58b15f767a995d561290b"
+          ],
+          "id": "G:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477",
+          "label": ""
+        },
+        {
+          "branch_length": 0.1,
+          "children": [],
+          "id": "G:fd2079a3096d5abb9bdf54cc5c80262e7b58bac10d524846455474beff760be9",
+          "label": "c"
+        }
+      ],
+      "root": "G:fa1844c2988ad15ab7b49e0ece09684500fad94df916859fb9a43ff85f5bb477"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "software_version": "0.1.23-dev",
+  "binary_sha256": "c3c9d50737d5cd3bbd9285b3312b124a5451dfc844f200115c2961c854b0dfd9",
+  "scope": "Conditional native representative derivation at fixed README S/G/rates; no sequence/tree/rate fitting. Eight synthetic CLI-required sites do not select H.",
+  "conditions": {
+    "ascertainment": "at-least-one",
+    "detection": {
+      "A": 1,
+      "B": 1,
+      "C": 1
+    },
+    "duplication": 0.05,
+    "eta": 0.6,
+    "loss": 0.1,
+    "mapping": {
+      "a": "A",
+      "b": "B",
+      "c": "C"
+    },
+    "origin": "crown",
+    "time": "undated",
+    "transfer": 0.08
+  },
+  "recorded_events": {
+    "origin": 1,
+    "speciation": 2,
+    "leaf": 3
+  },
+  "x1_blocks": 1,
+  "log_summed_reconciliation": -1.9912949653778393,
+  "log_representative_weight": -2.0735373110745265,
+  "independent_replay_max_absolute_difference": 0,
+  "restored_saved_run_sha256": "87a0ea3cb4873022e82a19df40e9ad6c46c93c972a28f5d4e2fc4b8942cfc305",
+  "inputs": {
+    "examples/reconciliation/native-x1/S.nwk": "54dfa1d74bdfae1288969971963a53d6938dbfd56f48c5599131b397431bc010",
+    "examples/reconciliation/native-x1/G.nwk": "cd49fe7ae2f6b93dacf5a01c0c1ce85b13f0d460a3f9671ee7cfe62ceef08565",
+    "examples/reconciliation/native-x1/mapping.tsv": "c2a943aa52b636358a39c544dda31a359b95314693c2f0881198aa8d1e2ef223",
+    "examples/reconciliation/native-x1/rates.json": "be9be2f6ce30a5db1701500336ad6554f4245012cf6502fb277ef670bd9ac8b0",
+    "examples/reconciliation/native-x1/cli-required-alignment.fasta": "b27de415f310279460fd14d35929a395805e81d5ba521af8a55349fe85edba9f"
+  }
+}

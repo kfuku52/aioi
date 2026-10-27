@@ -1,0 +1,60 @@
+{
+  "kind": "synthetic_display_example",
+  "species": 12,
+  "observed_gene_tips": 20,
+  "complete_history_terminal_nodes": 24,
+  "events": {
+    "duplication": 5,
+    "leaf": 20,
+    "loss": 4,
+    "origin": 1,
+    "speciation": 13,
+    "transfer": 5
+  },
+  "x1_blocks": 4,
+  "source_unchanged_by_drawing": true,
+  "generator_sha256": "11a5c54cac6f4c1b62b5e2289832c43fff21921335bf175acd7b8817ba7ad38a",
+  "projection": "four explicit loss tips pruned; unary nodes suppressed; full topology and retained-node map verified by viewer",
+  "default_view": "observed_embedded",
+  "display_geometry": {
+    "visible_recorded_events": {
+      "duplication": 2,
+      "leaf": 20,
+      "loss": 2,
+      "origin": 1,
+      "speciation": 7,
+      "transfer": 4
+    },
+    "source_events_in_x_details": 12,
+    "transfer_arrows": 5,
+    "history_comparison": false,
+    "horizontal_pitch": 5.662375826453062,
+    "crossing_score": [
+      0,
+      3,
+      0,
+      9139.67028141
+    ],
+    "counting": "event-expanded G orthogonal paths before gaps; transfer arcs excluded",
+    "orientations_evaluated": 50,
+    "exhaustive": false,
+    "main_scale": 1.0317241379310345,
+    "species_tree_panels": 1,
+    "species_junctions": "equal sibling widths at each split; butt caps and miter joins; no rounded internal-node swellings"
+  },
+  "internal_events": {
+    "speciation": 13,
+    "transfer": 1,
+    "loss": 1,
+    "duplication": 1,
+    "origin": 1
+  },
+  "validated": "nwkit document and full-target X1 reconstruction; real CLI HTML export; PDF rendered by PDFium",
+  "outputs": {
+    "complex-dtlx.html": "177029d4b2e458fd27de2ac24452c2c22abd20797f4fc9026dd6aa1ceb624289",
+    "complex-dtlx.json": "e95bb9228c01e14abc9ed1eb33e80385f44ce1c56c5d6b42f81fa8cf03823e69",
+    "complex-dtlx.pdf": "a9f79cf27e5a086bb700fb3ba6f747b2a2bafffcf51e4097cb535f508b8bed57",
+    "complex-dtlx.png": "19981caf44957c1dfd0038700d7cdd39b20b36586005dafcc8b34a13c09fe404",
+    "complex-dtlx.view.json": "fecbea442d430d57e20c6adfe7abe6342f7a0945a9e9ca919bbdea71aaba7bd6"
+  }
+}
