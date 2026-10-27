@@ -48,6 +48,21 @@ int main() {try {
     request.limit=64*GiB;request.sequences=std::numeric_limits<std::size_t>::max();bool overflow=false;
     try {(void)aioi::plan_memory(request);}catch(const aioi::Error& e) {overflow=e.code()==aioi::ExitCode::resource;}
     expect(overflow,"Estimate overflow accepted");
+    {
+        aioi::MemoryRequest extreme;extreme.limit=std::numeric_limits<std::size_t>::max();
+        extreme.sequences=extreme.patterns=extreme.states=extreme.categories=extreme.species_nodes=1;
+        extreme.root_diagnostics=true;extreme.root_ceiling=extreme.limit;extreme.inside_ceiling=0;
+        const auto plan=aioi::plan_memory(extreme);
+        expect(plan.planned_peak<=extreme.limit&&plan.inside_cache==0,"Large proportional cache allocation overflowed");
+    }
+    {
+        aioi::Alignment a;a.datatype=aioi::Datatype::aa;a.sites=9;
+        a.masks["a"]={1,2,4,1,2,4,7,7,7};
+        auto tree=aioi::parse_newick("a;",false);
+        const auto s=aioi::make_substitution(aioi::parse_model("LG+G4+I",a.datatype),a.datatype);
+        aioi::SequenceLikelihood full(a,s),stream(a,s,true,false,1);
+        for(int i=0;i<3;++i) expect(full.evaluate(tree)==stream.evaluate(tree),"Repeated single-tip streaming changed compact root data");
+    }
     std::size_t checks=0;
     for(bool aa:{false,true}) {
         const auto a=alignment(aa);const auto patterns=aioi::compress_patterns(a);

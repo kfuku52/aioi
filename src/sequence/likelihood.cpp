@@ -427,7 +427,7 @@ struct SequenceLikelihood::Impl {
     bool share_requested=false;
     std::size_t block_patterns=0,block_begin=std::numeric_limits<std::size_t>::max();
     std::unique_ptr<SequenceLikelihood> block;
-    std::vector<unsigned char> compact_root_pending;
+    std::vector<unsigned char> compact_root_pending,compact_tips;
     std::vector<double> matrix_lengths,native_lengths;
     // A per-node exact signature, not a hash of a serialized subtree. Tokens
     // are never recycled, including across rollback, resizing or model updates.
@@ -771,28 +771,72 @@ struct SequenceLikelihood::Impl {
     SequenceLikelihood& load_block(std::size_t begin) {
         if(block&&block_begin==begin) return *block;
         if(const auto* budget=MemoryBudget::current()) budget->check();
-        // Destroy the old workspace before allocating another. Blocks never
-        // coexist, including during parameter changes and allocation recovery.
+        const auto end=begin+std::min(block_patterns,patterns.masks.size()-begin);
+        if(block&&block->impl_->patterns.masks.size()==end-begin) {
+            auto& worker=*block->impl_;
+            for(std::size_t i=begin;i<end;++i)
+                std::copy(patterns.masks[i].begin(),patterns.masks[i].end(),worker.patterns.masks[i-begin].begin());
+            std::copy(patterns.weights.begin()+static_cast<std::ptrdiff_t>(begin),patterns.weights.begin()+static_cast<std::ptrdiff_t>(end),worker.patterns.weights.begin());
+            const auto compact=worker.compact_policy();
+            // BEAGLE's compact-tip storage layout is fixed at construction.
+            // Rebuild when ambiguity changes that layout, keeping its exact
+            // kernel and arithmetic. Equal layouts can reuse all allocations.
+            if(worker.handle<0||compact==worker.compact_tips) {
+                if(worker.handle>=0) worker.set_pattern_data(compact);
+                worker.candidate_owner.reset();worker.end_branch();
+                std::fill(worker.node_tokens.begin(),worker.node_tokens.end(),0);
+                std::fill(worker.native_keys.begin(),worker.native_keys.end(),0);
+                std::fill(worker.beagle_keys.begin(),worker.beagle_keys.end(),0);
+                std::fill(worker.native_representative_tokens.begin(),worker.native_representative_tokens.end(),0);
+                for(auto* messages:{&worker.incoming,&worker.outgoing})
+                    for(auto& message:*messages) {message.key={};message.token=0;}
+                // Matrices and eigensystem bases depend on the model/lengths,
+                // not the site block. Every pattern-dependent value above is
+                // invalidated before publishing the new block certificate.
+                block_begin=begin;return *block;
+            }
+        }
+        // Destroy the previous workspace before building a different shape.
         block.reset();
-        const auto end=std::min(patterns.masks.size(),begin+block_patterns);
         Patterns part;part.taxa=patterns.taxa;
         part.masks.assign(patterns.masks.begin()+static_cast<std::ptrdiff_t>(begin),patterns.masks.begin()+static_cast<std::ptrdiff_t>(end));
         part.weights.assign(patterns.weights.begin()+static_cast<std::ptrdiff_t>(begin),patterns.weights.begin()+static_cast<std::ptrdiff_t>(end));
         block=std::unique_ptr<SequenceLikelihood>(new SequenceLikelihood(std::make_unique<Impl>(std::move(part),substitution,incremental,share_requested,0)));
         block_begin=begin;backend="site-blocked:"+block->backend();return *block;
     }
-    void initialize_backend() {
-        if(handle>=0) return;
-        const int tips=static_cast<int>(patterns.taxa.size());
-        std::vector<unsigned char> compact(static_cast<std::size_t>(tips),0);
+    std::vector<unsigned char> compact_policy() const {
+        std::vector<unsigned char> compact(patterns.taxa.size(),0);
 #if AIOI_ENABLE_COMPACT_TIPS
-        for(int tip=0;tip<tips;++tip) {
-            compact[static_cast<std::size_t>(tip)]=std::all_of(patterns.masks.begin(),patterns.masks.end(),[&](const auto& column) {
-                const auto mask=column[static_cast<std::size_t>(tip)];
+        for(std::size_t tip=0;tip<compact.size();++tip) {
+            compact[tip]=std::all_of(patterns.masks.begin(),patterns.masks.end(),[&](const auto& column) {
+                const auto mask=column[tip];
                 return std::has_single_bit(mask)&&static_cast<std::size_t>(std::countr_zero(mask))<substitution.states;
             });
         }
 #endif
+        return compact;
+    }
+    void set_pattern_data(const std::vector<unsigned char>& compact) {
+        for(std::size_t tip=0;tip<compact.size();++tip) {
+            if(compact[tip]) {
+                std::vector<int> states(patterns.masks.size());
+                for(std::size_t site=0;site<states.size();++site)
+                    states[site]=std::countr_zero(patterns.masks[site][tip]);
+                checked(beagleSetTipStates(handle,static_cast<int>(tip),states.data()),"compact tip states");
+            } else {
+                std::vector<double> partial(patterns.masks.size()*substitution.states);
+                for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<substitution.states;++state)
+                    partial[site*substitution.states+state]=(patterns.masks[site][tip]&(std::uint64_t{1}<<state))?1:0;
+                checked(beagleSetTipPartials(handle,static_cast<int>(tip),partial.data()),"tip partials");
+            }
+        }
+        compact_root_pending=compact;
+        checked(beagleSetPatternWeights(handle,patterns.weights.data()),"pattern weights");
+    }
+    void initialize_backend() {
+        if(handle>=0) return;
+        const int tips=static_cast<int>(patterns.taxa.size());
+        auto compact=compact_policy();
         const int compact_count=static_cast<int>(std::count(compact.begin(),compact.end(),1));
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
@@ -803,21 +847,7 @@ struct SequenceLikelihood::Impl {
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
             backend=std::string(beagleGetVersion())+":"+info.resourceName+":"+info.implName;
-            for(int tip=0;tip<tips;++tip) {
-                if(compact[static_cast<std::size_t>(tip)]) {
-                    std::vector<int> states(patterns.masks.size());
-                    for(std::size_t site=0;site<states.size();++site)
-                        states[site]=std::countr_zero(patterns.masks[site][static_cast<std::size_t>(tip)]);
-                    checked(beagleSetTipStates(handle,tip,states.data()),"compact tip states");
-                    continue;
-                }
-                std::vector<double> partial(patterns.masks.size()*substitution.states);
-                for(std::size_t site=0;site<patterns.masks.size();++site) for(std::size_t state=0;state<substitution.states;++state)
-                    partial[site*substitution.states+state]=(patterns.masks[site][static_cast<std::size_t>(tip)]&(std::uint64_t{1}<<state))?1:0;
-                checked(beagleSetTipPartials(handle,tip,partial.data()),"tip partials");
-            }
-            compact_root_pending=std::move(compact);
-            checked(beagleSetPatternWeights(handle,patterns.weights.data()),"pattern weights");
+            set_pattern_data(compact);compact_tips=std::move(compact);
             checked(beagleSetStateFrequencies(handle,0,substitution.frequencies.data()),"state frequencies");
             checked(beagleSetCategoryWeights(handle,0,substitution.weights.data()),"category weights");
         } catch(...) {beagleFinalizeInstance(handle);handle=-1;throw;}
@@ -830,7 +860,7 @@ struct SequenceLikelihood::Impl {
         if(handle>=0) {beagleFinalizeInstance(handle);handle=-1;}
         auto drop=[](auto& values) noexcept {std::decay_t<decltype(values)> empty;values.swap(empty);};
         drop(matrix_lengths);drop(native_lengths);drop(dependencies);drop(node_tokens);
-        drop(compact_root_pending);
+        drop(compact_root_pending);drop(compact_tips);
         drop(beagle_keys);drop(native_keys);drop(leaf_labels);drop(buffer_layout);
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);
@@ -1193,7 +1223,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.25-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.26-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

@@ -120,7 +120,11 @@ MemoryPlan plan_memory(const MemoryRequest& r) {
     const auto allocation=std::min(cache_available,target);
     if(target) {
         // Avoid an overflowing multiplication for a very large explicit cap.
-        p.root_cache=static_cast<std::size_t>(static_cast<long double>(allocation)*static_cast<long double>(root_target)/static_cast<long double>(target));
+        const auto maximum_root=std::min(allocation,root_target);
+        const auto share=static_cast<long double>(allocation)*static_cast<long double>(root_target)/static_cast<long double>(target);
+        // Some targets use binary64 for long double. Bound the rounded share
+        // before conversion/subtraction, including near SIZE_MAX.
+        p.root_cache=share>=static_cast<long double>(maximum_root)?maximum_root:static_cast<std::size_t>(share);
         p.inside_cache=std::min(inside_target,(allocation-p.root_cache)/2);
         p.root_cache=std::min(root_target,p.root_cache);
         p.root_cache-=p.root_cache%1024;p.inside_cache-=p.inside_cache%1024;
