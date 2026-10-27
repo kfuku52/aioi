@@ -1,0 +1,252 @@
+{
+  "status": "passed",
+  "phase": "confirmation",
+  "independent_selected_states": 48,
+  "root_likelihoods": 658,
+  "max_scalar_or_weight_error": 4.014566457044566e-13,
+  "selected_state_checks": [
+    {
+      "dataset": "confirmation:S-000-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-001-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-002-s8",
+      "roots": 11,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-003-s16",
+      "roots": 25,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-000-s8",
+      "roots": 11,
+      "weight_max_error": 2.220446049250313e-16
+    },
+    {
+      "dataset": "confirmation:DL-001-s16",
+      "roots": 9,
+      "weight_max_error": 5.551115123125783e-16
+    },
+    {
+      "dataset": "confirmation:DL-002-s8",
+      "roots": 13,
+      "weight_max_error": 3.191891195797325e-16
+    },
+    {
+      "dataset": "confirmation:DL-003-s16",
+      "roots": 11,
+      "weight_max_error": 1.887379141862766e-15
+    },
+    {
+      "dataset": "confirmation:DTL-000-s8",
+      "roots": 29,
+      "weight_max_error": 8.604228440844963e-16
+    },
+    {
+      "dataset": "confirmation:DTL-001-s16",
+      "roots": 9,
+      "weight_max_error": 4.3021142204224816e-16
+    },
+    {
+      "dataset": "confirmation:DTL-002-s8",
+      "roots": 5,
+      "weight_max_error": 2.7755575615628914e-17
+    },
+    {
+      "dataset": "confirmation:DTL-003-s16",
+      "roots": 11,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "confirmation:X-000-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-001-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-002-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-003-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DLX-000-s8",
+      "roots": 7,
+      "weight_max_error": 7.771561172376096e-16
+    },
+    {
+      "dataset": "confirmation:DLX-001-s16",
+      "roots": 9,
+      "weight_max_error": 6.106226635438361e-16
+    },
+    {
+      "dataset": "confirmation:DLX-002-s8",
+      "roots": 11,
+      "weight_max_error": 2.220446049250313e-16
+    },
+    {
+      "dataset": "confirmation:DLX-003-s16",
+      "roots": 9,
+      "weight_max_error": 2.220446049250313e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-000-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DTLX-001-s16",
+      "roots": 7,
+      "weight_max_error": 3.0531133177191805e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-002-s8",
+      "roots": 13,
+      "weight_max_error": 1.1102230246251565e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-003-s16",
+      "roots": 7,
+      "weight_max_error": 7.771561172376096e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-000-s8",
+      "roots": 21,
+      "weight_max_error": 6.661338147750939e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-001-s16",
+      "roots": 27,
+      "weight_max_error": 2.9976021664879227e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-002-s8",
+      "roots": 25,
+      "weight_max_error": 3.6637359812630166e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-003-s16",
+      "roots": 23,
+      "weight_max_error": 2.1094237467877974e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-004-s8",
+      "roots": 19,
+      "weight_max_error": 9.992007221626409e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-005-s16",
+      "roots": 9,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-006-s8",
+      "roots": 23,
+      "weight_max_error": 2.1094237467877974e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-007-s16",
+      "roots": 21,
+      "weight_max_error": 1.9984014443252818e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-008-s8",
+      "roots": 15,
+      "weight_max_error": 2.220446049250313e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-009-s16",
+      "roots": 19,
+      "weight_max_error": 3.1086244689504383e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-010-s8",
+      "roots": 13,
+      "weight_max_error": 2.220446049250313e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-011-s16",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DCSstress-012-s8",
+      "roots": 13,
+      "weight_max_error": 1.6653345369377348e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-013-s16",
+      "roots": 9,
+      "weight_max_error": 1.3322676295501878e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-014-s8",
+      "roots": 9,
+      "weight_max_error": 1.1102230246251565e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-015-s16",
+      "roots": 15,
+      "weight_max_error": 8.326672684688674e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-016-s8",
+      "roots": 19,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DCSstress-017-s16",
+      "roots": 17,
+      "weight_max_error": 1.9984014443252818e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-018-s8",
+      "roots": 15,
+      "weight_max_error": 3.6637359812630166e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-019-s16",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DCSstress-020-s8",
+      "roots": 9,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:DCSstress-021-s16",
+      "roots": 17,
+      "weight_max_error": 4.218847493575595e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-022-s8",
+      "roots": 19,
+      "weight_max_error": 5.551115123125783e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-023-s16",
+      "roots": 27,
+      "weight_max_error": 5.773159728050814e-15
+    }
+  ],
+  "default_old_new_exact_cases": [],
+  "native_source_files": 156,
+  "original_bundle_hashes_checked": 21
+}

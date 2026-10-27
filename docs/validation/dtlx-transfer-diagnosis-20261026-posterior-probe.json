@@ -1,0 +1,153 @@
+{
+  "kind": "conditional on fixed fitted parameters and root; diagnostic, not calibrated posterior with parameter uncertainty",
+  "probabilities": [
+    {
+      "family": "six:DTL-004-s8",
+      "phase": "DTL",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S14\",\"S15\"],[\"S12\"]]",
+      "probability": 0.3808305144555192,
+      "linearity_residual": -3.3306690738754696e-16
+    },
+    {
+      "family": "six:DTL-004-s8",
+      "phase": "DTL",
+      "event": "[[\"g001\"],[\"g002\"],[\"S14\"],[\"S13\"]]",
+      "probability": 0.7442966907376412,
+      "linearity_residual": 2.4424906541753444e-15
+    },
+    {
+      "family": "six:DTL-004-s8",
+      "phase": "DTLX",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S14\",\"S15\"],[\"S12\"]]",
+      "probability": 0.0,
+      "linearity_residual": 0.0
+    },
+    {
+      "family": "six:DTL-004-s8",
+      "phase": "DTLX",
+      "event": "[[\"g001\"],[\"g002\"],[\"S14\"],[\"S13\"]]",
+      "probability": 0.025764091008783272,
+      "linearity_residual": 0.0
+    },
+    {
+      "family": "six:DTL-004-s8",
+      "phase": "DTLX_true_root_refit",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S14\",\"S15\"],[\"S12\"]]",
+      "probability": 0.3808231105667599,
+      "linearity_residual": -2.1094237467877974e-15
+    },
+    {
+      "family": "six:DTL-004-s8",
+      "phase": "DTLX_true_root_refit",
+      "event": "[[\"g001\"],[\"g002\"],[\"S14\"],[\"S13\"]]",
+      "probability": 0.7442760546979171,
+      "linearity_residual": -6.661338147750939e-16
+    },
+    {
+      "family": "six:DTL-006-s8",
+      "phase": "DTL",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\",\"g006\"],[\"g007\"],[\"S10\",\"S12\",\"S13\",\"S6\"],[\"S14\"]]",
+      "probability": 0.9472989396900077,
+      "linearity_residual": -9.547918011776346e-15
+    },
+    {
+      "family": "six:DTL-006-s8",
+      "phase": "DTLX",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\",\"g006\"],[\"g007\"],[\"S10\",\"S12\",\"S13\",\"S6\"],[\"S14\"]]",
+      "probability": 0.48749354336664746,
+      "linearity_residual": 1.9984014443252818e-15
+    },
+    {
+      "family": "six:DTL-006-s8",
+      "phase": "DTLX_true_root_refit",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\",\"g006\"],[\"g007\"],[\"S10\",\"S12\",\"S13\",\"S6\"],[\"S14\"]]",
+      "probability": 0.4875034345078804,
+      "linearity_residual": 2.220446049250313e-16
+    },
+    {
+      "family": "six:DTLX-006-s8",
+      "phase": "DTL",
+      "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+      "probability": 0.0,
+      "linearity_residual": 0.0
+    },
+    {
+      "family": "six:DTLX-006-s8",
+      "phase": "DTLX",
+      "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+      "probability": 0.8984375010474305,
+      "linearity_residual": -8.881784197001252e-16
+    },
+    {
+      "family": "six:DTLX-006-s8",
+      "phase": "DTLX_true_root_refit",
+      "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+      "probability": 0.28189757381117037,
+      "linearity_residual": 2.1094237467877974e-15
+    },
+    {
+      "family": "six:DTLX-011-s16",
+      "phase": "DTL",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+      "probability": 0.999610131669497,
+      "linearity_residual": 4.440892098500626e-16
+    },
+    {
+      "family": "six:DTLX-011-s16",
+      "phase": "DTLX",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+      "probability": 0.0,
+      "linearity_residual": 0.0
+    },
+    {
+      "family": "six:DTLX-011-s16",
+      "phase": "DTLX_true_root_refit",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+      "probability": 0.0,
+      "linearity_residual": 0.0
+    }
+  ],
+  "independent_sampling": [
+    {
+      "family": "six:DTL-004-s8",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S14\",\"S15\"],[\"S12\"]]",
+      "exact": 0.0,
+      "empirical": 0.0,
+      "draws": 2000,
+      "tolerance": 0.003
+    },
+    {
+      "family": "six:DTL-004-s8",
+      "event": "[[\"g001\"],[\"g002\"],[\"S14\"],[\"S13\"]]",
+      "exact": 0.025764091008783272,
+      "empirical": 0.0215,
+      "draws": 2000,
+      "tolerance": 0.018213096363734096
+    },
+    {
+      "family": "six:DTL-006-s8",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\",\"g006\"],[\"g007\"],[\"S10\",\"S12\",\"S13\",\"S6\"],[\"S14\"]]",
+      "exact": 0.48749354336664746,
+      "empirical": 0.488,
+      "draws": 2000,
+      "tolerance": 0.05638420936884565
+    },
+    {
+      "family": "six:DTLX-006-s8",
+      "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+      "exact": 0.8984375010474305,
+      "empirical": 0.894,
+      "draws": 2000,
+      "tolerance": 0.03427268825528233
+    },
+    {
+      "family": "six:DTLX-011-s16",
+      "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+      "exact": 0.0,
+      "empirical": 0.0,
+      "draws": 2000,
+      "tolerance": 0.003
+    }
+  ],
+  "source_sha256": "e1eb410938c4fa395c2341a8c38f1a0ed7774fc698279806b1098400834208b7"
+}

@@ -1,0 +1,282 @@
+{
+  "IID": [
+    {
+      "method": "GeneRax_DTL",
+      "bin": 0,
+      "label": "0",
+      "nodes": 0,
+      "positive_families": 0,
+      "removal": {
+        "value": null,
+        "ci95": null,
+        "families": 24
+      }
+    },
+    {
+      "method": "GeneRax_DTL",
+      "bin": 1,
+      "label": "(0, 0.5)",
+      "nodes": 4,
+      "positive_families": 2,
+      "removal": {
+        "value": 0.25,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "families": 24,
+        "valid_bootstrap": 4361
+      }
+    },
+    {
+      "method": "GeneRax_DTL",
+      "bin": 2,
+      "label": "[0.5, 1]",
+      "nodes": 17,
+      "positive_families": 10,
+      "removal": {
+        "value": 0.23529411764705882,
+        "ci95": [
+          0.058823529411764705,
+          0.4666666666666667
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "aioi_DTLX_before",
+      "bin": 0,
+      "label": "0",
+      "nodes": 0,
+      "positive_families": 0,
+      "removal": {
+        "value": null,
+        "ci95": null,
+        "families": 24
+      }
+    },
+    {
+      "method": "aioi_DTLX_before",
+      "bin": 1,
+      "label": "(0, 0.5)",
+      "nodes": 4,
+      "positive_families": 2,
+      "removal": {
+        "value": 0.75,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "families": 24,
+        "valid_bootstrap": 4361
+      }
+    },
+    {
+      "method": "aioi_DTLX_before",
+      "bin": 2,
+      "label": "[0.5, 1]",
+      "nodes": 17,
+      "positive_families": 10,
+      "removal": {
+        "value": 0.11764705882352941,
+        "ci95": [
+          0.0,
+          0.2857142857142857
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "aioi_DTLX_after",
+      "bin": 0,
+      "label": "0",
+      "nodes": 0,
+      "positive_families": 0,
+      "removal": {
+        "value": null,
+        "ci95": null,
+        "families": 24
+      }
+    },
+    {
+      "method": "aioi_DTLX_after",
+      "bin": 1,
+      "label": "(0, 0.5)",
+      "nodes": 4,
+      "positive_families": 2,
+      "removal": {
+        "value": 0.75,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "families": 24,
+        "valid_bootstrap": 4361
+      }
+    },
+    {
+      "method": "aioi_DTLX_after",
+      "bin": 2,
+      "label": "[0.5, 1]",
+      "nodes": 17,
+      "positive_families": 10,
+      "removal": {
+        "value": 0.11764705882352941,
+        "ci95": [
+          0.0,
+          0.2857142857142857
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    }
+  ],
+  "DCSstress": [
+    {
+      "method": "GeneRax_DTL",
+      "bin": 0,
+      "label": "0",
+      "nodes": 2,
+      "positive_families": 2,
+      "removal": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 24,
+        "valid_bootstrap": 4385
+      }
+    },
+    {
+      "method": "GeneRax_DTL",
+      "bin": 1,
+      "label": "(0, 0.5)",
+      "nodes": 13,
+      "positive_families": 12,
+      "removal": {
+        "value": 0.46153846153846156,
+        "ci95": [
+          0.2,
+          0.7272727272727273
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "GeneRax_DTL",
+      "bin": 2,
+      "label": "[0.5, 1]",
+      "nodes": 78,
+      "positive_families": 23,
+      "removal": {
+        "value": 0.20512820512820512,
+        "ci95": [
+          0.11249648876404494,
+          0.30772058823529375
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "aioi_DTLX_before",
+      "bin": 0,
+      "label": "0",
+      "nodes": 2,
+      "positive_families": 2,
+      "removal": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 24,
+        "valid_bootstrap": 4385
+      }
+    },
+    {
+      "method": "aioi_DTLX_before",
+      "bin": 1,
+      "label": "(0, 0.5)",
+      "nodes": 13,
+      "positive_families": 12,
+      "removal": {
+        "value": 0.5384615384615384,
+        "ci95": [
+          0.2222222222222222,
+          0.8
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "aioi_DTLX_before",
+      "bin": 2,
+      "label": "[0.5, 1]",
+      "nodes": 78,
+      "positive_families": 23,
+      "removal": {
+        "value": 0.24358974358974358,
+        "ci95": [
+          0.10294117647058823,
+          0.3875
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "aioi_DTLX_after",
+      "bin": 0,
+      "label": "0",
+      "nodes": 2,
+      "positive_families": 2,
+      "removal": {
+        "value": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "families": 24,
+        "valid_bootstrap": 4385
+      }
+    },
+    {
+      "method": "aioi_DTLX_after",
+      "bin": 1,
+      "label": "(0, 0.5)",
+      "nodes": 13,
+      "positive_families": 12,
+      "removal": {
+        "value": 0.5384615384615384,
+        "ci95": [
+          0.2222222222222222,
+          0.8
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    },
+    {
+      "method": "aioi_DTLX_after",
+      "bin": 2,
+      "label": "[0.5, 1]",
+      "nodes": 78,
+      "positive_families": 23,
+      "removal": {
+        "value": 0.24358974358974358,
+        "ci95": [
+          0.10294117647058823,
+          0.3875
+        ],
+        "families": 24,
+        "valid_bootstrap": 5000
+      }
+    }
+  ]
+}

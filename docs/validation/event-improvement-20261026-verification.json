@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checks": {
+    "run_inventories": 4320,
+    "GeneRax_XML_counts": 1440,
+    "native_contracts": 2880
+  },
+  "planned_rows": 4320,
+  "statuses": {
+    "success": 4320
+  },
+  "warmup_statuses": {
+    "success": 720
+  },
+  "warmup_rows": 720,
+  "nondeterministic_successes": []
+}

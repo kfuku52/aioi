@@ -1,0 +1,33 @@
+test_aa_model_and_cooperative_deadline_are_in_execution_key (__main__.FairComparisonTests.test_aa_model_and_cooperative_deadline_are_in_execution_key) ... ok
+test_all_inference_inputs_invalidate (__main__.FairComparisonTests.test_all_inference_inputs_invalidate) ... ok
+test_common_denominator_and_family_weighting (__main__.FairComparisonTests.test_common_denominator_and_family_weighting) ... ok
+test_content_preserving_relocation (__main__.FairComparisonTests.test_content_preserving_relocation) ... ok
+test_default_native_argv_and_explicit_one_preserve_historical_keys (__main__.FairComparisonTests.test_default_native_argv_and_explicit_one_preserve_historical_keys) ... ok
+test_engine_rejects_unresolved_rpath_even_with_adjacent_copy (__main__.FairComparisonTests.test_engine_rejects_unresolved_rpath_even_with_adjacent_copy) ... ok
+test_engine_rejects_unvalidated_loader_override (__main__.FairComparisonTests.test_engine_rejects_unvalidated_loader_override) ... ok
+test_engine_uses_actual_rpath_not_adjacent_copy (__main__.FairComparisonTests.test_engine_uses_actual_rpath_not_adjacent_copy) ... ok
+test_explicit_dataset_manifest_preserves_default (__main__.FairComparisonTests.test_explicit_dataset_manifest_preserves_default) ... ok
+test_generated_family_configuration_is_in_key (__main__.FairComparisonTests.test_generated_family_configuration_is_in_key) ... ok
+test_late_and_timeout_results_never_scored (__main__.FairComparisonTests.test_late_and_timeout_results_never_scored) ... ok
+test_legacy_reuse_refuses_unknown_epoch (__main__.FairComparisonTests.test_legacy_reuse_refuses_unknown_epoch) ... ok
+test_loader_environment_changes_measurement_identity (__main__.FairComparisonTests.test_loader_environment_changes_measurement_identity) ... ok
+test_lock_refuses_concurrent_writer (__main__.FairComparisonTests.test_lock_refuses_concurrent_writer) ... ok
+test_method_adapters_and_extra_outputs (__main__.FairComparisonTests.test_method_adapters_and_extra_outputs) ... ok
+test_missing_all_methods_still_has_five_rows (__main__.FairComparisonTests.test_missing_all_methods_still_has_five_rows) ... ok
+test_native_cap_does_not_invalidate_generax (__main__.FairComparisonTests.test_native_cap_does_not_invalidate_generax) ... ok
+test_native_output_worker_contract_covers_pattern_cap_and_optional_request (__main__.FairComparisonTests.test_native_output_worker_contract_covers_pattern_cap_and_optional_request) ... ok
+test_native_registered_controls_reject_coercions_and_invalid_bounds (__main__.FairComparisonTests.test_native_registered_controls_reject_coercions_and_invalid_bounds) ... ok
+test_native_worker_and_cache_controls_invalidate_only_native_execution (__main__.FairComparisonTests.test_native_worker_and_cache_controls_invalidate_only_native_execution) ... ok
+test_nondefault_allocation_metadata_covers_failed_and_external_rows (__main__.FairComparisonTests.test_nondefault_allocation_metadata_covers_failed_and_external_rows) ... ok
+test_nondefault_report_exposes_cpu_asymmetry_and_cache_limits (__main__.FairComparisonTests.test_nondefault_report_exposes_cpu_asymmetry_and_cache_limits) ... ok
+test_output_inventory_fail_closed (__main__.FairComparisonTests.test_output_inventory_fail_closed) ... ok
+test_parallel_accuracy_scope_cannot_reuse_serial_measurements (__main__.FairComparisonTests.test_parallel_accuracy_scope_cannot_reuse_serial_measurements) ... ok
+test_prior_config_cache_upgrade_verifies_all_bytes (__main__.FairComparisonTests.test_prior_config_cache_upgrade_verifies_all_bytes) ... ok
+test_settings_engine_library_host_and_repeat_invalidate (__main__.FairComparisonTests.test_settings_engine_library_host_and_repeat_invalidate) ... ok
+test_substitution_model_is_part_of_every_execution_identity (__main__.FairComparisonTests.test_substitution_model_is_part_of_every_execution_identity) ... ok
+test_truth_and_aliases_do_not_invalidate_inference (__main__.FairComparisonTests.test_truth_and_aliases_do_not_invalidate_inference) ... ok
+
+----------------------------------------------------------------------
+Ran 28 tests in 0.127s
+
+OK

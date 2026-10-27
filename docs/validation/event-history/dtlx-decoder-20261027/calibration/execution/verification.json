@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "checks": {
+    "run_inventories": 440,
+    "native_contracts": 440
+  },
+  "planned_rows": 440,
+  "statuses": {
+    "success": 440
+  },
+  "warmup_statuses": {},
+  "warmup_rows": 0,
+  "nondeterministic_successes": []
+}

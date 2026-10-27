@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "regenerated_families": 12,
+  "exact_scientific_files": 108,
+  "corrected_event_projection_matches": 12,
+  "original_bundle_hashes": 21,
+  "python": "3.12.14",
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "asymmetree": "2.3.2",
+    "tralda": "2.0.3",
+    "matplotlib": "3.11.2",
+    "dendropy": "5.0.8",
+    "jsonschema": "4.26.0"
+  }
+}

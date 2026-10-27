@@ -1,0 +1,2134 @@
+{
+  "frozen_at": "2026-10-26T21:32:48.799111+00:00",
+  "selected": {
+    "name": "sampled_p0_b1",
+    "engine": "after",
+    "model": "aioi_DTLX",
+    "mode": "conditional",
+    "penalty": 0.0,
+    "decoder": "sampled",
+    "candidates": 128,
+    "x_beta": 1.0
+  },
+  "qualified_on_calibration": false,
+  "candidates": [
+    {
+      "variant": {
+        "name": "sampled_p0_b1",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.0,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 1.0
+      },
+      "completion": 1.0,
+      "guard_violation": 0.04142857142857151,
+      "qualified": false,
+      "groups": {
+        "IID": {
+          "families": 36,
+          "events": {
+            "D": {
+              "TP": 25,
+              "FP": 19,
+              "FN": 20,
+              "true_events": 45,
+              "predicted_events": 44,
+              "F1": 0.5617977528089888,
+              "recall": 0.5555555555555556,
+              "precision": 0.5681818181818182
+            },
+            "T2": {
+              "TP": 4,
+              "FP": 20,
+              "FN": 23,
+              "true_events": 27,
+              "predicted_events": 24,
+              "F1": 0.1568627450980392,
+              "recall": 0.14814814814814814,
+              "precision": 0.16666666666666666
+            },
+            "X": {
+              "TP": 10,
+              "FP": 14,
+              "FN": 7,
+              "true_events": 17,
+              "predicted_events": 24,
+              "F1": 0.4878048780487805,
+              "recall": 0.5882352941176471,
+              "precision": 0.4166666666666667
+            }
+          },
+          "selectivity": 0.005208333333333333,
+          "guard_shortfall": 0.0
+        },
+        "DCSstress": {
+          "families": 8,
+          "events": {
+            "D": {
+              "TP": 21,
+              "FP": 17,
+              "FN": 18,
+              "true_events": 39,
+              "predicted_events": 38,
+              "F1": 0.5454545454545454,
+              "recall": 0.5384615384615384,
+              "precision": 0.5526315789473685
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 2,
+              "FN": 1,
+              "true_events": 3,
+              "predicted_events": 4,
+              "F1": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "precision": 0.5
+            },
+            "X": {
+              "TP": 2,
+              "FP": 7,
+              "FN": 8,
+              "true_events": 10,
+              "predicted_events": 9,
+              "F1": 0.21052631578947367,
+              "recall": 0.2,
+              "precision": 0.2222222222222222
+            }
+          },
+          "selectivity": 0.05027488425925926,
+          "guard_shortfall": 0.0
+        },
+        "S": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0
+        },
+        "DL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 5,
+              "FP": 2,
+              "FN": 4,
+              "true_events": 9,
+              "predicted_events": 7,
+              "F1": 0.625,
+              "recall": 0.5555555555555556,
+              "precision": 0.7142857142857143
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 3,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 3,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 5,
+              "true_events": 13,
+              "predicted_events": 13,
+              "F1": 0.6153846153846154,
+              "recall": 0.6153846153846154,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 10,
+              "true_events": 12,
+              "predicted_events": 10,
+              "F1": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "X": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 5,
+              "FP": 1,
+              "FN": 1,
+              "true_events": 6,
+              "predicted_events": 6,
+              "F1": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "precision": 0.8333333333333334
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 6,
+              "true_events": 14,
+              "predicted_events": 13,
+              "F1": 0.5925925925925926,
+              "recall": 0.5714285714285714,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 1,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 3,
+              "true_events": 4,
+              "predicted_events": 2,
+              "F1": 0.3333333333333333,
+              "recall": 0.25,
+              "precision": 0.5
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.04142857142857151
+        },
+        "DTLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 4,
+              "FP": 7,
+              "FN": 5,
+              "true_events": 9,
+              "predicted_events": 11,
+              "F1": 0.4,
+              "recall": 0.4444444444444444,
+              "precision": 0.36363636363636365
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 13,
+              "true_events": 15,
+              "predicted_events": 10,
+              "F1": 0.16,
+              "recall": 0.13333333333333333,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 4,
+              "FP": 12,
+              "FN": 3,
+              "true_events": 7,
+              "predicted_events": 16,
+              "F1": 0.34782608695652173,
+              "recall": 0.5714285714285714,
+              "precision": 0.25
+            }
+          },
+          "selectivity": 0.03125,
+          "guard_shortfall": 0.0
+        }
+      },
+      "events": {
+        "D": {
+          "TP": 46,
+          "FP": 36,
+          "FN": 38,
+          "true_events": 84,
+          "predicted_events": 82,
+          "F1": 0.5542168674698795,
+          "recall": 0.5476190476190477,
+          "precision": 0.5609756097560976
+        },
+        "T2": {
+          "TP": 6,
+          "FP": 22,
+          "FN": 24,
+          "true_events": 30,
+          "predicted_events": 28,
+          "F1": 0.20689655172413793,
+          "recall": 0.2,
+          "precision": 0.21428571428571427
+        },
+        "X": {
+          "TP": 12,
+          "FP": 21,
+          "FN": 15,
+          "true_events": 27,
+          "predicted_events": 33,
+          "F1": 0.4,
+          "recall": 0.4444444444444444,
+          "precision": 0.36363636363636365
+        }
+      }
+    },
+    {
+      "variant": {
+        "name": "sampled_p0_b2",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.0,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 2.0
+      },
+      "completion": 1.0,
+      "guard_violation": 0.04142857142857151,
+      "qualified": false,
+      "groups": {
+        "IID": {
+          "families": 36,
+          "events": {
+            "D": {
+              "TP": 25,
+              "FP": 19,
+              "FN": 20,
+              "true_events": 45,
+              "predicted_events": 44,
+              "F1": 0.5617977528089888,
+              "recall": 0.5555555555555556,
+              "precision": 0.5681818181818182
+            },
+            "T2": {
+              "TP": 4,
+              "FP": 20,
+              "FN": 23,
+              "true_events": 27,
+              "predicted_events": 24,
+              "F1": 0.1568627450980392,
+              "recall": 0.14814814814814814,
+              "precision": 0.16666666666666666
+            },
+            "X": {
+              "TP": 10,
+              "FP": 14,
+              "FN": 7,
+              "true_events": 17,
+              "predicted_events": 24,
+              "F1": 0.4878048780487805,
+              "recall": 0.5882352941176471,
+              "precision": 0.4166666666666667
+            }
+          },
+          "selectivity": 0.005208333333333333,
+          "guard_shortfall": 0.0
+        },
+        "DCSstress": {
+          "families": 8,
+          "events": {
+            "D": {
+              "TP": 21,
+              "FP": 17,
+              "FN": 18,
+              "true_events": 39,
+              "predicted_events": 38,
+              "F1": 0.5454545454545454,
+              "recall": 0.5384615384615384,
+              "precision": 0.5526315789473685
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 2,
+              "FN": 1,
+              "true_events": 3,
+              "predicted_events": 4,
+              "F1": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "precision": 0.5
+            },
+            "X": {
+              "TP": 2,
+              "FP": 7,
+              "FN": 8,
+              "true_events": 10,
+              "predicted_events": 9,
+              "F1": 0.21052631578947367,
+              "recall": 0.2,
+              "precision": 0.2222222222222222
+            }
+          },
+          "selectivity": 0.05027488425925926,
+          "guard_shortfall": 0.0
+        },
+        "S": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0
+        },
+        "DL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 5,
+              "FP": 2,
+              "FN": 4,
+              "true_events": 9,
+              "predicted_events": 7,
+              "F1": 0.625,
+              "recall": 0.5555555555555556,
+              "precision": 0.7142857142857143
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 3,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 3,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 5,
+              "true_events": 13,
+              "predicted_events": 13,
+              "F1": 0.6153846153846154,
+              "recall": 0.6153846153846154,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 10,
+              "true_events": 12,
+              "predicted_events": 10,
+              "F1": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "X": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 5,
+              "FP": 1,
+              "FN": 1,
+              "true_events": 6,
+              "predicted_events": 6,
+              "F1": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "precision": 0.8333333333333334
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 6,
+              "true_events": 14,
+              "predicted_events": 13,
+              "F1": 0.5925925925925926,
+              "recall": 0.5714285714285714,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 1,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 1,
+              "FP": 1,
+              "FN": 3,
+              "true_events": 4,
+              "predicted_events": 2,
+              "F1": 0.3333333333333333,
+              "recall": 0.25,
+              "precision": 0.5
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.04142857142857151
+        },
+        "DTLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 4,
+              "FP": 7,
+              "FN": 5,
+              "true_events": 9,
+              "predicted_events": 11,
+              "F1": 0.4,
+              "recall": 0.4444444444444444,
+              "precision": 0.36363636363636365
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 13,
+              "true_events": 15,
+              "predicted_events": 10,
+              "F1": 0.16,
+              "recall": 0.13333333333333333,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 4,
+              "FP": 12,
+              "FN": 3,
+              "true_events": 7,
+              "predicted_events": 16,
+              "F1": 0.34782608695652173,
+              "recall": 0.5714285714285714,
+              "precision": 0.25
+            }
+          },
+          "selectivity": 0.03125,
+          "guard_shortfall": 0.0
+        }
+      },
+      "events": {
+        "D": {
+          "TP": 46,
+          "FP": 36,
+          "FN": 38,
+          "true_events": 84,
+          "predicted_events": 82,
+          "F1": 0.5542168674698795,
+          "recall": 0.5476190476190477,
+          "precision": 0.5609756097560976
+        },
+        "T2": {
+          "TP": 6,
+          "FP": 22,
+          "FN": 24,
+          "true_events": 30,
+          "predicted_events": 28,
+          "F1": 0.20689655172413793,
+          "recall": 0.2,
+          "precision": 0.21428571428571427
+        },
+        "X": {
+          "TP": 12,
+          "FP": 21,
+          "FN": 15,
+          "true_events": 27,
+          "predicted_events": 33,
+          "F1": 0.4,
+          "recall": 0.4444444444444444,
+          "precision": 0.36363636363636365
+        }
+      }
+    },
+    {
+      "variant": {
+        "name": "sampled_p0_b4",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.0,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 4.0
+      },
+      "completion": 1.0,
+      "guard_violation": 0.04142857142857151,
+      "qualified": false,
+      "groups": {
+        "IID": {
+          "families": 36,
+          "events": {
+            "D": {
+              "TP": 25,
+              "FP": 19,
+              "FN": 20,
+              "true_events": 45,
+              "predicted_events": 44,
+              "F1": 0.5617977528089888,
+              "recall": 0.5555555555555556,
+              "precision": 0.5681818181818182
+            },
+            "T2": {
+              "TP": 4,
+              "FP": 20,
+              "FN": 23,
+              "true_events": 27,
+              "predicted_events": 24,
+              "F1": 0.1568627450980392,
+              "recall": 0.14814814814814814,
+              "precision": 0.16666666666666666
+            },
+            "X": {
+              "TP": 10,
+              "FP": 15,
+              "FN": 7,
+              "true_events": 17,
+              "predicted_events": 25,
+              "F1": 0.47619047619047616,
+              "recall": 0.5882352941176471,
+              "precision": 0.4
+            }
+          },
+          "selectivity": 0.005208333333333333,
+          "guard_shortfall": 0.0
+        },
+        "DCSstress": {
+          "families": 8,
+          "events": {
+            "D": {
+              "TP": 21,
+              "FP": 17,
+              "FN": 18,
+              "true_events": 39,
+              "predicted_events": 38,
+              "F1": 0.5454545454545454,
+              "recall": 0.5384615384615384,
+              "precision": 0.5526315789473685
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 2,
+              "FN": 1,
+              "true_events": 3,
+              "predicted_events": 4,
+              "F1": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "precision": 0.5
+            },
+            "X": {
+              "TP": 2,
+              "FP": 9,
+              "FN": 8,
+              "true_events": 10,
+              "predicted_events": 11,
+              "F1": 0.19047619047619047,
+              "recall": 0.2,
+              "precision": 0.18181818181818182
+            }
+          },
+          "selectivity": 0.05027488425925926,
+          "guard_shortfall": 0.0
+        },
+        "S": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0
+        },
+        "DL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 5,
+              "FP": 2,
+              "FN": 4,
+              "true_events": 9,
+              "predicted_events": 7,
+              "F1": 0.625,
+              "recall": 0.5555555555555556,
+              "precision": 0.7142857142857143
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 3,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 3,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 5,
+              "true_events": 13,
+              "predicted_events": 13,
+              "F1": 0.6153846153846154,
+              "recall": 0.6153846153846154,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 10,
+              "true_events": 12,
+              "predicted_events": 10,
+              "F1": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "X": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 5,
+              "FP": 1,
+              "FN": 1,
+              "true_events": 6,
+              "predicted_events": 6,
+              "F1": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "precision": 0.8333333333333334
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 6,
+              "true_events": 14,
+              "predicted_events": 13,
+              "F1": 0.5925925925925926,
+              "recall": 0.5714285714285714,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 1,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 1,
+              "FP": 2,
+              "FN": 3,
+              "true_events": 4,
+              "predicted_events": 3,
+              "F1": 0.2857142857142857,
+              "recall": 0.25,
+              "precision": 0.3333333333333333
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.04142857142857151
+        },
+        "DTLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 4,
+              "FP": 7,
+              "FN": 5,
+              "true_events": 9,
+              "predicted_events": 11,
+              "F1": 0.4,
+              "recall": 0.4444444444444444,
+              "precision": 0.36363636363636365
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 13,
+              "true_events": 15,
+              "predicted_events": 10,
+              "F1": 0.16,
+              "recall": 0.13333333333333333,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 4,
+              "FP": 12,
+              "FN": 3,
+              "true_events": 7,
+              "predicted_events": 16,
+              "F1": 0.34782608695652173,
+              "recall": 0.5714285714285714,
+              "precision": 0.25
+            }
+          },
+          "selectivity": 0.03125,
+          "guard_shortfall": 0.0
+        }
+      },
+      "events": {
+        "D": {
+          "TP": 46,
+          "FP": 36,
+          "FN": 38,
+          "true_events": 84,
+          "predicted_events": 82,
+          "F1": 0.5542168674698795,
+          "recall": 0.5476190476190477,
+          "precision": 0.5609756097560976
+        },
+        "T2": {
+          "TP": 6,
+          "FP": 22,
+          "FN": 24,
+          "true_events": 30,
+          "predicted_events": 28,
+          "F1": 0.20689655172413793,
+          "recall": 0.2,
+          "precision": 0.21428571428571427
+        },
+        "X": {
+          "TP": 12,
+          "FP": 24,
+          "FN": 15,
+          "true_events": 27,
+          "predicted_events": 36,
+          "F1": 0.38095238095238093,
+          "recall": 0.4444444444444444,
+          "precision": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "variant": {
+        "name": "sampled_p0.5_b1",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.5,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 1.0
+      },
+      "completion": 1.0,
+      "guard_violation": 0.14285714285714285,
+      "qualified": false,
+      "groups": {
+        "IID": {
+          "families": 36,
+          "events": {
+            "D": {
+              "TP": 26,
+              "FP": 19,
+              "FN": 19,
+              "true_events": 45,
+              "predicted_events": 45,
+              "F1": 0.5777777777777777,
+              "recall": 0.5777777777777777,
+              "precision": 0.5777777777777777
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 21,
+              "FN": 25,
+              "true_events": 27,
+              "predicted_events": 23,
+              "F1": 0.08,
+              "recall": 0.07407407407407407,
+              "precision": 0.08695652173913043
+            },
+            "X": {
+              "TP": 9,
+              "FP": 5,
+              "FN": 8,
+              "true_events": 17,
+              "predicted_events": 14,
+              "F1": 0.5806451612903226,
+              "recall": 0.5294117647058824,
+              "precision": 0.6428571428571429
+            }
+          },
+          "selectivity": 0.005208333333333333,
+          "guard_shortfall": 0.0
+        },
+        "DCSstress": {
+          "families": 8,
+          "events": {
+            "D": {
+              "TP": 21,
+              "FP": 17,
+              "FN": 18,
+              "true_events": 39,
+              "predicted_events": 38,
+              "F1": 0.5454545454545454,
+              "recall": 0.5384615384615384,
+              "precision": 0.5526315789473685
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 2,
+              "FN": 1,
+              "true_events": 3,
+              "predicted_events": 4,
+              "F1": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "precision": 0.5
+            },
+            "X": {
+              "TP": 2,
+              "FP": 7,
+              "FN": 8,
+              "true_events": 10,
+              "predicted_events": 9,
+              "F1": 0.21052631578947367,
+              "recall": 0.2,
+              "precision": 0.2222222222222222
+            }
+          },
+          "selectivity": 0.05027488425925926,
+          "guard_shortfall": 0.0
+        },
+        "S": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0
+        },
+        "DL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 5,
+              "FP": 2,
+              "FN": 4,
+              "true_events": 9,
+              "predicted_events": 7,
+              "F1": 0.625,
+              "recall": 0.5555555555555556,
+              "precision": 0.7142857142857143
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 3,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 3,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 5,
+              "true_events": 13,
+              "predicted_events": 13,
+              "F1": 0.6153846153846154,
+              "recall": 0.6153846153846154,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 10,
+              "true_events": 12,
+              "predicted_events": 10,
+              "F1": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "X": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 5,
+              "FP": 1,
+              "FN": 1,
+              "true_events": 6,
+              "predicted_events": 6,
+              "F1": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "precision": 0.8333333333333334
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 9,
+              "FP": 4,
+              "FN": 5,
+              "true_events": 14,
+              "predicted_events": 13,
+              "F1": 0.6666666666666666,
+              "recall": 0.6428571428571429,
+              "precision": 0.6923076923076923
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 1,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 1,
+              "FP": 0,
+              "FN": 3,
+              "true_events": 4,
+              "predicted_events": 1,
+              "F1": 0.4,
+              "recall": 0.25,
+              "precision": 1.0
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 4,
+              "FP": 8,
+              "FN": 5,
+              "true_events": 9,
+              "predicted_events": 12,
+              "F1": 0.38095238095238093,
+              "recall": 0.4444444444444444,
+              "precision": 0.3333333333333333
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 9,
+              "FN": 15,
+              "true_events": 15,
+              "predicted_events": 9,
+              "F1": 0.0,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 3,
+              "FP": 4,
+              "FN": 4,
+              "true_events": 7,
+              "predicted_events": 7,
+              "F1": 0.42857142857142855,
+              "recall": 0.42857142857142855,
+              "precision": 0.42857142857142855
+            }
+          },
+          "selectivity": 0.03125,
+          "guard_shortfall": 0.14285714285714285
+        }
+      },
+      "events": {
+        "D": {
+          "TP": 47,
+          "FP": 36,
+          "FN": 37,
+          "true_events": 84,
+          "predicted_events": 83,
+          "F1": 0.562874251497006,
+          "recall": 0.5595238095238095,
+          "precision": 0.5662650602409639
+        },
+        "T2": {
+          "TP": 4,
+          "FP": 23,
+          "FN": 26,
+          "true_events": 30,
+          "predicted_events": 27,
+          "F1": 0.14035087719298245,
+          "recall": 0.13333333333333333,
+          "precision": 0.14814814814814814
+        },
+        "X": {
+          "TP": 11,
+          "FP": 12,
+          "FN": 16,
+          "true_events": 27,
+          "predicted_events": 23,
+          "F1": 0.44,
+          "recall": 0.4074074074074074,
+          "precision": 0.4782608695652174
+        }
+      }
+    },
+    {
+      "variant": {
+        "name": "sampled_p0.5_b2",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.5,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 2.0
+      },
+      "completion": 1.0,
+      "guard_violation": 0.14285714285714285,
+      "qualified": false,
+      "groups": {
+        "IID": {
+          "families": 36,
+          "events": {
+            "D": {
+              "TP": 26,
+              "FP": 19,
+              "FN": 19,
+              "true_events": 45,
+              "predicted_events": 45,
+              "F1": 0.5777777777777777,
+              "recall": 0.5777777777777777,
+              "precision": 0.5777777777777777
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 21,
+              "FN": 25,
+              "true_events": 27,
+              "predicted_events": 23,
+              "F1": 0.08,
+              "recall": 0.07407407407407407,
+              "precision": 0.08695652173913043
+            },
+            "X": {
+              "TP": 9,
+              "FP": 5,
+              "FN": 8,
+              "true_events": 17,
+              "predicted_events": 14,
+              "F1": 0.5806451612903226,
+              "recall": 0.5294117647058824,
+              "precision": 0.6428571428571429
+            }
+          },
+          "selectivity": 0.005208333333333333,
+          "guard_shortfall": 0.0
+        },
+        "DCSstress": {
+          "families": 8,
+          "events": {
+            "D": {
+              "TP": 21,
+              "FP": 17,
+              "FN": 18,
+              "true_events": 39,
+              "predicted_events": 38,
+              "F1": 0.5454545454545454,
+              "recall": 0.5384615384615384,
+              "precision": 0.5526315789473685
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 2,
+              "FN": 1,
+              "true_events": 3,
+              "predicted_events": 4,
+              "F1": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "precision": 0.5
+            },
+            "X": {
+              "TP": 2,
+              "FP": 7,
+              "FN": 8,
+              "true_events": 10,
+              "predicted_events": 9,
+              "F1": 0.21052631578947367,
+              "recall": 0.2,
+              "precision": 0.2222222222222222
+            }
+          },
+          "selectivity": 0.05027488425925926,
+          "guard_shortfall": 0.0
+        },
+        "S": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0
+        },
+        "DL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 5,
+              "FP": 2,
+              "FN": 4,
+              "true_events": 9,
+              "predicted_events": 7,
+              "F1": 0.625,
+              "recall": 0.5555555555555556,
+              "precision": 0.7142857142857143
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 3,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 3,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 5,
+              "true_events": 13,
+              "predicted_events": 13,
+              "F1": 0.6153846153846154,
+              "recall": 0.6153846153846154,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 10,
+              "true_events": 12,
+              "predicted_events": 10,
+              "F1": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "X": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 5,
+              "FP": 1,
+              "FN": 1,
+              "true_events": 6,
+              "predicted_events": 6,
+              "F1": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "precision": 0.8333333333333334
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 9,
+              "FP": 4,
+              "FN": 5,
+              "true_events": 14,
+              "predicted_events": 13,
+              "F1": 0.6666666666666666,
+              "recall": 0.6428571428571429,
+              "precision": 0.6923076923076923
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 1,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 1,
+              "FP": 0,
+              "FN": 3,
+              "true_events": 4,
+              "predicted_events": 1,
+              "F1": 0.4,
+              "recall": 0.25,
+              "precision": 1.0
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 4,
+              "FP": 8,
+              "FN": 5,
+              "true_events": 9,
+              "predicted_events": 12,
+              "F1": 0.38095238095238093,
+              "recall": 0.4444444444444444,
+              "precision": 0.3333333333333333
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 9,
+              "FN": 15,
+              "true_events": 15,
+              "predicted_events": 9,
+              "F1": 0.0,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 3,
+              "FP": 4,
+              "FN": 4,
+              "true_events": 7,
+              "predicted_events": 7,
+              "F1": 0.42857142857142855,
+              "recall": 0.42857142857142855,
+              "precision": 0.42857142857142855
+            }
+          },
+          "selectivity": 0.03125,
+          "guard_shortfall": 0.14285714285714285
+        }
+      },
+      "events": {
+        "D": {
+          "TP": 47,
+          "FP": 36,
+          "FN": 37,
+          "true_events": 84,
+          "predicted_events": 83,
+          "F1": 0.562874251497006,
+          "recall": 0.5595238095238095,
+          "precision": 0.5662650602409639
+        },
+        "T2": {
+          "TP": 4,
+          "FP": 23,
+          "FN": 26,
+          "true_events": 30,
+          "predicted_events": 27,
+          "F1": 0.14035087719298245,
+          "recall": 0.13333333333333333,
+          "precision": 0.14814814814814814
+        },
+        "X": {
+          "TP": 11,
+          "FP": 12,
+          "FN": 16,
+          "true_events": 27,
+          "predicted_events": 23,
+          "F1": 0.44,
+          "recall": 0.4074074074074074,
+          "precision": 0.4782608695652174
+        }
+      }
+    },
+    {
+      "variant": {
+        "name": "sampled_p0.5_b4",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.5,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 4.0
+      },
+      "completion": 1.0,
+      "guard_violation": 0.14285714285714285,
+      "qualified": false,
+      "groups": {
+        "IID": {
+          "families": 36,
+          "events": {
+            "D": {
+              "TP": 26,
+              "FP": 19,
+              "FN": 19,
+              "true_events": 45,
+              "predicted_events": 45,
+              "F1": 0.5777777777777777,
+              "recall": 0.5777777777777777,
+              "precision": 0.5777777777777777
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 21,
+              "FN": 25,
+              "true_events": 27,
+              "predicted_events": 23,
+              "F1": 0.08,
+              "recall": 0.07407407407407407,
+              "precision": 0.08695652173913043
+            },
+            "X": {
+              "TP": 9,
+              "FP": 6,
+              "FN": 8,
+              "true_events": 17,
+              "predicted_events": 15,
+              "F1": 0.5625,
+              "recall": 0.5294117647058824,
+              "precision": 0.6
+            }
+          },
+          "selectivity": 0.005208333333333333,
+          "guard_shortfall": 0.0
+        },
+        "DCSstress": {
+          "families": 8,
+          "events": {
+            "D": {
+              "TP": 21,
+              "FP": 17,
+              "FN": 18,
+              "true_events": 39,
+              "predicted_events": 38,
+              "F1": 0.5454545454545454,
+              "recall": 0.5384615384615384,
+              "precision": 0.5526315789473685
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 2,
+              "FN": 1,
+              "true_events": 3,
+              "predicted_events": 4,
+              "F1": 0.5714285714285714,
+              "recall": 0.6666666666666666,
+              "precision": 0.5
+            },
+            "X": {
+              "TP": 2,
+              "FP": 10,
+              "FN": 8,
+              "true_events": 10,
+              "predicted_events": 12,
+              "F1": 0.18181818181818182,
+              "recall": 0.2,
+              "precision": 0.16666666666666666
+            }
+          },
+          "selectivity": 0.05027488425925926,
+          "guard_shortfall": 0.0
+        },
+        "S": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0
+        },
+        "DL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 5,
+              "FP": 2,
+              "FN": 4,
+              "true_events": 9,
+              "predicted_events": 7,
+              "F1": 0.625,
+              "recall": 0.5555555555555556,
+              "precision": 0.7142857142857143
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 3,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 3,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTL": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 8,
+              "FP": 5,
+              "FN": 5,
+              "true_events": 13,
+              "predicted_events": 13,
+              "F1": 0.6153846153846154,
+              "recall": 0.6153846153846154,
+              "precision": 0.6153846153846154
+            },
+            "T2": {
+              "TP": 2,
+              "FP": 8,
+              "FN": 10,
+              "true_events": 12,
+              "predicted_events": 10,
+              "F1": 0.18181818181818182,
+              "recall": 0.16666666666666666,
+              "precision": 0.2
+            },
+            "X": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "X": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 0,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 0,
+              "F1": null,
+              "recall": null,
+              "precision": null
+            },
+            "X": {
+              "TP": 5,
+              "FP": 1,
+              "FN": 1,
+              "true_events": 6,
+              "predicted_events": 6,
+              "F1": 0.8333333333333334,
+              "recall": 0.8333333333333334,
+              "precision": 0.8333333333333334
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 9,
+              "FP": 4,
+              "FN": 5,
+              "true_events": 14,
+              "predicted_events": 13,
+              "F1": 0.6666666666666666,
+              "recall": 0.6428571428571429,
+              "precision": 0.6923076923076923
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 1,
+              "FN": 0,
+              "true_events": 0,
+              "predicted_events": 1,
+              "F1": 0.0,
+              "recall": null,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 1,
+              "FP": 0,
+              "FN": 3,
+              "true_events": 4,
+              "predicted_events": 1,
+              "F1": 0.4,
+              "recall": 0.25,
+              "precision": 1.0
+            }
+          },
+          "selectivity": 0.0,
+          "guard_shortfall": 0.0
+        },
+        "DTLX": {
+          "families": 6,
+          "events": {
+            "D": {
+              "TP": 4,
+              "FP": 8,
+              "FN": 5,
+              "true_events": 9,
+              "predicted_events": 12,
+              "F1": 0.38095238095238093,
+              "recall": 0.4444444444444444,
+              "precision": 0.3333333333333333
+            },
+            "T2": {
+              "TP": 0,
+              "FP": 9,
+              "FN": 15,
+              "true_events": 15,
+              "predicted_events": 9,
+              "F1": 0.0,
+              "recall": 0.0,
+              "precision": 0.0
+            },
+            "X": {
+              "TP": 3,
+              "FP": 5,
+              "FN": 4,
+              "true_events": 7,
+              "predicted_events": 8,
+              "F1": 0.4,
+              "recall": 0.42857142857142855,
+              "precision": 0.375
+            }
+          },
+          "selectivity": 0.03125,
+          "guard_shortfall": 0.14285714285714285
+        }
+      },
+      "events": {
+        "D": {
+          "TP": 47,
+          "FP": 36,
+          "FN": 37,
+          "true_events": 84,
+          "predicted_events": 83,
+          "F1": 0.562874251497006,
+          "recall": 0.5595238095238095,
+          "precision": 0.5662650602409639
+        },
+        "T2": {
+          "TP": 4,
+          "FP": 23,
+          "FN": 26,
+          "true_events": 30,
+          "predicted_events": 27,
+          "F1": 0.14035087719298245,
+          "recall": 0.13333333333333333,
+          "precision": 0.14814814814814814
+        },
+        "X": {
+          "TP": 11,
+          "FP": 16,
+          "FN": 16,
+          "true_events": 27,
+          "predicted_events": 27,
+          "F1": 0.4074074074074074,
+          "recall": 0.4074074074074074,
+          "precision": 0.4074074074074074
+        }
+      }
+    }
+  ],
+  "rule": {
+    "minimum_completion": 1.0,
+    "D_recall_margin": 0.03,
+    "X_recall_margin": 0.0,
+    "T2_F1_margin": 0.02,
+    "selectivity_margin": 0.0,
+    "groups": [
+      "IID",
+      "DCSstress",
+      "per_regime_with_at_least_5_true_events"
+    ],
+    "recall_reference": "maximum of opt-in v1 and unpenalized ML in each group",
+    "primary": "strict_T2_F1 among qualified sampled candidates",
+    "tie_break": "X recall, low-DCS selectivity, D recall, lower penalty, lower beta",
+    "if_no_guard_eligible": "minimum summed guard shortfall, then primary; explicitly unqualified, experimental only"
+  },
+  "engines": {
+    "before": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/aioi",
+      "executable_sha256": "326d94c4914fd398f41add581bb8079fae4a56820984a6a1142f2da9e55d555b",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/lib/libhmsbeagle-cpu.41.so": "d8584aaf686fb38069a8e208797e5f1786ed124210dd13a54924ee0733f3a5fa",
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      },
+      "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+    },
+    "after": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/build-event-decoder-20261027/aioi",
+      "executable_sha256": "b1f74d3759f700591094d258aca54c367498d99533c9133e47f14d3696cafb48",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-20261027/lib/libhmsbeagle-cpu.41.so": "83c2f554622d56cfa3db5681994ab92a46e24ec35b3a1e31d8eb0a0230650aca",
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-20261027/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      },
+      "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-release-fixed-dlx-20261025/bin/generax",
+      "executable_sha256": "cf0ba7204cff5daf5ca3a34933f6293d048e92d3ea2a81a5fb32194b909a744d",
+      "libraries": {},
+      "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+    }
+  },
+  "calibration_inventory_sha256": "0dabd842ace46588610e6ef8bfa823ebbc9b99a084d0675ccc5f5714b4d1a0c0",
+  "design_sha256": "c0fcc2cc15f973a216a663c4cf8bcdb9c1ccfa766452742ddc4e435a6db95862",
+  "scope": "Confirmation inference not started; no retuning after confirmation"
+}

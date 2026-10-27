@@ -1,0 +1,9 @@
+{
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "checker-corrected",
+      "reason": "The packaging checker mistakenly counted the manifest itself among the 21 payload files. All22 files already matched the parent. Corrected to21 manifest entries plus the unchanged manifest and verified every declared hash. No product change or failed product test."
+    }
+  ]
+}

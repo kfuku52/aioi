@@ -1,0 +1,2962 @@
+{
+  "timed": {
+    "inputs": 144,
+    "families": 72,
+    "methods": {
+      "aioi_DTL": {
+        "TP": 19,
+        "FP": 84,
+        "FN": 59,
+        "F1": 0.20994475138121546,
+        "G_root_wrong": 46,
+        "G_wrong": 47,
+        "H_wrong": 41,
+        "stops": {
+          "no-improving-tested-move": 144
+        }
+      },
+      "aioi_DTLX": {
+        "TP": 14,
+        "FP": 64,
+        "FN": 64,
+        "F1": 0.1794871794871795,
+        "G_root_wrong": 52,
+        "G_wrong": 53,
+        "H_wrong": 34,
+        "stops": {
+          "no-improving-tested-move": 144
+        }
+      }
+    },
+    "relaxed": {
+      "exact": {
+        "aioi_DTL": {
+          "TP": 19,
+          "FP": 84,
+          "FN": 59,
+          "F1": 0.20994475138121546
+        },
+        "aioi_DTLX": {
+          "TP": 14,
+          "FP": 64,
+          "FN": 64,
+          "F1": 0.1794871794871795
+        }
+      },
+      "ordered_genes": {
+        "aioi_DTL": {
+          "TP": 29,
+          "FP": 74,
+          "FN": 49,
+          "F1": 0.32044198895027626
+        },
+        "aioi_DTLX": {
+          "TP": 26,
+          "FP": 52,
+          "FN": 52,
+          "F1": 0.3333333333333333
+        }
+      },
+      "gene_join": {
+        "aioi_DTL": {
+          "TP": 41,
+          "FP": 62,
+          "FN": 37,
+          "F1": 0.4530386740331492
+        },
+        "aioi_DTLX": {
+          "TP": 36,
+          "FP": 42,
+          "FN": 42,
+          "F1": 0.46153846153846156
+        }
+      },
+      "species_pair": {
+        "aioi_DTL": {
+          "TP": 23,
+          "FP": 80,
+          "FN": 55,
+          "F1": 0.2541436464088398
+        },
+        "aioi_DTLX": {
+          "TP": 18,
+          "FP": 60,
+          "FN": 60,
+          "F1": 0.23076923076923078
+        }
+      }
+    },
+    "by_regime": {
+      "DL": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 4,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 6
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 4,
+          "FN": 0,
+          "eta_positive": 2,
+          "eta_mean": 0.008248906995393922,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 6
+        }
+      },
+      "DLX": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 10,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 12,
+          "G_root_wrong": 12
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 2,
+          "FN": 0,
+          "eta_positive": 4,
+          "eta_mean": 0.06254451979078039,
+          "X": 6,
+          "X_FP": 4,
+          "actual_X": 12,
+          "G_root_wrong": 10
+        }
+      },
+      "DTL": {
+        "aioi_DTL": {
+          "TP": 11,
+          "FP": 22,
+          "FN": 21,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 6
+        },
+        "aioi_DTLX": {
+          "TP": 6,
+          "FP": 26,
+          "FN": 26,
+          "eta_positive": 5,
+          "eta_mean": 0.16977299696457657,
+          "X": 7,
+          "X_FP": 7,
+          "actual_X": 0,
+          "G_root_wrong": 10
+        }
+      },
+      "DTLX": {
+        "aioi_DTL": {
+          "TP": 8,
+          "FP": 40,
+          "FN": 38,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 30,
+          "G_root_wrong": 12
+        },
+        "aioi_DTLX": {
+          "TP": 8,
+          "FP": 32,
+          "FN": 38,
+          "eta_positive": 8,
+          "eta_mean": 0.22431919095643607,
+          "X": 18,
+          "X_FP": 10,
+          "actual_X": 30,
+          "G_root_wrong": 14
+        }
+      },
+      "S": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        }
+      },
+      "X": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 8,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 14,
+          "G_root_wrong": 10
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "eta_positive": 8,
+          "eta_mean": 0.2592593147190355,
+          "X": 14,
+          "X_FP": 6,
+          "actual_X": 14,
+          "G_root_wrong": 12
+        }
+      }
+    },
+    "lost": [
+      {
+        "dataset": "six:DTL-004-s8-n2000",
+        "family": "six:DTL-004-s8",
+        "regime": "DTL",
+        "sites": 2000,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S14\",\"S15\"],[\"S12\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": false,
+        "same_G": false,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.43174619455993685,
+        "DTLX_T_rate": 0.3634434312197515
+      },
+      {
+        "dataset": "six:DTL-004-s8-n2000",
+        "family": "six:DTL-004-s8",
+        "regime": "DTL",
+        "sites": 2000,
+        "event": "[[\"g001\"],[\"g002\"],[\"S14\"],[\"S13\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": false,
+        "same_G": false,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.43174619455993685,
+        "DTLX_T_rate": 0.3634434312197515
+      },
+      {
+        "dataset": "six:DTL-004-s8-n500",
+        "family": "six:DTL-004-s8",
+        "regime": "DTL",
+        "sites": 500,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S14\",\"S15\"],[\"S12\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": false,
+        "same_G": false,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.43174619455993685,
+        "DTLX_T_rate": 0.3634434312146725
+      },
+      {
+        "dataset": "six:DTL-004-s8-n500",
+        "family": "six:DTL-004-s8",
+        "regime": "DTL",
+        "sites": 500,
+        "event": "[[\"g001\"],[\"g002\"],[\"S14\"],[\"S13\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": false,
+        "same_G": false,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.43174619455993685,
+        "DTLX_T_rate": 0.3634434312146725
+      },
+      {
+        "dataset": "six:DTL-006-s8-n2000",
+        "family": "six:DTL-006-s8",
+        "regime": "DTL",
+        "sites": 2000,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\",\"g006\"],[\"g007\"],[\"S10\",\"S12\",\"S13\",\"S6\"],[\"S14\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 0.07455192714983738,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": true,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": true,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.15466704043990323,
+        "DTLX_T_rate": 0.12901374445458055
+      },
+      {
+        "dataset": "six:DTLX-011-s16-n2000",
+        "family": "six:DTLX-011-s16",
+        "regime": "DTLX",
+        "sites": 2000,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": false,
+        "same_G": false,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.2662343954636588,
+        "DTLX_T_rate": 0.1709441969855077
+      },
+      {
+        "dataset": "six:DTLX-011-s16-n500",
+        "family": "six:DTLX-011-s16",
+        "regime": "DTLX",
+        "sites": 500,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": false,
+        "same_G": false,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.2662343954636588,
+        "DTLX_T_rate": 0.1709441970157763
+      }
+    ],
+    "gained": [
+      {
+        "dataset": "six:DTLX-006-s8-n2000",
+        "family": "six:DTLX-006-s8",
+        "regime": "DTLX",
+        "sites": 2000,
+        "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": false,
+        "DTLX_G_correct": false,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": false,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.2755281005970808,
+        "DTLX_T_rate": 0.12156298351738422
+      },
+      {
+        "dataset": "six:DTLX-006-s8-n500",
+        "family": "six:DTLX-006-s8",
+        "regime": "DTLX",
+        "sites": 500,
+        "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": false,
+        "DTLX_G_correct": false,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": false,
+        "DTLX_G_root_correct": false,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.2755281006410214,
+        "DTLX_T_rate": 0.12156298350798904
+      }
+    ],
+    "paired_F1_change": {
+      "value": -0.030457571894035973,
+      "ci95": [
+        -0.16122180054817625,
+        0.08514843366553705
+      ],
+      "families": 72,
+      "valid_bootstrap": 10000
+    },
+    "lost_categories": {
+      "H_join_absent": 7
+    },
+    "gained_categories": {
+      "H_join_absent": 2
+    }
+  },
+  "fixed": {
+    "inputs": 72,
+    "families": 72,
+    "methods": {
+      "aioi_DTL": {
+        "TP": 11,
+        "FP": 52,
+        "FN": 28,
+        "F1": 0.21568627450980393,
+        "G_root_wrong": 0,
+        "G_wrong": 0,
+        "H_wrong": 19,
+        "stops": {
+          "fixed-tree-evaluation": 72
+        }
+      },
+      "aioi_DTLX": {
+        "TP": 11,
+        "FP": 28,
+        "FN": 28,
+        "F1": 0.28205128205128205,
+        "G_root_wrong": 0,
+        "G_wrong": 0,
+        "H_wrong": 15,
+        "stops": {
+          "fixed-tree-evaluation": 72
+        }
+      }
+    },
+    "relaxed": {
+      "exact": {
+        "aioi_DTL": {
+          "TP": 11,
+          "FP": 52,
+          "FN": 28,
+          "F1": 0.21568627450980393
+        },
+        "aioi_DTLX": {
+          "TP": 11,
+          "FP": 28,
+          "FN": 28,
+          "F1": 0.28205128205128205
+        }
+      },
+      "ordered_genes": {
+        "aioi_DTL": {
+          "TP": 18,
+          "FP": 45,
+          "FN": 21,
+          "F1": 0.35294117647058826
+        },
+        "aioi_DTLX": {
+          "TP": 17,
+          "FP": 22,
+          "FN": 22,
+          "F1": 0.4358974358974359
+        }
+      },
+      "gene_join": {
+        "aioi_DTL": {
+          "TP": 24,
+          "FP": 39,
+          "FN": 15,
+          "F1": 0.47058823529411764
+        },
+        "aioi_DTLX": {
+          "TP": 22,
+          "FP": 17,
+          "FN": 17,
+          "F1": 0.5641025641025641
+        }
+      },
+      "species_pair": {
+        "aioi_DTL": {
+          "TP": 13,
+          "FP": 50,
+          "FN": 26,
+          "F1": 0.2549019607843137
+        },
+        "aioi_DTLX": {
+          "TP": 13,
+          "FP": 26,
+          "FN": 26,
+          "F1": 0.3333333333333333
+        }
+      }
+    },
+    "by_regime": {
+      "DL": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 5,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 2,
+          "FN": 0,
+          "eta_positive": 4,
+          "eta_mean": 0.06386710172631306,
+          "X": 4,
+          "X_FP": 4,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        }
+      },
+      "DLX": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 9,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 6,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 1,
+          "FN": 0,
+          "eta_positive": 6,
+          "eta_mean": 0.349553362467337,
+          "X": 8,
+          "X_FP": 3,
+          "actual_X": 6,
+          "G_root_wrong": 0
+        }
+      },
+      "DTL": {
+        "aioi_DTL": {
+          "TP": 7,
+          "FP": 9,
+          "FN": 9,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 6,
+          "FP": 9,
+          "FN": 10,
+          "eta_positive": 1,
+          "eta_mean": 0.006213466470968339,
+          "X": 1,
+          "X_FP": 1,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        }
+      },
+      "DTLX": {
+        "aioi_DTL": {
+          "TP": 4,
+          "FP": 22,
+          "FN": 19,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 15,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 5,
+          "FP": 16,
+          "FN": 18,
+          "eta_positive": 6,
+          "eta_mean": 0.3008467975306674,
+          "X": 12,
+          "X_FP": 5,
+          "actual_X": 15,
+          "G_root_wrong": 0
+        }
+      },
+      "S": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 0,
+          "G_root_wrong": 0
+        }
+      },
+      "X": {
+        "aioi_DTL": {
+          "TP": 0,
+          "FP": 7,
+          "FN": 0,
+          "eta_positive": 0,
+          "eta_mean": 0.0,
+          "X": 0,
+          "X_FP": 0,
+          "actual_X": 7,
+          "G_root_wrong": 0
+        },
+        "aioi_DTLX": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 0,
+          "eta_positive": 6,
+          "eta_mean": 0.256947396581995,
+          "X": 7,
+          "X_FP": 0,
+          "actual_X": 7,
+          "G_root_wrong": 0
+        }
+      }
+    },
+    "lost": [
+      {
+        "dataset": "six:DTL-006-s8-n2000",
+        "family": "six:DTL-006-s8",
+        "regime": "DTL",
+        "sites": 2000,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\",\"g006\"],[\"g007\"],[\"S10\",\"S12\",\"S13\",\"S6\"],[\"S14\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 0.07456159765162007,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": true,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": true,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.15466704043990323,
+        "DTLX_T_rate": 0.12901080089710487
+      },
+      {
+        "dataset": "six:DTLX-011-s16-n2000",
+        "family": "six:DTLX-011-s16",
+        "regime": "DTLX",
+        "sites": 2000,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\"],[\"g004\"],[\"S30\",\"S31\"],[\"S28\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": true,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": true,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.2662343954636588,
+        "DTLX_T_rate": 0.17240273428628422
+      }
+    ],
+    "gained": [
+      {
+        "dataset": "six:DTLX-006-s8-n2000",
+        "family": "six:DTLX-006-s8",
+        "regime": "DTLX",
+        "sites": 2000,
+        "event": "[[\"g005\"],[\"g006\",\"g007\"],[\"S10\"],[\"S14\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": true,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": true,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.3313153669491127,
+        "DTLX_T_rate": 0.17303613375442292
+      },
+      {
+        "dataset": "six:DTLX-011-s16-n2000",
+        "family": "six:DTLX-011-s16",
+        "regime": "DTLX",
+        "sites": 2000,
+        "event": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\"],[\"g006\"],[\"S21\",\"S30\",\"S31\"],[\"S13\"]]",
+        "count": 1,
+        "category": "H_join_absent",
+        "DTLX_eta": 1,
+        "DTL_G_correct": true,
+        "DTLX_G_correct": true,
+        "same_G": true,
+        "same_H": false,
+        "DTL_G_root_correct": true,
+        "DTLX_G_root_correct": true,
+        "other_T_same_join": [],
+        "other_node_types": null,
+        "DTL_T_rate": 0.2662343954636588,
+        "DTLX_T_rate": 0.17240273428628422
+      }
+    ],
+    "paired_F1_change": {
+      "value": 0.06636500754147812,
+      "ci95": [
+        -0.006682289192961159,
+        0.16666666666666669
+      ],
+      "families": 72,
+      "valid_bootstrap": 10000
+    },
+    "lost_categories": {
+      "H_join_absent": 2
+    },
+    "gained_categories": {
+      "H_join_absent": 2
+    }
+  },
+  "DCS": {
+    "all": {
+      "inputs": 144,
+      "families": 72,
+      "inputs_with_D": 72,
+      "families_with_D": 36,
+      "inputs_with_variable_DCS": 34,
+      "inputs_with_partial_deletion": 4,
+      "families_with_variable_DCS": 17,
+      "families_with_partial_deletion": 2,
+      "informative_inputs": 4,
+      "informative_families": 2,
+      "nonzero_selectivity_inputs": 4,
+      "nonzero_selectivity_families": 2,
+      "transitions": [
+        {
+          "dataset": "six:DL-000-s8-n2000",
+          "family": "six:DL-000-s8",
+          "regime": "DL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-000-s8-n500",
+          "family": "six:DL-000-s8",
+          "regime": "DL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-001-s16-n2000",
+          "family": "six:DL-001-s16",
+          "regime": "DL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-001-s16-n500",
+          "family": "six:DL-001-s16",
+          "regime": "DL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-002-s8-n2000",
+          "family": "six:DL-002-s8",
+          "regime": "DL",
+          "n": 9,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-002-s8-n500",
+          "family": "six:DL-002-s8",
+          "regime": "DL",
+          "n": 9,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-003-s16-n2000",
+          "family": "six:DL-003-s16",
+          "regime": "DL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-003-s16-n500",
+          "family": "six:DL-003-s16",
+          "regime": "DL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-004-s8-n2000",
+          "family": "six:DL-004-s8",
+          "regime": "DL",
+          "n": 5,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-004-s8-n500",
+          "family": "six:DL-004-s8",
+          "regime": "DL",
+          "n": 5,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-005-s16-n2000",
+          "family": "six:DL-005-s16",
+          "regime": "DL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-005-s16-n500",
+          "family": "six:DL-005-s16",
+          "regime": "DL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-006-s8-n2000",
+          "family": "six:DL-006-s8",
+          "regime": "DL",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-006-s8-n500",
+          "family": "six:DL-006-s8",
+          "regime": "DL",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-007-s16-n2000",
+          "family": "six:DL-007-s16",
+          "regime": "DL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-007-s16-n500",
+          "family": "six:DL-007-s16",
+          "regime": "DL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-008-s8-n2000",
+          "family": "six:DL-008-s8",
+          "regime": "DL",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-008-s8-n500",
+          "family": "six:DL-008-s8",
+          "regime": "DL",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-009-s16-n2000",
+          "family": "six:DL-009-s16",
+          "regime": "DL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-009-s16-n500",
+          "family": "six:DL-009-s16",
+          "regime": "DL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-010-s8-n2000",
+          "family": "six:DL-010-s8",
+          "regime": "DL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-010-s8-n500",
+          "family": "six:DL-010-s8",
+          "regime": "DL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-011-s16-n2000",
+          "family": "six:DL-011-s16",
+          "regime": "DL",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DL-011-s16-n500",
+          "family": "six:DL-011-s16",
+          "regime": "DL",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-000-s8-n2000",
+          "family": "six:DLX-000-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-000-s8-n500",
+          "family": "six:DLX-000-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-001-s16-n2000",
+          "family": "six:DLX-001-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-001-s16-n500",
+          "family": "six:DLX-001-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-002-s8-n2000",
+          "family": "six:DLX-002-s8",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-002-s8-n500",
+          "family": "six:DLX-002-s8",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-003-s16-n2000",
+          "family": "six:DLX-003-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-003-s16-n500",
+          "family": "six:DLX-003-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-004-s8-n2000",
+          "family": "six:DLX-004-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-004-s8-n500",
+          "family": "six:DLX-004-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-005-s16-n2000",
+          "family": "six:DLX-005-s16",
+          "regime": "DLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-005-s16-n500",
+          "family": "six:DLX-005-s16",
+          "regime": "DLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-006-s8-n2000",
+          "family": "six:DLX-006-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-006-s8-n500",
+          "family": "six:DLX-006-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-007-s16-n2000",
+          "family": "six:DLX-007-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-007-s16-n500",
+          "family": "six:DLX-007-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-008-s8-n2000",
+          "family": "six:DLX-008-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-008-s8-n500",
+          "family": "six:DLX-008-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-009-s16-n2000",
+          "family": "six:DLX-009-s16",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-009-s16-n500",
+          "family": "six:DLX-009-s16",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-010-s8-n2000",
+          "family": "six:DLX-010-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-010-s8-n500",
+          "family": "six:DLX-010-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-011-s16-n2000",
+          "family": "six:DLX-011-s16",
+          "regime": "DLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-011-s16-n500",
+          "family": "six:DLX-011-s16",
+          "regime": "DLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-000-s8-n2000",
+          "family": "six:DTL-000-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-000-s8-n500",
+          "family": "six:DTL-000-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-001-s16-n2000",
+          "family": "six:DTL-001-s16",
+          "regime": "DTL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-001-s16-n500",
+          "family": "six:DTL-001-s16",
+          "regime": "DTL",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-002-s8-n2000",
+          "family": "six:DTL-002-s8",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-002-s8-n500",
+          "family": "six:DTL-002-s8",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-003-s16-n2000",
+          "family": "six:DTL-003-s16",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-003-s16-n500",
+          "family": "six:DTL-003-s16",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-004-s8-n2000",
+          "family": "six:DTL-004-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 1,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-004-s8-n500",
+          "family": "six:DTL-004-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 1,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-005-s16-n2000",
+          "family": "six:DTL-005-s16",
+          "regime": "DTL",
+          "n": 3,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-005-s16-n500",
+          "family": "six:DTL-005-s16",
+          "regime": "DTL",
+          "n": 3,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-006-s8-n2000",
+          "family": "six:DTL-006-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-006-s8-n500",
+          "family": "six:DTL-006-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-007-s16-n2000",
+          "family": "six:DTL-007-s16",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-007-s16-n500",
+          "family": "six:DTL-007-s16",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-008-s8-n2000",
+          "family": "six:DTL-008-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-008-s8-n500",
+          "family": "six:DTL-008-s8",
+          "regime": "DTL",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-009-s16-n2000",
+          "family": "six:DTL-009-s16",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-009-s16-n500",
+          "family": "six:DTL-009-s16",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-010-s8-n2000",
+          "family": "six:DTL-010-s8",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-010-s8-n500",
+          "family": "six:DTL-010-s8",
+          "regime": "DTL",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-011-s16-n2000",
+          "family": "six:DTL-011-s16",
+          "regime": "DTL",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTL-011-s16-n500",
+          "family": "six:DTL-011-s16",
+          "regime": "DTL",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-000-s8-n2000",
+          "family": "six:DTLX-000-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-000-s8-n500",
+          "family": "six:DTLX-000-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-001-s16-n2000",
+          "family": "six:DTLX-001-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 1,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.026666666666666665
+        },
+        {
+          "dataset": "six:DTLX-001-s16-n500",
+          "family": "six:DTLX-001-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 1,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.026666666666666665
+        },
+        {
+          "dataset": "six:DTLX-002-s8-n2000",
+          "family": "six:DTLX-002-s8",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-002-s8-n500",
+          "family": "six:DTLX-002-s8",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-003-s16-n2000",
+          "family": "six:DTLX-003-s16",
+          "regime": "DTLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-003-s16-n500",
+          "family": "six:DTLX-003-s16",
+          "regime": "DTLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-004-s8-n2000",
+          "family": "six:DTLX-004-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-004-s8-n500",
+          "family": "six:DTLX-004-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-005-s16-n2000",
+          "family": "six:DTLX-005-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-005-s16-n500",
+          "family": "six:DTLX-005-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-006-s8-n2000",
+          "family": "six:DTLX-006-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 2,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.11111111111111112
+        },
+        {
+          "dataset": "six:DTLX-006-s8-n500",
+          "family": "six:DTLX-006-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 2,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.11111111111111112
+        },
+        {
+          "dataset": "six:DTLX-007-s16-n2000",
+          "family": "six:DTLX-007-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-007-s16-n500",
+          "family": "six:DTLX-007-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-008-s8-n2000",
+          "family": "six:DTLX-008-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-008-s8-n500",
+          "family": "six:DTLX-008-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-009-s16-n2000",
+          "family": "six:DTLX-009-s16",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-009-s16-n500",
+          "family": "six:DTLX-009-s16",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-010-s8-n2000",
+          "family": "six:DTLX-010-s8",
+          "regime": "DTLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-010-s8-n500",
+          "family": "six:DTLX-010-s8",
+          "regime": "DTLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-011-s16-n2000",
+          "family": "six:DTLX-011-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 1,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-011-s16-n500",
+          "family": "six:DTLX-011-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 1,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-000-s8-n2000",
+          "family": "six:S-000-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-000-s8-n500",
+          "family": "six:S-000-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-001-s16-n2000",
+          "family": "six:S-001-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-001-s16-n500",
+          "family": "six:S-001-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-002-s8-n2000",
+          "family": "six:S-002-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-002-s8-n500",
+          "family": "six:S-002-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-003-s16-n2000",
+          "family": "six:S-003-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-003-s16-n500",
+          "family": "six:S-003-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-004-s8-n2000",
+          "family": "six:S-004-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-004-s8-n500",
+          "family": "six:S-004-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-005-s16-n2000",
+          "family": "six:S-005-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-005-s16-n500",
+          "family": "six:S-005-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-006-s8-n2000",
+          "family": "six:S-006-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-006-s8-n500",
+          "family": "six:S-006-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-007-s16-n2000",
+          "family": "six:S-007-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-007-s16-n500",
+          "family": "six:S-007-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-008-s8-n2000",
+          "family": "six:S-008-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-008-s8-n500",
+          "family": "six:S-008-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-009-s16-n2000",
+          "family": "six:S-009-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-009-s16-n500",
+          "family": "six:S-009-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-010-s8-n2000",
+          "family": "six:S-010-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-010-s8-n500",
+          "family": "six:S-010-s8",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-011-s16-n2000",
+          "family": "six:S-011-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:S-011-s16-n500",
+          "family": "six:S-011-s16",
+          "regime": "S",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-000-s8-n2000",
+          "family": "six:X-000-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-000-s8-n500",
+          "family": "six:X-000-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-001-s16-n2000",
+          "family": "six:X-001-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-001-s16-n500",
+          "family": "six:X-001-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-002-s8-n2000",
+          "family": "six:X-002-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-002-s8-n500",
+          "family": "six:X-002-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-003-s16-n2000",
+          "family": "six:X-003-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-003-s16-n500",
+          "family": "six:X-003-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-004-s8-n2000",
+          "family": "six:X-004-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-004-s8-n500",
+          "family": "six:X-004-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-005-s16-n2000",
+          "family": "six:X-005-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-005-s16-n500",
+          "family": "six:X-005-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-006-s8-n2000",
+          "family": "six:X-006-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-006-s8-n500",
+          "family": "six:X-006-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-007-s16-n2000",
+          "family": "six:X-007-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-007-s16-n500",
+          "family": "six:X-007-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-008-s8-n2000",
+          "family": "six:X-008-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-008-s8-n500",
+          "family": "six:X-008-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-009-s16-n2000",
+          "family": "six:X-009-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-009-s16-n500",
+          "family": "six:X-009-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-010-s8-n2000",
+          "family": "six:X-010-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-010-s8-n500",
+          "family": "six:X-010-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-011-s16-n2000",
+          "family": "six:X-011-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-011-s16-n500",
+          "family": "six:X-011-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        }
+      ]
+    },
+    "eta_positive_regimes": {
+      "inputs": 72,
+      "families": 36,
+      "inputs_with_D": 34,
+      "families_with_D": 17,
+      "inputs_with_variable_DCS": 18,
+      "inputs_with_partial_deletion": 4,
+      "families_with_variable_DCS": 9,
+      "families_with_partial_deletion": 2,
+      "informative_inputs": 4,
+      "informative_families": 2,
+      "nonzero_selectivity_inputs": 4,
+      "nonzero_selectivity_families": 2,
+      "transitions": [
+        {
+          "dataset": "six:DLX-000-s8-n2000",
+          "family": "six:DLX-000-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-000-s8-n500",
+          "family": "six:DLX-000-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-001-s16-n2000",
+          "family": "six:DLX-001-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-001-s16-n500",
+          "family": "six:DLX-001-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-002-s8-n2000",
+          "family": "six:DLX-002-s8",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-002-s8-n500",
+          "family": "six:DLX-002-s8",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-003-s16-n2000",
+          "family": "six:DLX-003-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-003-s16-n500",
+          "family": "six:DLX-003-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-004-s8-n2000",
+          "family": "six:DLX-004-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-004-s8-n500",
+          "family": "six:DLX-004-s8",
+          "regime": "DLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-005-s16-n2000",
+          "family": "six:DLX-005-s16",
+          "regime": "DLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-005-s16-n500",
+          "family": "six:DLX-005-s16",
+          "regime": "DLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-006-s8-n2000",
+          "family": "six:DLX-006-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-006-s8-n500",
+          "family": "six:DLX-006-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-007-s16-n2000",
+          "family": "six:DLX-007-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-007-s16-n500",
+          "family": "six:DLX-007-s16",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-008-s8-n2000",
+          "family": "six:DLX-008-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-008-s8-n500",
+          "family": "six:DLX-008-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-009-s16-n2000",
+          "family": "six:DLX-009-s16",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-009-s16-n500",
+          "family": "six:DLX-009-s16",
+          "regime": "DLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-010-s8-n2000",
+          "family": "six:DLX-010-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-010-s8-n500",
+          "family": "six:DLX-010-s8",
+          "regime": "DLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-011-s16-n2000",
+          "family": "six:DLX-011-s16",
+          "regime": "DLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DLX-011-s16-n500",
+          "family": "six:DLX-011-s16",
+          "regime": "DLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-000-s8-n2000",
+          "family": "six:DTLX-000-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-000-s8-n500",
+          "family": "six:DTLX-000-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-001-s16-n2000",
+          "family": "six:DTLX-001-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 1,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.026666666666666665
+        },
+        {
+          "dataset": "six:DTLX-001-s16-n500",
+          "family": "six:DTLX-001-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 1,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.026666666666666665
+        },
+        {
+          "dataset": "six:DTLX-002-s8-n2000",
+          "family": "six:DTLX-002-s8",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-002-s8-n500",
+          "family": "six:DTLX-002-s8",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-003-s16-n2000",
+          "family": "six:DTLX-003-s16",
+          "regime": "DTLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-003-s16-n500",
+          "family": "six:DTLX-003-s16",
+          "regime": "DTLX",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-004-s8-n2000",
+          "family": "six:DTLX-004-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-004-s8-n500",
+          "family": "six:DTLX-004-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-005-s16-n2000",
+          "family": "six:DTLX-005-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-005-s16-n500",
+          "family": "six:DTLX-005-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-006-s8-n2000",
+          "family": "six:DTLX-006-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 2,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.11111111111111112
+        },
+        {
+          "dataset": "six:DTLX-006-s8-n500",
+          "family": "six:DTLX-006-s8",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 2,
+          "score_variation": true,
+          "partial_deletion": true,
+          "selectivity": 0.11111111111111112
+        },
+        {
+          "dataset": "six:DTLX-007-s16-n2000",
+          "family": "six:DTLX-007-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-007-s16-n500",
+          "family": "six:DTLX-007-s16",
+          "regime": "DTLX",
+          "n": 5,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-008-s8-n2000",
+          "family": "six:DTLX-008-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-008-s8-n500",
+          "family": "six:DTLX-008-s8",
+          "regime": "DTLX",
+          "n": 2,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-009-s16-n2000",
+          "family": "six:DTLX-009-s16",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-009-s16-n500",
+          "family": "six:DTLX-009-s16",
+          "regime": "DTLX",
+          "n": 3,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-010-s8-n2000",
+          "family": "six:DTLX-010-s8",
+          "regime": "DTLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-010-s8-n500",
+          "family": "six:DTLX-010-s8",
+          "regime": "DTLX",
+          "n": 4,
+          "removed": 0,
+          "score_variation": true,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-011-s16-n2000",
+          "family": "six:DTLX-011-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 1,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:DTLX-011-s16-n500",
+          "family": "six:DTLX-011-s16",
+          "regime": "DTLX",
+          "n": 1,
+          "removed": 1,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-000-s8-n2000",
+          "family": "six:X-000-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-000-s8-n500",
+          "family": "six:X-000-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-001-s16-n2000",
+          "family": "six:X-001-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-001-s16-n500",
+          "family": "six:X-001-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-002-s8-n2000",
+          "family": "six:X-002-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-002-s8-n500",
+          "family": "six:X-002-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-003-s16-n2000",
+          "family": "six:X-003-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-003-s16-n500",
+          "family": "six:X-003-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-004-s8-n2000",
+          "family": "six:X-004-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-004-s8-n500",
+          "family": "six:X-004-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-005-s16-n2000",
+          "family": "six:X-005-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-005-s16-n500",
+          "family": "six:X-005-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-006-s8-n2000",
+          "family": "six:X-006-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-006-s8-n500",
+          "family": "six:X-006-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-007-s16-n2000",
+          "family": "six:X-007-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-007-s16-n500",
+          "family": "six:X-007-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-008-s8-n2000",
+          "family": "six:X-008-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-008-s8-n500",
+          "family": "six:X-008-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-009-s16-n2000",
+          "family": "six:X-009-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-009-s16-n500",
+          "family": "six:X-009-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-010-s8-n2000",
+          "family": "six:X-010-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-010-s8-n500",
+          "family": "six:X-010-s8",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-011-s16-n2000",
+          "family": "six:X-011-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        },
+        {
+          "dataset": "six:X-011-s16-n500",
+          "family": "six:X-011-s16",
+          "regime": "X",
+          "n": 0,
+          "removed": 0,
+          "score_variation": false,
+          "partial_deletion": false,
+          "selectivity": 0.0
+        }
+      ]
+    }
+  }
+}

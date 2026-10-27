@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-10-25T14:43:32.452419+00:00",
+  "phase": "timed experiment in progress; no main accuracy analyzed",
+  "reason": "Code review identified fully marginalized one-observed-child D and donor-only T forks in raw frontier truth. They are full physical events, not reported S1/T1 reconciliation markers.",
+  "observable_D": "both gene children observed",
+  "observable_T": "recipient observed; donor may be unobserved; donor-only T remains only in full physical truth",
+  "observable_T2": "both gene children observed",
+  "observable_Lobs": "missing side of S, or donor-missing recipient-observed T; exclude fully marginalized D1 and donor-only T",
+  "action": "Preserve frozen simulator history and raw event-truth files. Derive corrected observable truth from unchanged full histories in post-timing audit. Do not rerun or change inference inputs, commands, repetitions or selection.",
+  "physical_counts": "Unchanged D/T/L/X full physical counts"
+}

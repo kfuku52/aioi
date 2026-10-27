@@ -1,0 +1,15 @@
+Test project /opt/benchmark/user/repos/aioi/build-event-stability-20261027
+    Start  1: event_decision_signature
+1/5 Test  #1: event_decision_signature .........   Passed    0.09 sec
+    Start  3: event_decision_contract
+2/5 Test  #3: event_decision_contract ..........   Passed    0.03 sec
+    Start 59: event_decision_reference
+3/5 Test #59: event_decision_reference .........   Passed    2.76 sec
+    Start 60: event_sampled_reference
+4/5 Test #60: event_sampled_reference ..........   Passed    2.80 sec
+    Start 61: event_stability_reference
+5/5 Test #61: event_stability_reference ........   Passed    2.79 sec
+
+100% tests passed out of 5
+
+Total Test time (real) =   8.47 sec

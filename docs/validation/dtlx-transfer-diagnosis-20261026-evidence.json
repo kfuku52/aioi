@@ -1,0 +1,64 @@
+{
+  "status": "passed",
+  "saved_states": 432,
+  "recollection_matches_exactly": true,
+  "source_input_manifest_files": 723,
+  "native_engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-dlx-20261025/aioi",
+    "executable_sha256": "650e739d51172bb38b2528fc093c20878bf72a3490cc33a504c0929a9fec8205",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-dlx-20261025/lib/libhmsbeagle-cpu.41.so": "bb6f0dac10a5c37696512f20de5e8c3d2e5beef222aed0a038a5108f5f227273",
+      "/opt/benchmark/user/repos/aioi/build-dlx-20261025/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  },
+  "native_source_unchanged": true,
+  "counterfactuals": 228,
+  "counterfactual_inventories_verified": 228,
+  "max_independent_score_difference": 1.4210854715202004e-14,
+  "reference_tests": {
+    "passed": 3,
+    "total": 3
+  },
+  "conditional_draws": 8000,
+  "indicator_events_checked": 5,
+  "max_indicator_linearity_residual": 9.547918011776346e-15,
+  "main_F1_change": {
+    "value": -0.030457571894035973,
+    "ci95": [
+      -0.16122180054817625,
+      0.08514843366553705
+    ],
+    "families": 72,
+    "valid_bootstrap": 10000
+  },
+  "DCS_support": {
+    "inputs": 72,
+    "families": 36,
+    "inputs_with_D": 34,
+    "families_with_D": 17,
+    "inputs_with_variable_DCS": 18,
+    "inputs_with_partial_deletion": 4,
+    "families_with_variable_DCS": 9,
+    "families_with_partial_deletion": 2,
+    "informative_inputs": 4,
+    "informative_families": 2,
+    "nonzero_selectivity_inputs": 4,
+    "nonzero_selectivity_families": 2
+  },
+  "sources": {
+    "benchmarks/generax/dtlx_transfer_diagnosis_tests.py": "91efd5d2af99e7c39009d228c830b3178eb8e6d933b8f48a9b614a30993e9de0",
+    "benchmarks/generax/dtlx_transfer_diagnosis_readout.py": "d53464deefce6dc6f48751c484aa36e6b9104f2add7f4b3a37c474165cc34be2",
+    "benchmarks/generax/dtlx_transfer_diagnosis.py": "2fcdbf87507211c8c58e6f2d92c0773dd8bf5a19dd5076574b89a9373bf4b4bf"
+  },
+  "posterior_probe_sha256": "03b7c1c1207697dd090aa185fe15cb7ef98a36a4506c907c9402852c3e9be0a9",
+  "report_sha256": "69700465990dd91c4ebb80ff2a339c8c9d7b2e61aa87e53ad7b3a35948983335",
+  "figures": {
+    "docs/figures/dtlx-transfer-diagnosis-20261026-profiles.svg": "83dfe1aba99546ff343cc1b6af6d7de2f7e8bf5cff80423cf99e63c6e320a07c",
+    "docs/figures/dtlx-transfer-diagnosis-20261026.svg": "bfd7f8a1f447529fd054b1e61b6d2c806038a40a68e081f42ac81f328a9283fc",
+    "docs/figures/dtlx-transfer-diagnosis-20261026.png": "8ddc4a50bd43eccd34ad386e2b09f0c8ff22d7d871784f2d60a9e3d6d514dd46",
+    "docs/figures/dtlx-transfer-diagnosis-20261026-profiles.png": "86f007a52f5c1cb742b078a6a01c36ccd4678028d07393a35479d105d22bc360"
+  },
+  "diagnostic_scope": "posthoc; no native inference changes; no new held-out accuracy or performance claim"
+}

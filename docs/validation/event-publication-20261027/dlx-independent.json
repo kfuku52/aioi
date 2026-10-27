@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "legacy_exact_pairs": 32,
+  "DLX_independent_checks": 5,
+  "before": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/aioi",
+    "executable_sha256": "dbb9f70faf0bfe341cb05fa90a32461d38b592f3b857932b7c7fc15febe65481",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/lib/libhmsbeagle-cpu.41.so": "491412be765499c53739fd2fc9e27f89766a22aef88799e8520a61c9aa08cde4",
+      "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+    }
+  },
+  "after": {
+    "available": true,
+    "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/event-publication-20261027/release/build/aioi",
+    "executable_sha256": "988eceb05d2d54a9640364232410c77c9ecab32b5d637cfedfb1565f16e2799c",
+    "libraries": {
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/event-publication-20261027/release/build/lib/libhmsbeagle-cpu.41.so": "f504bb5a74bb9bf516a3a5ebcbd7924ed7989f71b2f7d7a104dbff525b099a05",
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/event-publication-20261027/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+    }
+  }
+}

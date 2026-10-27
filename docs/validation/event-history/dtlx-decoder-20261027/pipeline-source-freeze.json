@@ -1,0 +1,15 @@
+{
+  "files": {
+    "benchmarks/generax/event_decoder_study.py": "b36ba489a9944aca172fa9d9ff6050de31e50b159a9deff67a8318403423a652",
+    "benchmarks/generax/event_decoder_audit.py": "2f4a2b469415054659d3b36f7ff5c1a1cfec588804a4ecdf1ab9f335c6146487",
+    "benchmarks/generax/event_decoder_readout.py": "1214b1768639699e799e47951af80dbb2e4bd23435dd67b233b6de29046fc79d",
+    "benchmarks/generax/event_improvement_study.py": "75b4349f3da21f15306f97fef445e2fc77b37a9b21f6a2b5f8fd175727021004",
+    "benchmarks/generax/event_improvement_analysis.py": "8c556300b688950ef6caf06b3b268d6def4ca07db1c0189e48cb7a2e2ade4baa",
+    "benchmarks/generax/event_decision_verify.py": "549c1beb63469af7b07b99c094e05bb92a485d5412df692cc4b3b052d937d96f",
+    "benchmarks/generax/event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "benchmarks/generax/fair_compare.py": "fca614965f8733d22b9a743d871b1d123a4467af82d8f2e5cdb6cfa224978ccc",
+    "benchmarks/generax/dlx_six_study.py": "e7a33367032eb00262b6a1e15ac67011e3dad303fdc8e26cbce738253ac5ffd2"
+  },
+  "selection_sha256": "0b98008721d944f9f7c59fafb3602e89bab4f833de230401ce67aadf54b4278a",
+  "native_freeze_sha256": "175346dda3ab9206cdf01512cf28e1661986d605f7692f01b685a5e5ef9ed474"
+}

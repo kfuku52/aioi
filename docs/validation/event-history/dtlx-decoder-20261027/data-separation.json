@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-10-26T21:19:09.425780+00:00",
+  "alignment_hash_overlap": 0,
+  "sizes": {
+    "calibration": 44,
+    "confirmation": 120
+  },
+  "old_inputs": 144,
+  "design_sha256": "13bcd486f1075db4e0ea2066adb05b9604dbc6ffbb40d219c30dd2c2211565b4",
+  "scope": "Distinct simulation seeds/families/alignments; one alignment per family; stress conditioned only on prespecified gene counts"
+}

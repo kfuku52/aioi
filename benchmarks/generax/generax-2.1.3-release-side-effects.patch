@@ -1,0 +1,175 @@
+--- a/ext/GeneRaxCore/src/search/Rollbacks.cpp
++++ b/ext/GeneRaxCore/src/search/Rollbacks.cpp
+@@ -8,7 +8,9 @@
+ }
+ 
+ void SPRRollback::applyRollback() {
+-  assert(CORAX_SUCCESS == corax_tree_rollback(&rollback_));
++  const int rollback_status = corax_tree_rollback(&rollback_);
++  assert(CORAX_SUCCESS == rollback_status);
++  (void)rollback_status;
+   for (auto &b: branches_) {
+     b.restore();
+     tree_.invalidateCLV(b.getNode());
+--- a/ext/GeneRaxCore/src/search/UFBoot.cpp
++++ b/ext/GeneRaxCore/src/search/UFBoot.cpp
+@@ -7,7 +7,7 @@
+ 
+ Bootstrap::Bootstrap(unsigned int samples)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   // we generate a subsampling of the elements
+   // samples is the number of samples local to the current core
+   // we need to subsample over the total number of samples over
+--- a/ext/GeneRaxCore/src/search/Moves.cpp
++++ b/ext/GeneRaxCore/src/search/Moves.cpp
+@@ -100,7 +100,9 @@
+   for (auto branch: _branchesToOptimize) {
+     savedBranches.push_back(branch);
+   }
+-  assert(CORAX_SUCCESS == corax_utree_spr(prune, regraft, &corax_rollback));
++  const int spr_status = corax_utree_spr(prune, regraft, &corax_rollback);
++  assert(CORAX_SUCCESS == spr_status);
++  (void)spr_status;
+   return std::make_shared<SPRRollback>(tree, corax_rollback, savedBranches, root);
+ }
+   
+--- a/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp
++++ b/ext/GeneRaxCore/src/likelihoods/ReconciliationEvaluation.cpp
+@@ -143,7 +143,7 @@
+   updatePrecision(true);
+   auto ll = evaluate();
+   assert(std::isfinite(ll) && ll <= 0.0);
+-  assert(_evaluators->inferMLScenario(scenario));
++  do { const bool side_effect_ok = _evaluators->inferMLScenario(scenario); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   updatePrecision(infinitePrecision);
+ }
+ 
+@@ -154,7 +154,7 @@
+   updatePrecision(true);
+   auto ll = evaluate();
+   assert(std::isfinite(ll) && ll <= 0.0);
+-  assert(_evaluators->sampleReconciliations(samples, scenarios));
++  do { const bool side_effect_ok = _evaluators->sampleReconciliations(samples, scenarios); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   updatePrecision(infinitePrecision);
+ }
+   
+--- a/ext/GeneRaxCore/src/routines/Routines.cpp
++++ b/ext/GeneRaxCore/src/routines/Routines.cpp
+@@ -558,7 +558,7 @@
+     ParallelContext::sumVectorUInt(transferFrequencies.count[i]); 
+   }
+   ParallelContext::barrier();
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+ }
+ 
+ 
+--- a/ext/GeneRaxCore/src/parallelization/Scheduler.cpp
++++ b/ext/GeneRaxCore/src/parallelization/Scheduler.cpp
+@@ -12,7 +12,7 @@
+     bool splitImplem, 
+     const std::string &execPath)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   auto consistentSeed = Random::getInt();
+   std::vector<char *> argv;
+   std::string exec = "mpi-scheduler";
+--- a/ext/GeneRaxCore/src/parallelization/ParallelContext.cpp
++++ b/ext/GeneRaxCore/src/parallelization/ParallelContext.cpp
+@@ -512,7 +512,7 @@
+   auto seed = Random::getInt();
+   ParallelContext::broadcastInt(0, seed);
+   Random::setSeed(seed);
+-  assert(isRandConsistent());
++  do { const bool side_effect_ok = isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+ }
+ 
+ bool ParallelContext::isIntEqual(int value)
+--- a/src/GeneRax/GeneRaxCore.cpp
++++ b/src/GeneRax/GeneRaxCore.cpp
+@@ -71,8 +71,8 @@
+   Logger::initFileOutput(FileSystem::joinPaths(instance.args.outputPath, "generax"));
+   // assert twice, because of a bug I had at the 
+   // second rand() call with openmpi
+-  assert(ParallelContext::isRandConsistent());
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   instance.args.printCommand();
+   instance.args.printSummary();
+   instance.initialFamilies = FamiliesFileParser::parseFamiliesFile(instance.args.familyFilePath);
+@@ -107,7 +107,7 @@
+ 
+ void GeneRaxCore::initRandomGeneTrees(GeneRaxInstance &instance)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   instance.currentFamilies = instance.initialFamilies;
+   bool randoms = Routines::createRandomTrees(instance.args.outputPath, instance.currentFamilies); 
+   if (randoms) {
+@@ -218,7 +218,7 @@
+ 
+ void GeneRaxCore::speciesTreeSearch(GeneRaxInstance &instance)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   if (instance.args.speciesStrategy == SpeciesSearchStrategy::SKIP) {
+     return;
+   }
+@@ -229,7 +229,7 @@
+ 
+ void GeneRaxCore::geneTreeJointSearch(GeneRaxInstance &instance)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   if (instance.args.geneSearchStrategy == GeneSearchStrategy::SKIP ||
+       instance.args.geneSearchStrategy == GeneSearchStrategy::EVAL) {
+     return;
+@@ -254,7 +254,7 @@
+ 
+ void GeneRaxCore::reconcile(GeneRaxInstance &instance)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   if (instance.args.reconcile || 
+       instance.args.reconciliationSampleNumber > 0) {
+     if (instance.args.geneSearchStrategy == GeneSearchStrategy::EVAL) {
+@@ -321,7 +321,7 @@
+   
+ void GeneRaxCore::terminate(GeneRaxInstance &instance)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   Logger::timed << "Terminating the instance.." << std::endl;
+   ParallelOfstream os(FileSystem::joinPaths(instance.args.outputPath, "stats.txt"));
+   os << "JointLL: " << instance.totalLibpllLL + instance.totalRecLL << std::endl;
+@@ -355,7 +355,7 @@
+ 
+ void GeneRaxCore::initFolders(GeneRaxInstance &instance) 
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   std::string results = FileSystem::joinPaths(instance.args.outputPath, "results");
+   FileSystem::mkdir(results, true);
+   for (auto &family: instance.currentFamilies) {
+@@ -368,7 +368,7 @@
+ 
+ void GeneRaxCore::initialGeneTreeSearch(GeneRaxInstance &instance)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   Logger::info << std::endl;
+   Logger::timed << "[Initialization] Initial optimization of the starting random gene trees from the MSAs only" << std::endl;
+   Logger::mute();
+@@ -386,7 +386,7 @@
+     bool enableLibpll,
+     unsigned int sprRadius)
+ {
+-  assert(ParallelContext::isRandConsistent());
++  do { const bool side_effect_ok = ParallelContext::isRandConsistent(); assert(side_effect_ok); (void)side_effect_ok; } while (false);
+   long elapsed = 0;
+   if (!instance.args.perFamilyDTLRates) {
+     Logger::timed << "Reconciliation rates optimization... " << std::endl;

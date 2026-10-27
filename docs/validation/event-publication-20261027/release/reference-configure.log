@@ -1,0 +1,4 @@
+-- Found Python3: /opt/benchmark/python/bin/python3 (found suitable version "3.12.14", minimum required is "3.10") found components: Interpreter
+-- Configuring done (0.2s)
+-- Generating done (0.3s)
+-- Build files have been written to: /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/event-publication-20261027/release/build

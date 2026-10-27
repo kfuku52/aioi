@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.21 LANGUAGES CXX)
+project(aioi VERSION 0.1.22 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -20,6 +20,7 @@ add_library(aioi_core
     src/reconciliation/undated.cpp
     src/io/json.cpp
     src/cli/history_io.cpp
+    src/reconciliation/event_decision.cpp
     src/reconciliation/history.cpp
     src/reconciliation/history_replay.cpp
     src/reconciliation/history_document.cpp
@@ -60,6 +61,16 @@ target_compile_options(aioi_core PRIVATE
 add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="${PROJECT_VERSION}-dev")
+if(BUILD_TESTING)
+    add_executable(aioi_event_decision_tests tests/unit/event_decision_tests.cpp)
+    target_link_libraries(aioi_event_decision_tests PRIVATE aioi_core)
+    add_test(NAME event_decision_signature COMMAND aioi_event_decision_tests)
+    foreach(contract IN ITEMS dlx event_decision)
+        add_test(NAME ${contract}_contract COMMAND "${CMAKE_COMMAND}"
+            "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/${contract}_contract.cmake")
+    endforeach()
+endif()
 if(AIOI_BUILD_BENCHMARKS)
     add_executable(aioi_aa_fixture_generator benchmarks/large_aa_full_20261023/generate_aa.cpp)
     target_link_libraries(aioi_aa_fixture_generator PRIVATE aioi_core)
@@ -330,6 +341,19 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
     endif()
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME event_count_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/event_counts_tests.py")
+    add_test(NAME event_accuracy_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/event_accuracy_tests.py")
+    add_test(NAME event_decision_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/event_decision_verify.py"
+        --aioi "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/event-decision-reference.json")
+    add_test(NAME event_sampled_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/event_decision_verify.py"
+        --aioi "$<TARGET_FILE:aioi>" --decoder sampled --output "${CMAKE_CURRENT_BINARY_DIR}/event-sampled-reference.json")
+    add_test(NAME event_stability_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/event_decision_verify.py"
+        --aioi "$<TARGET_FILE:aioi>" --decoder sampled --stability 0 --output "${CMAKE_CURRENT_BINARY_DIR}/event-stability-reference.json")
     add_test(NAME five_method_cache_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/fair_compare_tests.py")
     add_test(NAME five_method_aa_linux_reference COMMAND "${Python3_EXECUTABLE}"

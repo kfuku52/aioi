@@ -1,0 +1,2192 @@
+{
+  "status": "passed",
+  "engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-event-inference-final-20261026/aioi",
+    "executable_sha256": "89693522b0feea79ffa28bff94cdd3a6f4bf407a62c1678fd277c24685e96583",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-event-inference-final-20261026/lib/libhmsbeagle-cpu.41.so": "a867b91a3dbc9de75cd58d1b6d31f025dbe31d7cacf487f8d5c9b342a369f30b",
+      "/opt/benchmark/user/repos/aioi/build-event-inference-final-20261026/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  },
+  "draws": 16384,
+  "exact_indicator_checks": [
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.32408421510827023,
+      "empirical": 0.32623291015625,
+      "tolerance": 0.022000019312071566
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.06173115196840324,
+      "empirical": 0.06243896484375,
+      "tolerance": 0.011342282468463086
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 0.037986461521001796,
+      "empirical": 0.038330078125,
+      "tolerance": 0.009021825019340644
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 0.03765487434296865,
+      "empirical": 0.0364990234375,
+      "tolerance": 0.008984166950264001
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.02742239587652729,
+      "empirical": 0.029052734375,
+      "tolerance": 0.007716227569306906
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.013798662455281368,
+      "empirical": 0.014404296875,
+      "tolerance": 0.0055292122317646885
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 0.0001380684230368002,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.0006117901958139062
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "D",
+        [
+          [
+            "b",
+            "d"
+          ],
+          [
+            "c"
+          ]
+        ],
+        [
+          "B"
+        ]
+      ],
+      "exact": 0.00014055831622672985,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.0006167334070717597
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "b"
+        ],
+        [
+          "d"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.24778039650507025,
+      "empirical": 0.244873046875,
+      "tolerance": 0.020298079167696596
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.16521714897872916,
+      "empirical": 0.1617431640625,
+      "tolerance": 0.017469304675250128
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.08691295897766944,
+      "empirical": 0.08709716796875,
+      "tolerance": 0.013266072636587339
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.023922687413008122,
+      "empirical": 0.02435302734375,
+      "tolerance": 0.007223926656095352
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.023517389321810286,
+      "empirical": 0.02362060546875,
+      "tolerance": 0.0071644649418990455
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.018866355127333326,
+      "empirical": 0.01885986328125,
+      "tolerance": 0.006438519007995025
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.0002677579272019333,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.0008279626351060572
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "event": [
+        "T2",
+        [
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 6.477243678557742e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00043827914922745144
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.24783073861784155,
+      "empirical": 0.2525634765625,
+      "tolerance": 0.020299457606935953
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.20812380961239302,
+      "empirical": 0.2030029296875,
+      "tolerance": 0.019090685421035168
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.03964316039006536,
+      "empirical": 0.03851318359375,
+      "tolerance": 0.009207257027405349
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.027662025328228538,
+      "empirical": 0.03070068359375,
+      "tolerance": 0.007748654869919009
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 0.03087917133992414,
+      "empirical": 0.029296875,
+      "tolerance": 0.008169956040927169
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.022291648837949457,
+      "empirical": 0.0216064453125,
+      "tolerance": 0.006981209557077617
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "b"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "B"
+        ]
+      ],
+      "exact": 4.448691681986307e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 2.0160102474985166e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "b"
+        ],
+        [
+          "d"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.16011540968669274,
+      "empirical": 0.161865234375,
+      "tolerance": 0.01725070964517374
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.1329804254083056,
+      "empirical": 0.13775634765625,
+      "tolerance": 0.015977609092829744
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.05811556742379458,
+      "empirical": 0.05712890625,
+      "tolerance": 0.011027996974313314
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.02700925706379766,
+      "empirical": 0.0289306640625,
+      "tolerance": 0.007659956586416218
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "b"
+        ],
+        [
+          "a"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.02065256155148602,
+      "empirical": 0.01971435546875,
+      "tolerance": 0.006727516056739408
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.015362922994871025,
+      "empirical": 0.01470947265625,
+      "tolerance": 0.005826260674408431
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "d"
+        ],
+        [
+          "a"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 3.4928036273721184e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "d"
+        ],
+        [
+          "b"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 1.5972899429669634e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "exact": 0.24224899513429352,
+      "empirical": 0.24603271484375,
+      "tolerance": 0.020144356318847482
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "exact": 0.07049474777255935,
+      "empirical": 0.0697021484375,
+      "tolerance": 0.01206004985356546
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "exact": 0.0704947477725603,
+      "empirical": 0.06719970703125,
+      "tolerance": 0.012060049853565534
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "exact": 0.04934632344079134,
+      "empirical": 0.05145263671875,
+      "tolerance": 0.010213695269792005
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "exact": 0.015388139690677868,
+      "empirical": 0.01708984375,
+      "tolerance": 0.005830916368720169
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.32408421510827023,
+      "empirical": 0.3314208984375,
+      "tolerance": 0.022000019312071566
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.061731151968402294,
+      "empirical": 0.0631103515625,
+      "tolerance": 0.011342282468463007
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 0.037986461521000874,
+      "empirical": 0.03839111328125,
+      "tolerance": 0.00902182501934054
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 0.03765487434296773,
+      "empirical": 0.0340576171875,
+      "tolerance": 0.008984166950263894
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.027422395876525466,
+      "empirical": 0.02679443359375,
+      "tolerance": 0.007716227569306658
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.013798662455279567,
+      "empirical": 0.012939453125,
+      "tolerance": 0.005529212231764337
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 7.138093054333398e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00045705494031858686
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "D",
+        [
+          [
+            "b"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A",
+          "B",
+          "C"
+        ]
+      ],
+      "exact": 1.4695057994348963e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "b"
+        ],
+        [
+          "d"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.24778039650507025,
+      "empirical": 0.2442626953125,
+      "tolerance": 0.020298079167696596
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.16521714897872813,
+      "empirical": 0.1676025390625,
+      "tolerance": 0.017469304675250083
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.08691295897766847,
+      "empirical": 0.08673095703125,
+      "tolerance": 0.013266072636587271
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.023922687413006304,
+      "empirical": 0.0234375,
+      "tolerance": 0.0072239266560950866
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.023517389321809377,
+      "empirical": 0.02313232421875,
+      "tolerance": 0.007164464941898912
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 0.018866355127332424,
+      "empirical": 0.01824951171875,
+      "tolerance": 0.006438519007994875
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A",
+          "B"
+        ]
+      ],
+      "exact": 5.78999946326969e-06,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "T2",
+        [
+          "d"
+        ],
+        [
+          "b"
+        ],
+        [
+          "C"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "exact": 1.8987203765446478e-05,
+      "empirical": 6.103515625e-05,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "exact": 0.28906712923271527,
+      "empirical": 0.29327392578125,
+      "tolerance": 0.021310839361855616
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "exact": 0.28906712923271527,
+      "empirical": 0.2879638671875,
+      "tolerance": 0.021310839361855616
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "exact": 0.06309981247068303,
+      "empirical": 0.06500244140625,
+      "tolerance": 0.011458335104109225
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "exact": 0.06309981247068208,
+      "empirical": 0.06329345703125,
+      "tolerance": 0.011458335104109147
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "exact": 0.06309981247068303,
+      "empirical": 0.06298828125,
+      "tolerance": 0.011458335104109225
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c",
+          "d"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.057876651642394576,
+      "empirical": 0.0557861328125,
+      "tolerance": 0.01100681888911911
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.04779393041758981,
+      "empirical": 0.049072265625,
+      "tolerance": 0.010060876899327028
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.015101712068799946,
+      "empirical": 0.01727294921875,
+      "tolerance": 0.005777796534631407
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.011640825127835385,
+      "empirical": 0.01226806640625,
+      "tolerance": 0.0050889806661660805
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "c"
+          ],
+          [
+            "b",
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.010995875656196447,
+      "empirical": 0.011962890625,
+      "tolerance": 0.004949305789947449
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "b",
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.011640825127835385,
+      "empirical": 0.0118408203125,
+      "tolerance": 0.0050889806661660805
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a"
+          ],
+          [
+            "c",
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.006179351673327787,
+      "empirical": 0.00701904296875,
+      "tolerance": 0.003734422663088478
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "D",
+        [
+          [
+            "a",
+            "b"
+          ],
+          [
+            "d"
+          ]
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.001612373679096762,
+      "empirical": 0.00164794921875,
+      "tolerance": 0.0019417533490912735
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "b"
+        ],
+        [
+          "d"
+        ],
+        [
+          "B"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.3994367072952125,
+      "empirical": 0.4017333984375,
+      "tolerance": 0.02301959591408341
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "c"
+        ],
+        [
+          "a"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.2997325571479111,
+      "empirical": 0.29571533203125,
+      "tolerance": 0.02153638304388305
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "a"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.1744679479778827,
+      "empirical": 0.1729736328125,
+      "tolerance": 0.017850630819348956
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "c"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.07479702217241374,
+      "empirical": 0.071533203125,
+      "tolerance": 0.012392138733558926
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "d"
+        ],
+        [
+          "b"
+        ],
+        [
+          "A"
+        ],
+        [
+          "B"
+        ]
+      ],
+      "exact": 0.05195104706762118,
+      "empirical": 0.054931640625,
+      "tolerance": 0.010463920568426505
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "A",
+          "B"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.048469742903309146,
+      "empirical": 0.0482177734375,
+      "tolerance": 0.010127754020669302
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "b",
+          "c"
+        ],
+        [
+          "d"
+        ],
+        [
+          "C"
+        ],
+        [
+          "A"
+        ]
+      ],
+      "exact": 0.0005399771972102005,
+      "empirical": 0.00048828125,
+      "tolerance": 0.0011499945977208547
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "T2",
+        [
+          "a"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "A"
+        ],
+        [
+          "C"
+        ]
+      ],
+      "exact": 0.0006449494716390817,
+      "empirical": 0.0003662109375,
+      "tolerance": 0.0012510819325064937
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "exact": 0.04165214112072574,
+      "empirical": 0.04229736328125,
+      "tolerance": 0.00942633172762929
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "b"
+        ]
+      ],
+      "exact": 0.04053966295819704,
+      "empirical": 0.0416259765625,
+      "tolerance": 0.009305778544504307
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "c"
+        ]
+      ],
+      "exact": 0.04165214112072574,
+      "empirical": 0.0396728515625,
+      "tolerance": 0.00942633172762929
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "exact": 0.03215964147039413,
+      "empirical": 0.031005859375,
+      "tolerance": 0.00833090632424627
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "c"
+        ],
+        [
+          "a",
+          "c"
+        ]
+      ],
+      "exact": 0.016829742485369743,
+      "empirical": 0.016845703125,
+      "tolerance": 0.006090716790883973
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "c"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "d"
+        ]
+      ],
+      "exact": 0.016829742485369743,
+      "empirical": 0.01666259765625,
+      "tolerance": 0.006090716790883973
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "b",
+          "c"
+        ],
+        [
+          "b",
+          "d"
+        ],
+        [
+          "d"
+        ]
+      ],
+      "exact": 0.0068085886584608474,
+      "empirical": 0.00640869140625,
+      "tolerance": 0.003915697195411028
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "event": [
+        "X",
+        [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a",
+          "b",
+          "d"
+        ],
+        [
+          "b",
+          "c",
+          "d"
+        ],
+        [
+          "a"
+        ]
+      ],
+      "exact": 0.0,
+      "empirical": 0,
+      "tolerance": 0.00042724609375
+    }
+  ],
+  "contracts": [
+    {
+      "mode": "conditional",
+      "initial_eta": 0.0,
+      "roots": 5,
+      "supports": 88,
+      "objective": -6.427654651127364
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 0.3,
+      "roots": 5,
+      "supports": 172,
+      "objective": -6.220506720594869
+    },
+    {
+      "mode": "conditional",
+      "initial_eta": 1.0,
+      "roots": 5,
+      "supports": 116,
+      "objective": -6.427654651127364
+    },
+    {
+      "mode": "marginal",
+      "initial_eta": 0.3,
+      "roots": 5,
+      "supports": 103,
+      "objective": -5.3804919884188145
+    }
+  ]
+}

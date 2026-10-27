@@ -1,0 +1,12 @@
+{
+  "scope": "Add non-adoption verdict; numerical results and figures unchanged",
+  "report_before_sha256": "f4ed5282214108a5a947684d6be22b2fd7cf6123ad432e588eb31e71dfa4dc83",
+  "report_after_sha256": "a80ba4802dc457fe7cb958b64a834f5f4ce38d5160955a8eebfb2d70b71ff35e",
+  "archived": "benchmarks/results/dtlx-decoder-20261027/presentation-before-verdict/dtlx_decoder_improvement_20261027.md",
+  "PNG_visual_QA": [
+    "overview: passed",
+    "selectivity: passed"
+  ],
+  "pipeline_source_archive": "benchmarks/results/dtlx-decoder-20261027/pipeline-source",
+  "native_source_archive": "benchmarks/results/dtlx-decoder-20261027/source-after"
+}

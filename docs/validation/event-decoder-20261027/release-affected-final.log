@@ -1,0 +1,13 @@
+Test project /opt/benchmark/user/repos/aioi/build-event-decoder-20261027
+    Start  1: event_decision_signature
+1/4 Test  #1: event_decision_signature .........   Passed    0.11 sec
+    Start  3: event_decision_contract
+2/4 Test  #3: event_decision_contract ..........   Passed    0.08 sec
+    Start 59: event_decision_reference
+3/4 Test #59: event_decision_reference .........   Passed    2.76 sec
+    Start 60: event_sampled_reference
+4/4 Test #60: event_sampled_reference ..........   Passed    2.81 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =   5.76 sec

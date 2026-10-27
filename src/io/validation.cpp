@@ -50,7 +50,7 @@ std::optional<std::vector<double>> metadata_ages(const Table& table, const Tree&
 ValidationReport validate_inputs(const ValidationOptions& options) {
     choice(options.species_units,{std::string("time"),std::string("coalescent"),std::string("topology"),std::string("substitutions")},"species units");
     choice(options.dtl_mode,{std::string("auto"),std::string("dated"),std::string("undated")},"DTL mode");
-    choice(options.reconciliation,{std::string("none"),std::string("DL"),std::string("DTL"),std::string("DTLX")},"reconciliation");
+    choice(options.reconciliation,{std::string("none"),std::string("DL"),std::string("DLX"),std::string("DTL"),std::string("DTLX")},"reconciliation");
     choice(options.discordance_model,{std::string("X1")},"discordance model");
     choice(options.origin,{std::string("uniform"),std::string("crown")},"origin");
     choice(options.ascertainment,{std::string("at-least-one"),std::string("none")},"ascertainment");
@@ -139,7 +139,7 @@ std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
 std::string validation_json(const ValidationReport& report) {
     std::ostringstream out;
     out << std::setprecision(17);
-    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.21-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
+    out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.22-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
     out << ",\n  \"report_kind\": \"validation\",\n  \"status\": \"valid\",\n  \"validation_scope\": \"input_and_model_syntax\",\n  \"analysis_supported\": false,\n";
     out << "  \"datatype\": " << json_string(datatype_name(report.alignment.datatype)) << ",\n  \"model\": " << json_string(report.model.text);
     out << ",\n  \"resolved_frequency_mode\": " << json_string(report.model.frequencies) << ",\n  \"species_count\": " << report.species_tree.leaf_labels().size();

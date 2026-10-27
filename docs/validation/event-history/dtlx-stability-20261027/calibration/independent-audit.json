@@ -1,0 +1,232 @@
+{
+  "status": "passed",
+  "phase": "calibration",
+  "independent_selected_states": 44,
+  "root_likelihoods": 586,
+  "max_scalar_or_weight_error": 1.0622613899613498e-12,
+  "selected_state_checks": [
+    {
+      "dataset": "calibration:S-000-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:S-001-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:S-002-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:S-003-s16",
+      "roots": 15,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:S-004-s8",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:S-005-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:DL-000-s8",
+      "roots": 11,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:DL-001-s16",
+      "roots": 9,
+      "weight_max_error": 1.7763568394002505e-15
+    },
+    {
+      "dataset": "calibration:DL-002-s8",
+      "roots": 7,
+      "weight_max_error": 4.440892098500626e-16
+    },
+    {
+      "dataset": "calibration:DL-003-s16",
+      "roots": 17,
+      "weight_max_error": 1.1102230246251565e-15
+    },
+    {
+      "dataset": "calibration:DL-004-s8",
+      "roots": 19,
+      "weight_max_error": 5.995204332975845e-15
+    },
+    {
+      "dataset": "calibration:DL-005-s16",
+      "roots": 13,
+      "weight_max_error": 9.992007221626409e-16
+    },
+    {
+      "dataset": "calibration:DTL-000-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:DTL-001-s16",
+      "roots": 21,
+      "weight_max_error": 3.4416913763379853e-15
+    },
+    {
+      "dataset": "calibration:DTL-002-s8",
+      "roots": 11,
+      "weight_max_error": 1.1102230246251565e-16
+    },
+    {
+      "dataset": "calibration:DTL-003-s16",
+      "roots": 25,
+      "weight_max_error": 4.440892098500626e-16
+    },
+    {
+      "dataset": "calibration:DTL-004-s8",
+      "roots": 19,
+      "weight_max_error": 2.248201624865942e-15
+    },
+    {
+      "dataset": "calibration:DTL-005-s16",
+      "roots": 13,
+      "weight_max_error": 5.88418203051333e-15
+    },
+    {
+      "dataset": "calibration:X-000-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:X-001-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:X-002-s8",
+      "roots": 13,
+      "weight_max_error": 5.551115123125783e-16
+    },
+    {
+      "dataset": "calibration:X-003-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:X-004-s8",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:X-005-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "calibration:DLX-000-s8",
+      "roots": 7,
+      "weight_max_error": 4.440892098500626e-16
+    },
+    {
+      "dataset": "calibration:DLX-001-s16",
+      "roots": 15,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "calibration:DLX-002-s8",
+      "roots": 7,
+      "weight_max_error": 1.2212453270876722e-15
+    },
+    {
+      "dataset": "calibration:DLX-003-s16",
+      "roots": 13,
+      "weight_max_error": 1.5543122344752192e-15
+    },
+    {
+      "dataset": "calibration:DLX-004-s8",
+      "roots": 17,
+      "weight_max_error": 4.218847493575595e-15
+    },
+    {
+      "dataset": "calibration:DLX-005-s16",
+      "roots": 11,
+      "weight_max_error": 6.661338147750939e-16
+    },
+    {
+      "dataset": "calibration:DTLX-000-s8",
+      "roots": 19,
+      "weight_max_error": 5.689893001203927e-16
+    },
+    {
+      "dataset": "calibration:DTLX-001-s16",
+      "roots": 11,
+      "weight_max_error": 8.604228440844963e-16
+    },
+    {
+      "dataset": "calibration:DTLX-002-s8",
+      "roots": 19,
+      "weight_max_error": 6.938893903907228e-16
+    },
+    {
+      "dataset": "calibration:DTLX-003-s16",
+      "roots": 7,
+      "weight_max_error": 2.0816681711721685e-16
+    },
+    {
+      "dataset": "calibration:DTLX-004-s8",
+      "roots": 5,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "calibration:DTLX-005-s16",
+      "roots": 9,
+      "weight_max_error": 2.67841304690819e-15
+    },
+    {
+      "dataset": "calibration:DCSstress-000-s8",
+      "roots": 17,
+      "weight_max_error": 1.5543122344752192e-15
+    },
+    {
+      "dataset": "calibration:DCSstress-001-s16",
+      "roots": 27,
+      "weight_max_error": 3.6637359812630166e-15
+    },
+    {
+      "dataset": "calibration:DCSstress-002-s8",
+      "roots": 19,
+      "weight_max_error": 1.887379141862766e-15
+    },
+    {
+      "dataset": "calibration:DCSstress-003-s16",
+      "roots": 27,
+      "weight_max_error": 1.7430501486614958e-14
+    },
+    {
+      "dataset": "calibration:DCSstress-004-s8",
+      "roots": 25,
+      "weight_max_error": 1.1102230246251565e-14
+    },
+    {
+      "dataset": "calibration:DCSstress-005-s16",
+      "roots": 23,
+      "weight_max_error": 4.884981308350689e-15
+    },
+    {
+      "dataset": "calibration:DCSstress-006-s8",
+      "roots": 17,
+      "weight_max_error": 5.273559366969494e-16
+    },
+    {
+      "dataset": "calibration:DCSstress-007-s16",
+      "roots": 19,
+      "weight_max_error": 5.828670879282072e-16
+    }
+  ],
+  "default_old_new_exact_cases": [],
+  "native_source_files": 156,
+  "original_bundle_hashes_checked": 21
+}

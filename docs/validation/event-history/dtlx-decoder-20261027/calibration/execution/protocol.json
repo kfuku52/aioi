@@ -1,0 +1,1435 @@
+{
+  "started_at": "2026-10-26T21:25:02.103849+00:00",
+  "phase": "calibration",
+  "design": {
+    "schema": "aioi-legal-sampled-decoder-study-1",
+    "registered_date_jst": "2026-10-27",
+    "calibration_seed": 2026102701,
+    "confirmation_seed": 2026102781,
+    "regimes": [
+      "S",
+      "DL",
+      "DTL",
+      "X",
+      "DLX",
+      "DTLX",
+      "DCSstress"
+    ],
+    "calibration_families_per_regime": 6,
+    "calibration_stress_families": 8,
+    "confirmation_families_per_regime": 16,
+    "confirmation_stress_families": 24,
+    "species_sizes": [
+      8,
+      16
+    ],
+    "gene_admission": [
+      4,
+      16
+    ],
+    "stress_gene_admission": [
+      6,
+      16
+    ],
+    "minimum_observed_species": 4,
+    "sites": 1000,
+    "rates": {
+      "D": 0.25,
+      "T": 0.2,
+      "L": 0.35
+    },
+    "stress_rates": {
+      "D": 0.5,
+      "T": 0.03,
+      "L": 0.65
+    },
+    "eta_positive": [
+      0.15,
+      0.5
+    ],
+    "stress_eta": 0.35,
+    "rho": 1,
+    "calibration_grid": {
+      "mode": [
+        "conditional"
+      ],
+      "x_penalty": [
+        0.0,
+        0.5
+      ],
+      "draws": 512,
+      "refit_rounds": 1,
+      "event_seed": 0,
+      "x_beta": [
+        1.0,
+        2.0,
+        4.0
+      ],
+      "decoder": [
+        "sampled"
+      ],
+      "candidates": 128
+    },
+    "selection": {
+      "minimum_completion": 1.0,
+      "D_recall_margin": 0.03,
+      "X_recall_margin": 0.0,
+      "T2_F1_margin": 0.02,
+      "selectivity_margin": 0.0,
+      "groups": [
+        "IID",
+        "DCSstress",
+        "per_regime_with_at_least_5_true_events"
+      ],
+      "recall_reference": "maximum of opt-in v1 and unpenalized ML in each group",
+      "primary": "strict_T2_F1 among qualified sampled candidates",
+      "tie_break": "X recall, low-DCS selectivity, D recall, lower penalty, lower beta",
+      "if_no_guard_eligible": "minimum summed guard shortfall, then primary; explicitly unqualified, experimental only"
+    },
+    "confirmation_methods": [
+      "GeneRax_DL",
+      "GeneRax_DTL",
+      "aioi_DL",
+      "aioi_DTL",
+      "aioi_DTLX_ML",
+      "aioi_DTLX_before",
+      "aioi_DTLX_after"
+    ],
+    "repetitions": 3,
+    "warmups": 1,
+    "workers": 1,
+    "wall_seconds": 60,
+    "aioi_max_evaluations": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0,
+    "timing": "serial whole command including posterior + independent legal candidate draws; three cyclic repeats, one warmup; rotation balanced across families; no concurrent build/test/analysis",
+    "accuracy": "one deterministic scientific output per input; repeated timings and correlated outputs are not extra families; separate IID and conditional stress rows",
+    "cohort_admission": "metadata/gene count only; no event accuracy or inferred-DCS selection; all rejections retained",
+    "separation": "no confirmation execution before calibration selection file and engine/library freeze; never retune on confirmation",
+    "standing_five": "fresh fair_compare.py actual new binary, original112-input scope, separate from independent confirmation",
+    "calibration_variants": [
+      {
+        "name": "aioi_DTL",
+        "engine": "before",
+        "model": "aioi_DTL",
+        "mode": "off",
+        "penalty": 0.0
+      },
+      {
+        "name": "aioi_DTLX_ML",
+        "engine": "before",
+        "model": "aioi_DTLX",
+        "mode": "off",
+        "penalty": 0.0
+      },
+      {
+        "name": "aioi_DTLX_before",
+        "engine": "before",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 1.0
+      },
+      {
+        "name": "sampled_p0_b1",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.0,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 1.0
+      },
+      {
+        "name": "sampled_p0_b2",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.0,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 2.0
+      },
+      {
+        "name": "sampled_p0_b4",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.0,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 4.0
+      },
+      {
+        "name": "sampled_p0.5_b1",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.5,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 1.0
+      },
+      {
+        "name": "sampled_p0.5_b2",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.5,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 2.0
+      },
+      {
+        "name": "sampled_p0.5_b4",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 0.5,
+        "decoder": "sampled",
+        "candidates": 128,
+        "x_beta": 4.0
+      },
+      {
+        "name": "corrected_viterbi_p1",
+        "engine": "after",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 1.0
+      }
+    ],
+    "confirmation_variants": {
+      "aioi_DTL": {
+        "name": "aioi_DTL",
+        "engine": "before",
+        "model": "aioi_DTL",
+        "mode": "off",
+        "penalty": 0.0
+      },
+      "aioi_DTLX_ML": {
+        "name": "aioi_DTLX_ML",
+        "engine": "before",
+        "model": "aioi_DTLX",
+        "mode": "off",
+        "penalty": 0.0
+      },
+      "aioi_DTLX_before": {
+        "name": "aioi_DTLX_before",
+        "engine": "before",
+        "model": "aioi_DTLX",
+        "mode": "conditional",
+        "penalty": 1.0
+      }
+    },
+    "amendment": "Before any calibration/confirmation inference: add the corrected legacy Viterbi-only decoder as a diagnostic ablation; sampled candidates remain the only selectable candidates. X sampler/oracle remainder corrected to outer H minus target G join. No generated inputs changed."
+  },
+  "design_sha256": "c0fcc2cc15f973a216a663c4cf8bcdb9c1ccfa766452742ddc4e435a6db95862",
+  "config": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration",
+        "select": "all",
+        "namespace": "calibration"
+      }
+    ],
+    "budget_seconds": 60,
+    "aioi_total_cap": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0
+  },
+  "datasets": [
+    {
+      "id": "calibration:S-000-s8",
+      "family": "calibration:S-000-s8",
+      "suite": "S",
+      "regime": "S",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 5,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/G.nwk",
+      "original_id": "S-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S8\ng003 S10\ng004 S11\n"
+    },
+    {
+      "id": "calibration:S-001-s16",
+      "family": "calibration:S-001-s16",
+      "suite": "S",
+      "regime": "S",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 4,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/G.nwk",
+      "original_id": "S-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S12\ng001 S13\ng002 S14\ng003 S15\n"
+    },
+    {
+      "id": "calibration:S-002-s8",
+      "family": "calibration:S-002-s8",
+      "suite": "S",
+      "regime": "S",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 4,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/G.nwk",
+      "original_id": "S-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S9\ng003 S6\n"
+    },
+    {
+      "id": "calibration:S-003-s16",
+      "family": "calibration:S-003-s16",
+      "suite": "S",
+      "regime": "S",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 15,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/G.nwk",
+      "original_id": "S-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S28\ng001 S29\ng002 S19\ng003 S13\ng004 S26\ng005 S27\ng006 S24\ng007 S25\ng008 S23\ng009 S17\ng010 S14\ng011 S7\ng012 S30\ng013 S31\ng014 S21\n"
+    },
+    {
+      "id": "calibration:S-004-s8",
+      "family": "calibration:S-004-s8",
+      "suite": "S",
+      "regime": "S",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 8,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/G.nwk",
+      "original_id": "S-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S6\ng001 S7\ng002 S14\ng003 S15\ng004 S12\ng005 S13\ng006 S10\ng007 S9\n"
+    },
+    {
+      "id": "calibration:S-005-s16",
+      "family": "calibration:S-005-s16",
+      "suite": "S",
+      "regime": "S",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 4,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/G.nwk",
+      "original_id": "S-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/S-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S30\ng001 S31\ng002 S28\ng003 S18\n"
+    },
+    {
+      "id": "calibration:DL-000-s8",
+      "family": "calibration:DL-000-s8",
+      "suite": "DL",
+      "regime": "DL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 5,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/G.nwk",
+      "original_id": "DL-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S12\ng001 S13\ng002 S11\ng003 S12\ng004 S8\n"
+    },
+    {
+      "id": "calibration:DL-001-s16",
+      "family": "calibration:DL-001-s16",
+      "suite": "DL",
+      "regime": "DL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 9,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/G.nwk",
+      "original_id": "DL-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S28\ng001 S29\ng002 S19\ng003 S19\ng004 S19\ng005 S24\ng006 S25\ng007 S22\ng008 S17\n"
+    },
+    {
+      "id": "calibration:DL-002-s8",
+      "family": "calibration:DL-002-s8",
+      "suite": "DL",
+      "regime": "DL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 7,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/G.nwk",
+      "original_id": "DL-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S9\ng001 S6\ng002 S12\ng003 S13\ng004 S10\ng005 S14\ng006 S15\n"
+    },
+    {
+      "id": "calibration:DL-003-s16",
+      "family": "calibration:DL-003-s16",
+      "suite": "DL",
+      "regime": "DL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 10,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/G.nwk",
+      "original_id": "DL-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S29\ng001 S26\ng002 S13\ng003 S22\ng004 S16\ng005 S22\ng006 S16\ng007 S18\ng008 S18\ng009 S19\n"
+    },
+    {
+      "id": "calibration:DL-004-s8",
+      "family": "calibration:DL-004-s8",
+      "suite": "DL",
+      "regime": "DL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 8,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/G.nwk",
+      "original_id": "DL-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S12\ng001 S10\ng002 S14\ng003 S14\ng004 S12\ng005 S13\ng006 S10\ng007 S15\n"
+    },
+    {
+      "id": "calibration:DL-005-s16",
+      "family": "calibration:DL-005-s16",
+      "suite": "DL",
+      "regime": "DL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 6,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/G.nwk",
+      "original_id": "DL-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DL-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S11\ng001 S26\ng002 S27\ng003 S29\ng004 S29\ng005 S11\n"
+    },
+    {
+      "id": "calibration:DTL-000-s8",
+      "family": "calibration:DTL-000-s8",
+      "suite": "DTL",
+      "regime": "DTL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 8,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/G.nwk",
+      "original_id": "DTL-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S14\ng003 S13\ng004 S6\ng005 S6\ng006 S13\ng007 S15\n"
+    },
+    {
+      "id": "calibration:DTL-001-s16",
+      "family": "calibration:DTL-001-s16",
+      "suite": "DTL",
+      "regime": "DTL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 13,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/G.nwk",
+      "original_id": "DTL-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S16\ng001 S24\ng002 S25\ng003 S26\ng004 S27\ng005 S26\ng006 S16\ng007 S26\ng008 S27\ng009 S28\ng010 S26\ng011 S27\ng012 S14\n"
+    },
+    {
+      "id": "calibration:DTL-002-s8",
+      "family": "calibration:DTL-002-s8",
+      "suite": "DTL",
+      "regime": "DTL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 7,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/G.nwk",
+      "original_id": "DTL-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S15\ng001 S8\ng002 S9\ng003 S8\ng004 S10\ng005 S9\ng006 S4\n"
+    },
+    {
+      "id": "calibration:DTL-003-s16",
+      "family": "calibration:DTL-003-s16",
+      "suite": "DTL",
+      "regime": "DTL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 7,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/G.nwk",
+      "original_id": "DTL-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S23\ng001 S13\ng002 S26\ng003 S27\ng004 S6\ng005 S6\ng006 S23\n"
+    },
+    {
+      "id": "calibration:DTL-004-s8",
+      "family": "calibration:DTL-004-s8",
+      "suite": "DTL",
+      "regime": "DTL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 6,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/G.nwk",
+      "original_id": "DTL-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S8\ng003 S6\ng004 S9\ng005 S9\n"
+    },
+    {
+      "id": "calibration:DTL-005-s16",
+      "family": "calibration:DTL-005-s16",
+      "suite": "DTL",
+      "regime": "DTL",
+      "eta_true": 0.0,
+      "sites": 1000,
+      "genes": 9,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/G.nwk",
+      "original_id": "DTL-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTL-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S28\ng001 S29\ng002 S31\ng003 S28\ng004 S23\ng005 S27\ng006 S27\ng007 S27\ng008 S27\n"
+    },
+    {
+      "id": "calibration:X-000-s8",
+      "family": "calibration:X-000-s8",
+      "suite": "X",
+      "regime": "X",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 4,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/G.nwk",
+      "original_id": "X-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S10\ng001 S11\ng002 S12\ng003 S13\n"
+    },
+    {
+      "id": "calibration:X-001-s16",
+      "family": "calibration:X-001-s16",
+      "suite": "X",
+      "regime": "X",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 6,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/G.nwk",
+      "original_id": "X-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S16\ng001 S17\ng002 S11\ng003 S18\ng004 S19\ng005 S14\n"
+    },
+    {
+      "id": "calibration:X-002-s8",
+      "family": "calibration:X-002-s8",
+      "suite": "X",
+      "regime": "X",
+      "eta_true": 0.5,
+      "sites": 1000,
+      "genes": 8,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/G.nwk",
+      "original_id": "X-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S9\ng003 S6\ng004 S10\ng005 S11\ng006 S12\ng007 S13\n"
+    },
+    {
+      "id": "calibration:X-003-s16",
+      "family": "calibration:X-003-s16",
+      "suite": "X",
+      "regime": "X",
+      "eta_true": 0.5,
+      "sites": 1000,
+      "genes": 8,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/G.nwk",
+      "original_id": "X-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S22\ng001 S23\ng002 S26\ng003 S27\ng004 S16\ng005 S17\ng006 S30\ng007 S31\n"
+    },
+    {
+      "id": "calibration:X-004-s8",
+      "family": "calibration:X-004-s8",
+      "suite": "X",
+      "regime": "X",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 4,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/G.nwk",
+      "original_id": "X-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S13\ng003 S10\n"
+    },
+    {
+      "id": "calibration:X-005-s16",
+      "family": "calibration:X-005-s16",
+      "suite": "X",
+      "regime": "X",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 9,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/G.nwk",
+      "original_id": "X-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/X-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S22\ng003 S23\ng004 S16\ng005 S10\ng006 S30\ng007 S31\ng008 S18\n"
+    },
+    {
+      "id": "calibration:DLX-000-s8",
+      "family": "calibration:DLX-000-s8",
+      "suite": "DLX",
+      "regime": "DLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 8,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/G.nwk",
+      "original_id": "DLX-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S10\ng001 S11\ng002 S10\ng003 S11\ng004 S10\ng005 S11\ng006 S15\ng007 S5\n"
+    },
+    {
+      "id": "calibration:DLX-001-s16",
+      "family": "calibration:DLX-001-s16",
+      "suite": "DLX",
+      "regime": "DLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 8,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/G.nwk",
+      "original_id": "DLX-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S24\ng001 S24\ng002 S24\ng003 S24\ng004 S31\ng005 S26\ng006 S24\ng007 S8\n"
+    },
+    {
+      "id": "calibration:DLX-002-s8",
+      "family": "calibration:DLX-002-s8",
+      "suite": "DLX",
+      "regime": "DLX",
+      "eta_true": 0.5,
+      "sites": 1000,
+      "genes": 7,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/G.nwk",
+      "original_id": "DLX-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S4\ng001 S5\ng002 S14\ng003 S15\ng004 S12\ng005 S7\ng006 S7\n"
+    },
+    {
+      "id": "calibration:DLX-003-s16",
+      "family": "calibration:DLX-003-s16",
+      "suite": "DLX",
+      "regime": "DLX",
+      "eta_true": 0.5,
+      "sites": 1000,
+      "genes": 11,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/G.nwk",
+      "original_id": "DLX-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S28\ng001 S29\ng002 S14\ng003 S26\ng004 S23\ng005 S24\ng006 S25\ng007 S24\ng008 S24\ng009 S25\ng010 S20\n"
+    },
+    {
+      "id": "calibration:DLX-004-s8",
+      "family": "calibration:DLX-004-s8",
+      "suite": "DLX",
+      "regime": "DLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 9,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/G.nwk",
+      "original_id": "DLX-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S13\ng001 S11\ng002 S4\ng003 S9\ng004 S9\ng005 S8\ng006 S8\ng007 S9\ng008 S14\n"
+    },
+    {
+      "id": "calibration:DLX-005-s16",
+      "family": "calibration:DLX-005-s16",
+      "suite": "DLX",
+      "regime": "DLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 5,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/G.nwk",
+      "original_id": "DLX-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DLX-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S10\ng001 S11\ng002 S10\ng003 S12\ng004 S13\n"
+    },
+    {
+      "id": "calibration:DTLX-000-s8",
+      "family": "calibration:DTLX-000-s8",
+      "suite": "DTLX",
+      "regime": "DTLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 5,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/G.nwk",
+      "original_id": "DTLX-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S15\ng001 S12\ng002 S15\ng003 S10\ng004 S11\n"
+    },
+    {
+      "id": "calibration:DTLX-001-s16",
+      "family": "calibration:DTLX-001-s16",
+      "suite": "DTLX",
+      "regime": "DTLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 7,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/G.nwk",
+      "original_id": "DTLX-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S18\ng001 S25\ng002 S30\ng003 S26\ng004 S23\ng005 S23\ng006 S18\n"
+    },
+    {
+      "id": "calibration:DTLX-002-s8",
+      "family": "calibration:DTLX-002-s8",
+      "suite": "DTLX",
+      "regime": "DTLX",
+      "eta_true": 0.5,
+      "sites": 1000,
+      "genes": 9,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/G.nwk",
+      "original_id": "DTLX-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S11\ng002 S7\ng003 S5\ng004 S7\ng005 S15\ng006 S12\ng007 S5\ng008 S8\n"
+    },
+    {
+      "id": "calibration:DTLX-003-s16",
+      "family": "calibration:DTLX-003-s16",
+      "suite": "DTLX",
+      "regime": "DTLX",
+      "eta_true": 0.5,
+      "sites": 1000,
+      "genes": 11,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/G.nwk",
+      "original_id": "DTLX-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S18\ng001 S10\ng002 S18\ng003 S19\ng004 S10\ng005 S14\ng006 S28\ng007 S29\ng008 S15\ng009 S29\ng010 S10\n"
+    },
+    {
+      "id": "calibration:DTLX-004-s8",
+      "family": "calibration:DTLX-004-s8",
+      "suite": "DTLX",
+      "regime": "DTLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 6,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/G.nwk",
+      "original_id": "DTLX-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S12\ng001 S12\ng002 S13\ng003 S6\ng004 S9\ng005 S9\n"
+    },
+    {
+      "id": "calibration:DTLX-005-s16",
+      "family": "calibration:DTLX-005-s16",
+      "suite": "DTLX",
+      "regime": "DTLX",
+      "eta_true": 0.15,
+      "sites": 1000,
+      "genes": 11,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/G.nwk",
+      "original_id": "DTLX-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DTLX-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S20\ng001 S21\ng002 S18\ng003 S24\ng004 S27\ng005 S21\ng006 S13\ng007 S20\ng008 S30\ng009 S31\ng010 S21\n"
+    },
+    {
+      "id": "calibration:DCSstress-000-s8",
+      "family": "calibration:DCSstress-000-s8",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 15,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/G.nwk",
+      "original_id": "DCSstress-000-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-000-s8/G.nwk"
+      },
+      "mapping_link": "g000 S13\ng001 S13\ng002 S12\ng003 S13\ng004 S12\ng005 S13\ng006 S14\ng007 S14\ng008 S14\ng009 S14\ng010 S15\ng011 S14\ng012 S15\ng013 S8\ng014 S9\n"
+    },
+    {
+      "id": "calibration:DCSstress-001-s16",
+      "family": "calibration:DCSstress-001-s16",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 6,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/G.nwk",
+      "original_id": "DCSstress-001-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-001-s16/G.nwk"
+      },
+      "mapping_link": "g000 S22\ng001 S23\ng002 S23\ng003 S26\ng004 S27\ng005 S29\n"
+    },
+    {
+      "id": "calibration:DCSstress-002-s8",
+      "family": "calibration:DCSstress-002-s8",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 8,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/G.nwk",
+      "original_id": "DCSstress-002-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-002-s8/G.nwk"
+      },
+      "mapping_link": "g000 S8\ng001 S9\ng002 S9\ng003 S9\ng004 S10\ng005 S12\ng006 S13\ng007 S10\n"
+    },
+    {
+      "id": "calibration:DCSstress-003-s16",
+      "family": "calibration:DCSstress-003-s16",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 9,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/G.nwk",
+      "original_id": "DCSstress-003-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-003-s16/G.nwk"
+      },
+      "mapping_link": "g000 S30\ng001 S31\ng002 S30\ng003 S31\ng004 S30\ng005 S30\ng006 S17\ng007 S14\ng008 S11\n"
+    },
+    {
+      "id": "calibration:DCSstress-004-s8",
+      "family": "calibration:DCSstress-004-s8",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 14,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/G.nwk",
+      "original_id": "DCSstress-004-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-004-s8/G.nwk"
+      },
+      "mapping_link": "g000 S14\ng001 S15\ng002 S14\ng003 S14\ng004 S15\ng005 S10\ng006 S14\ng007 S14\ng008 S15\ng009 S6\ng010 S8\ng011 S9\ng012 S8\ng013 S8\n"
+    },
+    {
+      "id": "calibration:DCSstress-005-s16",
+      "family": "calibration:DCSstress-005-s16",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 16,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/G.nwk",
+      "original_id": "DCSstress-005-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-005-s16/G.nwk"
+      },
+      "mapping_link": "g000 S12\ng001 S12\ng002 S13\ng003 S12\ng004 S12\ng005 S12\ng006 S12\ng007 S13\ng008 S20\ng009 S21\ng010 S30\ng011 S31\ng012 S28\ng013 S29\ng014 S16\ng015 S11\n"
+    },
+    {
+      "id": "calibration:DCSstress-006-s8",
+      "family": "calibration:DCSstress-006-s8",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 15,
+      "species": 8,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/G.nwk",
+      "original_id": "DCSstress-006-s8",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-006-s8/G.nwk"
+      },
+      "mapping_link": "g000 S8\ng001 S8\ng002 S8\ng003 S11\ng004 S11\ng005 S15\ng006 S10\ng007 S11\ng008 S14\ng009 S15\ng010 S15\ng011 S15\ng012 S14\ng013 S15\ng014 S14\n"
+    },
+    {
+      "id": "calibration:DCSstress-007-s16",
+      "family": "calibration:DCSstress-007-s16",
+      "suite": "DCSstress",
+      "regime": "DCSstress",
+      "eta_true": 0.35,
+      "sites": 1000,
+      "genes": 12,
+      "species": 16,
+      "model": "JC",
+      "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/alignment.fasta",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/NJ.nwk",
+      "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/G.nwk",
+      "original_id": "DCSstress-007-s16",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/species.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/mapping.tsv",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/NJ.nwk",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/alignment.fasta",
+        "truth": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-decoder-20261027/calibration/data/DCSstress-007-s16/G.nwk"
+      },
+      "mapping_link": "g000 S17\ng001 S28\ng002 S28\ng003 S23\ng004 S28\ng005 S28\ng006 S28\ng007 S23\ng008 S23\ng009 S28\ng010 S29\ng011 S23\n"
+    }
+  ],
+  "choices": [
+    {
+      "name": "aioi_DTL",
+      "engine": "before",
+      "model": "aioi_DTL",
+      "mode": "off",
+      "penalty": 0.0
+    },
+    {
+      "name": "aioi_DTLX_ML",
+      "engine": "before",
+      "model": "aioi_DTLX",
+      "mode": "off",
+      "penalty": 0.0
+    },
+    {
+      "name": "aioi_DTLX_before",
+      "engine": "before",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 1.0
+    },
+    {
+      "name": "sampled_p0_b1",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.0,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 1.0
+    },
+    {
+      "name": "sampled_p0_b2",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.0,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 2.0
+    },
+    {
+      "name": "sampled_p0_b4",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.0,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 4.0
+    },
+    {
+      "name": "sampled_p0.5_b1",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.5,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 1.0
+    },
+    {
+      "name": "sampled_p0.5_b2",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.5,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 2.0
+    },
+    {
+      "name": "sampled_p0.5_b4",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.5,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 4.0
+    },
+    {
+      "name": "corrected_viterbi_p1",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 1.0
+    }
+  ],
+  "engines": {
+    "before": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/aioi",
+      "executable_sha256": "326d94c4914fd398f41add581bb8079fae4a56820984a6a1142f2da9e55d555b",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/lib/libhmsbeagle-cpu.41.so": "d8584aaf686fb38069a8e208797e5f1786ed124210dd13a54924ee0733f3a5fa",
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      },
+      "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+    },
+    "after": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/build-event-decoder-20261027/aioi",
+      "executable_sha256": "b1f74d3759f700591094d258aca54c367498d99533c9133e47f14d3696cafb48",
+      "libraries": {
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-20261027/lib/libhmsbeagle-cpu.41.so": "83c2f554622d56cfa3db5681994ab92a46e24ec35b3a1e31d8eb0a0230650aca",
+        "/opt/benchmark/user/repos/aioi/build-event-decoder-20261027/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+      },
+      "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-release-fixed-dlx-20261025/bin/generax",
+      "executable_sha256": "cf0ba7204cff5daf5ca3a34933f6293d048e92d3ea2a81a5fb32194b909a744d",
+      "libraries": {},
+      "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "selection_sha256": null,
+  "collector_sha256": "75b4349f3da21f15306f97fef445e2fc77b37a9b21f6a2b5f8fd175727021004",
+  "execute_sha256": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224",
+  "background": "pre-existing long-running aioi pid7913 preserved; no idle-host claim",
+  "evaluation_ceiling": "1e7 primary native evaluations; auxiliary root-mixture refit evaluations reported separately; common60s whole-command wall deadline",
+  "timing": "No build/test/analysis during serial confirmation; one worker; no historical timing reuse"
+}

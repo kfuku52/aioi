@@ -9,6 +9,12 @@
 #include <vector>
 
 namespace aioi {
+inline bool reconciliation_has_x1(std::string_view model) noexcept {
+    return model=="DLX"||model=="DTLX";
+}
+inline bool reconciliation_has_transfer(std::string_view model) noexcept {
+    return model=="DTL"||model=="DTLX";
+}
 enum class Datatype { dna, aa, codon };
 std::string datatype_name(Datatype datatype);
 struct Alignment {

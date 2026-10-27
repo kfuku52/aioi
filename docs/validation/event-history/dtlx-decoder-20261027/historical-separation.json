@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "historical": [
+    {
+      "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/dlx-six-20261025-main/datasets.json",
+      "inputs": 144,
+      "overlap": 0
+    },
+    {
+      "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-improvement-20261026/calibration/datasets.json",
+      "inputs": 44,
+      "overlap": 0
+    },
+    {
+      "source": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-improvement-20261026/confirmation/datasets.json",
+      "inputs": 120,
+      "overlap": 0
+    }
+  ],
+  "new_splits": {
+    "calibration": 44,
+    "confirmation": 120
+  },
+  "overlap": 0
+}

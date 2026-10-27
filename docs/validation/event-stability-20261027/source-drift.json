@@ -1,0 +1,36 @@
+{
+  "scope": "Audit of compiled frozen source, not later working-tree edits. All task implementation regions unchanged; cli/analysis.cpp only differs in an unrelated SequenceLikelihood constructor call, checked by exact replacement.",
+  "native_source_tree": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-stability-20261027/source-after",
+  "native_files_verified": 156,
+  "later_working_tree_changes": [
+    "include/aioi/likelihood.hpp",
+    "src/reconciliation/undated.cpp",
+    "src/cli/analysis.cpp",
+    "src/search/nni.cpp",
+    "src/sequence/likelihood.cpp",
+    "tests/unit/sequence_preparation_tests.cpp",
+    "tests/unit/rate_reuse_tests.cpp",
+    "tests/unit/beagle_tip_allocation_tests.cpp",
+    "tests/unit/reconciliation_gradient_tests.cpp",
+    "tests/integration/beagle_singleton_allocator_recovery.cpp",
+    "tests/integration/beagle_tip_state_allocator_faults.cpp",
+    "cmake/Beagle.cmake",
+    "CMakeLists.txt"
+  ],
+  "task_files_unchanged": [
+    "include/aioi/event_decision.hpp",
+    "schemas/run.schema.json",
+    "src/cli/main.cpp",
+    "src/reconciliation/event_decision.cpp",
+    "tests/unit/event_decision_tests.cpp"
+  ],
+  "frozen_v2_to_v3_changes_only_task_files": [
+    "include/aioi/event_decision.hpp",
+    "src/reconciliation/event_decision.cpp",
+    "src/cli/analysis.cpp",
+    "src/cli/main.cpp",
+    "tests/unit/event_decision_tests.cpp",
+    "CMakeLists.txt"
+  ],
+  "frozen_before_after_common_sources_match": true
+}

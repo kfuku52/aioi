@@ -1,5 +1,17 @@
 # Development-only GeneRax accuracy comparison
 
+## DLX/event inference studies
+
+[Publication validation](../../docs/event_inference_publication_20261027.md) records
+the versioned integrated build. Historical event studies, failure outcomes and
+figure evidence are linked from [the final study](../../docs/dtlx_event_stability_20261027.md).
+They used frozen0.1.8-dev sources; never reuse their times for a new binary.
+`event_protocols/` preserves registered designs, and the study/analysis scripts
+are development-only. Generation requires the simulation dependencies, GeneRax
+2.1.3 and separately compiled control engines recorded in those protocols.
+Bulk raw outputs and builds remain ignored local artifacts. Native inference
+never imports these Python modules or depends on GeneRax.
+
 The [historical simulation review](../../docs/simulation_comparison_review_20261024.md)
 separates AA/DNA, generating regimes, fitted models and versions. Reproduce its
 existing-data-only family aggregates with `simulation_history_readout.py

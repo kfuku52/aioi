@@ -1,0 +1,996 @@
+{
+  "status": "verified_bug",
+  "families": 120,
+  "positive_X_signatures": 428,
+  "invalid_remainder_signatures": 428,
+  "selected_X": 43,
+  "selected_X_reported_zero": 43,
+  "hand_counterexample": {
+    "G": "((a,b),c)",
+    "H": "((a,c),b)",
+    "correct_feature": [
+      "X",
+      [
+        "a",
+        "b",
+        "c"
+      ],
+      [
+        "a",
+        "c"
+      ],
+      [
+        "a",
+        "b"
+      ],
+      [
+        "c"
+      ]
+    ],
+    "old_wrong_remainder": [
+      "b"
+    ]
+  },
+  "rows": [
+    {
+      "dataset": "confirmation:S-000-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-001-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-002-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-003-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-004-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-005-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-006-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-007-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-008-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-009-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-010-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-011-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-012-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-013-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-014-s8",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:S-015-s16",
+      "regime": "S",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-000-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-001-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-002-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-003-s16",
+      "regime": "DL",
+      "positive_X_signatures": 1,
+      "invalid_remainder_signatures": 1,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:DL-004-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-005-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-006-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-007-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-008-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-009-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-010-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-011-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-012-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-013-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-014-s8",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DL-015-s16",
+      "regime": "DL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-000-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-001-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-002-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-003-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-004-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-005-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-006-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-007-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-008-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 10,
+      "invalid_remainder_signatures": 10,
+      "selected_X": 3,
+      "selected_X_reported_zero": 3
+    },
+    {
+      "dataset": "confirmation:DTL-009-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-010-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 3,
+      "invalid_remainder_signatures": 3,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:DTL-011-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-012-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-013-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-014-s8",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTL-015-s16",
+      "regime": "DTL",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-000-s8",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-001-s16",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-002-s8",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-003-s16",
+      "regime": "X",
+      "positive_X_signatures": 4,
+      "invalid_remainder_signatures": 4,
+      "selected_X": 3,
+      "selected_X_reported_zero": 3
+    },
+    {
+      "dataset": "confirmation:X-004-s8",
+      "regime": "X",
+      "positive_X_signatures": 3,
+      "invalid_remainder_signatures": 3,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:X-005-s16",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-006-s8",
+      "regime": "X",
+      "positive_X_signatures": 4,
+      "invalid_remainder_signatures": 4,
+      "selected_X": 3,
+      "selected_X_reported_zero": 3
+    },
+    {
+      "dataset": "confirmation:X-007-s16",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-008-s8",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-009-s16",
+      "regime": "X",
+      "positive_X_signatures": 3,
+      "invalid_remainder_signatures": 3,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:X-010-s8",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-011-s16",
+      "regime": "X",
+      "positive_X_signatures": 4,
+      "invalid_remainder_signatures": 4,
+      "selected_X": 4,
+      "selected_X_reported_zero": 4
+    },
+    {
+      "dataset": "confirmation:X-012-s8",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-013-s16",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-014-s8",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:X-015-s16",
+      "regime": "X",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-000-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-001-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-002-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-003-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-004-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-005-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-006-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-007-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-008-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-009-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-010-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-011-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 32,
+      "invalid_remainder_signatures": 32,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:DLX-012-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-013-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-014-s8",
+      "regime": "DLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DLX-015-s16",
+      "regime": "DLX",
+      "positive_X_signatures": 20,
+      "invalid_remainder_signatures": 20,
+      "selected_X": 4,
+      "selected_X_reported_zero": 4
+    },
+    {
+      "dataset": "confirmation:DTLX-000-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-001-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-002-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-003-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-004-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-005-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-006-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-007-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-008-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-009-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-010-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-011-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 46,
+      "invalid_remainder_signatures": 46,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:DTLX-012-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-013-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 18,
+      "invalid_remainder_signatures": 18,
+      "selected_X": 5,
+      "selected_X_reported_zero": 5
+    },
+    {
+      "dataset": "confirmation:DTLX-014-s8",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DTLX-015-s16",
+      "regime": "DTLX",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-000-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-001-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 7,
+      "invalid_remainder_signatures": 7,
+      "selected_X": 3,
+      "selected_X_reported_zero": 3
+    },
+    {
+      "dataset": "confirmation:DCSstress-002-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-003-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-004-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 66,
+      "invalid_remainder_signatures": 66,
+      "selected_X": 5,
+      "selected_X_reported_zero": 5
+    },
+    {
+      "dataset": "confirmation:DCSstress-005-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-006-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-007-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 53,
+      "invalid_remainder_signatures": 53,
+      "selected_X": 4,
+      "selected_X_reported_zero": 4
+    },
+    {
+      "dataset": "confirmation:DCSstress-008-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-009-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-010-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 13,
+      "invalid_remainder_signatures": 13,
+      "selected_X": 2,
+      "selected_X_reported_zero": 2
+    },
+    {
+      "dataset": "confirmation:DCSstress-011-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-012-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-013-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-014-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-015-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-016-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 33,
+      "invalid_remainder_signatures": 33,
+      "selected_X": 1,
+      "selected_X_reported_zero": 1
+    },
+    {
+      "dataset": "confirmation:DCSstress-017-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 80,
+      "invalid_remainder_signatures": 80,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-018-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 28,
+      "invalid_remainder_signatures": 28,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-019-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-020-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-021-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-022-s8",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    },
+    {
+      "dataset": "confirmation:DCSstress-023-s16",
+      "regime": "DCSstress",
+      "positive_X_signatures": 0,
+      "invalid_remainder_signatures": 0,
+      "selected_X": 0,
+      "selected_X_reported_zero": 0
+    }
+  ]
+}

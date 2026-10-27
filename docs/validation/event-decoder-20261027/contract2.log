@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decoder_contract.py", line 55, in <module>
+    p=argparse.ArgumentParser();p.add_argument('--before',type=Path,required=True);p.add_argument('--aioi',type=Path,required=True);p.add_argument('--output',type=Path,required=True);o=p.parse_args();verify(o.before.resolve(),o.aioi.resolve(),o.output)
+                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decoder_contract.py", line 27, in verify
+    a=run(before,args);b=run(after,args)
+      ^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decoder_contract.py", line 18, in run
+    if p.returncode!=code:raise ValueError((extra,p.returncode,p.stderr))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: (['--x-rate', 'fixed:0.3', '--default-detection', '0.2', '--ascertainment', 'none'], 4, '')

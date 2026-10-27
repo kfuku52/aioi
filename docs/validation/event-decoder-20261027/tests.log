@@ -1,0 +1,169 @@
+Test project /opt/benchmark/user/repos/aioi/build-event-decoder-20261027
+      Start  1: dlx_contract
+      Start  2: event_decision_contract
+      Start  3: aa_correctness
+      Start  4: perturb_correctness
+ 1/74 Test  #2: event_decision_contract ...............   Passed    0.03 sec
+      Start  5: perturb_contract
+ 2/74 Test  #4: perturb_correctness ...................   Passed    0.23 sec
+      Start  6: sequence_preparation_correctness
+ 3/74 Test  #3: aa_correctness ........................   Passed    0.31 sec
+      Start  7: dated_correctness
+ 4/74 Test  #1: dlx_contract ..........................   Passed    0.31 sec
+      Start  8: sequence_branch_correctness
+ 5/74 Test  #5: perturb_contract ......................   Passed    0.41 sec
+      Start  9: sequence_transaction_recovery
+ 6/74 Test  #6: sequence_preparation_correctness ......   Passed    0.27 sec
+      Start 10: paired_recipients_correctness
+ 7/74 Test  #8: sequence_branch_correctness ...........   Passed    0.27 sec
+      Start 11: tree_workspace_correctness
+ 8/74 Test  #9: sequence_transaction_recovery .........   Passed    0.30 sec
+      Start 12: candidate_dp_correctness
+ 9/74 Test #10: paired_recipients_correctness .........   Passed    0.27 sec
+      Start 13: progress_correctness
+10/74 Test #11: tree_workspace_correctness ............   Passed    0.25 sec
+      Start 14: progress_contract
+11/74 Test #13: progress_correctness ..................   Passed    0.31 sec
+      Start 15: search_deadline_correctness
+12/74 Test #14: progress_contract .....................   Passed    0.26 sec
+      Start 16: time_limit_contract
+13/74 Test #16: time_limit_contract ...................   Passed    0.12 sec
+      Start 17: rate_boundary_contract
+14/74 Test #15: search_deadline_correctness ...........   Passed    0.21 sec
+      Start 18: json_transport_correctness
+15/74 Test #17: rate_boundary_contract ................   Passed    0.22 sec
+      Start 19: history_restoration_contract
+16/74 Test #18: json_transport_correctness ............   Passed    0.28 sec
+17/74 Test #19: history_restoration_contract ..........   Passed    0.14 sec
+      Start 20: history_transaction_faults
+      Start 21: history_correctness
+18/74 Test #20: history_transaction_faults ............   Passed    0.11 sec
+      Start 22: dl_derivation_correctness
+19/74 Test #12: candidate_dp_correctness ..............   Passed    1.43 sec
+      Start 23: dl_traceback_contract
+20/74 Test #23: dl_traceback_contract .................   Passed    0.11 sec
+      Start 24: lu_batch_correctness
+21/74 Test #21: history_correctness ...................   Passed    1.14 sec
+      Start 25: positive_recipients_correctness
+22/74 Test #24: lu_batch_correctness ..................   Passed    0.44 sec
+      Start 26: descendant_transfer_correctness
+23/74 Test #26: descendant_transfer_correctness .......   Passed    0.29 sec
+      Start 27: descendant_transfer_contract
+24/74 Test #22: dl_derivation_correctness .............   Passed    1.43 sec
+      Start 28: solver_layout_correctness
+25/74 Test #27: descendant_transfer_contract ..........   Passed    0.16 sec
+      Start 29: root_stream_correctness
+26/74 Test #28: solver_layout_correctness .............   Passed    0.22 sec
+      Start 30: inside_reuse_correctness
+27/74 Test #29: root_stream_correctness ...............   Passed    0.28 sec
+      Start 31: directional_root_correctness
+28/74 Test  #7: dated_correctness .....................   Passed    4.14 sec
+      Start 32: recipient_nni_correctness
+29/74 Test #25: positive_recipients_correctness .......   Passed    2.09 sec
+      Start 33: tree_transfer_correctness
+30/74 Test #30: inside_reuse_correctness ..............   Passed    1.58 sec
+      Start 34: subcritical_certificate_correctness
+31/74 Test #34: subcritical_certificate_correctness ...   Passed    0.21 sec
+      Start 35: spr_stream_correctness
+32/74 Test #35: spr_stream_correctness ................   Passed    0.30 sec
+      Start 36: reconciliation_gradient
+33/74 Test #36: reconciliation_gradient ...............   Passed    1.09 sec
+      Start 37: rate_reuse_correctness
+34/74 Test #37: rate_reuse_correctness ................   Passed    0.90 sec
+      Start 38: timing_correctness
+35/74 Test #38: timing_correctness ....................   Passed    0.28 sec
+      Start 39: timing_contract
+36/74 Test #39: timing_contract .......................   Passed    0.09 sec
+      Start 40: reconciliation_reuse_correctness
+37/74 Test #31: directional_root_correctness ..........   Passed    4.37 sec
+      Start 41: msc_eta_contract
+38/74 Test #41: msc_eta_contract ......................   Passed    0.04 sec
+      Start 42: local_msc_correctness
+39/74 Test #42: local_msc_correctness .................   Passed    0.20 sec
+      Start 43: local_msc_contract
+40/74 Test #43: local_msc_contract ....................   Passed    0.09 sec
+      Start 44: model_correctness
+41/74 Test #40: reconciliation_reuse_correctness ......   Passed    0.96 sec
+      Start 45: input_contract
+42/74 Test #45: input_contract ........................   Passed    0.23 sec
+      Start 46: validate_dna
+43/74 Test #46: validate_dna ..........................   Passed    0.01 sec
+      Start 47: validate_aa
+44/74 Test #47: validate_aa ...........................   Passed    0.00 sec
+      Start 48: validate_codon
+45/74 Test #48: validate_codon ........................   Passed    0.00 sec
+      Start 49: cli_contract
+46/74 Test #49: cli_contract ..........................   Passed    0.06 sec
+      Start 50: dated_contract
+47/74 Test #50: dated_contract ........................   Passed    0.53 sec
+      Start 51: analysis_contract
+48/74 Test #51: analysis_contract .....................   Passed    0.51 sec
+      Start 52: dated_independent_reference
+49/74 Test #44: model_correctness .....................   Passed    2.19 sec
+      Start 53: document_contract_reference
+50/74 Test #53: document_contract_reference ...........   Passed    0.14 sec
+      Start 54: native_history_reference
+51/74 Test #54: native_history_reference ..............   Passed    0.69 sec
+      Start 55: representative_derivation_reference
+52/74 Test #32: recipient_nni_correctness .............   Passed    6.91 sec
+      Start 56: x1_exact_reference
+53/74 Test #56: x1_exact_reference ....................   Passed    2.55 sec
+      Start 57: event_count_reference
+54/74 Test #55: representative_derivation_reference ...   Passed    2.87 sec
+      Start 58: event_decision_reference
+55/74 Test #52: dated_independent_reference ...........   Passed    3.96 sec
+      Start 59: event_sampled_reference
+56/74 Test #57: event_count_reference .................   Passed    0.73 sec
+      Start 60: event_confidence_contract_reference
+57/74 Test #60: event_confidence_contract_reference ...   Passed    0.09 sec
+      Start 61: local_msc_independent_reference
+58/74 Test #59: event_sampled_reference ...............***Failed    0.85 sec
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decision_verify.py", line 163, in <module>
+    p.add_argument('--draws',type=int,default=16384);p.add_argument('--decoder',choices=['viterbi','sampled'],default='viterbi');o=p.parse_args();verify(o.aioi.resolve(),o.output,o.draws,o.decoder)
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decision_verify.py", line 94, in verify
+    run_doc=run(extra);jsonschema.validate(run_doc,f.read(f.ROOT/'schemas/run.schema.json'))
+            ^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decision_verify.py", line 86, in run
+    if p.returncode!=code:raise RuntimeError((p.returncode,p.stderr,extra))
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: (4, 'aioi: Sampled history and posterior event features differ\n', ['--x-rate', 'fixed:0.3', '--event-inference', 'conditional', '--event-draws', '16384', '--event-seed', '73', '--event-decoder', 'sampled', '--event-candidates', '128', '--event-x-beta', '2'])
+
+      Start 62: msc_eta_independent_reference
+59/74 Test #61: local_msc_independent_reference .......   Passed    0.39 sec
+      Start 63: spr_public_compatibility
+60/74 Test #63: spr_public_compatibility ..............   Passed    0.42 sec
+      Start 64: edge_likelihood_exact
+61/74 Test #62: msc_eta_independent_reference .........   Passed    0.84 sec
+      Start 65: sequence_allocation_recovery
+62/74 Test #33: tree_transfer_correctness .............   Passed   11.47 sec
+      Start 66: optimizer_workspace_correctness
+63/74 Test #66: optimizer_workspace_correctness .......   Passed    0.20 sec
+      Start 67: sequence_specialization_correctness
+64/74 Test #65: sequence_allocation_recovery ..........   Passed    0.82 sec
+      Start 68: candidate_selection_correctness
+65/74 Test #67: sequence_specialization_correctness ...   Passed    0.24 sec
+      Start 69: beagle_tip_allocation_recovery
+66/74 Test #68: candidate_selection_correctness .......   Passed    0.31 sec
+      Start 70: beagle_mixed_tip_correctness
+67/74 Test #69: beagle_tip_allocation_recovery ........   Passed    0.20 sec
+      Start 71: beagle_tip_allocator_recovery
+68/74 Test #58: event_decision_reference ..............   Passed    2.97 sec
+      Start 72: beagle_sequence_allocator_recovery
+69/74 Test #70: beagle_mixed_tip_correctness ..........   Passed    0.23 sec
+      Start 73: beagle_singleton_allocator_recovery
+70/74 Test #64: edge_likelihood_exact .................   Passed    1.70 sec
+      Start 74: raxml2_sequence_recovery
+71/74 Test #71: beagle_tip_allocator_recovery .........   Passed    0.39 sec
+72/74 Test #72: beagle_sequence_allocator_recovery ....   Passed    0.29 sec
+73/74 Test #73: beagle_singleton_allocator_recovery ...   Passed    0.28 sec
+74/74 Test #74: raxml2_sequence_recovery ..............   Passed    0.27 sec
+
+99% tests passed, 1 tests failed out of 74
+
+Total Test time (real) =  17.51 sec
+
+The following tests FAILED:
+	 59 - event_sampled_reference (Failed)
+Errors while running CTest

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "legacy_exact_pairs": 32,
+  "DLX_independent_checks": 5,
+  "before": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-event-confidence-20261025/aioi",
+    "executable_sha256": "65eb0631afd8736906c8fc17db9914d45dbecbd2ce497d46747d2579bbba0a96",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-event-confidence-20261025/lib/libhmsbeagle-cpu.41.so": "1efb2be1af6ac1d12a9b003968729b4f51cdb72f2721ae11cd21282df65c1e2e",
+      "/opt/benchmark/user/repos/aioi/build-event-confidence-20261025/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  },
+  "after": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-dlx-20261025/aioi",
+    "executable_sha256": "650e739d51172bb38b2528fc093c20878bf72a3490cc33a504c0929a9fec8205",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-dlx-20261025/lib/libhmsbeagle-cpu.41.so": "bb6f0dac10a5c37696512f20de5e8c3d2e5beef222aed0a038a5108f5f227273",
+      "/opt/benchmark/user/repos/aioi/build-dlx-20261025/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  }
+}

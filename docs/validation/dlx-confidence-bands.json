@@ -1,0 +1,90 @@
+{
+  "aioi_DLX minus aioi_DL": [
+    {
+      "value": 0.9459459459459459,
+      "ci95": [
+        0.8235294117647058,
+        1.0
+      ],
+      "families": 36,
+      "valid_bootstrap": 5000,
+      "removed": 35,
+      "baseline_nodes": 37
+    },
+    {
+      "value": 0.45454545454545453,
+      "ci95": [
+        0.0,
+        0.8181818181818182
+      ],
+      "families": 36,
+      "valid_bootstrap": 4999,
+      "removed": 10,
+      "baseline_nodes": 22
+    },
+    {
+      "value": 0.5333333333333333,
+      "ci95": [
+        0.25,
+        0.875
+      ],
+      "families": 36,
+      "valid_bootstrap": 5000,
+      "removed": 16,
+      "baseline_nodes": 30
+    },
+    {
+      "value": 0.02857142857142857,
+      "ci95": [
+        0.0,
+        0.10006410256410164
+      ],
+      "families": 36,
+      "valid_bootstrap": 5000,
+      "removed": 2,
+      "baseline_nodes": 70
+    }
+  ],
+  "aioi_DTLX minus aioi_DTL": [
+    {
+      "value": null,
+      "ci95": null,
+      "families": 36,
+      "removed": 0,
+      "baseline_nodes": 0
+    },
+    {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 36,
+      "valid_bootstrap": 4780,
+      "removed": 0,
+      "baseline_nodes": 8
+    },
+    {
+      "value": 0.36363636363636365,
+      "ci95": [
+        0.0,
+        0.7142857142857143
+      ],
+      "families": 36,
+      "valid_bootstrap": 4998,
+      "removed": 8,
+      "baseline_nodes": 22
+    },
+    {
+      "value": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "families": 36,
+      "valid_bootstrap": 5000,
+      "removed": 0,
+      "baseline_nodes": 68
+    }
+  ]
+}

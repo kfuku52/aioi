@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checks": {
+    "run_inventories": 432,
+    "GeneRax_XML_counts": 144,
+    "independent_RF": 432,
+    "independent_native_scores": 288,
+    "native_contracts": 288
+  },
+  "rows": 432,
+  "inputs": 72,
+  "repetitions": 1,
+  "warmup_statuses": {},
+  "warmup_inventories": 0,
+  "truth_projection": "v2: D2, recipient-visible T, S1/T1 loss frontier; raw full graph and physical counts preserved",
+  "nondeterministic_successful_outputs": [],
+  "statuses": {
+    "success": 432
+  }
+}

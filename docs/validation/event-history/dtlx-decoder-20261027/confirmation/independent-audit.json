@@ -1,0 +1,612 @@
+{
+  "status": "passed",
+  "phase": "confirmation",
+  "independent_selected_states": 120,
+  "root_likelihoods": 1646,
+  "max_scalar_or_weight_error": 1.8118839761882555e-13,
+  "selected_state_checks": [
+    {
+      "dataset": "confirmation:S-000-s8",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-001-s16",
+      "roots": 29,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-002-s8",
+      "roots": 11,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-003-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-004-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-005-s16",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-006-s8",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-007-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-008-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-009-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-010-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-011-s16",
+      "roots": 21,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-012-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-013-s16",
+      "roots": 29,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-014-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:S-015-s16",
+      "roots": 29,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-000-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-001-s16",
+      "roots": 29,
+      "weight_max_error": 1.6653345369377348e-15
+    },
+    {
+      "dataset": "confirmation:DL-002-s8",
+      "roots": 17,
+      "weight_max_error": 1.2212453270876722e-15
+    },
+    {
+      "dataset": "confirmation:DL-003-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-004-s8",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-005-s16",
+      "roots": 11,
+      "weight_max_error": 7.66053886991358e-15
+    },
+    {
+      "dataset": "confirmation:DL-006-s8",
+      "roots": 17,
+      "weight_max_error": 2.6645352591003757e-15
+    },
+    {
+      "dataset": "confirmation:DL-007-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-008-s8",
+      "roots": 15,
+      "weight_max_error": 8.881784197001252e-16
+    },
+    {
+      "dataset": "confirmation:DL-009-s16",
+      "roots": 19,
+      "weight_max_error": 6.661338147750939e-16
+    },
+    {
+      "dataset": "confirmation:DL-010-s8",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-011-s16",
+      "roots": 27,
+      "weight_max_error": 2.220446049250313e-15
+    },
+    {
+      "dataset": "confirmation:DL-012-s8",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DL-013-s16",
+      "roots": 7,
+      "weight_max_error": 6.661338147750939e-16
+    },
+    {
+      "dataset": "confirmation:DL-014-s8",
+      "roots": 17,
+      "weight_max_error": 1.0547118733938987e-15
+    },
+    {
+      "dataset": "confirmation:DL-015-s16",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DTL-000-s8",
+      "roots": 29,
+      "weight_max_error": 4.107825191113079e-15
+    },
+    {
+      "dataset": "confirmation:DTL-001-s16",
+      "roots": 21,
+      "weight_max_error": 2.8033131371785203e-15
+    },
+    {
+      "dataset": "confirmation:DTL-002-s8",
+      "roots": 13,
+      "weight_max_error": 1.9984014443252818e-15
+    },
+    {
+      "dataset": "confirmation:DTL-003-s16",
+      "roots": 11,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DTL-004-s8",
+      "roots": 25,
+      "weight_max_error": 8.881784197001252e-16
+    },
+    {
+      "dataset": "confirmation:DTL-005-s16",
+      "roots": 19,
+      "weight_max_error": 7.216449660063518e-16
+    },
+    {
+      "dataset": "confirmation:DTL-006-s8",
+      "roots": 13,
+      "weight_max_error": 1.7208456881689926e-15
+    },
+    {
+      "dataset": "confirmation:DTL-007-s16",
+      "roots": 9,
+      "weight_max_error": 1.4432899320127035e-15
+    },
+    {
+      "dataset": "confirmation:DTL-008-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DTL-009-s16",
+      "roots": 11,
+      "weight_max_error": 1.3877787807814457e-15
+    },
+    {
+      "dataset": "confirmation:DTL-010-s8",
+      "roots": 9,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "confirmation:DTL-011-s16",
+      "roots": 7,
+      "weight_max_error": 9.103828801926284e-15
+    },
+    {
+      "dataset": "confirmation:DTL-012-s8",
+      "roots": 21,
+      "weight_max_error": 4.218847493575595e-15
+    },
+    {
+      "dataset": "confirmation:DTL-013-s16",
+      "roots": 5,
+      "weight_max_error": 1.5543122344752192e-15
+    },
+    {
+      "dataset": "confirmation:DTL-014-s8",
+      "roots": 17,
+      "weight_max_error": 1.942890293094024e-15
+    },
+    {
+      "dataset": "confirmation:DTL-015-s16",
+      "roots": 7,
+      "weight_max_error": 5.88418203051333e-15
+    },
+    {
+      "dataset": "confirmation:X-000-s8",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-001-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-002-s8",
+      "roots": 13,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:X-003-s16",
+      "roots": 27,
+      "weight_max_error": 1.1102230246251565e-16
+    },
+    {
+      "dataset": "confirmation:X-004-s8",
+      "roots": 11,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-005-s16",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-006-s8",
+      "roots": 13,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:X-007-s16",
+      "roots": 9,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:X-008-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-009-s16",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-010-s8",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-011-s16",
+      "roots": 7,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:X-012-s8",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-013-s16",
+      "roots": 17,
+      "weight_max_error": 7.771561172376096e-16
+    },
+    {
+      "dataset": "confirmation:X-014-s8",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:X-015-s16",
+      "roots": 5,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DLX-000-s8",
+      "roots": 9,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:DLX-001-s16",
+      "roots": 9,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DLX-002-s8",
+      "roots": 7,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DLX-003-s16",
+      "roots": 9,
+      "weight_max_error": 5.551115123125783e-17
+    },
+    {
+      "dataset": "confirmation:DLX-004-s8",
+      "roots": 9,
+      "weight_max_error": 1.887379141862766e-15
+    },
+    {
+      "dataset": "confirmation:DLX-005-s16",
+      "roots": 19,
+      "weight_max_error": 5.551115123125783e-16
+    },
+    {
+      "dataset": "confirmation:DLX-006-s8",
+      "roots": 27,
+      "weight_max_error": 7.438494264988549e-15
+    },
+    {
+      "dataset": "confirmation:DLX-007-s16",
+      "roots": 11,
+      "weight_max_error": 1.887379141862766e-15
+    },
+    {
+      "dataset": "confirmation:DLX-008-s8",
+      "roots": 23,
+      "weight_max_error": 7.216449660063518e-16
+    },
+    {
+      "dataset": "confirmation:DLX-009-s16",
+      "roots": 11,
+      "weight_max_error": 8.881784197001252e-16
+    },
+    {
+      "dataset": "confirmation:DLX-010-s8",
+      "roots": 13,
+      "weight_max_error": 1.887379141862766e-15
+    },
+    {
+      "dataset": "confirmation:DLX-011-s16",
+      "roots": 15,
+      "weight_max_error": 1.3322676295501878e-15
+    },
+    {
+      "dataset": "confirmation:DLX-012-s8",
+      "roots": 27,
+      "weight_max_error": 3.885780586188048e-16
+    },
+    {
+      "dataset": "confirmation:DLX-013-s16",
+      "roots": 9,
+      "weight_max_error": 5.551115123125783e-16
+    },
+    {
+      "dataset": "confirmation:DLX-014-s8",
+      "roots": 13,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DLX-015-s16",
+      "roots": 17,
+      "weight_max_error": 5.551115123125783e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-000-s8",
+      "roots": 9,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-001-s16",
+      "roots": 11,
+      "weight_max_error": 3.885780586188048e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-002-s8",
+      "roots": 5,
+      "weight_max_error": 2.220446049250313e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-003-s16",
+      "roots": 5,
+      "weight_max_error": 3.885780586188048e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-004-s8",
+      "roots": 19,
+      "weight_max_error": 8.604228440844963e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-005-s16",
+      "roots": 15,
+      "weight_max_error": 1.5543122344752192e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-006-s8",
+      "roots": 23,
+      "weight_max_error": 2.7200464103316335e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-007-s16",
+      "roots": 13,
+      "weight_max_error": 1.2212453270876722e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-008-s8",
+      "roots": 21,
+      "weight_max_error": 6.522560269672795e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-009-s16",
+      "roots": 17,
+      "weight_max_error": 1.304512053934559e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-010-s8",
+      "roots": 11,
+      "weight_max_error": 1.4432899320127035e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-011-s16",
+      "roots": 7,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-012-s8",
+      "roots": 5,
+      "weight_max_error": 7.771561172376096e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-013-s16",
+      "roots": 23,
+      "weight_max_error": 6.966649479522857e-15
+    },
+    {
+      "dataset": "confirmation:DTLX-014-s8",
+      "roots": 11,
+      "weight_max_error": 4.996003610813204e-16
+    },
+    {
+      "dataset": "confirmation:DTLX-015-s16",
+      "roots": 27,
+      "weight_max_error": 1.3322676295501878e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-000-s8",
+      "roots": 27,
+      "weight_max_error": 1.3322676295501878e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-001-s16",
+      "roots": 15,
+      "weight_max_error": 4.3298697960381105e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-002-s8",
+      "roots": 11,
+      "weight_max_error": 0.0
+    },
+    {
+      "dataset": "confirmation:DCSstress-003-s16",
+      "roots": 13,
+      "weight_max_error": 1.7763568394002505e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-004-s8",
+      "roots": 11,
+      "weight_max_error": 8.881784197001252e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-005-s16",
+      "roots": 9,
+      "weight_max_error": 6.661338147750939e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-006-s8",
+      "roots": 11,
+      "weight_max_error": 1.0547118733938987e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-007-s16",
+      "roots": 27,
+      "weight_max_error": 6.050715484207103e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-008-s8",
+      "roots": 11,
+      "weight_max_error": 3.885780586188048e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-009-s16",
+      "roots": 9,
+      "weight_max_error": 1.2212453270876722e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-010-s8",
+      "roots": 17,
+      "weight_max_error": 9.43689570931383e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-011-s16",
+      "roots": 17,
+      "weight_max_error": 9.992007221626409e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-012-s8",
+      "roots": 11,
+      "weight_max_error": 3.3306690738754696e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-013-s16",
+      "roots": 25,
+      "weight_max_error": 1.1102230246251565e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-014-s8",
+      "roots": 23,
+      "weight_max_error": 1.9984014443252818e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-015-s16",
+      "roots": 23,
+      "weight_max_error": 1.887379141862766e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-016-s8",
+      "roots": 19,
+      "weight_max_error": 4.163336342344337e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-017-s16",
+      "roots": 21,
+      "weight_max_error": 1.1102230246251565e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-018-s8",
+      "roots": 27,
+      "weight_max_error": 2.886579864025407e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-019-s16",
+      "roots": 15,
+      "weight_max_error": 7.771561172376096e-16
+    },
+    {
+      "dataset": "confirmation:DCSstress-020-s8",
+      "roots": 9,
+      "weight_max_error": 1.5543122344752192e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-021-s16",
+      "roots": 13,
+      "weight_max_error": 1.4432899320127035e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-022-s8",
+      "roots": 17,
+      "weight_max_error": 1.096345236817342e-15
+    },
+    {
+      "dataset": "confirmation:DCSstress-023-s16",
+      "roots": 13,
+      "weight_max_error": 6.661338147750939e-16
+    }
+  ],
+  "default_old_new_exact_cases": [],
+  "native_source_files": 156,
+  "original_bundle_hashes_checked": 21
+}

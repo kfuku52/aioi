@@ -1,0 +1,19 @@
+Test project /opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027
+    Start 52: dated_independent_reference
+    Start 53: document_contract_reference
+    Start 57: event_count_reference
+    Start 58: event_decision_reference
+1/7 Test #53: document_contract_reference ...........   Passed    0.21 sec
+    Start 59: event_confidence_contract_reference
+2/7 Test #59: event_confidence_contract_reference ...   Passed    0.20 sec
+    Start 60: local_msc_independent_reference
+3/7 Test #60: local_msc_independent_reference .......   Passed    0.53 sec
+    Start 61: msc_eta_independent_reference
+4/7 Test #57: event_count_reference .................   Passed    1.14 sec
+5/7 Test #61: msc_eta_independent_reference .........   Passed    1.07 sec
+6/7 Test #58: event_decision_reference ..............   Passed    2.86 sec
+7/7 Test #52: dated_independent_reference ...........   Passed    4.04 sec
+
+100% tests passed out of 7
+
+Total Test time (real) =   4.04 sec

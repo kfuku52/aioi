@@ -1,0 +1,1 @@
+{'status': 'passed', 'native_source_files': 156, 'pipeline_source_files': 9, 'original_bundle_files': 21, 'calibration_rows': 440, 'confirmation_rows': 2520, 'warmup_rows': 840, 'inventory_checks': 2520, 'measured_statuses': {'success': 2520}, 'warmup_statuses': {'success': 840}, 'metric_identities': 315, 'csv_rows': 504, 'report_local_links': 8, 'svg_parse': 2}

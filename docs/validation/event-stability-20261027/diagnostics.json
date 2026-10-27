@@ -1,0 +1,589 @@
+{
+  "numeric_repeat_outputs": 864,
+  "numeric_repeat_states": 288,
+  "scope": "Posthoc description, no retuning or causal intervention. Eta0 gives an exact X detection ceiling under the fixed fitted model; this is not a diagnosis of why eta fitted zero.",
+  "panels": {
+    "IID": {
+      "families": 24,
+      "eta_zero_families": 20,
+      "eta_zero_with_true_X": 3,
+      "true_X_total": 9,
+      "true_X_forced_missed_at_eta_zero": 5,
+      "true_X_total_missed": 5,
+      "DCS_bands": {
+        "GeneRax_DL": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 1,
+            "removed_false_D": 2
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          }
+        },
+        "GeneRax_DTL": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 1,
+            "removed_false_D": 0
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 3,
+            "removed_false_D": 1
+          }
+        },
+        "aioi_DL": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 1,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          }
+        },
+        "aioi_DTL": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          }
+        },
+        "aioi_DTLX_ML": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 0,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 3,
+            "removed_false_D": 2
+          }
+        },
+        "aioi_DTLX_before": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 0,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 1,
+            "removed_false_D": 1
+          }
+        },
+        "aioi_DTLX_rejected": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 0,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 3,
+            "removed_false_D": 2
+          }
+        },
+        "aioi_DTLX_after": {
+          "0": {
+            "nodes": 0,
+            "true_D": 0,
+            "false_D": 0,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 4,
+            "true_D": 1,
+            "false_D": 3,
+            "removed_true_D": 0,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 17,
+            "true_D": 13,
+            "false_D": 4,
+            "removed_true_D": 1,
+            "removed_false_D": 1
+          }
+        }
+      }
+    },
+    "DCSstress": {
+      "families": 24,
+      "eta_zero_families": 13,
+      "eta_zero_with_true_X": 11,
+      "true_X_total": 38,
+      "true_X_forced_missed_at_eta_zero": 15,
+      "true_X_total_missed": 27,
+      "DCS_bands": {
+        "GeneRax_DL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 1
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 0,
+            "removed_false_D": 5
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          }
+        },
+        "GeneRax_DTL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 3,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 6,
+            "removed_false_D": 10
+          }
+        },
+        "aioi_DL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 1
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 0,
+            "removed_false_D": 5
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          }
+        },
+        "aioi_DTL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          }
+        },
+        "aioi_DTLX_ML": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 2,
+            "removed_false_D": 4
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 12,
+            "removed_false_D": 11
+          }
+        },
+        "aioi_DTLX_before": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 2,
+            "removed_false_D": 5
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 10,
+            "removed_false_D": 9
+          }
+        },
+        "aioi_DTLX_rejected": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 2,
+            "removed_false_D": 4
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 12,
+            "removed_false_D": 11
+          }
+        },
+        "aioi_DTLX_after": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 13,
+            "true_D": 4,
+            "false_D": 9,
+            "removed_true_D": 2,
+            "removed_false_D": 5
+          },
+          "[.5,1]": {
+            "nodes": 78,
+            "true_D": 49,
+            "false_D": 29,
+            "removed_true_D": 10,
+            "removed_false_D": 9
+          }
+        }
+      }
+    },
+    "all": {
+      "families": 48,
+      "eta_zero_families": 33,
+      "eta_zero_with_true_X": 14,
+      "true_X_total": 47,
+      "true_X_forced_missed_at_eta_zero": 20,
+      "true_X_total_missed": 32,
+      "DCS_bands": {
+        "GeneRax_DL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 1
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 1,
+            "removed_false_D": 7
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          }
+        },
+        "GeneRax_DTL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 4,
+            "removed_false_D": 3
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 9,
+            "removed_false_D": 11
+          }
+        },
+        "aioi_DL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 1
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 1,
+            "removed_false_D": 8
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          }
+        },
+        "aioi_DTL": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 0,
+            "removed_false_D": 0
+          }
+        },
+        "aioi_DTLX_ML": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 2,
+            "removed_false_D": 7
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 15,
+            "removed_false_D": 13
+          }
+        },
+        "aioi_DTLX_before": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 2,
+            "removed_false_D": 8
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 11,
+            "removed_false_D": 10
+          }
+        },
+        "aioi_DTLX_rejected": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 2,
+            "removed_false_D": 7
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 15,
+            "removed_false_D": 13
+          }
+        },
+        "aioi_DTLX_after": {
+          "0": {
+            "nodes": 2,
+            "true_D": 0,
+            "false_D": 2,
+            "removed_true_D": 0,
+            "removed_false_D": 2
+          },
+          "(0,.5)": {
+            "nodes": 17,
+            "true_D": 5,
+            "false_D": 12,
+            "removed_true_D": 2,
+            "removed_false_D": 8
+          },
+          "[.5,1]": {
+            "nodes": 95,
+            "true_D": 62,
+            "false_D": 33,
+            "removed_true_D": 11,
+            "removed_false_D": 10
+          }
+        }
+      }
+    }
+  }
+}

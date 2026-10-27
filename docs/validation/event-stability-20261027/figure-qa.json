@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "figures": [
+    {
+      "path": "docs/figures/event-stability-20261027-overview.png",
+      "sha256": "c7038307c19a9f2754674716cf09ef62da364b275580a1baf351e33d12e3cc1c",
+      "visual_check": "passed; labels, arrows, intervals, all methods, cohorts, denominators; no clipping or overlap"
+    },
+    {
+      "path": "docs/figures/event-stability-20261027-selectivity.png",
+      "sha256": "c65645c7cd5bf2b17063da29033fd4dca7d0c6e9de244f1815b814a5b89fb6aa",
+      "visual_check": "passed; labels, arrows, intervals, all methods, cohorts, denominators; no clipping or overlap"
+    }
+  ],
+  "notes": "DCS removal fraction is annotated high-left/low-right; not uniformly higher-is-better. Tiny/empty bins retain sample counts."
+}

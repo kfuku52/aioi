@@ -1,0 +1,60 @@
+{
+  "scope": "Link relocation, historical version labels, original report copies retained. Numeric outcomes unchanged.",
+  "reports": [
+    "docs/dlx_six_method_evaluation.md",
+    "docs/dtlx_decoder_improvement_20261027.md",
+    "docs/dtlx_event_improvement_20261026.md",
+    "docs/dtlx_event_stability_20261027.md",
+    "docs/dtlx_transfer_dcs_diagnosis_20261026.md"
+  ],
+  "relocations": [
+    {
+      "report": "docs/dtlx_decoder_improvement_20261027.md",
+      "original": "../benchmarks/results/dtlx-decoder-20261027/design.json",
+      "published": "validation/event-history/dtlx-decoder-20261027/design.json",
+      "artifact_sha256": "c0fcc2cc15f973a216a663c4cf8bcdb9c1ccfa766452742ddc4e435a6db95862"
+    },
+    {
+      "report": "docs/dtlx_decoder_improvement_20261027.md",
+      "original": "../benchmarks/results/dtlx-decoder-20261027/selection.json",
+      "published": "validation/event-history/dtlx-decoder-20261027/selection.json",
+      "artifact_sha256": "0b98008721d944f9f7c59fafb3602e89bab4f833de230401ce67aadf54b4278a"
+    },
+    {
+      "report": "docs/dtlx_decoder_improvement_20261027.md",
+      "original": "../benchmarks/results/dtlx-decoder-20261027/confirmation/summary.json",
+      "published": "validation/event-history/dtlx-decoder-20261027/confirmation/summary.json",
+      "artifact_sha256": "8d82e174643eef67d522b9e6ec0e4c156603f38244d5430efad97d78d11dee07"
+    },
+    {
+      "report": "docs/dtlx_event_stability_20261027.md",
+      "original": "../benchmarks/results/dtlx-stability-20261027/design.json",
+      "published": "validation/event-history/dtlx-stability-20261027/design.json",
+      "artifact_sha256": "a2e3dff970d22e32158459ab75b32117d55ec577eca292c223d5f957fc3bb2d9"
+    },
+    {
+      "report": "docs/dtlx_event_stability_20261027.md",
+      "original": "../benchmarks/results/dtlx-stability-20261027/selection.json",
+      "published": "validation/event-history/dtlx-stability-20261027/selection.json",
+      "artifact_sha256": "c8315878e5eac42a113733a47d4028ad9fc36394c9fad1d3b14f419dc4102a7f"
+    },
+    {
+      "report": "docs/dtlx_event_stability_20261027.md",
+      "original": "../benchmarks/results/dtlx-stability-20261027/confirmation/summary.json",
+      "published": "validation/event-history/dtlx-stability-20261027/confirmation/summary.json",
+      "artifact_sha256": "b5bf78f6371c3614200c0644522074acc9749420181cbf3f621f51994d4050ac"
+    },
+    {
+      "report": "docs/dtlx_event_stability_20261027.md",
+      "original": "../benchmarks/results/dtlx-stability-20261027/source-after/",
+      "published": "validation/event-history/dtlx-stability-20261027/native-source-freeze.json",
+      "artifact_sha256": "088aff364354d5b3e12932a58c74ad136dcb8214788c46d71657eab947c27b9d"
+    },
+    {
+      "report": "docs/dtlx_event_stability_20261027.md",
+      "original": "../benchmarks/results/dtlx-stability-20261027/confirmation/decoder-audit.json",
+      "published": "validation/event-history/dtlx-stability-20261027/confirmation/decoder-audit.json",
+      "artifact_sha256": "7f076b3e0ceb9b019e718caf85ea867029eaf093ecc8a2f273fd7280701df199"
+    }
+  ]
+}

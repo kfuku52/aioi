@@ -1,0 +1,301 @@
+[  1%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/beagle.cpp.o
+[  2%] Building CXX object CMakeFiles/aioi_beagle.dir/beagle-overlay/Plugin.cpp.o
+[  2%] Building CXX object CMakeFiles/aioi_history_fs_faults.dir/tests/integration/history_fs_faults.cpp.o
+[  2%] Building CXX object CMakeFiles/aioi_beagle.dir/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412/libhmsbeagle/plugin/UnixSharedLibrary.cpp.o
+[  3%] Linking CXX shared library libaioi_history_fs_faults.dylib
+[  3%] Built target aioi_history_fs_faults
+[  4%] Linking CXX shared library lib/libhmsbeagle.dylib
+[  4%] Built target aioi_beagle
+[  5%] Building CXX object CMakeFiles/aioi_beagle_tip_allocator_faults.dir/tests/integration/beagle_tip_state_allocator_faults.cpp.o
+[  5%] Building CXX object CMakeFiles/aioi_beagle_cpu.dir/beagle-overlay/BeagleCPUPlugin.cpp.o
+[  6%] Linking CXX shared library libaioi_beagle_tip_allocator_faults.dylib
+[  6%] Built target aioi_beagle_tip_allocator_faults
+[  7%] Linking CXX shared library lib/libhmsbeagle-cpu.41.so
+[  7%] Built target aioi_beagle_cpu
+[  8%] Building CXX object CMakeFiles/aioi_core.dir/src/io/input.cpp.o
+[  9%] Building CXX object CMakeFiles/aioi_core.dir/src/sequence/likelihood.cpp.o
+[  9%] Building CXX object CMakeFiles/aioi_core.dir/src/io/validation.cpp.o
+[  9%] Building CXX object CMakeFiles/aioi_core.dir/src/tree/newick.cpp.o
+[ 10%] Building CXX object CMakeFiles/aioi_core.dir/src/observation/quality.cpp.o
+[ 11%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dated.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/dated.cpp:77:30: warning: implicit conversion from 'std::size_t' (aka 'unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
+   77 |             if(count>200000||samples+count+1>1000000) throw Error(ExitCode::resource,"Dated time grid exceeds one million samples; use appropriate time/rate units");
+      |                              ^~~~~~~~
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:517:44: warning: implicit conversion changes signedness: 'const int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  517 |         std::vector<unsigned char> compact(tips,tips>1);int compact_count=0;
+      |                                    ~~~~~~~ ^~~~
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:521:128: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  521 |                 if(!std::has_single_bit(mask)||static_cast<std::size_t>(std::countr_zero(mask))>=substitution.states) {compact[tip]=0;break;}
+      |                                                                                                                        ~~~~~~~ ^~~
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:523:36: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  523 |             compact_count+=compact[tip];
+      |                            ~~~~~~~ ^~~
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:534:28: warning: implicit conversion changes signedness: 'int' to 'size_type' (aka 'unsigned long') [-Wsign-conversion]
+  534 |                 if(compact[tip]) {
+      |                    ~~~~~~~ ^~~
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:634:57: warning: declaration shadows a local variable [-Wshadow]
+  634 |                 for(unsigned i=0;i<20;++i) for(unsigned k=0;k<20;++k) {
+      |                                                         ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:610:24: note: previous declaration is here
+  610 |             const auto k=site*categories+cat,offset=k*n;
+      |                        ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:638:30: warning: declaration shadows a local variable [-Wshadow]
+  638 |                 for(unsigned k=0;k<20;++k) profile.coefficients[offset+k]=projected_left[k]*projected_right[k];
+      |                              ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:610:24: note: previous declaration is here
+  610 |             const auto k=site*categories+cat,offset=k*n;
+      |                        ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:640:30: warning: declaration shadows a local variable [-Wshadow]
+  640 |                 for(unsigned k=0;k<n;++k) {
+      |                              ^
+/opt/benchmark/user/repos/aioi/src/sequence/likelihood.cpp:610:24: note: previous declaration is here
+  610 |             const auto k=site*categories+cat,offset=k*n;
+      |                        ^
+[ 12%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/undated.cpp.o
+[ 13%] Building CXX object CMakeFiles/aioi_core.dir/src/io/json.cpp.o
+[ 13%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/history_io.cpp.o
+1 warning generated.
+[ 14%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/history.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:201:24: warning: declaration shadows a field of 'aioi::UndatedDtl::Impl' [-Wshadow]
+  201 |             const auto species=node.leaf()?dependencies[id].species:leaf_index.size();
+      |                        ^
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:104:17: note: previous declaration is here
+  104 |     const Tree& species;const std::map<std::string,std::string>& mapping;
+      |                 ^
+[ 15%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/history_replay.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:331:32: warning: declaration shadows a field of 'aioi::UndatedDtl::Impl' [-Wshadow]
+  331 |                     const auto species=leaf_index.at(mapping.at(node.label));
+      |                                ^
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:104:17: note: previous declaration is here
+  104 |     const Tree& species;const std::map<std::string,std::string>& mapping;
+      |                 ^
+/opt/benchmark/user/repos/aioi/src/reconciliation/undated.cpp:1087:113: warning: implicit conversion from 'const value_type' (aka 'const unsigned long') to 'value_type' (aka 'long double') may lose precision [-Wimplicit-int-float-conversion]
+ 1087 |         for(std::size_t i=0;i<p.n;++i) if(p.context->recipient_count[i]) result[i]=static_cast<double>(other[i]/p.context->recipient_count[i]);
+      |                                                                                                                ~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/src/reconciliation/history.cpp:30:246: warning: implicit conversion from 'const size_type' (aka 'const unsigned long') to 'double' may lose precision [-Wimplicit-int-float-conversion]
+   30 |   const auto n=s.nodes.size();if(n&&n>ceiling/n)throw Error(ExitCode::resource,"History recipient graph exceeds configured cell ceiling");recipients.resize(n);ps.resize(n);pd.resize(n);pt.resize(n);rho.resize(n);q.assign(n,origin=="uniform"?1.0/n:0);
+      |                                                                                                                                                                                                                                                     ~^
+/opt/benchmark/user/repos/aioi/src/reconciliation/history.cpp:52:114: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'value_type' (aka 'double') may lose precision [-Wimplicit-int-float-conversion]
+   52 |     double ah=(2*pd[i]*e[i]+pt[i]*empty_mean[i])*h[i];for(auto j:recipients[i])ah+=pt[i]*e[i]*h[j]/recipients[i].size();
+      |                                                                                                   ~~~~~~~~~~~~~~~^~~~~~
+7 warnings generated.
+[ 16%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/history_document.cpp.o
+[ 16%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/event_decision.cpp.o
+/opt/benchmark/user/repos/aioi/src/reconciliation/history_replay.cpp:55:192: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'value_type' (aka 'long double') may lose precision [-Wimplicit-int-float-conversion]
+   55 |  for(unsigned iteration=0;iteration<1000;++iteration){long double bound=0;for(auto i:so){long double mh=(2*pd[i]+pt[i])*witness[i];for(auto j:recipients[i])mh+=pt[i]*witness[j]/recipients[i].size();if(!s.nodes[i].leaf())for(auto c:s.nodes[i].children)mh+=ps[i]*witness[c];next[i]=1+mh;bound=std::max(bound,mh/witness[i]);}if(bound<1-1e-12L){contraction=bound;certified=true;break;}witness.swap(next);}
+      |                                                                                                                                                                                 ~~~~~~~~~~~~~~~^~~~~~
+/opt/benchmark/user/repos/aioi/src/reconciliation/history_replay.cpp:58:201: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'long double' may lose precision [-Wimplicit-int-float-conversion]
+   58 |  for(unsigned iteration=0;iteration<1000000;++iteration){long double residual=0;for(auto i:so){long double mean=0;for(auto j:recipients[i])mean+=empty[j];if(!recipients[i].empty())mean/=recipients[i].size();long double terminal=s.nodes[i].leaf()?1-rho[i]:empty[s.nodes[i].children[0]]*empty[s.nodes[i].children[1]];next[i]=pl[i]+pd[i]*empty[i]*empty[i]+pt[i]*empty[i]*mean+ps[i]*terminal;residual=std::max(residual,std::abs(next[i]-empty[i])/witness[i]);}empty.swap(next);if(residual/(1-contraction)*(*std::max_element(witness.begin(),witness.end()))<2e-15L){converged=true;break;}}
+      |                                                                                                                                                                                         ~~~~~~~~~~~~~~~~^~~~~~
+/opt/benchmark/user/repos/aioi/src/reconciliation/history_replay.cpp:82:221: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'value_type' (aka 'long double') may lose precision [-Wimplicit-int-float-conversion]
+   82 |     else{check(std::find(recipients[state].begin(),recipients[state].end(),dest)!=recipients[state].end()&&ev.marginalized==state,"Replay hidden T donor/recipient mismatch");weight+=logarithm(pt[state]/recipients[state].size())+logarithm(empty[state]);}state=dest;continue;
+      |                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~^~~~~~
+/opt/benchmark/user/repos/aioi/src/reconciliation/history_replay.cpp:89:238: warning: implicit conversion from 'size_type' (aka 'unsigned long') to 'value_type' (aka 'long double') may lose precision [-Wimplicit-int-float-conversion]
+   89 |     else{check(ev.kind==HistoryKind::transfer&&sa==state&&std::find(recipients[state].begin(),recipients[state].end(),sb)!=recipients[state].end(),"Replay transfer donor/recipient mismatch");weight+=logarithm(pt[state]/recipients[state].size());}
+      |                                                                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~^~~~~~
+2 warnings generated.
+[ 17%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dl_derivation.cpp.o
+4 warnings generated.
+[ 18%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/dl_replay.cpp.o
+[ 19%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/positive_recipients.cpp.o
+[ 19%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/paired_recipients.cpp.o
+3 warnings generated.
+[ 20%] Building CXX object CMakeFiles/aioi_core.dir/src/research/local_msc.cpp.o
+[ 21%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni.cpp.o
+[ 22%] Building CXX object CMakeFiles/aioi_core.dir/src/search/perturb.cpp.o
+[ 22%] Building CXX object CMakeFiles/aioi_core.dir/src/search/nni_candidates.cpp.o
+[ 23%] Building CXX object CMakeFiles/aioi_core.dir/src/search/spr_candidates.cpp.o
+[ 24%] Building CXX object CMakeFiles/aioi_core.dir/src/search/root_candidates.cpp.o
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:143:40: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  143 |     SearchModel model{seq,dtl,eta,{},{}};
+      |                                        ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:158:83: warning: implicit conversion turns floating-point number into integer: 'double' to 'bool' [-Wfloat-conversion]
+  158 |     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
+      |                                                                           ~~~~~~~~^~~~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:158:64: warning: implicit conversion turns floating-point number into integer: 'double' to 'bool' [-Wfloat-conversion]
+  158 |     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
+      |                                                          ~~~~~~^~~~~~~~~~~~~
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:273:61: warning: missing field 'move' initializer [-Wmissing-field-initializers]
+  273 |         Candidate best{current,result.score,"none",model.eta};std::vector<Candidate> ranked;
+      |                                                             ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:300:28: warning: declaration shadows a local variable [-Wshadow]
+  300 |                 const auto view=roots.view();const auto& t=view.tree();
+      |                            ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:275:14: note: previous declaration is here
+  275 |         auto view=[&](const Candidate& candidate)->const Tree& {
+      |              ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:322:67: warning: missing field 'spr_move' initializer [-Wmissing-field-initializers]
+  322 |                 Candidate c{{},s,"nni",model.eta,candidates.move()};retain(c);ranked.push_back(std::move(c));
+      |                                                                   ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:368:36: warning: declaration shadows a local variable [-Wshadow]
+  368 |                         const auto view=roots.view();const auto& t=view.tree();
+      |                                    ^
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:275:14: note: previous declaration is here
+  275 |         auto view=[&](const Candidate& candidate)->const Tree& {
+      |              ^
+[ 25%] Building CXX object CMakeFiles/aioi_core.dir/src/search/tree_update.cpp.o
+In file included from /opt/benchmark/user/repos/aioi/src/search/nni.cpp:8:
+/opt/benchmark/user/repos/aioi/include/aioi/detail/candidate_selection.hpp:41:60: warning: implicit conversion changes signedness: 'std::size_t' (aka 'unsigned long') to 'difference_type' (aka 'long') [-Wsign-conversion]
+   41 |     else std::partial_sort(indices.begin(),indices.begin()+count,indices.end(),before);
+      |                                                           ~^~~~~
+/opt/benchmark/user/repos/aioi/src/search/nni.cpp:346:25: note: in instantiation of function template specialization 'aioi::detail::candidate_score_prefix<std::vector<Candidate>>' requested here
+  346 |                 detail::candidate_score_prefix(indices,ranked,criterion,count);
+      |                         ^
+[ 25%] Building CXX object CMakeFiles/aioi_core.dir/src/search/optimize.cpp.o
+[ 26%] Building CXX object CMakeFiles/aioi_core.dir/src/search/parameters.cpp.o
+[ 27%] Building CXX object CMakeFiles/aioi_core.dir/src/io/sha256.cpp.o
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/timing.cpp.o
+[ 28%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/progress.cpp.o
+[ 29%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/dense_lu.cpp.o
+8 warnings generated.
+[ 30%] Building CXX object CMakeFiles/aioi_core.dir/src/numerics/tree_transfer_solve.cpp.o
+[ 31%] Building CXX object CMakeFiles/aioi_core.dir/src/cli/analysis.cpp.o
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:217:58: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  217 |     SearchModel search_model{sequence,dtl.get(),eta,{},{}};
+      |                                                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:270:75: warning: missing field 'eta_hint' initializer [-Wmissing-field-initializers]
+  270 |                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+      |                                                                           ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:427:26: warning: declaration shadows a local variable [-Wshadow]
+  427 |             const double start=attempt==0?.01:.1;
+      |                          ^
+/opt/benchmark/user/repos/aioi/src/cli/analysis.cpp:84:16: note: previous declaration is here
+   84 |     const auto start=std::chrono::steady_clock::now();
+      |                ^
+3 warnings generated.
+[ 31%] Linking CXX static library libaioi_core.a
+[ 31%] Built target aioi_core
+[ 32%] Building CXX object CMakeFiles/aioi.dir/src/cli/main.cpp.o
+[ 33%] Building CXX object CMakeFiles/aioi_dated_tests.dir/tests/unit/dated_tests.cpp.o
+[ 33%] Building CXX object CMakeFiles/aioi_sequence_branch_tests.dir/tests/unit/sequence_branch_tests.cpp.o
+[ 34%] Building CXX object CMakeFiles/aioi_sequence_preparation_tests.dir/tests/unit/sequence_preparation_tests.cpp.o
+[ 34%] Building CXX object CMakeFiles/aioi_perturb_tests.dir/tests/unit/perturb_tests.cpp.o
+[ 34%] Building CXX object CMakeFiles/aioi_aa_tests.dir/tests/unit/aa_tests.cpp.o
+[ 35%] Linking CXX executable aioi_perturb_tests
+[ 35%] Built target aioi_perturb_tests
+[ 35%] Building CXX object CMakeFiles/aioi_sequence_transaction_tests.dir/tests/unit/sequence_transaction_tests.cpp.o
+[ 36%] Linking CXX executable aioi_aa_tests
+[ 36%] Built target aioi_aa_tests
+[ 37%] Linking CXX executable aioi
+[ 38%] Building CXX object CMakeFiles/aioi_paired_recipients_tests.dir/tests/unit/paired_recipients_tests.cpp.o
+[ 38%] Built target aioi
+[ 39%] Linking CXX executable aioi_sequence_branch_tests
+[ 40%] Building CXX object CMakeFiles/aioi_tree_workspace_tests.dir/tests/unit/tree_workspace_tests.cpp.o
+[ 40%] Built target aioi_sequence_branch_tests
+[ 41%] Linking CXX executable aioi_sequence_preparation_tests
+[ 42%] Building CXX object CMakeFiles/aioi_tree_workspace_tests.dir/tests/reference/legacy_tree_transfer_solve.cpp.o
+[ 42%] Built target aioi_sequence_preparation_tests
+[ 42%] Building CXX object CMakeFiles/aioi_candidate_dp_tests.dir/tests/unit/candidate_dp_tests.cpp.o
+[ 43%] Linking CXX executable aioi_dated_tests
+[ 43%] Built target aioi_dated_tests
+[ 43%] Building CXX object CMakeFiles/aioi_progress_tests.dir/tests/unit/progress_tests.cpp.o
+[ 44%] Linking CXX executable aioi_sequence_transaction_tests
+[ 44%] Built target aioi_sequence_transaction_tests
+[ 45%] Building CXX object CMakeFiles/aioi_search_deadline_tests.dir/tests/unit/search_deadline_tests.cpp.o
+[ 45%] Building CXX object CMakeFiles/aioi_json_tests.dir/tests/unit/json_tests.cpp.o
+[ 46%] Linking CXX executable aioi_paired_recipients_tests
+[ 46%] Built target aioi_paired_recipients_tests
+[ 47%] Building CXX object CMakeFiles/aioi_history_tests.dir/tests/unit/history_tests.cpp.o
+[ 48%] Linking CXX executable aioi_tree_workspace_tests
+[ 48%] Built target aioi_tree_workspace_tests
+[ 49%] Building CXX object CMakeFiles/aioi_dl_derivation_tests.dir/tests/unit/dl_derivation_tests.cpp.o
+[ 50%] Linking CXX executable aioi_candidate_dp_tests
+[ 51%] Built target aioi_candidate_dp_tests
+[ 51%] Linking CXX executable aioi_json_tests
+[ 51%] Building CXX object CMakeFiles/aioi_lu_batch_tests.dir/tests/unit/lu_batch_tests.cpp.o
+[ 51%] Built target aioi_json_tests
+[ 52%] Building CXX object CMakeFiles/aioi_positive_recipients_tests.dir/tests/unit/positive_recipients_tests.cpp.o
+[ 53%] Linking CXX executable aioi_progress_tests
+[ 53%] Built target aioi_progress_tests
+[ 54%] Linking CXX executable aioi_search_deadline_tests
+[ 55%] Building CXX object CMakeFiles/aioi_descendant_transfer_tests.dir/tests/unit/descendant_transfer_tests.cpp.o
+[ 55%] Built target aioi_search_deadline_tests
+[ 56%] Building CXX object CMakeFiles/aioi_solver_layout_tests.dir/tests/unit/solver_layout_tests.cpp.o
+[ 57%] Linking CXX executable aioi_history_tests
+[ 57%] Built target aioi_history_tests
+[ 57%] Building CXX object CMakeFiles/aioi_root_stream_tests.dir/tests/unit/root_stream_tests.cpp.o
+[ 57%] Linking CXX executable aioi_dl_derivation_tests
+[ 57%] Built target aioi_dl_derivation_tests
+[ 59%] Linking CXX executable aioi_positive_recipients_tests
+[ 59%] Linking CXX executable aioi_lu_batch_tests
+[ 60%] Building CXX object CMakeFiles/aioi_inside_reuse_tests.dir/tests/unit/inside_reuse_tests.cpp.o
+[ 60%] Built target aioi_lu_batch_tests
+[ 60%] Built target aioi_positive_recipients_tests
+[ 62%] Building CXX object CMakeFiles/aioi_recipient_nni_tests.dir/tests/unit/recipient_nni_tests.cpp.o
+[ 62%] Building CXX object CMakeFiles/aioi_directional_root_tests.dir/tests/unit/directional_root_tests.cpp.o
+[ 62%] Linking CXX executable aioi_descendant_transfer_tests
+[ 63%] Linking CXX executable aioi_solver_layout_tests
+[ 63%] Built target aioi_descendant_transfer_tests
+[ 63%] Built target aioi_solver_layout_tests
+[ 63%] Building CXX object CMakeFiles/aioi_tree_transfer_tests.dir/tests/unit/tree_transfer_tests.cpp.o
+[ 63%] Building CXX object CMakeFiles/aioi_subcritical_certificate_tests.dir/tests/unit/subcritical_certificate_tests.cpp.o
+[ 64%] Linking CXX executable aioi_root_stream_tests
+[ 64%] Built target aioi_root_stream_tests
+[ 65%] Building CXX object CMakeFiles/aioi_spr_stream_tests.dir/tests/unit/spr_stream_tests.cpp.o
+[ 66%] Linking CXX executable aioi_directional_root_tests
+[ 66%] Built target aioi_directional_root_tests
+[ 67%] Linking CXX executable aioi_subcritical_certificate_tests
+[ 68%] Building CXX object CMakeFiles/aioi_rate_reuse_tests.dir/tests/unit/rate_reuse_tests.cpp.o
+[ 68%] Built target aioi_subcritical_certificate_tests
+[ 68%] Building CXX object CMakeFiles/aioi_reconciliation_gradient_tests.dir/tests/unit/reconciliation_gradient_tests.cpp.o
+[ 69%] Linking CXX executable aioi_inside_reuse_tests
+[ 70%] Linking CXX executable aioi_recipient_nni_tests
+[ 70%] Built target aioi_inside_reuse_tests
+[ 71%] Linking CXX executable aioi_tree_transfer_tests
+[ 72%] Building CXX object CMakeFiles/aioi_timing_tests.dir/tests/unit/timing_tests.cpp.o
+[ 72%] Built target aioi_tree_transfer_tests
+[ 72%] Built target aioi_recipient_nni_tests
+[ 73%] Building CXX object CMakeFiles/aioi_reconciliation_reuse_tests.dir/tests/unit/reconciliation_reuse_tests.cpp.o
+[ 74%] Building CXX object CMakeFiles/aioi_local_msc_tests.dir/tests/unit/local_msc_tests.cpp.o
+[ 75%] Linking CXX executable aioi_spr_stream_tests
+[ 75%] Built target aioi_spr_stream_tests
+[ 76%] Building CXX object CMakeFiles/aioi_model_tests.dir/tests/unit/model_tests.cpp.o
+[ 77%] Linking CXX executable aioi_local_msc_tests
+[ 78%] Linking CXX executable aioi_timing_tests
+[ 79%] Linking CXX executable aioi_reconciliation_gradient_tests
+[ 79%] Built target aioi_local_msc_tests
+[ 79%] Built target aioi_timing_tests
+[ 79%] Building CXX object CMakeFiles/aioi_spr_compatibility_tests.dir/tests/unit/spr_compatibility_tests.cpp.o
+[ 79%] Building CXX object CMakeFiles/aioi_input_tests.dir/tests/unit/input_tests.cpp.o
+[ 79%] Built target aioi_reconciliation_gradient_tests
+[ 80%] Building CXX object CMakeFiles/aioi_edge_likelihood_exact_tests.dir/tests/unit/edge_likelihood_exact_tests.cpp.o
+[ 81%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 81%] Built target aioi_reconciliation_reuse_tests
+[ 81%] Building CXX object CMakeFiles/aioi_sequence_allocation_tests.dir/tests/unit/sequence_allocation_tests.cpp.o
+[ 82%] Building CXX object CMakeFiles/aioi_edge_likelihood_exact_tests.dir/tests/reference/edge_likelihood_reference.cpp.o
+[ 83%] Linking CXX executable aioi_rate_reuse_tests
+[ 83%] Built target aioi_rate_reuse_tests
+[ 83%] Building CXX object CMakeFiles/aioi_optimizer_workspace_tests.dir/tests/unit/optimizer_workspace_tests.cpp.o
+[ 84%] Linking CXX executable aioi_sequence_allocation_tests
+[ 84%] Built target aioi_sequence_allocation_tests
+[ 85%] Building CXX object CMakeFiles/aioi_sequence_specialization_tests.dir/tests/unit/sequence_specialization_tests.cpp.o
+[ 86%] Linking CXX executable aioi_spr_compatibility_tests
+[ 86%] Built target aioi_spr_compatibility_tests
+[ 87%] Building CXX object CMakeFiles/aioi_candidate_selection_tests.dir/tests/unit/candidate_selection_tests.cpp.o
+[ 88%] Linking CXX executable aioi_edge_likelihood_exact_tests
+[ 88%] Built target aioi_edge_likelihood_exact_tests
+[ 89%] Linking CXX executable aioi_optimizer_workspace_tests
+[ 90%] Linking CXX executable aioi_input_tests
+[ 90%] Building CXX object CMakeFiles/aioi_beagle_tip_allocation_tests.dir/tests/unit/beagle_tip_allocation_tests.cpp.o
+[ 90%] Built target aioi_optimizer_workspace_tests
+[ 90%] Built target aioi_input_tests
+[ 91%] Building CXX object CMakeFiles/aioi_beagle_tip_state_tests.dir/tests/integration/beagle_tip_state_faults.cpp.o
+[ 91%] Building CXX object CMakeFiles/aioi_beagle_tip_recovery_tests.dir/tests/integration/beagle_tip_state_recovery.cpp.o
+[ 92%] Linking CXX executable aioi_sequence_specialization_tests
+[ 92%] Built target aioi_sequence_specialization_tests
+[ 93%] Building CXX object CMakeFiles/aioi_beagle_singleton_recovery_tests.dir/tests/integration/beagle_singleton_allocator_recovery.cpp.o
+[ 94%] Linking CXX executable aioi_beagle_tip_state_tests
+[ 94%] Built target aioi_beagle_tip_state_tests
+[ 94%] Building CXX object CMakeFiles/aioi_raxml2_sequence_tests.dir/tests/unit/raxml2_sequence_tests.cpp.o
+[ 95%] Linking CXX executable aioi_model_tests
+[ 96%] Linking CXX executable aioi_beagle_tip_recovery_tests
+[ 97%] Linking CXX executable aioi_candidate_selection_tests
+[ 97%] Built target aioi_model_tests
+[ 97%] Built target aioi_beagle_tip_recovery_tests
+[ 97%] Built target aioi_candidate_selection_tests
+[ 98%] Linking CXX executable aioi_beagle_singleton_recovery_tests
+[ 98%] Built target aioi_beagle_singleton_recovery_tests
+[ 99%] Linking CXX executable aioi_raxml2_sequence_tests
+[ 99%] Built target aioi_raxml2_sequence_tests
+[100%] Linking CXX executable aioi_beagle_tip_allocation_tests
+[100%] Built target aioi_beagle_tip_allocation_tests

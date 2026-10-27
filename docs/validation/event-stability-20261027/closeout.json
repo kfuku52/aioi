@@ -1,0 +1,73 @@
+{
+  "native_source_tree": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-stability-20261027/source-after",
+  "working_tree_drift_receipt": "050095546ff17e95db13cf92b0de59d2b555818126c7badca066047d99e76252",
+  "presentation_revision": {
+    "scope": "After timing, presentation repair only: v3 labels, correct evidence links, CSV denominator export and supported interpretation. No selection, metric estimation, filters or inference changes.",
+    "source": "benchmarks/generax/event_stability_readout.py",
+    "before_sha256": "2e3384e021a2b1340952fb6933a8a6d04daee8ceb944c4dd79d96f2c9a1ed272",
+    "after_sha256": "c85ab756db3bccc6a542a2277b2c32f656c154611af960c808ab28cafd8bef16",
+    "frozen_source": "benchmarks/results/dtlx-stability-20261027/pipeline-source/benchmarks/generax/event_stability_readout.py"
+  },
+  "status": "passed",
+  "native_source_files": 156,
+  "pipeline_source_files": 13,
+  "original_bundle_files": 21,
+  "calibration_rows": 528,
+  "confirmation_rows": 1152,
+  "warmup_rows": 384,
+  "inventory_checks": 1152,
+  "measured_statuses": {
+    "success": 1152
+  },
+  "warmup_statuses": {
+    "success": 384
+  },
+  "metric_identities": 360,
+  "exported_ratio_checks": 504,
+  "matched_primary_pairs": 48,
+  "csv_rows": 576,
+  "report_local_links": 15,
+  "svg_parse": 2,
+  "artifacts": {
+    "docs/figures/event-stability-20261027-overview.png": "c7038307c19a9f2754674716cf09ef62da364b275580a1baf351e33d12e3cc1c",
+    "docs/figures/event-stability-20261027-overview.svg": "1e29043b0c19a1acb692d97452927ab71e44898ac16c6e166122d7999b3cd6d5",
+    "docs/figures/event-stability-20261027-selectivity.png": "c65645c7cd5bf2b17063da29033fd4dca7d0c6e9de244f1815b814a5b89fb6aa",
+    "docs/figures/event-stability-20261027-selectivity.svg": "aebdafaa289bc2a61678e69e6e1208c1c91d5c12472cff828b6033d9f2011f6a",
+    "docs/dtlx_event_stability_20261027.md": "698116b69ccb0525926350fece6856dd3e4970d82a57d2da5d606b862f275f1a",
+    "docs/validation/event-stability-20261027/metrics.csv": "7207805f1ad429dc7140b0fe33601118fda2fa0b64f19fbb2f3789c79b35136c",
+    "benchmarks/results/dtlx-stability-20261027/selection.json": "c8315878e5eac42a113733a47d4028ad9fc36394c9fad1d3b14f419dc4102a7f",
+    "benchmarks/results/dtlx-stability-20261027/confirmation/summary.json": "b5bf78f6371c3614200c0644522074acc9749420181cbf3f621f51994d4050ac"
+  },
+  "decoder_audit": {
+    "status": "passed",
+    "phase": "confirmation",
+    "checks": {
+      "sampled_decoder_outputs": 288,
+      "posterior_candidate_selected": 12,
+      "viterbi_candidate_selected": 276,
+      "D_T_stability_constraints": 144,
+      "positive_X_signatures": 2346
+    },
+    "max_expected_utility_error": 0.0,
+    "independent_likelihood_audit": "f44a2f01a59dddb7e2b7c09dbe0039b495ac54bd504d0a90a13ce29c80b4b5e9"
+  },
+  "standing": {
+    "status": "passed",
+    "rows": 560,
+    "inputs": 112,
+    "families": 20,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "checks": {
+      "execution_key_inventory_row": 560,
+      "resource_receipt": 560,
+      "independent_RF": 1120,
+      "GeneRax_output_contract": 224,
+      "native_schema_default_JC_final_DTL": 336
+    },
+    "maximum_independent_JC_error": 1.1823431123048067e-11,
+    "protocol_sha256": "0c91286dbd9be42a2b859b2335ba5e1daeb74bbd9226ae83692343a13996b8a2"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "base_commit": "370df6000a0785f8dc518eab8b8e63021b914abf",
+  "files": {
+    "docs/validation/event-publication-20261027/cmake-whitespace-normalization.json": {
+      "bytes": 258,
+      "sha256": "d7e6f1079218d9978ae155a93bcdaff9f8b4f5acc04ad4dd72560d08fec57162"
+    },
+    "docs/validation/event-publication-20261027/dlx-independent.json": {
+      "bytes": 1450,
+      "sha256": "e6b13b1609de18b04bbfe21e5520ba299541800f18a5f9ac97040f2007a40fbd"
+    },
+    "docs/validation/event-publication-20261027/final-format-build.log": {
+      "bytes": 3937,
+      "sha256": "678d3cd6b440f75a7a8492729ad321d685fd3e0e50534720fc0c98d39a859315"
+    },
+    "docs/validation/event-publication-20261027/final-payload-review.json": {
+      "bytes": 398,
+      "sha256": "a201217e09fdd21e722416c4188bcba57454a5d76bb90230d95a2127b2cc3d38"
+    },
+    "docs/validation/event-publication-20261027/final-source-closure.json": {
+      "bytes": 38195,
+      "sha256": "370381c8f0ab8c6898d04e8daf66945ce6cf33bc1857ac807a3e8395a4920f83"
+    },
+    "docs/validation/event-publication-20261027/five-audit.json": {
+      "bytes": 216040,
+      "sha256": "f1dcc8fd1cc0a1306455685625890a8e3126ff61b5977139af30052aa7302a04"
+    },
+    "docs/validation/event-publication-20261027/five-comparison.md": {
+      "bytes": 3630,
+      "sha256": "d97e4966c2c43edf1d49265da0fcd04590011b33f9ae6c5abf25409fc1b92be1"
+    },
+    "docs/validation/event-publication-20261027/five-protocol.json": {
+      "bytes": 186188,
+      "sha256": "ec1f9db75d270e6361227fc5f631368e037a80b845a0a384dca4245efa9f62eb"
+    },
+    "docs/validation/event-publication-20261027/five-results.json": {
+      "bytes": 1396858,
+      "sha256": "900bf55b032812dd61aaff068cac3ba0cffbdc528e940bfcff3ebcc2688bb57b"
+    },
+    "docs/validation/event-publication-20261027/five-summary.json": {
+      "bytes": 33426,
+      "sha256": "1c2484516e0a86bc710324b9c6b0f62a6d5994a86581771296d9b0ffb3690036"
+    },
+    "docs/validation/event-publication-20261027/installed-empty-PATH.json": {
+      "bytes": 1423,
+      "sha256": "65f08f13a7dbe86988231df5a23935762956a95a4e2d9d48fce2b781f2e0bbe4"
+    },
+    "docs/validation/event-publication-20261027/macos-safety-driver.py": {
+      "bytes": 1860,
+      "sha256": "40a1a577404fa4abde565d723b1a6da328da890a15653326d458feec1c727483"
+    },
+    "docs/validation/event-publication-20261027/original-bundle.json": {
+      "bytes": 2858,
+      "sha256": "058c6a7ef595f72741c739c3491a9b3e3c836ff5e6650af97f744bea06d59c68"
+    },
+    "docs/validation/event-publication-20261027/packaging-attempts.json": {
+      "bytes": 376,
+      "sha256": "3c5c6abf187d90745ad8f150b5fb3e06d2e722ced07e826db8d6b23e64f894f3"
+    },
+    "docs/validation/event-publication-20261027/parent-baseline.json": {
+      "bytes": 242,
+      "sha256": "f5e848b5077cdf3309fa483b7fe4cb02458f13ae47f6c54324ed2f3a7fdd4844"
+    },
+    "docs/validation/event-publication-20261027/publication-review.json": {
+      "bytes": 5503,
+      "sha256": "a061f35fb3bab3724ff0601147d4285f0c84492a484f2dd812a6817cfe329932"
+    },
+    "docs/validation/event-publication-20261027/raw-artifact-whitespace.json": {
+      "bytes": 1883,
+      "sha256": "ed3d26b18ea71384d4c0e3c1f551dca35efac87218c436660856a628f0291c97"
+    },
+    "docs/validation/event-publication-20261027/release/build.log": {
+      "bytes": 34230,
+      "sha256": "1deb4381cf9f86cffe1a8dec2bf8aac2880fdd2e818018cbc0259bca588ccdab"
+    },
+    "docs/validation/event-publication-20261027/release/configure.log": {
+      "bytes": 602,
+      "sha256": "627c849f9f4a47c501d4a9d1d49817deb4ff8a4df8ea546aa3f273ae6175fa65"
+    },
+    "docs/validation/event-publication-20261027/release/install.log": {
+      "bytes": 1503,
+      "sha256": "ac653c93a2eaea6790c5f4d8b2c494afb55ee857571670b7c67d0d47cc3a98e8"
+    },
+    "docs/validation/event-publication-20261027/release/installed-version-contract.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/event-publication-20261027/release/native-tests.log": {
+      "bytes": 9119,
+      "sha256": "8e2122127522c5c8c7c3735837fab583cb7be00290b695b37657c1d01586f8b0"
+    },
+    "docs/validation/event-publication-20261027/release/receipt.json": {
+      "bytes": 23138,
+      "sha256": "90810560e344e5225201356130b40a460661c950ae9bf8461b2fbb15573e5968"
+    },
+    "docs/validation/event-publication-20261027/release/reference-build.log": {
+      "bytes": 3937,
+      "sha256": "8118bf8d7700ae92152a473d09a4be1e9f01ebfec00568de81df38b125cbeedc"
+    },
+    "docs/validation/event-publication-20261027/release/reference-configure.log": {
+      "bytes": 405,
+      "sha256": "0c05f1120348ec18e66baa0e627b90608b58dc4598768a7b2e7f74a1e4ff0396"
+    },
+    "docs/validation/event-publication-20261027/release/reference-tests.log": {
+      "bytes": 11538,
+      "sha256": "ef8e700a02196703bb3b2cb9377247413741c65c6b0dba28d76a71921fdad8ab"
+    },
+    "docs/validation/event-publication-20261027/safety/build.log": {
+      "bytes": 34230,
+      "sha256": "6c1331a055f401946b52b6ca8fc3e67bd7d47b3617224c6ccb9bffb9bf0f053b"
+    },
+    "docs/validation/event-publication-20261027/safety/configure.log": {
+      "bytes": 601,
+      "sha256": "30dea737e81d3f0f4c2a25e534b8eb15bbc7c3a3bcaa7b1e61382a2ad8a8ddbe"
+    },
+    "docs/validation/event-publication-20261027/safety/native-tests.log": {
+      "bytes": 9118,
+      "sha256": "c1eeb73e89203414002a51dadef36afbd5c6b0b3dff6ca66110eea6ad12324dc"
+    },
+    "docs/validation/event-publication-20261027/safety/receipt.json": {
+      "bytes": 20441,
+      "sha256": "1a0b31288798fabdeec04b932e944a34d7ae175cd1a8e465431819656acf9c7a"
+    },
+    "docs/validation/event-publication-20261027/scalar/build.log": {
+      "bytes": 34230,
+      "sha256": "7b3b594e1c90e04791c99dae17d574d66c1f8e8f68d47b8675242fb10e6fb1a0"
+    },
+    "docs/validation/event-publication-20261027/scalar/configure.log": {
+      "bytes": 601,
+      "sha256": "436e3e6eb0f6422c5a6218f0e2453250109efd6329a79dab1834b73312bbcb7e"
+    },
+    "docs/validation/event-publication-20261027/scalar/install.log": {
+      "bytes": 1494,
+      "sha256": "1ffe190973b99f58c07a873efc18b3ba0a1c820adc4ecc24b55eedcd2b838646"
+    },
+    "docs/validation/event-publication-20261027/scalar/installed-version-contract.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/validation/event-publication-20261027/scalar/native-tests.log": {
+      "bytes": 9118,
+      "sha256": "f8b3a680f36b4b22a2c32c28c41396edf51c11567d8f56e69aa2b52a44cc5440"
+    },
+    "docs/validation/event-publication-20261027/scalar/receipt.json": {
+      "bytes": 21781,
+      "sha256": "5f83c0422cd35ffd9400c86254528268bd5d4757605645e65668605ad83e12cf"
+    },
+    "docs/validation/event-publication-20261027/selection-tests.log": {
+      "bytes": 660,
+      "sha256": "796bd6fdbb20e022b643e290bb503d15eeebaa05c118b6f565b8781dee4d0d5a"
+    }
+  }
+}

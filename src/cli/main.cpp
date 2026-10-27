@@ -12,7 +12,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.21-dev — native scientific baseline
+    std::cout << R"(aioi 0.1.22-dev — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -22,7 +22,7 @@ Usage:
                 [--time-unit LABEL] [--undated-branch-model constant|scaled]
                 [--dated-max-step 0.005] [--species-metadata T.tsv] [--dtl-mode auto|undated|dated]
                 [--default-detection FRACTION] [--fragmented-weight FRACTION]
-                [--reconciliation none|DL|DTL|DTLX] [--discordance-model X1]
+                [--reconciliation none|DL|DLX|DTL|DTLX] [--discordance-model X1]
                 [--x-rate auto|fixed:FRACTION] [--origin uniform|crown]
                 [--ascertainment at-least-one|none] [--stem-length LENGTH]
   aioi reconcile --run saved.run.json --prefix history [--force]
@@ -44,15 +44,19 @@ Usage:
              [--local-msc-windows 16]
              [--msc-eta off|proposal|regularized] [--msc-eta-strength 16]
              [--x-penalty NONNEGATIVE]
+             [--event-inference off|conditional|marginal]
+             [--event-draws 512] [--event-refit-rounds 1] [--event-seed 0]
+             [--event-decoder viterbi|sampled] [--event-candidates 128] [--event-x-beta 1]
+             [--event-stability 0..1]
              [--profile-timing JSON_PATH] [--progress-log JSONL_PATH]
              [--progress-interval 30] [--prefix PATH] [--force]
 
 Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means and +I;
-CPU double with independent BEAGLE verification, dated and undated DL/DTL/DTLX with sampling and ascertainment.
+CPU double with independent BEAGLE verification, dated and undated DL/DLX/DTL/DTLX with sampling and ascertainment.
 Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
 Fixed mode preserves supplied parameters.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
-DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
+DLX/DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
 weights hold fitted parameters fixed and do not integrate their uncertainty.
 An explicit x-penalty adds -lambda*eta to a labelled penalized objective;
@@ -81,7 +85,7 @@ infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
 Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
 JTT/codon likelihoods, AA +F/+FO, +R, MAP priors,
-resume is pending (exit 3). Undated DL/DTL/DTLX traceback is
+resume is pending (exit 3). Undated DL/DLX/DTL/DTLX traceback is
 opt-in with --traceback-mode viterbi_derivation and independently re-scored.
 Output contract is baseline-partial:
 run/diagnostics/gene tree/quality/search, without a full-run completed marker.
@@ -104,7 +108,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -164,6 +168,18 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--local-msc-windows") {const double n=aioi::parse_number(value,name);if(n<1||n>64||std::floor(n)!=n) aioi::invalid("local-msc-windows must be an integer in [1,64]");analysis->local_msc_windows=static_cast<std::size_t>(n);}
             else if(name=="--msc-eta") {if(value!="off"&&value!="proposal"&&value!="regularized") aioi::unsupported("msc-eta must be off, proposal or regularized");analysis->msc_eta=value;}
             else if(name=="--msc-eta-strength") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("msc-eta-strength must be in [0,1000000]");analysis->msc_eta_strength=n;}
+            else if(name=="--event-inference") {if(value!="off"&&value!="conditional"&&value!="marginal") aioi::unsupported("event-inference must be off, conditional or marginal");analysis->event_decision.mode=value;}
+            else if(name=="--event-decoder") {if(value!="viterbi"&&value!="sampled") aioi::unsupported("event-decoder must be viterbi or sampled");analysis->event_decision.decoder=value;}
+            else if(name=="--event-candidates") {const double n=aioi::parse_number(value,name);if(n<1||n>4096||std::floor(n)!=n) aioi::invalid("event-candidates must be an integer in [1,4096]");analysis->event_decision.candidates=static_cast<std::size_t>(n);}
+            else if(name=="--event-x-beta") {const double n=aioi::parse_number(value,name);if(n<1||n>4) aioi::invalid("event-x-beta must be in [1,4]");analysis->event_decision.x_beta=n;}
+            else if(name=="--event-stability") {const double n=aioi::parse_number(value,name);if(n<0||n>1) aioi::invalid("event-stability must be in [0,1]");analysis->event_decision.stability_margin=n;}
+            else if(name=="--event-draws"||name=="--event-refit-rounds"||name=="--event-seed") {
+                const double n=aioi::parse_number(value,name);const double upper=name=="--event-draws"?65536:name=="--event-refit-rounds"?4:4294967295.;
+                if(n<0||n>upper||std::floor(n)!=n||(name=="--event-draws"&&n<1)) aioi::invalid("Event control outside its integer range");
+                if(name=="--event-draws") analysis->event_decision.draws=static_cast<std::size_t>(n);
+                else if(name=="--event-refit-rounds") analysis->event_decision.refit_rounds=static_cast<std::size_t>(n);
+                else analysis->event_decision.seed=static_cast<std::uint64_t>(n);
+            }
             else if(name=="--x-penalty") {const double n=aioi::parse_number(value,name);if(n<0||n>1e6) aioi::invalid("x-penalty must be in [0,1000000]");analysis->x_penalty=n;}
             else if(name=="--max-evaluations"||name=="--max-rounds") {
                 // Leave headroom for the DTLX boundary budget's multiply by3.
@@ -201,7 +217,7 @@ int run(int argc, char** argv) {
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.21-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DTL","undated_DTLX_X1","dated_DL","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.22-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

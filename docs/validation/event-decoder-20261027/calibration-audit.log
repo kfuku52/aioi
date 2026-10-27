@@ -1,0 +1,2 @@
+{'status': 'passed', 'phase': 'calibration', 'independent_selected_states': 44, 'root_likelihoods': 600, 'max_scalar_or_weight_error': 1.694644424787839e-12, 'native_source_files': 156, 'original_bundle_hashes_checked': 21}
+{'status': 'passed', 'phase': 'calibration', 'checks': {'sampled_decoder_outputs': 264, 'posterior_candidate_selected': 48, 'viterbi_candidate_selected': 216, 'positive_X_signatures': 2361}, 'max_expected_utility_error': 0.0, 'independent_likelihood_audit': '70137ae7e6b8a166abc79e5cdb02b87bd503b98a35d81972ae9a2a52a3fa6c61'}

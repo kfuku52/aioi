@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decoder_audit.py", line 59, in <module>
+    p=argparse.ArgumentParser();p.add_argument('phase',choices=['calibration','confirmation']);p.add_argument('--directory',type=Path,required=True);o=p.parse_args();verify(o.directory.resolve(),o.phase)
+                                                                                                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_decoder_audit.py", line 11, in verify
+    audit(base,phase)
+  File "/opt/benchmark/user/repos/aioi/benchmarks/generax/event_improvement_audit.py", line 14, in audit
+    if f.sha(f.ROOT/name)!=digest:raise ValueError('Native source/contract changed: '+name)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Native source/contract changed: include/aioi/likelihood.hpp

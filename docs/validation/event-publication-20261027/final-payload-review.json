@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "publication_files": 273,
+  "secret_scan_findings": [],
+  "generated_binaries_in_payload": false,
+  "maximum_bytes": 7950776,
+  "original_bundle_and_unrelated_paths_excluded": true,
+  "reviewed_scope": "DLX, opt-in event inference, development validation helpers and historical/current evidence only",
+  "raw_artifact_whitespace_receipt": "raw-artifact-whitespace.json"
+}

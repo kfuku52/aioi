@@ -151,7 +151,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             return true;
         };
         bool complete=true;std::vector<DtlParameters> starts{rates_};
-        if(first_) {starts.push_back({.01,report_.reconciliation=="DL"?0:.01,.1});starts.push_back({.3,report_.reconciliation=="DL"?0:.1,1});}
+        if(first_) {starts.push_back({.01,reconciliation_has_transfer(report_.reconciliation)?.01:0,.1});starts.push_back({.3,reconciliation_has_transfer(report_.reconciliation)?.1:0,1});}
         if(first_&&report_.dtl_mode=="dated") for(std::size_t j=1;j<starts.size();++j) {starts[j].duplication/=report_.time->scale;starts[j].transfer/=report_.time->scale;starts[j].loss/=report_.time->scale;}
         std::vector<double> eta_starts{model_.eta,.2,.5};
         if(first_&&estimate_eta_&&model_.eta_hint) {
@@ -164,7 +164,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             double eta=estimate_eta_&&first_?eta_starts[start_index]:model_.eta;JointScore local=score;
             if(!evaluate(p,eta,local)) {complete=false;break;}
             if(start_index==3) ++eta_hint_starts_;
-            std::vector<unsigned> dimensions{0,2};if(report_.reconciliation!="DL") dimensions.insert(dimensions.begin()+1,1);
+            std::vector<unsigned> dimensions{0,2};if(reconciliation_has_transfer(report_.reconciliation)) dimensions.insert(dimensions.begin()+1,1);
             std::vector<double> simplex_start;for(auto axis:dimensions) simplex_start.push_back(std::log1p(rate(p,axis)*rate_scale));
             const double eta_scale=std::log1p(rate_upper);
             if(estimate_eta_) simplex_start.push_back(eta*eta_scale);
@@ -190,7 +190,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             for(unsigned pass=0;pass<5;++pass) {
                 const double before=local.objective;
                 for(unsigned axis=0;axis<3;++axis) {
-                    if(axis==1&&report_.reconciliation=="DL") continue;
+                    if(axis==1&&!reconciliation_has_transfer(report_.reconciliation)) continue;
                     JointScore selected=local;
                     auto trial=[&](double x,double& f) {auto q=p;rate(q,axis)=std::expm1(x)/rate_scale;JointScore s;if(!evaluate(q,eta,s)) return false;f=s.objective;if(f>selected.objective) selected=s;return true;};
                     const auto best=maximize_bounded(0,std::log1p(rate_upper),std::log1p(rate(p,axis)*rate_scale),local.objective,trial,2e-5,40);
@@ -281,7 +281,7 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
     const double boundary_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
     bool comma=false;
     if(dtl_) for(unsigned axis=0;axis<4;++axis) {
-        if((axis==1&&report_.reconciliation=="DL")||(axis==3&&!estimate_eta_)) continue;
+        if((axis==1&&!reconciliation_has_transfer(report_.reconciliation))||(axis==3&&!estimate_eta_)) continue;
         if(comma) out<<",";comma=true;
         const char* name=axis==0?"duplication":axis==1?"transfer":axis==2?"loss":"eta";
         auto p=rates_;const double estimate=axis==3?model_.eta:rate(p,axis),upper=axis==3?1:rate_upper;

@@ -1,0 +1,5 @@
+{
+  "scope": "Single whitespace-only empty line; all executable C++ and test sources unchanged.",
+  "before": "da3a124dbbdd63d0c539a39641ddf7868d62dfcbee93e3f24c1c1ac1340ce62d",
+  "after": "df29a15acf132252100064bc0c1f4ec0dc886f4a54c841f73abd7ae2f90a562a"
+}

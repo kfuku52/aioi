@@ -1,0 +1,19 @@
+{
+  "files": {
+    "benchmarks/generax/event_stability_study.py": "7e5ecffb14a2189e5766417cd98c35da042190872fda5751f13475f47e5a7c3f",
+    "benchmarks/generax/event_stability_readout.py": "2e3384e021a2b1340952fb6933a8a6d04daee8ceb944c4dd79d96f2c9a1ed272",
+    "benchmarks/generax/event_stability_closeout.py": "8777800f2d59333043142139596605f8eac17bcb7136d0f26286eeebb8b1f053",
+    "benchmarks/generax/event_decoder_study.py": "29ace1b250f2093d88d952a1230c32231e5bf4452dc65af72df75761c2d1c29f",
+    "benchmarks/generax/event_decoder_audit.py": "9e80649df857f83753481506b3c7d88e529e059b63408d134fafe1224223ea65",
+    "benchmarks/generax/event_improvement_audit.py": "fbc6a115bc73425b4bc6189fbce7493942a76cf6b3970562c296ca4f596d61dd",
+    "benchmarks/generax/event_improvement_study.py": "e99cab36b23ce7994cc735653ff9609b89af1c3430490bc6d59d6a977ca979f5",
+    "benchmarks/generax/event_improvement_analysis.py": "8c556300b688950ef6caf06b3b268d6def4ca07db1c0189e48cb7a2e2ade4baa",
+    "benchmarks/generax/event_decision_verify.py": "bf1c5130fa0815f4c5a29b0b03a01f5ec87e189159db0d9ba687e069c2fc77b3",
+    "benchmarks/generax/event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "benchmarks/generax/fair_compare.py": "fca614965f8733d22b9a743d871b1d123a4467af82d8f2e5cdb6cfa224978ccc",
+    "benchmarks/generax/dlx_six_study.py": "e7a33367032eb00262b6a1e15ac67011e3dad303fdc8e26cbce738253ac5ffd2",
+    "benchmarks/generax/event_improvement_five_verify.py": "0096c7df7c365344198fb94219f750004fac64fe252291b6efb4a7fb7a68f137"
+  },
+  "selection_sha256": "c8315878e5eac42a113733a47d4028ad9fc36394c9fad1d3b14f419dc4102a7f",
+  "native_freeze_sha256": "088aff364354d5b3e12932a58c74ad136dcb8214788c46d71657eab947c27b9d"
+}

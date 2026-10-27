@@ -1,5 +1,33 @@
 # Implementation status
 
+## DLX and experimental event inference, 0.1.22-dev (2026-10-27 JST)
+
+Native DLX fixes transfer at zero while estimating D/L/X1. Explicit opt-in event
+inference adds shared-parameter root mixtures, conditional D/T2/X supports,
+fixed-topology marginal refitting, sampled legal histories, corrected X signatures
+and optional separate D/T posterior-support constraints. Primary ML and saved-state
+restoration retain their semantics. Experimental adoption guards remain unmet;
+the companion stays off by default, and low-confidence D selectivity is unresolved.
+
+Integrated onto published 0.1.21-dev base `370df6000a0785f8dc518eab8b8e63021b914abf`:
+Release 75/75, reference-enabled 95/95, SIMD-OFF 75/75 and macOS Debug O1
+ASan/UBSan 75/75 pass; both installs/version contracts pass. Installed DLX sampled
+inference works with PATH=/nonexistent. Parent legacy scientific pairs32/32 are
+exact, independent DLX checks5/5 pass; the original bundle21/21 is unchanged.
+Final CMake-only whitespace normalization rebuilds to the same measured binary;
+the explicit source-closure proof distinguishes it from full test reruns. Strict
+Linux LSan/x86 checks were not run locally.
+
+Fresh required five-method panel with the actual 0.1.22 binary: success560/560,
+common/all-success112/112 inputs, 20 families, reuse/import0, every other status0.
+One repeat; one worker; 60s whole-command ceiling; native500000 evaluations;
+100rounds/K24/SPR5/seed0. Equal ceilings do not imply equal consumed time or
+likelihood counts. The event companion is off. Historical independent event
+studies retain frozen0.1.8-dev labels and are not current-version accuracy reruns.
+
+[Publication checks, source closure, all-method values and limits](event_inference_publication_20261027.md).
+
+
 <!-- BEGIN TRAVERSAL LOCALITY 20261026 -->
 ## Traversal locality 0.1.20-dev (2026-10-26 JST)
 

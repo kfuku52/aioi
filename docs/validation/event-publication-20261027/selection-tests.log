@@ -1,0 +1,6 @@
+{'selected': {'name': 'good', 'decoder': 'sampled', 'penalty': 0.0, 'x_beta': 1.0}, 'qualified': True, 'shortfall': 0.0, 'events': {'D': {'TP': 12, 'FP': 4, 'FN': 8, 'true_events': 20, 'predicted_events': 16, 'F1': 0.6666666666666666, 'recall': 0.6, 'precision': 0.75}, 'T2': {'TP': 14, 'FP': 4, 'FN': 6, 'true_events': 20, 'predicted_events': 18, 'F1': 0.7368421052631579, 'recall': 0.7, 'precision': 0.7777777777777778}, 'X': {'TP': 12, 'FP': 4, 'FN': 8, 'true_events': 20, 'predicted_events': 16, 'F1': 0.6666666666666666, 'recall': 0.6, 'precision': 0.75}}}
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.003s
+
+OK

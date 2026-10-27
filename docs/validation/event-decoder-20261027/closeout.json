@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "native_source_files": 156,
+  "pipeline_source_files": 9,
+  "original_bundle_files": 21,
+  "calibration_rows": 440,
+  "confirmation_rows": 2520,
+  "warmup_rows": 840,
+  "inventory_checks": 2520,
+  "measured_statuses": {
+    "success": 2520
+  },
+  "warmup_statuses": {
+    "success": 840
+  },
+  "metric_identities": 315,
+  "csv_rows": 504,
+  "report_local_links": 8,
+  "svg_parse": 2,
+  "artifacts": {
+    "docs/figures/event-decoder-20261027-overview.png": "6ba8dbd9a8cd289d85e965d9f85e37e133b5c1fb6cea415d64ccf922658c6a94",
+    "docs/figures/event-decoder-20261027-overview.svg": "50b41d03925e7182a7f2330d2bf98700c5d5ddd7bbe8a81a1b31e2e578165fbe",
+    "docs/figures/event-decoder-20261027-selectivity.png": "61cc21847bdc55b4fe0eec321cb679090b92bcb41a904de3389f21d81c1b3fac",
+    "docs/figures/event-decoder-20261027-selectivity.svg": "cda026be396ce540c7475866422ca13a681c2a7bdd36d79ccb5c1730e52b7963",
+    "docs/dtlx_decoder_improvement_20261027.md": "f4ed5282214108a5a947684d6be22b2fd7cf6123ad432e588eb31e71dfa4dc83",
+    "docs/validation/event-decoder-20261027/metrics.csv": "913d4c95dba2b810b19e299a0fbe9e1968dd90778f7e8c16b74f5c09c15a5dbb",
+    "benchmarks/results/dtlx-decoder-20261027/selection.json": "0b98008721d944f9f7c59fafb3602e89bab4f833de230401ce67aadf54b4278a",
+    "benchmarks/results/dtlx-decoder-20261027/confirmation/summary.json": "8d82e174643eef67d522b9e6ec0e4c156603f38244d5430efad97d78d11dee07"
+  },
+  "decoder_audit": {
+    "status": "passed",
+    "phase": "confirmation",
+    "checks": {
+      "sampled_decoder_outputs": 360,
+      "posterior_candidate_selected": 51,
+      "viterbi_candidate_selected": 309,
+      "positive_X_signatures": 3483
+    },
+    "max_expected_utility_error": 0.0,
+    "independent_likelihood_audit": "cc8bf82af8cc7e582aadae12b72b38922c562e35cfae2d2f593462ed7c5a51bc"
+  },
+  "standing": {
+    "status": "passed",
+    "rows": 560,
+    "inputs": 112,
+    "families": 20,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "checks": {
+      "execution_key_inventory_row": 560,
+      "resource_receipt": 560,
+      "independent_RF": 1120,
+      "GeneRax_output_contract": 224,
+      "native_schema_default_JC_final_DTL": 336
+    },
+    "maximum_independent_JC_error": 1.1823431123048067e-11,
+    "protocol_sha256": "6e2987fc77001cd14f427bf1662c19398ee3edba60fcecb391dd7db251c8b4b2"
+  }
+}

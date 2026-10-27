@@ -1,0 +1,52 @@
+[  2%] Built target aioi_history_fs_faults
+[  5%] Built target aioi_beagle
+[  6%] Built target aioi_beagle_tip_allocator_faults
+[  8%] Built target aioi_beagle_cpu
+[ 33%] Built target aioi_core
+[ 34%] Building CXX object CMakeFiles/aioi_event_decision_tests.dir/tests/unit/event_decision_tests.cpp.o
+[ 36%] Built target aioi_perturb_tests
+[ 37%] Built target aioi
+[ 38%] Built target aioi_dated_tests
+[ 39%] Built target aioi_aa_tests
+[ 40%] Built target aioi_sequence_preparation_tests
+[ 41%] Built target aioi_sequence_transaction_tests
+[ 43%] Built target aioi_sequence_branch_tests
+[ 44%] Built target aioi_paired_recipients_tests
+[ 46%] Built target aioi_candidate_dp_tests
+[ 49%] Built target aioi_tree_workspace_tests
+[ 51%] Built target aioi_progress_tests
+[ 52%] Built target aioi_search_deadline_tests
+[ 54%] Built target aioi_json_tests
+[ 56%] Built target aioi_dl_derivation_tests
+[ 57%] Built target aioi_history_tests
+[ 60%] Built target aioi_positive_recipients_tests
+[ 60%] Built target aioi_lu_batch_tests
+[ 62%] Built target aioi_descendant_transfer_tests
+[ 66%] Built target aioi_solver_layout_tests
+[ 66%] Built target aioi_root_stream_tests
+[ 67%] Built target aioi_directional_root_tests
+[ 68%] Built target aioi_inside_reuse_tests
+[ 70%] Built target aioi_subcritical_certificate_tests
+[ 70%] Built target aioi_recipient_nni_tests
+[ 71%] Built target aioi_tree_transfer_tests
+[ 73%] Built target aioi_spr_stream_tests
+[ 76%] Built target aioi_reconciliation_gradient_tests
+[ 76%] Built target aioi_rate_reuse_tests
+[ 78%] Built target aioi_timing_tests
+[ 79%] Built target aioi_reconciliation_reuse_tests
+[ 80%] Built target aioi_local_msc_tests
+[ 82%] Built target aioi_input_tests
+[ 83%] Built target aioi_spr_compatibility_tests
+[ 84%] Built target aioi_model_tests
+[ 86%] Built target aioi_edge_likelihood_exact_tests
+[ 87%] Built target aioi_sequence_allocation_tests
+[ 89%] Built target aioi_optimizer_workspace_tests
+[ 93%] Built target aioi_sequence_specialization_tests
+[ 93%] Built target aioi_candidate_selection_tests
+[ 94%] Built target aioi_beagle_tip_allocation_tests
+[ 95%] Built target aioi_beagle_tip_state_tests
+[ 97%] Built target aioi_beagle_tip_recovery_tests
+[100%] Built target aioi_beagle_singleton_recovery_tests
+[100%] Built target aioi_raxml2_sequence_tests
+[100%] Linking CXX executable aioi_event_decision_tests
+[100%] Built target aioi_event_decision_tests

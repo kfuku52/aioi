@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "phase": "confirmation",
+  "checks": {
+    "sampled_decoder_outputs": 288,
+    "posterior_candidate_selected": 12,
+    "viterbi_candidate_selected": 276,
+    "D_T_stability_constraints": 144,
+    "positive_X_signatures": 2346
+  },
+  "max_expected_utility_error": 0.0,
+  "independent_likelihood_audit": "f44a2f01a59dddb7e2b7c09dbe0039b495ac54bd504d0a90a13ce29c80b4b5e9"
+}

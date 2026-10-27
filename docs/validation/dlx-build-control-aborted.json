@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-10-25T15:44:40.638912+00:00",
+  "reason": "Unpatched GeneRax NDEBUG build removes two required SPR/rollback calls inside assert; reproducible segmentation faults. Stop this control, preserve all output, repair only a separate third-party source copy and restart a fresh control.",
+  "planned_rows": 1536,
+  "completed_rows": 384,
+  "statuses": {
+    "failed": 96,
+    "success": 288,
+    "not_run_or_interrupted": 1152
+  },
+  "warmup_statuses": {
+    "success": 37,
+    "failed": 12
+  }
+}

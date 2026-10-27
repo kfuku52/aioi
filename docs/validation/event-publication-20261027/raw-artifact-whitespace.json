@@ -1,0 +1,45 @@
+{
+  "status": "passed-with-preserved-raw-artifacts",
+  "full_diff_check_exit": 2,
+  "source_and_other_files_diff_check_exit": 0,
+  "CRLF_aware_CSV_check_exit": 0,
+  "reason": "Historical CSV CRLF, historical log and exact external patch context whitespace are retained byte-for-byte. No current product source whitespace errors. No global Git settings or repository check rules changed.",
+  "artifacts": [
+    {
+      "path": "benchmarks/generax/generax-2.1.3-release-side-effects.patch",
+      "sha256": "c2e7aa825c63dd7a03f6c3b7b206857ce5c339d157e27f382aa8ba4a76a131e9",
+      "unchanged_from_original_local_evidence": true,
+      "diagnostics": 21
+    },
+    {
+      "path": "docs/validation/dlx-six-event-metrics.csv",
+      "sha256": "486c0aa25fb66b28797bb7bbfc7a1509be1a11023653de0028f66d9af4f1d3f7",
+      "unchanged_from_original_local_evidence": true,
+      "diagnostics": 601
+    },
+    {
+      "path": "docs/validation/event-decoder-20261027/before-tests.log",
+      "sha256": "1fafadec537f1c64d585d37e9f3d931f8cf51588f985a708cf8c564213e3631f",
+      "unchanged_from_original_local_evidence": true,
+      "diagnostics": 6
+    },
+    {
+      "path": "docs/validation/event-decoder-20261027/metrics.csv",
+      "sha256": "913d4c95dba2b810b19e299a0fbe9e1968dd90778f7e8c16b74f5c09c15a5dbb",
+      "unchanged_from_original_local_evidence": true,
+      "diagnostics": 505
+    },
+    {
+      "path": "docs/validation/event-improvement-20261026-metrics.csv",
+      "sha256": "63aecbd2cd4649f0ab730ea85b373055a4ffe4d1806ca9c9b74faf963971d9a7",
+      "unchanged_from_original_local_evidence": true,
+      "diagnostics": 433
+    },
+    {
+      "path": "docs/validation/event-stability-20261027/metrics.csv",
+      "sha256": "7207805f1ad429dc7140b0fe33601118fda2fa0b64f19fbb2f3789c79b35136c",
+      "unchanged_from_original_local_evidence": true,
+      "diagnostics": 577
+    }
+  ]
+}

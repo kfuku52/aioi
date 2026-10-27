@@ -1,0 +1,235 @@
+#include "aioi/event_decision.hpp"
+#include "aioi/search.hpp"
+#include "aioi/optimize.hpp"
+#include "aioi/json.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <cmath>
+#include <map>
+#include <memory>
+#include <numeric>
+#include <random>
+#include <set>
+namespace aioi {
+namespace {
+constexpr double neg=-std::numeric_limits<double>::infinity();
+double lp(double p){return p>0?std::log(p):neg;}
+using Labels=std::vector<std::string>;
+Labels unite(Labels a,const Labels& b){a.insert(a.end(),b.begin(),b.end());std::sort(a.begin(),a.end());return a;}
+Json labels(const Labels& a){Json::Array v;for(const auto& x:a)v.emplace_back(x);return v;}
+std::string feature(const std::string& kind,Json::Array args){args.insert(args.begin(),Json(kind));return Json(args).dump();}
+struct Primitive {
+ const Tree& s;const QualityResult& quality;const std::map<std::string,std::string>& mapping;
+ std::vector<Labels> sp;std::vector<std::vector<NodeId>> rec;
+ std::vector<double> ps,pd,pt,e,rho,q;
+ Primitive(const Tree& tree,const QualityResult& qual,const std::map<std::string,std::string>& m,DtlParameters p,const std::string& origin,const UndatedDtl& k):s(tree),quality(qual),mapping(m){
+  const auto n=s.nodes.size();if(n>2048)throw Error(ExitCode::resource,"Event decision species ceiling exceeded");
+  sp.resize(n);rec.resize(n);ps.resize(n);pd.resize(n);pt.resize(n);rho.resize(n);q.assign(n,origin=="uniform"?1.0/static_cast<double>(n):0);if(origin=="crown")q[s.root]=1;
+  for(auto i:postorder(s)){if(s.nodes[i].leaf())sp[i]={s.nodes[i].label};else for(auto c:s.nodes[i].children)sp[i]=unite(sp[i],sp[c]);}
+  auto anc=[&](NodeId a,NodeId b){for(;;){if(a==b)return true;if(!s.nodes[b].parent)return false;b=*s.nodes[b].parent;}};
+  for(NodeId i=0;i<n;++i){for(NodeId j=0;j<n;++j)if(!anc(i,j)&&!anc(j,i))rec[i].push_back(j);
+   const auto t=rec[i].empty()?0:p.transfer,den=1+p.duplication+t+p.loss;ps[i]=1/den;pd[i]=p.duplication/den;pt[i]=t/den;if(s.nodes[i].leaf())rho[i]=quality.species.at(s.nodes[i].label).detection;}
+  e=k.extinction();
+ }
+};
+struct Expr {bool join=false;NodeId node=absent_node;std::size_t a=0,b=0;Inside value;Labels genes;};
+struct Sampler {
+ const Tree& g;const UndatedDtl& k;const Primitive& p;double eta;
+ std::vector<Expr> expr;std::map<NodeId,std::size_t> fs;std::map<std::pair<std::size_t,std::size_t>,std::size_t> bs;
+ std::mt19937_64& rng;std::size_t steps=0;
+ History* materialized=nullptr;std::vector<Labels> materialized_genes;
+ Sampler(const Tree& tree,const UndatedDtl& kernel,const Primitive& primitive,double x,std::mt19937_64& random):g(tree),k(kernel),p(primitive),eta(x),rng(random){auto id=F(g.root);const auto a=k.log_probability(expr[id].value),b=k.evaluate(g,eta).log_unconditional;if(std::abs(a-b)>1e-8||!std::isfinite(a))throw Error(ExitCode::numerical,"Posterior expression sum differs from native likelihood");}
+ void account(){if(expr.size()>8000000/p.s.nodes.size())throw Error(ExitCode::resource,"Event decision expression ceiling exceeded");}
+ std::size_t B(std::size_t a,std::size_t b){auto key=std::make_pair(a,b);if(auto it=bs.find(key);it!=bs.end())return it->second;
+  account();Expr e;e.join=true;e.a=a;e.b=b;e.value=k.join(expr[a].value,expr[b].value);e.genes=unite(expr[a].genes,expr[b].genes);const auto id=expr.size();expr.push_back(std::move(e));bs[key]=id;return id;}
+ std::size_t F(NodeId n){if(auto it=fs.find(n);it!=fs.end())return it->second;
+  Expr v;v.node=n;if(g.nodes[n].leaf()){v.genes={g.nodes[n].label};v.value=k.leaf(g.nodes[n].label);}
+  else {const auto& c=g.nodes[n].children;auto a=F(c[0]),b=F(c[1]);const auto base=B(a,b);v.genes=expr[base].genes;
+   std::vector<std::pair<double,std::size_t>> terms{{(!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1,base}};
+   if(eta>0)for(unsigned side=0;side<2;++side){const auto ab=c[side],other=c[1-side];if(g.nodes[ab].leaf())continue;const auto& ac=g.nodes[ab].children;
+    for(unsigned r=0;r<2;++r){auto first=F(ac[r]),last=F(ac[1-r]),third=F(other);auto inner=B(first,third),outer=B(inner,last);terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf()))),outer);}}
+   v.value.counts=expr[base].value.counts;v.value.values.assign(p.s.nodes.size(),0);v.value.log_scale=neg;
+   for(auto [w,id]:terms)if(w>0)v.value.log_scale=std::max(v.value.log_scale,lp(w)+expr[id].value.log_scale);
+   if(std::isfinite(v.value.log_scale))for(auto [w,id]:terms)if(w>0){const double scale=std::exp(lp(w)+expr[id].value.log_scale-v.value.log_scale);for(std::size_t i=0;i<v.value.values.size();++i)v.value.values[i]+=scale*expr[id].value.values[i];}
+  }account();const auto id=expr.size();expr.push_back(std::move(v));fs[n]=id;return id;
+ }
+ double value(std::size_t e,NodeId i)const{return lp(expr[e].value.values[i])+expr[e].value.log_scale;}
+ std::size_t choose(const std::vector<double>& logweights){double peak=*std::max_element(logweights.begin(),logweights.end());if(!std::isfinite(peak))throw Error(ExitCode::numerical,"Empty event posterior choice");
+  double total=0;for(auto x:logweights)total+=std::exp(x-peak);double u=std::generate_canonical<double,53>(rng)*total;
+  for(std::size_t j=0;j<logweights.size();++j){u-=std::exp(logweights[j]-peak);if(u<=0&&std::isfinite(logweights[j]))return j;}for(std::size_t j=logweights.size();j-->0;)if(std::isfinite(logweights[j]))return j;throw Error(ExitCode::numerical,"Invalid event posterior draw");}
+ NodeId sample(std::size_t id,NodeId state,std::set<std::string>& events,NodeId gene=absent_node){
+  if(++steps>100000)throw Error(ExitCode::resource,"Event posterior path ceiling exceeded; no draws discarded");
+  const Expr current=expr[id]; // F/B insertion may grow expr during descent.
+  if(!current.join&&!g.nodes[current.node].leaf()){
+   const auto c=g.nodes[current.node].children;const auto base=B(F(c[0]),F(c[1]));std::vector<double> weights,factors;std::vector<std::size_t> choices;std::vector<std::string> marks;std::vector<HistoryBlock> blocks;
+   auto add=[&](double w,std::size_t e,std::string mark,HistoryBlock block=HistoryBlock{}){weights.push_back(lp(w)+value(e,state));factors.push_back(w);choices.push_back(e);marks.push_back(std::move(mark));blocks.push_back(block);};
+   add((!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1,base,"");
+   if(eta>0)for(unsigned side=0;side<2;++side){auto ab=c[side],other=c[1-side];if(g.nodes[ab].leaf())continue;auto ac=g.nodes[ab].children;
+    for(unsigned r=0;r<2;++r){auto first=F(ac[r]),last=F(ac[1-r]),third=F(other);auto inner=B(first,third),outer=B(inner,last);
+     add(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf()))),outer,feature("X",{labels(current.genes),labels(expr[inner].genes),labels(expr[F(ab)].genes),labels(expr[third].genes)}),{absent_node,absent_node,current.node,ab,{ac[0],ac[1],other},r+1});}}
+   auto pick=choose(weights);if(!marks[pick].empty())events.insert(marks[pick]);
+   if(materialized)materialized->log_unconditional+=lp(factors[pick]);
+   auto result=sample(choices[pick],state,events,gene);
+   if(materialized&&!marks[pick].empty()){
+    auto block=blocks[pick];block.source=result;
+    for(auto child:materialized->latent_tree.nodes[result].children)if(materialized_genes[child]==expr[expr[choices[pick]].a].genes)block.consumed=child;
+    if(block.consumed==absent_node)throw Error(ExitCode::numerical,"Sampled X consumed clade missing");
+    materialized->blocks.push_back(block);
+   }return result;
+  }
+  struct Choice {unsigned kind;NodeId a,b;bool flip;};std::vector<double> weights;std::vector<Choice> choices;
+  auto add=[&](double logw,unsigned kind,NodeId a=0,NodeId b=0,bool flip=false){weights.push_back(logw);choices.push_back({kind,a,b,flip});};
+  // Skip analytically integrated self loops. Renormalizing first-exit weights
+  // gives the same visible-projection distribution, including hidden T1 cycles.
+  for(auto j:p.rec[state])add(lp(p.pt[state]/static_cast<double>(p.rec[state].size()))+lp(p.e[state])+value(id,j),0,j);
+  const auto& sc=p.s.nodes[state].children;if(!sc.empty())for(unsigned r=0;r<2;++r)add(lp(p.ps[state])+lp(p.e[sc[1-r]])+value(id,sc[r]),0,sc[r]);
+  if(!current.join){const auto& gene_label=g.nodes[current.node].label;if(p.s.nodes[state].leaf()&&p.s.nodes[state].label==p.mapping.at(gene_label))add(lp(p.ps[state])+lp(p.rho[state]),1);}
+  double label=0;
+  if(current.join){
+   const auto a=current.a,b=current.b;for(std::size_t j=0;j<expr[a].value.counts.size();++j)label+=std::lgamma(expr[a].value.counts[j]+1.)+std::lgamma(expr[b].value.counts[j]+1.)-std::lgamma(expr[a].value.counts[j]+expr[b].value.counts[j]+1.);
+   add(label+lp(2*p.pd[state])+value(a,state)+value(b,state),2,state,state);
+   for(auto j:p.rec[state])for(bool flip:{false,true})add(label+lp(p.pt[state]/static_cast<double>(p.rec[state].size()))+value(flip?b:a,state)+value(flip?a:b,j),3,state,j,flip);
+   if(!sc.empty())for(bool flip:{false,true})add(label+lp(p.ps[state])+value(a,sc[flip?1:0])+value(b,sc[flip?0:1]),4,sc[flip?1:0],sc[flip?0:1]);
+  }
+  const auto c=choices[choose(weights)];
+  if(materialized&&gene==absent_node){gene=materialized->latent_tree.nodes.size();materialized->latent_tree.nodes.push_back(Node{});materialized_genes.push_back(current.genes);}
+  if(c.kind==0){
+   if(materialized){const bool transfer=std::find(p.rec[state].begin(),p.rec[state].end(),c.a)!=p.rec[state].end();
+    const auto empty=transfer?state:(sc[0]==c.a?sc[1]:sc[0]);
+    materialized->events.push_back({transfer?HistoryKind::hidden_transfer:HistoryKind::hidden_speciation,gene,state,{gene,absent_node},{c.a,absent_node},empty});
+    materialized->log_unconditional+=lp(transfer?p.pt[state]/static_cast<double>(p.rec[state].size()):p.ps[state])+lp(p.e[empty]);
+   }return sample(id,c.a,events,gene);
+  }
+  if(c.kind==1){if(materialized){materialized->latent_tree.nodes[gene].label=g.nodes[current.node].label;materialized->events.push_back({HistoryKind::leaf,gene,state});materialized->log_unconditional+=lp(p.ps[state])+lp(p.rho[state]);}return gene;}
+  const auto a=current.a,b=current.b;
+  if(c.kind==2){auto aa=expr[a].genes,bb=expr[b].genes;if(bb<aa)std::swap(aa,bb);events.insert(feature("D",{Json::Array{labels(aa),labels(bb)},labels(p.sp[state])}));}
+  if(c.kind==3)events.insert(feature("T2",{labels(expr[c.flip?b:a].genes),labels(expr[c.flip?a:b].genes),labels(p.sp[c.a]),labels(p.sp[c.b])}));
+  std::size_t position=0;if(materialized){position=materialized->events.size();materialized->events.push_back({c.kind==2?HistoryKind::duplication:c.kind==3?HistoryKind::transfer:HistoryKind::speciation,gene,state});materialized->log_unconditional+=label+lp(c.kind==2?p.pd[state]:c.kind==3?p.pt[state]/static_cast<double>(p.rec[state].size()):p.ps[state]);}
+  NodeId left,right;
+  if(c.kind==3&&c.flip){left=sample(b,c.a,events);right=sample(a,c.b,events);}else{left=sample(a,c.a,events);right=sample(b,c.b,events);}
+  if(materialized){materialized->latent_tree.nodes[gene].children={left,right};materialized->latent_tree.nodes[left].parent=gene;materialized->latent_tree.nodes[right].parent=gene;materialized->events[position].genes={left,right};materialized->events[position].states={c.a,c.b};}
+  return gene;
+ }
+ void draw(std::set<std::string>& events,History* history=nullptr){steps=0;materialized=history;materialized_genes.clear();auto id=F(g.root);std::vector<double> weights;for(NodeId i=0;i<p.q.size();++i)weights.push_back(lp(p.q[i])+value(id,i));auto origin=choose(weights);
+  if(history){history->origin=origin;history->mapping=p.mapping;for(const auto& [name,item]:p.quality.species)history->detection[name]=item.detection;history->log_unconditional=lp(p.q[origin]);}
+  auto root=sample(id,origin,events);
+  if(history){history->latent_tree.root=root;
+   // Sampling includes hidden cycles. Erase cycles only in the legal
+   // representative, after drawing; the observable sample is never discarded
+   // or conditioned on an acyclic path. Visible D/T2/X features are unchanged.
+   std::vector<HistoryEvent> normalized,chain;
+   for(const auto& event:history->events){auto found=std::find_if(chain.begin(),chain.end(),[&](const auto& e){return e.species==event.species;});
+    if(found!=chain.end()){for(auto it=found;it!=chain.end();++it)history->log_unconditional-=lp(it->kind==HistoryKind::hidden_transfer?p.pt[it->species]/static_cast<double>(p.rec[it->species].size()):p.ps[it->species])+lp(p.e[it->marginalized]);chain.erase(found,chain.end());}
+    if(event.kind==HistoryKind::hidden_speciation||event.kind==HistoryKind::hidden_transfer)chain.push_back(event);
+    else{normalized.insert(normalized.end(),chain.begin(),chain.end());chain.clear();normalized.push_back(event);}}
+   history->events=std::move(normalized);history->log_correction=-std::log(k.ascertainment_probability());history->hidden_bound=k.finite_process_bound();history->cells=expr.size()*p.s.nodes.size();history->log_weight=history->log_unconditional+history->log_correction;
+  }materialized=nullptr;
+ }
+};
+std::set<std::string> features(const Tree& s,const Tree& g,const History& h){
+ std::vector<Labels> sp(s.nodes.size()),gs(g.nodes.size()),hs(h.latent_tree.nodes.size());
+ auto fill=[](const Tree& t,std::vector<Labels>& v){for(auto n:postorder(t)){if(t.nodes[n].leaf())v[n]={t.nodes[n].label};else for(auto c:t.nodes[n].children)v[n]=unite(v[n],v[c]);}};fill(s,sp);fill(g,gs);fill(h.latent_tree,hs);
+ std::set<std::string> out;for(const auto& e:h.events){if(e.kind==HistoryKind::duplication){auto a=hs[e.genes[0]],b=hs[e.genes[1]];if(b<a)std::swap(a,b);out.insert(feature("D",{Json::Array{labels(a),labels(b)},labels(sp[e.species])}));}
+  if(e.kind==HistoryKind::transfer)out.insert(feature("T2",{labels(hs[e.genes[0]]),labels(hs[e.genes[1]]),labels(sp[e.species]),labels(sp[e.states[1]])}));}
+ for(const auto& b:h.blocks){auto remaining=hs[b.source];for(const auto& x:gs[b.target_consumed])remaining.erase(std::remove(remaining.begin(),remaining.end(),x),remaining.end());out.insert(feature("X",{labels(hs[b.source]),labels(hs[b.consumed]),labels(gs[b.target_consumed]),labels(remaining)}));}return out;
+}
+std::string kind(const std::string& f){return parse_json(f).array().front().string();}
+}
+std::string event_decision_json(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,DtlParameters parameters,const std::string& origin,bool cond,const Tree& g,double eta,const std::string& model,double penalty,const EventDecisionOptions& options){
+ if(options.mode!="conditional"&&options.mode!="marginal")unsupported("Event inference mode must be conditional or marginal");
+ if(!options.draws||options.draws>65536||options.refit_rounds>4||!options.candidates||options.candidates>4096||!std::isfinite(options.x_beta)||options.x_beta<1||options.x_beta>4)invalid("Invalid event posterior controls");
+ if(options.decoder!="viterbi"&&options.decoder!="sampled")unsupported("Unsupported event decoder");
+ if(!std::isfinite(options.stability_margin)||options.stability_margin< -1||options.stability_margin>1)invalid("Invalid event stability margin");
+ if(options.stability_margin>=0&&options.decoder!="sampled")unsupported("Event stability requires sampled decoder");
+ if(g.leaf_labels().size()>128)throw Error(ExitCode::resource,"Event decision currently supports at most128 genes");
+ auto roots=root_candidates(g);if(roots.empty())roots.push_back(g);
+ auto backend=std::make_unique<UndatedDtl>(s,quality,mapping,parameters,origin,cond);std::size_t evaluations=0;
+ auto score=[&](const UndatedDtl& k,double x){RootInsideReuse reuse(&k,g);std::vector<double> ll;double peak=neg;for(const auto& r:roots){auto v=k.evaluate(r,x).log_likelihood;ll.push_back(v);peak=std::max(peak,v);++evaluations;}double total=0;for(auto v:ll)total+=std::exp(v-peak);return std::isfinite(peak)?peak+std::log(total)-penalty*x:neg;};
+ const auto initial_parameters=parameters;const auto initial_eta=eta;const double initial_score=score(*backend,eta);double objective=initial_score;
+ if(options.mode=="marginal")for(std::size_t round=0;round<options.refit_rounds;++round){
+  auto eta_trial=[&](double x,double& value){value=score(*backend,x);return true;};double best_eta=eta,best=objective;
+  for(double x:{0.,.2,.5,1.}){double v;eta_trial(x,v);if(v>best){best=v;best_eta=x;}}
+  auto fitted=maximize_bounded(0,1,best_eta,best,eta_trial,2e-4,16);eta=fitted.x;objective=fitted.value;
+  for(unsigned axis=0;axis<3;++axis){if(axis==1&&!reconciliation_has_transfer(model))continue;auto current=parameters;double raw=axis==0?current.duplication:axis==1?current.transfer:current.loss;
+   auto trial=[&](double x,double& value){auto p=current;auto& rate=axis==0?p.duplication:axis==1?p.transfer:p.loss;rate=std::expm1(x);try{auto k=backend->with_parameters(p);value=score(*k,eta);}catch(const Error& e){if(e.code()!=ExitCode::input)throw;value=neg;}return true;};
+   auto fit=maximize_bounded(0,std::log(21.),std::log1p(raw),objective,trial,2e-4,10);
+   if(fit.value>objective){auto& rate=axis==0?parameters.duplication:axis==1?parameters.transfer:parameters.loss;rate=std::expm1(fit.x);backend=backend->with_parameters(parameters);objective=fit.value;}
+  }
+ }
+ if(objective<initial_score-1e-8)throw Error(ExitCode::numerical,"Marginal refit lost its incumbent");
+ Primitive primitive(s,quality,mapping,parameters,origin,*backend);std::mt19937_64 rng(options.seed);
+ std::vector<double> logweights;double peak=neg;for(const auto& r:roots){auto ll=backend->evaluate(r,eta).log_likelihood;logweights.push_back(ll);peak=std::max(peak,ll);}
+ const auto objective_evaluations=evaluations;
+ evaluations+=roots.size(); // The final root-weight pass also evaluates each likelihood.
+ double z=0;for(auto ll:logweights)z+=std::exp(ll-peak);std::vector<double> weights;for(auto ll:logweights)weights.push_back(std::exp(ll-peak)/z);
+ std::vector<std::unique_ptr<Sampler>> samplers(roots.size());std::map<std::string,std::size_t> hits;
+ std::map<std::string,std::map<std::size_t,std::size_t>> count_hits;
+ std::map<std::string,std::size_t> empty_draws;
+ std::size_t retained_cells=0,sampler_checks=0;
+ auto draw=[&](std::set<std::string>& events,History* h=nullptr){
+  double u=std::generate_canonical<double,53>(rng);std::size_t i=0;for(;i+1<weights.size()&&(weights[i]==0||u>=weights[i]);++i)u-=weights[i];
+  if(!samplers[i]){samplers[i]=std::make_unique<Sampler>(roots[i],*backend,primitive,eta,rng);++sampler_checks;++evaluations;retained_cells+=samplers[i]->expr.size()*s.nodes.size();if(retained_cells>8000000)throw Error(ExitCode::resource,"Event posterior retained-cell ceiling exceeded");}
+  samplers[i]->draw(events,h);if(h&&!cond){h->log_correction=0;h->log_weight=h->log_unconditional;}return i;
+ };
+ for(std::size_t n=0;n<options.draws;++n){
+  std::set<std::string> events;draw(events);std::map<std::string,std::size_t> counts;
+  for(const auto& event:events)++counts[kind(event)];
+  for(const auto& event:events){++hits[event];++count_hits[event][counts[kind(event)]];}
+  for(const std::string type:{"D","T2","X"})if(counts[type]==0)++empty_draws[type];
+ }
+ std::map<std::string,double> totals;for(const auto& [f,n]:hits)totals[kind(f)]+=static_cast<double>(n)/static_cast<double>(options.draws);
+ std::vector<History> histories;std::vector<std::size_t> history_roots;std::size_t viterbi_count=0;
+ for(std::size_t i=0;i<roots.size();++i){if(!std::isfinite(logweights[i]))continue;
+  histories.push_back(traceback_history(s,quality,mapping,parameters,origin,cond,roots[i],eta));history_roots.push_back(i);++viterbi_count;
+ }
+ if(options.decoder=="sampled"){
+  // Independent, domain-separated proposal stream. Increasing pool size does
+  // not change the posterior supports or reuse proposals as utility draws.
+  rng.seed(options.seed^UINT64_C(0xa7101e9b73c62d45));
+  for(std::size_t n=0;n<options.candidates;++n){History h;std::set<std::string> events;const auto root=draw(events,&h);
+   if(features(s,roots[root],h)!=events)throw Error(ExitCode::numerical,"Sampled history and posterior event features differ");
+   histories.push_back(std::move(h));history_roots.push_back(root);
+  }
+ }
+ auto stability=[&](const History& h,std::size_t root){auto ff=features(s,roots[root],h);std::array<double,2> out{};
+  for(unsigned axis=0;axis<2;++axis){const std::string type=axis?"T2":"D";double nn=0,tp=0;for(const auto& f:ff)if(kind(f)==type){++nn;tp+=static_cast<double>(hits[f])/static_cast<double>(options.draws);}const auto den=nn+totals[type];out[axis]=den>0?2*tp/den:1;}return out;
+ };
+ std::size_t reference=0;auto reference_support=stability(histories[0],history_roots[0]);
+ for(std::size_t i=1;i<viterbi_count;++i){auto v=stability(histories[i],history_roots[i]);const auto sum=v[0]+v[1],best=reference_support[0]+reference_support[1];
+  if(sum>best+1e-12||(std::abs(sum-best)<=1e-12&&logweights[history_roots[i]]>logweights[history_roots[reference]])){reference=i;reference_support=v;}}
+ std::size_t selected_candidate=0;double best_risk=neg,best_ll=neg;Json::Array candidates;
+ for(std::size_t i=0;i<histories.size();++i){const auto root=history_roots[i];auto ff=features(s,roots[root],histories[i]);std::map<std::string,double> tp,nn;
+  for(const auto& f:ff){auto type=kind(f);++nn[type];tp[type]+=static_cast<double>(hits[f])/static_cast<double>(options.draws);}
+  double utility=0;
+  for(const std::string type:{"D","T2","X"}){
+   if(options.decoder=="viterbi"){const auto den=nn[type]+totals[type];utility+=den>0?2*tp[type]/den:1;}
+   else{
+    const double beta=type=="X"?options.x_beta:1,b2=beta*beta;
+    double sum=nn[type]==0?static_cast<double>(empty_draws[type]):0.;
+    for(const auto& f:ff)if(kind(f)==type)for(const auto& [count,n]:count_hits[f])sum+=(1+b2)*static_cast<double>(n)/(b2*static_cast<double>(count)+nn[type]);
+    utility+=sum/static_cast<double>(options.draws);
+   }
+  }
+  const auto stable=stability(histories[i],root);const bool feasible=options.stability_margin<0||(stable[0]+options.stability_margin+1e-12>=reference_support[0]&&stable[1]+options.stability_margin+1e-12>=reference_support[1]);
+  candidates.emplace_back(Json::Object{{"candidate",double(i)},{"root",double(root)},{"source",std::string(i<viterbi_count?"viterbi":"posterior_sample")},{"utility",utility},{"root_weight",weights[root]},{"stability_feasible",feasible},{"D_T_stability",Json::Array{stable[0],stable[1]}}});
+  if(feasible&&(utility>best_risk+1e-12||(std::abs(utility-best_risk)<=1e-12&&logweights[root]>best_ll))){best_risk=utility;best_ll=logweights[root];selected_candidate=i;}
+ }
+ const auto selected=history_roots[selected_candidate];const auto& chosen=histories[selected_candidate];auto replay=replay_history(s,quality,mapping,parameters,origin,cond,roots[selected],eta,chosen);
+ if(std::abs(replay.log_weight-chosen.log_weight)>1e-8)throw Error(ExitCode::numerical,"Posterior decision history replay differs");
+ Json::Array support,root_items;double entropy=0;auto selected_features=features(s,roots[selected],chosen);for(const auto& f:selected_features)hits.try_emplace(f,0);
+ for(const auto& [f,n]:hits){const double v=static_cast<double>(n)/static_cast<double>(options.draws);Json::Object item{{"feature",parse_json(f)},{"count",double(n)},{"probability",v},{"mc_standard_error",std::sqrt(v*(1-v)/static_cast<double>(options.draws))},{"selected",selected_features.contains(f)}};
+  if(options.decoder=="sampled"){Json::Array histogram;for(auto [count,occurrences]:count_hits[f])histogram.emplace_back(Json::Array{double(count),double(occurrences)});item["counts_by_event_total"]=std::move(histogram);}support.emplace_back(std::move(item));}
+ for(std::size_t i=0;i<roots.size();++i){if(weights[i]>0)entropy-=weights[i]*std::log(weights[i]);root_items.emplace_back(Json::Object{{"root",double(i)},{"weight",weights[i]},{"gene_tree_newick",canonical_newick(roots[i],false)}});}
+ Json::Object empty;for(const auto& [type,n]:empty_draws)empty[type]=double(n);
+ const Json stability_metadata=options.stability_margin<0?Json():Json(Json::Object{{"margin",options.stability_margin},{"reference_candidate",double(reference)},{"reference_D_T",Json::Array{reference_support[0],reference_support[1]}},{"rule",std::string("each_D_T_posterior_dice_at_least_reference_minus_margin")}});
+ return Json(Json::Object{{"kind",std::string("conditional_root_mixture_event_decision")},{"mode",options.mode},{"experimental",true},{"parameter_uncertainty_integrated",false},{"empty_event_draws",std::move(empty)},
+  {"supports",std::move(support)},{"stability_constraint",stability_metadata},{"draws",double(options.draws)},{"seed",double(options.seed)},{"root_entropy",entropy},{"roots",std::move(root_items)},{"selected_root",double(selected)},
+  {"candidate_utilities",std::move(candidates)},{"decision_rule",std::string(options.decoder=="sampled"?"legal_sampled_pool_macro_expected_fbeta":"legal_rootwise_viterbi_pool_macro_posterior_dice_surrogate")},{"decoder",options.decoder},{"x_beta",options.x_beta},{"selected_candidate",double(selected_candidate)},{"candidate_posterior_samples",double(options.decoder=="sampled"?options.candidates:0)},{"candidate_seed_domain",std::string("seed_xor_0xa7101e9b73c62d45")},{"decoder_is_global_Bayes_optimal",false},
+  {"initial_eta",initial_eta},{"eta",eta},{"initial_rates",Json::Array{initial_parameters.duplication,initial_parameters.transfer,initial_parameters.loss}},
+  {"rates",Json::Object{{"duplication",parameters.duplication},{"transfer",parameters.transfer},{"loss",parameters.loss}}},{"penalty",penalty},{"initial_root_marginal_objective",initial_score},{"root_marginal_objective",objective},
+  {"refit_rounds",double(options.mode=="marginal"?options.refit_rounds:0)},{"root_likelihood_evaluations",double(evaluations)},
+  {"objective_root_likelihood_evaluations",double(objective_evaluations)},{"root_weight_likelihood_evaluations",double(roots.size())},
+  {"sampler_likelihood_checks",double(sampler_checks)},{"candidate_viterbi_histories",double(viterbi_count)},
+  {"gene_tree_newick",canonical_newick(roots[selected],false)},{"reconciliation_document",parse_json(history_document_json(s,roots[selected],chosen,parameters,origin,cond,eta,model))}}).dump();
+}
+}

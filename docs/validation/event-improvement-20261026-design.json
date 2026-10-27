@@ -1,0 +1,99 @@
+{
+  "schema": "aioi-dtlx-independent-improvement-1",
+  "registered_date_jst": "2026-10-26",
+  "calibration_seed": 2026102601,
+  "confirmation_seed": 2026102681,
+  "regimes": [
+    "S",
+    "DL",
+    "DTL",
+    "X",
+    "DLX",
+    "DTLX",
+    "DCSstress"
+  ],
+  "calibration_families_per_regime": 6,
+  "calibration_stress_families": 8,
+  "confirmation_families_per_regime": 16,
+  "confirmation_stress_families": 24,
+  "species_sizes": [
+    8,
+    16
+  ],
+  "gene_admission": [
+    4,
+    16
+  ],
+  "stress_gene_admission": [
+    6,
+    16
+  ],
+  "minimum_observed_species": 4,
+  "sites": 1000,
+  "rates": {
+    "D": 0.25,
+    "T": 0.2,
+    "L": 0.35
+  },
+  "stress_rates": {
+    "D": 0.5,
+    "T": 0.03,
+    "L": 0.65
+  },
+  "eta_positive": [
+    0.15,
+    0.5
+  ],
+  "stress_eta": 0.35,
+  "rho": 1,
+  "calibration_grid": {
+    "mode": [
+      "off",
+      "conditional",
+      "marginal"
+    ],
+    "x_penalty": [
+      0,
+      0.5,
+      1,
+      2
+    ],
+    "draws": 512,
+    "refit_rounds": 1,
+    "event_seed": 0
+  },
+  "selection": {
+    "eligible_modes": [
+      "conditional",
+      "marginal"
+    ],
+    "minimum_completion": 0.95,
+    "D_recall_margin": 0.03,
+    "X_recall_margin": 0.05,
+    "primary": "strict_T2_F1",
+    "tie_break": "higher_X_recall_then_D_recall_then_lower_lambda_then_conditional",
+    "if_no_guard_eligible": "select_least_guard_violation_then_T2_F1_and_mark_unqualified; never claim success or switch to DTL"
+  },
+  "confirmation_methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX_before",
+    "aioi_DTLX_after"
+  ],
+  "repetitions": 6,
+  "warmups": 1,
+  "workers": 1,
+  "wall_seconds": 60,
+  "aioi_max_evaluations": 10000000,
+  "aioi_max_rounds": 1000,
+  "spr_radius": 5,
+  "seed": 0,
+  "timing": "serial whole command including history, posterior and decision; rotate every method through all6 positions per input; no concurrent build/test/analysis",
+  "accuracy": "one deterministic scientific output per input; repeated timings and correlated outputs are not extra families; separate IID and conditional stress rows",
+  "cohort_admission": "metadata/gene count only; no event accuracy or inferred-DCS selection; all rejections retained",
+  "separation": "no confirmation execution before calibration selection file and engine/library freeze; never retune on confirmation",
+  "standing_five": "fresh fair_compare.py actual new binary, original112-input scope, separate from independent confirmation",
+  "amendment": "Before data generation: upper gene count16, because complete single-copy S/X with16 species deterministically has16 genes; same bound in both splits and all IID regimes."
+}

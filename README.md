@@ -1,4 +1,15 @@
 ![aioi: Species-tree-aware gene tree inference with duplication, transfer, loss, and topological discordance](assets/readme/aioi-banner.png)
+## DLX and event inference
+
+`DLX` estimates duplication, loss and X1 with transfer fixed at0. Experimental
+root-mixture event supports and legal-history decisions are explicit opt-ins;
+primary ML and saved-state restoration retain their existing meaning.
+The X support signature is corrected and D/T support protection is available.
+Independent accuracy improvements remain limited, so these decisions stay off
+by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
+[all-method comparison](docs/dtlx_event_stability_20261027.md),
+[0.1.22 publication checks](docs/event_inference_publication_20261027.md).
+
 
 # aioi
 
@@ -160,7 +171,7 @@ four; these models are not installed production commands. See the
 [model scope](docs/coalescent_integration_spec.md).
 
 The original ZIP, extracted bundle and 21-file SHA-256 manifest are unchanged.
-MIT project; no publication, remote repository or push has been performed.
+MIT project. Publication follows the recorded version and delivery checks.
 
 The active repository root is `/opt/benchmark/user/repos/aioi` with a local `main` branch.
 [Development handoff](docs/development_handoff.md) records the recovered chat

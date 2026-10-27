@@ -216,3 +216,50 @@ local reoptimized grid values, not globally certified profile maxima or
 confidence intervals. Normal CLI conditional slices keep other parameters
 fixed; they remain explicitly labelled as such. X1 is still a nonoverlapping
 local NNI channel, not a full multispecies coalescent or an ILS rate estimator.
+
+
+## DLX and experimental event decisions
+
+`--reconciliation DLX` uses the same X1 channel as DTLX with transfer fixed exactly
+to zero, in undated and dated evaluation/inference. Fixed positive transfer is
+rejected. ML estimates D/L and optional eta; both legacy and analytic optimizers
+keep T=0. DLX at eta0 is DL, and DLX is DTLX at fixed T=0. Undated saved-history
+restoration preserves the DLX label and X1 transformations.
+
+`--event-inference conditional|marginal` is an opt-in companion to primary ML,
+limited to constant-undated reconciliation with explicit Viterbi traceback. It
+holds one shared fitted parameter vector across all roots of the returned
+unrooted G. Marginal mode first refits D/T/L/eta on that fixed topology against
+`log(sum_root L)-lambda*eta`; it is not root-marginal topology search.
+
+`--event-draws` (default512) and `--event-seed` (default0) estimate conditional
+D2/T2/X occurrence supports. Parameters and unrooted-topology uncertainty are not
+integrated. A sample probability0 is not a structural zero. The X signature's
+last component is outer H minus the actual target G join: G=((a,b),c),
+H=((a,c),b) gives X({a,b,c},{a,c},{a,b},{c}).
+
+The default `--event-decoder viterbi` selects among rootwise Viterbi histories.
+`sampled` adds `--event-candidates` independent conditional histories (default128,
+range1..4096), with a separate RNG domain. It maximizes sample mean macro F-beta
+(D/T beta1; X controlled by `--event-x-beta` in1..4). Joint event/total histograms
+make the selected utility auditable. Hidden cycles are removed only when making
+a legal representative; draws are never discarded. Features are checked and
+the chosen history is independently replayed. No global Bayes optimum is claimed.
+
+`--event-stability 0..1` additionally constrains D and T posterior-Dice separately
+relative to the rootwise Viterbi candidate maximizing their sum. Each must stay
+within the specified margin. The reference is always feasible; this protects
+estimated utility, not unknown true recall. It is disabled when omitted.
+
+Primary scores/state remain unchanged. The selected history is explicitly stored
+in `event_inference.reconciliation_document`, with its own rooted G and parameters.
+`aioi reconcile --run` restores the primary state. Unsupported dated/scaled
+companion modes fail explicitly. Bounds are128 genes,2048 species nodes,8million
+retained expression cells,100000 path steps/draw and65536 support draws. Limits
+abort. Use an external whole-command deadline; all extra work belongs in timing.
+Auxiliary root likelihood evaluations and candidate histories are reported apart
+from the primary search allowance.
+
+The experimental choices have not met all independent recall/selectivity guards
+and remain off by default. See [results and limits](dtlx_event_stability_20261027.md)
+and [publication validation](event_inference_publication_20261027.md).

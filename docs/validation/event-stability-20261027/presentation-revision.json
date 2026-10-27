@@ -1,0 +1,7 @@
+{
+  "scope": "After timing, presentation repair only: v3 labels, correct evidence links, CSV denominator export and supported interpretation. No selection, metric estimation, filters or inference changes.",
+  "source": "benchmarks/generax/event_stability_readout.py",
+  "before_sha256": "2e3384e021a2b1340952fb6933a8a6d04daee8ceb944c4dd79d96f2c9a1ed272",
+  "after_sha256": "c85ab756db3bccc6a542a2277b2c32f656c154611af960c808ab28cafd8bef16",
+  "frozen_source": "benchmarks/results/dtlx-stability-20261027/pipeline-source/benchmarks/generax/event_stability_readout.py"
+}

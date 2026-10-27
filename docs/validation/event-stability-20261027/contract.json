@@ -1,0 +1,423 @@
+{
+  "status": "passed",
+  "cases": 36,
+  "posterior_sample_selected": 16,
+  "rows": [
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 0.2,
+      "eta": 0.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 0.2,
+      "eta": 0.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 0.2,
+      "eta": 0.3,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 0.2,
+      "eta": 0.3,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 0.2,
+      "eta": 1.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 0.2,
+      "eta": 1.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 1.0,
+      "eta": 0.0,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 1.0,
+      "eta": 0.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 1.0,
+      "eta": 0.3,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 1.0,
+      "eta": 0.3,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 1.0,
+      "eta": 1.0,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.12,
+        0.04,
+        0.2
+      ],
+      "rho": 1.0,
+      "eta": 1.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 0.2,
+      "eta": 0.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 0.2,
+      "eta": 0.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 0.2,
+      "eta": 0.3,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 0.2,
+      "eta": 0.3,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 0.2,
+      "eta": 1.0,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 0.2,
+      "eta": 1.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 1.0,
+      "eta": 0.0,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 1.0,
+      "eta": 0.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 1.0,
+      "eta": 0.3,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 1.0,
+      "eta": 0.3,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 1.0,
+      "eta": 1.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.3,
+        0.2,
+        0.5
+      ],
+      "rho": 1.0,
+      "eta": 1.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 0.2,
+      "eta": 0.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 0.2,
+      "eta": 0.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 0.2,
+      "eta": 0.3,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 0.2,
+      "eta": 0.3,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 0.2,
+      "eta": 1.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 0.2,
+      "eta": 1.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 1.0,
+      "eta": 0.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 1.0,
+      "eta": 0.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 1.0,
+      "eta": 0.3,
+      "ascertainment": "none",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 1.0,
+      "eta": 0.3,
+      "ascertainment": "at-least-one",
+      "selected_source": "posterior_sample"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 1.0,
+      "eta": 1.0,
+      "ascertainment": "none",
+      "selected_source": "viterbi"
+    },
+    {
+      "rates": [
+        0.15,
+        0.0,
+        0.3
+      ],
+      "rho": 1.0,
+      "eta": 1.0,
+      "ascertainment": "at-least-one",
+      "selected_source": "viterbi"
+    }
+  ],
+  "before": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/aioi",
+    "executable_sha256": "326d94c4914fd398f41add581bb8079fae4a56820984a6a1142f2da9e55d555b",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/lib/libhmsbeagle-cpu.41.so": "d8584aaf686fb38069a8e208797e5f1786ed124210dd13a54924ee0733f3a5fa",
+      "/opt/benchmark/user/repos/aioi/build-event-decoder-before-20261027/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  },
+  "after": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/build-event-stability-20261027/aioi",
+    "executable_sha256": "2ff98215ab4351cd7b37fd621ee114e7109cf47706f8e2cad2405c1e6afafc66",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-event-stability-20261027/lib/libhmsbeagle-cpu.41.so": "dccdca0a1470b18a6780587c24cff6d3350d490988adb96d9a3bf62bcc31c5d1",
+      "/opt/benchmark/user/repos/aioi/build-event-stability-20261027/lib/libhmsbeagle.1.dylib": "82d0d98898302af7bf48553ad6723f96581c8ec43f8e0818d0743dbf9745086d"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  }
+}

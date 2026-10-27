@@ -1,0 +1,222 @@
+{
+  "schema": "aioi-legal-sampled-decoder-study-1",
+  "registered_date_jst": "2026-10-27",
+  "calibration_seed": 2026102701,
+  "confirmation_seed": 2026102781,
+  "regimes": [
+    "S",
+    "DL",
+    "DTL",
+    "X",
+    "DLX",
+    "DTLX",
+    "DCSstress"
+  ],
+  "calibration_families_per_regime": 6,
+  "calibration_stress_families": 8,
+  "confirmation_families_per_regime": 16,
+  "confirmation_stress_families": 24,
+  "species_sizes": [
+    8,
+    16
+  ],
+  "gene_admission": [
+    4,
+    16
+  ],
+  "stress_gene_admission": [
+    6,
+    16
+  ],
+  "minimum_observed_species": 4,
+  "sites": 1000,
+  "rates": {
+    "D": 0.25,
+    "T": 0.2,
+    "L": 0.35
+  },
+  "stress_rates": {
+    "D": 0.5,
+    "T": 0.03,
+    "L": 0.65
+  },
+  "eta_positive": [
+    0.15,
+    0.5
+  ],
+  "stress_eta": 0.35,
+  "rho": 1,
+  "calibration_grid": {
+    "mode": [
+      "conditional"
+    ],
+    "x_penalty": [
+      0.0,
+      0.5
+    ],
+    "draws": 512,
+    "refit_rounds": 1,
+    "event_seed": 0,
+    "x_beta": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "decoder": [
+      "sampled"
+    ],
+    "candidates": 128
+  },
+  "selection": {
+    "minimum_completion": 1.0,
+    "D_recall_margin": 0.03,
+    "X_recall_margin": 0.0,
+    "T2_F1_margin": 0.02,
+    "selectivity_margin": 0.0,
+    "groups": [
+      "IID",
+      "DCSstress",
+      "per_regime_with_at_least_5_true_events"
+    ],
+    "recall_reference": "maximum of opt-in v1 and unpenalized ML in each group",
+    "primary": "strict_T2_F1 among qualified sampled candidates",
+    "tie_break": "X recall, low-DCS selectivity, D recall, lower penalty, lower beta",
+    "if_no_guard_eligible": "minimum summed guard shortfall, then primary; explicitly unqualified, experimental only"
+  },
+  "confirmation_methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DTL",
+    "aioi_DTLX_ML",
+    "aioi_DTLX_before",
+    "aioi_DTLX_after"
+  ],
+  "repetitions": 3,
+  "warmups": 1,
+  "workers": 1,
+  "wall_seconds": 60,
+  "aioi_max_evaluations": 10000000,
+  "aioi_max_rounds": 1000,
+  "spr_radius": 5,
+  "seed": 0,
+  "timing": "serial whole command including posterior + independent legal candidate draws; three cyclic repeats, one warmup; rotation balanced across families; no concurrent build/test/analysis",
+  "accuracy": "one deterministic scientific output per input; repeated timings and correlated outputs are not extra families; separate IID and conditional stress rows",
+  "cohort_admission": "metadata/gene count only; no event accuracy or inferred-DCS selection; all rejections retained",
+  "separation": "no confirmation execution before calibration selection file and engine/library freeze; never retune on confirmation",
+  "standing_five": "fresh fair_compare.py actual new binary, original112-input scope, separate from independent confirmation",
+  "calibration_variants": [
+    {
+      "name": "aioi_DTL",
+      "engine": "before",
+      "model": "aioi_DTL",
+      "mode": "off",
+      "penalty": 0.0
+    },
+    {
+      "name": "aioi_DTLX_ML",
+      "engine": "before",
+      "model": "aioi_DTLX",
+      "mode": "off",
+      "penalty": 0.0
+    },
+    {
+      "name": "aioi_DTLX_before",
+      "engine": "before",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 1.0
+    },
+    {
+      "name": "sampled_p0_b1",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.0,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 1.0
+    },
+    {
+      "name": "sampled_p0_b2",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.0,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 2.0
+    },
+    {
+      "name": "sampled_p0_b4",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.0,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 4.0
+    },
+    {
+      "name": "sampled_p0.5_b1",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.5,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 1.0
+    },
+    {
+      "name": "sampled_p0.5_b2",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.5,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 2.0
+    },
+    {
+      "name": "sampled_p0.5_b4",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 0.5,
+      "decoder": "sampled",
+      "candidates": 128,
+      "x_beta": 4.0
+    },
+    {
+      "name": "corrected_viterbi_p1",
+      "engine": "after",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 1.0
+    }
+  ],
+  "confirmation_variants": {
+    "aioi_DTL": {
+      "name": "aioi_DTL",
+      "engine": "before",
+      "model": "aioi_DTL",
+      "mode": "off",
+      "penalty": 0.0
+    },
+    "aioi_DTLX_ML": {
+      "name": "aioi_DTLX_ML",
+      "engine": "before",
+      "model": "aioi_DTLX",
+      "mode": "off",
+      "penalty": 0.0
+    },
+    "aioi_DTLX_before": {
+      "name": "aioi_DTLX_before",
+      "engine": "before",
+      "model": "aioi_DTLX",
+      "mode": "conditional",
+      "penalty": 1.0
+    }
+  },
+  "amendment": "Before any calibration/confirmation inference: add the corrected legacy Viterbi-only decoder as a diagnostic ablation; sampled candidates remain the only selectable candidates. X sampler/oracle remainder corrected to outer H minus target G join. No generated inputs changed."
+}

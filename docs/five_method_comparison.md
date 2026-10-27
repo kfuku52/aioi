@@ -1,4 +1,36 @@
 <!-- BEGIN TRAVERSAL LOCALITY 20261026 -->
+
+## DLX/event-inference publication, 0.1.22-dev (2026-10-27 JST)
+
+New Release executable `988eceb05d2d54a9640364232410c77c9ecab32b5d637cfedfb1565f16e2799c` refreshes the fixed inherited
+112-input/20-family suite: success560/560; common/all-success112/112; reuse/import0.
+Partial, timeout, failed, missing, unavailable, late-output and cache-error each0.
+All methods were registered before outcomes. The experimental event companion is
+off under this standing regression protocol.
+
+| Method | success / partial / timeout / failed / missing / other | RF (lower is better) | wall seconds (lower is better) | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.129993 | 0.190895 | 11.285 |
+| GeneRax_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.098071 | 0.197219 | 11.327 |
+| aioi_DL | 112 / 0 / 0 / 0 / 0 / 0 | 0.133551 | 0.319102 | 6.668 |
+| aioi_DTL | 112 / 0 / 0 / 0 / 0 / 0 | 0.104577 | 0.320827 | 6.694 |
+| aioi_DTLX | 112 / 0 / 0 / 0 / 0 / 0 | 0.086614 | 0.999773 | 8.342 |
+
+One repeat/input; one worker; 60s whole-command wall ceiling; native500000 counted
+evaluations,100rounds/K24/SPR5/seed0. Values average within family then weight the
+20 families equally. Commands are serialized on the shared M2 Max; the host is
+not idle. Equal ceilings do not match consumed wall/CPU or evaluations. Rates,
+recipients, origin and stopping rules differ across tools. These timings are
+descriptive and do not establish a general speed advantage. This inherited panel
+is not the separate historical independent event-accuracy cohort.
+
+[Suite](../benchmarks/generax/fair_event_publication_20261027_suite.json),
+[protocol](validation/event-publication-20261027/five-protocol.json),
+[560 rows](validation/event-publication-20261027/five-results.json),
+[summary](validation/event-publication-20261027/five-summary.json),
+[independent audit](validation/event-publication-20261027/five-audit.json),
+[publication validation and historical scope](event_inference_publication_20261027.md).
+
 ## Traversal locality 0.1.20-dev (2026-10-26 JST)
 
 The actual 0.1.20-dev executable refreshes all five methods: 560/560 success, 112/112 common inputs, 20 existing families, reuse/import0. Status denominators: `{'success': 560, 'partial': 0, 'failed': 0, 'timeout': 0, 'missing': 0, 'unavailable': 0, 'late-output': 0, 'cache-error': 0}`. All methods were fixed before outcomes. The panel has one repeat and 60s whole-command ceilings, 500000 native evaluations, 100 rounds/K24/SPR5/seed0. Family means receive equal weight. Equal wall ceilings do not match consumed CPU or evaluation counts and tool-specific stopping rules remain distinct. No cross-tool speed superiority or new accuracy cohort is claimed.

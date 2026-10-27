@@ -1,0 +1,97 @@
+[  2%] Built target aioi_history_fs_faults
+[  5%] Built target aioi_beagle
+[  6%] Built target aioi_beagle_tip_allocator_faults
+[  8%] Built target aioi_beagle_cpu
+[  9%] Building CXX object CMakeFiles/aioi_core.dir/src/reconciliation/event_decision.cpp.o
+[ 10%] Linking CXX static library libaioi_core.a
+[ 33%] Built target aioi_core
+[ 34%] Linking CXX executable aioi
+[ 34%] Linking CXX executable aioi_aa_tests
+[ 35%] Linking CXX executable aioi_perturb_tests
+[ 35%] Linking CXX executable aioi_sequence_preparation_tests
+[ 35%] Linking CXX executable aioi_event_decision_tests
+[ 36%] Linking CXX executable aioi_dated_tests
+[ 36%] Built target aioi
+[ 37%] Built target aioi_perturb_tests
+[ 40%] Built target aioi_sequence_preparation_tests
+[ 40%] Built target aioi_aa_tests
+[ 40%] Built target aioi_event_decision_tests
+[ 40%] Built target aioi_dated_tests
+[ 41%] Linking CXX executable aioi_sequence_branch_tests
+[ 42%] Linking CXX executable aioi_candidate_dp_tests
+[ 42%] Linking CXX executable aioi_sequence_transaction_tests
+[ 43%] Linking CXX executable aioi_tree_workspace_tests
+[ 44%] Linking CXX executable aioi_paired_recipients_tests
+[ 45%] Linking CXX executable aioi_progress_tests
+[ 46%] Built target aioi_sequence_branch_tests
+[ 47%] Built target aioi_sequence_transaction_tests
+[ 49%] Built target aioi_progress_tests
+[ 49%] Built target aioi_candidate_dp_tests
+[ 49%] Built target aioi_paired_recipients_tests
+[ 51%] Built target aioi_tree_workspace_tests
+[ 52%] Linking CXX executable aioi_search_deadline_tests
+[ 53%] Linking CXX executable aioi_json_tests
+[ 54%] Linking CXX executable aioi_dl_derivation_tests
+[ 54%] Linking CXX executable aioi_history_tests
+[ 55%] Linking CXX executable aioi_lu_batch_tests
+[ 56%] Linking CXX executable aioi_positive_recipients_tests
+[ 57%] Built target aioi_search_deadline_tests
+[ 57%] Built target aioi_history_tests
+[ 60%] Built target aioi_positive_recipients_tests
+[ 60%] Built target aioi_dl_derivation_tests
+[ 60%] Built target aioi_json_tests
+[ 60%] Built target aioi_lu_batch_tests
+[ 60%] Linking CXX executable aioi_inside_reuse_tests
+[ 61%] Linking CXX executable aioi_descendant_transfer_tests
+[ 63%] Linking CXX executable aioi_recipient_nni_tests
+[ 63%] Linking CXX executable aioi_directional_root_tests
+[ 65%] Linking CXX executable aioi_solver_layout_tests
+[ 65%] Linking CXX executable aioi_root_stream_tests
+[ 65%] Built target aioi_recipient_nni_tests
+[ 66%] Built target aioi_root_stream_tests
+[ 67%] Built target aioi_solver_layout_tests
+[ 68%] Built target aioi_inside_reuse_tests
+[ 68%] Built target aioi_directional_root_tests
+[ 69%] Built target aioi_descendant_transfer_tests
+[ 69%] Linking CXX executable aioi_tree_transfer_tests
+[ 70%] Linking CXX executable aioi_timing_tests
+[ 71%] Linking CXX executable aioi_spr_stream_tests
+[ 72%] Linking CXX executable aioi_reconciliation_gradient_tests
+[ 73%] Linking CXX executable aioi_subcritical_certificate_tests
+[ 73%] Linking CXX executable aioi_rate_reuse_tests
+[ 74%] Built target aioi_timing_tests
+[ 76%] Built target aioi_tree_transfer_tests
+[ 76%] Built target aioi_spr_stream_tests
+[ 77%] Built target aioi_reconciliation_gradient_tests
+[ 77%] Built target aioi_rate_reuse_tests
+[ 78%] Built target aioi_subcritical_certificate_tests
+[ 79%] Linking CXX executable aioi_reconciliation_reuse_tests
+[ 80%] Linking CXX executable aioi_model_tests
+[ 80%] Linking CXX executable aioi_spr_compatibility_tests
+[ 80%] Linking CXX executable aioi_local_msc_tests
+[ 81%] Linking CXX executable aioi_input_tests
+[ 82%] Linking CXX executable aioi_edge_likelihood_exact_tests
+[ 82%] Built target aioi_reconciliation_reuse_tests
+[ 82%] Built target aioi_model_tests
+[ 83%] Built target aioi_spr_compatibility_tests
+[ 84%] Built target aioi_local_msc_tests
+[ 85%] Built target aioi_edge_likelihood_exact_tests
+[ 86%] Built target aioi_input_tests
+[ 86%] Linking CXX executable aioi_sequence_allocation_tests
+[ 87%] Linking CXX executable aioi_optimizer_workspace_tests
+[ 88%] Linking CXX executable aioi_sequence_specialization_tests
+[ 88%] Linking CXX executable aioi_candidate_selection_tests
+[ 89%] Linking CXX executable aioi_beagle_tip_allocation_tests
+[ 89%] Linking CXX executable aioi_beagle_tip_state_tests
+[ 90%] Built target aioi_sequence_allocation_tests
+[ 91%] Built target aioi_optimizer_workspace_tests
+[ 92%] Built target aioi_sequence_specialization_tests
+[ 93%] Built target aioi_candidate_selection_tests
+[ 94%] Built target aioi_beagle_tip_state_tests
+[ 95%] Built target aioi_beagle_tip_allocation_tests
+[ 95%] Linking CXX executable aioi_beagle_singleton_recovery_tests
+[ 96%] Linking CXX executable aioi_beagle_tip_recovery_tests
+[ 97%] Linking CXX executable aioi_raxml2_sequence_tests
+[100%] Built target aioi_beagle_singleton_recovery_tests
+[100%] Built target aioi_raxml2_sequence_tests
+[100%] Built target aioi_beagle_tip_recovery_tests

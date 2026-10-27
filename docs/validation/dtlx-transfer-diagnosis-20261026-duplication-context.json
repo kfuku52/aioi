@@ -1,0 +1,329 @@
+{
+  "D_changes": {
+    "added_TP": 12,
+    "added_FP": 6,
+    "removed_TP": 2,
+    "removed_FP": 8
+  },
+  "D_removals": [
+    {
+      "dataset": "six:DTL-004-s8-n2000",
+      "family": "six:DTL-004-s8",
+      "regime": "DTL",
+      "join": "[[\"g000\"],[\"g001\",\"g002\"]]",
+      "was_true": true,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTL-004-s8-n500",
+      "family": "six:DTL-004-s8",
+      "regime": "DTL",
+      "join": "[[\"g000\"],[\"g001\",\"g002\"]]",
+      "was_true": true,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-001-s16-n2000",
+      "family": "six:DTLX-001-s16",
+      "regime": "DTLX",
+      "join": "[[\"g006\"],[\"g007\",\"g008\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-001-s16-n500",
+      "family": "six:DTLX-001-s16",
+      "regime": "DTLX",
+      "join": "[[\"g006\"],[\"g007\",\"g008\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-006-s8-n2000",
+      "family": "six:DTLX-006-s8",
+      "regime": "DTLX",
+      "join": "[[\"g000\",\"g003\"],[\"g001\",\"g002\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-006-s8-n2000",
+      "family": "six:DTLX-006-s8",
+      "regime": "DTLX",
+      "join": "[[\"g005\",\"g007\"],[\"g006\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-006-s8-n500",
+      "family": "six:DTLX-006-s8",
+      "regime": "DTLX",
+      "join": "[[\"g000\",\"g003\"],[\"g001\",\"g002\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-006-s8-n500",
+      "family": "six:DTLX-006-s8",
+      "regime": "DTLX",
+      "join": "[[\"g005\",\"g007\"],[\"g006\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-011-s16-n2000",
+      "family": "six:DTLX-011-s16",
+      "regime": "DTLX",
+      "join": "[[\"g000\",\"g001\"],[\"g003\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    },
+    {
+      "dataset": "six:DTLX-011-s16-n500",
+      "family": "six:DTLX-011-s16",
+      "regime": "DTLX",
+      "join": "[[\"g000\",\"g001\"],[\"g003\"]]",
+      "was_true": false,
+      "new_node_types": null,
+      "confidence": 0.5
+    }
+  ],
+  "DL_zero_DCS_to_DTL": {
+    "speciation": 20,
+    "H_join_absent": 16,
+    "transfer": 1
+  },
+  "DL_zero_DCS_nodes": [
+    {
+      "dataset": "six:X-001-s16-n500",
+      "family": "six:X-001-s16",
+      "join": "[[\"g005\",\"g006\",\"g007\",\"g009\"],[\"g008\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:X-001-s16-n2000",
+      "family": "six:X-001-s16",
+      "join": "[[\"g005\",\"g006\",\"g007\",\"g009\"],[\"g008\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:X-002-s8-n500",
+      "family": "six:X-002-s8",
+      "join": "[[\"g000\",\"g001\",\"g003\"],[\"g002\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:X-002-s8-n2000",
+      "family": "six:X-002-s8",
+      "join": "[[\"g000\",\"g001\",\"g003\"],[\"g002\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:X-003-s16-n500",
+      "family": "six:X-003-s16",
+      "join": "[[\"g000\",\"g002\"],[\"g001\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:X-003-s16-n2000",
+      "family": "six:X-003-s16",
+      "join": "[[\"g000\",\"g002\"],[\"g001\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:X-007-s16-n500",
+      "family": "six:X-007-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\"],[\"g003\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:X-007-s16-n2000",
+      "family": "six:X-007-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\"],[\"g003\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DLX-003-s16-n500",
+      "family": "six:DLX-003-s16",
+      "join": "[[\"g000\",\"g002\"],[\"g001\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DLX-003-s16-n2000",
+      "family": "six:DLX-003-s16",
+      "join": "[[\"g000\",\"g002\"],[\"g001\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DLX-008-s8-n500",
+      "family": "six:DLX-008-s8",
+      "join": "[[\"g000\"],[\"g003\",\"g004\",\"g005\",\"g006\",\"g007\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DLX-008-s8-n2000",
+      "family": "six:DLX-008-s8",
+      "join": "[[\"g000\"],[\"g003\",\"g004\",\"g005\",\"g006\",\"g007\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-000-s8-n500",
+      "family": "six:DTLX-000-s8",
+      "join": "[[\"g009\",\"g010\",\"g011\",\"g012\"],[\"g013\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-000-s8-n500",
+      "family": "six:DTLX-000-s8",
+      "join": "[[\"g009\",\"g010\",\"g011\"],[\"g012\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-000-s8-n500",
+      "family": "six:DTLX-000-s8",
+      "join": "[[\"g004\",\"g005\"],[\"g006\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-000-s8-n2000",
+      "family": "six:DTLX-000-s8",
+      "join": "[[\"g009\",\"g010\",\"g011\",\"g012\"],[\"g013\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-000-s8-n2000",
+      "family": "six:DTLX-000-s8",
+      "join": "[[\"g009\",\"g010\",\"g011\"],[\"g012\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-000-s8-n2000",
+      "family": "six:DTLX-000-s8",
+      "join": "[[\"g004\",\"g005\"],[\"g006\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-004-s8-n500",
+      "family": "six:DTLX-004-s8",
+      "join": "[[\"g000\",\"g008\",\"g009\",\"g010\"],[\"g001\",\"g002\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-004-s8-n500",
+      "family": "six:DTLX-004-s8",
+      "join": "[[\"g000\",\"g009\",\"g010\"],[\"g008\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-004-s8-n2000",
+      "family": "six:DTLX-004-s8",
+      "join": "[[\"g000\",\"g008\",\"g009\",\"g010\"],[\"g001\",\"g002\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-004-s8-n2000",
+      "family": "six:DTLX-004-s8",
+      "join": "[[\"g000\",\"g009\",\"g010\"],[\"g008\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-004-s8-n2000",
+      "family": "six:DTLX-004-s8",
+      "join": "[[\"g000\"],[\"g009\",\"g010\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-005-s16-n500",
+      "family": "six:DTLX-005-s16",
+      "join": "[[\"g006\"],[\"g007\",\"g008\",\"g009\",\"g010\",\"g011\",\"g012\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-005-s16-n500",
+      "family": "six:DTLX-005-s16",
+      "join": "[[\"g007\",\"g008\",\"g009\"],[\"g010\",\"g011\",\"g012\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-005-s16-n500",
+      "family": "six:DTLX-005-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\"],[\"g013\"]]",
+      "DTL_type": "transfer"
+    },
+    {
+      "dataset": "six:DTLX-005-s16-n2000",
+      "family": "six:DTLX-005-s16",
+      "join": "[[\"g006\",\"g007\",\"g008\",\"g009\",\"g010\",\"g011\",\"g012\"],[\"g013\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-005-s16-n2000",
+      "family": "six:DTLX-005-s16",
+      "join": "[[\"g006\"],[\"g007\",\"g008\",\"g009\",\"g010\",\"g011\",\"g012\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-005-s16-n2000",
+      "family": "six:DTLX-005-s16",
+      "join": "[[\"g007\",\"g008\",\"g009\"],[\"g010\",\"g011\",\"g012\"]]",
+      "DTL_type": "H_join_absent"
+    },
+    {
+      "dataset": "six:DTLX-008-s8-n500",
+      "family": "six:DTLX-008-s8",
+      "join": "[[\"g002\",\"g003\"],[\"g004\",\"g005\",\"g006\",\"g007\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-008-s8-n2000",
+      "family": "six:DTLX-008-s8",
+      "join": "[[\"g002\",\"g003\"],[\"g004\",\"g005\",\"g006\",\"g007\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-009-s16-n500",
+      "family": "six:DTLX-009-s16",
+      "join": "[[\"g006\",\"g007\"],[\"g008\",\"g009\",\"g010\",\"g011\",\"g012\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-009-s16-n2000",
+      "family": "six:DTLX-009-s16",
+      "join": "[[\"g006\",\"g007\"],[\"g008\",\"g009\",\"g010\",\"g011\",\"g012\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-011-s16-n500",
+      "family": "six:DTLX-011-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\"],[\"g007\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-011-s16-n500",
+      "family": "six:DTLX-011-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\"],[\"g005\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-011-s16-n2000",
+      "family": "six:DTLX-011-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\",\"g005\"],[\"g007\"]]",
+      "DTL_type": "speciation"
+    },
+    {
+      "dataset": "six:DTLX-011-s16-n2000",
+      "family": "six:DTLX-011-s16",
+      "join": "[[\"g000\",\"g001\",\"g002\",\"g003\",\"g004\"],[\"g005\"]]",
+      "DTL_type": "speciation"
+    }
+  ]
+}

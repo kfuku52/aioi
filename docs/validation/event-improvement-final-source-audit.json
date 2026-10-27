@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "checked_at": "2026-10-26T02:59:01.084840+00:00",
+  "native_files": 143,
+  "frozen_pipeline_files": 9,
+  "original_bundle_files": 21,
+  "support_sources": {
+    "event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "event_counts.py": "4a70093d712a001688a6d0b0e1ab972b37bab7f325e4139a7fd9e609dbeeaebb",
+    "event_confidence_study.py": "b930db335ed7adfebde4dee9513c48db44e6d59456b7020f086738acb6af8493",
+    "dtlx_generate.py": "3658c063103adcffe27a86e35d6512df003cac3fffac8726a17287549d36d819",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "fair_compare.py": "fca614965f8733d22b9a743d871b1d123a4467af82d8f2e5cdb6cfa224978ccc",
+    "dlx_six_study.py": "e7a33367032eb00262b6a1e15ac67011e3dad303fdc8e26cbce738253ac5ffd2",
+    "dlx_six_analysis.py": "f2cd4ce0597c2d711b8011430c5e57f29d44b13aee84c313388e1ca4a1230f73",
+    "generate.py": "f1a51764ff30730fcfc774c84a2e60af3e1393490bc38b31d2ea5af7544f9a72"
+  },
+  "development_packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "asymmetree": "2.3.2",
+    "dendropy": "5.0.8",
+    "jsonschema": "4.26.0"
+  }
+}

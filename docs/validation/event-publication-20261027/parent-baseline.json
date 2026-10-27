@@ -1,0 +1,6 @@
+{
+  "path": "/opt/benchmark/user/repos/aioi/.validation/native-workspace-push-20261027/release-v2/build/aioi",
+  "expected_sha256": "dbb9f70faf0bfe341cb05fa90a32461d38b592f3b857932b7c7fc15febe65481",
+  "sha_matches": true,
+  "source_differences": []
+}
