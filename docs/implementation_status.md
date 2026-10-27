@@ -1,3 +1,67 @@
+<!-- BEGIN DP REUSE CACHE 20261027 -->
+## M6: DP再計算・cacheのwhole-inference検証（2026-10-27）
+
+既存ソースを固定し、DTL/DTLXの全体時間を比較。初回280/280成功・出力一致。独立確認と大規模8枠の打切りを全て保持。
+製品へのprototype採用はなく、既定設定は維持。native71/71、全inventory/科学出力監査と既存112入力・20family・全5手法の新規比較を実行。
+
+| 方法 | 状態 | family平均wall秒 |
+|---|---|---:|
+| GeneRax_DL | {'success': 112} / 112 | 0.1757 |
+| GeneRax_DTL | {'success': 112} / 112 | 0.1830 |
+| aioi_DL | {'success': 112} / 112 | 0.2880 |
+| aioi_DTL | {'success': 112} / 112 | 0.2943 |
+| aioi_DTLX | {'success': 112} / 112 | 0.9055 |
+
+[候補別・独立確認・全状態・限界](dp_reuse_cache_20261027.md) · [機械可読の監査](validation/dp-reuse-cache-20261027/summary.json)。
+<!-- END DP REUSE CACHE 20261027 -->
+
+<!-- BEGIN LARGE RUNTIME 20261027 -->
+## 大きい入力のGeneRax比較（2026-10-27）
+
+M6の合成size-stressを新たに登録し、前回検証済みinstalled7fa4ae40…を実行。
+DNA JC100 sites/100 patterns、共通balanced初期樹、ML、seed0、1worker、60秒wall。
+native評価上限10^9、100rounds/SPR5/K24、cache既定128/64MiB。
+50種/100geneの3反復中央値はGeneRax DTL1.563秒、aioi DTL2.342秒、DTLX8.204秒。
+対応時間比中央値はaioi DTL/GeneRax DTL1.480、DTLX/GeneRax DTL5.411。
+200/500と1000/10000はこれら3手法全てtimeoutのため完了時間比は未確定。
+全5手法25枠は16success/9timeout、partial/failed/missing/late/unavailable/cache-error/output-error0、reuse0。
+GeneRax DLだけ200/500で49.662秒success、1000/10000は全5手法timeout。
+全25key/inventory/resources、独立RF32、外部契約7、native JC/schema/final-DTL9を監査済み。
+各サイズ1入力、50/100のみ3反復で、生物学的精度cohortや最大規模ML完遂ではない。
+初回のquoted-label不受理と500000評価partialの全25枠を保全し、共通入力表記と予算を記録後に全件再実行した。
+製品コードの追加変更なし。先行LRU修正53f1ab6、検証記録b01f55cをlocal commit、pushなし。
+
+[時間・状態・条件と限界](large_runtime_comparison_20261027.md) ·
+[登録suite](../benchmarks/large_runtime_20261027/README.md) ·
+[集計・監査](validation/large-runtime-20261027/summary.json)。
+<!-- END LARGE RUNTIME 20261027 -->
+
+<!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
+## DTLX高速化の検証とLRU確保失敗時の復元（2026-10-27）
+
+M6の隔離検証。候補木の再確認省略、hash索引、LRU age内蔵を現行作業ソースと比較した。
+固定8条件は各系列128/128正常・64/64数値/評価数/cache counter一致。
+age内蔵案は2系列でwall比0.9402/0.9355だが、6条件の完了DTLX推論は96/96正常・48/48科学出力一致、
+全体wall比0.988601で事前3%改善基準未達。高速化3案は未採用、独立の完了推論確認はgate後未実施。
+既存cache128/64→512/256MiBは固定1000種/1000gene NNI32で9.078→0.424秒、
+1000種/10000gene根4本で9.366→2.254秒。ただし根16本の別条件は1.46%遅延、NNIのRSSは2.10倍。
+既定値を変えず、固定候補の倍率を最大規模ML完遂へ外挿しない。
+
+採用は既存map型LRUの例外時rollbackのみ。age/list確保失敗時に先行挿入とbyte計上を戻し、
+正常時のcontainers/計算/探索順を維持する。基準版の異常終了を再現し、最終版は504/504確保失敗から復元。
+Release native71/71、開発参照12件（初回環境不備7件を修正後再試験）、assert有効Debug-O1 ASan/UBSan71/71、
+空PATHのinstalled DNA/AA DTLX evaluate/inferが通過。LSanはMacで無効。
+最終map型修正版の全bit/counter照合・budget縮小/無効化/復元が通過。
+実installed binaryの常設5手法は560/560正常、112入力/20family、reuse/import0、
+partial/failed/timeout/missing/unavailable/late-output/cache-error各0、独立監査通過。
+原本22ファイル不変。Linux/x86、clean OS、最大規模MLの完遂や一般的な速度優位の証明ではない。
+M3/M4の失敗復元と局所M6/T-B02/B05/B07の証拠で、全milestoneの完成ではない。検証後の依頼により最小修正をlocal commit53f1ab6（単独HEAD+fixで1032/1032復元も確認）。pushなし。
+
+[全条件・不採用理由・コマンド](dtlx_speed_validation_20261027.md) ·
+[比較5行](five_method_comparison.md) ·
+[証拠](validation/dtlx-speed-validation-20261027/summary.json)。
+<!-- END DTLX SPEED VALIDATION 20261027 -->
+
 # Implementation status
 
 ## Reconciliation viewer and figures, 0.1.23-dev (2026-10-27 JST)

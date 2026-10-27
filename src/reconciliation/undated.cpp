@@ -153,8 +153,19 @@ struct UndatedDtl::Impl {
         if(found!=cache_ages.end()) cache_lru.splice(cache_lru.end(),cache_lru,found->second.position);
     }
     void remember_cache(bool raw,const std::pair<std::uint64_t,std::uint64_t>& key,std::size_t bytes) const {
-        if(!use_lru) return;const CacheKey k{raw,key.first,key.second};cache_lru.push_back(k);
-        cache_ages.emplace(k,CacheAge{bytes,std::prev(cache_lru.end())});
+        if(!use_lru) return;const CacheKey k{raw,key.first,key.second};
+        // The numerical entry and its byte charge are already present. Keep
+        // them only if both LRU metadata allocations succeed; otherwise a
+        // later eviction could dereference an age that was never inserted.
+        try {
+            cache_lru.push_back(k);
+            try {cache_ages.emplace(k,CacheAge{bytes,std::prev(cache_lru.end())});}
+            catch(...) {cache_lru.pop_back();throw;}
+        } catch(...) {
+            if(raw) compact_raw.erase(key);else compact_cache.erase(key);
+            cache_stats.bytes-=bytes;
+            throw;
+        }
     }
     // Weak interning does not retain dead candidate trees. Parent shapes own
     // child shapes, so a live cached clade cannot lose its structural identity.

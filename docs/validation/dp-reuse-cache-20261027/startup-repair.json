@@ -1,0 +1,21 @@
+{
+  "errors": [
+    {
+      "script": "confirm.py",
+      "reason": "ImportError: generax/run.py shadowed this study run.py",
+      "inference_processes_started": 0
+    },
+    {
+      "script": "confirm_rate.py",
+      "reason": "ImportError: generax/run.py shadowed this study run.py",
+      "inference_processes_started": 0
+    }
+  ],
+  "dependent_post_startup": "Missing confirmation summary; no inference started",
+  "repair": "Load the intended sibling file with an explicit module spec",
+  "timing_rules_changed": false,
+  "corrected_sha256": {
+    "confirm.py": "66a9237d8aa799ad3481bde9cfadf269f9d36d3742492cc87127dbd1e6df38ab",
+    "confirm_rate.py": "a4a8fd230aac0351025f86136d365c27ecf68495d438802b3b2ad2070b9e71e7"
+  }
+}

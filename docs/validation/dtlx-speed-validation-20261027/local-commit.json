@@ -1,0 +1,50 @@
+{
+  "commit": "53f1ab6dba1a6ade7c153bb416c84e0ab8abae18",
+  "scope": [
+    "src/reconciliation/undated.cpp",
+    "CMakeLists.txt",
+    "tests/unit/dtlx_cache_failure_tests.cpp"
+  ],
+  "isolated_checks": [
+    {
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-local-commit-20261027-v2/source",
+        "-B",
+        "/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_BUILD_BENCHMARKS=OFF",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027",
+        "--parallel",
+        "2",
+        "--target",
+        "aioi_dtlx_cache_failure_tests"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027",
+        "--output-on-failure",
+        "-V",
+        "-R",
+        "^dtlx_cache_failure$"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "pushed": false
+}

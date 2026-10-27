@@ -1,0 +1,133 @@
+{
+  "calibration_rule": "ceil(original_passes * 0.4s / baseline-profile seconds), at least original, at most 1000; frozen before paired measurements",
+  "cells": [
+    {
+      "id": "s8-g16-profile",
+      "args": [
+        "8",
+        "16",
+        "balanced",
+        "roots",
+        "8",
+        "98",
+        "profile",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.06577525,
+      "original_passes": 16
+    },
+    {
+      "id": "s32-g64-profile",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "4",
+        "99",
+        "profile",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.008127417,
+      "original_passes": 2
+    },
+    {
+      "id": "s50-g100-profile",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "roots",
+        "2",
+        "52",
+        "profile",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.015451416,
+      "original_passes": 2
+    },
+    {
+      "id": "s128-g128-profile",
+      "args": [
+        "128",
+        "128",
+        "balanced",
+        "roots",
+        "2",
+        "11",
+        "profile",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.038171916,
+      "original_passes": 1
+    },
+    {
+      "id": "s32-g64-roots",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "16",
+        "431",
+        ".3",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.00742725,
+      "original_passes": 8
+    },
+    {
+      "id": "s64-g128-comb-nni",
+      "args": [
+        "64",
+        "128",
+        "comb",
+        "nni",
+        "16",
+        "12",
+        ".3",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.070852125,
+      "original_passes": 2
+    },
+    {
+      "id": "s1000-g1000-roots",
+      "args": [
+        "1000",
+        "1000",
+        "balanced",
+        "roots",
+        "2",
+        "2",
+        ".3",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.299550583,
+      "original_passes": 1
+    },
+    {
+      "id": "s32-g64-zero",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "16",
+        "1000",
+        "0",
+        "128",
+        "64"
+      ],
+      "calibration_seconds": 0.002416125,
+      "original_passes": 8
+    }
+  ]
+}
