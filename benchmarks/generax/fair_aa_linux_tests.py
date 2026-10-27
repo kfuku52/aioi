@@ -204,5 +204,27 @@ class LinuxCollector(unittest.TestCase):
                     self.assertTrue(result['finished_before_deadline'])
 
 
+class EventReferenceEngine(unittest.TestCase):
+    def test_platform_dispatch_keeps_full_collector_contract(self):
+        import event_decision_verify as reference
+        binary=Path('/fixture/aioi')
+        for platform in ('linux','darwin'):
+            with self.subTest(platform=platform), patch.object(sys,'platform',platform), \
+                    patch.object(linux,'linux_engine',return_value={'loader':'ELF'}) as elf, \
+                    patch.object(f,'engine',return_value={'loader':'Mach-O'}) as macho:
+                result=reference.reference_engine(binary)
+                if platform=='linux':
+                    elf.assert_called_once_with(binary,reference.native_environment());macho.assert_not_called()
+                    self.assertEqual(result,{'loader':'ELF'})
+                else:
+                    macho.assert_called_once_with(binary);elf.assert_not_called()
+                    self.assertEqual(result,{'loader':'Mach-O'})
+        with patch.object(sys,'platform','linux'), patch.object(f,'ENV',{'LD_LIBRARY_PATH':'/python/lib','LD_PRELOAD':'/override','OMP_NUM_THREADS':'1'}):
+            self.assertEqual(reference.native_environment(),{'OMP_NUM_THREADS':'1'})
+            self.assertIn('LD_LIBRARY_PATH',f.ENV)
+        with patch.object(sys,'platform','win32'), self.assertRaises(RuntimeError):
+            reference.reference_engine(binary)
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

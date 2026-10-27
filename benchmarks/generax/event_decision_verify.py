@@ -10,12 +10,34 @@ import json
 import math
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import numpy as np
 import jsonschema
 import fair_compare as f
 from event_counts import CountInside, shape, tips, multiply, marked
 from event_accuracy import species_clades, native_events, key
+
+
+def native_environment():
+    env=dict(f.ENV)
+    if sys.platform.startswith('linux'):
+        # setup-python exports its own lib directory. The C++ executable has
+        # no Python dependency: test its embedded ELF paths consistently with
+        # the collector, without weakening the collector's override rejection.
+        env.pop('LD_LIBRARY_PATH',None);env.pop('LD_PRELOAD',None)
+    return env
+
+
+def reference_engine(binary):
+    # Importing fair_compare does not run its CLI's Linux installation hook.
+    # Keep exact native-library/plugin fingerprints on both supported hosts.
+    if sys.platform.startswith('linux'):
+        from fair_compare_linux import linux_engine
+        return linux_engine(binary,native_environment())
+    if sys.platform=='darwin':
+        return f.engine(binary)
+    raise RuntimeError('Event reference engine fingerprints require Linux or macOS')
 
 
 class Indicator(CountInside):
@@ -82,7 +104,7 @@ def verify(binary, output, draws=16384, decoder="viterbi", stability=None):
                 '--datatype','dna','--model','JC','--reconciliation','DTLX','--parameter-mode','fixed','--dtl-parameters',str(w/'r'),
                 '--traceback-mode','viterbi_derivation','--root-support','off']
         def run(extra,code=0):
-            p=subprocess.run([str(binary),*common,*extra],capture_output=True,text=True,timeout=120)
+            p=subprocess.run([str(binary),*common,*extra],capture_output=True,text=True,timeout=120,env=native_environment())
             if p.returncode!=code:raise RuntimeError((p.returncode,p.stderr,extra))
             return json.loads(p.stdout) if p.stdout.startswith('{') else None
         default=run(['--x-rate','fixed:.3'])
@@ -167,7 +189,7 @@ def verify(binary, output, draws=16384, decoder="viterbi", stability=None):
         infeasible=run(['--x-rate','fixed:0','--event-inference','conditional'],4)
         if infeasible['event_inference'] is not None or infeasible['scores']['feasible']:raise ValueError('Infeasible primary produced a decision')
         jsonschema.validate(infeasible,f.read(f.ROOT/'schemas/run.schema.json'))
-    f.dump(output,dict(status='passed',engine=f.engine(binary),draws=draws,decoder=decoder,exact_indicator_checks=checks,contracts=contracts))
+    f.dump(output,dict(status='passed',engine=reference_engine(binary),draws=draws,decoder=decoder,exact_indicator_checks=checks,contracts=contracts))
     print(json.dumps(dict(status='passed',indicator_checks=len(checks),contracts=len(contracts))))
 
 
