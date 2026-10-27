@@ -116,6 +116,12 @@ MemoryPlan plan_memory(const MemoryRequest& r) {
         p.block_patterns=std::min(r.patterns,(available-cache_available)/per_pattern);
         if(!p.block_patterns) {cache_available=0;p.block_patterns=available/per_pattern;}
         if(p.block_patterns>=64) p.block_patterns-=p.block_patterns%64;
+        // Keep the same number of blocks, but choose equal shapes when the
+        // pattern count permits it. A 192+64 tail would otherwise rebuild
+        // both workspaces; 128+128 can reuse one backend and its matrices.
+        const auto blocks=1+(r.patterns-1)/p.block_patterns;
+        const auto uniform=1+(r.patterns-1)/blocks;
+        if(r.patterns%uniform==0) p.block_patterns=uniform;
     }
     const auto allocation=std::min(cache_available,target);
     if(target) {

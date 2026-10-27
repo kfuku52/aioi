@@ -63,6 +63,14 @@ int main() {try {
         aioi::SequenceLikelihood full(a,s),stream(a,s,true,false,1);
         for(int i=0;i<3;++i) expect(full.evaluate(tree)==stream.evaluate(tree),"Repeated single-tip streaming changed compact root data");
     }
+    {
+        aioi::MemoryRequest r;r.limit=48*MiB;r.resident=2*MiB;r.sequences=8;r.patterns=256;
+        r.states=20;r.categories=5;r.species_nodes=15;r.infer=r.optimize_branches=r.root_diagnostics=true;
+        const auto plan=aioi::plan_memory(r);
+        expect(plan.streaming&&plan.block_patterns==128&&plan.planned_peak<=r.limit,"Unequal tail prevented workspace reuse");
+        r.patterns=257;const auto prime=aioi::plan_memory(r);
+        expect(prime.block_patterns>1&&prime.planned_peak<=r.limit,"Prime pattern count forced tiny blocks");
+    }
     std::size_t checks=0;
     for(bool aa:{false,true}) {
         const auto a=alignment(aa);const auto patterns=aioi::compress_patterns(a);
