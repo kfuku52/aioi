@@ -1,3 +1,29 @@
+<!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
+## DTLX速度案は未採用、最小LRU復元修正後（2026-10-27）
+
+実installed binaryによる常設112入力/20family・全5手法の新規比較。560/560正常、共通112/112、
+reuse/import0。partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+高速化prototypeは入れず、既存map型LRUの確保失敗時rollbackだけを修正した最終版である。
+
+| 手法 | 成功/予定 | normalized unrooted RF | family平均wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.1990 | 11.28 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.1997 | 11.32 |
+| aioi_DL | 112/112 | 0.133551 | 0.3159 | 6.75 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3112 | 6.78 |
+| aioi_DTLX | 112/112 | 0.086614 | 0.9563 | 8.31 |
+
+ML/JC、seed0、1thread、60秒whole-command上限、aioi評価500000/100rounds/K24/SPR5、各入力1反復。
+family内平均後に20familyを等重み集計。同じwall上限は同じ消費時間・CPU・評価数ではない。
+旧時点との時間差を修正の因果的速度効果と解釈しない。固定workのage内蔵試作は約6%短縮したが、
+対応した完了推論96コマンドは約1.14%差で3%採用基準未達だったため、製品へ採用していない。
+独立監査は560 execution keys/inventories/resources、RF1120、GeneRax契約224、
+native JC/schema/default/final-DTL336を通過。最大独立JC差1.18e-11。
+[全条件・採否・制約](dtlx_speed_validation_20261027.md) ·
+[実行suite](../benchmarks/dtlx_speed_validation_20261027/five_suite.json) ·
+[最終監査](validation/dtlx-speed-validation-20261027/summary.json)。
+<!-- END DTLX SPEED VALIDATION 20261027 -->
+
 # 5手法の共通比較
 
 <!-- BEGIN TREE SEARCH KERNELS 20261025 -->

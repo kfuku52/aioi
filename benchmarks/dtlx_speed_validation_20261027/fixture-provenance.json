@@ -1,0 +1,13 @@
+{
+  "note": "Repository-owned copies to make this study independent of unrelated untracked experiment directories. Reference driver changes only its local include filename; verify_five.py is byte-identical to the validated original.",
+  "smoke_inputs": {
+    "smoke_inputs/aa/species.nwk": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+    "smoke_inputs/aa/mapping.tsv": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+    "smoke_inputs/aa/alignment.fasta": "a867f59b94d15781399f8a18003439503ca9d0929ea760f449ef22367ec71034",
+    "smoke_inputs/aa/initial.nwk": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+    "smoke_inputs/dna/species.nwk": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+    "smoke_inputs/dna/mapping.tsv": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+    "smoke_inputs/dna/alignment.fasta": "5cc57fc1c139555369d9adce930f95c6dc0786a80860d4d8daea21671ab14bfd",
+    "smoke_inputs/dna/initial.nwk": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463"
+  }
+}

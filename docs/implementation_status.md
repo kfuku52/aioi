@@ -1,3 +1,29 @@
+<!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
+## DTLX高速化の検証とLRU確保失敗時の復元（2026-10-27）
+
+M6の隔離検証。候補木の再確認省略、hash索引、LRU age内蔵を現行作業ソースと比較した。
+固定8条件は各系列128/128正常・64/64数値/評価数/cache counter一致。
+age内蔵案は2系列でwall比0.9402/0.9355だが、6条件の完了DTLX推論は96/96正常・48/48科学出力一致、
+全体wall比0.988601で事前3%改善基準未達。高速化3案は未採用、独立の完了推論確認はgate後未実施。
+既存cache128/64→512/256MiBは固定1000種/1000gene NNI32で9.078→0.424秒、
+1000種/10000gene根4本で9.366→2.254秒。ただし根16本の別条件は1.46%遅延、NNIのRSSは2.10倍。
+既定値を変えず、固定候補の倍率を最大規模ML完遂へ外挿しない。
+
+採用は既存map型LRUの例外時rollbackのみ。age/list確保失敗時に先行挿入とbyte計上を戻し、
+正常時のcontainers/計算/探索順を維持する。基準版の異常終了を再現し、最終版は504/504確保失敗から復元。
+Release native71/71、開発参照12件（初回環境不備7件を修正後再試験）、assert有効Debug-O1 ASan/UBSan71/71、
+空PATHのinstalled DNA/AA DTLX evaluate/inferが通過。LSanはMacで無効。
+最終map型修正版の全bit/counter照合・budget縮小/無効化/復元が通過。
+実installed binaryの常設5手法は560/560正常、112入力/20family、reuse/import0、
+partial/failed/timeout/missing/unavailable/late-output/cache-error各0、独立監査通過。
+原本22ファイル不変。Linux/x86、clean OS、最大規模MLの完遂や一般的な速度優位の証明ではない。
+M3/M4の失敗復元と局所M6/T-B02/B05/B07の証拠で、全milestoneの完成ではない。検証後の依頼により最小修正をlocal commit53f1ab6（単独HEAD+fixで1032/1032復元も確認）。pushなし。
+
+[全条件・不採用理由・コマンド](dtlx_speed_validation_20261027.md) ·
+[比較5行](five_method_comparison.md) ·
+[証拠](validation/dtlx-speed-validation-20261027/summary.json)。
+<!-- END DTLX SPEED VALIDATION 20261027 -->
+
 # Implementation status
 
 <!-- BEGIN TREE SEARCH KERNELS 20261025 -->
