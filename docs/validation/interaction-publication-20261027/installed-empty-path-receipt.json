@@ -1,0 +1,172 @@
+{
+  "status": "pass",
+  "version": "0.1.24-dev",
+  "binary_sha256": "396b3e5c53e8c9ab5bc9c1ebf70464557103d0723fabc7ddcade984d566b220a",
+  "environment": {
+    "PATH": "",
+    "removed": [
+      "PYTHONPATH",
+      "LD_LIBRARY_PATH",
+      "LD_PRELOAD",
+      "DYLD_LIBRARY_PATH"
+    ]
+  },
+  "commands": [
+    {
+      "name": "version",
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/release/install/bin/aioi",
+        "--version"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "resources",
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/release/install/bin/aioi",
+        "resources"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "dna-evaluate",
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/release/install/bin/aioi",
+        "evaluate",
+        "--species-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/species.nwk",
+        "--gene-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/initial.nwk",
+        "--alignment",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/alignment.fasta",
+        "--mapping",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+G4+I",
+        "--reconciliation",
+        "none",
+        "--parameter-mode",
+        "fixed",
+        "--prefix",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/installed-empty-path/dna-evaluate"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "dna-infer",
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/release/install/bin/aioi",
+        "infer",
+        "--species-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/species.nwk",
+        "--gene-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/initial.nwk",
+        "--alignment",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/alignment.fasta",
+        "--mapping",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/dna/mapping.tsv",
+        "--datatype",
+        "dna",
+        "--model",
+        "GTR+G4+I",
+        "--reconciliation",
+        "none",
+        "--parameter-mode",
+        "ml",
+        "--root-search",
+        "fixed",
+        "--root-support",
+        "off",
+        "--topology-moves",
+        "nni",
+        "--candidate-refinements",
+        "8",
+        "--max-evaluations",
+        "499971",
+        "--max-rounds",
+        "100",
+        "--branch-optimization",
+        "on",
+        "--threads",
+        "1",
+        "--seed",
+        "0",
+        "--prefix",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/installed-empty-path/dna-infer"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "aa-evaluate",
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/release/install/bin/aioi",
+        "evaluate",
+        "--species-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+        "--gene-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+        "--alignment",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta",
+        "--mapping",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+G4+I",
+        "--reconciliation",
+        "none",
+        "--parameter-mode",
+        "fixed",
+        "--prefix",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/installed-empty-path/aa-evaluate"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "aa-infer",
+      "command": [
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/release/install/bin/aioi",
+        "infer",
+        "--species-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+        "--gene-tree",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+        "--alignment",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta",
+        "--mapping",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+        "--datatype",
+        "aa",
+        "--model",
+        "LG+G4+I",
+        "--reconciliation",
+        "none",
+        "--parameter-mode",
+        "ml",
+        "--root-search",
+        "fixed",
+        "--root-support",
+        "off",
+        "--topology-moves",
+        "nni",
+        "--candidate-refinements",
+        "8",
+        "--max-evaluations",
+        "499971",
+        "--max-rounds",
+        "100",
+        "--branch-optimization",
+        "on",
+        "--threads",
+        "1",
+        "--seed",
+        "0",
+        "--prefix",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/installed-empty-path/aa-infer"
+      ],
+      "exit_code": 0
+    }
+  ]
+}

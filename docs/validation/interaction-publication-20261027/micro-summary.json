@@ -1,0 +1,104 @@
+{
+  "planned": 192,
+  "statuses": {
+    "success": 192
+  },
+  "cells": {
+    "JC": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 1.0148987535440657,
+      "wall_seconds_ratio": 1.0659181703554401,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 0.984
+    },
+    "HKY+G4+I": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.9985038766607625,
+      "wall_seconds_ratio": 0.9980744782876839,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9847328244274809
+    },
+    "GTR+G4+I": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 1.0016211979611094,
+      "wall_seconds_ratio": 0.9976871752124609,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9769230769230769
+    },
+    "LG": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.004968841772418871,
+      "wall_seconds_ratio": 0.011016544534103152,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 0.9765625
+    },
+    "WAG": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.005111376980182151,
+      "wall_seconds_ratio": 0.011178784368489035,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 0.984251968503937
+    },
+    "LG+G4+I": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.09956421711024943,
+      "wall_seconds_ratio": 0.10493468026794832,
+      "cpu_seconds_ratio": 0.09259259259259259,
+      "process_peak_rss_bytes_ratio": 0.9701492537313433
+    },
+    "WAG+G8+I": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.2061178952939871,
+      "wall_seconds_ratio": 0.20987932066416107,
+      "cpu_seconds_ratio": 0.2032520325203252,
+      "process_peak_rss_bytes_ratio": 0.9632352941176471
+    },
+    "LG-cold": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.9899638396102609,
+      "wall_seconds_ratio": 0.9647052083875096,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 0.9917355371900827
+    },
+    "WAG-cold": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.9895556146886643,
+      "wall_seconds_ratio": 0.9877301091750312,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 0.9917355371900827
+    },
+    "zero-4": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.9390860998971101,
+      "wall_seconds_ratio": 0.990758621856897,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 1.0130718954248366
+    },
+    "zero-64": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.8372134795750024,
+      "wall_seconds_ratio": 0.940964133296805,
+      "cpu_seconds_ratio": null,
+      "process_peak_rss_bytes_ratio": 0.9945945945945946
+    },
+    "zero-1000": {
+      "planned_pairs": 7,
+      "exact_pairs": 7,
+      "inner_wall_ratio": 0.7494044808193436,
+      "wall_seconds_ratio": 0.7883543996727655,
+      "cpu_seconds_ratio": 0.6666666666666667,
+      "process_peak_rss_bytes_ratio": 1.0065573770491802
+    }
+  }
+}

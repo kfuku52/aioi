@@ -1,0 +1,17 @@
+scalar
+safety-configure
+safety-build
+safety-tests
+control-likelihood
+control-undated
+control-link
+baseline-substitution
+baseline-zero_transfer
+candidate-substitution
+candidate-zero_transfer
+micro
+cli-pilot
+cli-confirmation
+five
+five-audit
+Publication gates passed

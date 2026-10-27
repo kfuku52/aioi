@@ -592,7 +592,9 @@ struct UndatedDtl::Impl {
             }
             }
         }
-        const auto recipient_certificate=recipient_means(certificate);
+        // Zero transfer annihilates every setup-only recipient contribution.
+        // Boundary derivatives still use the full recipient operator below.
+        const auto recipient_certificate=triangular?std::vector<double>(n,0):recipient_means(certificate);
         for(std::size_t i=0;i<n;++i) {
             if(!(certificate[i]>0&&std::isfinite(certificate[i]))) invalid("Undated DTL process is supercritical or critical");
             double mh=(2*pd[i]+pt[i])*certificate[i]+pt[i]*recipient_certificate[i];
@@ -603,10 +605,10 @@ struct UndatedDtl::Impl {
         }
         auto solve_extinction=[&](bool biological) {
             TimingScope extinction_timing(biological?TimingPhase::extinction_biological:TimingPhase::extinction_observed);
-            std::vector<double> current(n,0),next(n,0),means;bool converged=false;
+            std::vector<double> current(n,0),next(n,0),means(n,0);bool converged=false;
             for(std::size_t iteration=0;iteration<100000;++iteration) {
                 timing_count(TimingCounter::dtl_extinction_iterations);
-                double difference=0;recipient_means(current,means);
+                double difference=0;if(!triangular) recipient_means(current,means);
                 for(std::size_t i=0;i<n;++i) {
                     const double w=means[i];
                     const auto& children=s.nodes[i].children;
@@ -622,7 +624,7 @@ struct UndatedDtl::Impl {
             if(!converged) throw Error(ExitCode::numerical,"Extinction minimal fixed point did not converge");
             // Report the residual of the returned iterate, rather than its
             // last update. Observed and biological extinction are both checked.
-            recipient_means(current,means);
+            if(!triangular) recipient_means(current,means);
             for(std::size_t i=0;i<n;++i) {
                 const double w=means[i];
                 const auto& children=s.nodes[i].children;
@@ -639,7 +641,7 @@ struct UndatedDtl::Impl {
             for(const auto& [label,index]:leaf_index) leaf_shapes[index]=std::make_shared<Shape>(Shape{next_shape++,json_string(label).size(),{}, {}});
         }
         TimingScope hidden_timing(TimingPhase::dtl_hidden_setup);
-        diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=recipient_means(e);
+        diagonal.resize(n);left.assign(n,0);right.assign(n,0);const auto means=triangular?std::vector<double>(n,0):recipient_means(e);
         for(std::size_t i=0;i<n;++i) {
             const double w=means[i];diagonal[i]=1-2*pd[i]*e[i]-pt[i]*w;
             const auto& children=s.nodes[i].children;
@@ -676,7 +678,7 @@ struct UndatedDtl::Impl {
             } else if(z<1e-10) {
                 // Refuse catastrophically unresolved tiny normalizers. Ordinary
                 // rare-detection cases retain the established solver contract.
-                double error_norm=0,weighted_witness=0;const auto observed_means=recipient_means(e);
+                double error_norm=0,weighted_witness=0;const auto observed_means=triangular?std::vector<double>(n,0):recipient_means(e);
                 for(std::size_t i=0;i<n;++i){const auto& c=s.nodes[i].children;double terminal=c.empty()?1-rho[i]:e[c[0]]*e[c[1]];double rhs=pl[i]+pd[i]*e[i]*e[i]+pt[i]*e[i]*observed_means[i]+ps[i]*terminal;
                     double roundoff=(static_cast<double>(n)+8)*std::numeric_limits<double>::epsilon()*std::abs(rhs);error_norm=std::max(error_norm,(std::abs(rhs-e[i])+roundoff)/certificate[i]);weighted_witness+=q[i]*certificate[i];}
                 const double error_bound=error_norm*weighted_witness/(1-finite_bound);

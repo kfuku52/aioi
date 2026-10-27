@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "epoch": "pilot",
+  "cells": {
+    "dna-gtr-i-none": {
+      "planned_pairs": 7,
+      "completed_equal_pairs": 7,
+      "complete": true,
+      "wall_ratio": 0.9996086555249212,
+      "cpu_ratio": 1.0,
+      "rss_ratio": 1.00711743772242
+    },
+    "dna-gtr-i-dl": {
+      "planned_pairs": 7,
+      "completed_equal_pairs": 7,
+      "complete": true,
+      "wall_ratio": 0.996335117991575,
+      "cpu_ratio": 0.96875,
+      "rss_ratio": 1.0031948881789137
+    },
+    "aa-lg-i-none": {
+      "planned_pairs": 7,
+      "completed_equal_pairs": 7,
+      "complete": true,
+      "wall_ratio": 0.9410412909042271,
+      "cpu_ratio": 0.9375,
+      "rss_ratio": 1.0015384615384615
+    },
+    "aa-lg-i-dl": {
+      "planned_pairs": 7,
+      "completed_equal_pairs": 7,
+      "complete": true,
+      "wall_ratio": 0.9213638694356088,
+      "cpu_ratio": 0.9175257731958764,
+      "rss_ratio": 1.0029411764705882
+    },
+    "aa-lg-control-none": {
+      "planned_pairs": 7,
+      "completed_equal_pairs": 7,
+      "complete": true,
+      "wall_ratio": 0.977250557495755,
+      "cpu_ratio": 0.96875,
+      "rss_ratio": 0.9964028776978417
+    },
+    "aa-wag-i-none": {
+      "planned_pairs": 7,
+      "completed_equal_pairs": 7,
+      "complete": true,
+      "wall_ratio": 0.9316127249786499,
+      "cpu_ratio": 0.9367088607594937,
+      "rss_ratio": 0.9984567901234568
+    }
+  },
+  "planned_processes": 96,
+  "status_counts": {
+    "success": 96
+  },
+  "all_complete": true,
+  "aggregate_wall_ratio": 0.9606962757067564,
+  "provenance_changes": [],
+  "independent_confirmation": false,
+  "scope": "Six related small fixed-workload complete inference cells; no large-family or accuracy speed claim"
+}

@@ -1,0 +1,253 @@
+{
+  "created_utc": "2026-10-27T00:45:01.568484+00:00",
+  "suite": {
+    "schema": "aioi-sequence-cli-prospective-1",
+    "created_utc": "2026-10-26T08:57:14.260672+00:00",
+    "source_files": {
+      "benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/alignment.fasta": "f8ac280c29fb504b0cef4ca13a940ee78059756bcfc413eb67488a4f573a4f5a",
+      "benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/species.nwk": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+      "benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/initial.nwk": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+      "benchmarks/results/performance-adoption-20261022/fresh-aa/taxa8/mapping.tsv": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928"
+    },
+    "fixture_policy": {
+      "selection": "Fixed existing eight-taxon prefix and deterministic projection; unchanged six timing cells.",
+      "aa": "Unchanged saved AA prefix",
+      "dna": "Deterministic four-state projection of that same prefix; not a biological simulation or independent family",
+      "projection": {
+        "A": "A",
+        "R": "C",
+        "N": "G",
+        "D": "T",
+        "C": "A",
+        "Q": "C",
+        "E": "G",
+        "G": "T",
+        "H": "A",
+        "I": "C",
+        "L": "G",
+        "K": "T",
+        "M": "A",
+        "F": "C",
+        "P": "G",
+        "S": "T",
+        "T": "A",
+        "W": "C",
+        "Y": "G",
+        "V": "T"
+      },
+      "accuracy_scope": "Timing fixtures only; no additional accuracy cohort and no biological accuracy inference"
+    },
+    "controls": {
+      "parameter_mode": "ml",
+      "root_search": "fixed",
+      "root_support": "off",
+      "topology_moves": "nni",
+      "candidate_refinements": 8,
+      "max_evaluations": 499971,
+      "total_evaluation_ceiling": 500000,
+      "max_rounds": 100,
+      "threads": 1,
+      "seed": 0,
+      "branch_optimization": "on",
+      "timeout_seconds": 60
+    },
+    "series": {
+      "warmup_pairs": 1,
+      "measured_pairs": 7,
+      "order": "AB/BA alternating, initial order alternates across cells",
+      "confirmation": "Independent second series: same six cells and seven measured pairs",
+      "short_run_rule": "If pilot baseline median wall <0.25s, confirmation uses21 measured pairs for that cell, based only on baseline timing"
+    },
+    "gate": {
+      "all_complete": true,
+      "scientific_output": "Strict canonical run/diagnostics JSON except arguments/runtime.seconds/runtime.peak_rss_bytes; all other aioi output bytes and output inventory exact; repeat determinism required",
+      "aggregate": "geometric mean of six cell paired-median wall ratios <=0.97",
+      "per_cell_wall_ratio_max": 1.05,
+      "peak_rss_ratio_max": 1.1,
+      "no_incomplete_speed_ratios": true,
+      "no_outlier_exclusion": true,
+      "adoption": "Both first and independent confirmation series must pass; standing five-method comparison remains separate"
+    },
+    "cells": [
+      {
+        "id": "dna-gtr-i-none",
+        "datatype": "dna",
+        "model": "GTR+G4+I",
+        "reconciliation": "none",
+        "genes": 8,
+        "species": 8,
+        "sites": 128,
+        "paths": {
+          "species": "benchmarks/sequence_performance_20261026/cli/inputs/dna/species.nwk",
+          "initial": "benchmarks/sequence_performance_20261026/cli/inputs/dna/initial.nwk",
+          "mapping": "benchmarks/sequence_performance_20261026/cli/inputs/dna/mapping.tsv",
+          "alignment": "benchmarks/sequence_performance_20261026/cli/inputs/dna/alignment.fasta"
+        },
+        "input_sha256": {
+          "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+          "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+          "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+          "alignment": "5cc57fc1c139555369d9adce930f95c6dc0786a80860d4d8daea21671ab14bfd"
+        }
+      },
+      {
+        "id": "dna-gtr-i-dl",
+        "datatype": "dna",
+        "model": "GTR+G4+I",
+        "reconciliation": "DL",
+        "genes": 8,
+        "species": 8,
+        "sites": 128,
+        "paths": {
+          "species": "benchmarks/sequence_performance_20261026/cli/inputs/dna/species.nwk",
+          "initial": "benchmarks/sequence_performance_20261026/cli/inputs/dna/initial.nwk",
+          "mapping": "benchmarks/sequence_performance_20261026/cli/inputs/dna/mapping.tsv",
+          "alignment": "benchmarks/sequence_performance_20261026/cli/inputs/dna/alignment.fasta"
+        },
+        "input_sha256": {
+          "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+          "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+          "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+          "alignment": "5cc57fc1c139555369d9adce930f95c6dc0786a80860d4d8daea21671ab14bfd"
+        }
+      },
+      {
+        "id": "aa-lg-i-none",
+        "datatype": "aa",
+        "model": "LG+G4+I",
+        "reconciliation": "none",
+        "genes": 8,
+        "species": 8,
+        "sites": 128,
+        "paths": {
+          "species": "benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+          "initial": "benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+          "mapping": "benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+          "alignment": "benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta"
+        },
+        "input_sha256": {
+          "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+          "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+          "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+          "alignment": "a867f59b94d15781399f8a18003439503ca9d0929ea760f449ef22367ec71034"
+        }
+      },
+      {
+        "id": "aa-lg-i-dl",
+        "datatype": "aa",
+        "model": "LG+G4+I",
+        "reconciliation": "DL",
+        "genes": 8,
+        "species": 8,
+        "sites": 128,
+        "paths": {
+          "species": "benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+          "initial": "benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+          "mapping": "benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+          "alignment": "benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta"
+        },
+        "input_sha256": {
+          "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+          "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+          "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+          "alignment": "a867f59b94d15781399f8a18003439503ca9d0929ea760f449ef22367ec71034"
+        }
+      },
+      {
+        "id": "aa-lg-control-none",
+        "datatype": "aa",
+        "model": "LG+G4",
+        "reconciliation": "none",
+        "genes": 8,
+        "species": 8,
+        "sites": 128,
+        "paths": {
+          "species": "benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+          "initial": "benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+          "mapping": "benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+          "alignment": "benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta"
+        },
+        "input_sha256": {
+          "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+          "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+          "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+          "alignment": "a867f59b94d15781399f8a18003439503ca9d0929ea760f449ef22367ec71034"
+        }
+      },
+      {
+        "id": "aa-wag-i-none",
+        "datatype": "aa",
+        "model": "WAG+G4+I",
+        "reconciliation": "none",
+        "genes": 8,
+        "species": 8,
+        "sites": 128,
+        "paths": {
+          "species": "benchmarks/sequence_performance_20261026/cli/inputs/aa/species.nwk",
+          "initial": "benchmarks/sequence_performance_20261026/cli/inputs/aa/initial.nwk",
+          "mapping": "benchmarks/sequence_performance_20261026/cli/inputs/aa/mapping.tsv",
+          "alignment": "benchmarks/sequence_performance_20261026/cli/inputs/aa/alignment.fasta"
+        },
+        "input_sha256": {
+          "species": "2ed2864c38539db07e53574ad09f944286b988df2d396a240e0a671e15ec9f31",
+          "initial": "0d4eeb786d923e29c5bae57ed45dd41d974e434c045ad9ca757bb25e619b5463",
+          "mapping": "f8552e02ea9fddd03c4dfba4421679054cb8077da4dc28a15492a537d2638928",
+          "alignment": "a867f59b94d15781399f8a18003439503ca9d0929ea760f449ef22367ec71034"
+        }
+      }
+    ]
+  },
+  "suite_sha256": "4f85f67c436c37a09e5391fcdb19b912752215ee3f6a56b8a84de43be5f05c3f",
+  "scripts": {
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/run.py": "d71b5014f0c1ff0db6aa5213b9851c48ca39300636dff2dc8a03cee6f8b32526",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/sequence_performance_20261026/cli/suite.json": "4f85f67c436c37a09e5391fcdb19b912752215ee3f6a56b8a84de43be5f05c3f"
+  },
+  "engines": {
+    "baseline": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/control/aioi",
+      "executable_sha256": "051107ffa5276284dac1b54eaa25530d1512b5344757bde9f906bf6490376880",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle-cpu.41.so": "dc081346908877310ed09ed990e51ebad8d8857414b4c4d6a9eb644deaa41b66",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    "candidate": {
+      "available": true,
+      "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/aioi",
+      "executable_sha256": "1140ad3563704dd985fcef754f12deaccdfbc4b772874cfc8b0bb2b62f6d9f00",
+      "libraries": {
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle-cpu.41.so": "dc081346908877310ed09ed990e51ebad8d8857414b4c4d6a9eb644deaa41b66",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "epoch": "confirmation",
+  "measured_pairs": {
+    "dna-gtr-i-none": 21,
+    "dna-gtr-i-dl": 7,
+    "aa-lg-i-none": 7,
+    "aa-lg-i-dl": 7,
+    "aa-lg-control-none": 7,
+    "aa-wag-i-none": 7
+  },
+  "pilot_directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/cli-pilot",
+  "exclusions": [
+    "arguments",
+    "runtime.seconds",
+    "runtime.peak_rss_bytes"
+  ],
+  "failure_policy": "Stop remaining repetitions of a cell after incomplete or unequal pair; retain all remaining planned rows as not-run; continue other cells"
+}

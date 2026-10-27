@@ -868,3 +868,35 @@ fresh固定状態再評価336、元仕様bundle21ファイルを確認した。
 [独立監査](validation/workspace-delivery-20261027/five-audit.json)、
 [key/schema監査](validation/workspace-delivery-20261027/five-cache-audit.json)。
 <!-- END WORKSPACE DELIVERY 0.1.21 -->
+
+<!-- BEGIN INTERACTION PUBLICATION 0.1.24 -->
+## Fixed AA basis / zero-transfer setup (0.1.24-dev)
+
+最終実行 binary SHA-256 `5ffb0b81a9efe78d2ee5f2718385af0806626ee990695865af8e046f594bba8a`。
+測定日 2026-10-27 JST。常設 112 入力/20 family、全 5 手法共通 112/112、
+**560/560 成功**。partial/failed/timeout/missing/other 各 0、再利用/import 0。
+全手法を事前固定し、fresh cache と `--no-import` で新たに実行した。
+
+| 手法 | success / partial / failed / timeout / missing / other（予定） | 共通組 RF↓ | wall 秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/0/0/0/0/0（112） | 0.129993 | 0.1777 | 11.2729 |
+| GeneRax_DTL | 112/0/0/0/0/0（112） | 0.098071 | 0.1846 | 11.3158 |
+| aioi_DL | 112/0/0/0/0/0（112） | 0.133551 | 0.2944 | 6.7345 |
+| aioi_DTL | 112/0/0/0/0/0（112） | 0.104577 | 0.3007 | 6.7313 |
+| aioi_DTLX | 112/0/0/0/0/0（112） | 0.086614 | 0.9234 | 8.3395 |
+
+family を等しく重み付けした平均。各 1 反復、worker 1、JC、ML、同一 NJ 初期木、
+SPR 半径 5、seed 0、command 全体 60 秒上限、aioi 総評価上限 500000。
+共通 wall 上限は実消費時間や尤度評価数の一致を意味しない。
+単一反復の時間は記述値で、手法間の速度優位や新たな精度改善は主張しない。
+X は X1 不一致モデルであり MSC と同一視しない。
+
+独立監査は 560 keys/inventories/rows と resource receipts、1120 RF、
+224 GeneRax output contracts、336 native schema/default ML/independent JC/final DTL を確認した。
+独立 JC 最大絶対差 1.18e-11、元仕様 bundle 21 ファイルも一致。
+[全結果](validation/interaction-publication-20261027/five-results.json)、
+[登録 protocol](validation/interaction-publication-20261027/five-protocol.json)、
+[全条件の表](validation/interaction-publication-20261027/five-comparison.md)、
+[独立監査](validation/interaction-publication-20261027/five-audit.json)、
+[対応性能比較・限界](interaction_optimization_20261027.md)。
+<!-- END INTERACTION PUBLICATION 0.1.24 -->

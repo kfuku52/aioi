@@ -1,0 +1,182 @@
+{
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "cells": [
+    {
+      "id": "JC",
+      "kind": "substitution",
+      "args": [
+        "JC",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "HKY+G4+I",
+      "kind": "substitution",
+      "args": [
+        "HKY+G4+I",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "GTR+G4+I",
+      "kind": "substitution",
+      "args": [
+        "GTR+G4+I",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "LG",
+      "kind": "substitution",
+      "args": [
+        "LG",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "WAG",
+      "kind": "substitution",
+      "args": [
+        "WAG",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "LG+G4+I",
+      "kind": "substitution",
+      "args": [
+        "LG+G4+I",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "WAG+G8+I",
+      "kind": "substitution",
+      "args": [
+        "WAG+G8+I",
+        "5000",
+        "timed"
+      ]
+    },
+    {
+      "id": "LG-cold",
+      "kind": "substitution",
+      "args": [
+        "LG",
+        "1",
+        "timed"
+      ]
+    },
+    {
+      "id": "WAG-cold",
+      "kind": "substitution",
+      "args": [
+        "WAG",
+        "1",
+        "timed"
+      ]
+    },
+    {
+      "id": "zero-4",
+      "kind": "zero_transfer",
+      "args": [
+        "4",
+        "50"
+      ]
+    },
+    {
+      "id": "zero-64",
+      "kind": "zero_transfer",
+      "args": [
+        "64",
+        "50"
+      ]
+    },
+    {
+      "id": "zero-1000",
+      "kind": "zero_transfer",
+      "args": [
+        "1000",
+        "50"
+      ]
+    }
+  ],
+  "warmup_pairs": 1,
+  "measured_pairs": 7,
+  "order": "AB/BA alternating, initial order alternates by cell",
+  "timeout_seconds": 120,
+  "control": {
+    "base": "0679e371452af5c076409202ac16a80616798a66",
+    "same_version": "0.1.23-dev",
+    "source_sha256": {
+      "sequence/likelihood": "1638981ffc315129beac1ea00303f4b8734a8cc5abc613b82a1dc25ff71a0e7e",
+      "reconciliation/undated": "521c64b3f0c582bcd52c2078ab6b0bb96294e7e6f6bd159994382871c6110bac"
+    },
+    "engines": {
+      "baseline": {
+        "available": true,
+        "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/control/aioi",
+        "executable_sha256": "051107ffa5276284dac1b54eaa25530d1512b5344757bde9f906bf6490376880",
+        "libraries": {
+          "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle-cpu.41.so": "dc081346908877310ed09ed990e51ebad8d8857414b4c4d6a9eb644deaa41b66",
+          "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+        }
+      },
+      "candidate": {
+        "available": true,
+        "path": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/aioi",
+        "executable_sha256": "1140ad3563704dd985fcef754f12deaccdfbc4b772874cfc8b0bb2b62f6d9f00",
+        "libraries": {
+          "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle-cpu.41.so": "dc081346908877310ed09ed990e51ebad8d8857414b4c4d6a9eb644deaa41b66",
+          "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+        }
+      }
+    },
+    "flags": [
+      "-DAIOI_ENABLE_COMPACT_TIPS=1",
+      "-DAIOI_NATIVE_AVX20_ENABLED=0",
+      "-I/opt/benchmark/user/worktrees/snapshot/aioi/include",
+      "-I/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+      "-O3",
+      "-DNDEBUG",
+      "-std=c++20",
+      "-arch",
+      "arm64",
+      "-isysroot",
+      "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Wconversion",
+      "-Wshadow"
+    ],
+    "same_headers": true,
+    "link_map_sha256": "c7a7650d68ea3a618c92c87922ec43401fb1da22cbc6e14ae94c7a2e196b40a5",
+    "changed_translation_units": [
+      "src/sequence/likelihood.cpp",
+      "src/reconciliation/undated.cpp"
+    ]
+  },
+  "scripts": {
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/interaction_fixes_20261027/micro.py": "a18fcee8e93e337eb37838cc9a2b105da676e5d5a72780ba22b7377f225ec569",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/interaction_fixes_20261027/substitution.cpp": "de2823c4715c6987e2870d57892123725b965c12e0baac8fd17dcfb2d562cdeb",
+    "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/interaction_fixes_20261027/zero_transfer.cpp": "7544a250c2de4890600bd56d9d8be36f9b2a7fd5ff25334d791da5af3dd09358"
+  },
+  "scope": "Fixed performance-only preparations; no additional accuracy cohort"
+}

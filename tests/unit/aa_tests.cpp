@@ -6,6 +6,8 @@
 #include <cmath>
 #include <iostream>
 #include <stdexcept>
+#include <thread>
+#include <exception>
 
 namespace {
 std::size_t checks=0;
@@ -15,6 +17,26 @@ void close(double a,double b,double tolerance,const char* name) {
         throw std::runtime_error(std::string(name)+": "+std::to_string(a)+" vs "+std::to_string(b));
 }
 void run() {
+    // Concurrent first calls and caller mutations must not share mutable state.
+    std::array<aioi::Substitution,8> parallel;
+    std::array<std::exception_ptr,8> errors{};
+    std::vector<std::thread> workers;
+    for(unsigned i=0;i<parallel.size();++i) workers.emplace_back([&,i] {
+        try {parallel[i]=aioi::make_substitution(aioi::parse_model(i%2?"LG":"WAG",aioi::Datatype::aa),aioi::Datatype::aa);}
+        catch(...) {errors[i]=std::current_exception();}
+    });
+    for(auto& worker:workers) worker.join();
+    for(unsigned i=0;i<parallel.size();++i) {
+        if(errors[i]) std::rethrow_exception(errors[i]);
+        if(parallel[i].q!=parallel[i%2].q||parallel[i].eigenvalues!=parallel[i%2].eigenvalues||parallel[i].eigenvectors!=parallel[i%2].eigenvectors)
+            throw std::runtime_error("Concurrent empirical model preparation changed the basis");
+        const auto expected=parallel[i];parallel[i].q[0]=123;parallel[i].eigenvectors[0]=456;
+        const auto fresh=aioi::make_substitution(aioi::parse_model(i%2?"LG":"WAG",aioi::Datatype::aa),aioi::Datatype::aa);
+        if(fresh.q!=expected.q||fresh.eigenvalues!=expected.eigenvalues||fresh.eigenvectors!=expected.eigenvectors)
+            throw std::runtime_error("Caller mutation escaped an owned empirical model");
+        parallel[i]=expected;++checks;
+    }
+
     const auto baseline=aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna);
     const aioi::Substitution legacy{baseline.states,baseline.frequencies,baseline.q,
         baseline.rates,baseline.weights,baseline.eigenvalues,baseline.eigenvectors};

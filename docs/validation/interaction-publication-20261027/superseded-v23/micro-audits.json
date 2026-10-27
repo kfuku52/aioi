@@ -1,0 +1,456 @@
+[
+  {
+    "cell": "JC",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.000327041,
+          "checksum": 102.00000000000001,
+          "hash": "10589742159070124547",
+          "values": 7104
+        },
+        "transcript_sha256": "06d703e3f003b42c30032b6a74af7ac133992309aaf14713824a3eaebaeb79fd",
+        "bytes": 56832,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/JC-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.31395708303898573,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2031616
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.000336292,
+          "checksum": 102.00000000000001,
+          "hash": "10589742159070124547",
+          "values": 7104
+        },
+        "transcript_sha256": "06d703e3f003b42c30032b6a74af7ac133992309aaf14713824a3eaebaeb79fd",
+        "bytes": 56832,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/JC-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.1909143750090152,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2015232
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "HKY+G4+I",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.002404667,
+          "checksum": 216.4430526922138,
+          "hash": "5983346685775153283",
+          "values": 7872
+        },
+        "transcript_sha256": "8a47e1ca9c8e6b708547d95d5025a7c8cc3e9e161b45917897a407383e70be02",
+        "bytes": 62976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/HKY+G4+I-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.00838825001846999,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2162688
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.002330791,
+          "checksum": 216.4430526922138,
+          "hash": "5983346685775153283",
+          "values": 7872
+        },
+        "transcript_sha256": "8a47e1ca9c8e6b708547d95d5025a7c8cc3e9e161b45917897a407383e70be02",
+        "bytes": 62976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/HKY+G4+I-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.008100667037069798,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2080768
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "GTR+G4+I",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.002436666,
+          "checksum": 215.54422888521435,
+          "hash": "7047784046588099843",
+          "values": 7872
+        },
+        "transcript_sha256": "d3252a7e69d0c14d556cb07dfd6112c6ee6f251470f03bbb55fcee06b738fdf9",
+        "bytes": 62976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/GTR+G4+I-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.009058458032086492,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2113536
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.002408584,
+          "checksum": 215.54422888521435,
+          "hash": "7047784046588099843",
+          "values": 7872
+        },
+        "transcript_sha256": "d3252a7e69d0c14d556cb07dfd6112c6ee6f251470f03bbb55fcee06b738fdf9",
+        "bytes": 62976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/GTR+G4+I-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.008115749922581017,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2064384
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "LG",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.023563,
+          "checksum": 97.07756384803544,
+          "hash": "12940811868488475075",
+          "values": 175872
+        },
+        "transcript_sha256": "037252f91b23ec5136586e35fc2ae7578298ae038dc736d394deeff31c337cda",
+        "bytes": 1406976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/LG-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.02896162506658584,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 2129920
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.00429775,
+          "checksum": 97.07756384803544,
+          "hash": "12940811868488475075",
+          "values": 175872
+        },
+        "transcript_sha256": "037252f91b23ec5136586e35fc2ae7578298ae038dc736d394deeff31c337cda",
+        "bytes": 1406976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/LG-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.010151542024686933,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2080768
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "WAG",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.022911583,
+          "checksum": 97.53492088779288,
+          "hash": "13050402995985488675",
+          "values": 175872
+        },
+        "transcript_sha256": "5d4946c0d5fa7139af4f25df9500393c00eba1844dc3ec1ad48ca7e9196c8c07",
+        "bytes": 1406976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/WAG-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.02854141709394753,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 2113536
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.004164333,
+          "checksum": 97.53492088779288,
+          "hash": "13050402995985488675",
+          "values": 175872
+        },
+        "transcript_sha256": "5d4946c0d5fa7139af4f25df9500393c00eba1844dc3ec1ad48ca7e9196c8c07",
+        "bytes": 1406976,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/WAG-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.010097165941260755,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2064384
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "LG+G4+I",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.025375541,
+          "checksum": 210.4646393540663,
+          "hash": "16902697607221973163",
+          "values": 176640
+        },
+        "transcript_sha256": "7d927134c0046fe0fed8098e5d0d38fc5430e51a23348d0166b0b9b77ea99b08",
+        "bytes": 1413120,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/LG+G4+I-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.030574416974559426,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 2228224
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.006286125,
+          "checksum": 210.4646393540663,
+          "hash": "16902697607221973163",
+          "values": 176640
+        },
+        "transcript_sha256": "7d927134c0046fe0fed8098e5d0d38fc5430e51a23348d0166b0b9b77ea99b08",
+        "bytes": 1413120,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/LG+G4+I-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.011963166994974017,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2129920
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "WAG+G8+I",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.028005875,
+          "checksum": 257.9735228494352,
+          "hash": "13954030196187132171",
+          "values": 177408
+        },
+        "transcript_sha256": "1552f0bbd8b0a07fc906de312897d663156ee55e5f67bb1e25909ca1c6ce85f9",
+        "bytes": 1419264,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/WAG+G8+I-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.03367637493647635,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.02,
+          "process_peak_rss_bytes": 2260992
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.009273167,
+          "checksum": 257.9735228494352,
+          "hash": "13954030196187132171",
+          "values": 177408
+        },
+        "transcript_sha256": "1552f0bbd8b0a07fc906de312897d663156ee55e5f67bb1e25909ca1c6ce85f9",
+        "bytes": 1419264,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/WAG+G8+I-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.015826040995307267,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2195456
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "zero-4",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.000135458,
+          "hash": "625524154722869747",
+          "values": 36
+        },
+        "transcript_sha256": "726d8a4b0ecac8f889d5685bd7206ba9fe983c607bea9bdb3dc05c7894eaf979",
+        "bytes": 288,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/zero-4-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.1949739169795066,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2129920
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.000203542,
+          "hash": "625524154722869747",
+          "values": 36
+        },
+        "transcript_sha256": "726d8a4b0ecac8f889d5685bd7206ba9fe983c607bea9bdb3dc05c7894eaf979",
+        "bytes": 288,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/zero-4-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.26060008304193616,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2162688
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "zero-64",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.000288292,
+          "hash": "5793107457600058759",
+          "values": 516
+        },
+        "transcript_sha256": "e96c0114444acef0192d53459483ec91b6e64f3eb68efbd83eaa647e4c465b11",
+        "bytes": 4128,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/zero-64-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.005935374996624887,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2539520
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.000267166,
+          "hash": "5793107457600058759",
+          "values": 516
+        },
+        "transcript_sha256": "e96c0114444acef0192d53459483ec91b6e64f3eb68efbd83eaa647e4c465b11",
+        "bytes": 4128,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/zero-64-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.005099707981571555,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 2572288
+        }
+      }
+    },
+    "exact": true
+  },
+  {
+    "cell": "zero-1000",
+    "runs": {
+      "baseline": {
+        "result": {
+          "seconds": 0.002786625,
+          "hash": "10205943467196675955",
+          "values": 8004
+        },
+        "transcript_sha256": "f79ca6ed0737353aaa6c513e7994814deefa8bc2b00d88363dce8e5782ea66b2",
+        "bytes": 64032,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/zero-1000-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.008814083063043654,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 4358144
+        }
+      },
+      "candidate": {
+        "result": {
+          "seconds": 0.002125125,
+          "hash": "10205943467196675955",
+          "values": 8004
+        },
+        "transcript_sha256": "f79ca6ed0737353aaa6c513e7994814deefa8bc2b00d88363dce8e5782ea66b2",
+        "bytes": 64032,
+        "measurement": {
+          "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/micro/audits/zero-1000-candidate",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 0.007808749913237989,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 0.0,
+          "process_peak_rss_bytes": 4390912
+        }
+      }
+    },
+    "exact": true
+  }
+]

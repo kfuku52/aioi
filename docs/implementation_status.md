@@ -4135,3 +4135,30 @@ fixed-state replays and21 bundle files. Max errors JC1.19e-11/fresh1.82e-12.
 ceilings and native500000 evaluations do not imply matched consumed work/time.
 No new accuracy cohort, x86 performance or maximum-scale completion is claimed.
 <!-- END WORKSPACE DELIVERY 0.1.21 -->
+
+<!-- BEGIN INTERACTION PUBLICATION 0.1.24 -->
+## Fixed empirical AA basis and zero-transfer setup (0.1.24-dev)
+
+LG/WAG の固定 eigensystem を不変 cache に再利用し、返却値の所有権・Gamma/I の計算を保持。
+転送率ゼロの setup recipient means を省き、ゼロ境界の勾配演算は維持する。
+公開親 61fd1e165fc91b26757927f1a9b8745033fd64a6 の他スレッドの最適化と統合した。
+Release native75/75、reference-enabled95/95、SIMD-OFF75/75、macOS O1 ASan/UBSan75/75、
+既存 install/version contract と empty-PATH installed6/6 が通過。
+この macOS sanitizer は detect_leaks=0。今回 Linux/LSan は未実行。
+
+固定12準備cellの192/192 timed processes と20の全ビット監査が通過し、各実装737196 doublesが一致。
+既存6 CLI cell の独立2 series は各96/96成功、科学 JSON/tree/trace/work が厳密一致。
+対応wall比の幾何平均は0.9607/0.9627、AA Gamma/I は確認で約6.1–7.8%短縮。
+DNA・cold初回の速度改善や RSS 削減は主張しない。不変基底の追加保持は6720 bytesと4 vector。
+
+最終0.1.24-dev binary で常設112入力/20 familyの5手法560/560を新規実行し全て成功。
+partial/failed/timeout/missing/other0、再利用/import0。独立監査は560 keys/inventories/rows、
+1120 RF、224外部契約、336 native schema/JC/final DTL、原仕様bundle21ファイルを確認。
+2026-10-27 JST、各1反復・worker1・60秒・native総500000評価。消費時間や評価数は同一ではない。
+小規模 timing fixture と既存 cohort の回帰確認であり、大規模推論や新たな精度優位を主張しない。
+0.1.23候補の依存 import path 失敗・修復・並行公開による取り込み前の測定は別記録を保持。
+
+[変更・全対応測定・制限](interaction_optimization_20261027.md)、
+[5手法比較](five_method_comparison.md)、
+[最終検証receipt](validation/interaction-publication-20261027/publication-receipt.json)。
+<!-- END INTERACTION PUBLICATION 0.1.24 -->

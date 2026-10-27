@@ -1,0 +1,5474 @@
+[
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007493374985642731,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.002060083,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007169291959144175,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002053125,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0072428330313414335,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002077583,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007125500007532537,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.002047084,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007373708998784423,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.002067,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007933625020086765,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002199084,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007729458971880376,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002024292,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007242832914926112,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.002107708,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007547458983026445,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.002134583,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007559416932053864,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002084083,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007499667000956833,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002065167,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007035874994471669,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.002069042,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007130458019673824,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.002031583,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007867707987315953,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002183,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.007662834017537534,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.002100458,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "JC",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "JC",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/00-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00837858289014548,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.002062792,
+      "checksum": 10626.39384685007,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11784820805769414,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.11234725,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11832999996840954,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.111580625,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12076683295890689,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.11442175,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12073270895052701,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.113759334,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12103229202330112,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.114263875,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12126579193864018,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.114435084,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12276391708292067,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.115908416,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12140170799102634,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.114360416,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11961404199246317,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.113213792,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11991620808839798,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.113115667,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12091054196935147,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.114431458,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12133095797616988,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.115071042,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.1209565409226343,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.114588625,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12032104202080518,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.113503166,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12096379196736962,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.114740417,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "HKY+G4+I",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "HKY+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/01-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12050262500997633,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.113855584,
+      "checksum": 24341.808384844622,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12337208294775337,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2162688
+    },
+    "result": {
+      "seconds": 0.1166155,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12625454203225672,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.120167333,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.1255379170179367,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.1185365,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12479004194028676,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2162688
+    },
+    "result": {
+      "seconds": 0.118240833,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11793883400969207,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.111543458,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11751470796298236,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.111260959,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11725387501064688,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.110926042,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11797195801045746,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.1107465,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11938504094723612,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.111087417,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12241475004702806,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.113621542,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11875316605437547,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.112647875,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.1190284580225125,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2179072
+    },
+    "result": {
+      "seconds": 0.112642084,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.117847292101942,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.111704167,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11952466692309827,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.112816958,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12018429103773087,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2113536
+    },
+    "result": {
+      "seconds": 0.1135285,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "GTR+G4+I",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "GTR+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/02-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.12454945803619921,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.118306083,
+      "checksum": 24247.76901325907,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011254832963459194,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.005101792,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.055888457922265,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.04,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 1.0500115,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0418382920324802,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.02,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 1.0347575,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011477457941509783,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2031616
+    },
+    "result": {
+      "seconds": 0.005050791,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011710209073498845,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.005069125,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0287304579978809,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.01,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 1.022137,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0084151669871062,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.99,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 1.00212525,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011341292061842978,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.005292083,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.010954916942864656,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.005136917,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0014229170046747,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.98,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.995632333,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0199199160560966,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.0,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 1.013096458,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0111420409521088,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.005033916,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011116832960397005,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.005329,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.013040625024587,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.0,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 1.0067405,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0106200000736862,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.99,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 1.003782666,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/03-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011527416994795203,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2031616
+    },
+    "result": {
+      "seconds": 0.004957667,
+      "checksum": 10050.243432122728,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.9948505000211298,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.97,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.988995375,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011167875025421381,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2031616
+    },
+    "result": {
+      "seconds": 0.005022208,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.010597749962471426,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.0050585,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.9958547910209745,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.98,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.989655042,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0020243329927325,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.99,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.995497167,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.01126908406149596,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2015232
+    },
+    "result": {
+      "seconds": 0.005018625,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.010064458008855581,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.005041583,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0149578750133514,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.99,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 1.009127333,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.9946245000464842,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.98,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.988336125,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.011360625037923455,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.005061792,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0111481670755893,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.005036625,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.9972611250123009,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.98,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.991227125,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.9974814159795642,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.98,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.990617292,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.01333900005556643,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2064384
+    },
+    "result": {
+      "seconds": 0.005076958,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.010882542002946138,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2048000
+    },
+    "result": {
+      "seconds": 0.005095542,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/04-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.996161499992013,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.98,
+      "process_peak_rss_bytes": 2080768
+    },
+    "result": {
+      "seconds": 0.98997925,
+      "checksum": 10080.784617970608,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.1168146668933332,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.110548708,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.1094504999928176,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.1,
+      "process_peak_rss_bytes": 2195456
+    },
+    "result": {
+      "seconds": 1.103313,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.107310082996264,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.09,
+      "process_peak_rss_bytes": 2195456
+    },
+    "result": {
+      "seconds": 1.100909125,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11601566697936505,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.109731,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11491054098587483,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2179072
+    },
+    "result": {
+      "seconds": 0.108721292,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.1035058749839664,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.08,
+      "process_peak_rss_bytes": 2211840
+    },
+    "result": {
+      "seconds": 1.097629083,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.1017942079342902,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.09,
+      "process_peak_rss_bytes": 2211840
+    },
+    "result": {
+      "seconds": 1.095717208,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11795791599433869,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.11,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.111526959,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11674408300314099,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2097152
+    },
+    "result": {
+      "seconds": 0.110688083,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.1013964159647003,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.08,
+      "process_peak_rss_bytes": 2195456
+    },
+    "result": {
+      "seconds": 1.095066958,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.1022056250367314,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.08,
+      "process_peak_rss_bytes": 2179072
+    },
+    "result": {
+      "seconds": 1.096145084,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11473179201129824,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2162688
+    },
+    "result": {
+      "seconds": 0.108714958,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11534533300437033,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.108694833,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.0992107919882983,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.08,
+      "process_peak_rss_bytes": 2179072
+    },
+    "result": {
+      "seconds": 1.093033,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.1172342919744551,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.09,
+      "process_peak_rss_bytes": 2195456
+    },
+    "result": {
+      "seconds": 1.111437625,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG+G4+I",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG+G4+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/05-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.11742883292026818,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.1,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.110659417,
+      "checksum": 23655.782527872147,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.242979875067249,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.23,
+      "process_peak_rss_bytes": 2211840
+    },
+    "result": {
+      "seconds": 1.236694541,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.25771616701968014,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.24,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.251710917,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.26147216698154807,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.25,
+      "process_peak_rss_bytes": 2162688
+    },
+    "result": {
+      "seconds": 0.254945834,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2328890829812735,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.21,
+      "process_peak_rss_bytes": 2228224
+    },
+    "result": {
+      "seconds": 1.226693209,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2418385420460254,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.23,
+      "process_peak_rss_bytes": 2195456
+    },
+    "result": {
+      "seconds": 1.234678417,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.26048712502233684,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.25,
+      "process_peak_rss_bytes": 2162688
+    },
+    "result": {
+      "seconds": 0.254599667,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.259524125023745,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.24,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.253656584,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2435274169547483,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.23,
+      "process_peak_rss_bytes": 2211840
+    },
+    "result": {
+      "seconds": 1.236980125,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2405492080142722,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.22,
+      "process_peak_rss_bytes": 2228224
+    },
+    "result": {
+      "seconds": 1.234625083,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.26036562502849847,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.25,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.2542475,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.26188633299898356,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.25,
+      "process_peak_rss_bytes": 2129920
+    },
+    "result": {
+      "seconds": 0.25452975,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2411129170795903,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.22,
+      "process_peak_rss_bytes": 2228224
+    },
+    "result": {
+      "seconds": 1.234874583,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2423063329188153,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.23,
+      "process_peak_rss_bytes": 2211840
+    },
+    "result": {
+      "seconds": 1.236092875,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.25981654098723084,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.24,
+      "process_peak_rss_bytes": 2179072
+    },
+    "result": {
+      "seconds": 0.253730541,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.2624267080100253,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.25,
+      "process_peak_rss_bytes": 2146304
+    },
+    "result": {
+      "seconds": 0.256086292,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG+G8+I",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG+G8+I",
+      "5000",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/06-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 1.2411352921044454,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 1.23,
+      "process_peak_rss_bytes": 2228224
+    },
+    "result": {
+      "seconds": 1.234760292,
+      "checksum": 28939.23013536764,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.006029333104379475,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000202209,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00679716607555747,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000209875,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005559084005653858,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000209167,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0050996249774470925,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000209209,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0053652499336749315,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000208833,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00495149998459965,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000209125,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005803792038932443,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000211834,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0056532908929511905,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000209708,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0054217500146478415,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000209125,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005813041003420949,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000214583,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0054481669794768095,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.0001955,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005255875061266124,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000205458,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005134458071552217,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000194875,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005590332904830575,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000207792,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005451040924526751,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000204042,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "LG-cold",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "LG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/07-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00535016693174839,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000199458,
+      "checksum": 2.144697133912361,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005253375042229891,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000193208,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00673716701567173,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000192583,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.004954583011567593,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000192084,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.004945082939229906,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000211916,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005064458004198968,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000193083,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.004939374979585409,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000210084,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.004904499975964427,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000192,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00538983300793916,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000202084,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005020124954171479,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000210792,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.004830208024941385,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000192542,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005348167032934725,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000193375,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.004837458021938801,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000195416,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005107290926389396,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000192667,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0050446250243112445,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000192416,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0053153750486671925,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1966080
+    },
+    "result": {
+      "seconds": 0.000220167,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "WAG-cold",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-substitution",
+      "WAG",
+      "1",
+      "timed"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/08-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005200250074267387,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 1982464
+    },
+    "result": {
+      "seconds": 0.000193375,
+      "checksum": 2.1844791361973037,
+      "hash": "1469598103934665603",
+      "values": 0
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005726333009079099,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2572288
+    },
+    "result": {
+      "seconds": 0.000570667,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005285332910716534,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2523136
+    },
+    "result": {
+      "seconds": 0.000507584,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005601292010396719,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2523136
+    },
+    "result": {
+      "seconds": 0.000538458,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005549708963371813,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2572288
+    },
+    "result": {
+      "seconds": 0.000501,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00561391597148031,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2523136
+    },
+    "result": {
+      "seconds": 0.000479708,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005789250019006431,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2523136
+    },
+    "result": {
+      "seconds": 0.000508709,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005378832924179733,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2490368
+    },
+    "result": {
+      "seconds": 0.00048625,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005329125095158815,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2539520
+    },
+    "result": {
+      "seconds": 0.000498,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0054457500809803605,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2523136
+    },
+    "result": {
+      "seconds": 0.000487667,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005309208994731307,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2506752
+    },
+    "result": {
+      "seconds": 0.000486959,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005560707999393344,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2506752
+    },
+    "result": {
+      "seconds": 0.000511709,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005763832945376635,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2539520
+    },
+    "result": {
+      "seconds": 0.000461125,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.0052951250690966845,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2572288
+    },
+    "result": {
+      "seconds": 0.000465375,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005550208035856485,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2506752
+    },
+    "result": {
+      "seconds": 0.000595792,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005613500019535422,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2523136
+    },
+    "result": {
+      "seconds": 0.000521917,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-4",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "4",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/09-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.005392249906435609,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2539520
+    },
+    "result": {
+      "seconds": 0.000490125,
+      "hash": "5344394846943588723",
+      "values": 900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00972625007852912,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3047424
+    },
+    "result": {
+      "seconds": 0.004534166,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.008941417094320059,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3047424
+    },
+    "result": {
+      "seconds": 0.003949375,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009829457965679467,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 2998272
+    },
+    "result": {
+      "seconds": 0.003991625,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00978916697204113,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3031040
+    },
+    "result": {
+      "seconds": 0.004602958,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009778916952200234,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3031040
+    },
+    "result": {
+      "seconds": 0.004804709,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009419417008757591,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3080192
+    },
+    "result": {
+      "seconds": 0.004021875,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009257541969418526,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3014656
+    },
+    "result": {
+      "seconds": 0.003894083,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.01005145802628249,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3031040
+    },
+    "result": {
+      "seconds": 0.004653792,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.01020637503825128,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3080192
+    },
+    "result": {
+      "seconds": 0.004732167,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009346125065349042,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3031040
+    },
+    "result": {
+      "seconds": 0.003961834,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009259750018827617,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3014656
+    },
+    "result": {
+      "seconds": 0.00386025,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.00947158399503678,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3047424
+    },
+    "result": {
+      "seconds": 0.0045805,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009775124955922365,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3014656
+    },
+    "result": {
+      "seconds": 0.004702084,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009198041982017457,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3063808
+    },
+    "result": {
+      "seconds": 0.003924625,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.009627624996937811,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3047424
+    },
+    "result": {
+      "seconds": 0.004079833,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-64",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "64",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/10-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.010328916017897427,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.0,
+      "process_peak_rss_bytes": 3047424
+    },
+    "result": {
+      "seconds": 0.004828,
+      "hash": "2851990463238837351",
+      "values": 12900
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-0-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.05391324998345226,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 5029888
+    },
+    "result": {
+      "seconds": 0.047954209,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 0,
+    "warmup": true,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-0-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.06974333408288658,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4898816
+    },
+    "result": {
+      "seconds": 0.062996417,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-1-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.07102075009606779,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4931584
+    },
+    "result": {
+      "seconds": 0.063933709,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 1,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-1-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.05662441696040332,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 5029888
+    },
+    "result": {
+      "seconds": 0.047912208,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-2-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.054955790983513,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 4915200
+    },
+    "result": {
+      "seconds": 0.048634875,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 2,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-2-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.06970949994865805,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4931584
+    },
+    "result": {
+      "seconds": 0.063075292,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-3-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.06920687505044043,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4898816
+    },
+    "result": {
+      "seconds": 0.062411542,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 3,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-3-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.052390582975931466,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 4997120
+    },
+    "result": {
+      "seconds": 0.045889292,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-4-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.05294516705907881,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 4800512
+    },
+    "result": {
+      "seconds": 0.046431209,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 4,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-4-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.06629579199943691,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4866048
+    },
+    "result": {
+      "seconds": 0.059811667,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-5-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.06857083295471966,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 5013504
+    },
+    "result": {
+      "seconds": 0.0620115,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 5,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-5-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.05248633399605751,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 5046272
+    },
+    "result": {
+      "seconds": 0.045858,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-6-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.05255495896562934,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 5029888
+    },
+    "result": {
+      "seconds": 0.046183084,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 6,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-6-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.07010716700460762,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4997120
+    },
+    "result": {
+      "seconds": 0.063272041,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "baseline",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/baseline-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-7-baseline",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.06705404096283019,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.06,
+      "process_peak_rss_bytes": 4849664
+    },
+    "result": {
+      "seconds": 0.060292917,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  },
+  {
+    "cell": "zero-1000",
+    "variant": "candidate",
+    "repeat": 7,
+    "warmup": false,
+    "status": "success",
+    "command": [
+      "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/candidate-zero_transfer",
+      "1000",
+      "50"
+    ],
+    "measurement": {
+      "folder": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027-v24/micro/runs/11-7-candidate",
+      "exit_code": 0,
+      "status": "success",
+      "wall_seconds": 0.054452375043183565,
+      "finished_before_deadline": true,
+      "resource_fallback": false,
+      "cpu_seconds": 0.04,
+      "process_peak_rss_bytes": 5029888
+    },
+    "result": {
+      "seconds": 0.04769575,
+      "hash": "10336285679094306035",
+      "values": 200100
+    }
+  }
+]

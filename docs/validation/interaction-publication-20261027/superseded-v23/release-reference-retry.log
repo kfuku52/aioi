@@ -1,0 +1,24 @@
+Internal ctest changing into directory: /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/interaction-publication-20261027/release/build
+    Start 58: event_decision_reference
+    Start 59: event_sampled_reference
+    Start 60: event_stability_reference
+    Start 63: dated_independent_reference
+1/9 Test #58: event_decision_reference ..........   Passed    2.89 sec
+    Start 64: document_contract_reference
+2/9 Test #59: event_sampled_reference ...........   Passed    2.94 sec
+    Start 67: aa_cli_independent_reference
+3/9 Test #60: event_stability_reference .........   Passed    2.96 sec
+    Start 69: local_msc_independent_reference
+4/9 Test #64: document_contract_reference .......   Passed    0.11 sec
+    Start 70: msc_eta_independent_reference
+5/9 Test #69: local_msc_independent_reference ...   Passed    0.37 sec
+    Start 71: coalescent_dense_reference
+6/9 Test #63: dated_independent_reference .......   Passed    3.64 sec
+7/9 Test #71: coalescent_dense_reference ........   Passed    0.44 sec
+8/9 Test #70: msc_eta_independent_reference .....   Passed    0.93 sec
+9/9 Test #67: aa_cli_independent_reference ......   Passed    1.10 sec
+
+100% tests passed, 0 tests failed out of 9
+
+Total Test time (real) =   4.05 sec

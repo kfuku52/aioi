@@ -1,0 +1,808 @@
+[
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 0,
+    "warmup": true,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9300479003032714,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9928825622775801
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 1,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9124887521269262,
+    "cpu_ratio": 0.96,
+    "rss_ratio": 0.992831541218638
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 2,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9845774393627524,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9753521126760564
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 3,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0391032840013756,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 1.010752688172043
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 4,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9884938500309695,
+    "cpu_ratio": 0.9583333333333334,
+    "rss_ratio": 0.9964028776978417
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 5,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9948259457055844,
+    "cpu_ratio": 0.9583333333333334,
+    "rss_ratio": 0.9928825622775801
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 6,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9923264891039618,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9787234042553191
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 7,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9850482461143883,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.996415770609319
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 8,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9943274136842004,
+    "cpu_ratio": 0.9583333333333334,
+    "rss_ratio": 0.965034965034965
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 9,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.96660925187553,
+    "cpu_ratio": 0.9583333333333334,
+    "rss_ratio": 0.9790209790209791
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 10,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 1.0342250814973457,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9964028776978417
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 11,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9904696400964778,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9787985865724381
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 12,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9896680642411141,
+    "cpu_ratio": 0.9583333333333334,
+    "rss_ratio": 0.9928825622775801
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 13,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9713674384152228,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.996415770609319
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 14,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9905821145261515,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 1.003584229390681
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 15,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9935367308667765,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9964285714285714
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 16,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.995530360959298,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9788732394366197
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 17,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9980798689177873,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.996415770609319
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 18,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 1.0106154442732809,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9858657243816255
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 19,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0204332365859063,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.965034965034965
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 20,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9945460161297159,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9790209790209791
+  },
+  {
+    "cell": "dna-gtr-i-none",
+    "repeat": 21,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0011089472698025,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9858657243816255
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 0,
+    "warmup": true,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.8982165201635485,
+    "cpu_ratio": 0.9393939393939393,
+    "rss_ratio": 0.9968354430379747
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 1,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9822758333814848,
+    "cpu_ratio": 0.96875,
+    "rss_ratio": 0.9810126582278481
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 2,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0137114629861017,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9967637540453075
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 3,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9991158153867328,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 1.0032258064516129
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 4,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0084593491716254,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9967741935483871
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 5,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 1.1131210621635907,
+    "cpu_ratio": 1.0967741935483872,
+    "rss_ratio": 0.9842767295597484
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 6,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0199709961835486,
+    "cpu_ratio": 1.0645161290322582,
+    "rss_ratio": 0.990506329113924
+  },
+  {
+    "cell": "dna-gtr-i-dl",
+    "repeat": 7,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9828379503287392,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 0.9936102236421726
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 0,
+    "warmup": true,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9736271348453022,
+    "cpu_ratio": 0.9625,
+    "rss_ratio": 1.1277683134582623
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 1,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9267058104237488,
+    "cpu_ratio": 0.9382716049382716,
+    "rss_ratio": 0.9922958397534669
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 2,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9421244570342262,
+    "cpu_ratio": 0.9259259259259258,
+    "rss_ratio": 0.9442724458204335
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 3,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9345487067860168,
+    "cpu_ratio": 0.9259259259259258,
+    "rss_ratio": 1.0531400966183575
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 4,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9439974296521454,
+    "cpu_ratio": 0.95,
+    "rss_ratio": 0.9923312883435583
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 5,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9000631501938955,
+    "cpu_ratio": 0.926829268292683,
+    "rss_ratio": 1.074313408723748
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 6,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9350826396186983,
+    "cpu_ratio": 0.9375,
+    "rss_ratio": 1.0046439628482973
+  },
+  {
+    "cell": "aa-lg-i-none",
+    "repeat": 7,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9334247334954456,
+    "cpu_ratio": 0.9375,
+    "rss_ratio": 0.9969135802469136
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 0,
+    "warmup": true,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9264135646896923,
+    "cpu_ratio": 0.9191919191919192,
+    "rss_ratio": 0.9868421052631579
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 1,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9281977513445346,
+    "cpu_ratio": 0.9292929292929294,
+    "rss_ratio": 0.9955947136563876
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 2,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.899125266961838,
+    "cpu_ratio": 0.9108910891089109,
+    "rss_ratio": 0.978448275862069
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 3,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9112952884213811,
+    "cpu_ratio": 0.92,
+    "rss_ratio": 0.9970760233918129
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 4,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.0773545425388564,
+    "cpu_ratio": 1.0,
+    "rss_ratio": 1.038863976083707
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 5,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.911533513732099,
+    "cpu_ratio": 0.91,
+    "rss_ratio": 0.9985074626865672
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 6,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.922241038372654,
+    "cpu_ratio": 0.92,
+    "rss_ratio": 0.9941434846266471
+  },
+  {
+    "cell": "aa-lg-i-dl",
+    "repeat": 7,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9131167712635164,
+    "cpu_ratio": 0.91,
+    "rss_ratio": 0.9714285714285714
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 0,
+    "warmup": true,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9813503511316363,
+    "cpu_ratio": 0.984375,
+    "rss_ratio": 1.0108108108108107
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 1,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9863100805486561,
+    "cpu_ratio": 0.984375,
+    "rss_ratio": 1.0126582278481013
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 2,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9522949069712872,
+    "cpu_ratio": 0.9692307692307692,
+    "rss_ratio": 1.0
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 3,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9660011568673423,
+    "cpu_ratio": 0.9692307692307692,
+    "rss_ratio": 1.0108108108108107
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 4,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9743163970677626,
+    "cpu_ratio": 0.9692307692307692,
+    "rss_ratio": 1.0586011342155008
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 5,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9702131168596939,
+    "cpu_ratio": 0.9692307692307692,
+    "rss_ratio": 1.0144144144144145
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 6,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9645490805197371,
+    "cpu_ratio": 0.9696969696969697,
+    "rss_ratio": 1.0
+  },
+  {
+    "cell": "aa-lg-control-none",
+    "repeat": 7,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9525400948044663,
+    "cpu_ratio": 0.9545454545454545,
+    "rss_ratio": 0.9929824561403509
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 0,
+    "warmup": true,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 1.1130506458022749,
+    "cpu_ratio": 1.024390243902439,
+    "rss_ratio": 1.1102106969205834
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 1,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9429058594131365,
+    "cpu_ratio": 0.9277108433734941,
+    "rss_ratio": 0.9895209580838323
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 2,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9423023184749548,
+    "cpu_ratio": 0.9390243902439024,
+    "rss_ratio": 1.0461538461538462
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 3,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9409774623854551,
+    "cpu_ratio": 0.9382716049382716,
+    "rss_ratio": 0.9598765432098766
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 4,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.9241170141628815,
+    "cpu_ratio": 0.926829268292683,
+    "rss_ratio": 0.9724349157733537
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 5,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 0.9368651036315024,
+    "cpu_ratio": 0.9390243902439025,
+    "rss_ratio": 0.9477726574500768
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 6,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "candidate": "success",
+      "baseline": "success"
+    },
+    "wall_ratio": 0.947172845380737,
+    "cpu_ratio": 0.951219512195122,
+    "rss_ratio": 1.0188383045525902
+  },
+  {
+    "cell": "aa-wag-i-none",
+    "repeat": 7,
+    "warmup": false,
+    "scientific_equal": true,
+    "statuses": {
+      "baseline": "success",
+      "candidate": "success"
+    },
+    "wall_ratio": 1.059444273855392,
+    "cpu_ratio": 0.9878048780487806,
+    "rss_ratio": 1.061919504643963
+  }
+]

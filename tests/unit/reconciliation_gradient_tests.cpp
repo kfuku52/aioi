@@ -127,5 +127,35 @@ int main() {try {
         }
         if(cached.cache_statistics().lru_evictions==0) throw std::runtime_error("LRU fixture caused no actual eviction");
     }
+    // Zero-transfer setup may omit recipient means, but its boundary gradient
+    // must still include the first-order transfer contribution at the zero boundary.
+    {
+        const auto species=parse_newick("((A,B),(C,D));",true);
+        const auto gene=parse_newick("((a,c),(b,d));",false);
+        QualityResult q;for(const auto& label:species.leaf_labels()) q.species[label].detection=.8;
+        const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"}};
+        auto oracle=[&](double transfer) {
+            return UndatedDtl(species,q,mapping,{.02,transfer,.3},"uniform",true,false,false,
+                RecipientAggregation::positive_subtrees,ReferenceSolve::scalar,
+                OptimizedRecipients::positive_exceptions,OptimizedSolve::tree_elimination);
+        };
+        // Keep the independent positive reference separate from the optimized path.
+        UndatedDtl fast(species,q,mapping,{.02,0,.3},"uniform",true,true,false,
+            RecipientAggregation::explicit_sum,ReferenceSolve::scalar,
+            OptimizedRecipients::positive_exceptions,OptimizedSolve::tree_elimination);
+        const auto gradient=fast.evaluate_gradient(gene,.3);
+        // The boundary slope is about 284 here; 1e-6 has visible O(h^2)
+        // truncation in the one-sided formula. Resolve it before comparing.
+        constexpr double h=1e-7;
+        const double f0=oracle(0).evaluate(gene,.3).log_likelihood;
+        const double f1=oracle(h).evaluate(gene,.3).log_likelihood;
+        const double f2=oracle(2*h).evaluate(gene,.3).log_likelihood;
+        if(std::abs(fast.evaluate(gene,.3).log_likelihood-f0)>1e-9 ||
+           std::abs(gradient.score.log_likelihood-f0)>1e-9 ||
+           std::abs(gradient.gradient[1]-(-3*f0+4*f1-f2)/(2*h))>1e-5)
+            throw std::runtime_error("Zero-transfer boundary mismatch: score="+std::to_string(gradient.score.log_likelihood)+" reference="+std::to_string(f0)+
+                " gradient="+std::to_string(gradient.gradient[1])+" finite_difference="+std::to_string((-3*f0+4*f1-f2)/(2*h)));
+        ++checks;
+    }
     std::cout<<"gradient/cache checks="<<checks<<", maximum scaled finite-difference error="<<max_error<<"\n";
 }catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

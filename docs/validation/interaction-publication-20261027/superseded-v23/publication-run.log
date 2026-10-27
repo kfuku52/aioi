@@ -1,0 +1,25 @@
+scalar
+safety-configure
+safety-build
+safety-tests
+control-likelihood
+control-undated
+control-link
+baseline-substitution
+baseline-zero_transfer
+candidate-substitution
+candidate-zero_transfer
+micro
+cli-pilot
+cli-confirmation
+five
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/interaction_fixes_20261027/publication.py", line 126, in <module>
+    assert (bundle/name).read_bytes()==subprocess.check_output(['git','show',a.base+':aioi_codex_spec_v0.3.0/'+name],cwd=ROOT)
+                    ^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/interaction_fixes_20261027/publication.py", line 112, in main
+    suite=f.read(ROOT/'benchmarks/sequence_performance_20261026/five_suite.json')
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/interaction_fixes_20261027/publication.py", line 38, in run
+    assert module.inventory()==frozen, 'Native source changed during publication validation'
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Native source changed during publication validation
