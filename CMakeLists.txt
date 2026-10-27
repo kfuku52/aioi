@@ -39,6 +39,7 @@ add_library(aioi_core
     src/io/sha256.cpp
     src/numerics/timing.cpp
     src/numerics/progress.cpp
+    src/numerics/memory.cpp
     src/numerics/dense_lu.cpp
     src/numerics/tree_transfer_solve.cpp
     src/cli/analysis.cpp
@@ -62,6 +63,15 @@ add_executable(aioi src/cli/main.cpp)
 target_link_libraries(aioi PRIVATE aioi_core)
 target_compile_definitions(aioi PRIVATE AIOI_SOFTWARE_VERSION="${PROJECT_VERSION}-dev")
 if(BUILD_TESTING)
+    add_executable(aioi_memory_budget_tests tests/unit/memory_budget_tests.cpp)
+    target_link_libraries(aioi_memory_budget_tests PRIVATE aioi_core)
+    add_test(NAME memory_budget_correctness COMMAND aioi_memory_budget_tests)
+    add_executable(aioi_streaming_allocation_tests tests/unit/streaming_allocation_tests.cpp)
+    target_link_libraries(aioi_streaming_allocation_tests PRIVATE aioi_core)
+    add_test(NAME streaming_allocation_recovery COMMAND aioi_streaming_allocation_tests)
+    add_test(NAME memory_budget_contract COMMAND "${CMAKE_COMMAND}"
+        -DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/memory_budget_contract.cmake")
     add_executable(aioi_event_decision_tests tests/unit/event_decision_tests.cpp)
     target_link_libraries(aioi_event_decision_tests PRIVATE aioi_core)
     add_test(NAME event_decision_signature COMMAND aioi_event_decision_tests)

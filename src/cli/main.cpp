@@ -1,6 +1,7 @@
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
 #include "aioi/analysis.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/history_io.hpp"
 #include <algorithm>
 #include <cmath>
@@ -40,6 +41,7 @@ Usage:
              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
              [--root-eta-profile on|off] [--root-support conditional|off]
              [--root-cache-mib 0..16384] [--inside-cache-mib 0..16384]
+             [--memory-limit POSITIVE_INTEGER[B|KiB|MiB|GiB|TiB]]
              [--local-msc off|diagnostic|select] [--local-msc-mean 1]
              [--local-msc-windows 16]
              [--msc-eta off|proposal|regularized] [--msc-eta-strength 16]
@@ -84,6 +86,10 @@ infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
 --progress-interval accepts 0.001..86400 seconds and requires --progress-log.
 Inclusive timings overlap; exclusive timings partition the measured run window.
 Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
+--memory-limit plans the whole-process budget with safety reserve, automatically
+sizes caches and streams site patterns when needed. Explicit cache sizes are
+ceilings. RSS is checked; this option does not install an OS hard RSS limit.
+The initial memory policy supports undated analyses without traceback/events/MSC.
 JTT/codon likelihoods, AA +F/+FO, +R, MAP priors,
 resume is pending (exit 3). Undated DL/DLX/DTL/DTLX traceback is
 opt-in with --traceback-mode viterbi_derivation and independently re-scored.
@@ -108,7 +114,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if (++i == argc || std::string_view(argv[i]).starts_with("--")) aioi::invalid("Missing value for " + name);
@@ -146,6 +152,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             }
             else if(name=="--prefix") analysis->prefix=value;
             else if(name=="--traceback-mode") analysis->traceback_mode=value;
+            else if(name=="--memory-limit") analysis->memory_limit=aioi::parse_memory_size(value);
             else if(name=="--profile-timing") analysis->profile_timing=value;
             else if(name=="--progress-log") {if(value.empty()) aioi::invalid("progress-log requires a nonempty path");analysis->progress_log=value;}
             else if(name=="--progress-interval") {const double n=aioi::parse_number(value,name);if(n<.001||n>86400) aioi::invalid("progress-interval must be in [0.001,86400] seconds");analysis->progress_interval=n;}

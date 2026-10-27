@@ -139,6 +139,9 @@ For future inference runs, `infer --progress-log run.progress.jsonl
 local and cumulative evaluations, incumbent likelihood/gains and process RSS.
 Long evaluations report the age of the last safe numerical snapshot.
 See [progress fields and limits](docs/inference_progress.md).
+`infer` / `evaluate --memory-limit 64GiB` plans a whole-process RAM budget,
+automatically sizes reconciliation caches and streams site patterns when needed.
+See [memory budgeting, supported modes and RSS limits](docs/memory_budget.md).
 Inclusive phase times overlap, while exclusive times partition the measured
 window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretation,
 overhead controls and the separate fixed-work `aioi_timing_benchmark`.

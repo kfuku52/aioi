@@ -1,0 +1,172 @@
+#include "aioi/memory.hpp"
+#include "aioi/error.hpp"
+#include <algorithm>
+#include <charconv>
+#include <fstream>
+#include <limits>
+#include <sstream>
+#include <unordered_map>
+#include <sys/resource.h>
+#include <unistd.h>
+#ifdef __APPLE__
+#include <mach/mach.h>
+#endif
+
+namespace aioi {
+namespace {
+constexpr std::size_t MiB=1024*1024;
+std::size_t mul(std::size_t a,std::size_t b) {
+    if(b&&a>std::numeric_limits<std::size_t>::max()/b) throw Error(ExitCode::resource,"Memory estimate exceeds addressable size");
+    return a*b;
+}
+std::size_t add(std::size_t a,std::size_t b) {
+    if(a>std::numeric_limits<std::size_t>::max()-b) throw Error(ExitCode::resource,"Memory estimate exceeds addressable size");
+    return a+b;
+}
+}
+std::size_t parse_memory_size(const std::string& text) {
+    auto end=text.find_first_not_of("0123456789");
+    if(end==std::string::npos) end=text.size();
+    std::uint64_t count=0;
+    const auto result=std::from_chars(text.data(),text.data()+end,count);
+    if(!end||result.ec!=std::errc{}||result.ptr!=text.data()+end||!count) invalid("memory-limit requires a positive integer with B, KiB, MiB, GiB or TiB");
+    const auto unit=text.substr(end);std::size_t scale=1;
+    if(unit.empty()||unit=="B") {}
+    else if(unit=="KiB") scale=1024;
+    else if(unit=="MiB") scale=MiB;
+    else if(unit=="GiB") scale=1024*MiB;
+    else if(unit=="TiB") scale=mul(1024,1024*MiB);
+    else invalid("Unknown memory-limit unit; use B, KiB, MiB, GiB or TiB");
+    if(count>std::numeric_limits<std::size_t>::max()/scale) invalid("memory-limit exceeds addressable size");
+    return static_cast<std::size_t>(count)*scale;
+}
+std::optional<std::size_t> process_resident_bytes() {
+#ifdef __APPLE__
+    mach_task_basic_info_data_t info{};mach_msg_type_number_t count=MACH_TASK_BASIC_INFO_COUNT;
+    if(task_info(mach_task_self(),MACH_TASK_BASIC_INFO,reinterpret_cast<task_info_t>(&info),&count)!=KERN_SUCCESS) return {};
+    return static_cast<std::size_t>(info.resident_size);
+#elif defined(__linux__)
+    std::ifstream in("/proc/self/statm");std::size_t size=0,pages=0;const auto page=sysconf(_SC_PAGESIZE);
+    if(!(in>>size>>pages)||page<=0) return {};
+    return mul(pages,static_cast<std::size_t>(page));
+#else
+    return {};
+#endif
+}
+std::size_t process_peak_bytes() {
+    rusage usage{};if(getrusage(RUSAGE_SELF,&usage)) return 0;
+    auto bytes=static_cast<std::size_t>(usage.ru_maxrss);
+#ifndef __APPLE__
+    bytes=mul(bytes,1024);
+#endif
+    return bytes;
+}
+std::size_t count_sequence_patterns(const Alignment& alignment,std::uint64_t fingerprint_mask) {
+    std::vector<const std::vector<std::uint64_t>*> rows;
+    for(const auto& [label,masks]:alignment.masks) { (void)label;rows.push_back(&masks); }
+    std::unordered_map<std::uint64_t,std::vector<std::size_t>> buckets;
+    std::size_t patterns=0;
+    for(std::size_t site=0;site<alignment.sites;++site) {
+        std::uint64_t hash=1469598103934665603ULL;
+        for(const auto* row:rows) {hash^=row->at(site);hash*=1099511628211ULL;}
+        auto& bucket=buckets[hash&fingerprint_mask];bool found=false;
+        for(auto previous:bucket) {
+            found=std::all_of(rows.begin(),rows.end(),[&](const auto* row) {return (*row)[site]==(*row)[previous];});
+            if(found) break;
+        }
+        if(!found) {bucket.push_back(site);++patterns;}
+    }
+    return patterns;
+}
+MemoryPlan plan_memory(const MemoryRequest& r) {
+    if(!r.limit||!r.sequences||!r.patterns||!r.states||!r.categories) invalid("Memory planning requires positive limit and alignment dimensions");
+    MemoryPlan p;p.limit=r.limit;p.resident=r.resident;p.patterns=r.patterns;
+    p.safety=std::max(16*MiB,r.limit/8);
+    const auto nodes=add(mul(r.sequences,2),1);
+    // Full retained native inside/outside rows, scalers, and the concurrently
+    // live BEAGLE workspace on the small-family path. Final verification runs
+    // after search releases its workspace and uses this same block ceiling.
+    const bool edges=r.infer&&r.optimize_branches;
+    const bool shared=edges&&r.sequences>=1000;
+    const auto row_nodes=edges?add(mul(nodes,shared?2:3),r.sequences):nodes;
+    auto per_pattern=mul(mul(row_nodes,r.categories),mul(add(r.states,1),sizeof(double)));
+    if(edges) per_pattern=add(per_pattern,mul(nodes,sizeof(std::size_t)));
+    const auto matrices=mul(mul(mul(nodes,r.categories),mul(r.states,r.states)),24);
+    p.profile=edges?mul(mul(mul(r.patterns,r.categories),add(mul(r.states,3),3)),16):0;
+    if(r.species_nodes) {
+        p.reconciliation=add(mul(mul(r.species_nodes,r.species_nodes),80),mul(mul(r.species_nodes,nodes),48));
+        p.reconciliation=add(p.reconciliation,mul(add(r.species_nodes,nodes),8192));
+    }
+    auto auxiliary=add(mul(mul(r.sequences,r.patterns),24),mul(r.sequences,8192));
+    auxiliary=add(auxiliary,add(mul(r.patterns,4096),16*MiB));
+    p.fixed=add(add(add(add(r.resident,p.safety),auxiliary),p.reconciliation),add(p.profile,matrices));
+    if(p.fixed>=r.limit||per_pattern>r.limit-p.fixed)
+        throw Error(ExitCode::resource,"memory-limit is below the estimated mandatory input/model and one-pattern workspace; increase the limit");
+    const auto available=r.limit-p.fixed;
+    const auto root_target=r.species_nodes&&r.root_diagnostics?r.root_ceiling:0;
+    const auto inside_target=r.species_nodes?r.inside_ceiling:0;
+    const auto target=add(root_target,mul(inside_target,2));
+    const auto full=mul(r.patterns,per_pattern);
+    std::size_t cache_available=0;
+    if(full<=available) {p.block_patterns=r.patterns;cache_available=available-full;}
+    else {
+        // Prefer a large site block to an unbounded cache. Reserve at most an
+        // eighth of workspace headroom for the validated cache expansion.
+        cache_available=std::min(target,available/8);
+        p.block_patterns=std::min(r.patterns,(available-cache_available)/per_pattern);
+        if(!p.block_patterns) {cache_available=0;p.block_patterns=available/per_pattern;}
+        if(p.block_patterns>=64) p.block_patterns-=p.block_patterns%64;
+    }
+    const auto allocation=std::min(cache_available,target);
+    if(target) {
+        // Avoid an overflowing multiplication for a very large explicit cap.
+        p.root_cache=static_cast<std::size_t>(static_cast<long double>(allocation)*static_cast<long double>(root_target)/static_cast<long double>(target));
+        p.inside_cache=std::min(inside_target,(allocation-p.root_cache)/2);
+        p.root_cache=std::min(root_target,p.root_cache);
+        p.root_cache-=p.root_cache%1024;p.inside_cache-=p.inside_cache%1024;
+    }
+    p.sequence=mul(p.block_patterns,per_pattern);
+    // Byte accounting remains authoritative. Keep entry ceilings independent
+    // of the historical16KiB/entry CLI ratio so small species vectors can use
+    // a tight byte budget effectively, within the validated4x entry maxima.
+    p.root_entries=std::min(r.root_entry_ceiling,p.root_cache/512);
+    p.inside_entries=std::min(r.inside_entry_ceiling,p.inside_cache/512);
+    p.planned_peak=add(p.fixed,add(p.sequence,add(p.root_cache,mul(p.inside_cache,2))));
+    p.streaming=p.block_patterns<r.patterns;
+    p.auto_cache_enlarged=p.root_cache>128*MiB||p.inside_cache>64*MiB||p.root_entries>8192||p.inside_entries>4096;
+    return p;
+}
+std::string MemoryPlan::json() const {
+    std::ostringstream out;
+    out<<"{\"policy\":\"planned_process_budget_with_RSS_checks\",\"hard_rss_enforcement\":false,\"limit_bytes\":"<<limit
+       <<",\"baseline_resident_bytes\":"<<resident<<",\"safety_reserve_bytes\":"<<safety<<",\"fixed_estimate_bytes\":"<<fixed
+       <<",\"sequence_workspace_estimate_bytes\":"<<sequence<<",\"reconciliation_estimate_bytes\":"<<reconciliation
+       <<",\"edge_profile_estimate_bytes\":"<<profile<<",\"planned_peak_bytes\":"<<planned_peak
+       <<",\"patterns\":"<<patterns<<",\"site_block_patterns\":"<<block_patterns
+       <<",\"site_streaming\":"<<(streaming?"true":"false")<<",\"auto_cache_enlarged\":"<<(auto_cache_enlarged?"true":"false")
+       <<",\"root_cache_bytes\":"<<root_cache<<",\"inside_cache_bytes_per_backend\":"<<inside_cache
+       <<",\"root_cache_entry_limit\":"<<root_entries<<",\"inside_cache_entry_limit\":"<<inside_entries
+       <<",\"inside_active_backend_reservations\":2,\"rss_observation_available\":"<<(process_resident_bytes()?"true":"false")
+       <<",\"observed_process_peak_bytes\":"<<process_peak_bytes()<<"}";
+    return out.str();
+}
+thread_local MemoryBudget* MemoryBudget::active_=nullptr;
+MemoryBudget::MemoryBudget(MemoryPlan plan):plan_(std::move(plan)),previous_(active_) {check();active_=this;}
+MemoryBudget::~MemoryBudget() {active_=previous_;}
+const MemoryBudget* MemoryBudget::current() noexcept {return active_;}
+void MemoryBudget::check() const {
+    if(const auto rss=process_resident_bytes();rss&&*rss>plan_.limit)
+        throw Error(ExitCode::resource,"Process RSS exceeds memory-limit; no OS hard limit is installed by aioi");
+}
+void MemoryBudget::poll() {if(active_&&((active_->polls_++&4095)==0)) active_->check();}
+void MemoryBudget::preflight_input(std::size_t limit,const ValidationOptions& options) {
+    std::size_t bytes=0;
+    for(const auto* path:{&options.species_tree,&options.gene_tree,&options.alignment,&options.mapping}) {
+        std::error_code error;const auto size=std::filesystem::file_size(*path,error);
+        if(!error) bytes=add(bytes,static_cast<std::size_t>(size));
+    }
+    const auto resident=process_resident_bytes().value_or(0);
+    if(add(add(resident,16*MiB),mul(bytes,24))>limit)
+        throw Error(ExitCode::resource,"memory-limit is below the conservative input-loading estimate");
+}
+}

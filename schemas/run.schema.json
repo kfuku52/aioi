@@ -6,6 +6,115 @@
   "type": "object",
   "required": ["schema_version", "software_version", "software_name", "model_id", "status", "exit_code", "inputs", "model", "scores", "search", "warnings"],
   "properties": {
+    "memory": {
+      "type": "object",
+      "description": "Optional whole-process memory plan; RSS observation is not an OS hard limit.",
+      "required": [
+        "policy",
+        "hard_rss_enforcement",
+        "limit_bytes",
+        "baseline_resident_bytes",
+        "safety_reserve_bytes",
+        "fixed_estimate_bytes",
+        "sequence_workspace_estimate_bytes",
+        "reconciliation_estimate_bytes",
+        "edge_profile_estimate_bytes",
+        "planned_peak_bytes",
+        "patterns",
+        "site_block_patterns",
+        "root_cache_bytes",
+        "inside_cache_bytes_per_backend",
+        "root_cache_entry_limit",
+        "inside_cache_entry_limit",
+        "inside_active_backend_reservations",
+        "observed_process_peak_bytes",
+        "site_streaming",
+        "auto_cache_enlarged",
+        "rss_observation_available"
+      ],
+      "properties": {
+        "policy": {
+          "const": "planned_process_budget_with_RSS_checks"
+        },
+        "hard_rss_enforcement": {
+          "const": false
+        },
+        "limit_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "baseline_resident_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "safety_reserve_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fixed_estimate_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sequence_workspace_estimate_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "reconciliation_estimate_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "edge_profile_estimate_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "planned_peak_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "patterns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "site_block_patterns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "root_cache_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inside_cache_bytes_per_backend": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "root_cache_entry_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inside_cache_entry_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "inside_active_backend_reservations": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_process_peak_bytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "site_streaming": {
+          "type": "boolean"
+        },
+        "auto_cache_enlarged": {
+          "type": "boolean"
+        },
+        "rss_observation_available": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
     "schema_version": {"const": "0.1.0"},
     "software_version": {"type": "string", "minLength": 1},
     "software_name": {"const": "aioi"},

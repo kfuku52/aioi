@@ -8,6 +8,7 @@
 #include "aioi/sha256.hpp"
 #include "aioi/parameters.hpp"
 #include "aioi/progress.hpp"
+#include "aioi/memory.hpp"
 #include <chrono>
 #include <algorithm>
 #include <cctype>
@@ -78,7 +79,12 @@ void atomic_write(const std::filesystem::path& path,const std::string& content) 
     std::filesystem::rename(temporary,path);
 }
 }
-int run_analysis(const AnalysisOptions& options,bool infer) {
+int run_analysis(const AnalysisOptions& requested,bool infer) {
+    auto options=requested;
+    if(options.memory_limit) {
+        if(!*options.memory_limit) invalid("memory-limit must be positive");
+        MemoryBudget::preflight_input(*options.memory_limit,options.input);
+    }
     const bool interval_supplied=std::find(options.arguments.begin(),options.arguments.end(),"--progress-interval")!=options.arguments.end();
     if(!infer&&(options.progress_log||interval_supplied)) unsupported("Progress logging is an infer option");
     if(!options.progress_log&&(interval_supplied||options.progress_interval!=30)) invalid("progress-interval requires --progress-log");
@@ -161,6 +167,32 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     if(options.local_msc=="select"&&(!infer||!options.search.optimize_branches||!options.search.candidate_refinements||options.search.max_evaluations<30)) unsupported("local MSC selection requires branch-refining inference and at least 30 evaluations");
     auto substitution_parameters=options.substitution;
     auto substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
+    std::optional<MemoryBudget> memory_budget;
+    if(options.memory_limit) {
+        if(report.dtl_mode=="dated"||events_enabled||options.traceback_mode!="off"||options.local_msc!="off"||options.msc_eta!="off")
+            unsupported("memory-limit currently supports undated sequence/DL/DLX/DTL/DTLX analyses without traceback, event inference or local MSC");
+        MemoryRequest request;
+        request.limit=*options.memory_limit;request.resident=process_resident_bytes().value_or(0);
+        request.sequences=report.alignment.masks.size();request.patterns=count_sequence_patterns(report.alignment);
+        request.states=substitution.states;request.categories=substitution.rates.size();
+        request.species_nodes=report.reconciliation=="none"?0:report.species_tree.nodes.size();
+        request.infer=infer;request.optimize_branches=options.search.optimize_branches;
+        request.root_diagnostics=options.root_support||(infer&&options.root_search!="fixed");
+        if(supplied("--root-cache-mib")||options.search.root_cache.bytes!=RootCacheLimits{}.bytes||options.search.root_cache.entries!=RootCacheLimits{}.entries) {
+            request.root_ceiling=options.search.root_cache.bytes;request.root_entry_ceiling=options.search.root_cache.entries;
+        }
+        if(supplied("--inside-cache-mib")||options.search.inside_cache.bytes!=InsideCacheLimits{}.bytes||options.search.inside_cache.entries!=InsideCacheLimits{}.entries) {
+            request.inside_ceiling=options.search.inside_cache.bytes;request.inside_entry_ceiling=options.search.inside_cache.entries;
+        }
+        auto plan=plan_memory(request);
+        options.search.root_cache={plan.root_cache,plan.root_entries};
+        options.search.inside_cache={plan.inside_cache,plan.inside_entries};
+        std::cerr<<"aioi: memory plan: limit="<<plan.limit<<" bytes, planned peak="<<plan.planned_peak
+                 <<", site block="<<plan.block_patterns<<"/"<<plan.patterns
+                 <<", root/inside="<<plan.root_cache<<"/"<<plan.inside_cache
+                 <<" bytes; OS hard RSS enforcement is off\n";
+        memory_budget.emplace(std::move(plan));
+    }
     InsideCacheBudget analysis_cache(options.search.inside_cache);
     DtlParameters parameters{};std::unique_ptr<ReconciliationBackend> dtl;double eta=0;
     if(report.reconciliation!="none") {
@@ -420,6 +452,11 @@ int run_analysis(const AnalysisOptions& options,bool infer) {
     for(std::size_t i=0;i<options.arguments.size();++i) {if(i) out<<",";out<<json_string(options.arguments[i]);}
     out<<"],\"time_metadata\":"<<(report.time?time_metadata_json(*report.time,report.species_tree):"null")<<",\"undated_branch_model\":"<<json_string(report.undated_branch_model)<<",\"numerical_reconciliation\":"<<(dtl?dtl->numerical_diagnostics():"null")<<",\"final_reconciliation_log_difference\":"<<number(final_difference);
     if(report.undated_branch_model=="scaled") out<<",\"species_branch_weights\":"<<array(substitution_branch_weights(report.species_tree));
+    if(memory_budget) {
+        memory_budget->check();
+        if(process_peak_bytes()>memory_budget->plan().limit) throw Error(ExitCode::resource,"Observed process peak exceeded memory-limit; result is not reported as budget-compliant");
+        out<<",\"memory\":"<<memory_budget->plan().json();
+    }
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
     out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":"<<root_support<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
     if(eta_guided) out<<","<<json_string("Local MSC eta anchor is a single-edge surrogate, not an exact X1 projection or ILS rate. Regularization is an explicit data-dependent empirical penalty, not a posterior or independent likelihood.");

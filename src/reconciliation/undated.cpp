@@ -2,6 +2,7 @@
 #include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/detail/positive_recipients.hpp"
 #include "aioi/detail/paired_recipients.hpp"
@@ -699,7 +700,14 @@ InsideCacheBudget::~InsideCacheBudget() {
     auto** link=&current_;while(*link&&*link!=this) link=&(*link)->previous_;
     if(*link) *link=previous_;
 }
-InsideCacheLimits InsideCacheBudget::current() noexcept {return current_?current_->limits_:InsideCacheLimits{};}
+InsideCacheLimits InsideCacheBudget::current() noexcept {
+    auto limits=current_?current_->limits_:InsideCacheLimits{};
+    if(const auto* budget=MemoryBudget::current()) {
+        limits.bytes=current_?std::min(limits.bytes,budget->plan().inside_cache):budget->plan().inside_cache;
+        limits.entries=current_?std::min(limits.entries,budget->plan().inside_entries):budget->plan().inside_entries;
+    }
+    return limits;
+}
 thread_local RootCacheBudget* RootCacheBudget::current_=nullptr;
 RootCacheBudget::RootCacheBudget(const ReconciliationBackend* model,RootCacheLimits limits) noexcept:
     model_(dynamic_cast<const UndatedDtl*>(model)),limits_(limits),previous_(current_) {current_=this;}
@@ -711,8 +719,13 @@ RootCacheBudget::~RootCacheBudget() {
     if(*link) *link=previous_;
 }
 RootCacheLimits RootCacheBudget::current_for(const UndatedDtl* model) noexcept {
-    for(auto* scope=current_;scope;scope=scope->previous_) if(scope->model_==model) return scope->limits_;
-    return {};
+    RootCacheLimits limits;bool scoped=false;
+    for(auto* scope=current_;scope;scope=scope->previous_) if(scope->model_==model) {limits=scope->limits_;scoped=true;break;}
+    if(const auto* budget=MemoryBudget::current()) {
+        limits.bytes=scoped?std::min(limits.bytes,budget->plan().root_cache):budget->plan().root_cache;
+        limits.entries=scoped?std::min(limits.entries,budget->plan().root_entries):budget->plan().root_entries;
+    }
+    return limits;
 }
 ReconciliationScore ReconciliationBackend::evaluate(const CandidateTreeView& view,double eta) const {return evaluate(view.tree(),eta);}
 ReconciliationGradient ReconciliationBackend::evaluate_gradient(const Tree&,double,bool) const {unsupported("Analytic gradients are unavailable for this reconciliation backend");}
@@ -890,9 +903,11 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     return score;
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
+    MemoryBudget::poll();
     return evaluate_optimized(view.tree(),eta,&view);
 }
 ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,const CandidateTreeView* view) const {
