@@ -1,5 +1,6 @@
 // Exercise interrupted LRU insertions and recovery on the same model object.
 #include "aioi/reconciliation.hpp"
+#include "aioi/search.hpp"
 #include <bit>
 #include <cstdlib>
 #include <iostream>
@@ -26,20 +27,31 @@ int main() {try {
     for(unsigned i=0;i<32;++i)quality.species["g"+std::to_string(i)].detection=.8;
     for(unsigned i=0;i<64;++i)mapping["g"+std::to_string(i)]="g"+std::to_string(i%32);
     auto make=[&]() {auto m=std::make_unique<UndatedDtl>(species,quality,mapping,DtlParameters{.02,.01,.3});m->evaluate(gene,.3);return m;};
-    auto expected_model=make();const auto expected=expected_model->evaluate(gene,.6);
-    auto counted=make();allocation::tracking=true;counted->evaluate(gene,.6);allocation::tracking=false;
-    const auto count=allocation::count;unsigned recovered=0;
-    for(long point=0;point<count;++point) {
-        auto model=make();allocation::fail=point;allocation::tracking=true;bool caught=false;
-        try {model->evaluate(gene,.6);}catch(const std::bad_alloc&) {caught=true;}
-        allocation::tracking=false;allocation::fail=-1;
-        if(!caught)throw std::runtime_error("Fault point missed");
-        const auto result=model->evaluate(gene,.6);
-        if(std::bit_cast<std::uint64_t>(result.log_likelihood)!=std::bit_cast<std::uint64_t>(expected.log_likelihood))
-            throw std::runtime_error("Interrupted insertion changed recovered likelihood");
-        {InsideCacheBudget small({8192,3});model->evaluate(gene,.37);}
-        {InsideCacheBudget zero({0,0});model->evaluate(gene,.3);}
-        model->evaluate(gene,.6);++recovered;
+    NniCandidates candidates(gene);
+    if(!candidates.next())throw std::runtime_error("Missing topology fault candidate");
+    const auto changed=candidates.tree();
+    long total=0;unsigned recovered=0;
+    for(bool topology:{false,true}) {
+        // The entry-only expansion activates in-place plan updates even though
+        // the byte ceiling is smaller than the default. Fail each allocation
+        // during that first topology edit, then reuse the same backend.
+        InsideCacheBudget budget(topology?InsideCacheLimits{8*1024*1024,16384}:InsideCacheLimits{});
+        const auto& target=topology?changed:gene;const double eta=topology?.3:.6;
+        auto expected_model=make();const auto expected=expected_model->evaluate(target,eta);
+        auto counted=make();allocation::count=0;allocation::tracking=true;counted->evaluate(target,eta);allocation::tracking=false;
+        const auto count=allocation::count;total+=count;
+        for(long point=0;point<count;++point) {
+            auto model=make();allocation::fail=point;allocation::tracking=true;bool caught=false;
+            try {model->evaluate(target,eta);}catch(const std::bad_alloc&) {caught=true;}
+            allocation::tracking=false;allocation::fail=-1;
+            if(!caught)throw std::runtime_error("Fault point missed");
+            const auto result=model->evaluate(target,eta);
+            if(std::bit_cast<std::uint64_t>(result.log_likelihood)!=std::bit_cast<std::uint64_t>(expected.log_likelihood))
+                throw std::runtime_error("Interrupted insertion changed recovered likelihood");
+            {InsideCacheBudget small({8192,3});model->evaluate(gene,.37);}
+            {InsideCacheBudget zero({0,0});model->evaluate(gene,.3);}
+            model->evaluate(target,eta);++recovered;
+        }
     }
-    std::cout<<"{\"allocations\":"<<count<<",\"recoveries\":"<<recovered<<"}\n";
+    std::cout<<"{\"allocations\":"<<total<<",\"recoveries\":"<<recovered<<"}\n";
 }catch(const std::exception& error) {allocation::tracking=false;std::cerr<<error.what()<<'\n';return 1;}}

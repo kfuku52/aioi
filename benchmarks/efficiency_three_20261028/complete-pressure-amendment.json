@@ -1,0 +1,28 @@
+{
+  "registered_at_utc": "2026-10-28T00:12:00.597888+00:00",
+  "reason": "The new hierarchical AA8 control compresses to81 patterns and fits the full workspace; retain it, and add the previously used random AA8/256 control to test streaming in complete inference.",
+  "original_control_retained": true,
+  "selection": "Existing previous-study input chosen by dimensions/pattern pressure before any new candidate timing on it; no accuracy selection.",
+  "cell": {
+    "id": "aa-g8-n256",
+    "genes": 8,
+    "species": 8,
+    "sites": 256,
+    "seed": 20261027081,
+    "paths": {
+      "species": "benchmarks/results/memory-budget-20261027/inputs/aa-g8-n256/species.nwk",
+      "initial": "benchmarks/results/memory-budget-20261027/inputs/aa-g8-n256/initial.nwk",
+      "mapping": "benchmarks/results/memory-budget-20261027/inputs/aa-g8-n256/mapping.tsv",
+      "alignment": "benchmarks/results/memory-budget-20261027/inputs/aa-g8-n256/alignment.fasta"
+    },
+    "sha256": {
+      "species": "33e9cf9bc14906e9ee9260ba12fea71a6505a278bf5563edf487c2b9be7a354f",
+      "initial": "ededd16273421e745e2ea942dd2a860f0da9d0cec6d10a07c04ba799e69a9f76",
+      "mapping": "fa75e7391410269393117a236b3f4ffbd3993bd929c7872c6ea047f803a39580",
+      "alignment": "071ed6f318082d0bc615a32c8e5db4ed4a2cf87421e590e9e2a92dbd60def78f"
+    }
+  },
+  "memory_limit": "48MiB",
+  "design": "DTL/DTLX ML, all roots/SPR5/K24,100rounds/500000 evaluations, CPU1/seed0,180s ceiling,1warmup+3 repeats, all four variants. Fresh timings only.",
+  "adoption": "Keep original registered criteria and all original cells visible. Report this added control separately; require independent confirmation before adoption."
+}

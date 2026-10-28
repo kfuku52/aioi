@@ -1,3 +1,13 @@
+<!-- BEGIN EFFICIENCY THREE 20261028 -->
+## 追加効率化3案の検証（2026-10-28）
+
+部分木保持・選択的転送先平均・観測利用率によるRAM再配分を個別に検証し、3案の既定採用は見送った。
+件数だけ増えたinside cacheを拡張予算と扱わない不備を修正。50種/100配列/100DNA sitesの独立確認でDTL約5.5倍、DTLX約2.8倍、出力・探索履歴一致。
+全体推論、固定評価数prefix、2000×5000AA配列評価、打切り試験を分けて記録した。
+各候補の実binaryで常設112入力/20family・全5手法を更新し、全inventory/source/科学出力/RSSを独立監査。
+[結果・母数・限界](efficiency_three_20261028.md) · [監査](validation/efficiency-three-20261028/summary.json)。
+<!-- END EFFICIENCY THREE 20261028 -->
+
 <!-- BEGIN MEMORY BUDGET FINAL 20261027 -->
 ## RAM予算・workspace再利用・均等な末尾block（0.1.26-dev）
 

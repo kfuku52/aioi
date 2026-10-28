@@ -264,8 +264,13 @@ struct UndatedDtl::Impl {
         if(cache_stats.bytes>limits.bytes||cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>limits.entries)
             reserve_cache(0,limits);
     }
+    static bool expanded_inside_budget() {
+        const auto limits=InsideCacheBudget::current();
+        const auto defaults=InsideCacheLimits{};
+        return limits.bytes>defaults.bytes||limits.entries>defaults.entries;
+    }
     bool update_inside_plan(const Tree& tree,std::span<const NodeId> order_now,bool certified=false) const {
-        if((!certified&&InsideCacheBudget::current().bytes<=64*1024*1024)||plan.size()!=tree.nodes.size()||
+        if((!certified&&!expanded_inside_budget())||plan.size()!=tree.nodes.size()||
             dependencies.size()!=plan.size()||plan_order.size()!=plan.size()||(!certified&&order_now.size()!=plan.size())||
             plan_root>=plan.size()||tree.nodes[tree.root].parent||
             (!certified&&std::any_of(plan.begin(),plan.end(),[](const auto& p){return !p;}))) return false;
@@ -325,7 +330,7 @@ struct UndatedDtl::Impl {
     }
     void finish_inside_build() const {
         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
-        const bool collect=InsideCacheBudget::current().bytes<=64*1024*1024||cache_stats.topology_builds%64==0;
+        const bool collect=!expanded_inside_budget()||cache_stats.topology_builds%64==0;
         if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
     }
     bool prepare_frontier(const Tree& tree,std::span<const NodeId> changed) const {

@@ -1,0 +1,14 @@
+{
+  "reason": "After detecting the byte-only expanded-policy bug, test whether its isolated fix changes the existing64-tip complete-AA timeout. Registered before starting this new follow-up; no data selection by accuracy.",
+  "input": "Existing hierarchical AA64species/64sequences/1000sites,945patterns, same frozen hashes in protocol.json",
+  "engines": [
+    "exact57670f94 baseline",
+    "isolated gc fix"
+  ],
+  "models": [
+    "DTL",
+    "DTLX"
+  ],
+  "design": "Fresh sequential pairs,one descriptive repetition,192MiB,LG+G4+I,ML/all roots/SPR5/K24,100rounds/500000evaluations,120s wall; every failed/partial/timeout row retained; do not infer a completed-time ratio from censoring.",
+  "scope": "Only the previously registered64-tip cell; the other larger full-ML cells and Shirokane remain their original censored evidence."
+}

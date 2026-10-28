@@ -3,6 +3,7 @@
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
+#include <array>
 #include <cmath>
 #include <iostream>
 #include <limits>
@@ -76,7 +77,7 @@ int main() {try {
         const auto a=alignment(aa);const auto patterns=aioi::compress_patterns(a);
         expect(aioi::count_sequence_patterns(a)==patterns.masks.size(),"Pattern count mismatch");
         expect(aioi::count_sequence_patterns(a,0)==patterns.masks.size(),"Hash collision changed pattern count");
-        for(const auto* name:aa?std::initializer_list<const char*>{"LG","LG+G4+I","WAG+G4"}:std::initializer_list<const char*>{"JC","HKY+G4+I","GTR+G4"}) {
+        for(const auto* name:aa?std::array<const char*,3>{"LG","LG+G4+I","WAG+G4"}:std::array<const char*,3>{"JC","HKY+G4+I","GTR+G4"}) {
             const auto model=aioi::parse_model(name,a.datatype);
             aioi::SubstitutionParameters parameters;parameters.gamma_shape=.7;parameters.invariant_fraction=.2;
             const auto substitution=aioi::make_substitution(model,a.datatype,parameters);
