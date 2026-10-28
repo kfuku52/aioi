@@ -1,3 +1,20 @@
+<!-- BEGIN EFFICIENCY PUBLICATION 20261029 -->
+## 件数上限判定修正の公開検査（0.1.27-dev、2026-10-29）
+
+Release native79、reference有効99、scalar79、macOS ASan/UBSan79とinstalled空PATH版契約が通過。
+最終実行物で常設全5手法560/560成功・reuse0、前日の修正版と336 native科学出力/樹/trace一致。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1749 |
+| GeneRax_DTL | 112/112 | 0.1816 |
+| aioi_DL | 112/112 | 0.2863 |
+| aioi_DTL | 112/112 | 0.2927 |
+| aioi_DTLX | 112/112 | 0.8987 |
+
+[条件・限界・検査](efficiency_publication_20261029.md) · [証拠](validation/efficiency-publication-20261029/summary.json)。Linux CIはpush後に別確認する。
+<!-- END EFFICIENCY PUBLICATION 20261029 -->
+
 <!-- BEGIN EFFICIENCY THREE 20261028 -->
 ## 追加効率化3案の検証（2026-10-28）
 

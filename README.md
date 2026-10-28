@@ -14,13 +14,16 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.23-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.27-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
 It is not the completed specification.
 
 [Candidate selection and numerical validation](docs/candidate_selection_performance_20261026.md) records the current changes, measurements and limits.
+RAM-budget cache maintenance and its verification are recorded in the
+[efficiency study](docs/efficiency_three_20261028.md) and
+[0.1.27 delivery checks](docs/efficiency_publication_20261029.md).
 
 Numerical models: DNA JC/HKY/GTR and AA LG/WAG, conditional-mean Gamma and invariant sites;
 dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
