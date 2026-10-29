@@ -25,6 +25,8 @@ struct AnalysisOptions {
     std::string msc_eta="off";
     double msc_eta_strength=16;
     std::vector<std::string> arguments;
+    // Appended to preserve positional initialization of the legacy fields.
+    std::optional<std::size_t> memory_limit;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

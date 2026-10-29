@@ -1,0 +1,27 @@
+Internal ctest changing into directory: /opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027
+UpdateCTestConfiguration  from :/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027/DartConfiguration.tcl
+Parse Config file:/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027/DartConfiguration.tcl
+Parse Config file:/opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027/DartConfiguration.tcl
+Test project /opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: dtlx_cache_failure
+
+1: Test command: /opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027/aioi_dtlx_cache_failure_tests
+1: Working Directory: /opt/benchmark/user/repos/aioi/build-dtlx-local-commit-20261027
+1: Test timeout computed to be: 1500
+1: {"allocations":1032,"recoveries":1032}
+1/1 Test #1: dtlx_cache_failure ...............   Passed    2.79 sec
+
+The following tests passed:
+	dtlx_cache_failure
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   2.80 sec

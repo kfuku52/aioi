@@ -39,12 +39,16 @@ struct EdgeLikelihood {
     std::array<double,3> derivatives(double length) const;
 };
 class SequenceLikelihood {
+    struct Impl;
 public:
     // Preserve the original whole-tree BEAGLE path for existing callers.
     SequenceLikelihood(const Alignment&, Substitution, bool incremental = true);
     // Opt in when edge profiles will be reused: cached families with at least
     //1000 taxa then share native root/edge partials. Uncached checks use BEAGLE.
     SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials);
+    // Exact global pattern order and weights are retained across bounded site
+    // blocks. Zero selects the current analysis policy (or the legacy path).
+    SequenceLikelihood(const Alignment&, Substitution, bool incremental, bool share_root_partials,std::size_t block_patterns);
     ~SequenceLikelihood();
     SequenceLikelihood(const SequenceLikelihood&) = delete;
     SequenceLikelihood& operator=(const SequenceLikelihood&) = delete;
@@ -61,9 +65,11 @@ public:
     // original returning method still produces an independent snapshot.
     void prepare_edge_likelihood(const Tree&,NodeId,EdgeLikelihood&) const;
     std::size_t pattern_count() const;
+    std::size_t site_block_patterns() const;
     std::string backend() const;
 private:
-    double evaluate_impl(const Tree&,const CandidateTreeView*);
+    double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr);
+    explicit SequenceLikelihood(std::unique_ptr<Impl>);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);
     class BranchScope {
         friend class SequenceLikelihood;
@@ -76,7 +82,6 @@ private:
     };
     BranchScope branch_scope(const Tree& tree) {return BranchScope(*this,tree);}
     void set_branch_length(Tree&,NodeId,std::optional<double>);
-    struct Impl;
     std::unique_ptr<Impl> impl_;
 };
 std::string beagle_resources_json();

@@ -1,0 +1,145 @@
+{
+  "planned": 576,
+  "statuses": {
+    "success": 576
+  },
+  "cells": [
+    {
+      "dataset": "inside:dtlx-00-eta0.3-n100",
+      "method": "aioi_DL",
+      "pairs": 35,
+      "exact": 35,
+      "wall_seconds_ratio": 0.9679920434308701,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9826388888888888
+    },
+    {
+      "dataset": "inside:dtlx-00-eta0.3-n100",
+      "method": "aioi_DTL",
+      "pairs": 35,
+      "exact": 35,
+      "wall_seconds_ratio": 0.9465617610038296,
+      "cpu_seconds_ratio": 0.8750000000000001,
+      "process_peak_rss_bytes_ratio": 1.0
+    },
+    {
+      "dataset": "inside:dtlx-00-eta0.3-n100",
+      "method": "aioi_DTLX",
+      "pairs": 35,
+      "exact": 35,
+      "wall_seconds_ratio": 0.9875607182521126,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0026041666666667
+    },
+    {
+      "dataset": "inside:dtlx-01-eta0.3-n100",
+      "method": "aioi_DL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.9637330064867476,
+      "cpu_seconds_ratio": 0.95,
+      "process_peak_rss_bytes_ratio": 0.9928443649373881
+    },
+    {
+      "dataset": "inside:dtlx-01-eta0.3-n100",
+      "method": "aioi_DTL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.9190249516069156,
+      "cpu_seconds_ratio": 0.9387755102040817,
+      "process_peak_rss_bytes_ratio": 1.0
+    },
+    {
+      "dataset": "inside:dtlx-01-eta0.3-n100",
+      "method": "aioi_DTLX",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.968279630614873,
+      "cpu_seconds_ratio": 0.9914163090128755,
+      "process_peak_rss_bytes_ratio": 0.9926578560939795
+    },
+    {
+      "dataset": "inside:pure-00-eta0.3-n100",
+      "method": "aioi_DL",
+      "pairs": 35,
+      "exact": 35,
+      "wall_seconds_ratio": 0.9100054799352817,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9873015873015873
+    },
+    {
+      "dataset": "inside:pure-00-eta0.3-n100",
+      "method": "aioi_DTL",
+      "pairs": 35,
+      "exact": 35,
+      "wall_seconds_ratio": 0.972627793636707,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0094637223974763
+    },
+    {
+      "dataset": "inside:pure-00-eta0.3-n100",
+      "method": "aioi_DTLX",
+      "pairs": 35,
+      "exact": 35,
+      "wall_seconds_ratio": 0.9603266655265897,
+      "cpu_seconds_ratio": 0.9444444444444445,
+      "process_peak_rss_bytes_ratio": 1.0072639225181599
+    },
+    {
+      "dataset": "inside:msc-01-etaNone-n100",
+      "method": "aioi_DL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.9734690328199223,
+      "cpu_seconds_ratio": 0.9117647058823529,
+      "process_peak_rss_bytes_ratio": 0.9981916817359855
+    },
+    {
+      "dataset": "inside:msc-01-etaNone-n100",
+      "method": "aioi_DTL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.9925137516170471,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0936936936936936
+    },
+    {
+      "dataset": "inside:msc-01-etaNone-n100",
+      "method": "aioi_DTLX",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.9029672149869709,
+      "cpu_seconds_ratio": 0.9337016574585635,
+      "process_peak_rss_bytes_ratio": 1.0162241887905605
+    },
+    {
+      "dataset": "existing-aa8-LG+G4+I",
+      "method": "aioi_DL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 1.0215998264980315,
+      "cpu_seconds_ratio": 1.0123456790123457,
+      "process_peak_rss_bytes_ratio": 1.0343915343915344
+    },
+    {
+      "dataset": "existing-aa8-LG+G4+I",
+      "method": "aioi_DTL",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 0.986865576678743,
+      "cpu_seconds_ratio": 1.017751479289941,
+      "process_peak_rss_bytes_ratio": 0.9802631578947368
+    },
+    {
+      "dataset": "existing-aa8-LG+G4+I",
+      "method": "aioi_DTLX",
+      "pairs": 7,
+      "exact": 7,
+      "wall_seconds_ratio": 1.0083994228501674,
+      "cpu_seconds_ratio": 0.9972144846796658,
+      "process_peak_rss_bytes_ratio": 0.9840085287846482
+    }
+  ],
+  "aggregate_wall_ratio": 0.9648920775964611,
+  "gate": true
+}

@@ -34,7 +34,7 @@ int main() {try {
     std::map<std::string,std::string> mapping;QualityResult quality;
     for(unsigned i=0;i<64;++i) mapping["g"+std::to_string(i)]="g"+std::to_string(i%32);
     for(const auto& label:species.leaf_labels()) quality.species[label].detection=.8;
-    for(const auto limits:std::vector<InsideCacheLimits>{{0,0},{8192,3},{64*1024*1024,4096},{256*1024*1024,16384}}) {
+    for(const auto limits:std::vector<InsideCacheLimits>{{0,0},{8192,3},{64*1024*1024,4096},{8*1024*1024,16384},{256*1024*1024,16384}}) {
         InsideCacheBudget budget(limits);
         UndatedDtl fast(species,quality,mapping,{.02,.01,.3}),checked(species,quality,mapping,{.02,.01,.3}),oracle(species,quality,mapping,{.02,.01,.3},"uniform",true,false,false,RecipientAggregation::positive_subtrees,ReferenceSolve::batched);
         {NniCandidates candidates(gene);scan(candidates,fast,checked,oracle);}

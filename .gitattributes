@@ -1,2 +1,5 @@
 assets/readme/*.pdf binary
 examples/reconciliation/complex-dtlx/*.pdf binary
+
+# Preserve required single-space context lines in the audited unified diff.
+docs/validation/recurrence-fastpaths-20261027/prototype.patch whitespace=-blank-at-eol

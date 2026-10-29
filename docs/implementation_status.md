@@ -1,3 +1,143 @@
+<!-- BEGIN BENCHMARK EVIDENCE PUBLICATION 20261029 -->
+## Comparative benchmark evidence published as 0.1.28-dev (2026-10-29)
+
+[Publication scope and checks](benchmark_evidence_publication_20261029.md) preserve
+0.1.24-dev simulation/real-yeast results and the T/X follow-up alongside current
+main. Native behavior matches pinned 0.1.27-dev apart from version metadata.
+Release79/79, reference-enabled99/99, scalar79/79, macOS ASan/UBSan79/79,
+installed empty-PATH contracts and18 benchmark tests pass. Source/artifact,
+original-bundle and615 local-link checks pass. Hosted Linux/LSan CI is separate;
+no new optimizer improvement, current-version timing or new cohort is claimed.
+[Receipt and compressed logs](validation/benchmark-publication-20261029/summary.json).
+<!-- END BENCHMARK EVIDENCE PUBLICATION 20261029 -->
+
+<!-- BEGIN EFFICIENCY PUBLICATION 20261029 -->
+## 件数上限判定修正の公開検査（0.1.27-dev、2026-10-29）
+
+Release native79、reference有効99、scalar79、macOS ASan/UBSan79とinstalled空PATH版契約が通過。
+最終実行物で常設全5手法560/560成功・reuse0、前日の修正版と336 native科学出力/樹/trace一致。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1749 |
+| GeneRax_DTL | 112/112 | 0.1816 |
+| aioi_DL | 112/112 | 0.2863 |
+| aioi_DTL | 112/112 | 0.2927 |
+| aioi_DTLX | 112/112 | 0.8987 |
+
+[条件・限界・検査](efficiency_publication_20261029.md) · [証拠](validation/efficiency-publication-20261029/summary.json)。Linux CIはpush後に別確認する。
+<!-- END EFFICIENCY PUBLICATION 20261029 -->
+
+<!-- BEGIN EFFICIENCY THREE 20261028 -->
+## 追加効率化3案の検証（2026-10-28）
+
+部分木保持・選択的転送先平均・観測利用率によるRAM再配分を個別に検証し、3案の既定採用は見送った。
+件数だけ増えたinside cacheを拡張予算と扱わない不備を修正。50種/100配列/100DNA sitesの独立確認でDTL約5.5倍、DTLX約2.8倍、出力・探索履歴一致。
+全体推論、固定評価数prefix、2000×5000AA配列評価、打切り試験を分けて記録した。
+各候補の実binaryで常設112入力/20family・全5手法を更新し、全inventory/source/科学出力/RSSを独立監査。
+[結果・母数・限界](efficiency_three_20261028.md) · [監査](validation/efficiency-three-20261028/summary.json)。
+<!-- END EFFICIENCY THREE 20261028 -->
+
+<!-- BEGIN MEMORY BUDGET FINAL 20261027 -->
+## RAM予算・workspace再利用・均等な末尾block（0.1.26-dev）
+
+Release native79、reference20、ASan/UBSan79、installed empty-PATH契約が通過。
+最終AAのDTL/DTLX完全推論16/16success・8/8科学比較exact。対応wall比はDTL0.8581 / DTLX0.8573。
+最終実行物の常設560/560success・reuse0。partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1710 |
+| GeneRax_DTL | 112/112 | 0.1771 |
+| aioi_DL | 112/112 | 0.2854 |
+| aioi_DTL | 112/112 | 0.2933 |
+| aioi_DTLX | 112/112 | 0.8987 |
+
+[修正・比較・RAM・全状態と限界](memory_budget_uniform_tail_20261027.md)。共通wall ceilingと同一消費時間/評価数を区別する。
+<!-- END MEMORY BUDGET FINAL 20261027 -->
+
+<!-- BEGIN MEMORY BUDGET AUDIT 20261027 -->
+## RAM制御・block再利用の初回候補（0.1.26-dev）
+
+Release native79、reference20、ASan/UBSan79、installed empty-PATH契約を通過。
+対応256実行は244success/12partial、128/128科学比較exact。partialは固定予算のprefixである。
+常設5手法560/560success・reuse0、partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1732 |
+| GeneRax_DTL | 112/112 | 0.1807 |
+| aioi_DL | 112/112 | 0.2896 |
+| aioi_DTL | 112/112 | 0.2965 |
+| aioi_DTLX | 112/112 | 0.9110 |
+
+[修正・速度・RAM・全状態と限界](memory_budget_audit_20261027.md)。共通wall ceilingと同一消費時間/評価数を区別する。
+<!-- END MEMORY BUDGET AUDIT 20261027 -->
+
+<!-- BEGIN DP REUSE CACHE 20261027 -->
+## M6: DP再計算・cacheのwhole-inference検証（2026-10-27）
+
+既存ソースを固定し、DTL/DTLXの全体時間を比較。初回280/280成功・出力一致。独立確認と大規模8枠の打切りを全て保持。
+製品へのprototype採用はなく、既定設定は維持。native71/71、全inventory/科学出力監査と既存112入力・20family・全5手法の新規比較を実行。
+
+| 方法 | 状態 | family平均wall秒 |
+|---|---|---:|
+| GeneRax_DL | {'success': 112} / 112 | 0.1757 |
+| GeneRax_DTL | {'success': 112} / 112 | 0.1830 |
+| aioi_DL | {'success': 112} / 112 | 0.2880 |
+| aioi_DTL | {'success': 112} / 112 | 0.2943 |
+| aioi_DTLX | {'success': 112} / 112 | 0.9055 |
+
+[候補別・独立確認・全状態・限界](dp_reuse_cache_20261027.md) · [機械可読の監査](validation/dp-reuse-cache-20261027/summary.json)。
+<!-- END DP REUSE CACHE 20261027 -->
+
+<!-- BEGIN LARGE RUNTIME 20261027 -->
+## 大きい入力のGeneRax比較（2026-10-27）
+
+M6の合成size-stressを新たに登録し、前回検証済みinstalled7fa4ae40…を実行。
+DNA JC100 sites/100 patterns、共通balanced初期樹、ML、seed0、1worker、60秒wall。
+native評価上限10^9、100rounds/SPR5/K24、cache既定128/64MiB。
+50種/100geneの3反復中央値はGeneRax DTL1.563秒、aioi DTL2.342秒、DTLX8.204秒。
+対応時間比中央値はaioi DTL/GeneRax DTL1.480、DTLX/GeneRax DTL5.411。
+200/500と1000/10000はこれら3手法全てtimeoutのため完了時間比は未確定。
+全5手法25枠は16success/9timeout、partial/failed/missing/late/unavailable/cache-error/output-error0、reuse0。
+GeneRax DLだけ200/500で49.662秒success、1000/10000は全5手法timeout。
+全25key/inventory/resources、独立RF32、外部契約7、native JC/schema/final-DTL9を監査済み。
+各サイズ1入力、50/100のみ3反復で、生物学的精度cohortや最大規模ML完遂ではない。
+初回のquoted-label不受理と500000評価partialの全25枠を保全し、共通入力表記と予算を記録後に全件再実行した。
+製品コードの追加変更なし。先行LRU修正53f1ab6、検証記録b01f55cをlocal commit、pushなし。
+
+[時間・状態・条件と限界](large_runtime_comparison_20261027.md) ·
+[登録suite](../benchmarks/large_runtime_20261027/README.md) ·
+[集計・監査](validation/large-runtime-20261027/summary.json)。
+<!-- END LARGE RUNTIME 20261027 -->
+
+<!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
+## DTLX高速化の検証とLRU確保失敗時の復元（2026-10-27）
+
+M6の隔離検証。候補木の再確認省略、hash索引、LRU age内蔵を現行作業ソースと比較した。
+固定8条件は各系列128/128正常・64/64数値/評価数/cache counter一致。
+age内蔵案は2系列でwall比0.9402/0.9355だが、6条件の完了DTLX推論は96/96正常・48/48科学出力一致、
+全体wall比0.988601で事前3%改善基準未達。高速化3案は未採用、独立の完了推論確認はgate後未実施。
+既存cache128/64→512/256MiBは固定1000種/1000gene NNI32で9.078→0.424秒、
+1000種/10000gene根4本で9.366→2.254秒。ただし根16本の別条件は1.46%遅延、NNIのRSSは2.10倍。
+既定値を変えず、固定候補の倍率を最大規模ML完遂へ外挿しない。
+
+採用は既存map型LRUの例外時rollbackのみ。age/list確保失敗時に先行挿入とbyte計上を戻し、
+正常時のcontainers/計算/探索順を維持する。基準版の異常終了を再現し、最終版は504/504確保失敗から復元。
+Release native71/71、開発参照12件（初回環境不備7件を修正後再試験）、assert有効Debug-O1 ASan/UBSan71/71、
+空PATHのinstalled DNA/AA DTLX evaluate/inferが通過。LSanはMacで無効。
+最終map型修正版の全bit/counter照合・budget縮小/無効化/復元が通過。
+実installed binaryの常設5手法は560/560正常、112入力/20family、reuse/import0、
+partial/failed/timeout/missing/unavailable/late-output/cache-error各0、独立監査通過。
+原本22ファイル不変。Linux/x86、clean OS、最大規模MLの完遂や一般的な速度優位の証明ではない。
+M3/M4の失敗復元と局所M6/T-B02/B05/B07の証拠で、全milestoneの完成ではない。検証後の依頼により最小修正をlocal commit53f1ab6（単独HEAD+fixで1032/1032復元も確認）。pushなし。
+
+[全条件・不採用理由・コマンド](dtlx_speed_validation_20261027.md) ·
+[比較5行](five_method_comparison.md) ·
+[証拠](validation/dtlx-speed-validation-20261027/summary.json)。
+<!-- END DTLX SPEED VALIDATION 20261027 -->
+
 # Implementation status
 
 <!-- REAL YEAST DIAGNOSIS 20261028 -->
@@ -4266,3 +4406,47 @@ partial/failed/timeout/missing/other0、再利用/import0。独立監査は560 k
 [5手法比較](five_method_comparison.md)、
 [最終検証receipt](validation/interaction-publication-20261027/publication-receipt.json)。
 <!-- END INTERACTION PUBLICATION 0.1.24 -->
+
+
+<!-- BEGIN RECIPIENT MEANS CACHE 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 転送先平均キャッシュの試作検証（2026-10-27、未採用）
+
+M6の隔離実験。公開Inside形式・尤度・探索契約を保って数値ownerに転送先平均を遅延保存した。
+DTL固定8条件のwall比幾何平均は初回0.991028、独立確認0.989970で3%改善基準未達。
+1000種では4.24%遅延・RSS46.36→78.02MiB。DTLX50種/100配列固定η対照は11.23%短縮。
+製品への採用なし。別チャットのη共通処理/キャッシュ検索変更は含まない。
+固定320/320、6条件CLI96/96、DL/DTL/DTLX補助CLI48/48成功、全ペアの科学出力一致。
+Release native78/78、全5手法560/560（112入力/20family、reuse0、失敗/部分/timeout/欠損0）、独立監査通過。
+原本22ファイル不変。新規sanitizer/reference全体/Linux/最大規模ML/install試験は未実施。
+[全条件・採否・限界](recipient_means_cache_20261027.md) · [監査](validation/recipient-means-cache-20261027/audit.json)。
+<!-- END RECIPIENT MEANS CACHE 20261027 -->
+
+
+<!-- BEGIN RECURRENCE FASTPATHS 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 調停再帰4案の実装・検証（2026-10-27、未採用）
+
+正確なT=0/η=0/全ρ=1の専用経路と、独立raw joinの複数右辺solverを隔離実装。
+最終通常Releaseのnative＋reference85/85、ASan/UBSan73/73、bit transcript78132と
+小規模dense1008が基準と一致した。完了推論15条件の独立2系列は各576/576成功・288/288ペア一致。
+全体wall比0.972950/0.964892で採用gateを通過せず、既定製品ソースへ採用しない。
+常設112入力/20family/全5手法は最終試作binaryで560/560成功、reuse/import0。
+原本bundle22hash不変。最大10000配列ML完遂・Linux/x86・install検証は今回未実施。
+[全結果・失敗・限界](recurrence_fastpaths_20261027.md) · [監査](validation/recurrence-fastpaths-20261027/audit.json)。
+<!-- END RECURRENCE FASTPATHS 20261027 -->
+
+
+<!-- BEGIN RECURRENCE PUBLICATION 0.1.25 -->
+## 再帰高速化の未採用実験を記録（0.1.25-dev）
+
+転送先平均cacheと4つの再帰高速化の履歴、再現コード、監査を公開用に保存。
+計時は当時の0.1.8-dev表示の未公開snapshotのものであり、0.1.25-devの新規計時ではない。
+製品コードの変更は版番号のみ。最新GitHub mainを基に、他の作業の未公開変更を混ぜず検証した。
+既存release entrypointはnative 75/75、reference 95/95、
+install/版情報契約を通過。旧版helpに起因する初回74/75の失敗と中断記録も保持。
+原本bundle22hash不変。公開段階の新規ASan/速度優位の主張はしない。
+[公開検証](validation/recurrence-publication-20261027/publication.json)。
+<!-- END RECURRENCE PUBLICATION 0.1.25 -->

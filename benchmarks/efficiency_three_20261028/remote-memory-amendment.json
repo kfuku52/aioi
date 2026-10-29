@@ -1,0 +1,14 @@
+{
+  "registered_at_utc": "2026-10-28T01:52:54.825570+00:00",
+  "reason": "192MiB GNU follow-up returned RAM-monitor exit5 for baseline/means/adaptive and600s censoring for stream, for both models. Retain all8 original rows and repeat all four variants with256MiB to assess whole inference under a larger common budget.",
+  "model_source_change": false,
+  "limits": {
+    "memory_limit": "256MiB",
+    "wall_seconds": 600,
+    "evaluations": 1000000000,
+    "rounds": 100,
+    "threads": 1,
+    "repetitions": 1
+  },
+  "selection": "Same64-species/64-sequence/1000-site AA input and all variants/models; no outcome-based accuracy selection or missing-row replacement."
+}

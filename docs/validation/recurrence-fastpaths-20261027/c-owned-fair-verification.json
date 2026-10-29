@@ -1,0 +1,43 @@
+{
+  "exact": true,
+  "records": {
+    "baseline": {
+      "measurement": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/c-owned-fair/verify-baseline",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 0.5569407910000006,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 0.2,
+        "process_peak_rss_bytes": 4096000
+      },
+      "inventory": {
+        "command.json": "e67dd9487407808ac38ffad421946113dd887bfdc6aa3078bc55010b25e9ae11",
+        "stderr.log": "0b55c2859e814af22310f8458b03f1f0a3e224e01f3d2c40be5fa63a55ac099a",
+        "stdout.log": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890"
+      },
+      "sha256": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890",
+      "summary": "records=1562834 accepted=2002 rejected=1778"
+    },
+    "ci2": {
+      "measurement": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/c-owned-fair/verify-ci2",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 0.49697874999999936,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 0.2,
+        "process_peak_rss_bytes": 5210112
+      },
+      "inventory": {
+        "command.json": "ea696fb3f5a28c1dcca2e4429144666969823efac26fc057f3971bbbb2a1ea51",
+        "stderr.log": "5af5831f6892bcfbe3efc696a3999053c891cb97ba2d07aa176eb49dc07afcd3",
+        "stdout.log": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890"
+      },
+      "sha256": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890",
+      "summary": "records=1562834 accepted=2002 rejected=1778"
+    }
+  }
+}

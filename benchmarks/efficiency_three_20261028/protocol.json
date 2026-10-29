@@ -1,0 +1,145 @@
+{
+  "baseline": "57670f94d4bc2aec668311aa9eae6cab9502b4d7",
+  "cells": [
+    {
+      "id": "aa-g8-n256",
+      "genes": 8,
+      "species": 8,
+      "sites": 256,
+      "memory_limit": "48MiB",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g8-n256/species.nwk",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g8-n256/initial.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g8-n256/mapping.tsv",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g8-n256/alignment.fasta"
+      },
+      "sha256": {
+        "species": "5ed2ad797d8c4c8f2e82cf25c0ea26f518b27921e60d32bdb8cc64be669c1c73",
+        "initial": "c4cb9983e94351dd9d0a5d93914bf477203da6f6e03d6575c1a9d941bbcc578d",
+        "mapping": "fa75e7391410269393117a236b3f4ffbd3993bd929c7872c6ea047f803a39580",
+        "alignment": "da9bec6860124ca9a4f500064fe020fb145aad3c686f060b71d0fa75e9aad8fe"
+      }
+    },
+    {
+      "id": "aa-g64-n1000",
+      "genes": 64,
+      "species": 64,
+      "sites": 1000,
+      "memory_limit": "192MiB",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/species.nwk",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/initial.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/mapping.tsv",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/alignment.fasta"
+      },
+      "sha256": {
+        "species": "8bd66a0b618ad753aa276a60d665de55ea29f1420d67bcb5954d74e0cd42112e",
+        "initial": "202e2861d75d44a758afbf9289694d3bad5a94fd1258166752591c462a32b2ed",
+        "mapping": "2ced63705526b06f99e2ff16962af7236e087c5bf3819f580405ebc7dc98c05d",
+        "alignment": "79ade3de0241111a7f0f27b047f8d3284ee5acb7df0639016da718be3299d803"
+      }
+    },
+    {
+      "id": "aa-g128-n1000",
+      "genes": 128,
+      "species": 64,
+      "sites": 1000,
+      "memory_limit": "384MiB",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g128-n1000/species.nwk",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g128-n1000/initial.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g128-n1000/mapping.tsv",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g128-n1000/alignment.fasta"
+      },
+      "sha256": {
+        "species": "8bd66a0b618ad753aa276a60d665de55ea29f1420d67bcb5954d74e0cd42112e",
+        "initial": "13bdb634faf9602e47eaec033e10b1ece9bc3afd7c533585c105a1e1e498bcfa",
+        "mapping": "2b21e72d3ae23db135731ea3f8d0b6bc82b3a359e5ccb350d1bd2c08cf2d0fe3",
+        "alignment": "07b4a9d822bb53b4bbd4ef22a886a97950387c5c99ee104e3f90f5cfa42180eb"
+      }
+    },
+    {
+      "id": "aa-g256-n1000",
+      "genes": 256,
+      "species": 64,
+      "sites": 1000,
+      "memory_limit": "768MiB",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g256-n1000/species.nwk",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g256-n1000/initial.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g256-n1000/mapping.tsv",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g256-n1000/alignment.fasta"
+      },
+      "sha256": {
+        "species": "8bd66a0b618ad753aa276a60d665de55ea29f1420d67bcb5954d74e0cd42112e",
+        "initial": "b58ad07038a37521e660ed3cec8305d4a7c0da49a957f5403195b22cd6b2ee55",
+        "mapping": "d9f11408e4df85960c79bd16660856246b9601cba8f64396ae8968bb2ae47085",
+        "alignment": "d21c9772104c079c9cc74b026eda34b22ea42f67c8c0ecffd6d7a49e380f8598"
+      }
+    },
+    {
+      "id": "aa-g64-n5000",
+      "genes": 64,
+      "species": 64,
+      "sites": 5000,
+      "memory_limit": "256MiB",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n5000/species.nwk",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n5000/initial.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n5000/mapping.tsv",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n5000/alignment.fasta"
+      },
+      "sha256": {
+        "species": "8bd66a0b618ad753aa276a60d665de55ea29f1420d67bcb5954d74e0cd42112e",
+        "initial": "202e2861d75d44a758afbf9289694d3bad5a94fd1258166752591c462a32b2ed",
+        "mapping": "2ced63705526b06f99e2ff16962af7236e087c5bf3819f580405ebc7dc98c05d",
+        "alignment": "d8f6c2cecbe7db66656ae5845d6b972a303f552c7550e9ce387947837efe29cd"
+      }
+    },
+    {
+      "id": "aa-g2000-n5000",
+      "genes": 2000,
+      "species": 64,
+      "sites": 5000,
+      "memory_limit": "2GiB",
+      "paths": {
+        "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g2000-n5000/species.nwk",
+        "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g2000-n5000/initial.nwk",
+        "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g2000-n5000/mapping.tsv",
+        "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g2000-n5000/alignment.fasta"
+      },
+      "sha256": {
+        "species": "8bd66a0b618ad753aa276a60d665de55ea29f1420d67bcb5954d74e0cd42112e",
+        "initial": "36aa06f4937fe24c43f48b1dfb17f5ef8cbe60957526b64ff30692b1b8e05716",
+        "mapping": "12da3fdd3cf4fd63887e7c2ce4d10232754173ed14f8681f4ea610ce6dfd2056",
+        "alignment": "79164524539ca92de106d574c5e7187cfd39522725ee489cc25acd57ae31a0bc"
+      }
+    }
+  ],
+  "variants": [
+    "baseline",
+    "stream",
+    "means",
+    "adaptive"
+  ],
+  "hypotheses": {
+    "stream": "Bounded block-specific native partial retention for unchanged internal subtrees; exact ordered arithmetic.",
+    "means": "Only positive-eta repeated operands retain recipient means in a separately bounded slice of the existing inside allowance.",
+    "adaptive": "After an observed root scan with low directional reuse, reclaim its allowance for inside retention. No extra likelihood trials."
+  },
+  "environment": "Apple M2 Max/macOS, CPU1, same compiler/BEAGLE, common serial lock, shared host; no Shirokane files/jobs required initially.",
+  "generation": "Synthetic hierarchical 20-state mutation control, p(change)=.02 per branch, balanced input, not an accuracy cohort or exact LG simulation.",
+  "correctness": "Exact root/edge/first/second derivative transcripts, tree/scientific output/search trace and trial/stop equivalence; variable cache metadata separately inventoried.",
+  "adoption": {
+    "primary": "At least 3% geometric-mean complete inference wall reduction independently confirmed for the affected model; every cell <=1.05 wall ratio, <=1.15 peak RSS ratio and within memory budget.",
+    "exceptions": "RAM tradeoffs may be reported as an explicit option, never adopted merely on kernel speed. Preserve all failures/partial/timeout rows."
+  },
+  "stages": {
+    "fixed": "Identical fixed native and reconciliation work, warmup1 + measured3 paired repeats; separate timing-enabled diagnostics.",
+    "complete": "AA8x256, DTL/DTLX ML, all roots/SPR5/K24, 100 rounds/500000 evaluations, seed0/CPU1, 180s wall; warmup1 + measured3 paired repeats.",
+    "scale": "AA64/128/256 x1000 and AA64x5000: DTL/DTLX full ML attempt, 120s wall, one descriptive repeat per variant. Preserve censored rows.",
+    "prefix": "All five larger cells: DTL/DTLX fixed rates .1/.04/.2, eta .3, fixed root, 1 round/40 evaluations; 180s wall, three paired repeats; explicitly not completion times.",
+    "large_sequence": "2000x5000 AA sequence-only evaluate, fixed parameters, 2GiB, 180s wall, two paired repeats.",
+    "five": "Existing standing112 inputs/20families, GeneRax DL/DTL and aioi DL/DTL/DTLX, 60s wall/500000 native evaluations. Exact reuse only with verified inventories."
+  }
+}

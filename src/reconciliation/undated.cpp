@@ -2,6 +2,7 @@
 #include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/detail/positive_recipients.hpp"
 #include "aioi/detail/paired_recipients.hpp"
@@ -152,8 +153,19 @@ struct UndatedDtl::Impl {
         if(found!=cache_ages.end()) cache_lru.splice(cache_lru.end(),cache_lru,found->second.position);
     }
     void remember_cache(bool raw,const std::pair<std::uint64_t,std::uint64_t>& key,std::size_t bytes) const {
-        if(!use_lru) return;const CacheKey k{raw,key.first,key.second};cache_lru.push_back(k);
-        cache_ages.emplace(k,CacheAge{bytes,std::prev(cache_lru.end())});
+        if(!use_lru) return;const CacheKey k{raw,key.first,key.second};
+        // The numerical entry and its byte charge are already present. Keep
+        // them only if both LRU metadata allocations succeed; otherwise a
+        // later eviction could dereference an age that was never inserted.
+        try {
+            cache_lru.push_back(k);
+            try {cache_ages.emplace(k,CacheAge{bytes,std::prev(cache_lru.end())});}
+            catch(...) {cache_lru.pop_back();throw;}
+        } catch(...) {
+            if(raw) compact_raw.erase(key);else compact_cache.erase(key);
+            cache_stats.bytes-=bytes;
+            throw;
+        }
     }
     // Weak interning does not retain dead candidate trees. Parent shapes own
     // child shapes, so a live cached clade cannot lose its structural identity.
@@ -252,8 +264,13 @@ struct UndatedDtl::Impl {
         if(cache_stats.bytes>limits.bytes||cache.size()+raw_cache.size()+compact_cache.size()+compact_raw.size()>limits.entries)
             reserve_cache(0,limits);
     }
+    static bool expanded_inside_budget() {
+        const auto limits=InsideCacheBudget::current();
+        const auto defaults=InsideCacheLimits{};
+        return limits.bytes>defaults.bytes||limits.entries>defaults.entries;
+    }
     bool update_inside_plan(const Tree& tree,std::span<const NodeId> order_now,bool certified=false) const {
-        if((!certified&&InsideCacheBudget::current().bytes<=64*1024*1024)||plan.size()!=tree.nodes.size()||
+        if((!certified&&!expanded_inside_budget())||plan.size()!=tree.nodes.size()||
             dependencies.size()!=plan.size()||plan_order.size()!=plan.size()||(!certified&&order_now.size()!=plan.size())||
             plan_root>=plan.size()||tree.nodes[tree.root].parent||
             (!certified&&std::any_of(plan.begin(),plan.end(),[](const auto& p){return !p;}))) return false;
@@ -313,7 +330,7 @@ struct UndatedDtl::Impl {
     }
     void finish_inside_build() const {
         ++cache_stats.topology_builds;timing_count(TimingCounter::dtl_inside_plan_builds);
-        const bool collect=InsideCacheBudget::current().bytes<=64*1024*1024||cache_stats.topology_builds%64==0;
+        const bool collect=!expanded_inside_budget()||cache_stats.topology_builds%64==0;
         if(shapes.size()>8192&&collect) for(auto it=shapes.begin();it!=shapes.end();) {if(it->second.expired()) it=shapes.erase(it);else ++it;}
     }
     bool prepare_frontier(const Tree& tree,std::span<const NodeId> changed) const {
@@ -699,7 +716,14 @@ InsideCacheBudget::~InsideCacheBudget() {
     auto** link=&current_;while(*link&&*link!=this) link=&(*link)->previous_;
     if(*link) *link=previous_;
 }
-InsideCacheLimits InsideCacheBudget::current() noexcept {return current_?current_->limits_:InsideCacheLimits{};}
+InsideCacheLimits InsideCacheBudget::current() noexcept {
+    auto limits=current_?current_->limits_:InsideCacheLimits{};
+    if(const auto* budget=MemoryBudget::current()) {
+        limits.bytes=current_?std::min(limits.bytes,budget->plan().inside_cache):budget->plan().inside_cache;
+        limits.entries=current_?std::min(limits.entries,budget->plan().inside_entries):budget->plan().inside_entries;
+    }
+    return limits;
+}
 thread_local RootCacheBudget* RootCacheBudget::current_=nullptr;
 RootCacheBudget::RootCacheBudget(const ReconciliationBackend* model,RootCacheLimits limits) noexcept:
     model_(dynamic_cast<const UndatedDtl*>(model)),limits_(limits),previous_(current_) {current_=this;}
@@ -711,8 +735,13 @@ RootCacheBudget::~RootCacheBudget() {
     if(*link) *link=previous_;
 }
 RootCacheLimits RootCacheBudget::current_for(const UndatedDtl* model) noexcept {
-    for(auto* scope=current_;scope;scope=scope->previous_) if(scope->model_==model) return scope->limits_;
-    return {};
+    RootCacheLimits limits;bool scoped=false;
+    for(auto* scope=current_;scope;scope=scope->previous_) if(scope->model_==model) {limits=scope->limits_;scoped=true;break;}
+    if(const auto* budget=MemoryBudget::current()) {
+        limits.bytes=scoped?std::min(limits.bytes,budget->plan().root_cache):budget->plan().root_cache;
+        limits.entries=scoped?std::min(limits.entries,budget->plan().root_entries):budget->plan().root_entries;
+    }
+    return limits;
 }
 ReconciliationScore ReconciliationBackend::evaluate(const CandidateTreeView& view,double eta) const {return evaluate(view.tree(),eta);}
 ReconciliationGradient ReconciliationBackend::evaluate_gradient(const Tree&,double,bool) const {unsupported("Analytic gradients are unavailable for this reconciliation backend");}
@@ -890,9 +919,11 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
     return score;
 }
 ReconciliationScore UndatedDtl::evaluate(const Tree& tree,double eta) const {
+    MemoryBudget::poll();
     return evaluate_optimized(tree,eta,nullptr);
 }
 ReconciliationScore UndatedDtl::evaluate(const CandidateTreeView& view,double eta) const {
+    MemoryBudget::poll();
     return evaluate_optimized(view.tree(),eta,&view);
 }
 ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,const CandidateTreeView* view) const {

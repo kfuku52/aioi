@@ -1,0 +1,201 @@
+{
+  "source_sha256": {
+    "CMakeLists.txt": "6a9b7d536e7a0bcd37f1df2c98c8ea21e858466014c20e27dd4d83c21ec3c2c7",
+    "cmake/Beagle.cmake": "d98af426556ea3d0d6b5b10ff3c5d86252748b8a317d5c867878e8992e484fe9",
+    "cmake/beagle_avx20.cpp": "abaaa19f5d5c02ddf4e1fbbd35dd5d85b6feb70bec1d5356e8343b22317937b1",
+    "dependencies.lock.json": "6947f5b381afbf0eb01ca2c73b908541d36de402406111e5f013f351e249891d",
+    "include/aioi/analysis.hpp": "bcf0f909454b93b0463fa9bde8be9720a4a63ff63768bce1b60c2d440ec3f289",
+    "include/aioi/dated.hpp": "e70ec0a7bd91f8e90b7245972730c60769cecade4449a388fe4ad0c0c875dc6f",
+    "include/aioi/derivation.hpp": "e1b6f4fda6d008ae4f1e55f025f1deeed815cbf67a7d35bc4ffdd8027f79c555",
+    "include/aioi/detail/candidate_selection.hpp": "89e565a490ca09f7a47065a91ae3613152662a4694be37b927d0abc9f8fb64bd",
+    "include/aioi/detail/dense_lu.hpp": "12b75c2a3fe21fa7c02766604385b59272eec0a975a89e12c5429a96aae6eca8",
+    "include/aioi/detail/empirical_aa.hpp": "84637418b39c81cea18e5aaf09d94ec3f9eafb2bb6f4280bf9d12b154cf1e91a",
+    "include/aioi/detail/paired_recipients.hpp": "b10aeed3bb3ba4ab939595525cbbb8845a872fee898170ac89cf9d8857be1843",
+    "include/aioi/detail/positive_recipients.hpp": "5a07e432f424152fbc0dff6af79cce4a988b7319cf16b67f2c6c1b548b4bef2b",
+    "include/aioi/detail/recipient_ranges.hpp": "07f646d73fbcc63c8ecd3af709326c22c24bcdf8f8a9b1b7ed155b1be54ff3bf",
+    "include/aioi/detail/tree_transfer_solve.hpp": "d4ddbda6eda9b4ea6b0bd963ebaffd538bceb637e49241dd0e422f76015defe7",
+    "include/aioi/error.hpp": "8842790f9d425a4e231ffaf89ec70e9e96bc34089660ff16846cb935f7fa40bd",
+    "include/aioi/event_decision.hpp": "1754491ad04eb99b906d6f5eef3587ff56d657765fd4e13384b0573895ac2061",
+    "include/aioi/history.hpp": "00b32d72fbedd61deb37f02008bcf7a5cee12a676a5497703e316d510a11990a",
+    "include/aioi/history_io.hpp": "b805c6402a85b0ef65391c325a9b9092dfc35a01d097bdd7e2d78272f5e478cf",
+    "include/aioi/input.hpp": "586a9f670c43df615df461c2f918f7acc9ab67ca0d2eac662b996c7281256872",
+    "include/aioi/json.hpp": "05e855604a982d4d90564c26f2b0a63709c21cf4b57fe6722b417b42b8e2b3a3",
+    "include/aioi/likelihood.hpp": "c434ff643a2fdd5e600ea57c5ff888d744f1bc6a19dc0635a2b396ccbd0454d4",
+    "include/aioi/local_msc.hpp": "305f100d7d7587ebb7e59cbaa002a22d50e4756c9d5ea5e08d2646a6bce8f02b",
+    "include/aioi/optimize.hpp": "2d6820055025fe30e1837d2bcf1ae65ce90c838d0a2eb78d660be28b41a7c4ec",
+    "include/aioi/parameters.hpp": "b292978a1d29bac6b803d9d03b6164decc5afe3e2aaca84e0b8fc3d11504e750",
+    "include/aioi/progress.hpp": "bb436a9e0d463aaf4a0e8b8f57162d9637563e615e84cc9d864510685c8bfefc",
+    "include/aioi/reconciliation.hpp": "068278a0d4ebb72389c47a0b47eca36690887f7febcb3865cf38d105e6696e36",
+    "include/aioi/research/coalescent.hpp": "d3c90f31005ce51f0e92e1d05e6149e0a16e4a6edee49d41fb74adfa24149d6a",
+    "include/aioi/research/locus_coalescent.hpp": "5d6d3c6aab7cc3fe408027a0d603d4340101bf177a5f4b68cddeb1d3533f45a6",
+    "include/aioi/research/msc.hpp": "e269d6af73109b6df6a7d9c61b117629db42dd988328ebd1ec16ad1b86bbd125",
+    "include/aioi/search.hpp": "e47520bcb96ad36a9e924b92dbab737d1fa585f5f1f464d10ab2102b3bbdc63e",
+    "include/aioi/search_deadline.hpp": "46ee39a17f539bc0f43c6d4c75c2685d38b191f79958f3a9b5d86e9b22a1e96c",
+    "include/aioi/sha256.hpp": "efbd2876e786d4e0c211d05b032606e17ceaeda25a653a329b915767280b0b92",
+    "include/aioi/timing.hpp": "fb506ab9710cb7d7d3a9f292353f3677ed65b2824e2835f4797c3e25ed54a29d",
+    "include/aioi/tree.hpp": "b9f8d30f43b837708768e5e28c1b1a2351e21324b1f387ecb38062424e77e0b3",
+    "include/aioi/tree_update.hpp": "cccdc181c4d0947bec2b064536b76954640b16abd6e0d021a992182e24417437",
+    "src/cli/analysis.cpp": "be18a57e984e3b7254186dffab1751bc588a1cf90263674cf13843299ed16e57",
+    "src/cli/history_io.cpp": "227596a60929b23308dc4e5b974d970c1e12b10d012fff1a3aa6d883d920a1a4",
+    "src/cli/main.cpp": "f098d9d231e4fe74de9253ac827eb81a8619f941cc91ccf33b4afcb516744b05",
+    "src/io/input.cpp": "3a645efdaa56e0f3f88739e1cb438baf92172bf234f7ad09e4b90b0eb6351271",
+    "src/io/json.cpp": "200845be5dd52eb7af3b403de0bfd791375a8877c2d8d69a3f7977811fc00de0",
+    "src/io/sha256.cpp": "4ac21965cf041dc6340b83fc80d2947629d8c85ef4bd9f788178bf24321370a4",
+    "src/io/validation.cpp": "7ce48f52c351d3c7a994c66ed91c6f2f1c16cc836d01944415c950dac09d9d00",
+    "src/numerics/dense_lu.cpp": "c1e5b18e643587fa74cbe67d848919df3ba0cd0d8902e406172a26e9acae19c4",
+    "src/numerics/progress.cpp": "9037a456ed4b95b8adb6d44b5eb01884e1875b16be49bb88e1bd733d00287e9a",
+    "src/numerics/timing.cpp": "d235d96d7f6a290c414206994da74f392a1e794edd9fdd23c5805266612350bf",
+    "src/numerics/tree_transfer_solve.cpp": "7bf9f927a3a7faa0533dcbce48f1a26d661d1f7f3e1e12197ef5a2f66d241332",
+    "src/observation/quality.cpp": "08f8ef693732ef592dc21ceb9f2a8fdcce08fd71355225dd357871857fa8acea",
+    "src/reconciliation/dated.cpp": "828169fad421d9829e7fba9b0dc46105df5c4afb8a9adba2ef8d0866fb28e404",
+    "src/reconciliation/dl_derivation.cpp": "a9c9749205d8e3100174ffcc9bd20885cea4b52f8213c341bb85541e39e18909",
+    "src/reconciliation/dl_replay.cpp": "44351dcd2dca56694d9d4d19c0bdd3007b11e5f2ec38708621b7c93af43605ff",
+    "src/reconciliation/event_decision.cpp": "efa51b53112ac71c45d03bb48421dd1050f92fb95fbe006e5705f92e182cadcd",
+    "src/reconciliation/history.cpp": "a952103e2ac74e95515621d03d0a1504bc57ef89101e92b7b8b4111a15057537",
+    "src/reconciliation/history_document.cpp": "9b0d84203b7cbc0a22c156120627b20a2ef7e676bc26a4dfcfe69e741d204513",
+    "src/reconciliation/history_replay.cpp": "644688bc4305de4cd7d7a2826c28cf7e1f7bc1368fc2a6a1297869b244f1907d",
+    "src/reconciliation/paired_recipients.cpp": "c050b61f4c6b3e20d2743be3a65f891e2a7deb8ab188e85607e41c82d58ec086",
+    "src/reconciliation/positive_recipients.cpp": "fcb754bcb0aa73f759375fa1a6d314749cd62cf992a5b1cbd9416b920d4b29f2",
+    "src/reconciliation/undated.cpp": "fbf28dc69daeb44bcec9be075014896e3792dca6d95ceede2f04f298779dbe62",
+    "src/research/coalescent.cpp": "d48db4d6847a81342cc18f343a59f60dadaa5bb9f1591682266f14a782060160",
+    "src/research/local_msc.cpp": "6cad9de19c683b58282f464f718ede606417e22cab2a73954c17065b7dafd65f",
+    "src/research/locus_coalescent.cpp": "fe9ea2c8e55466f88a9301376f136a28db43427c862052375574b381c1de7490",
+    "src/search/nni.cpp": "188a314f38a31561e5e38c406cc0a05abb15b60666f6e03a5d1f9009c1cb3fa8",
+    "src/search/nni_candidates.cpp": "a56fe081ebd633aabb4783d5fea660378cdf13e7e3d6da8ea5ed7bbec3de66f3",
+    "src/search/optimize.cpp": "01ca7f55cbfa17a30065210b49b8dfb548711f703a8ae769cddd2b24954cb1db",
+    "src/search/parameters.cpp": "12111daa72a23d6df514fe0d491a7f220574964c961310adcc30f446f974b1e9",
+    "src/search/perturb.cpp": "cbdcfa435e84b0bca0a574903280f05f32c7bcc615a5dc318c202f6c172ade3c",
+    "src/search/root_candidates.cpp": "b1a61a653a47517c69540502d3459d3b8b9e6bad6ba7ddef5f23623543fef800",
+    "src/search/spr_candidates.cpp": "dd4fa55789307395f8d8e1d4505b44752465eceba71deb380d5861212ccf6593",
+    "src/search/tree_update.cpp": "ac97d624079a9edafc777c0c201dbbf1cbc07f8b8ae12aa4f2168512c3a5230e",
+    "src/sequence/likelihood.cpp": "a89fbe4b8e17e7389f2fb0f4fdef18c34a665405a171ef7a98ebdceb1b6989e3",
+    "src/tree/newick.cpp": "9384e62ab8e1c816a66fc64a77012c3a6ddad8c25a141a6767fbbd6ff9dc4287",
+    "tests/unit/dtlx_cache_failure_tests.cpp": "8155e0ec7a5896be294464a19f5da462310d5533b60872a3441421095c6c9d1d"
+  },
+  "builds": {
+    "release": {
+      "core_sha256": "c2ca9501404cbde78f653d77a5e2e49e3212ff26f304544d62052e118e812f2e",
+      "binary_sha256": "8d253e7dc4839c15458d709437b2fe8e100f1c38b241f8ed105405948f836f0d",
+      "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.31\n\n# compile CXX with /Library/Developer/CommandLineTools/usr/bin/c++\nCXX_DEFINES = -DAIOI_ENABLE_COMPACT_TIPS=1 -DAIOI_NATIVE_AVX20_ENABLED=0\n\nCXX_INCLUDES = -I/opt/benchmark/user/repos/aioi/include -I/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412\n\nCXX_FLAGSarm64 = -O3 -DNDEBUG -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow\n\nCXX_FLAGS = -O3 -DNDEBUG -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow\n\n"
+    },
+    "sanitize": {
+      "core_sha256": "220d874991e042e022f74a8345e620dfa74978841209fc2d44372573cc35ab73",
+      "binary_sha256": "e23f55142818ce49ac92aa046450378f446b35005f2e899b07d587e441ce9967",
+      "flags": "# CMAKE generated file: DO NOT EDIT!\n# Generated by \"Unix Makefiles\" Generator, CMake Version 3.31\n\n# compile CXX with /Library/Developer/CommandLineTools/usr/bin/c++\nCXX_DEFINES = -DAIOI_ENABLE_COMPACT_TIPS=1 -DAIOI_NATIVE_AVX20_ENABLED=0\n\nCXX_INCLUDES = -I/opt/benchmark/user/repos/aioi/include -I/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412\n\nCXX_FLAGSarm64 = -O1 -g -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow -fsanitize=address,undefined -fno-omit-frame-pointer\n\nCXX_FLAGS = -O1 -g -std=c++20 -arch arm64 -isysroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -Wall -Wextra -Wpedantic -Wconversion -Wshadow -fsanitize=address,undefined -fno-omit-frame-pointer\n\n"
+    }
+  },
+  "installed_engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-speed-validation-20261027/installed-final/bin/aioi",
+    "executable_sha256": "7fa4ae40e81bb7f391bc3659d5f246b92c4536c39993e0777788fdb8efe8d199",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-speed-validation-20261027/installed-final/lib/libhmsbeagle-cpu.41.so": "c066fc991689ea6be5c1170e6b70c24d727f58903279a49521976972f53c47d6",
+      "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-speed-validation-20261027/installed-final/lib/libhmsbeagle.1.dylib": "9e8ba92766cf13115cc5c81b13b8993da934d5db3f56cc3fd7c6b8d6104a6fbd"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  },
+  "audit": {
+    "status": "audit-passed",
+    "all_inferences_success": true,
+    "rows": 560,
+    "inputs": 112,
+    "families": 20,
+    "statuses": {
+      "success": 560,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "missing": 0,
+      "unavailable": 0,
+      "late-output": 0,
+      "cache-error": 0
+    },
+    "by_method": {
+      "GeneRax_DL": {
+        "planned": 112,
+        "statuses": {
+          "success": 112,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 0,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0
+        },
+        "reused": 0
+      },
+      "GeneRax_DTL": {
+        "planned": 112,
+        "statuses": {
+          "success": 112,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 0,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0
+        },
+        "reused": 0
+      },
+      "aioi_DL": {
+        "planned": 112,
+        "statuses": {
+          "success": 112,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 0,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0
+        },
+        "reused": 0
+      },
+      "aioi_DTL": {
+        "planned": 112,
+        "statuses": {
+          "success": 112,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 0,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0
+        },
+        "reused": 0
+      },
+      "aioi_DTLX": {
+        "planned": 112,
+        "statuses": {
+          "success": 112,
+          "partial": 0,
+          "failed": 0,
+          "timeout": 0,
+          "missing": 0,
+          "unavailable": 0,
+          "late-output": 0,
+          "cache-error": 0
+        },
+        "reused": 0
+      }
+    },
+    "reused": 0,
+    "checks": {
+      "planned_slot": 560,
+      "execution_key_inventory_row": 560,
+      "resource_receipt": 560,
+      "independent_RF": 1120,
+      "GeneRax_output_contract": 224,
+      "native_schema_default_ML_JC_final_DTL": 336
+    },
+    "maximum_independent_JC_error": 1.1823431123048067e-11,
+    "protocol_sha256": "47e3c19329631489d7d591673468dedea9adbf72d01a828407fd296858de1e45",
+    "limits": "One repeat; equal wall ceilings do not match consumed time/CPU/evaluations",
+    "provenance_records_in_full_audit": 560,
+    "full_audit_sha256": "2e54dc58096374d7bf8df40fb1d0c5f2215a43cb807b474c68c009e34b731cc9",
+    "full_audit_path": "benchmarks/results/dtlx-speed-validation-20261027/five-audit/audit.json"
+  }
+}

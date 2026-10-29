@@ -1,0 +1,9 @@
+{
+  "wrapper_sha256": "2ae86943cc9fe21c13a37de2170a5b285ac99f2d1f26a3cb83e071e077390131",
+  "excluded_resource_keys": [
+    "DTL_rate_cache_peak_accounted_bytes",
+    "accounted_bytes",
+    "peak_accounted_bytes"
+  ],
+  "unchanged_scientific_signature": "All remaining fields, cache hits/entries/evictions/work counts, tree bytes, trace bytes, inventories, repeats and evaluations; resource counters retained separately in raw documents"
+}

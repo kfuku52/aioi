@@ -1,0 +1,35 @@
+{
+  "cell": {
+    "id": "aa-g64-n1000",
+    "genes": 64,
+    "species": 64,
+    "sites": 1000,
+    "memory_limit": "256MiB",
+    "paths": {
+      "species": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/species.nwk",
+      "initial": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/initial.nwk",
+      "mapping": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/mapping.tsv",
+      "alignment": "/opt/benchmark/user/repos/aioi/benchmarks/results/efficiency-three-20261028/inputs/aa-g64-n1000/alignment.fasta"
+    },
+    "sha256": {
+      "species": "8bd66a0b618ad753aa276a60d665de55ea29f1420d67bcb5954d74e0cd42112e",
+      "initial": "202e2861d75d44a758afbf9289694d3bad5a94fd1258166752591c462a32b2ed",
+      "mapping": "2ced63705526b06f99e2ff16962af7236e087c5bf3819f580405ebc7dc98c05d",
+      "alignment": "79ade3de0241111a7f0f27b047f8d3284ee5acb7df0639016da718be3299d803"
+    }
+  },
+  "limits": {
+    "wall_seconds": 600,
+    "repetitions": 1,
+    "warmups": 0,
+    "native_evaluations": 1000000000,
+    "rounds": 100,
+    "threads": 1,
+    "models": [
+      "DTL",
+      "DTLX"
+    ]
+  },
+  "selection": "Smallest registered large-AA cell,64x1000/64species, chosen by size after120s local censoring; all four variants retained. Separate Linux/Xeon follow-up, not pooled with Mac timings.",
+  "persistent_storage": "One source tar, one binary tar, compressed result tars and scheduler logs only. All unpack/build objects use scheduler TMPDIR and are removed in finally."
+}

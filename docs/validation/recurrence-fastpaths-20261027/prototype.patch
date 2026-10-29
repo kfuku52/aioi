@@ -1,0 +1,321 @@
+--- a/include/aioi/reconciliation.hpp
++++ b/include/aioi/reconciliation.hpp
+@@ -119,6 +119,7 @@
+     friend class RootInsideReuse;
+     void begin_root_reuse(const Tree&) const;
+     void end_root_reuse() const;
++    Inside join_source(const Inside&,const Inside&) const;
+     struct Impl;
+     ReconciliationScore evaluate_legacy(const Tree&,double) const;
+     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
+--- a/include/aioi/detail/tree_transfer_solve.hpp
++++ b/include/aioi/detail/tree_transfer_solve.hpp
+@@ -1,5 +1,7 @@
+ #pragma once
+ #include "aioi/tree.hpp"
++#include <array>
++#include <memory>
+ 
+ namespace aioi::detail {
+ // Exact hierarchical elimination for a binary tree with uniform transfer to
+@@ -15,6 +17,8 @@
+     // Reuse an owned RHS as the result. On failure its original bytes are
+     // restored so the caller can retry the same equation with another solver.
+     void solve_inplace(std::vector<double>&, double tolerance=1e-10) const;
++    std::vector<std::vector<double>> solve_many(const std::vector<std::vector<double>>&,double tolerance=1e-10) const;
++    void solve_many_inplace(std::vector<std::vector<double>>&,double tolerance=1e-10) const;
+     std::size_t working_memory_bytes() const;
+ private:
+     struct Fork {NodeId id,left,right;};
+@@ -27,6 +31,23 @@
+     std::vector<long double> total_gain_,node_gain_,left_gain_,right_gain_,denominator_;
+     mutable std::vector<long double> node_source_,total_source_,left_source_,right_source_,
+         incoming_;
++    using BatchRow=std::array<long double,8>;
++    using BatchRows=std::array<std::vector<BatchRow>,5>;
++    // Scalar users retain only the owner; copying a solver owns separate scratch.
++    struct BatchStorage {
++        std::unique_ptr<BatchRows> data;
++        BatchStorage()=default;
++        BatchStorage(const BatchStorage& other)
++            :data(other.data?std::make_unique<BatchRows>(*other.data):nullptr) {}
++        BatchStorage& operator=(const BatchStorage& other) {
++            if(this!=&other) {auto copy=other.data?std::make_unique<BatchRows>(*other.data):nullptr;data=std::move(copy);}
++            return *this;
++        }
++        BatchStorage(BatchStorage&&) noexcept=default;
++        BatchStorage& operator=(BatchStorage&&) noexcept=default;
++        BatchRows& get() {if(!data)data=std::make_unique<BatchRows>();return *data;}
++    };
++    mutable BatchStorage batch_workspace_;
+     bool provably_non_m_matrix(const std::vector<NodeId>& order,
+                               const std::vector<NodeId>& left,
+                               const std::vector<NodeId>& right) const;
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -649,7 +649,12 @@
+             }
+             return current;
+         };
+-        e=solve_extinction(false);e_ext=solve_extinction(true);
++        e=solve_extinction(false);
++        // At exact complete detection the observed and biological boundary
++        // conditions coincide. Retain the independent reference computation.
++        bool complete_detection=optimized;
++        for(std::size_t i=0;i<n&&complete_detection;++i) if(s.nodes[i].leaf()&&rho[i]!=1) complete_detection=false;
++        e_ext=complete_detection?e:solve_extinction(true);
+         if(reuse_inside) {
+             leaf_shapes.resize(leaf_index.size());
+             for(const auto& [label,index]:leaf_index) leaf_shapes[index]=std::make_shared<Shape>(Shape{next_shape++,json_string(label).size(),{}, {}});
+@@ -793,14 +798,44 @@
+     result.log_scale=u.log_scale+v.log_scale+label_scale;
+     std::vector<double> source(p.n,0),um_storage,vm_storage;
+     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
+-    p.recipient_pair_means(u.values,v.values,um,vm);
++    // Exact zero transfer has no recipient contribution. Keep the
++    // gradient evaluator separate: its transfer derivative still needs W.
++    if(!p.triangular) p.recipient_pair_means(u.values,v.values,um,vm);
+     for(std::size_t i=0;i<p.n;++i) {
+-        const double wu=um[i],wv=vm[i];
++        const double wu=p.triangular?0:um[i],wv=p.triangular?0:vm[i];
+         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
+         const auto& c=p.species.nodes[i].children;
+         if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
+     }
+     result.values=p.solve(std::move(source));normalize(result);return result;
++}
++Inside UndatedDtl::join_source(const Inside& u,const Inside& v) const {
++    const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
++    for(std::size_t i=0;i<u.counts.size();++i) {
++        result.counts[i]=u.counts[i]+v.counts[i];
++        if(p.optimized) {
++            // For disjoint species counts this coefficient is exactly log(1).
++            // Store libm's same values, rather than an approximate log-factorial
++            // recurrence. Public join() may exceed the observed mapping count.
++            if(u.counts[i]&&v.counts[i]) {
++                auto lg=[&](unsigned count) {return count<p.context->log_factorial.size()?p.context->log_factorial[count]:std::lgamma(count+1.0);};
++                label_scale+=lg(u.counts[i])+lg(v.counts[i])-lg(result.counts[i]);
++            }
++        } else label_scale+=std::lgamma(u.counts[i]+1.0)+std::lgamma(v.counts[i]+1.0)-std::lgamma(result.counts[i]+1.0);
++    }
++    result.log_scale=u.log_scale+v.log_scale+label_scale;
++    std::vector<double> source(p.n,0),um_storage,vm_storage;
++    auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
++    // Exact zero transfer has no recipient contribution. Keep the
++    // gradient evaluator separate: its transfer derivative still needs W.
++    if(!p.triangular) p.recipient_pair_means(u.values,v.values,um,vm);
++    for(std::size_t i=0;i<p.n;++i) {
++        const double wu=p.triangular?0:um[i],wv=p.triangular?0:vm[i];
++        source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
++        const auto& c=p.species.nodes[i].children;
++        if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
++    }
++    result.values=std::move(source);return result;
+ }
+ double UndatedDtl::log_probability(const Inside& inside) const {
+     double result=0;for(std::size_t i=0;i<inside.values.size();++i) result+=impl_->q[i]*inside.values[i];
+@@ -952,11 +987,70 @@
+     // Large species models revisit them in every root/eta profile. Retain the
+     // same token across those trials even with the default cache budget.
+     const bool cache_constant_cherries=eta>0&&(inside_limits.bytes>64*1024*1024||impl_->n>=63);
++    struct PendingJoin {
++        std::pair<std::uint64_t,std::uint64_t> key;
++        Inside inside;bool ready=false;
++    };
++    std::array<PendingJoin,5> pending;
++    std::size_t pending_count=0;
++    auto stage_joins=[&](NodeId l,NodeId r) {
++        pending_count=0;
++        if(!(eta>0)||!impl_->tree_solver) return;
++        std::array<std::pair<const Impl::Value*,const Impl::Value*>,5> operands;
++        std::array<std::pair<std::uint64_t,std::uint64_t>,5> keys;
++        std::size_t count=1;operands[0]={&f[l],&f[r]};
++        for(unsigned side=0;side<2;++side) {
++            const auto child=side?r:l,c=side?l:r;
++            if(tree.nodes[child].leaf()) continue;
++            const auto a=tree.nodes[child].children[0],d=tree.nodes[child].children[1];
++            operands[count++]={&f[a],&f[c]};operands[count++]={&f[d],&f[c]};
++        }
++        std::array<std::size_t,5> misses;std::size_t missing=0;
++        for(std::size_t i=0;i<count;++i) {
++            keys[i]={(*operands[i].first)->token,(*operands[i].second)->token};
++            // A duplicate can become a hit, or be evicted between uses. Keep
++            // the exact scalar chronology for that case rather than speculate.
++            for(std::size_t j=0;j<i;++j) if(keys[j]==keys[i]) return;
++            if(impl_->compact_raw.find(keys[i])==impl_->compact_raw.end()) misses[missing++]=i;
++        }
++        if(missing<2) return;
++        std::vector<std::vector<double>> rhs;rhs.reserve(missing);
++        for(std::size_t k=0;k<missing;++k) {
++            const auto i=misses[k];auto& item=pending[k];item.key=keys[i];item.ready=false;
++            item.inside=join_source((*operands[i].first)->inside,(*operands[i].second)->inside);
++            rhs.push_back(std::move(item.inside.values));
++        }
++        std::vector<std::vector<double>> solved;
++        try {
++            TimingScope timing(TimingPhase::dtl_linear_solve);TimingScope phase(TimingPhase::dtl_tree_solve);
++            impl_->tree_solver->solve_many_inplace(rhs,1e-12);solved=std::move(rhs);
++            impl_->statistics.structured+=missing;timing_count(TimingCounter::dtl_tree_solves,missing);
++        } catch(const Error& error) {
++            if(error.code()!=ExitCode::numerical) throw;
++            timing_count(TimingCounter::dtl_tree_fallbacks);
++            // Retry the original RHS with the original residual checks and
++            // numerical solver chain. No biological parameter/model changes.
++            solved.reserve(missing);for(auto& source:rhs) solved.push_back(impl_->solve(std::move(source)));
++        }
++        for(std::size_t k=0;k<missing;++k) {
++            pending[k].inside.values=std::move(solved[k]);normalize(pending[k].inside);pending[k].ready=true;
++        }
++        pending_count=missing;
++        // The b() calls below still perform all hits, inserts, LRU touches,
++        // evictions, token assignments and join counters in their old order.
++    };
++
+     auto b=[&](const Impl::Value& u,const Impl::Value& v)->Impl::Value {
+         const auto key=std::make_pair(u->token,v->token);
+         if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
+         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
+-        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join(u->inside,v->inside),impl_->next_token++});
++        auto joined=[&]() {
++            for(std::size_t i=0;i<pending_count;++i) if(pending[i].ready&&pending[i].key==key) {
++                pending[i].ready=false;return std::move(pending[i].inside);
++            }
++            return join(u->inside,v->inside);
++        };
++        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{joined(),impl_->next_token++});
+         if(eta>0) {
+             const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
+             if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
+@@ -1004,6 +1098,15 @@
+                 if(eta>0) for(auto child:node.children) if(!tree.nodes[child].leaf())
+                     for(auto grandchild:tree.nodes[child].children) self(self,grandchild);
+             }
++            if(eta==0) {
++                ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
++                // The historical uncached raw B consumes an identity before F.
++                // Preserve that identity sequence while transferring the already
++                // normalized result directly to the distinct F owner.
++                auto joined=join(f[l]->inside,f[r]->inside);++impl_->next_token;
++                f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{std::move(joined),impl_->next_token++});
++            } else {
++            stage_joins(l,r);
+             const unsigned internal=static_cast<unsigned>(!tree.nodes[l].leaf())+static_cast<unsigned>(!tree.nodes[r].leaf());
+             // A binary node has the base term and at most two terms per
+             // internal child. Retain all five owners across cache eviction.
+@@ -1022,6 +1125,7 @@
+                 term(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+             }
+             f[id]=std::make_shared<Impl::CachedInside>(Impl::CachedInside{add_term_views(std::span(terms).first(term_count)),impl_->next_token++});
++            }
+         }
+         // Charge the legacy canonical key's byte length to keep numerical
+         // eviction cadence and cached operand provenance exactly comparable.
+--- a/src/numerics/tree_transfer_solve.cpp
++++ b/src/numerics/tree_transfer_solve.cpp
+@@ -177,10 +177,106 @@
+     if(residual>tolerance*std::max(norm,1e-100)) throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
+     restore.committed=true;
+ }
++std::vector<std::vector<double>> TreeTransferSolve::solve_many(const std::vector<std::vector<double>>& sources,double tolerance) const {
++    const auto width=sources.size();
++    if(width>8||!(tolerance>0&&std::isfinite(tolerance)))
++        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
++    for(const auto& source:sources) if(source.size()!=size_)
++        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
++    if(!width) return {};
++    auto result=sources;solve_many_inplace(result,tolerance);return result;
++}
++void TreeTransferSolve::solve_many_inplace(std::vector<std::vector<double>>& result,double tolerance) const {
++    const auto& sources=result;
++    const auto width=sources.size();
++    if(width>8||!(tolerance>0&&std::isfinite(tolerance)))
++        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
++    for(const auto& source:sources) if(source.size()!=size_)
++        throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
++    if(!width) return;
++    // Independent RHS lanes share the factorized tree traversal. No reduction
++    // crosses lanes and every returned-double residual retains its own norm.
++    auto& workspace=batch_workspace_.get();
++    auto& node=workspace[0];auto& total=workspace[1];
++    auto& left=workspace[2];auto& right=workspace[3];auto& incoming=workspace[4];
++    for(auto& vector:workspace) vector.resize(size_);
++    std::array<double,8> norms{};std::array<bool,8> valid;valid.fill(true);
++    for(std::size_t k=0;k<width;++k) incoming[root_][k]=0;
++    for(auto id:leaves_) for(std::size_t k=0;k<width;++k) {
++        valid[k]&=std::isfinite(sources[k][id]);norms[k]=std::max(norms[k],std::abs(sources[k][id]));
++        node[id][k]=total[id][k]=sources[k][id]/static_cast<long double>(diagonal_[id]);
++        valid[k]&=std::isfinite(total[id][k]);
++    }
++    for(const auto& fork:forks_) {
++        const auto id=fork.id,l=fork.left,r=fork.right;
++        for(std::size_t k=0;k<width;++k) {
++            valid[k]&=std::isfinite(sources[k][id]);norms[k]=std::max(norms[k],std::abs(sources[k][id]));
++            left[id][k]=(total[l][k]+total_gain_[l]*total[r][k])/denominator_[id];
++            right[id][k]=(total[r][k]+total_gain_[r]*total[l][k])/denominator_[id];
++            node[id][k]=(sources[k][id]+left_[id]*(node_gain_[l]*right[id][k]+node[l][k])+
++                right_[id]*(node_gain_[r]*left[id][k]+node[r][k]))/diagonal_[id];
++            total[id][k]=node[id][k]+left[id][k]+right[id][k];
++            valid[k]&=std::isfinite(total[id][k]);
++        }
++    }
++    for(std::size_t k=0;k<width;++k) if(!valid[k]) throw Error(ExitCode::numerical,"Nonfinite tree-transfer RHS elimination value");
++    // Postorder totals are dead. Retain exact original doubles in their
++    // existing lanes, avoiding a second owned RHS allocation for each result.
++    for(std::size_t id=0;id<size_;++id) for(std::size_t k=0;k<width;++k) total[id][k]=sources[k][id];
++    struct RestoreBatch {
++        std::vector<std::vector<double>>& result;const std::vector<BatchRow>& original;
++        std::size_t width;bool committed=false;
++        ~RestoreBatch() {if(!committed) for(std::size_t k=0;k<width;++k)
++            for(std::size_t id=0;id<result[k].size();++id) result[k][id]=static_cast<double>(original[id][k]);}
++    } restore{result,total,width};
++    for(auto it=forks_.rbegin();it!=forks_.rend();++it) for(std::size_t k=0;k<width;++k) {
++        const auto id=it->id;
++        result[k][id]=static_cast<double>(node_gain_[id]*incoming[id][k]+node[id][k]);valid[k]&=std::isfinite(result[k][id]);
++        incoming[it->left][k]=right_gain_[id]*incoming[id][k]+right[id][k];
++        incoming[it->right][k]=left_gain_[id]*incoming[id][k]+left[id][k];
++    }
++    for(auto id:leaves_) for(std::size_t k=0;k<width;++k) {
++        result[k][id]=static_cast<double>(node_gain_[id]*incoming[id][k]+node[id][k]);valid[k]&=std::isfinite(result[k][id]);
++    }
++    for(std::size_t k=0;k<width;++k) if(!valid[k]) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
++    // Independent reconstruction from returned doubles, just as in scalar solve.
++    auto& subtree=node;auto& incomparable=left;
++    for(std::size_t id=0;id<size_;++id) for(std::size_t k=0;k<width;++k) subtree[id][k]=result[k][id];
++    for(std::size_t k=0;k<width;++k) incomparable[root_][k]=0;
++    for(const auto& fork:forks_) for(std::size_t k=0;k<width;++k) {
++        subtree[fork.id][k]+=subtree[fork.left][k];subtree[fork.id][k]+=subtree[fork.right][k];
++    }
++    for(auto it=forks_.rbegin();it!=forks_.rend();++it) for(std::size_t k=0;k<width;++k) {
++        incomparable[it->left][k]=incomparable[it->id][k]+subtree[it->right][k];
++        incomparable[it->right][k]=incomparable[it->id][k]+subtree[it->left][k];
++    }
++    std::array<long double,8> residuals{};
++    for(auto id:leaves_) for(std::size_t k=0;k<width;++k) {
++        const long double value=static_cast<long double>(diagonal_[id])*result[k][id]-recipient_[id]*incomparable[id][k];
++        valid[k]&=std::isfinite(value);residuals[k]=std::max(residuals[k],std::abs(value-total[id][k]));
++    }
++    for(const auto& fork:forks_) for(std::size_t k=0;k<width;++k) {
++        const auto id=fork.id;
++        long double value=static_cast<long double>(diagonal_[id])*result[k][id]-recipient_[id]*incomparable[id][k];
++        value-=static_cast<long double>(left_[id])*result[k][fork.left];value-=static_cast<long double>(right_[id])*result[k][fork.right];
++        valid[k]&=std::isfinite(value);residuals[k]=std::max(residuals[k],std::abs(value-total[id][k]));
++    }
++    for(std::size_t k=0;k<width;++k) {
++        if(!valid[k]) throw Error(ExitCode::numerical,"Nonfinite tree-transfer residual value");
++        if(residuals[k]>tolerance*std::max(norms[k],1e-100))
++            throw Error(ExitCode::numerical,"Tree-transfer linear solve residual exceeds tolerance");
++    }
++    restore.committed=true;
++}
++
+ std::size_t TreeTransferSolve::working_memory_bytes() const {
+     std::size_t bytes=sizeof(*this)+leaves_.capacity()*sizeof(NodeId)+forks_.capacity()*sizeof(Fork);
+     for(const auto* vector:std::array<const std::vector<double>*,4>{&diagonal_,&left_,&right_,&recipient_}) bytes+=vector->capacity()*sizeof(double);
+     for(const auto* vector:std::array<const std::vector<long double>*,10>{&total_gain_,&node_gain_,&left_gain_,&right_gain_,&denominator_,&node_source_,&total_source_,&left_source_,&right_source_,&incoming_}) bytes+=vector->capacity()*sizeof(long double);
++    if(batch_workspace_.data) {
++        bytes+=sizeof(BatchRows);
++        for(const auto& vector:*batch_workspace_.data) bytes+=vector.capacity()*sizeof(BatchRow);
++    }
+     return bytes;
+ }
+ }

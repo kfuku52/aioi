@@ -1,0 +1,1007 @@
+{
+  "schema": "aioi-benchmark-publication-preflight-1",
+  "at": "2026-10-29T00:22:30.111735+00:00",
+  "destination": "origin/main",
+  "destination_pre_push_sha256": "bfb5a0a70ae60f486699951509bde0deac7a5533",
+  "starting_head": "354f58aae045f08a61220539c7e462933005a6c9",
+  "files": {
+    "benchmarks/generax/README.md": {
+      "sha256": "b9daefdde914a441253d5740eddea2bf458be71c897b98a17a16a2e0e086295d",
+      "bytes": 68413
+    },
+    "benchmarks/generax/event_decision_verify.py": {
+      "sha256": "634076e9980321a2d29e622d2f16a337b365d0ad18b2b997535d99faf96de0e0",
+      "bytes": 12517
+    },
+    "benchmarks/generax/event_improvement_analysis.py": {
+      "sha256": "37743281b7289e5e2e98b9759ff3f255e46aa528501c9b7908e28e5482a23e77",
+      "bytes": 18332
+    },
+    "docs/dlx_six_method_evaluation.md": {
+      "sha256": "a5a792b0643c539f122e1317b2249ca07f91f5f1fd7e3085213da84a392c6f96",
+      "bytes": 18109
+    },
+    "docs/dtlx_event_stability_20261027.md": {
+      "sha256": "f252b747f1a813baf7f7ba9f06f019f2d68ba36bef14b06a3c4cfdaaf007e4f7",
+      "bytes": 2091
+    },
+    "docs/event_inference_publication_20261027.md": {
+      "sha256": "7810287317f73819565d9cc977940455d9d3aff97bb44496ba84ee482e0ad76b",
+      "bytes": 8015
+    },
+    "docs/five_method_comparison.md": {
+      "sha256": "e2644202fb72ccd0052b39d4ff05343feadca044ba072b6d2d68c42cf4d21857",
+      "bytes": 75205
+    },
+    "docs/implementation_status.md": {
+      "sha256": "2ba51fc3ceb3174f657bef67b4741ca10de679ae604325444dbdbbbfaa7f69b1",
+      "bytes": 299766
+    },
+    "docs/model.md": {
+      "sha256": "e3f3d6642fb0633f128bb9c58e93b11aa358a45e318b8cd3696f63e35128acfb",
+      "bytes": 17320
+    },
+    "benchmarks/generax/fair_latest_six_20261027_suite.json": {
+      "sha256": "07fa79a70ef26c5ad25adc88ea774f6f12a232182b0020370c65b02ef4ea57cc",
+      "bytes": 1289
+    },
+    "benchmarks/generax/latest_six_boxplot_tests.py": {
+      "sha256": "c80a718ee0af758f2cda97ae8c8513353406eeeb730e800d9b0252ef433f622a",
+      "bytes": 1744
+    },
+    "benchmarks/generax/latest_six_boxplots.py": {
+      "sha256": "ed22cfd30035e2d92840e7905f9c1ae47e486821ce1276188abac3f4fa9290c5",
+      "bytes": 25782
+    },
+    "benchmarks/generax/latest_six_refresh.py": {
+      "sha256": "20524c67d67da61b5dbd7d52daf590dfff316c2a4edeced3dd6e4daaeea6c5d3",
+      "bytes": 19799
+    },
+    "benchmarks/generax/latest_six_refresh_tests.py": {
+      "sha256": "d79611615b43dda8753459c9e30d36a893f4ecf745bfc95c7cfd3aeaf7f93d3c",
+      "bytes": 2262
+    },
+    "benchmarks/generax/latest_six_validate.py": {
+      "sha256": "0b653eb6a1c7becf199cf97c9083dcc9853e8d6c55282c0279122fe24e13ccb2",
+      "bytes": 5680
+    },
+    "benchmarks/generax/real_yeast_20261027_design.json": {
+      "sha256": "e78ced1fc47668fd16ef148370f8ca1b0a4a06e0f485a9078c8940c0d48f4903",
+      "bytes": 4986
+    },
+    "benchmarks/generax/real_yeast_align.sge": {
+      "sha256": "4fd7ab393c989bdd81b2d47122901124b140f6eab55ae813527ae1a3986495a4",
+      "bytes": 393
+    },
+    "benchmarks/generax/real_yeast_analyze.py": {
+      "sha256": "8498f707fb5169c06cd3ce860daded9c7d53bab5b742b595f8be157974f729c4",
+      "bytes": 8563
+    },
+    "benchmarks/generax/real_yeast_archive_export.py": {
+      "sha256": "e78b730104fee6c7c03e29f63645977a6f6bdae930f4cef75a147d1bcf6dfff4",
+      "bytes": 10086
+    },
+    "benchmarks/generax/real_yeast_archive_export_tests.py": {
+      "sha256": "7f45f9971c8a4a3bd4d8d98ac3763254c3d12246dd968e0768362b74185c6d01",
+      "bytes": 2639
+    },
+    "benchmarks/generax/real_yeast_boundary_probe.py": {
+      "sha256": "7932098fc2d0a0a7b247a0a16b6cfc1b93ae6c76877687fb92e1af2388ba94d9",
+      "bytes": 9680
+    },
+    "benchmarks/generax/real_yeast_boundary_probe.sge": {
+      "sha256": "c0c291bf892bd3471dfd4153ebacaac6562865c14ca205e2a7e5c9c4ac42eda3",
+      "bytes": 525
+    },
+    "benchmarks/generax/real_yeast_data.py": {
+      "sha256": "44f5c8064fce774d9c41178a162857a91267c8bcd9f4ca5a20a5afeec42d2321",
+      "bytes": 13295
+    },
+    "benchmarks/generax/real_yeast_diagnose.py": {
+      "sha256": "e281afa18a97ee81f4018d84338595291c7784646662ed3c9c9583161a47a7ff",
+      "bytes": 24135
+    },
+    "benchmarks/generax/real_yeast_diagnosis.sge": {
+      "sha256": "c8351ac2bf6554405f8fd92a944dcc0fbfd092c3d05726b8e039e058a898bfd2",
+      "bytes": 749
+    },
+    "benchmarks/generax/real_yeast_diagnosis_20261027.json": {
+      "sha256": "a73ec31ce9bb49ad3dadbf74d3f837ab9722ddce85f72c6726246fabaec16abf",
+      "bytes": 3439
+    },
+    "benchmarks/generax/real_yeast_diagnosis_report.py": {
+      "sha256": "87f286c8a3e7475974732d9219e6a9c8f0e52be9dc30cd645addbb53aaa408de",
+      "bytes": 25540
+    },
+    "benchmarks/generax/real_yeast_diagnosis_tests.py": {
+      "sha256": "bafd24a5ec94107e7ea03f1f01d801dd981dc0d34545365a6d7b385742ee37ed",
+      "bytes": 2765
+    },
+    "benchmarks/generax/real_yeast_diagnosis_verify.py": {
+      "sha256": "b01e7f6bb69c8743612175a0c10dcf30f600e189345ef68c9f5579d6b91a634b",
+      "bytes": 11099
+    },
+    "benchmarks/generax/real_yeast_family.sge": {
+      "sha256": "2f770ee03b74d5d543fc4c7fc5e566a8514c058494bb5965261a2d74fa943b80",
+      "bytes": 366
+    },
+    "benchmarks/generax/real_yeast_merge.py": {
+      "sha256": "6b6e9f54d4dba71fc72b4eb0eb5a9457cf5b326f596514d9dac52c0e82e8f36e",
+      "bytes": 2748
+    },
+    "benchmarks/generax/real_yeast_metrics.py": {
+      "sha256": "3389cbea7ab66d2e6ad4442b4bad2da211677c865ce1f156b46b4cdb818ab697",
+      "bytes": 11484
+    },
+    "benchmarks/generax/real_yeast_report.py": {
+      "sha256": "f6afa652da50df314cdb9c945201d2ac9ca56d0a025b8a22b65527118c2f5ff0",
+      "bytes": 25315
+    },
+    "benchmarks/generax/real_yeast_rounding_audit.py": {
+      "sha256": "92d5ceb738a29ecc4f2e6f69615f5ca804b5e3e855b8ae17ad69890a1cc8fa5f",
+      "bytes": 6018
+    },
+    "benchmarks/generax/real_yeast_run.py": {
+      "sha256": "aeedc78f78c49833c6977b333be760688bfe71e63a584b36f83a3a9550da0c6a",
+      "bytes": 14438
+    },
+    "benchmarks/generax/real_yeast_verify.py": {
+      "sha256": "b8980689899cf6b44523009e7bf00b10a8e1865b5f80acbcd1354419156af740",
+      "bytes": 12412
+    },
+    "benchmarks/generax/rf_power_analysis_tests.py": {
+      "sha256": "5c2e5d66c01d421d6b729392828a0626c56f4b9372d26a9c34dd1bc2e1d41339",
+      "bytes": 1706
+    },
+    "benchmarks/generax/rf_power_analyze.py": {
+      "sha256": "c6e42962dd36c5b542976d5a57ab1b5452afca9a927ce2f4864dbcc4fcc49419",
+      "bytes": 17727
+    },
+    "benchmarks/generax/rf_power_boxplots.py": {
+      "sha256": "58cbfd4f3625fa27199ce296c01099085c4458f9e71a1655bec91d5a842e9b29",
+      "bytes": 11686
+    },
+    "benchmarks/generax/rf_power_build.sge": {
+      "sha256": "d4137094c9c01f9eddcad92d91753527f33bea081f6a81e812545bfd4dfd70e0",
+      "bytes": 1621
+    },
+    "benchmarks/generax/rf_power_build_resume.sge": {
+      "sha256": "8c93b5a5b7f6b2d81446e09f91c24e12579ef783c2e7361bdc30ab267113f3a5",
+      "bytes": 1430
+    },
+    "benchmarks/generax/rf_power_dcs_diagnostics.py": {
+      "sha256": "7a044d3d448aad069e6c5aab1fdb3f07f94355635e30aaf3041712a63edcf00b",
+      "bytes": 9342
+    },
+    "benchmarks/generax/rf_power_dcs_inputs.py": {
+      "sha256": "69485b78f52bd8d8054fe278328ab11b9d498b1a275af4c708f074d805f6dc4b",
+      "bytes": 4444
+    },
+    "benchmarks/generax/rf_power_design_20261027.json": {
+      "sha256": "bdde9021e0f839c71b03b6999e0d8c2292b14374625ebe4ce6752388157f25c9",
+      "bytes": 6428
+    },
+    "benchmarks/generax/rf_power_family.sge": {
+      "sha256": "94c742020ce3ea9c6069d8707994ea1415666aee5f44beb313e75a62648fac55",
+      "bytes": 409
+    },
+    "benchmarks/generax/rf_power_generate.py": {
+      "sha256": "a9f5b6804a3c3e211ca822a179055938d37dc4e4b75922e0f10bebc2a4c24b34",
+      "bytes": 13573
+    },
+    "benchmarks/generax/rf_power_mean_dcs.py": {
+      "sha256": "6bc9f667eeb1c3d79b12aabe830768dcd11f65310d2c6c84e1b52491d20fe79b",
+      "bytes": 21779
+    },
+    "benchmarks/generax/rf_power_points.py": {
+      "sha256": "880418516f25ce74520630737c8619ead40013b2a085664db370b4f0e2b06e0c",
+      "bytes": 16316
+    },
+    "benchmarks/generax/rf_power_postprocess.sge": {
+      "sha256": "07a7377f490ce06223cadde1dfe10d5ddcb4229d294d17477f39cc7d8a3b05aa",
+      "bytes": 658
+    },
+    "benchmarks/generax/rf_power_reference_retry.py": {
+      "sha256": "6e40319cb933cab4373a584699b6edc4e07c0237e3270c1da588ab1f1790980b",
+      "bytes": 1948
+    },
+    "benchmarks/generax/rf_power_report.py": {
+      "sha256": "435d9217de4cef851b73e7570cb299b44b3b31b5d1b0e3f6a495602a94dbad59",
+      "bytes": 16564
+    },
+    "benchmarks/generax/rf_power_run.py": {
+      "sha256": "9ab19a85e32ce1fe81aa2dab932d36d48398915e717278e58aed7b76351fc7cf",
+      "bytes": 17159
+    },
+    "benchmarks/generax/rf_power_tests.py": {
+      "sha256": "39cddea0eeda4c8b104215c6d56110a1100923189f5251379e10276b2005d2c8",
+      "bytes": 2613
+    },
+    "benchmarks/generax/rf_power_validate.py": {
+      "sha256": "c5bf6ffd6768dae6fd4c5dc8939ee3a2d41a1202ed4e81173eaeefe02e550cc0",
+      "bytes": 6237
+    },
+    "docs/dtlx_event_stability_20261027_historical.md": {
+      "sha256": "8adb42986dcd9f383e053d9c174f66a2f0970717ede830ed5fc37d17735142e3",
+      "bytes": 14046
+    },
+    "docs/dtlx_event_stability_20261027_n48.md": {
+      "sha256": "6ff131da029ccf88e1ab6e32490bb46af79dd0c4e156006b3d9d3fd9c9110237",
+      "bytes": 8512
+    },
+    "docs/figures/latest-six-20261027-v24-dcsstress.png": {
+      "sha256": "8cccf8dfb7b2554ef164cc2cf5966edeba8b626c28f8a7aab2ae2d37364d8827",
+      "bytes": 282419
+    },
+    "docs/figures/latest-six-20261027-v24-dcsstress.svg": {
+      "sha256": "ea4a77ac584fc66f96ff84dd4b4da62627cb8897f462287fe7fd807202103616",
+      "bytes": 96788
+    },
+    "docs/figures/latest-six-20261027-v24-event-detail.png": {
+      "sha256": "c44a588c317c47d148a7cdafc61e36f730cee0bdada23815d44aa2472b1b2fa3",
+      "bytes": 590646
+    },
+    "docs/figures/latest-six-20261027-v24-event-detail.svg": {
+      "sha256": "e508ffd1fb8b4387ed1e83a77606ea027f4a773ec0bbf457f383a3da25151dc3",
+      "bytes": 245791
+    },
+    "docs/figures/latest-six-20261027-v24-iid.png": {
+      "sha256": "0837be080d8a6002dadc767b40c0baac474decf21511bc7e42a2daef700bdd9f",
+      "bytes": 276074
+    },
+    "docs/figures/latest-six-20261027-v24-iid.svg": {
+      "sha256": "071991f416dfe8d0d6272465a5f039a027a7a888aaebb4f1de39fb96465f1632",
+      "bytes": 96733
+    },
+    "docs/figures/real-yeast-20261027-v1-box-events.png": {
+      "sha256": "d2fd306a84eb0c86884dc5d19e5c33588e71bb974ed87eb29658cacfff98c7d6",
+      "bytes": 275764
+    },
+    "docs/figures/real-yeast-20261027-v1-box-events.svg": {
+      "sha256": "cc7e24081f5de5ea5960dde92fb35df272ef12ab5ce1ea6b02499a13b1021748",
+      "bytes": 96751
+    },
+    "docs/figures/real-yeast-20261027-v1-box-main.png": {
+      "sha256": "0f6f893705d30a9e380db6695dd6ee21b6dad236152552805f3314f3cbb9baeb",
+      "bytes": 298173
+    },
+    "docs/figures/real-yeast-20261027-v1-box-main.svg": {
+      "sha256": "8351b2ef0276ad525e1f7e99945592ff3a04829ab1b4d7ce6b1389987ed8508c",
+      "bytes": 103375
+    },
+    "docs/figures/real-yeast-20261027-v1-box-robustness.png": {
+      "sha256": "fdee48baf9af25770e28db0dc275671903ca7f592ed3aeabbfff53ad8e6e1cf3",
+      "bytes": 272840
+    },
+    "docs/figures/real-yeast-20261027-v1-box-robustness.svg": {
+      "sha256": "67031f6ec94e1b020c60ad9c4d84249dde0cf3b91be545097a9abcb4fac15086",
+      "bytes": 102918
+    },
+    "docs/figures/real-yeast-20261027-v1-point-events.png": {
+      "sha256": "bad575f78c05f5b4cd137a5ceba865110f7625497d8465db248453f567addfd1",
+      "bytes": 292495
+    },
+    "docs/figures/real-yeast-20261027-v1-point-events.svg": {
+      "sha256": "89d1681a54e563e8209c76db7063a71b8f33dc780c66f529e7181e8ab8cc865a",
+      "bytes": 82650
+    },
+    "docs/figures/real-yeast-20261027-v1-point-main.png": {
+      "sha256": "49cca794aad476af432b400f95ab590e4cba0821b16987af5c0a8e2d1f9cec3a",
+      "bytes": 317419
+    },
+    "docs/figures/real-yeast-20261027-v1-point-main.svg": {
+      "sha256": "9e2297607037dc1c9fc879ebd61217762826cfb18dd5d7700af17795dc825fe4",
+      "bytes": 85201
+    },
+    "docs/figures/real-yeast-20261027-v1-point-robustness.png": {
+      "sha256": "9d97332780268c81964b75decc41bb24fbc34f51782decf7dd3631330a10962d",
+      "bytes": 307437
+    },
+    "docs/figures/real-yeast-20261027-v1-point-robustness.svg": {
+      "sha256": "f3202546ef0fcdcbb746909f70b4b7a1661d87e2616efabaf77da9c18246d4a1",
+      "bytes": 84382
+    },
+    "docs/figures/real-yeast-diagnosis-20261027-v1-box-histories.png": {
+      "sha256": "de1267b24fd6925dd78f2c3ce28daf5fd3e0a16375cac7d5cf8990c8e5fffdf3",
+      "bytes": 209064
+    },
+    "docs/figures/real-yeast-diagnosis-20261027-v1-box-histories.svg": {
+      "sha256": "de911c7aff089bbbb84e41752378451da98b4e28bf4a9660418fc69e49fd9a5c",
+      "bytes": 72506
+    },
+    "docs/figures/real-yeast-diagnosis-20261027-v1-point-fit.png": {
+      "sha256": "8409add894a71e7040879ac8e273cac89e2491a32bcc1ffb572a5af25a2f792f",
+      "bytes": 202639
+    },
+    "docs/figures/real-yeast-diagnosis-20261027-v1-point-fit.svg": {
+      "sha256": "8eb3d311fef0d6b87a34c41b6ba56da1bab204671a97b640b27d3d33dbe892b2",
+      "bytes": 40296
+    },
+    "docs/figures/real-yeast-diagnosis-20261027-v1-point-histories.png": {
+      "sha256": "c658ae84d9a12880b77219ebd9de8c10935793ba9c50d4ba9f32d576d9dbd78b",
+      "bytes": 224022
+    },
+    "docs/figures/real-yeast-diagnosis-20261027-v1-point-histories.svg": {
+      "sha256": "119f40010c30407fd2f81c20876e17c0827c51cef7067145ebe28bac8c4507f8",
+      "bytes": 59398
+    },
+    "docs/figures/rf-power-20261027-v1-box-mean-dcs-challenging.png": {
+      "sha256": "6757714bcb2c0c32b2334ba8cf4e4cd117f8bcdc4412c189ad83abd92774b414",
+      "bytes": 294710
+    },
+    "docs/figures/rf-power-20261027-v1-box-mean-dcs-challenging.svg": {
+      "sha256": "4d4e337818ba4873b3caef525d4180823278dbfd5da556a7600499e64ef70ab8",
+      "bytes": 97772
+    },
+    "docs/figures/rf-power-20261027-v1-box-mean-dcs-moderate.png": {
+      "sha256": "baf356e31ce97d45391ebfa294fd4092c0175d34498e39092f71c71332a41f63",
+      "bytes": 293773
+    },
+    "docs/figures/rf-power-20261027-v1-box-mean-dcs-moderate.svg": {
+      "sha256": "8d7e07e303d3bb8b60e451bb6ca8cfb12c094f73016ce95cfa0b13e30d3e7e59",
+      "bytes": 97756
+    },
+    "docs/figures/rf-power-20261027-v1-challenging-events.png": {
+      "sha256": "d06004c7ea761bd9aceaa571bc1ef05a02fbea5d00626a74db0b4c038773a16b",
+      "bytes": 634162
+    },
+    "docs/figures/rf-power-20261027-v1-challenging-events.svg": {
+      "sha256": "fe5523db60bccfaa4d139cea3d59d81a6c4f9fb4483a15b319d9d881c49e4c78",
+      "bytes": 300739
+    },
+    "docs/figures/rf-power-20261027-v1-challenging.png": {
+      "sha256": "ffe0c0c5832ccc5a433aea8f5f7b39d0759a4a3a7d5b624bda4f3c177ac838ff",
+      "bytes": 290352
+    },
+    "docs/figures/rf-power-20261027-v1-challenging.svg": {
+      "sha256": "94a6b1054272f340cea09d7895d5258e8dc3c89953114624744b296d91954bb8",
+      "bytes": 96025
+    },
+    "docs/figures/rf-power-20261027-v1-counts.png": {
+      "sha256": "4f3ea1d7768ac2455dc2a21719ebfd523bca3fbf8d035e564e3879fed63e1ea7",
+      "bytes": 306844
+    },
+    "docs/figures/rf-power-20261027-v1-counts.svg": {
+      "sha256": "2902db3bdbbb6f5a968f5237be368b935bd6a21ba0fda32525a2a2c845b3fd2f",
+      "bytes": 143584
+    },
+    "docs/figures/rf-power-20261027-v1-generator.png": {
+      "sha256": "4ff4613d02a295595b96e2c37327037cf3b7ca154b0216e8afa2b757f3628101",
+      "bytes": 193273
+    },
+    "docs/figures/rf-power-20261027-v1-generator.svg": {
+      "sha256": "eb2abe3d41052876a4517b0ad9ae3cef7eaa0ea32861f5e92c0b7ee89ace7a38",
+      "bytes": 63654
+    },
+    "docs/figures/rf-power-20261027-v1-mean-dcs-detail-challenging.png": {
+      "sha256": "0519975bea5d85bf55239e68374747b2797467e75501e021d72bb448939f0970",
+      "bytes": 311975
+    },
+    "docs/figures/rf-power-20261027-v1-mean-dcs-detail-challenging.svg": {
+      "sha256": "578e59b54514c0da6b1c479e9c8ed3ac999f140b378944abb5128cf56b94af90",
+      "bytes": 75080
+    },
+    "docs/figures/rf-power-20261027-v1-mean-dcs-detail-moderate.png": {
+      "sha256": "9fe4c0c7b8270b9588a75bdacf5455c7ffc4cc951de2f46e3416254723ea029c",
+      "bytes": 310117
+    },
+    "docs/figures/rf-power-20261027-v1-mean-dcs-detail-moderate.svg": {
+      "sha256": "d06a854d12ae08be112b5057806813f87ede5493e3b9010f6a39a4713cd105a7",
+      "bytes": 75086
+    },
+    "docs/figures/rf-power-20261027-v1-moderate-events.png": {
+      "sha256": "8042be3a070022d9aa638592072cb2166ff19829e6b38636e513fa441d9bb6eb",
+      "bytes": 637319
+    },
+    "docs/figures/rf-power-20261027-v1-moderate-events.svg": {
+      "sha256": "5c24ead62d622afc1e6dea9e7770171e166369e70412cded3121d86af087c376",
+      "bytes": 300665
+    },
+    "docs/figures/rf-power-20261027-v1-moderate.png": {
+      "sha256": "e1356130548b5c1a1cb791a1d7ad810d3f13bd3ea3f07a242d18f0b9b91f7a8c",
+      "bytes": 290131
+    },
+    "docs/figures/rf-power-20261027-v1-moderate.svg": {
+      "sha256": "6e1cf2a994e773d90fb6df4a707a69444e31c31c38431acf255409831e4c1a4c",
+      "bytes": 95995
+    },
+    "docs/figures/rf-power-20261027-v1-point-challenging-events.png": {
+      "sha256": "f140668c334bc3d869092333efeb009d397ca85c67a03b14f8988c5932d00825",
+      "bytes": 690713
+    },
+    "docs/figures/rf-power-20261027-v1-point-challenging-events.svg": {
+      "sha256": "8aad0bec9759f9dc128a856eb4ce4733aac3880245b3a4c3d8a18971074db145",
+      "bytes": 239181
+    },
+    "docs/figures/rf-power-20261027-v1-point-challenging.png": {
+      "sha256": "04e9c2f5044185c0486b07ed627d7da21b5c4318d3a6fa324c5a3c4e88e54109",
+      "bytes": 285808
+    },
+    "docs/figures/rf-power-20261027-v1-point-challenging.svg": {
+      "sha256": "65e16e276e33e7f66a5337ef89c8659e4dfc3e7144a4dc5bbe3f7c1cda26476c",
+      "bytes": 76398
+    },
+    "docs/figures/rf-power-20261027-v1-point-counts.png": {
+      "sha256": "f1774369fdd836f3db560025c0f5ad5637f0af7ce85d86c2c64b93746ab099f2",
+      "bytes": 371312
+    },
+    "docs/figures/rf-power-20261027-v1-point-counts.svg": {
+      "sha256": "f9ea7208d0dff5646fb5c11424f11615eb35ba2bc390b57aa9b298515a41a5ef",
+      "bytes": 124236
+    },
+    "docs/figures/rf-power-20261027-v1-point-generator.png": {
+      "sha256": "2c9db1e13b990c90184027b62e6562e55a66e4659535bb7643bc3ef3b300fec7",
+      "bytes": 218303
+    },
+    "docs/figures/rf-power-20261027-v1-point-generator.svg": {
+      "sha256": "67fab76fb1eddfbf56e51768a2c87d47549ddfefe4ad2b2d5069a52efd7501c3",
+      "bytes": 51306
+    },
+    "docs/figures/rf-power-20261027-v1-point-mean-dcs-challenging.png": {
+      "sha256": "39eca55ed12b1b36947264628ed99751b7f498338ff916c68920d3b3e595e720",
+      "bytes": 296992
+    },
+    "docs/figures/rf-power-20261027-v1-point-mean-dcs-challenging.svg": {
+      "sha256": "c47894857e1df65568fecc850d501889c04ef51256e61e31be3196f844197355",
+      "bytes": 75734
+    },
+    "docs/figures/rf-power-20261027-v1-point-mean-dcs-moderate.png": {
+      "sha256": "e5ff129b76d33f758396e7fe5b704c908532e8ae9e7dfb0d0264c517d694f0e8",
+      "bytes": 296801
+    },
+    "docs/figures/rf-power-20261027-v1-point-mean-dcs-moderate.svg": {
+      "sha256": "a2485b2a8d6df22f5914e9e90f90e63ee53895e2d6f645f68f36fdd5299f172c",
+      "bytes": 75727
+    },
+    "docs/figures/rf-power-20261027-v1-point-moderate-events.png": {
+      "sha256": "e34b22ec07520a240c7ae660f569a5c1df3a0d9df729a550a9370e05b2f5a9a5",
+      "bytes": 689440
+    },
+    "docs/figures/rf-power-20261027-v1-point-moderate-events.svg": {
+      "sha256": "f0de328906865700a304110f2f67efe51251ec310859fb52815326d5aaaf7db0",
+      "bytes": 239117
+    },
+    "docs/figures/rf-power-20261027-v1-point-moderate.png": {
+      "sha256": "c8c73f4d44a0e1ff811f74129b620b09f4a8245108332575947587dfd8fd717b",
+      "bytes": 285027
+    },
+    "docs/figures/rf-power-20261027-v1-point-moderate.svg": {
+      "sha256": "53ed924b72889a190eef9406d679707719d7b7ffbff458a1b4bea28739f3e88f",
+      "bytes": 76387
+    },
+    "docs/figures/rf-power-20261027-v1-point-rf.png": {
+      "sha256": "a4bfc45d10fb818887a28ae7760d115964d9b0dcf340d67f9b0852cbf425c1e0",
+      "bytes": 215480
+    },
+    "docs/figures/rf-power-20261027-v1-point-rf.svg": {
+      "sha256": "ddbd2a256b780b6193fcb64a01e6f16b97a2658922575b0be804d1cbdf7cacf2",
+      "bytes": 52507
+    },
+    "docs/figures/rf-power-20261027-v1-rf.png": {
+      "sha256": "bf8034185cdc27d329cf643e0d8c0d4776f26f2f099890ae45bd046ad1b9a722",
+      "bytes": 201518
+    },
+    "docs/figures/rf-power-20261027-v1-rf.svg": {
+      "sha256": "639a667851e85f9ab971273851a492131b9057787aac1186519c6a5a67c914ca",
+      "bytes": 61873
+    },
+    "docs/real_benchmark_archive_plan_20261027.md": {
+      "sha256": "bdea1b31783ec99fafa595ddea9c25d551d13fbd597eeb2c77edcdbf4692d279",
+      "bytes": 8843
+    },
+    "docs/real_yeast_benchmark_20261027.md": {
+      "sha256": "33239d9c6e1a6090785025ad26ddc189b41bef7d38508e37c6c7a704ac2a57be",
+      "bytes": 12441
+    },
+    "docs/real_yeast_benchmark_design_20261027.md": {
+      "sha256": "dca377151c6765f654775a9c28b6260f061123fa8f9dfe5e0b6f3d3ca7d1ef61",
+      "bytes": 8293
+    },
+    "docs/real_yeast_diagnosis_20261027.md": {
+      "sha256": "8eb8cb998e103db429e78ee5254c61bf84b678b2337541465e3c43fb6e8f0f5c",
+      "bytes": 16304
+    },
+    "docs/rf_power_benchmark_20261027.md": {
+      "sha256": "aadfd1bb00a06b3d7bd4e6bec2c8d3008feda26905167cb5ce7094dfec75f39a",
+      "bytes": 16952
+    },
+    "docs/rf_power_benchmark_design_20261027.md": {
+      "sha256": "4802b2d425b3bef940b28c8a5b1a52e77db40f593d0c711c18f35dabcd78de84",
+      "bytes": 5971
+    },
+    "docs/rf_power_dcs_diagnostics_20261027.md": {
+      "sha256": "169ba6cb901e3457d97c2bb51994e69b3f582d7ddf841a6ee4fa6e570ff21ecd",
+      "bytes": 6659
+    },
+    "docs/rf_power_mean_dcs_20261027.md": {
+      "sha256": "7f479ab6577748724d4e65ffc92a801c7f456ee96a0a428bd2cc4a3fad724706",
+      "bytes": 7809
+    },
+    "docs/rf_power_pointplots_20261027.md": {
+      "sha256": "73e586b4c34c259ff749e20ea49bc234d1a985bcef647b55999128cdba27d448",
+      "bytes": 4307
+    },
+    "docs/validation/latest-six-20261027-v24/artifact-inventory.json": {
+      "sha256": "fcfca305727da05567f6b80364b83649291e576a4bcbabef8dd5a6fb9526c637",
+      "bytes": 6124
+    },
+    "docs/validation/latest-six-20261027-v24/axis-ranges.json": {
+      "sha256": "b7c3a84bfbfcdf518ab21205965ce002059e067f60176434bb944500ac1630b9",
+      "bytes": 9739
+    },
+    "docs/validation/latest-six-20261027-v24/box-statistics.json": {
+      "sha256": "682737a9c7e1428e3fa6e0232d48f0a4960647f8d44533242a2784ceb545f980",
+      "bytes": 26860
+    },
+    "docs/validation/latest-six-20261027-v24/boxplot-tests.log": {
+      "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da",
+      "bytes": 100
+    },
+    "docs/validation/latest-six-20261027-v24/boxplot-values.csv": {
+      "sha256": "41617ec9d157623e660e4c28b01aa9d1a07b98dc2a5982be7f34f86569a6b448",
+      "bytes": 275748
+    },
+    "docs/validation/latest-six-20261027-v24/cache-tests.log": {
+      "sha256": "99dcf24e3a6b485dc9a7e1c00533d30846e8b99d29e595a71cd60ed49d9ef7e4",
+      "bytes": 100
+    },
+    "docs/validation/latest-six-20261027-v24/event-metrics.csv": {
+      "sha256": "f6c86e40205c10b898175f11d8783a92c11843b2ff62bbcd63ff196e9f9bc687",
+      "bytes": 227744
+    },
+    "docs/validation/latest-six-20261027-v24/execution-rows.json": {
+      "sha256": "22575622823289609525814522bb015071b54c820f3365e945b2ba8eb25e47eb",
+      "bytes": 6027564
+    },
+    "docs/validation/latest-six-20261027-v24/family-metrics.csv": {
+      "sha256": "054b0ef8a9d1f4f095f3f57a93b5d97d890e389395ad0840f5462fe2caed8fc1",
+      "bytes": 58226
+    },
+    "docs/validation/latest-six-20261027-v24/figure-qa.json": {
+      "sha256": "ea3a9172b6b6693729a24427d7e6dc9250cc549bcaf495acdbcc5bad1daceebe",
+      "bytes": 1743
+    },
+    "docs/validation/latest-six-20261027-v24/final-analysis-source.json": {
+      "sha256": "4d012966788a07ac31383b0e0f45f80e68a3ba36baea9227ea0ff78f882d77c6",
+      "bytes": 777
+    },
+    "docs/validation/latest-six-20261027-v24/independent-verification.log": {
+      "sha256": "9cd037861a60874ff849717c220ef54dbead3a5cf46909d711469f65ddbcac77",
+      "bytes": 1039
+    },
+    "docs/validation/latest-six-20261027-v24/native-tests.log": {
+      "sha256": "17fe5241c52358338fa3c932fa3259c7771395e7548ac9dc10a8df688202612e",
+      "bytes": 9116
+    },
+    "docs/validation/latest-six-20261027-v24/preflight-attempt-1.log": {
+      "sha256": "9d8b0259595e6b1f4f66f6d951a5f388fe8244d08ec86a0e48d17aa027af4150",
+      "bytes": 489
+    },
+    "docs/validation/latest-six-20261027-v24/preflight-passed.log": {
+      "sha256": "d58af84fd33302b6581440aa9d326bc735f78dbfc52df60246dfe6d775878cfb",
+      "bytes": 118
+    },
+    "docs/validation/latest-six-20261027-v24/protocol.json": {
+      "sha256": "f6680e911ac6fd900170c6e2ff8b583a88fdc64bbce778431e020effd71c46b8",
+      "bytes": 99239
+    },
+    "docs/validation/latest-six-20261027-v24/quantitative-validation.json": {
+      "sha256": "e0ea5665002e98c43595ab3433da460e14cb4fac29e768d82c9c4c20e3f414ae",
+      "bytes": 434
+    },
+    "docs/validation/latest-six-20261027-v24/quantitative-validation.log": {
+      "sha256": "907681fc037f61fb4d9c46f744be70ea9941553cca432824bb3aac05593ac44b",
+      "bytes": 412
+    },
+    "docs/validation/latest-six-20261027-v24/reference-tests.log": {
+      "sha256": "0de255d4169187be83326dda0fac24f139689cfb91c7791bff8b2276437cb046",
+      "bytes": 11535
+    },
+    "docs/validation/latest-six-20261027-v24/release-receipt.json": {
+      "sha256": "b56e8c01231a1a857a6dcd82fc6dabea9c1c8fe36965c7ac2bd7535f5a325ba7",
+      "bytes": 23112
+    },
+    "docs/validation/latest-six-20261027-v24/summary.json": {
+      "sha256": "d3ba5ab921dd58762ad5586f656dc430cd5cec59e73cd0afe640f5b6e3974152",
+      "bytes": 157501
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/dlx_six_study.py": {
+      "sha256": "e7a33367032eb00262b6a1e15ac67011e3dad303fdc8e26cbce738253ac5ffd2",
+      "bytes": 10649
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_accuracy.py": {
+      "sha256": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+      "bytes": 9396
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_counts.py": {
+      "sha256": "4a70093d712a001688a6d0b0e1ab972b37bab7f325e4139a7fd9e609dbeeaebb",
+      "bytes": 17034
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_improvement_analysis.py": {
+      "sha256": "37743281b7289e5e2e98b9759ff3f255e46aa528501c9b7908e28e5482a23e77",
+      "bytes": 18332
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_improvement_study.py": {
+      "sha256": "e99cab36b23ce7994cc735653ff9609b89af1c3430490bc6d59d6a977ca979f5",
+      "bytes": 12321
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/fair_compare.py": {
+      "sha256": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+      "bytes": 41531
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/latest_six_refresh.py": {
+      "sha256": "2669dc49ecc68519b67a17a89ca86afdf497a5b1fba9dfb4da2751c3ec993dbe",
+      "bytes": 16723
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/trees.py": {
+      "sha256": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+      "bytes": 6408
+    },
+    "docs/validation/latest-six-20261027-v24/validation-history.json": {
+      "sha256": "612d13d63ae25ada7830efa28e8dccdecc958c49f8d57d556e49f1248ef99406",
+      "bytes": 1786
+    },
+    "docs/validation/latest-six-20261027-v24/verification-attempt-1.log": {
+      "sha256": "98ff14a6e2f8cffdd8c9de9081524474cddabfa87851cf53b8202a7d55b651ca",
+      "bytes": 930
+    },
+    "docs/validation/latest-six-20261027-v24/verification-attempt-2.log": {
+      "sha256": "a8c2a76f1f730c934588e4541783d45d7a6b05496948fa22140805a36493220c",
+      "bytes": 536
+    },
+    "docs/validation/latest-six-20261027-v24/verification.json": {
+      "sha256": "97cefaec8918507967d3b45caa2988e86b5791fde1fb368822075bb985d3431f",
+      "bytes": 2614
+    },
+    "docs/validation/latest-six-20261027-v24/whisker-only-render-check.py": {
+      "sha256": "2af8c8f269d1ed76d0d68b398c76867d65ce37de995532458870be221383a612",
+      "bytes": 1996
+    },
+    "docs/validation/real-yeast-20261027-v1/acquisition.json": {
+      "sha256": "f4bf7727e81da6c1aee6bbf3441ec32e018454edb1d9eb44165ac19f6e570b4d",
+      "bytes": 47508
+    },
+    "docs/validation/real-yeast-20261027-v1/bootstrap.json": {
+      "sha256": "d0613d5cb7e46efcd2415703261a37f2036cae097ab421cceedfcb8e2ce29e06",
+      "bytes": 3907
+    },
+    "docs/validation/real-yeast-20261027-v1/box-statistics.json": {
+      "sha256": "54da75ed7ed7a0a8fdbf7df99dbdc126d34547f7b663438010d15d13c7894e01",
+      "bytes": 23506
+    },
+    "docs/validation/real-yeast-20261027-v1/contrasts.json": {
+      "sha256": "17c600ba66926e42adbfbaa4073da751101a698010872009b3f090c1815fe376",
+      "bytes": 2353
+    },
+    "docs/validation/real-yeast-20261027-v1/delivery-sha256.json": {
+      "sha256": "a1f94bcd0bf37130041d840770a9830f6eff46c9f4ca0a042081d5bf43b8d43a",
+      "bytes": 5226
+    },
+    "docs/validation/real-yeast-20261027-v1/eligibility.json": {
+      "sha256": "2f54c24870ad88dc0a0a026eaf3b6a3b439e2a74cf74ccc15a1adcaa70d63a66",
+      "bytes": 58001
+    },
+    "docs/validation/real-yeast-20261027-v1/evaluator-amendment.json": {
+      "sha256": "3af133fa10ea9cce1b50e3612184e06e766837e44bc8625401b0ebbfb70fedb0",
+      "bytes": 3092
+    },
+    "docs/validation/real-yeast-20261027-v1/execution-history.json": {
+      "sha256": "ed90281620de4c0593cced03c60467777ffd9506985332ddf359c14ebeea04a4",
+      "bytes": 2611
+    },
+    "docs/validation/real-yeast-20261027-v1/family-metrics.csv": {
+      "sha256": "f5dff66a27ec7d124cac31503f25a9842c63531387cedfa8283f3e4e748e2fc8",
+      "bytes": 407042
+    },
+    "docs/validation/real-yeast-20261027-v1/figure-validation.json": {
+      "sha256": "9b8647c14454f4ff68572a05195d82619f45c3572cd9c4a750447ac387d795c4",
+      "bytes": 9166
+    },
+    "docs/validation/real-yeast-20261027-v1/heldout-rounding-audit.json": {
+      "sha256": "50031ddbabfdc97423d7bd3311f615312009b7f651d25876de3a1147b3c21352",
+      "bytes": 10740
+    },
+    "docs/validation/real-yeast-20261027-v1/implementation-checks.json": {
+      "sha256": "1fb5b496e0161aa8f15573be85b0492bf755e114e5254914596f730dcd7c0607",
+      "bytes": 1150
+    },
+    "docs/validation/real-yeast-20261027-v1/implementation-final-checks.json": {
+      "sha256": "46bbdc5b97b3b75d94baf92997df2a816c71388284a1a0a3d81022f8b87af6a3",
+      "bytes": 2837
+    },
+    "docs/validation/real-yeast-20261027-v1/independent-verification.json": {
+      "sha256": "3a4640419cb15f9e674c4cf015584cf51173ea737bc828d867322a7902685b5b",
+      "bytes": 1192
+    },
+    "docs/validation/real-yeast-20261027-v1/input-QC.json": {
+      "sha256": "6c24e75075a6ba2826b2f25e8248967670a48ccd010c9fa26d8fb725876c463f",
+      "bytes": 1830739
+    },
+    "docs/validation/real-yeast-20261027-v1/input-verification.json": {
+      "sha256": "e340c9d76aae6e38878e79f9b2dcd7d3e42303e22252a73ab7daa8401ce59dcb",
+      "bytes": 725
+    },
+    "docs/validation/real-yeast-20261027-v1/merge-verification.json": {
+      "sha256": "981339aa8dda3e2b42af1ea93806bcf5c29a4bd5d785afaa81aeffe3b5459d6b",
+      "bytes": 366
+    },
+    "docs/validation/real-yeast-20261027-v1/pilot-merge-verification.json": {
+      "sha256": "0a85fea622bd79c849f73c0722e348228ee705cacdf1f8b1ca350961c82f0e4a",
+      "bytes": 413
+    },
+    "docs/validation/real-yeast-20261027-v1/plot-values.csv": {
+      "sha256": "d4a6648337ccbcf9d44725cf89ef56dd99a4817a0dff48eb6046d0e21a1aad20",
+      "bytes": 2214864
+    },
+    "docs/validation/real-yeast-20261027-v1/point-estimates.json": {
+      "sha256": "d64075c3c48ccbe113dd4b023e1532d9abb8f38fae07f3b3b56f44f64251930b",
+      "bytes": 106919
+    },
+    "docs/validation/real-yeast-20261027-v1/postprocess-equivalence.json": {
+      "sha256": "fb69c30cccf3c14b77c5259a286a7d66c3d1efdbc2e9e7b3b68203289ef87c94",
+      "bytes": 383
+    },
+    "docs/validation/real-yeast-20261027-v1/protocol-before-safe-unquote.json": {
+      "sha256": "d551aefc52ce39ac5c5651d873647dfc5779f22800334e19aa7317106dac80c7",
+      "bytes": 708936
+    },
+    "docs/validation/real-yeast-20261027-v1/protocol.json": {
+      "sha256": "3442f2c970eb9cc4e85c6aa05913fb3d6b7d4efc50c1fc80d775ef0c16f39eb6",
+      "bytes": 709179
+    },
+    "docs/validation/real-yeast-20261027-v1/qacct-130666091.txt": {
+      "sha256": "3db91557dd4a1dceeab43f9a5fa5bc35cae3da41fd2c333df7a4646dc87e78ba",
+      "bytes": 3386
+    },
+    "docs/validation/real-yeast-20261027-v1/registration.json": {
+      "sha256": "421eefc1223b5079729eee88905cae77b6e5dd5146dd45d2214fb1b7016cdf96",
+      "bytes": 6163
+    },
+    "docs/validation/real-yeast-20261027-v1/selection.json": {
+      "sha256": "ea13d9871e969149a6d4518196e32e0470b634399f7318b01b3ec2f43775fc58",
+      "bytes": 55715
+    },
+    "docs/validation/real-yeast-20261027-v1/summary.json": {
+      "sha256": "87397e10b3f6072a0f9bd3c3760e9e2cad5c2e91650a829db0725102872126f5",
+      "bytes": 5417
+    },
+    "docs/validation/real-yeast-20261027-v1/validation.json": {
+      "sha256": "c02c7dd564b318a6a89fbd7d8d08cee5b11abf25dd94b56de78a7fb845e2a114",
+      "bytes": 893
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/analysis-amendment.json": {
+      "sha256": "7ce1dc1d6380e3ae3bd6eacb9c381068b6054205b405ee3938ee6d929b6d9754",
+      "bytes": 1241
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/analysis-environment.json": {
+      "sha256": "1e2c2dd200e6284906269336ab0dd0458bbdf70d505556d4fa1ec6301037dfef",
+      "bytes": 204
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/analysis-registration.json": {
+      "sha256": "8834dd93f69bf1c7a4c3bebed0e84f8c556225e77c19421c86c475fbb21e14e9",
+      "bytes": 705
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/boundary-probe-registration.json": {
+      "sha256": "b142d64870c60dbefdce21960ed1a3b441a7df754024fe8927d51a153279b9d1",
+      "bytes": 932
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/boundary-probe-validation.json": {
+      "sha256": "ff69eaa42a04a5597e93db2ed19244918a1d1ea95b80771b10613e9587a2327a",
+      "bytes": 51496
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/box-statistics.json": {
+      "sha256": "6ebb603029c4890d1740caffdcfc3e83be08dc3d0b9513ffc4534703f0896f17",
+      "bytes": 9474
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/collection-validation.json": {
+      "sha256": "ef16a97388c9fce0fa8d1a6b029d078fb784d12de94e2fc9eee6409e20377dda",
+      "bytes": 2608
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/decoder-pairs-amendment.json": {
+      "sha256": "10d5c5d7d8354395328ac3a0ae1e9b37dffd4fec9bb5114c449a7cb361db6b66",
+      "bytes": 550
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/delivery-sha256.json": {
+      "sha256": "a56b6bb132269d8e84570de9a13516406bfa5ab10ce6d444c79409019ef0da9c",
+      "bytes": 4008
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/execution-amendment.json": {
+      "sha256": "2a403c6b05fd53037a6e93e4c3dccb10049ec7ae0c144c5a8877704854418cf8",
+      "bytes": 811
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/figure-validation.json": {
+      "sha256": "2fb9701fbfe60342fb5505af3d622a3a9413965a6a8541ee7c45f47e970da4a6",
+      "bytes": 2069
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/final-shared-storage-validation.json": {
+      "sha256": "625cc9bcde88af34ccf5bd2736af81f488c782c67c22aac2836abbb1514411c9",
+      "bytes": 697
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/final-validation.json": {
+      "sha256": "0fb86bd6d66be5727f0dedd7eb1f1892a304e015844f8375a84a8cff045691e2",
+      "bytes": 3862
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/independent-verification.json": {
+      "sha256": "d3598f5a05537f0c30cf385f2e10b96aae19736ac202a1bb9c711cd4c632415a",
+      "bytes": 1024
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/paired-family-values.csv": {
+      "sha256": "ecbfacbe1b31785faf0de684ccc41e2e9f7b8a647225d55b3addd47558c68ee9",
+      "bytes": 315330
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/qacct-130684199.txt": {
+      "sha256": "bf633f5af0c3a9b8852d2a4b5ef4f98afe58a48dc95e0ebe68acc45f8b6a190d",
+      "bytes": 3503
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/qacct-130685055.txt": {
+      "sha256": "a9f2826b5c2536b745e9d1b44187222851943c58c6dfc4fa4b94601a495d9cad",
+      "bytes": 3509
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/registration.json": {
+      "sha256": "6f347fdaa6ed97405a83063e24f1b1ccf61831efe0ffbbeb5b00b9e0ddc24a6d",
+      "bytes": 4288
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/shared-storage-validation.json": {
+      "sha256": "75357f64176a9b4a3480e0bcf5e1ff4734ceaa7ad731de4d7a72b6492e0a9aba",
+      "bytes": 1228
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/submission.json": {
+      "sha256": "a17bdd0cc165b37f603f5d7574aaa792d4011de1b32225563b386b56e81ce264",
+      "bytes": 1384
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/summary.json": {
+      "sha256": "94ee98771adb2bafc9f9bf03591588270bca0ed10de5903b2e181ff7f1315f26",
+      "bytes": 43768
+    },
+    "docs/validation/real-yeast-diagnosis-20261027-v1/tree-metrics.csv": {
+      "sha256": "750e0392b5b4cbc7ab9ba86b9fb59c3f721dde5e57437180f1667370b1ea26a0",
+      "bytes": 643830
+    },
+    "docs/validation/rf-power-20261027-v1/analysis-provenance.json": {
+      "sha256": "419f81980bbbff336c9865bb66e6d302ae722d253d7a69e970a613b9abc31ea6",
+      "bytes": 356
+    },
+    "docs/validation/rf-power-20261027-v1/analysis-source-sha256.json": {
+      "sha256": "33261e6d12731ea8909018801f7e4df5ff35cb8164516f28218f2337dc06b1cf",
+      "bytes": 923
+    },
+    "docs/validation/rf-power-20261027-v1/axis-ranges.json": {
+      "sha256": "9b0c2c8af95e814bf4f4a196f350b5ed32c0cf1468f42665af137b659fb6af94",
+      "bytes": 16556
+    },
+    "docs/validation/rf-power-20261027-v1/bootstrap.json": {
+      "sha256": "15d7a692ed3eddaf6d73de84870866db64c32d6c81c7f61d449a9ac6278467d0",
+      "bytes": 5883
+    },
+    "docs/validation/rf-power-20261027-v1/box-statistics.json": {
+      "sha256": "97caafd1b2f6d04cdf6d45fcd1c43691f04bf9e7857dda92368b223a3cb631b4",
+      "bytes": 116686
+    },
+    "docs/validation/rf-power-20261027-v1/boxplot-values.csv": {
+      "sha256": "b6c1934564af50328506861062ec6e3b52755e26490cd40555429feb356d5784",
+      "bytes": 3212826
+    },
+    "docs/validation/rf-power-20261027-v1/cluster-launch.json": {
+      "sha256": "ebc3485baeb1d3b5d85d8de2cdcc2cf1662b0a76936fdeaf3c4c1ba35fbfb30c",
+      "bytes": 706
+    },
+    "docs/validation/rf-power-20261027-v1/cluster-validation.json": {
+      "sha256": "e216c96a8f553eef9be79ddc68b8a742b606ae155a4c255700956aa7eadd3ab8",
+      "bytes": 530
+    },
+    "docs/validation/rf-power-20261027-v1/completion.csv": {
+      "sha256": "a8b164559642bf125dacd5b5eabcd9c40b6a0ece50bec648f90501a1e36274f7",
+      "bytes": 884436
+    },
+    "docs/validation/rf-power-20261027-v1/dcs-diagnostics/family-decomposition.csv": {
+      "sha256": "abb4c10f69ef9bc560d334e5f65cc8dbf8d6e1ca74c0a5293eadfe2739b4ad3f",
+      "bytes": 255942
+    },
+    "docs/validation/rf-power-20261027-v1/dcs-diagnostics/summary.json": {
+      "sha256": "c8153a8314ea7745bf78f0a64519b1f718d94a393bc0dc527c833ccc69fe9f37",
+      "bytes": 20049
+    },
+    "docs/validation/rf-power-20261027-v1/engine-build-provenance.json": {
+      "sha256": "a985fe3db40ef3070200435169186b7ec4dd2839be0fdcc0dfbecc70c98830de",
+      "bytes": 22732
+    },
+    "docs/validation/rf-power-20261027-v1/event-metrics.csv": {
+      "sha256": "6af3dffedf9202d16688c4ba092a164fb13d8a4301d55ae098b715fd2ad9bbdb",
+      "bytes": 1532874
+    },
+    "docs/validation/rf-power-20261027-v1/execution-amendment.json": {
+      "sha256": "c09be97c0b9584ef679633e7b298a9c6d13d93435f6da1034433ce102d83a3b0",
+      "bytes": 1359
+    },
+    "docs/validation/rf-power-20261027-v1/family-metrics.csv": {
+      "sha256": "3f9d5ad0b1f5c40a5afd11e2d6fdaf1904d0ceb653fa919d7a35589e178c5926",
+      "bytes": 429639
+    },
+    "docs/validation/rf-power-20261027-v1/figure-qa.json": {
+      "sha256": "e72cb53e7b0b4703357350fbedebe53b41047ee28251a7e551822303a16cb349",
+      "bytes": 431
+    },
+    "docs/validation/rf-power-20261027-v1/final-validation.json": {
+      "sha256": "2c5f81037b43ef1ec5492ba918398a04028a3f6c1ae7045dcbf511c6f13569c2",
+      "bytes": 244
+    },
+    "docs/validation/rf-power-20261027-v1/input-design-validation.json": {
+      "sha256": "6c392a9481ea9b23f930a3e151950328884adcaa9ad6a82aae4d193f503628d9",
+      "bytes": 431
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/box-statistics.json": {
+      "sha256": "b3807d13adb2bc14d8baf3d5b8ace8fbf71c911cc75e1d3c970f05ff2142ff70",
+      "bytes": 15701
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/family-metrics.csv": {
+      "sha256": "0c7290835bc9479316f2035e8597f0d2ab84f6126f952b741cdc57a4339289af",
+      "bytes": 250710
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/final-validation.json": {
+      "sha256": "47c725beaa3414f6852b195c584f96231bbc8176082e7a809dd2d50584f34976",
+      "bytes": 766
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/point-estimates.csv": {
+      "sha256": "5852b6d8ea2c0ea2811951e4e8c1cadf9d3257ab6531e5edb825ea88b170609d",
+      "bytes": 9156
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/point-estimates.json": {
+      "sha256": "b242cb801aa21860fea4963e8bf9f95b532c168b24db9016956cafa6d85772d4",
+      "bytes": 22537
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/summary.json": {
+      "sha256": "461214f11ab2c12d9ea3cfe819b4319f147efd88de270ce65d2d8a340bb16acc",
+      "bytes": 35161
+    },
+    "docs/validation/rf-power-20261027-v1/mean-dcs/validation.json": {
+      "sha256": "6ae6973eee1ad058e3b6e58169f40bd81eedc8d16f588a437019d510ac0af961",
+      "bytes": 11363
+    },
+    "docs/validation/rf-power-20261027-v1/pointplots/axis-ranges.json": {
+      "sha256": "376fbcce296da80053ded5dc01a5dea985ac3e28d017e2478066416c4a657997",
+      "bytes": 21030
+    },
+    "docs/validation/rf-power-20261027-v1/pointplots/point-estimates.csv": {
+      "sha256": "5cf73d042c898c6debbf26ce1d5d59eebaca5db0f701cf1b7ed166780ebb85b8",
+      "bytes": 42230
+    },
+    "docs/validation/rf-power-20261027-v1/pointplots/point-estimates.json": {
+      "sha256": "bd535c637fd4a04eac06283362a6fad0741c5c2b843957649b5d0758ce64f673",
+      "bytes": 117006
+    },
+    "docs/validation/rf-power-20261027-v1/pointplots/validation.json": {
+      "sha256": "43e6b1a0ba3c01db7ddda2259ebb70f097a13aaf0e53b2eed21ffe17c64dd741",
+      "bytes": 3769
+    },
+    "docs/validation/rf-power-20261027-v1/pointplots/visual-review.json": {
+      "sha256": "d9af43cb14a5c641d14f43d18aafee9b00b4c42649605db1df8ca4433c5501fc",
+      "bytes": 746
+    },
+    "docs/validation/rf-power-20261027-v1/protocol.json": {
+      "sha256": "2adee5c1061e37ab43254aced42243edc166860bf4366d27edd57abc659e259f",
+      "bytes": 665067
+    },
+    "docs/validation/rf-power-20261027-v1/quantitative-validation.json": {
+      "sha256": "5335e54fd71925e9751509d3cd9bad34acb771450724d7446bf71110dbb69a52",
+      "bytes": 439
+    },
+    "docs/validation/rf-power-20261027-v1/release-receipt.json": {
+      "sha256": "4d6e036e0579e141f47ec33efb3fce6b1a04f3015e60e4a29c23aed5caaf5058",
+      "bytes": 24717
+    },
+    "docs/validation/rf-power-20261027-v1/rendering-amendment.json": {
+      "sha256": "0134160ad778040923d7faca4523faec3be7a40971ab1b5003f98d548db34e28",
+      "bytes": 720
+    },
+    "docs/validation/rf-power-20261027-v1/summary.json": {
+      "sha256": "982ee535c74a9dbaf46c1d3ddef73b07f8ccb49b06062671d950f26f4f59d0d0",
+      "bytes": 180474
+    },
+    "docs/validation/rf-power-20261027-v1/verification.json": {
+      "sha256": "4316bd4f20485ba2a850f42ab5584e51f134246dd8081604de7fa07c733fc5e4",
+      "bytes": 609
+    }
+  },
+  "credential_pattern_scan": "pass",
+  "new_native_inference_changes": false
+}

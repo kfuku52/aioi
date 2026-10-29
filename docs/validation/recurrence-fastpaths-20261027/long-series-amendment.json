@@ -1,0 +1,21 @@
+{
+  "reason": "Initial complete-inference cells include short startup-sensitive commands; stronger prospective repetition counts use only baseline wall time, with original speed/regression/RSS gates retained and all original failures preserved",
+  "rule": "35 measured pairs when initial baseline median <0.25 seconds, otherwise7; one warmup; two fresh series required; no outlier removal or new input/model selection",
+  "pair_counts": {
+    "inside:dtlx-00-eta0.3-n100|aioi_DL": 35,
+    "inside:dtlx-00-eta0.3-n100|aioi_DTL": 35,
+    "inside:dtlx-00-eta0.3-n100|aioi_DTLX": 35,
+    "inside:dtlx-01-eta0.3-n100|aioi_DL": 7,
+    "inside:dtlx-01-eta0.3-n100|aioi_DTL": 7,
+    "inside:dtlx-01-eta0.3-n100|aioi_DTLX": 7,
+    "inside:pure-00-eta0.3-n100|aioi_DL": 35,
+    "inside:pure-00-eta0.3-n100|aioi_DTL": 35,
+    "inside:pure-00-eta0.3-n100|aioi_DTLX": 35,
+    "inside:msc-01-etaNone-n100|aioi_DL": 7,
+    "inside:msc-01-etaNone-n100|aioi_DTL": 7,
+    "inside:msc-01-etaNone-n100|aioi_DTLX": 7,
+    "existing-aa8-LG+G4+I|aioi_DL": 7,
+    "existing-aa8-LG+G4+I|aioi_DTL": 7,
+    "existing-aa8-LG+G4+I|aioi_DTLX": 7
+  }
+}

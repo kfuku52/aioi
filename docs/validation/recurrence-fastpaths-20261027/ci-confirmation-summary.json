@@ -1,0 +1,228 @@
+{
+  "planned": 320,
+  "statuses": {
+    "success": 320
+  },
+  "cells": {
+    "DL8-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 1.0592345495800917,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9723756906077348,
+      "inner_ratio": 1.040755373101499
+    },
+    "DL50-SPR": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9968732730227355,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.008097165991903,
+      "inner_ratio": 1.0013150310901247
+    },
+    "DL1000-cold": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 1.0408697448530073,
+      "cpu_seconds_ratio": 1.0416666666666667,
+      "process_peak_rss_bytes_ratio": 0.9983948635634029,
+      "inner_ratio": 1.0328232250486262
+    },
+    "DL64-comb-NNI": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a",
+        "b"
+      ],
+      "wall_seconds_ratio": 1.0001262830446642,
+      "cpu_seconds_ratio": 0.9629629629629629,
+      "process_peak_rss_bytes_ratio": 0.9844961240310077,
+      "inner_ratio": 1.0003120955934446
+    },
+    "DTL8-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 1.0373012956868277,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9944444444444445,
+      "inner_ratio": 1.0455133277014492
+    },
+    "DTL50-SPR": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9688994844993855,
+      "cpu_seconds_ratio": 0.96,
+      "process_peak_rss_bytes_ratio": 0.9838709677419355,
+      "inner_ratio": 0.9724713701506834
+    },
+    "DTL128-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9467466863721871,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9903846153846154,
+      "inner_ratio": 0.9478499167700216
+    },
+    "DTL1000-cold": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9957362330735573,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9874015748031496,
+      "inner_ratio": 1.0012496075478237
+    },
+    "DTLX32-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "c"
+      ],
+      "wall_seconds_ratio": 0.9480856633932409,
+      "cpu_seconds_ratio": 0.9545454545454545,
+      "process_peak_rss_bytes_ratio": 1.0043478260869565,
+      "inner_ratio": 0.9491066562906199
+    },
+    "DTLX128-NNI": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "c"
+      ],
+      "wall_seconds_ratio": 0.8966790672681594,
+      "cpu_seconds_ratio": 0.88,
+      "process_peak_rss_bytes_ratio": 1.0091575091575091,
+      "inner_ratio": 0.8966575221921055
+    },
+    "DTLX32-eta1": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "c"
+      ],
+      "wall_seconds_ratio": 0.9544251986412067,
+      "cpu_seconds_ratio": 0.9565217391304347,
+      "process_peak_rss_bytes_ratio": 0.9829059829059829,
+      "inner_ratio": 0.9525728610118211
+    },
+    "DTLX32-T0": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "a"
+      ],
+      "wall_seconds_ratio": 0.9741029019264378,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9787234042553191,
+      "inner_ratio": 0.9738624015859058
+    },
+    "partial-DTL50-roots": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "b"
+      ],
+      "wall_seconds_ratio": 0.9936437133640363,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9866071428571429,
+      "inner_ratio": 0.9917439480132259
+    },
+    "complete-context8": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 1.013157110735765,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 1.0062893081761006,
+      "inner_ratio": 1.0096383511318672
+    },
+    "complete-context50": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.9968412152275551,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9830508474576272,
+      "inner_ratio": 0.9945221246770835
+    },
+    "complete-context1000": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.9897345658549823,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.97,
+      "inner_ratio": 0.9752781771894794
+    },
+    "partial-context50": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [],
+      "wall_seconds_ratio": 1.007884225417885,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9833333333333333,
+      "inner_ratio": 1.0095507090788607
+    },
+    "complete-T0-context8": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [
+        "d"
+      ],
+      "wall_seconds_ratio": 0.9429581795113547,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9808917197452229,
+      "inner_ratio": 0.9722435470747948
+    },
+    "DTLX32-warm": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [],
+      "wall_seconds_ratio": 0.9613250429233446,
+      "cpu_seconds_ratio": 0.9545454545454545,
+      "process_peak_rss_bytes_ratio": 0.9655172413793104,
+      "inner_ratio": 0.9502215892425482
+    },
+    "near-complete-context50": {
+      "pairs": 7,
+      "exact": 7,
+      "targets": [],
+      "wall_seconds_ratio": 1.0057328010878226,
+      "cpu_seconds_ratio": 1.0,
+      "process_peak_rss_bytes_ratio": 0.9887005649717514,
+      "inner_ratio": 0.9979525328156308
+    }
+  },
+  "target_wall_ratio": 0.9327004134154688,
+  "gate": false
+}

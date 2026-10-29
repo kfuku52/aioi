@@ -1,0 +1,75 @@
+{
+  "verify": {
+    "records": {
+      "baseline": {
+        "command": [
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/engines/baseline/verify"
+        ],
+        "engine": {
+          "available": true,
+          "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/engines/baseline/verify",
+          "executable_sha256": "097b521ee7787a2eaf61eec0fa1b6768209c063bbf0fb71dae3c78a64bb7e367",
+          "libraries": {
+            "/opt/benchmark/user/repos/aioi/build-recurrence-baseline-20261027/lib/libhmsbeagle-cpu.41.so": "bd9eb808491fdb83b3990faa8de7299aca9250ae1b512a5753c6d0128f8b1fdc",
+            "/opt/benchmark/user/repos/aioi/build-recurrence-baseline-20261027/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+          },
+          "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+        },
+        "measurement": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/validation/ci/verify-baseline",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 5.798668375,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 5.760000000000001,
+          "process_peak_rss_bytes": 28704768
+        },
+        "inventory": {
+          "command.json": "ead6bd714d50de98c62707bede2c431bbb9a9560c836cc35af0625122e227ec7",
+          "stderr.log": "c8a0568cf102d3457bcf520e6ca78153e2f86921115737d5dbb0201790ab0f91",
+          "stdout.log": "85265c87c1dd99001284b7340d2dace515e7dc786f821998bdef6f5390818ce8"
+        },
+        "status": "success"
+      },
+      "ci": {
+        "command": [
+          "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/engines/ci/verify"
+        ],
+        "engine": {
+          "available": true,
+          "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/engines/ci/verify",
+          "executable_sha256": "d6aa7da624953ecd4c90984540cd9f56eca56eea59cf1df9f1ecab775fc64c38",
+          "libraries": {
+            "/opt/benchmark/user/repos/aioi/build-recurrence-baseline-20261027/lib/libhmsbeagle-cpu.41.so": "bd9eb808491fdb83b3990faa8de7299aca9250ae1b512a5753c6d0128f8b1fdc",
+            "/opt/benchmark/user/repos/aioi/build-recurrence-baseline-20261027/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+          },
+          "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+        },
+        "measurement": {
+          "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/validation/ci/verify-ci",
+          "exit_code": 0,
+          "status": "success",
+          "wall_seconds": 5.569719834000001,
+          "finished_before_deadline": true,
+          "resource_fallback": false,
+          "cpu_seconds": 5.300000000000001,
+          "process_peak_rss_bytes": 30146560
+        },
+        "inventory": {
+          "command.json": "85a0645d8c93b7d5cfd2bf533395d722172d80fdf5f44a5c8a4df426b9404304",
+          "stderr.log": "7a7ed4469029885d1bfac80e7723cc0516621413bc5a82b5066bde35fa559af2",
+          "stdout.log": "85265c87c1dd99001284b7340d2dace515e7dc786f821998bdef6f5390818ce8"
+        },
+        "status": "success"
+      }
+    },
+    "exact_transcript": true,
+    "baseline_bytes": 1566210,
+    "candidate_bytes": 1566210,
+    "baseline_sha256": "85265c87c1dd99001284b7340d2dace515e7dc786f821998bdef6f5390818ce8",
+    "candidate_sha256": "85265c87c1dd99001284b7340d2dace515e7dc786f821998bdef6f5390818ce8",
+    "baseline_summary": "records=78132 independent_dense=1008",
+    "candidate_summary": "records=78132 independent_dense=1008"
+  }
+}

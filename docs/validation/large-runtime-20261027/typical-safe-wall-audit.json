@@ -1,0 +1,108 @@
+{
+  "status": "audit-passed",
+  "all_inferences_success": true,
+  "rows": 15,
+  "inputs": 1,
+  "families": 1,
+  "repetitions": 3,
+  "statuses": {
+    "success": 15,
+    "partial": 0,
+    "failed": 0,
+    "timeout": 0,
+    "missing": 0,
+    "unavailable": 0,
+    "late-output": 0,
+    "cache-error": 0,
+    "output-error": 0
+  },
+  "by_method": {
+    "GeneRax_DL": {
+      "planned": 3,
+      "statuses": {
+        "success": 3,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "unavailable": 0,
+        "late-output": 0,
+        "cache-error": 0,
+        "output-error": 0
+      },
+      "reused": 0
+    },
+    "GeneRax_DTL": {
+      "planned": 3,
+      "statuses": {
+        "success": 3,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "unavailable": 0,
+        "late-output": 0,
+        "cache-error": 0,
+        "output-error": 0
+      },
+      "reused": 0
+    },
+    "aioi_DL": {
+      "planned": 3,
+      "statuses": {
+        "success": 3,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "unavailable": 0,
+        "late-output": 0,
+        "cache-error": 0,
+        "output-error": 0
+      },
+      "reused": 0
+    },
+    "aioi_DTL": {
+      "planned": 3,
+      "statuses": {
+        "success": 3,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "unavailable": 0,
+        "late-output": 0,
+        "cache-error": 0,
+        "output-error": 0
+      },
+      "reused": 0
+    },
+    "aioi_DTLX": {
+      "planned": 3,
+      "statuses": {
+        "success": 3,
+        "partial": 0,
+        "failed": 0,
+        "timeout": 0,
+        "missing": 0,
+        "unavailable": 0,
+        "late-output": 0,
+        "cache-error": 0,
+        "output-error": 0
+      },
+      "reused": 0
+    }
+  },
+  "reused": 0,
+  "checks": {
+    "planned_slot": 15,
+    "execution_key_inventory_row": 15,
+    "resource_receipt": 15,
+    "independent_RF": 30,
+    "GeneRax_output_contract": 6,
+    "native_schema_default_ML_JC_final_DTL": 9
+  },
+  "maximum_independent_JC_error": 0.0,
+  "protocol_sha256": "f6bb58af60c024b352627cf80e3aebd2d8b27716294634905414856d71ca567f",
+  "limits": "Registered repetitions; bounded synthetic size stress, no biological accuracy claim; equal ceilings do not match consumed CPU/time/evaluations"
+}

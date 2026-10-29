@@ -1,0 +1,424 @@
+{
+  "calibration_rule": "ceil(original passes * 0.25 sec / instrumented baseline seconds), at least original, max20000; frozen before candidate measurements",
+  "cells": [
+    {
+      "id": "DL8-roots",
+      "args": [
+        "8",
+        "16",
+        "balanced",
+        "roots",
+        "16",
+        "2407",
+        "0",
+        "0",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "a",
+        "b"
+      ],
+      "calibration_seconds": 0.00166225,
+      "original_passes": 16
+    },
+    {
+      "id": "DL50-SPR",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "spr",
+        "32",
+        "302",
+        "0",
+        "0",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "a",
+        "b"
+      ],
+      "calibration_seconds": 0.003315958,
+      "original_passes": 4
+    },
+    {
+      "id": "DL1000-cold",
+      "args": [
+        "1000",
+        "128",
+        "balanced",
+        "cold",
+        "1",
+        "33",
+        "0",
+        "0",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "a",
+        "b"
+      ],
+      "calibration_seconds": 0.015320542,
+      "original_passes": 2
+    },
+    {
+      "id": "DL64-comb-NNI",
+      "args": [
+        "64",
+        "128",
+        "comb",
+        "nni",
+        "32",
+        "19",
+        "0",
+        "0",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "a",
+        "b"
+      ],
+      "calibration_seconds": 0.026819625,
+      "original_passes": 2
+    },
+    {
+      "id": "DTL8-roots",
+      "args": [
+        "8",
+        "16",
+        "balanced",
+        "roots",
+        "16",
+        "2244",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "b"
+      ],
+      "calibration_seconds": 0.001782791,
+      "original_passes": 16
+    },
+    {
+      "id": "DTL50-SPR",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "spr",
+        "32",
+        "253",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "b"
+      ],
+      "calibration_seconds": 0.00396125,
+      "original_passes": 4
+    },
+    {
+      "id": "DTL128-roots",
+      "args": [
+        "128",
+        "128",
+        "balanced",
+        "roots",
+        "32",
+        "99",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "b"
+      ],
+      "calibration_seconds": 0.005063667,
+      "original_passes": 2
+    },
+    {
+      "id": "DTL1000-cold",
+      "args": [
+        "1000",
+        "128",
+        "balanced",
+        "cold",
+        "1",
+        "20",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "b"
+      ],
+      "calibration_seconds": 0.025572958,
+      "original_passes": 2
+    },
+    {
+      "id": "DTLX32-roots",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "16",
+        "282",
+        "0.37",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "c"
+      ],
+      "calibration_seconds": 0.003549792,
+      "original_passes": 4
+    },
+    {
+      "id": "DTLX128-NNI",
+      "args": [
+        "128",
+        "128",
+        "balanced",
+        "nni",
+        "16",
+        "25",
+        "0.37",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "c"
+      ],
+      "calibration_seconds": 0.020300041,
+      "original_passes": 2
+    },
+    {
+      "id": "DTLX32-eta1",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "16",
+        "288",
+        "1",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "c"
+      ],
+      "calibration_seconds": 0.003478334,
+      "original_passes": 4
+    },
+    {
+      "id": "DTLX32-T0",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "roots",
+        "16",
+        "353",
+        "0.37",
+        "0",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "a"
+      ],
+      "calibration_seconds": 0.002840208,
+      "original_passes": 4
+    },
+    {
+      "id": "partial-DTL50-roots",
+      "args": [
+        "50",
+        "100",
+        "balanced",
+        "roots",
+        "32",
+        "387",
+        "0",
+        "0.04",
+        "0.7",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "b"
+      ],
+      "calibration_seconds": 0.001294291,
+      "original_passes": 2
+    },
+    {
+      "id": "complete-context8",
+      "args": [
+        "8",
+        "2",
+        "balanced",
+        "context",
+        "0",
+        "20000",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "d"
+      ],
+      "calibration_seconds": 0.002135125,
+      "original_passes": 200
+    },
+    {
+      "id": "complete-context50",
+      "args": [
+        "50",
+        "2",
+        "balanced",
+        "context",
+        "0",
+        "3961",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "d"
+      ],
+      "calibration_seconds": 0.003155916,
+      "original_passes": 50
+    },
+    {
+      "id": "complete-context1000",
+      "args": [
+        "1000",
+        "2",
+        "balanced",
+        "context",
+        "0",
+        "234",
+        "0",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "d"
+      ],
+      "calibration_seconds": 0.004281625,
+      "original_passes": 4
+    },
+    {
+      "id": "partial-context50",
+      "args": [
+        "50",
+        "2",
+        "balanced",
+        "context",
+        "0",
+        "3772",
+        "0",
+        "0.04",
+        "0.7",
+        "67108864",
+        "4096"
+      ],
+      "targets": [],
+      "calibration_seconds": 0.003314458,
+      "original_passes": 50
+    },
+    {
+      "id": "complete-T0-context8",
+      "args": [
+        "8",
+        "2",
+        "balanced",
+        "context",
+        "0",
+        "20000",
+        "0",
+        "0",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [
+        "d"
+      ],
+      "calibration_seconds": 0.000908417,
+      "original_passes": 200
+    },
+    {
+      "id": "DTLX32-warm",
+      "args": [
+        "32",
+        "64",
+        "balanced",
+        "warm",
+        "64",
+        "553",
+        "0.37",
+        "0.04",
+        "1",
+        "67108864",
+        "4096"
+      ],
+      "targets": [],
+      "calibration_seconds": 0.001808458,
+      "original_passes": 4
+    },
+    {
+      "id": "near-complete-context50",
+      "args": [
+        "50",
+        "2",
+        "balanced",
+        "context",
+        "0",
+        "3938",
+        "0",
+        "0.04",
+        "0.999999999999999",
+        "67108864",
+        "4096"
+      ],
+      "targets": [],
+      "calibration_seconds": 0.003174667,
+      "original_passes": 50
+    }
+  ],
+  "C_scope": "Same frozen workload arguments; C targets the three positive-eta/positive-transfer structured-solver cells; no accuracy or observed C-inference outcomes used"
+}

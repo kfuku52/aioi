@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/Library/Developer/CommandLineTools/usr/bin/c++",
+    "-std=c++20",
+    "-O3",
+    "-DNDEBUG",
+    "-arch",
+    "arm64",
+    "-isysroot",
+    "/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk",
+    "-I",
+    "/opt/benchmark/user/repos/aioi/include",
+    "/opt/benchmark/user/repos/aioi/benchmarks/dtlx_speed_validation_20261027/reference_driver.cpp",
+    "/opt/benchmark/user/repos/aioi/build-dtlx-speed-final-release-20261027/libaioi_core.a",
+    "-L",
+    "/opt/benchmark/user/repos/aioi/build-dtlx-speed-final-release-20261027/lib",
+    "-lhmsbeagle",
+    "-Wl,-rpath,/opt/benchmark/user/repos/aioi/build-dtlx-speed-final-release-20261027/lib",
+    "-ldl",
+    "-pthread",
+    "-o",
+    "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-local-commit-20261027-v2/vendored-reference"
+  ],
+  "wire_sha256": "cdf8799afaae9dec6681a9494d089a67003f2e7b73795b421e5b0a7c0456ac1c",
+  "original": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-speed-validation-20261027/final-audit/final-release-verify/stdout.log",
+  "exact": true
+}

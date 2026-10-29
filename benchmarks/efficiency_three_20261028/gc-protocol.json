@@ -1,0 +1,11 @@
+{
+  "reason": "Auto RAM planning increases entry limits independently of bytes. Existing in-place plan reuse and weak-shape collection amortization recognize only bytes>64MiB. Test the same expanded-budget policy when entries exceed the original4096 default.",
+  "baseline": "57670f94",
+  "changes": "One common predicate reused by the existing plan-update/GC paths; no numeric cache retention, scores, models, trial counts or sampling changes.",
+  "cells": [
+    "existing DNA50/100/100sites JC128MiB",
+    "existing hierarchical AA8/256 LG+G4+I48MiB"
+  ],
+  "design": "Baseline versus gc,1warmup+3 fresh measured pairs, same registered complete-inference conditions, independent confirmation before adoption; all original three-proposal rows retained.",
+  "gate": "Exact scientific/trace equivalence, >=3% whole-inference reduction, per-cell wall<=1.05 and peak<=1.15, all memory limits respected."
+}

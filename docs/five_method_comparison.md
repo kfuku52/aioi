@@ -1,3 +1,142 @@
+<!-- BEGIN BENCHMARK EVIDENCE PUBLICATION 20261029 -->
+The [0.1.28-dev evidence publication](benchmark_evidence_publication_20261029.md)
+adds the historical48-family, independent120-family and empirical200-family
+readouts measured with0.1.24-dev. The latest standing comparison immediately
+below is measured0.1.27-dev evidence. No0.1.28 timing rerun is claimed.
+<!-- END BENCHMARK EVIDENCE PUBLICATION 20261029 -->
+
+<!-- BEGIN EFFICIENCY PUBLICATION 20261029 -->
+## 件数上限判定修正の公開検査（0.1.27-dev、2026-10-29）
+
+Release native79、reference有効99、scalar79、macOS ASan/UBSan79とinstalled空PATH版契約が通過。
+最終実行物で常設全5手法560/560成功・reuse0、前日の修正版と336 native科学出力/樹/trace一致。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1749 |
+| GeneRax_DTL | 112/112 | 0.1816 |
+| aioi_DL | 112/112 | 0.2863 |
+| aioi_DTL | 112/112 | 0.2927 |
+| aioi_DTLX | 112/112 | 0.8987 |
+
+[条件・限界・検査](efficiency_publication_20261029.md) · [証拠](validation/efficiency-publication-20261029/summary.json)。Linux CIはpush後に別確認する。
+<!-- END EFFICIENCY PUBLICATION 20261029 -->
+
+<!-- BEGIN EFFICIENCY THREE 20261028 -->
+## 追加効率化3案の検証（2026-10-28）
+
+部分木保持・選択的転送先平均・観測利用率によるRAM再配分を個別に検証し、3案の既定採用は見送った。
+件数だけ増えたinside cacheを拡張予算と扱わない不備を修正。50種/100配列/100DNA sitesの独立確認でDTL約5.5倍、DTLX約2.8倍、出力・探索履歴一致。
+全体推論、固定評価数prefix、2000×5000AA配列評価、打切り試験を分けて記録した。
+各候補の実binaryで常設112入力/20family・全5手法を更新し、全inventory/source/科学出力/RSSを独立監査。
+[結果・母数・限界](efficiency_three_20261028.md) · [監査](validation/efficiency-three-20261028/summary.json)。
+<!-- END EFFICIENCY THREE 20261028 -->
+
+<!-- BEGIN MEMORY BUDGET FINAL 20261027 -->
+## RAM予算・workspace再利用・均等な末尾block（0.1.26-dev）
+
+Release native79、reference20、ASan/UBSan79、installed empty-PATH契約が通過。
+最終AAのDTL/DTLX完全推論16/16success・8/8科学比較exact。対応wall比はDTL0.8581 / DTLX0.8573。
+最終実行物の常設560/560success・reuse0。partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1710 |
+| GeneRax_DTL | 112/112 | 0.1771 |
+| aioi_DL | 112/112 | 0.2854 |
+| aioi_DTL | 112/112 | 0.2933 |
+| aioi_DTLX | 112/112 | 0.8987 |
+
+[修正・比較・RAM・全状態と限界](memory_budget_uniform_tail_20261027.md)。共通wall ceilingと同一消費時間/評価数を区別する。
+<!-- END MEMORY BUDGET FINAL 20261027 -->
+
+<!-- BEGIN MEMORY BUDGET AUDIT 20261027 -->
+## RAM制御・block再利用の初回候補（0.1.26-dev）
+
+Release native79、reference20、ASan/UBSan79、installed empty-PATH契約を通過。
+対応256実行は244success/12partial、128/128科学比較exact。partialは固定予算のprefixである。
+常設5手法560/560success・reuse0、partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+
+| 手法 | 成功/予定 | family平均wall秒 |
+|---|---:|---:|
+| GeneRax_DL | 112/112 | 0.1732 |
+| GeneRax_DTL | 112/112 | 0.1807 |
+| aioi_DL | 112/112 | 0.2896 |
+| aioi_DTL | 112/112 | 0.2965 |
+| aioi_DTLX | 112/112 | 0.9110 |
+
+[修正・速度・RAM・全状態と限界](memory_budget_audit_20261027.md)。共通wall ceilingと同一消費時間/評価数を区別する。
+<!-- END MEMORY BUDGET AUDIT 20261027 -->
+
+<!-- BEGIN DP REUSE CACHE 20261027 -->
+## DP再計算・cache検証の共通5手法更新（2026-10-27）
+
+既存ソースを固定し、DTL/DTLXの全体時間を比較。初回280/280成功・出力一致。独立確認と大規模8枠の打切りを全て保持。
+製品へのprototype採用はなく、既定設定は維持。native71/71、全inventory/科学出力監査と既存112入力・20family・全5手法の新規比較を実行。
+
+| 方法 | 状態 | family平均wall秒 |
+|---|---|---:|
+| GeneRax_DL | {'success': 112} / 112 | 0.1757 |
+| GeneRax_DTL | {'success': 112} / 112 | 0.1830 |
+| aioi_DL | {'success': 112} / 112 | 0.2880 |
+| aioi_DTL | {'success': 112} / 112 | 0.2943 |
+| aioi_DTLX | {'success': 112} / 112 | 0.9055 |
+
+[候補別・独立確認・全状態・限界](dp_reuse_cache_20261027.md) · [機械可読の監査](validation/dp-reuse-cache-20261027/summary.json)。
+<!-- END DP REUSE CACHE 20261027 -->
+
+<!-- BEGIN LARGE RUNTIME 20261027 -->
+## 大きい入力のwhole-command比較（2026-10-27）
+
+前回検証済みinstalled7fa4ae40…を明示し、3つの固定size-stress入力に全5手法を新規実行した。
+DNA JC100 sites/100 patterns、共通の生成balanced初期木（NJではない）、1worker、seed0、60秒wall。
+aioiは評価上限10^9、100rounds/SPR5/K24、cache既定。通常112入力の500000評価回帰とは別suiteである。
+
+| 方法 | 50種/100gene（3反復中央値） | 200種/500gene（1反復） | 1000種/10000gene（1反復） |
+|---|---:|---:|---:|
+| GeneRax DL | 1.452秒・success3/3 | 49.662秒・success1/1 | >60秒・timeout1/1 |
+| GeneRax DTL | 1.563秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+| aioi DL | 2.922秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+| aioi DTL | 2.342秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+| aioi DTLX | 8.204秒・success3/3 | >60秒・timeout1/1 | >60秒・timeout1/1 |
+
+25/25枠実行、16success/9timeout、partial/failed/missing/unavailable/late-output/cache-error/output-error0、reuse0。
+50/100の対応時間比中央値はaioi DTL/GeneRax DTL1.480、DTLX/GeneRax DTL5.411。
+大きい2条件はDTL/DTLXの完了時間比を出せず、同じ60秒を同じ速度と解釈しない。
+各サイズ1入力で合成sequenceの性能試験であり、一般的な速度・精度優位は主張しない。
+共通wall上限は同じ消費CPU、評価回数、探索量ではない。初回の引用ラベル不受理・低評価上限試行は別に保全した。
+独立監査は25key/inventory/resources、RF32、GeneRax契約7、native JC/schema/final-DTL9を通過。
+[条件・全状態・RSS](large_runtime_comparison_20261027.md) ·
+[再現suite](../benchmarks/large_runtime_20261027/README.md) ·
+[監査](validation/large-runtime-20261027/summary.json)。
+<!-- END LARGE RUNTIME 20261027 -->
+
+<!-- BEGIN DTLX SPEED VALIDATION 20261027 -->
+## DTLX速度案は未採用、最小LRU復元修正後（2026-10-27）
+
+実installed binaryによる常設112入力/20family・全5手法の新規比較。560/560正常、共通112/112、
+reuse/import0。partial/failed/timeout/missing/unavailable/late-output/cache-error各0。
+高速化prototypeは入れず、既存map型LRUの確保失敗時rollbackだけを修正した最終版である。
+
+| 手法 | 成功/予定 | normalized unrooted RF | family平均wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.1990 | 11.28 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.1997 | 11.32 |
+| aioi_DL | 112/112 | 0.133551 | 0.3159 | 6.75 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3112 | 6.78 |
+| aioi_DTLX | 112/112 | 0.086614 | 0.9563 | 8.31 |
+
+ML/JC、seed0、1thread、60秒whole-command上限、aioi評価500000/100rounds/K24/SPR5、各入力1反復。
+family内平均後に20familyを等重み集計。同じwall上限は同じ消費時間・CPU・評価数ではない。
+旧時点との時間差を修正の因果的速度効果と解釈しない。固定workのage内蔵試作は約6%短縮したが、
+対応した完了推論96コマンドは約1.14%差で3%採用基準未達だったため、製品へ採用していない。
+独立監査は560 execution keys/inventories/resources、RF1120、GeneRax契約224、
+native JC/schema/default/final-DTL336を通過。最大独立JC差1.18e-11。
+[全条件・採否・制約](dtlx_speed_validation_20261027.md) ·
+[実行suite](../benchmarks/dtlx_speed_validation_20261027/five_suite.json) ·
+[最終監査](validation/dtlx-speed-validation-20261027/summary.json)。
+<!-- END DTLX SPEED VALIDATION 20261027 -->
+
 <!-- REAL YEAST DIAGNOSIS 20261028 -->
 ## Follow-up: distinguish gene-tree prediction from history orthology (2026-10-28 JST)
 
@@ -99,6 +238,7 @@ contemporaneous speed control. All statuses/denominators and independent checks
 are linked in the readout. Existing inputs are reused; no new independent cohort
 or product inference change is claimed.
 <!-- END PREVIOUS SIX REFRESH 20261027 -->
+
 
 <!-- BEGIN TRAVERSAL LOCALITY 20261026 -->
 
@@ -1002,3 +1142,54 @@ X は X1 不一致モデルであり MSC と同一視しない。
 [独立監査](validation/interaction-publication-20261027/five-audit.json)、
 [対応性能比較・限界](interaction_optimization_20261027.md)。
 <!-- END INTERACTION PUBLICATION 0.1.24 -->
+
+
+<!-- BEGIN RECIPIENT MEANS CACHE 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 転送先平均キャッシュの隔離試作（2026-10-27、未採用）
+
+これは未採用prototypeの回帰比較であり、既定コードの最新速度への置き換えではない。
+112入力/20family・全5手法560/560成功、共通組112、reuse/import0。
+partial/failed/timeout/missing/unavailable/late-output/cache-errorは全0。
+各入力1反復、ML/JC、seed0、1thread、共通60秒上限、native評価500000/100rounds/K24/SPR5。
+family内平均後に20familyを等重み集計。同じwall上限は同じ消費時間・CPU・評価回数ではない。
+
+| 手法 | 成功/予定 | normalized unrooted RF | family平均wall秒 | peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.1842 | 11.27 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.1912 | 11.32 |
+| aioi_DL | 112/112 | 0.133551 | 0.2977 | 6.79 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3044 | 7.18 |
+| aioi_DTLX | 112/112 | 0.086614 | 0.9237 | 8.85 |
+
+固定DTLの独立確認では約1%短縮にとどまり、1000種で時間/RSSが増えたため採用しない。
+[全条件・全ペア・採否](recipient_means_cache_20261027.md) ·
+[実行protocol](validation/recipient-means-cache-20261027/five-protocol.json) ·
+[独立監査](validation/recipient-means-cache-20261027/five-audit.json)。
+<!-- END RECIPIENT MEANS CACHE 20261027 -->
+
+
+<!-- BEGIN RECURRENCE FASTPATHS 20261027 -->
+
+公開記録：以下は0.1.8-dev表示の未公開snapshotに対する履歴であり、公開版0.1.25-devの新規計時ではない。
+## 調停再帰4案の最終隔離試作（2026-10-27、未採用）
+
+112入力/20family/all-five、1反復/seed0/ML/JC/1thread、共通60秒whole-command上限、
+native500000評価/100rounds/K24/SPR5。最終通常Release試作で560/560成功、共通組112、
+reuse/import0。failed/partial/timeout/missing/unavailable/late-output/cache-errorは全0。
+全体速度の採用gateを通過しなかった未採用試作の回帰表であり、既定版の速度表を置き換えない。
+family内平均後に20familyを等重み集計。同じwall上限は同じ消費時間や評価数ではない。
+
+| 手法 | 成功/予定 | normalized unrooted RF | family平均wall秒 | family平均peak MiB |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.129993 | 0.2650 | 11.29 |
+| GeneRax_DTL | 112/112 | 0.098071 | 0.2850 | 11.33 |
+| aioi_DL | 112/112 | 0.133551 | 0.3745 | 6.76 |
+| aioi_DTL | 112/112 | 0.104577 | 0.3856 | 6.89 |
+| aioi_DTLX | 112/112 | 0.086614 | 1.1922 | 8.48 |
+
+[結果・全体性能](recurrence_fastpaths_20261027.md) ·
+[実行protocol](validation/recurrence-fastpaths-20261027/five-protocol.json) ·
+[独立監査](validation/recurrence-fastpaths-20261027/five-audit.json)。
+<!-- END RECURRENCE FASTPATHS 20261027 -->

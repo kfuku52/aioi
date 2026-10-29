@@ -1,0 +1,30 @@
+{
+  "upstream_run": "https://github.com/kfuku52/aioi/actions/runs/40489767911",
+  "base": "0a9274d868f28350fb48e1f265bd7a94907dc35a",
+  "failures": [
+    "event_decision_reference",
+    "event_sampled_reference",
+    "event_stability_reference"
+  ],
+  "cause": "Imported macOS fingerprint collector called otool on Linux after scientific checks; setup-python also exports LD_LIBRARY_PATH.",
+  "repair": "Use existing ELF collector and run native children with the same environment without LD_LIBRARY_PATH/LD_PRELOAD; retain all library/plugin hashes and numerical checks.",
+  "local_result": {
+    "exit_code": 0
+  },
+  "local_tests": 4,
+  "source": {
+    "benchmarks/generax/event_decision_verify.py": "d57b325a50eef3cbc8183df9c98ab0f17522a39c4e52a4f812d8e38d4ece979c",
+    "benchmarks/generax/fair_aa_linux_tests.py": "6442d434aed66c228deb5a0a612cb3da20142e31bb601c584b8ba7fa784b0981"
+  },
+  "command": [
+    "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+    "--test-dir",
+    "/opt/benchmark/user/repos/aioi/benchmarks/results/memory-budget-audit-20261027/release",
+    "--output-on-failure",
+    "--parallel",
+    "2",
+    "-R",
+    "^(event_(decision|sampled|stability)_reference|five_method_aa_linux_reference)$"
+  ],
+  "log_sha256": "b5aab3e87540f7f2dae907923551459de262666720ec477f0216f04245c2a025"
+}

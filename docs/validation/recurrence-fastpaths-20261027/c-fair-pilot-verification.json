@@ -1,0 +1,43 @@
+{
+  "exact": true,
+  "records": {
+    "baseline": {
+      "measurement": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/c-fair-pilot/verify-baseline",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 0.5125168339999999,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 0.18,
+        "process_peak_rss_bytes": 3866624
+      },
+      "inventory": {
+        "command.json": "4c6b52cadca49a9937fda7b40dfe380637a9c707ed7569a583430b1b394262dc",
+        "stderr.log": "0653f66d35b4e4665493502786af9b09b6c08f3e7921d068d81177fd204cd902",
+        "stdout.log": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890"
+      },
+      "sha256": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890",
+      "summary": "records=1562834 accepted=2002 rejected=1778"
+    },
+    "c": {
+      "measurement": {
+        "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/c-fair-pilot/verify-c",
+        "exit_code": 0,
+        "status": "success",
+        "wall_seconds": 0.45438283299999993,
+        "finished_before_deadline": true,
+        "resource_fallback": false,
+        "cpu_seconds": 0.17,
+        "process_peak_rss_bytes": 5193728
+      },
+      "inventory": {
+        "command.json": "2397474ab531b3c74ea04c1e1a74946e0b73c2c20dd54c2d10be0b598ddfd750",
+        "stderr.log": "588305aa2196c6f5e0ab61d50d3ea0f639fde07a7a5d9a85d6eb0b45ce8220aa",
+        "stdout.log": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890"
+      },
+      "sha256": "e8e9ccc9ea5344e02e7e7e99172f274e565bde59808f0780ea5ae81bef11f890",
+      "summary": "records=1562834 accepted=2002 rejected=1778"
+    }
+  }
+}

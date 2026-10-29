@@ -1,0 +1,29 @@
+{
+  "engine": {
+    "available": true,
+    "path": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/gradient-probe-baseline",
+    "executable_sha256": "f0fc1a3efc23165adf43f1fa28852992e68929358cee0debde8429682ad37fb8",
+    "libraries": {
+      "/opt/benchmark/user/repos/aioi/build-recurrence-baseline-20261027/lib/libhmsbeagle-cpu.41.so": "bd9eb808491fdb83b3990faa8de7299aca9250ae1b512a5753c6d0128f8b1fdc",
+      "/opt/benchmark/user/repos/aioi/build-recurrence-baseline-20261027/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+    },
+    "loader_policy": "actual_macos_LC_RPATH_and_core_relative_CPU_plugin"
+  },
+  "measurement": {
+    "folder": "/opt/benchmark/user/repos/aioi/benchmarks/results/recurrence-fastpaths-20261027/gradient-probe-validation",
+    "exit_code": 0,
+    "status": "success",
+    "wall_seconds": 0.008446749999999996,
+    "finished_before_deadline": true,
+    "resource_fallback": false,
+    "cpu_seconds": 0.0,
+    "process_peak_rss_bytes": 2441216
+  },
+  "inventory": {
+    "command.json": "497f31cd7c28ae42f9bec617f8c0d3b23b49444f3ebf5413d6e25d6fb0442069",
+    "stderr.log": "8d9399a7d0aa372f96113a47efbe48b1510eb6314aa98e74b9b161d5d6537237",
+    "stdout.log": "331c6788d7911b487533bc959cc90c84f4254d405eaf77e9164dc7a981d02f98"
+  },
+  "source_sha256": "4d13df1183d47aa04394c604923caabe04623c1208bc0dfb78306cf897d8dd4d",
+  "note": "Baseline-only boundary derivative convergence diagnostic; no speed claim"
+}

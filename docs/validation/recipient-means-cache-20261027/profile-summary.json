@@ -1,0 +1,178 @@
+{
+  "planned": 20,
+  "statuses": {
+    "success": 20
+  },
+  "checks": [
+    {
+      "cell": "DTL-s8-g16-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 840,
+        "joins": 288,
+        "recipient_seconds": 6.211400000000001e-05,
+        "linear_solve_seconds": 0.00019459200000000002
+      },
+      "candidate": {
+        "recipient_calls": 496,
+        "joins": 288,
+        "recipient_seconds": 5.2877e-05,
+        "linear_solve_seconds": 0.000192794
+      }
+    },
+    {
+      "cell": "DTL-s32-g64-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 908,
+        "joins": 376,
+        "recipient_seconds": 0.000533693,
+        "linear_solve_seconds": 0.001102001
+      },
+      "candidate": {
+        "recipient_calls": 532,
+        "joins": 376,
+        "recipient_seconds": 0.000376208,
+        "linear_solve_seconds": 0.0007927870000000001
+      }
+    },
+    {
+      "cell": "DTL-s50-g100-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 530,
+        "joins": 224,
+        "recipient_seconds": 0.000180328,
+        "linear_solve_seconds": 0.000333033
+      },
+      "candidate": {
+        "recipient_calls": 342,
+        "joins": 224,
+        "recipient_seconds": 0.000150089,
+        "linear_solve_seconds": 0.000330871
+      }
+    },
+    {
+      "cell": "DTL-s128-g128-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 846,
+        "joins": 378,
+        "recipient_seconds": 0.000935068,
+        "linear_solve_seconds": 0.007534816000000001
+      },
+      "candidate": {
+        "recipient_calls": 660,
+        "joins": 378,
+        "recipient_seconds": 0.0008068750000000001,
+        "linear_solve_seconds": 0.002626352
+      }
+    },
+    {
+      "cell": "DTL-s64-g128-comb-nni",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 15458,
+        "joins": 7678,
+        "recipient_seconds": 0.0075327300000000005,
+        "linear_solve_seconds": 0.017498837
+      },
+      "candidate": {
+        "recipient_calls": 7844,
+        "joins": 7678,
+        "recipient_seconds": 0.0053786680000000005,
+        "linear_solve_seconds": 0.016297445
+      }
+    },
+    {
+      "cell": "DTL-s1000-g1000-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 2061,
+        "joins": 1005,
+        "recipient_seconds": 0.011995662,
+        "linear_solve_seconds": 0.057821543
+      },
+      "candidate": {
+        "recipient_calls": 2052,
+        "joins": 1005,
+        "recipient_seconds": 0.015266630000000002,
+        "linear_solve_seconds": 0.056503608000000004
+      }
+    },
+    {
+      "cell": "DTL-s32-g64-spr",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 1860,
+        "joins": 852,
+        "recipient_seconds": 0.000319747,
+        "linear_solve_seconds": 0.0008617490000000001
+      },
+      "candidate": {
+        "recipient_calls": 1008,
+        "joins": 852,
+        "recipient_seconds": 0.00025229500000000004,
+        "linear_solve_seconds": 0.0009367290000000001
+      }
+    },
+    {
+      "cell": "DTL-s128-g128-small-cache",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 16346,
+        "joins": 8128,
+        "recipient_seconds": 0.010854179,
+        "linear_solve_seconds": 0.058764847
+      },
+      "candidate": {
+        "recipient_calls": 16346,
+        "joins": 8128,
+        "recipient_seconds": 0.012690943000000001,
+        "linear_solve_seconds": 0.058990624000000005
+      }
+    },
+    {
+      "cell": "DTLX-s50-g100-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 1890,
+        "joins": 904,
+        "recipient_seconds": 0.0005754880000000001,
+        "linear_solve_seconds": 0.0010267030000000001
+      },
+      "candidate": {
+        "recipient_calls": 702,
+        "joins": 904,
+        "recipient_seconds": 0.000336883,
+        "linear_solve_seconds": 0.0010363
+      }
+    },
+    {
+      "cell": "DL-s50-g100-roots",
+      "success": true,
+      "exact_scores": true,
+      "baseline": {
+        "recipient_calls": 448,
+        "joins": 224,
+        "recipient_seconds": 0.00016300800000000002,
+        "linear_solve_seconds": 0.000168128
+      },
+      "candidate": {
+        "recipient_calls": 448,
+        "joins": 224,
+        "recipient_seconds": 0.00019274800000000002,
+        "linear_solve_seconds": 0.00012114200000000001
+      }
+    }
+  ]
+}

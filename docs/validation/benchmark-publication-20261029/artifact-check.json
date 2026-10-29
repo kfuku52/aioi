@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "destination": "origin/main",
+  "pre_push_main": "bfb5a0a70ae60f486699951509bde0deac7a5533",
+  "version": "0.1.28-dev",
+  "preserved_original_task_files": 246,
+  "python_sources_compiled": 44,
+  "json_files_parsed": 87,
+  "csv_rows_checked": 108546,
+  "delivery_hash_inventories": {
+    "real-yeast-20261027-v1": 40,
+    "real-yeast-diagnosis-20261027-v1": 28
+  },
+  "original_bundle_files": 21,
+  "native_version_only_files": [
+    "CMakeLists.txt",
+    "src/cli/analysis.cpp",
+    "src/cli/main.cpp",
+    "src/io/validation.cpp",
+    "src/reconciliation/dl_derivation.cpp",
+    "src/reconciliation/history_document.cpp",
+    "src/search/nni.cpp",
+    "src/sequence/likelihood.cpp"
+  ],
+  "new_inference_change": false,
+  "new_timing_measurement": false
+}

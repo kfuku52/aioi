@@ -1,0 +1,22 @@
+{
+  "schema": "aioi-five-method-suite-1",
+  "description": "\u56fa\u5b9a\u3055\u308c\u305f\u56de\u5e30\u6bd4\u8f03\u3002\u65e2\u5b58\u30b3\u30db\u30fc\u30c8\u306e\u518d\u5229\u7528\u3067\u3042\u308a\u3001\u65b0\u3057\u3044\u672a\u4f7f\u7528\u30c7\u30fc\u30bf\u3067\u306f\u306a\u3044\u3002",
+  "sources": [
+    {
+      "directory": "benchmarks/results/inside-reuse-heldout",
+      "select": "all",
+      "namespace": "inside"
+    },
+    {
+      "directory": "benchmarks/results/generax-ml-heldout",
+      "select": "DL-first-four-families",
+      "namespace": "dl"
+    }
+  ],
+  "budget_seconds": 60.0,
+  "aioi_total_cap": 500000,
+  "repetitions": 1,
+  "seed": 0,
+  "spr_radius": 5,
+  "timing_epoch": "memory-budget-20261027-final-default"
+}

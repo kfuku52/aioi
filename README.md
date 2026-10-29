@@ -14,13 +14,19 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.23-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.28-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
 It is not the completed specification.
 
 [Candidate selection and numerical validation](docs/candidate_selection_performance_20261026.md) records the current changes, measurements and limits.
+RAM-budget cache maintenance and its verification are recorded in the
+[efficiency study](docs/efficiency_three_20261028.md) and
+[0.1.27 delivery checks](docs/efficiency_publication_20261029.md).
+The [0.1.28 evidence publication](docs/benchmark_evidence_publication_20261029.md)
+adds the 120-family simulations and 200-family yeast comparison, measured with
+0.1.24-dev, plus the T/X diagnostic follow-up and archived verification records.
 
 Numerical models: DNA JC/HKY/GTR and AA LG/WAG, conditional-mean Gamma and invariant sites;
 dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.
@@ -139,6 +145,9 @@ For future inference runs, `infer --progress-log run.progress.jsonl
 local and cumulative evaluations, incumbent likelihood/gains and process RSS.
 Long evaluations report the age of the last safe numerical snapshot.
 See [progress fields and limits](docs/inference_progress.md).
+`infer` / `evaluate --memory-limit 64GiB` plans a whole-process RAM budget,
+automatically sizes reconciliation caches and streams site patterns when needed.
+See [memory budgeting, supported modes and RSS limits](docs/memory_budget.md).
 Inclusive phase times overlap, while exclusive times partition the measured
 window. See [profiling and scaling](docs/dtlx_timing_scaling.md) for interpretation,
 overhead controls and the separate fixed-work `aioi_timing_benchmark`.

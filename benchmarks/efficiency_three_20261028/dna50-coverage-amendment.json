@@ -1,0 +1,31 @@
+{
+  "registered_at_utc": "2026-10-28T00:34:47.847637+00:00",
+  "reason": "The complete8-tip DTL scans and fixed-root prefixes do not activate observed-root-budget reclamation; add the existing typical50-species/100-gene control for complete transfer/rate/eta optimization coverage.",
+  "selection": "Existing input selected by dimensions and phase coverage, not accuracy or candidate runtime.",
+  "cell": {
+    "id": "scale:s50-g100",
+    "family": "scale:s50-g100",
+    "species": 50,
+    "genes": 100,
+    "sites": 100,
+    "paths": {
+      "species": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/species.nwk",
+      "mapping": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/mapping.tsv",
+      "initial": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/initial.nwk",
+      "alignment": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/alignment.fasta",
+      "truth": "benchmarks/results/large-runtime-20261027/source-safe/data/s50-g100/truth.nwk"
+    },
+    "sha256": {
+      "species": "cfe629f6710d73a37606c91ae336a2b8a48000b335d960e49abdc06af64bf1b8",
+      "mapping": "78dd9954835b41c76d560259663b3ff366a0a9726660d015393a2433900f01dc",
+      "initial": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc",
+      "alignment": "778462f4e9cd273ae51e6eacc1b0f375c61aa6ba09e0dc4990f7d7aa93e89015",
+      "truth": "b0cec800d2f2f1a0ae13c1e00645ca1ce6488cb3ab20a68aa52ba3445f80a5dc"
+    }
+  },
+  "datatype": "dna",
+  "model": "JC",
+  "memory_limit": "128MiB",
+  "design": "All four variants, DTL/DTLX ML, all roots/SPR5/K24,100rounds/10^9 evaluations, CPU1/seed0,120s wall,1warmup+3 repeats; retain all existing AA panels and limits.",
+  "adoption": "Supplementary mechanism coverage; preserve the original gates, and require independent confirmation for any proposed adoption."
+}
