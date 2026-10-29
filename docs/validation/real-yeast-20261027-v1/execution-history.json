@@ -1,0 +1,83 @@
+[
+  {
+    "job": "130661728",
+    "phase": "tool-version check",
+    "outcome": "passed"
+  },
+  {
+    "job": "130661901.1-340",
+    "phase": "common alignment",
+    "outcome": "340 completed;323 QC pass,17 QC excluded"
+  },
+  {
+    "job": "130661934",
+    "phase": "initial seal",
+    "outcome": "failed before inference: undefined SGE_TASK_ID handling"
+  },
+  {
+    "job": "130662090.1-4",
+    "phase": "initial pilot submission",
+    "outcome": "blocked before inference: missing protocol"
+  },
+  {
+    "job": "130662249",
+    "phase": "second seal",
+    "outcome": "inputs sealed; engine audit required static ELF inventory support"
+  },
+  {
+    "job": "130662347.1-4",
+    "phase": "second pilot submission",
+    "outcome": "blocked before inference: missing protocol"
+  },
+  {
+    "job": "130662375",
+    "phase": "engine seal",
+    "outcome": "passed"
+  },
+  {
+    "job": "130662476.1-4",
+    "phase": "pilot inference",
+    "outcome": "224/224 success"
+  },
+  {
+    "job": "130662523",
+    "phase": "initial pilot audit",
+    "outcome": "224 science outputs pass;80/140 heldout groups failed native quoted-Newick compatibility"
+  },
+  {
+    "job": "130662898.1-4",
+    "phase": "all-method safe-Newick reevaluation",
+    "outcome": "280/280 train/test commands success"
+  },
+  {
+    "job": "130663039",
+    "phase": "pilot audit after evaluator repair",
+    "outcome": "passed;224 exact inference keys/inventories,140 frozen train/test groups"
+  },
+  {
+    "job": "130663385.1-200",
+    "phase": "confirmation",
+    "outcome": "completed;200/200 tasks exit0;15400/15400 inference commands success;maximum24 concurrent families",
+    "submission_outcome": "submitted;maximum24 concurrent families"
+  },
+  {
+    "job": "130663450",
+    "phase": "initial serial untimed merge",
+    "outcome": "canceled only postprocessing for IO-parallel verification;exit137;inference outputs unchanged"
+  },
+  {
+    "job": "130665823",
+    "phase": "postprocessing equivalence proof",
+    "outcome": "passed;224 scientific rows,28 family rows,140 heldout groups equal original serial outputs"
+  },
+  {
+    "job": "130666091",
+    "phase": "IO-parallel merge,full audit,report",
+    "outcome": "exit0;15400 inventories/keys and347600 files verified;6991/7000 strict heldout checks;all9 failures retained"
+  },
+  {
+    "job": "none",
+    "phase": "independent local validation and rounding diagnosis",
+    "outcome": "1400 final-G reconstructions;343 intervals;6 primary and6 block contrasts;121 boxes;15400 tree hashes;200 CPU allocations passed;9 branch serialization differences at most4e-10 preserved separately"
+  }
+]

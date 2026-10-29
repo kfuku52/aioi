@@ -1,0 +1,33 @@
+{
+  "schema": "aioi-latest-six-refresh-1",
+  "registered_at": "2026-10-27T01:29:36.605484+00:00",
+  "commit": "354f58aae045f08a61220539c7e462933005a6c9",
+  "version": "0.1.24-dev",
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DLX",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "decision": "Exactly one standard ML configuration per model; X penalty0 and event companion off; no calibration or variant selection.",
+  "cohort": "Same48 prior confirmation families, IID24/stress24; a refreshed regression comparison, not a new independent cohort.",
+  "config": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/repos/aioi/benchmarks/results/dtlx-stability-20261027/confirmation",
+        "select": "all",
+        "namespace": "confirmation"
+      }
+    ],
+    "budget_seconds": 60,
+    "aioi_total_cap": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0
+  },
+  "chart_grain": "One family; runtime is the median of3 measured repetitions. F1/recall boxes use common truth-positive subsets; undefined precision is missing, not zero.",
+  "cohort_input_manifest_sha256": "6d39d42210487c3fff926dbe0d43c7920a0d26ab7fc83fd02fed8c056ff8460a",
+  "original_protocol_sha256": "ecc6cf2deba6294e79d4bfa99982a6da3394b2b04bc3580a329305717966bb21"
+}

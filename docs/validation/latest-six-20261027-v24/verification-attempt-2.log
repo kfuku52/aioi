@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/latest_six_refresh.py", line 304, in <module>
+    verify(base)
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/latest_six_refresh.py", line 260, in verify
+    if r['method'] in ('aioi_DL', 'aioi_DLX') and (state['transfer'] != 0 or r['events']['T']['predicted_events']):
+                                                                             ~~~~~~~~~~~^^^^^
+KeyError: 'T'

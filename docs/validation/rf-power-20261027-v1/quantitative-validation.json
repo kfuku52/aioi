@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "completion_rows": 4320,
+  "family_rows": 1440,
+  "event_rows": 7200,
+  "event_ratio_checks": 43200,
+  "box_values": 34001,
+  "box_groups": 420,
+  "common_families": {
+    "challenging": 120,
+    "moderate": 120
+  },
+  "independent_checks": "scalar ratios, count identities, family timing medians, scalar DCS covariance, inclusive quartiles and whiskers, truth-positive subsets and actual planned denominators"
+}

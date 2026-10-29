@@ -1,0 +1,10 @@
+#!/bin/bash
+set -euo pipefail
+diag_work="$HOME/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset LD_LIBRARY_PATH LD_PRELOAD
+: "${TMPDIR:?Grid Engine node-local TMPDIR required}"
+exec "$HOME/benchmark_work/aioi-rf-power-20261027-v1/dev/bin/python" -u "$diag_work/real_yeast_boundary_probe.py" \
+ --evidence "$diag_work/evidence.sqlite" \
+ --source-base "$HOME/benchmark_work/aioi-real-yeast-20261027-v1/run" \
+ --output "$diag_work/boundary-probe.sqlite"

@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/latest_six_refresh.py", line 275, in <module>
+    verify(base)
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/latest_six_refresh.py", line 247, in verify
+    r['topology'] = metrics(Path(d['paths']['truth']).read_text(), path.read_text())
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/trees.py", line 82, in metrics
+    a, b = summary(truth), summary(estimate); assert a[0] == b[0]
+           ^^^^^^^^^^^^^^
+  File "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/trees.py", line 57, in summary
+    nodes, root = tree; labels, clades = leaf_sets(tree)
+    ^^^^^^^^^^^
+ValueError: too many values to unpack (expected 2)

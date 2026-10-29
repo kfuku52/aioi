@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "rows": 15400,
+  "output_files": 347600,
+  "all_original_inventory_and_key_checks_retained": true,
+  "inventory_workers": 8,
+  "inference_commands_changed": false,
+  "results_sha256": "460677387c972c9726c3263b951aa8210a553631890b8c2ef9110da7f98528e2",
+  "script_sha256": "6b6e9f54d4dba71fc72b4eb0eb5a9457cf5b326f596514d9dac52c0e82e8f36e"
+}

@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-10-27T14:39:25.361218+00:00",
+  "scope": "Before confirmation diagnosis execution; no native model or cohort change",
+  "refinements": [
+    "Use each CV fit eta, not full-data eta, for predictive associations",
+    "Retain printed-score rounding bounds; do not classify rounding-sized differences as gains/losses",
+    "IQ-TREE is unrooted and has no reported reconciliation root: explicitly N/A",
+    "Verify DTLX achieved eta=0 boundary against standalone DTL",
+    "GeneRax source confirms stats are libpllLL then recLL and parameter order is D,L,T"
+  ],
+  "files": {
+    "real_yeast_archive_export.py": "e78b730104fee6c7c03e29f63645977a6f6bdae930f4cef75a147d1bcf6dfff4",
+    "real_yeast_diagnose.py": "c463ac4fe114ae731475674ae236485359da8bb5d9c843b8b2e29f02f08c6c64",
+    "real_yeast_diagnosis_report.py": "d93ca9a689187d12bc1544f96ad3a76350efc965f91435f4815003da7555c22f",
+    "real_yeast_diagnosis_verify.py": "87b856eda1d00d05b21e3525cead3d372a53e91d4883a74489f6e3e7926a3bb0",
+    "real_yeast_diagnosis_tests.py": "bafd24a5ec94107e7ea03f1f01d801dd981dc0d34545365a6d7b385742ee37ed"
+  },
+  "database_sha256": "ae0dc2cc90b408bcc1256a16955297894c6dc3551a027ba24493a5cbc3308ee7",
+  "database_bytes": 229228544
+}

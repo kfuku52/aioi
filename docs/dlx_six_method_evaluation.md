@@ -1,5 +1,7 @@
 # DLX実装と6手法のイベント精度比較
 
+[最新0.1.24-dev・独立120家族の6モデルboxplot](rf_power_benchmark_20261027.md)。以下は元の歴史的cohortの結果を保持したもの。
+
 > この結果は公開前の凍結0.1.8-devによる歴史的な実験であり、0.1.22-devの再実行結果ではない。生のrun・build・全source snapshotはローカルのignored成果物として保持し、ここではprotocol・summary・hash manifest・監査と図を公開する。公開版の配送検証は[公開チェック](event_inference_publication_20261027.md)を参照。
 
 DLXはDLに比べ、DのF1が0.595→0.641、D個数MAEが0.576→0.292へ改善した。低DCSの優先的削除も支持された。一方、DTLX対DTLの低DCS選択性の95%区間は0を含み、この比較での仮説の支持は弱い。DTLXはD/XのF1が6手法中最大だが、T2のF1はDTLの0.210より低い0.179だった。X個数MAEもゼロ予測より改善せず、すべてのイベントで有利という結果ではない。最速はGeneRax DL/DTLである。

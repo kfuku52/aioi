@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "finished_at": "2026-10-27T09:22:09.521383+00:00",
+  "checks": {
+    "inventories_and_keys": 15400,
+    "scientific_outputs": 15400,
+    "heldout_frozen_train_test": 6991
+  },
+  "rows": 15400,
+  "family_rows": 1400,
+  "planned_families": 200,
+  "measured_statuses": {
+    "success": 14000
+  },
+  "warmup_statuses": {
+    "success": 1400
+  },
+  "heldout_statuses": {
+    "success": 6991,
+    "evaluation-error": 9
+  },
+  "all_expected_rows_visible": true,
+  "inputs_verified": 5508,
+  "pipeline_files_verified": 13,
+  "raw_results_sha256": "460677387c972c9726c3263b951aa8210a553631890b8c2ef9110da7f98528e2",
+  "script_sha256": "8498f707fb5169c06cd3ce860daded9c7d53bab5b742b595f8be157974f729c4",
+  "inventory_workers": 8,
+  "heldout_verification_workers": 8,
+  "scope": "External reference agreement; no real-data event truth, T/X recall or whole-event FPR asserted"
+}

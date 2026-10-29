@@ -1,0 +1,22 @@
+#!/bin/bash
+set -euo pipefail
+work="$HOME/benchmark_work/aioi-rf-power-20261027-v1"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset LD_LIBRARY_PATH LD_PRELOAD
+export CC=/usr/local/package/gcc/13.2.0/bin/gcc
+export CXX=/usr/local/package/gcc/13.2.0/bin/g++
+export PATH="$work/dev/bin:/usr/local/package/gcc/13.2.0/bin:$PATH"
+cd "$work/repo"
+base=benchmarks/results/rf-power-20261027-v1
+"$work/dev/bin/python" -c 'import json,sys; from pathlib import Path; assert json.loads((Path(sys.argv[1])/"release/receipt.json").read_text())["status"]=="pass"' "$base"
+/usr/bin/patch -p1 -d "$work/deps/generax" < "$work/repo/benchmarks/generax/generax-2.1.3-release-side-effects.patch"
+cmake -S "$work/deps/generax" -B "$work/generax-build" \
+  -DCMAKE_BUILD_TYPE=Release -DDISABLE_MPI=ON \
+  -DCMAKE_CXX_FLAGS=-Wl,-rpath,/usr/local/package/gcc/13.2.0/lib64 \
+  > "$work/logs/generax-configure.log" 2>&1
+cmake --build "$work/generax-build" --parallel 4 > "$work/logs/generax-build.log" 2>&1
+"$work/dev/bin/python" benchmarks/generax/rf_power_run.py portable --directory "$base"
+"$work/dev/bin/python" benchmarks/generax/rf_power_run.py feasibility --directory "$base" \
+  --aioi "$base/release/build/aioi" --generax "$work/generax-build/bin/generax"
+"$work/dev/bin/python" benchmarks/generax/rf_power_run.py seal --directory "$base" \
+  --aioi "$base/release/build/aioi" --generax "$work/generax-build/bin/generax"

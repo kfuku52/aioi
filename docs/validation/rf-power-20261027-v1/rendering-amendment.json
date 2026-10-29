@@ -1,0 +1,13 @@
+{
+  "schema": "aioi-rf-power-rendering-amendment-1",
+  "recorded_at": "2026-10-27T04:51:24.678674+00:00",
+  "reason": "Annotate degenerate zero DCS quartiles and shorten GeneRax to defined GRax label in dense event panels",
+  "original_renderer_sha256": "d5806a4082762c5bc3b4dc0aab11e8dce436161c429817399a67a75a9263018f",
+  "final_renderer_sha256": "58cbfd4f3625fa27199ce296c01099085c4458f9e71a1655bec91d5a842e9b29",
+  "final_renderer_platform": "macOS-27.0.1-arm64-arm-64bit",
+  "original_HPC_images_preserved_in": "analysis-artifacts.tar.gz",
+  "box_statistics_exactly_unchanged": true,
+  "all_34001_boxplot_values_byte_exact": true,
+  "axis_ranges_exactly_unchanged": true,
+  "inference_and_timing_unchanged": true
+}

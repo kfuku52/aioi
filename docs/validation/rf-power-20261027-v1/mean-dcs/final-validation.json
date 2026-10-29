@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "reviewed_PNGs": [
+    "rf-power-20261027-v1-point-mean-dcs-challenging.png",
+    "rf-power-20261027-v1-box-mean-dcs-challenging.png",
+    "rf-power-20261027-v1-mean-dcs-detail-challenging.png",
+    "rf-power-20261027-v1-point-mean-dcs-moderate.png",
+    "rf-power-20261027-v1-box-mean-dcs-moderate.png",
+    "rf-power-20261027-v1-mean-dcs-detail-moderate.png"
+  ],
+  "PNG_hashes_unchanged_since_visual_review": true,
+  "independent_box_groups": 72,
+  "old_non_DCS_box_groups_unchanged": 60,
+  "local_document_links_checked": 70,
+  "frozen_pipeline_files_unchanged": 12,
+  "native_build_omitted": "Analysis/presentation only; no native inference source changed",
+  "metric_update": "post hoc descriptive; original RF contrasts unchanged"
+}

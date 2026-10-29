@@ -1,3 +1,105 @@
+<!-- REAL YEAST DIAGNOSIS 20261028 -->
+## Follow-up: distinguish gene-tree prediction from history orthology (2026-10-28 JST)
+
+The [post hoc200-family diagnosis](real_yeast_diagnosis_20261027.md) preserves
+the registered common-G/DL endpoints below, but identifies their interpretation
+limit for T/X models. From reported speciation events, reference ortholog F1 is
+GeneRax DL70.47%, DTL74.00%; aioi DL71.90%, DLX74.00%, DTL74.52%, DTLX76.23%.
+These are external-reference agreements, not true event accuracy or replacement
+preregistered endpoints. The T models gain recall while losing precision; e.g.
+aioi DL→DTL recall79.45→88.27%, precision70.73→66.75%. Predictive generalization
+remains a separate concern, especially the original DLX held-out deficit.
+
+Fixed-state probing confirms an optimizer weakness:174/1200 native DTL fits
+(30 full,144 CV;88 of200 families) score below their matched DL state. All174
+and20 deterministic controls were rescored under DL and DTL at T=0. All388
+calls succeeded; boundary score difference0, maximum original-state replay
+error3.64e-12. Retaining the achieved DL state is therefore a concrete proposed
+DTL improvement, not an already implemented accuracy/runtime gain. DLX and
+DTLX already retain their non-X boundaries in all1200 fits per model here.
+
+No new inference optimizer or native source changes.66800 archived members are
+held in one compressed-BLOB SQLite; a second DB retains fixed-probe stdout.
+No archive members or per-evaluate outputs were expanded onto shared storage.
+Independent verification covers1200 S-event histories,149 intervals,36 boxes,
+and all66800 BLOB hashes. Historical simulator studies remain separate.
+
+<!-- REAL YEAST 20261027 -->
+## Registered real-yeast comparison, 0.1.24-dev (2026-10-27 JST)
+
+The separate [200-family empirical study](real_yeast_benchmark_20261027.md)
+compares GeneRax DL/DTL, aioi DL/DLX/DTL/DTLX and sequence-only IQ-TREE2.4.0.
+YGOB-derived POInT yeast CDS and synteny phasing are external evidence, not
+complete event truth. The prospectively selected sample contains100 single-copy
+and100 multi-copy families from11 genomes; four additional pilot families are
+disjoint. One DTLX setting; common WAG/alignment/NJ starts, one pinned CPU,
+180s whole-command ceilings, fresh executions for every method.
+
+All15400 inference commands succeeded (1400 warmups and14000 measured/profile
+commands). Shirokane Grid Engine array130663385 ran at most24 families on node-895a5.
+Synteny-reference F1 uses all200 common families: GeneRax DL70.47%, DTL60.27%;
+aioi DL71.90%, DLX67.58%, DTL60.90%, DTLX60.50%; IQ-TREE50.75%.
+Corresponding mean wall times are2.32/2.27/4.74/9.95/4.67/9.90/4.60s,
+after taking each family's median of three measured full-data runs.
+
+All14000 auxiliary train/test processes exited successfully. Frozen exact
+branch equality passed6991/7000 folds; nine IO-precision differences of at most
+4e-10 remain visible as evaluation errors. Prediction's primary common cohort
+is198 families; a separate200-family rounding sensitivity preserves the mean
+contrast directions. Six preregistered contrasts use99.1667% family-bootstrap
+intervals. DLX−DL is lower for F1 and held-out prediction; DTLX−DTL and aioi
+DTL−GeneRax DTL intervals include0. No equivalence or true T/X recall is claimed.
+
+Independent verification reconstructed1400 final trees,343 intervals, six
+primary and six block contrasts,121 box groups,15400 frozen tree hashes and200
+CPU allocations. Native171 source hashes and binaries are unchanged; earlier
+native71/71 and reference91/91 evidence is inherited. Point/error-bar and box
+figures include denominators, linear wall axes, and no individual/outlier marks.
+Historical simulation results below remain a separate suite.
+
+<!-- RF POWER 20261027 -->
+## Independent 120-family RF confirmation, 0.1.24-dev (2026-10-27 JST)
+
+The [registered six-method study](rf_power_benchmark_20261027.md) compares GeneRax DL/DTL and aioi DL/DLX/DTL/DTLX on120 new independent families. Both50/100-site profiles have120/120 common successful families. The profiles are paired, not240 independent families. Difficulty was chosen using only NJ trees from24 separate pilot families. Exactly one standard ML DTLX configuration; penalty0, companion off.
+
+Fresh Linux results for all six methods:4320/4320 measured commands and1440/1440 warmups succeeded. Partial/failed/timeout/late-output/output-error/missing are all0. One warmup+3 measured repetitions; accuracy uses prespecified repetition0 and runtime the family median of3 attempts. Shirokane Grid Engine array130654448 ran at most24 families concurrently on one EPYC9654 host; each family used one allocated/pinned CPU with six methods serially. Both binaries use GCC13.2 Release.120s whole-command ceilings do not match consumed CPU or likelihood counts. Native allowance10000000 evaluations/1000 rounds/K24/SPR5/seed0.
+
+| Method · challenging50 sites | mean nRF ↓ | T2 micro F1 ↑ | D recall ↑ | X recall ↑ | family-median wall s ↓ |
+|---|---:|---:|---:|---:|---:|
+| GeneRax_DL | 0.14534 | 0.0000 | 0.5836 | 0.0000 | 0.2893 |
+| GeneRax_DTL | 0.10762 | 0.2165 | 0.5985 | 0.0000 | 0.2982 |
+| aioi_DL | 0.13800 | 0.0000 | 0.6134 | 0.0000 | 0.3617 |
+| aioi_DLX | 0.11129 | 0.0000 | 0.5985 | 0.2867 | 1.2602 |
+| aioi_DTL | 0.10793 | 0.2340 | 0.6468 | 0.0000 | 0.6732 |
+| aioi_DTLX | 0.09492 | 0.2561 | 0.6468 | 0.2238 | 3.4025 |
+
+Paired stratified family bootstrap10000 draws: DTLX−DTL mean nRF−0.01300,98.75% interval[−0.02242,−0.00442]; DLX−DL−0.02671,[−0.04049,−0.01447]. These are the preregistered four-contrast Bonferroni intervals. aioi DTL−GeneRax DTL0.00031,[−0.01330,0.01364]. Event recall denominators: D72,T34,T2 31,Lobs74,X58 common truth-positive families; micro counts also retain truth-zero families. Mean DCS, X recall and runtime remain distinct readouts.
+
+Independent verification:5760 exact inventories/keys,2880 rooted/unrooted RF checks,960 native likelihood states; max absolute sequence error7.96e−13 and reconciliation error1.71e−13. All repeated scientific states agree. Linux delivery passed native71/71, reference-enabled91/91, install/version. Three initial reference tests failed at the macOS identity collector; an explicit GNU collector connection repaired the benchmark helper and the full reference suite passed. Native source171 hashes still match published0.1.24.
+
+This new16-species/12–24-gene suite is separate from the historical112-input/20-family standing regression and prior48-family refresh. Model origins/recipients/search/stopping rules differ across tools; shared-node load remains. All statuses, source/engine/input receipts, full event metrics and linear, whisker-range boxplots are linked in the readout.
+Presentation-only update: the [mean-DCS readout](rf_power_mean_dcs_20261027.md) replaces relative removal selectivity in the main point and box plots. The mean within each reported-D-positive family is averaged over the common all-six subset (64/67 families); no-D is undefined. Separate final-G species-overlap means use the same75 multi-copy families and each reported reconciliation root. All120-family D counts/precision/recall accompany support. DCS is not accuracy. All1440 outputs and3437 reported-D scores were checked, and96 family-bootstrap intervals independently reproduced. Original inference, timing and registered RF contrasts are unchanged.
+
+<!-- END RF POWER 20261027 -->
+
+<!-- PREVIOUS SIX REFRESH 20261027 -->
+## Previous six-model event benchmark, 0.1.24-dev (2026-10-27 JST)
+
+The current [six-model readout and boxplots](dtlx_event_stability_20261027_n48.md)
+replace the prior multi-variant entrypoint. GeneRax DL/DTL reuse288 exact verified
+historical measured rows; aioi DL/DLX/DTL/DTLX contribute576 fresh measured rows.
+One standard ML DTLX configuration (penalty0, companion off), no variant selection.
+The unchanged48-family cohort has IID24/stress24; common complete families
+48/48. This explicit extension is distinct from
+the inherited112-input/20-family standing panel, whose historical records remain.
+One warmup+3 repeats; family-level timing medians;1 worker;60s whole-command
+ceiling; native10000000 evaluations/1000rounds/SPR5/seed0. Equal ceilings do not
+match consumed CPU or likelihood counts. Cached GeneRax timings are not a new
+contemporaneous speed control. All statuses/denominators and independent checks
+are linked in the readout. Existing inputs are reused; no new independent cohort
+or product inference change is claimed.
+<!-- END PREVIOUS SIX REFRESH 20261027 -->
+
 <!-- BEGIN TRAVERSAL LOCALITY 20261026 -->
 
 ## DLX/event-inference publication, 0.1.22-dev (2026-10-27 JST)

@@ -1,0 +1,22 @@
+{
+  "stage": "prospective implementation checks",
+  "native_inference_changed": false,
+  "checks": [
+    "Python syntax",
+    "standard-code translation and internal-stop rejection",
+    "AA-NJ and alternative binary-tree taxa",
+    "RF independent split agreement",
+    "DL-root orientation invariance",
+    "nontrivial synteny-pair classification"
+  ],
+  "files": {
+    "real_yeast_20261027_design.json": "e78ced1fc47668fd16ef148370f8ca1b0a4a06e0f485a9078c8940c0d48f4903",
+    "real_yeast_data.py": "44f5c8064fce774d9c41178a162857a91267c8bcd9f4ca5a20a5afeec42d2321",
+    "real_yeast_run.py": "4688f708b71703b0a94514253285c74233e4c222a5a1a6a217bec431021665da",
+    "real_yeast_metrics.py": "87d1418ba9077307ab4c0d0544fb62196710eac23d0ad5ef86ffda04187b65b1",
+    "real_yeast_analyze.py": "0953a260e6b186330ec3cbc2ffa6a0d682550697fa642d4d09c31e1f9e625c4f",
+    "real_yeast_report.py": "b29d66fb2c9e94878996947dabffb7d5acb8e57d70a78d1dfad5321f27ef499e",
+    "real_yeast_family.sge": "2f770ee03b74d5d543fc4c7fc5e566a8514c058494bb5965261a2d74fa943b80",
+    "real_yeast_align.sge": "4fd7ab393c989bdd81b2d47122901124b140f6eab55ae813527ae1a3986495a4"
+  }
+}

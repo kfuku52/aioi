@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-10-27T14:52:46.663804+00:00",
+  "stage": "After initial descriptive outputs; explicitly exploratory",
+  "changes": [
+    "Add paired contrasts for the already-planned native-event F1 and same-H/root decoder difference",
+    "Third history panel holds H and root fixed to isolate the decoder; all five original views remain in tables",
+    "Replace code-key legend strings with reader labels"
+  ],
+  "original_summary_sha256": "c55530ab0a716df647104c8d567e3f85ed054883e540407b4cbfb63ff8d96b99",
+  "inference_changed": false
+}

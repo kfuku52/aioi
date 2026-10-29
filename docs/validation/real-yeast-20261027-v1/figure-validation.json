@@ -1,0 +1,417 @@
+{
+  "status": "passed",
+  "axes": [
+    {
+      "kind": "point",
+      "metric": "pair_F1",
+      "limits": [
+        0.4486542592889932,
+        0.7727709632838017
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "heldout_delta",
+      "limits": [
+        -0.003418908327537913,
+        0.03190981105702052
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "DCS_G",
+      "limits": [
+        0.347922956986532,
+        0.7251080313943002
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "wall",
+      "limits": [
+        0,
+        12.065487780780233
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "rss_MiB",
+      "limits": [
+        0,
+        16.32118384765625
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "reference_RF",
+      "limits": [
+        0.1723884754316246,
+        0.5218518476359383
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "pair_precision",
+      "limits": [
+        0.65580941901465,
+        0.7415098121740895
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "pair_recall",
+      "limits": [
+        0.3728314713406673,
+        0.876327599741097
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "DCS_low_fraction",
+      "limits": [
+        0.22647000000000006,
+        0.7571936904761905
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "sequence_instability_RF",
+      "limits": [
+        0.12430275229712238,
+        0.370251978561222
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "initial_instability_RF",
+      "limits": [
+        -0.012642913830794248,
+        0.16564867723556115
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "taxon_instability_RF",
+      "limits": [
+        0.05072931467715291,
+        0.17396136571067816
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "D",
+      "limits": [
+        0,
+        1.993
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "T",
+      "limits": [
+        0,
+        2.5088000000000004
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "Lobs",
+      "limits": [
+        0,
+        5.153
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "X",
+      "limits": [
+        0,
+        1.5736
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "reported_DCS",
+      "limits": [
+        0.5705676400240293,
+        1.0080974023335645
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "point",
+      "metric": "common_DL_D",
+      "limits": [
+        0,
+        4.4704
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "pair_F1",
+      "limits": [
+        0.033684210526315775,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "heldout_delta",
+      "limits": [
+        -0.09575196170086216,
+        0.1441777541480846
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "DCS_G",
+      "limits": [
+        0.018181818181818188,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "wall",
+      "limits": [
+        0,
+        26.187561615598387
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "rss_MiB",
+      "limits": [
+        0,
+        25.15421875
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "reference_RF",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "pair_precision",
+      "limits": [
+        0.136,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "pair_recall",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "DCS_low_fraction",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "sequence_instability_RF",
+      "limits": [
+        0.0,
+        0.7695000000000001
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "initial_instability_RF",
+      "limits": [
+        0.0,
+        0.675
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "taxon_instability_RF",
+      "limits": [
+        0.0,
+        0.675
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "D",
+      "limits": [
+        0,
+        5.4
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "T",
+      "limits": [
+        0,
+        6.48
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "Lobs",
+      "limits": [
+        0,
+        18.36
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "X",
+      "limits": [
+        0,
+        5.4
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "reported_DCS",
+      "limits": [
+        0.05909090909090908,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    },
+    {
+      "kind": "box",
+      "metric": "common_DL_D",
+      "limits": [
+        0,
+        9.72
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "outlier_markers": 0
+    }
+  ],
+  "all_point_intervals_visible": true,
+  "wall_linear_zero": true,
+  "files": {
+    "real-yeast-20261027-v1-box-main.png": "0f6f893705d30a9e380db6695dd6ee21b6dad236152552805f3314f3cbb9baeb",
+    "real-yeast-20261027-v1-point-main.svg": "9e2297607037dc1c9fc879ebd61217762826cfb18dd5d7700af17795dc825fe4",
+    "real-yeast-20261027-v1-point-main.png": "49cca794aad476af432b400f95ab590e4cba0821b16987af5c0a8e2d1f9cec3a",
+    "real-yeast-20261027-v1-box-events.png": "d2fd306a84eb0c86884dc5d19e5c33588e71bb974ed87eb29658cacfff98c7d6",
+    "real-yeast-20261027-v1-box-events.svg": "cc7e24081f5de5ea5960dde92fb35df272ef12ab5ce1ea6b02499a13b1021748",
+    "real-yeast-20261027-v1-box-robustness.png": "fdee48baf9af25770e28db0dc275671903ca7f592ed3aeabbfff53ad8e6e1cf3",
+    "real-yeast-20261027-v1-box-main.svg": "8351b2ef0276ad525e1f7e99945592ff3a04829ab1b4d7ce6b1389987ed8508c",
+    "real-yeast-20261027-v1-point-robustness.svg": "f3202546ef0fcdcbb746909f70b4b7a1661d87e2616efabaf77da9c18246d4a1",
+    "real-yeast-20261027-v1-point-events.svg": "89d1681a54e563e8209c76db7063a71b8f33dc780c66f529e7181e8ab8cc865a",
+    "real-yeast-20261027-v1-box-robustness.svg": "67031f6ec94e1b020c60ad9c4d84249dde0cf3b91be545097a9abcb4fac15086",
+    "real-yeast-20261027-v1-point-robustness.png": "9d97332780268c81964b75decc41bb24fbc34f51782decf7dd3631330a10962d",
+    "real-yeast-20261027-v1-point-events.png": "bad575f78c05f5b4cd137a5ceba865110f7625497d8465db248453f567addfd1"
+  }
+}

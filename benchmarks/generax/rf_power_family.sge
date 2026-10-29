@@ -1,0 +1,9 @@
+#!/bin/bash
+# Submit with one slot, -binding linear:1, and the registered single-host queue.
+set -euo pipefail
+work="$HOME/benchmark_work/aioi-rf-power-20261027-v1"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset LD_LIBRARY_PATH LD_PRELOAD
+cd "$work/repo"
+exec "$work/dev/bin/python" benchmarks/generax/rf_power_run.py family \
+  --directory benchmarks/results/rf-power-20261027-v1

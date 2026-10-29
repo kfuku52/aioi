@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "figures": 7,
+  "axes": 70,
+  "points": 0,
+  "outliers_visible": false,
+  "wall_time_linear_from_zero": true,
+  "renderer_platform": "macOS-27.0.1-arm64-arm-64bit",
+  "matplotlib_version": "3.11.2",
+  "numpy_version": "2.5.4",
+  "renderer_sha256": "58cbfd4f3625fa27199ce296c01099085c4458f9e71a1655bec91d5a842e9b29",
+  "summary_sha256": "982ee535c74a9dbaf46c1d3ddef73b07f8ccb49b06062671d950f26f4f59d0d0"
+}

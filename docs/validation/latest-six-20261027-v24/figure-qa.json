@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "inspected_pngs": {
+    "docs/figures/latest-six-20261027-v24-dcsstress.png": "8cccf8dfb7b2554ef164cc2cf5966edeba8b626c28f8a7aab2ae2d37364d8827",
+    "docs/figures/latest-six-20261027-v24-iid.png": "0837be080d8a6002dadc767b40c0baac474decf21511bc7e42a2daef700bdd9f",
+    "docs/figures/latest-six-20261027-v24-event-detail.png": "c44a588c317c47d148a7cdafc61e36f730cee0bdada23815d44aa2472b1b2fa3"
+  },
+  "visual_checks": [
+    "All3 final PNGs visually inspected",
+    "Individual points and outlier markers absent on all28 axes",
+    "Ranges use1.5IQR whisker endpoints, excluding fliers",
+    "IID and stress retain shared ranges",
+    "All method names, n values and better directions visible",
+    "No footer/label overlap",
+    "NA precision remains NA",
+    "Both wall-time panels visually inspected with zero-based linear axes and a shared whisker-derived range"
+  ],
+  "numeric_files_unchanged": {
+    "docs/validation/latest-six-20261027-v24/family-metrics.csv": "054b0ef8a9d1f4f095f3f57a93b5d97d890e389395ad0840f5462fe2caed8fc1",
+    "docs/validation/latest-six-20261027-v24/event-metrics.csv": "f6c86e40205c10b898175f11d8783a92c11843b2ff62bbcd63ff196e9f9bc687",
+    "docs/validation/latest-six-20261027-v24/boxplot-values.csv": "41617ec9d157623e660e4c28b01aa9d1a07b98dc2a5982be7f34f86569a6b448",
+    "docs/validation/latest-six-20261027-v24/box-statistics.json": "682737a9c7e1428e3fa6e0232d48f0a4960647f8d44533242a2784ceb545f980"
+  },
+  "summary_numeric_values_unchanged": true,
+  "axis_range_receipt": "axis-ranges.json",
+  "user_requested_style": "Hide individual points/outliers; exclude outliers from limits; wall time uses a zero-based linear axis",
+  "verified_at": "2026-10-27T02:20:07.202091+00:00"
+}

@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "finished_at": "2026-10-27T14:39:39.627836+00:00",
+  "checks": {
+    "GeneRax_reported_root_verified": 400,
+    "common_G_reproduced": 1400,
+    "H_or_nonX_history_checked": 1200,
+    "native_scores_and_contracts": 4800,
+    "common_train_test_site_likelihoods": 7000
+  },
+  "database_file_reads": 36800,
+  "source_protocol_sha256": "3442f2c970eb9cc4e85c6aa05913fb3d6b7d4efc50c1fc80d775ef0c16f39eb6",
+  "database_export": {
+    "status": "passed",
+    "finished_at": "2026-10-27T14:36:37.746615+00:00",
+    "source_protocol_sha256": "3442f2c970eb9cc4e85c6aa05913fb3d6b7d4efc50c1fc80d775ef0c16f39eb6",
+    "source_results_sha256": "460677387c972c9726c3263b951aa8210a553631890b8c2ef9110da7f98528e2",
+    "archives": {
+      "runs": {
+        "archive_path": "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-real-yeast-20261027-v1/.kfauto-raw-archives/br-c0e6b244f641d8864206b8799acd834f/snapshot.tar",
+        "archive_sha256": "3e3c44d289baa40066e1524db10d97f85f6ed044fb1d6297b6709d111655be57",
+        "archive_bytes": 3549102080,
+        "members_scanned": 473002,
+        "selected_files": 10800,
+        "all_selected_content_hashes_checked": true,
+        "extracted_files": 0,
+        "archive_metadata_sha256": "a348de306304d1283318a95bb348c58757451d36476f47af7e30e87e762dcd08"
+      },
+      "heldout": {
+        "archive_path": "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-real-yeast-20261027-v1/.kfauto-raw-archives/br-b6914ed6f8dda293cfbe1ecdfd47ca8b/snapshot.tar",
+        "archive_sha256": "c10c83482297a562ffe55c35aed011612628d2407f46e7bbab2cb5495683628f",
+        "archive_bytes": 706078720,
+        "members_scanned": 182002,
+        "selected_files": 56000,
+        "all_selected_content_hashes_checked": true,
+        "extracted_files": 0,
+        "archive_metadata_sha256": "4dead1089803f05a43b1de7b6774b6e3101fd48a24d93a54c2fac2848bf2c3b6"
+      }
+    },
+    "heldout_receipts_checked": 7000,
+    "files_in_database": 66800,
+    "native_inference_changed": false,
+    "extracted_files": 0,
+    "live_database_location": "node-local TMPDIR",
+    "output_shared_files": 1,
+    "exporter_sha256": "e78b730104fee6c7c03e29f63645977a6f6bdae930f4cef75a147d1bcf6dfff4",
+    "scheduler_job": "130684199",
+    "slots": "1",
+    "temporary_path": "/work/tmp/130684199.1.mjobs.q",
+    "temporary_filesystem": "xfs",
+    "temporary_device": 66305,
+    "shared_output_device": 1214179514
+  },
+  "historical_strict_heldout_errors": 9,
+  "native_inference_changed": false,
+  "old_raw_paths_read": false,
+  "archive_members_extracted": 0
+}

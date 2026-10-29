@@ -1,0 +1,433 @@
+{
+  "status": "passed",
+  "inference_rerun": false,
+  "exploratory_metric_update": true,
+  "parsed_sha256": "c6bdea66f38ed1ba19f37137247f5c198a9c5a806fdcef5c105e555863b84f5a",
+  "results_sha256": "adc2b98ed47ae9485a0c5a6a8471a63de1c19b71d4321c911f1eca82ff0336eb",
+  "G_pack_sha256": "714d2d5e15784f2714025fbbc5291e75b7076899c54a2670dc857056b9644121",
+  "family_rows": 1440,
+  "G_output_inventories_verified": 1440,
+  "independent_G_parser_checks": 1440,
+  "D_node_confidences_recomputed": 3437,
+  "registered_draw_indices_sha256": "1aefa9e987d818ccc10ef524ff58b3c5ab1b76bdc00e688958a0118ccca566ce",
+  "draws": 10000,
+  "seed": 2026102792,
+  "D_scope": "Reported duplication events; H for DLX/DTLX, G otherwise",
+  "main_DCS": "Mean within family, then equal-weight average over the common all-six-D-positive families; missing never zero",
+  "G_scope": "Final estimated G, using reported reconciliation root: all internal nodes with positive species-set Jaccard; not reconciliation D labels",
+  "GeneRax_root_checks": 480,
+  "GeneRax_root_changes": 31,
+  "unrooted_G_topologies_unchanged": true,
+  "G_exporter_sha256": "69485b78f52bd8d8054fe278328ab11b9d498b1a275af4c708f074d805f6dc4b",
+  "GeneRax_XML_inventories_verified": 480,
+  "G_family_eligibility": "Observed multi-copy families defined from the input mapping, identical across all methods",
+  "common_subset_limit": "D-positive eligibility depends on model outputs; descriptive conditional comparison, not all-family inference accuracy",
+  "support_vs_accuracy": "Greater DCS means greater species overlap, not guaranteed higher D precision/recall",
+  "paired_profiles_and_family_bootstrap": true,
+  "independently_checked_CIs": 96,
+  "maximum_independent_CI_error": 2.220446049250313e-16,
+  "script_sha256": "6bc9f667eeb1c3d79b12aabe830768dcd11f65310d2c6c84e1b52491d20fe79b",
+  "figures": {
+    "rf-power-20261027-v1-point-mean-dcs-challenging.png": "39eca55ed12b1b36947264628ed99751b7f498338ff916c68920d3b3e595e720",
+    "rf-power-20261027-v1-point-mean-dcs-challenging.svg": "c47894857e1df65568fecc850d501889c04ef51256e61e31be3196f844197355",
+    "rf-power-20261027-v1-box-mean-dcs-challenging.png": "6757714bcb2c0c32b2334ba8cf4e4cd117f8bcdc4412c189ad83abd92774b414",
+    "rf-power-20261027-v1-box-mean-dcs-challenging.svg": "4d4e337818ba4873b3caef525d4180823278dbfd5da556a7600499e64ef70ab8",
+    "rf-power-20261027-v1-mean-dcs-detail-challenging.png": "0519975bea5d85bf55239e68374747b2797467e75501e021d72bb448939f0970",
+    "rf-power-20261027-v1-mean-dcs-detail-challenging.svg": "578e59b54514c0da6b1c479e9c8ed3ac999f140b378944abb5128cf56b94af90",
+    "rf-power-20261027-v1-point-mean-dcs-moderate.png": "e5ff129b76d33f758396e7fe5b704c908532e8ae9e7dfb0d0264c517d694f0e8",
+    "rf-power-20261027-v1-point-mean-dcs-moderate.svg": "a2485b2a8d6df22f5914e9e90f90e63ee53895e2d6f645f68f36fdd5299f172c",
+    "rf-power-20261027-v1-box-mean-dcs-moderate.png": "baf356e31ce97d45391ebfa294fd4092c0175d34498e39092f71c71332a41f63",
+    "rf-power-20261027-v1-box-mean-dcs-moderate.svg": "8d7e07e303d3bb8b60e451bb6ca8cfb12c094f73016ce95cfa0b13e30d3e7e59",
+    "rf-power-20261027-v1-mean-dcs-detail-moderate.png": "9fe4c0c7b8270b9588a75bdacf5455c7ffc4cc951de2f46e3416254723ea029c",
+    "rf-power-20261027-v1-mean-dcs-detail-moderate.svg": "d06a854d12ae08be112b5057806813f87ede5493e3b9010f6a39a4713cd105a7"
+  },
+  "axes": [
+    {
+      "profile": "challenging",
+      "metric": "T2_F1",
+      "limits": [
+        -0.025,
+        0.4776112411056376
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "D_recall_old",
+      "limits": [
+        0.5128764427955353,
+        0.8154821451221279
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "X_recall",
+      "limits": [
+        -0.025,
+        0.5767002041742286
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "DCS",
+      "limits": [
+        0.6330370540170314,
+        0.9552612224073881
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "wall",
+      "limits": [
+        0.0,
+        4.988877908713713
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "RF",
+      "limits": [
+        0.010359517596195236,
+        0.1972718196946815
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "T2_F1",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "challenging",
+      "metric": "D_recall_old",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "challenging",
+      "metric": "X_recall",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "challenging",
+      "metric": "DCS",
+      "kind": "boxplot",
+      "limits": [
+        0.163,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "challenging",
+      "metric": "wall",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        10.099393962617032
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "challenging",
+      "metric": "RF",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        0.54
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "challenging",
+      "metric": "DCS",
+      "limits": [
+        0.6330370540170314,
+        0.9552612224073881
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "DCS_G",
+      "limits": [
+        0.6385843798563167,
+        0.8455910810261626
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "D_count",
+      "limits": [
+        1.3703333333333332,
+        3.5713333333333335
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "D_precision",
+      "limits": [
+        0.33888159083784153,
+        0.8740112600922461
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "D_recall",
+      "limits": [
+        0.4905833193463354,
+        0.7979083696277051
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "challenging",
+      "metric": "DCS_pooled",
+      "limits": [
+        0.5181222851419194,
+        0.9534871338340595
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "T2_F1",
+      "limits": [
+        -0.025,
+        0.4776112411056376
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "D_recall_old",
+      "limits": [
+        0.5128764427955353,
+        0.8154821451221279
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "X_recall",
+      "limits": [
+        -0.025,
+        0.5767002041742286
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "DCS",
+      "limits": [
+        0.6330370540170314,
+        0.9552612224073881
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "wall",
+      "limits": [
+        0.0,
+        4.988877908713713
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "RF",
+      "limits": [
+        0.010359517596195236,
+        0.1972718196946815
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "T2_F1",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "moderate",
+      "metric": "D_recall_old",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "moderate",
+      "metric": "X_recall",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "moderate",
+      "metric": "DCS",
+      "kind": "boxplot",
+      "limits": [
+        0.163,
+        1.0
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "moderate",
+      "metric": "wall",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        10.099393962617032
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "moderate",
+      "metric": "RF",
+      "kind": "boxplot",
+      "limits": [
+        0.0,
+        0.54
+      ],
+      "scale": "linear",
+      "individual_points": 0,
+      "fliers_displayed": false
+    },
+    {
+      "profile": "moderate",
+      "metric": "DCS",
+      "limits": [
+        0.6330370540170314,
+        0.9552612224073881
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "DCS_G",
+      "limits": [
+        0.6385843798563167,
+        0.8455910810261626
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "D_count",
+      "limits": [
+        1.3703333333333332,
+        3.5713333333333335
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "D_precision",
+      "limits": [
+        0.33888159083784153,
+        0.8740112600922461
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "D_recall",
+      "limits": [
+        0.4905833193463354,
+        0.7979083696277051
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    },
+    {
+      "profile": "moderate",
+      "metric": "DCS_pooled",
+      "limits": [
+        0.5181222851419194,
+        0.9534871338340595
+      ],
+      "scale": "linear",
+      "all_intervals_visible": true
+    }
+  ],
+  "all_intervals_visible": true,
+  "old_non_DCS_values_and_CIs_unchanged": true,
+  "wall_time_linear_from_zero": true
+}

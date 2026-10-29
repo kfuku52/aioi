@@ -1,0 +1,61 @@
+{
+  "root": "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1",
+  "stage": "After both completed jobs, before final artifact packaging",
+  "regular_files": 13,
+  "directories_including_root": 1,
+  "entries": [
+    {
+      "path": "boundary-probe-registration.json",
+      "bytes": 932
+    },
+    {
+      "path": "boundary-probe.sqlite",
+      "bytes": 4169728
+    },
+    {
+      "path": "evidence.sqlite",
+      "bytes": 229228544
+    },
+    {
+      "path": "execution-amendment.json",
+      "bytes": 811
+    },
+    {
+      "path": "export.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "export.stdout",
+      "bytes": 695
+    },
+    {
+      "path": "probe.stderr",
+      "bytes": 0
+    },
+    {
+      "path": "probe.stdout",
+      "bytes": 1491
+    },
+    {
+      "path": "real_yeast_archive_export.py",
+      "bytes": 10086
+    },
+    {
+      "path": "real_yeast_boundary_probe.py",
+      "bytes": 9680
+    },
+    {
+      "path": "real_yeast_boundary_probe.sge",
+      "bytes": 525
+    },
+    {
+      "path": "real_yeast_diagnosis.sge",
+      "bytes": 749
+    },
+    {
+      "path": "registration.json",
+      "bytes": 4288
+    }
+  ],
+  "archive_members_extracted": 0
+}

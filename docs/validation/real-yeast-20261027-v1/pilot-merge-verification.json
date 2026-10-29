@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "rows": 224,
+  "output_files": 5056,
+  "all_original_inventory_and_key_checks_retained": true,
+  "inventory_workers": 8,
+  "inference_commands_changed": false,
+  "results_sha256": "7e0c14630f24425f75a148e9287c2655ecbdf9ad7ee8fa31d9b1d2f9a369634c",
+  "script_sha256": "6b6e9f54d4dba71fc72b4eb0eb5a9457cf5b326f596514d9dac52c0e82e8f36e",
+  "byte_identical_to_original_serial_merge": true
+}

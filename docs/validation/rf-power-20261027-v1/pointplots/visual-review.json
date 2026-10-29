@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "reviewed_format": "PNG",
+  "reviewed_figures": [
+    "rf-power-20261027-v1-point-challenging-events.png",
+    "rf-power-20261027-v1-point-challenging.png",
+    "rf-power-20261027-v1-point-counts.png",
+    "rf-power-20261027-v1-point-generator.png",
+    "rf-power-20261027-v1-point-moderate-events.png",
+    "rf-power-20261027-v1-point-moderate.png",
+    "rf-power-20261027-v1-point-rf.png"
+  ],
+  "checks": [
+    "Legible method labels and valid n",
+    "Mean markers and asymmetric 95% CIs visible",
+    "No individual observations",
+    "Shared profile ranges and better direction",
+    "Linear wall time from zero",
+    "Dense event panels use defined GRax abbreviation"
+  ],
+  "original_boxplots_preserved": true
+}

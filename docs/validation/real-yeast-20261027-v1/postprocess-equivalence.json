@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "pilot_inference_rows": 224,
+  "heldout_groups": 140,
+  "all_scalar_and_tree_outputs_identical": true,
+  "all_inventory_and_frozen_train_test_checks_retained": true,
+  "serial_script_sha256": "2588a229fa72ada67c4ca5e25566ada363b4e89dccec98eb60ace8e09f3ec035",
+  "parallel_script_sha256": "8498f707fb5169c06cd3ce860daded9c7d53bab5b742b595f8be157974f729c4"
+}

@@ -1,0 +1,232 @@
+{
+  "families": 200,
+  "strata": {
+    "multi_copy": 100,
+    "single_copy": 100
+  },
+  "statuses": {
+    "GeneRax_DL": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 200,
+      "defined_full_timing": 200,
+      "planned": 200
+    },
+    "GeneRax_DTL": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 199,
+      "defined_full_timing": 200,
+      "planned": 200
+    },
+    "aioi_DL": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 198,
+      "defined_full_timing": 200,
+      "planned": 200
+    },
+    "aioi_DLX": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 199,
+      "defined_full_timing": 200,
+      "planned": 200
+    },
+    "aioi_DTL": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 199,
+      "defined_full_timing": 200,
+      "planned": 200
+    },
+    "aioi_DTLX": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 199,
+      "defined_full_timing": 200,
+      "planned": 200
+    },
+    "IQTree_ML": {
+      "full": {
+        "success": 200
+      },
+      "complete_heldout_families": 200,
+      "defined_full_timing": 200,
+      "planned": 200
+    }
+  },
+  "contrasts": [
+    {
+      "metric": "pair_F1",
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "delta_mean": -0.004008391123684354,
+      "n": 200,
+      "ci95": [
+        -0.012332558019497012,
+        0.0042200001401055225
+      ],
+      "ci99_1667": [
+        -0.015382358035109638,
+        0.007447243550833357
+      ],
+      "block_ci99_1667": [
+        -0.015045434783348514,
+        0.006964393975608779
+      ]
+    },
+    {
+      "metric": "pair_F1",
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "delta_mean": -0.0432119024343674,
+      "n": 200,
+      "ci95": [
+        -0.05870596715825211,
+        -0.02853069429415888
+      ],
+      "ci99_1667": [
+        -0.06421139505017062,
+        -0.023527142838840828
+      ],
+      "block_ci99_1667": [
+        -0.06353196457934566,
+        -0.02337223534811711
+      ]
+    },
+    {
+      "metric": "pair_F1",
+      "first": "aioi_DTL",
+      "second": "GeneRax_DTL",
+      "delta_mean": 0.00637633289979483,
+      "n": 200,
+      "ci95": [
+        -0.006091041242422253,
+        0.018620675562888253
+      ],
+      "ci99_1667": [
+        -0.0099685526301876,
+        0.022444541746590232
+      ],
+      "block_ci99_1667": [
+        -0.008573097491620362,
+        0.022768044332784218
+      ]
+    },
+    {
+      "metric": "heldout_delta",
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "delta_mean": -0.0021728458373245023,
+      "n": 198,
+      "ci95": [
+        -0.004308064815000867,
+        -2.6165891979926215e-05
+      ],
+      "ci99_1667": [
+        -0.005017184122349602,
+        0.0007686654509512535
+      ],
+      "block_ci99_1667": [
+        -0.004939124842053287,
+        0.0006468533626697851
+      ]
+    },
+    {
+      "metric": "heldout_delta",
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "delta_mean": -0.004630153161571766,
+      "n": 198,
+      "ci95": [
+        -0.007982492059236715,
+        -0.0012386355386477782
+      ],
+      "ci99_1667": [
+        -0.009085333255660745,
+        -0.0002337851977902468
+      ],
+      "block_ci99_1667": [
+        -0.009317384844229984,
+        -0.00024294728255525784
+      ]
+    },
+    {
+      "metric": "heldout_delta",
+      "first": "aioi_DTL",
+      "second": "GeneRax_DTL",
+      "delta_mean": 0.0032332779088874437,
+      "n": 198,
+      "ci95": [
+        -0.00014174955204675915,
+        0.006710462678553302
+      ],
+      "ci99_1667": [
+        -0.0011199508470692292,
+        0.008011091816963108
+      ],
+      "block_ci99_1667": [
+        -0.0013839269529187903,
+        0.008506377361618425
+      ]
+    }
+  ],
+  "primary_scope": "External synteny-reference agreement and held-out sequence prediction; not real-event truth",
+  "common_eligibility": {
+    "pair_F1": 200,
+    "heldout_delta": 198,
+    "DCS_G": 100,
+    "wall": 200,
+    "rss_MiB": 200,
+    "reference_RF": 200,
+    "pair_precision": 200,
+    "pair_recall": 200,
+    "DCS_low_fraction": 100,
+    "sequence_instability_RF": 200,
+    "initial_instability_RF": 200,
+    "taxon_instability_RF": 200,
+    "D": 200,
+    "T": 200,
+    "Lobs": 200,
+    "X": 200,
+    "reported_DCS": 43,
+    "common_DL_D": 200
+  },
+  "validation": {
+    "status": "passed",
+    "finished_at": "2026-10-27T09:22:09.521383+00:00",
+    "checks": {
+      "inventories_and_keys": 15400,
+      "scientific_outputs": 15400,
+      "heldout_frozen_train_test": 6991
+    },
+    "rows": 15400,
+    "family_rows": 1400,
+    "planned_families": 200,
+    "measured_statuses": {
+      "success": 14000
+    },
+    "warmup_statuses": {
+      "success": 1400
+    },
+    "heldout_statuses": {
+      "success": 6991,
+      "evaluation-error": 9
+    },
+    "all_expected_rows_visible": true,
+    "inputs_verified": 5508,
+    "pipeline_files_verified": 13,
+    "raw_results_sha256": "460677387c972c9726c3263b951aa8210a553631890b8c2ef9110da7f98528e2",
+    "script_sha256": "8498f707fb5169c06cd3ce860daded9c7d53bab5b742b595f8be157974f729c4",
+    "inventory_workers": 8,
+    "heldout_verification_workers": 8,
+    "scope": "External reference agreement; no real-data event truth, T/X recall or whole-event FPR asserted"
+  }
+}

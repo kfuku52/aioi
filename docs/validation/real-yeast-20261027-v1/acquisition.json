@@ -1,0 +1,2349 @@
+{
+  "finished_at": "2026-10-27T07:01:11.754424+00:00",
+  "rows": [
+    {
+      "pillar": 124,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 0
+    },
+    {
+      "pillar": 3977,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 1
+    },
+    {
+      "pillar": 3251,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 2
+    },
+    {
+      "pillar": 1941,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 3
+    },
+    {
+      "pillar": 3968,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 4
+    },
+    {
+      "pillar": 1061,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 5
+    },
+    {
+      "pillar": 2304,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 6
+    },
+    {
+      "pillar": 3067,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 7
+    },
+    {
+      "pillar": 2606,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 8
+    },
+    {
+      "pillar": 3282,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 9
+    },
+    {
+      "pillar": 3426,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 10
+    },
+    {
+      "pillar": 1161,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1345,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 12
+    },
+    {
+      "pillar": 646,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 963,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 14
+    },
+    {
+      "pillar": 991,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 15
+    },
+    {
+      "pillar": 913,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 16
+    },
+    {
+      "pillar": 3322,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 17
+    },
+    {
+      "pillar": 2323,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 18
+    },
+    {
+      "pillar": 546,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 19
+    },
+    {
+      "pillar": 3066,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 20
+    },
+    {
+      "pillar": 980,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2878,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3923,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 23
+    },
+    {
+      "pillar": 38,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 24
+    },
+    {
+      "pillar": 3316,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 25
+    },
+    {
+      "pillar": 255,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 26
+    },
+    {
+      "pillar": 1329,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 27
+    },
+    {
+      "pillar": 652,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2531,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 29
+    },
+    {
+      "pillar": 1814,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 30
+    },
+    {
+      "pillar": 1244,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 31
+    },
+    {
+      "pillar": 3687,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 32
+    },
+    {
+      "pillar": 2195,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 33
+    },
+    {
+      "pillar": 2252,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 34
+    },
+    {
+      "pillar": 993,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 35
+    },
+    {
+      "pillar": 773,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 36
+    },
+    {
+      "pillar": 1299,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 37
+    },
+    {
+      "pillar": 903,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 38
+    },
+    {
+      "pillar": 2126,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 39
+    },
+    {
+      "pillar": 404,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 40
+    },
+    {
+      "pillar": 1621,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 41
+    },
+    {
+      "pillar": 2029,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 42
+    },
+    {
+      "pillar": 2630,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 43
+    },
+    {
+      "pillar": 3799,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 44
+    },
+    {
+      "pillar": 2281,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 45
+    },
+    {
+      "pillar": 416,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2696,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 47
+    },
+    {
+      "pillar": 2943,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 48
+    },
+    {
+      "pillar": 3355,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 49
+    },
+    {
+      "pillar": 2536,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 50
+    },
+    {
+      "pillar": 2337,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1707,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 52
+    },
+    {
+      "pillar": 2064,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 53
+    },
+    {
+      "pillar": 2247,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 54
+    },
+    {
+      "pillar": 2249,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 55
+    },
+    {
+      "pillar": 901,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 56
+    },
+    {
+      "pillar": 1635,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 4042,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 58
+    },
+    {
+      "pillar": 107,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3086,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 60
+    },
+    {
+      "pillar": 1869,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 61
+    },
+    {
+      "pillar": 3338,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 62
+    },
+    {
+      "pillar": 2109,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 63
+    },
+    {
+      "pillar": 202,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 64
+    },
+    {
+      "pillar": 2590,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 65
+    },
+    {
+      "pillar": 47,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 66
+    },
+    {
+      "pillar": 4033,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 67
+    },
+    {
+      "pillar": 895,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 68
+    },
+    {
+      "pillar": 3818,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 69
+    },
+    {
+      "pillar": 3559,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 70
+    },
+    {
+      "pillar": 1690,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 71
+    },
+    {
+      "pillar": 3657,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 72
+    },
+    {
+      "pillar": 1086,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 73
+    },
+    {
+      "pillar": 2789,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 74
+    },
+    {
+      "pillar": 906,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 75
+    },
+    {
+      "pillar": 2306,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 76
+    },
+    {
+      "pillar": 3348,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2231,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 78
+    },
+    {
+      "pillar": 1769,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 79
+    },
+    {
+      "pillar": 3475,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 80
+    },
+    {
+      "pillar": 1876,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 81
+    },
+    {
+      "pillar": 2371,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 82
+    },
+    {
+      "pillar": 3140,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 83
+    },
+    {
+      "pillar": 3796,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 84
+    },
+    {
+      "pillar": 2427,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 85
+    },
+    {
+      "pillar": 2413,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 86
+    },
+    {
+      "pillar": 2787,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 87
+    },
+    {
+      "pillar": 2246,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 88
+    },
+    {
+      "pillar": 3578,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 89
+    },
+    {
+      "pillar": 1586,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 90
+    },
+    {
+      "pillar": 2363,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 91
+    },
+    {
+      "pillar": 3568,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 685,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 93
+    },
+    {
+      "pillar": 560,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 94
+    },
+    {
+      "pillar": 2937,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 95
+    },
+    {
+      "pillar": 1341,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 96
+    },
+    {
+      "pillar": 1761,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 97
+    },
+    {
+      "pillar": 3008,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 98
+    },
+    {
+      "pillar": 879,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 99
+    },
+    {
+      "pillar": 1724,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 100
+    },
+    {
+      "pillar": 3117,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 101
+    },
+    {
+      "pillar": 2806,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 102
+    },
+    {
+      "pillar": 1008,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 103
+    },
+    {
+      "pillar": 2457,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 104
+    },
+    {
+      "pillar": 204,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 105
+    },
+    {
+      "pillar": 1986,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 106
+    },
+    {
+      "pillar": 806,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 107
+    },
+    {
+      "pillar": 941,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 108
+    },
+    {
+      "pillar": 2626,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 109
+    },
+    {
+      "pillar": 2558,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 110
+    },
+    {
+      "pillar": 119,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 100,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2065,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 113
+    },
+    {
+      "pillar": 2614,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 114
+    },
+    {
+      "pillar": 3044,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 115
+    },
+    {
+      "pillar": 1116,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 116
+    },
+    {
+      "pillar": 2072,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 117
+    },
+    {
+      "pillar": 529,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 118
+    },
+    {
+      "pillar": 1311,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 119
+    },
+    {
+      "pillar": 2243,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 120
+    },
+    {
+      "pillar": 3898,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 121
+    },
+    {
+      "pillar": 61,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 435,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 123
+    },
+    {
+      "pillar": 983,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 124
+    },
+    {
+      "pillar": 3074,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 125
+    },
+    {
+      "pillar": 1721,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 126
+    },
+    {
+      "pillar": 263,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 127
+    },
+    {
+      "pillar": 641,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 128
+    },
+    {
+      "pillar": 1717,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 129
+    },
+    {
+      "pillar": 3255,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 130
+    },
+    {
+      "pillar": 2996,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 131
+    },
+    {
+      "pillar": 768,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 132
+    },
+    {
+      "pillar": 3276,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 133
+    },
+    {
+      "pillar": 1052,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 134
+    },
+    {
+      "pillar": 3529,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 135
+    },
+    {
+      "pillar": 952,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 136
+    },
+    {
+      "pillar": 855,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 137
+    },
+    {
+      "pillar": 1197,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 138
+    },
+    {
+      "pillar": 307,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 139
+    },
+    {
+      "pillar": 1270,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 140
+    },
+    {
+      "pillar": 662,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 141
+    },
+    {
+      "pillar": 3102,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 142
+    },
+    {
+      "pillar": 2989,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 143
+    },
+    {
+      "pillar": 2344,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 144
+    },
+    {
+      "pillar": 3132,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 145
+    },
+    {
+      "pillar": 2017,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 146
+    },
+    {
+      "pillar": 2005,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 147
+    },
+    {
+      "pillar": 747,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 148
+    },
+    {
+      "pillar": 273,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 628,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 150
+    },
+    {
+      "pillar": 412,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 151
+    },
+    {
+      "pillar": 2288,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 152
+    },
+    {
+      "pillar": 722,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 153
+    },
+    {
+      "pillar": 189,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 154
+    },
+    {
+      "pillar": 1612,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 155
+    },
+    {
+      "pillar": 2967,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 156
+    },
+    {
+      "pillar": 968,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 157
+    },
+    {
+      "pillar": 1676,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 158
+    },
+    {
+      "pillar": 3833,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 159
+    },
+    {
+      "pillar": 3619,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 160
+    },
+    {
+      "pillar": 884,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 161
+    },
+    {
+      "pillar": 2283,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 162
+    },
+    {
+      "pillar": 1939,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 163
+    },
+    {
+      "pillar": 793,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 164
+    },
+    {
+      "pillar": 3741,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 165
+    },
+    {
+      "pillar": 3598,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1430,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2138,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 168
+    },
+    {
+      "pillar": 969,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 169
+    },
+    {
+      "pillar": 1424,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 170
+    },
+    {
+      "pillar": 336,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 171
+    },
+    {
+      "pillar": 1926,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 172
+    },
+    {
+      "pillar": 16,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1256,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 174
+    },
+    {
+      "pillar": 771,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 175
+    },
+    {
+      "pillar": 280,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 176
+    },
+    {
+      "pillar": 3814,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 177
+    },
+    {
+      "pillar": 1408,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 178
+    },
+    {
+      "pillar": 3474,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 179
+    },
+    {
+      "pillar": 2145,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 180
+    },
+    {
+      "pillar": 1307,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 181
+    },
+    {
+      "pillar": 3630,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 182
+    },
+    {
+      "pillar": 3719,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 183
+    },
+    {
+      "pillar": 3576,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 184
+    },
+    {
+      "pillar": 731,
+      "status": "input-QC-excluded",
+      "error": "CDS length not multiple of3"
+    },
+    {
+      "pillar": 2257,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 186
+    },
+    {
+      "pillar": 3471,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 187
+    },
+    {
+      "pillar": 2308,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 188
+    },
+    {
+      "pillar": 2272,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 189
+    },
+    {
+      "pillar": 1273,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 190
+    },
+    {
+      "pillar": 684,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 191
+    },
+    {
+      "pillar": 1026,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 192
+    },
+    {
+      "pillar": 163,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 193
+    },
+    {
+      "pillar": 2799,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3581,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 195
+    },
+    {
+      "pillar": 3290,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 196
+    },
+    {
+      "pillar": 1295,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 197
+    },
+    {
+      "pillar": 2425,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 198
+    },
+    {
+      "pillar": 3563,
+      "status": "protein-QC-pass",
+      "stratum": "single_copy",
+      "rank": 199
+    },
+    {
+      "pillar": 459,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 0
+    },
+    {
+      "pillar": 519,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1473,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 2
+    },
+    {
+      "pillar": 2529,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 3
+    },
+    {
+      "pillar": 3035,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 4
+    },
+    {
+      "pillar": 1084,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 5
+    },
+    {
+      "pillar": 3812,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 6
+    },
+    {
+      "pillar": 2591,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 7
+    },
+    {
+      "pillar": 2719,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 8
+    },
+    {
+      "pillar": 3970,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 9
+    },
+    {
+      "pillar": 3681,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 10
+    },
+    {
+      "pillar": 3235,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 11
+    },
+    {
+      "pillar": 2708,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 12
+    },
+    {
+      "pillar": 466,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 13
+    },
+    {
+      "pillar": 1436,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2668,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 15
+    },
+    {
+      "pillar": 1549,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3367,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 17
+    },
+    {
+      "pillar": 1950,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 18
+    },
+    {
+      "pillar": 196,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 19
+    },
+    {
+      "pillar": 1546,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 20
+    },
+    {
+      "pillar": 834,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 21
+    },
+    {
+      "pillar": 118,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3899,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 23
+    },
+    {
+      "pillar": 1678,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 24
+    },
+    {
+      "pillar": 1300,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 25
+    },
+    {
+      "pillar": 1741,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 26
+    },
+    {
+      "pillar": 2837,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 27
+    },
+    {
+      "pillar": 2015,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 28
+    },
+    {
+      "pillar": 1633,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 29
+    },
+    {
+      "pillar": 3055,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 30
+    },
+    {
+      "pillar": 3252,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 31
+    },
+    {
+      "pillar": 1600,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 32
+    },
+    {
+      "pillar": 794,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1662,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 34
+    },
+    {
+      "pillar": 1115,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3027,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 36
+    },
+    {
+      "pillar": 1826,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 37
+    },
+    {
+      "pillar": 3433,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 38
+    },
+    {
+      "pillar": 186,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 39
+    },
+    {
+      "pillar": 715,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 40
+    },
+    {
+      "pillar": 2385,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 41
+    },
+    {
+      "pillar": 1536,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 42
+    },
+    {
+      "pillar": 1728,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 43
+    },
+    {
+      "pillar": 754,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 44
+    },
+    {
+      "pillar": 155,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 683,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1004,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 47
+    },
+    {
+      "pillar": 2402,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 48
+    },
+    {
+      "pillar": 121,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 49
+    },
+    {
+      "pillar": 2331,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2818,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 51
+    },
+    {
+      "pillar": 511,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 52
+    },
+    {
+      "pillar": 4064,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 53
+    },
+    {
+      "pillar": 4048,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 54
+    },
+    {
+      "pillar": 3439,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 4053,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3495,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 57
+    },
+    {
+      "pillar": 549,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1457,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 59
+    },
+    {
+      "pillar": 1162,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 60
+    },
+    {
+      "pillar": 326,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 61
+    },
+    {
+      "pillar": 1955,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 62
+    },
+    {
+      "pillar": 294,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 63
+    },
+    {
+      "pillar": 1957,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2404,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 65
+    },
+    {
+      "pillar": 625,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 888,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 67
+    },
+    {
+      "pillar": 1541,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 68
+    },
+    {
+      "pillar": 2742,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1844,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1155,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2369,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 72
+    },
+    {
+      "pillar": 176,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 73
+    },
+    {
+      "pillar": 3006,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 74
+    },
+    {
+      "pillar": 2373,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 75
+    },
+    {
+      "pillar": 3092,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 76
+    },
+    {
+      "pillar": 1407,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 77
+    },
+    {
+      "pillar": 3525,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 78
+    },
+    {
+      "pillar": 2348,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 79
+    },
+    {
+      "pillar": 2769,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3455,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 81
+    },
+    {
+      "pillar": 3895,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 82
+    },
+    {
+      "pillar": 3726,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 83
+    },
+    {
+      "pillar": 2663,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 84
+    },
+    {
+      "pillar": 1505,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3723,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2261,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2542,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 88
+    },
+    {
+      "pillar": 844,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 89
+    },
+    {
+      "pillar": 3509,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 90
+    },
+    {
+      "pillar": 2106,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 91
+    },
+    {
+      "pillar": 3914,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 92
+    },
+    {
+      "pillar": 1070,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 93
+    },
+    {
+      "pillar": 3095,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2367,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 95
+    },
+    {
+      "pillar": 2965,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2236,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 97
+    },
+    {
+      "pillar": 4047,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 98
+    },
+    {
+      "pillar": 1735,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 99
+    },
+    {
+      "pillar": 2616,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 100
+    },
+    {
+      "pillar": 829,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 101
+    },
+    {
+      "pillar": 433,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 102
+    },
+    {
+      "pillar": 3028,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 103
+    },
+    {
+      "pillar": 3582,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 104
+    },
+    {
+      "pillar": 3182,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2684,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 106
+    },
+    {
+      "pillar": 1495,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 107
+    },
+    {
+      "pillar": 2173,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 54,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1290,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 110
+    },
+    {
+      "pillar": 889,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3186,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2354,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 113
+    },
+    {
+      "pillar": 905,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 114
+    },
+    {
+      "pillar": 812,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 115
+    },
+    {
+      "pillar": 836,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 116
+    },
+    {
+      "pillar": 1837,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 117
+    },
+    {
+      "pillar": 1878,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 118
+    },
+    {
+      "pillar": 1471,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 119
+    },
+    {
+      "pillar": 154,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 120
+    },
+    {
+      "pillar": 1242,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 121
+    },
+    {
+      "pillar": 2992,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 122
+    },
+    {
+      "pillar": 177,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2749,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 124
+    },
+    {
+      "pillar": 1248,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 125
+    },
+    {
+      "pillar": 1481,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 126
+    },
+    {
+      "pillar": 2618,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 127
+    },
+    {
+      "pillar": 2751,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 128
+    },
+    {
+      "pillar": 77,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2746,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1303,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 3015,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 132
+    },
+    {
+      "pillar": 1252,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 133
+    },
+    {
+      "pillar": 2792,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 134
+    },
+    {
+      "pillar": 1075,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 135
+    },
+    {
+      "pillar": 460,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 136
+    },
+    {
+      "pillar": 878,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 137
+    },
+    {
+      "pillar": 3390,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 138
+    },
+    {
+      "pillar": 341,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 139
+    },
+    {
+      "pillar": 1631,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 305,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2226,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 142
+    },
+    {
+      "pillar": 1091,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 143
+    },
+    {
+      "pillar": 978,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 144
+    },
+    {
+      "pillar": 2727,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 145
+    },
+    {
+      "pillar": 2456,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 146
+    },
+    {
+      "pillar": 3997,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 147
+    },
+    {
+      "pillar": 2356,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 148
+    },
+    {
+      "pillar": 2892,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 149
+    },
+    {
+      "pillar": 3442,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 150
+    },
+    {
+      "pillar": 1674,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 151
+    },
+    {
+      "pillar": 1951,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 152
+    },
+    {
+      "pillar": 3232,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 153
+    },
+    {
+      "pillar": 2142,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 154
+    },
+    {
+      "pillar": 3912,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 155
+    },
+    {
+      "pillar": 1316,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 2273,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 157
+    },
+    {
+      "pillar": 919,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 158
+    },
+    {
+      "pillar": 660,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 159
+    },
+    {
+      "pillar": 330,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 160
+    },
+    {
+      "pillar": 3123,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 161
+    },
+    {
+      "pillar": 3451,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 162
+    },
+    {
+      "pillar": 2107,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 658,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 164
+    },
+    {
+      "pillar": 2200,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 403,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 166
+    },
+    {
+      "pillar": 2564,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 199,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 168
+    },
+    {
+      "pillar": 992,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 169
+    },
+    {
+      "pillar": 2276,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 170
+    },
+    {
+      "pillar": 3321,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 171
+    },
+    {
+      "pillar": 670,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 172
+    },
+    {
+      "pillar": 2983,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 173
+    },
+    {
+      "pillar": 3241,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 174
+    },
+    {
+      "pillar": 3983,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 175
+    },
+    {
+      "pillar": 2222,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 176
+    },
+    {
+      "pillar": 462,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 177
+    },
+    {
+      "pillar": 2556,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 178
+    },
+    {
+      "pillar": 12,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 179
+    },
+    {
+      "pillar": 1691,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 180
+    },
+    {
+      "pillar": 3403,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 181
+    },
+    {
+      "pillar": 2554,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 182
+    },
+    {
+      "pillar": 2909,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1332,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 184
+    },
+    {
+      "pillar": 630,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 185
+    },
+    {
+      "pillar": 883,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 186
+    },
+    {
+      "pillar": 2788,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 187
+    },
+    {
+      "pillar": 1625,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 188
+    },
+    {
+      "pillar": 3093,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 189
+    },
+    {
+      "pillar": 802,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 190
+    },
+    {
+      "pillar": 2193,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 191
+    },
+    {
+      "pillar": 846,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 192
+    },
+    {
+      "pillar": 300,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 193
+    },
+    {
+      "pillar": 1338,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 194
+    },
+    {
+      "pillar": 650,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 195
+    },
+    {
+      "pillar": 1167,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 196
+    },
+    {
+      "pillar": 2260,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 197
+    },
+    {
+      "pillar": 3553,
+      "status": "input-QC-excluded",
+      "error": "Protein length/ambiguity QC"
+    },
+    {
+      "pillar": 1498,
+      "status": "protein-QC-pass",
+      "stratum": "multi_copy",
+      "rank": 199
+    }
+  ],
+  "statuses": {
+    "protein-QC-pass": 340,
+    "input-QC-excluded": 60
+  }
+}

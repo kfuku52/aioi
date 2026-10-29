@@ -1,0 +1,13 @@
+{
+  "recorded_at": "2026-10-27T14:14:28.440548+00:00",
+  "reason": "Before first execution: explicitly reject nonlocal/shared TMPDIR filesystems; diagnostic methods and cohort unchanged",
+  "source_before": "0cf3b8e83ac39987043913b7ecb50c98369d24214e41b8e9d76f15b3129055c8",
+  "source_after": {
+    "real_yeast_archive_export.py": "e78b730104fee6c7c03e29f63645977a6f6bdae930f4cef75a147d1bcf6dfff4",
+    "real_yeast_diagnosis.sge": "c8351ac2bf6554405f8fd92a944dcc0fbfd092c3d05726b8e039e058a898bfd2",
+    "real_yeast_diagnose.py": "b70c8a033f974eb1edce1536d67638a30943071f8646e4b1e209780bacdf4e91",
+    "real_yeast_diagnosis_report.py": "e75afec9ac3434a5549713c5b187b384a2ea76fa50c7e99716d6e18c55fca7ae"
+  },
+  "original_source_preserved": "archive-export-before-scratch-hardening.py",
+  "new_inference": false
+}

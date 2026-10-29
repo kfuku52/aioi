@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "finished_at": "2026-10-27T09:35:13.851286+00:00",
+  "independent_full_G_evidence_checks": 1400,
+  "independent_point_interval_checks": 343,
+  "maximum_interval_error": 3.3306690738754696e-16,
+  "independent_box_groups": 121,
+  "independent_primary_contrasts": 6,
+  "independent_block_contrasts": 6,
+  "family_rows": 1400,
+  "unique_families": 200,
+  "parsed_gene_tree_bytes_match_frozen_inventory": 15400,
+  "allocation_proof": {
+    "families": 200,
+    "node": "node-895a5",
+    "slots_per_family": 1,
+    "maximum_concurrent_families": 24,
+    "first_start": "2026-10-27T07:42:20.508640+00:00",
+    "last_finish": "2026-10-27T08:52:03.838320+00:00",
+    "all_used_affinities_singleton": true,
+    "all_allocated_affinities_at_most_two": true
+  },
+  "full_repeat_family_checks": 1400,
+  "full_repeat_topology_varies": {},
+  "full_repeat_missing": {},
+  "unchanged_native_source_files": 171,
+  "scope": "Independent postorder LCA/pair/support reconstruction, direct family resampling and scalar quartiles; reference agreement is not event truth",
+  "native_source_changed": false,
+  "script_sha256": "b8980689899cf6b44523009e7bf00b10a8e1865b5f80acbcd1354419156af740"
+}

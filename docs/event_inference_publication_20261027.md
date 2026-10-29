@@ -4,7 +4,7 @@ DLX and the experimental event companion are integrated onto published main
 `370df6000a0785f8dc518eab8b8e63021b914abf` (0.1.21-dev). The companion remains **off by default**. Its historical
 independent accuracy study did not meet all adoption guards: low-confidence
 duplication selectivity did not improve, and the reported F1/recall differences
-have intervals including zero. [Full historical results and figures](dtlx_event_stability_20261027.md).
+have intervals including zero. [Full historical results and figures](dtlx_event_stability_20261027_historical.md).
 
 This publication adds a true transfer-zero DLX model, conditional root-mixture
 D/T2/X supports, optional fixed-topology marginal refitting, sampled legal-history
@@ -103,7 +103,7 @@ likelihoods, and 224 GeneRax output contracts. It also verifies measured engine/
 The independent event results and before/after/GeneRax figures were produced with
 frozen unpublished **0.1.8-dev** engines. They are not presented as 0.1.22-dev accuracy
 reruns. Their full negative results, calibration failures, denominators and audit
-limits remain in [the final report](dtlx_event_stability_20261027.md) and
+limits remain in [the final report](dtlx_event_stability_20261027_historical.md) and
 [preceding failed decoder report](dtlx_decoder_improvement_20261027.md).
 The new version's 32 legacy pairs, independent oracles and standing panel are the
 integration/regression evidence; event-accuracy gains are not generalized across

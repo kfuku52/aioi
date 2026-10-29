@@ -1,16 +1,117 @@
 # Development-only GeneRax accuracy comparison
 
+## Shirokane file-count policy for new work
+
+Keep per-command outputs and live SQLite journals in verified node-local
+`TMPDIR`. Publish checked per-family compressed archives or a single-writer
+SQLite evidence database to shared storage; do not expand tens of thousands
+of new small files under HOME. Preserve required scientific outputs, failed
+attempts and per-member hashes inside the archive/database. Check integrity and
+copy hashes before publishing. Record `qsub -wd`, the actual scratch filesystem,
+and the final shared file count. A filesystem change is a new timing condition.
+Do not retrofit sealed execution keys or readers to claim cache reuse.
+
+The post hoc `real_yeast_diagnosis_20261027.json` uses one Grid Engine job to
+stream completed cold TARs through `real_yeast_archive_export.py` into one
+SQLite file with zlib-compressed original bytes. It never extracts archive
+members. `real_yeast_diagnose.py` separates G/H, rooting and decoder effects
+and compares original training objectives with common frozen-test predictions.
+[Completed diagnosis and improvement proposals](../../docs/real_yeast_diagnosis_20261027.md)
+also include a separate stdout-only fixed-boundary probe:388 successful evaluate
+calls, no per-evaluation files. Original native models and timing remain unchanged.
+
+## Registered real-yeast comparison (2026-10-27)
+
+[Prospective design](../../docs/real_yeast_benchmark_design_20261027.md) and
+`real_yeast_20261027_design.json` define a separate200-family empirical suite:
+the six reconciliation methods plus an IQ-TREE sequence-only ML control.
+YGOB-derived POInT CDS and synteny phasing supply input and external evidence;
+they are not complete event truth. Primary endpoints are five-fold held-out
+sequence prediction and synteny-reference ortholog agreement. Final-G support,
+reported-H events, robustness, memory, runtime and completion are separate.
+
+`real_yeast_data.py fetch/align/seal` performs input-only selection and QC;
+`real_yeast_run.py seal/pilot/family/merge` records exact commands/inventories;
+`real_yeast_analyze.py` verifies frozen train/test scoring and final outputs;
+`real_yeast_report.py` creates the family-paired summaries and figures.
+`real_yeast_merge.py` overlaps independent inventory reads while retaining
+every original key/hash check; pilot output is byte-identical to the serial merge.
+`real_yeast_verify.py` independently reconstructs final-G evidence, intervals,
+box statistics, frozen tree hashes and CPU allocations. `real_yeast_rounding_audit.py`
+diagnoses IQ-TREE branch serialization differences without altering sealed checks.
+The SGE scripts use one allocated CPU and at most24 concurrent families.
+Confirmation is gated on the separate pilot's execution/format validation.
+No native inference source or historical simulation run is modified.
+
+[Completed results and six figures](../../docs/real_yeast_benchmark_20261027.md):
+15400/15400 inference commands succeeded. Strict held-out branch equality passed
+6991/7000 folds; nine serialization differences of at most4e-10 are preserved,
+with198 common families in the primary prediction analysis and a separate
+200-family precision sensitivity. Ortholog reference agreement uses all200.
+Runtime is linear; boxes hide observations/fliers but retain them in statistics.
+
+## Registered 120-family RF confirmation (2026-10-27)
+
+[Results and figures](../../docs/rf_power_benchmark_20261027.md),
+[design](../../docs/rf_power_benchmark_design_20261027.md) and
+`rf_power_design_20261027.json` register all six methods before outcomes:
+GeneRax DL/DTL and aioi DL/DLX/DTL/DTLX, with exactly one DTLX configuration.
+The two sequence profiles share120 independent families, not240 independent
+replicates. Difficulty is selected only from24 separate pilot NJ trees.
+Shirokane Grid Engine runs120 family tasks with `-tc24`, one slot/core binding
+per task; all six methods execute serially within family. Both GeneRax methods
+are freshly measured for the new inputs. The immutable design and separate
+execution amendment retain source, binary/library and scheduler provenance.
+
+The dated workflow is `rf_power_generate.py`, `rf_power_run.py` (portable,
+feasibility, seal, family, merge), followed by `rf_power_analyze.py`,
+`rf_power_boxplots.py`, `rf_power_validate.py` and `rf_power_report.py`.
+Build/reference checks precede confirmation; postprocessing is held on the
+entire array. SGE scripts require the registered workspace/host and deliberately
+reject broad CPU affinity, changed inputs and changed engines. New experiments
+need new output directories and an explicit prospective design.
+
+[Point/95% CI counterparts](../../docs/rf_power_pointplots_20261027.md) retain
+the exact boxplot observations. `python3 benchmarks/generax/rf_power_points.py`
+uses the registered stratified family draws and exports macro family means,
+unadjusted marginal95% intervals and valid denominators. It changes presentation
+only; the original paired contrasts, data and boxplots remain intact.
+
+The current main figures replace relative removal selectivity with
+[absolute mean DCS](../../docs/rf_power_mean_dcs_20261027.md), generated by
+`rf_power_mean_dcs.py`. DCS is averaged within family, then over the matched
+all-six-D-positive subset (64/67 families); no-D stays undefined. Final-G
+species-overlap candidates, node-pooled means and all120-family D counts and
+accuracy are separate sensitivity readouts. This post hoc metric update leaves
+the registered RF comparisons and all inference runs unchanged. On the original
+execution host, `rf_power_dcs_inputs.py --base <run-directory>` exports the final
+G trees and original GeneRax XML with receipt checks. Download the resulting
+`final-G-dcs-inputs-rooted-verified.json.gz` into the local run's `shirokane/`
+folder before running the mean-DCS script. GeneRax final-G support uses its
+reported reconciliation root; all unrooted splits are verified unchanged.
+
 ## DLX/event inference studies
 
 [Publication validation](../../docs/event_inference_publication_20261027.md) records
 the versioned integrated build. Historical event studies, failure outcomes and
-figure evidence are linked from [the final study](../../docs/dtlx_event_stability_20261027.md).
+figure evidence are linked from [the historical study](../../docs/dtlx_event_stability_20261027_historical.md).
 They used frozen0.1.8-dev sources; never reuse their times for a new binary.
 `event_protocols/` preserves registered designs, and the study/analysis scripts
 are development-only. Generation requires the simulation dependencies, GeneRax
 2.1.3 and separately compiled control engines recorded in those protocols.
 Bulk raw outputs and builds remain ignored local artifacts. Native inference
 never imports these Python modules or depends on GeneRax.
+
+The [prior48-family boxplots](../../docs/dtlx_event_stability_20261027_n48.md) refresh
+aioi DL/DLX/DTL/DTLX on the same48 families with one standard ML configuration
+per model. GeneRax DL/DTL reuse exact verified historical keys and inventories;
+their timing dates remain visible. The explicit scope is registered in
+`fair_latest_six_20261027_suite.json`. After the release delivery entrypoint,
+run `latest_six_refresh.py register --directory NEW_RUN --aioi ACTUAL_BINARY`,
+then `run`, `verify` with the same directory, followed by
+`latest_six_boxplots.py --directory NEW_RUN`, through the shared serial gateway.
+Preserve historical output folders; the renderer accepts a layout repair only
+for an identical protocol. Its dated destination is intentionally fixed.
 
 The [historical simulation review](../../docs/simulation_comparison_review_20261024.md)
 separates AA/DNA, generating regimes, fitted models and versions. Reproduce its

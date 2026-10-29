@@ -1,5 +1,109 @@
 # Implementation status
 
+<!-- REAL YEAST DIAGNOSIS 20261028 -->
+## History-target diagnosis and fixed-boundary audit (2026-10-28 JST)
+
+Completed the [post hoc200-family diagnosis and improvement plan](real_yeast_diagnosis_20261027.md).
+New development-only helpers stream cold TAR members into compressed SQLite,
+evaluate H/G and reported S-event orthology separately, compare original train
+and fixed-test scores, and independently verify pair classifications and plots.
+Native C++171 source hashes and all13 original timing-pipeline hashes match the
+sealed study; no default ML/model or optimizer implementation was changed.
+
+Seven Python boundary/decoder tests and24 pilot format integrations pass.
+Independent validation covers6200 pair-count groups,1400 original common-G
+family-method rows,1200 independently reconstructed S-event histories,149 paired
+intervals,36 scalar box groups,1400 fold aggregations and66800 BLOB hashes.
+All three scientific figures were visually inspected. Reference S-event F1
+increases with T/X here, while precision/recall tradeoffs and the held-out
+deficit remain explicit. This does not establish true T/X event accuracy.
+
+174/1200 DTL fits lose to a feasible DL boundary.194 fixed states (all174 losses
+and20 deterministic controls),388 stdout-only evaluate calls, all exit0:
+DL/DTL T=0 objective differences are exactly0; maximum original replay error
+3.64e-12. Retaining the achieved DL incumbent is proposed, not implemented.
+DLX and DTLX already retain the achieved non-X boundary in every fit here.
+
+Shirokane jobs130684199 and130685055 used one CPU and verified node-local xfs
+TMPDIR. The first read66800 members without extracting any files; the second
+created no evaluate output files. Shared storage held two SQLite databases plus
+scripts/registrations/logs,13 regular files before final delivery packaging.
+Both jobs exited0. Existing71/71 native and91/91 reference results are inherited;
+no new native build/full CTest was needed for these development-only changes.
+
+<!-- REAL YEAST 20261027 -->
+## Registered real-data evaluation, unchanged 0.1.24-dev (2026-10-27 JST)
+
+Completed the [separate200-family yeast study](real_yeast_benchmark_20261027.md)
+with GeneRax DL/DTL, aioi DL/DLX/DTL/DTLX and IQ-TREE ML. New development-only
+Python/SGE helpers acquire/QC/freeze common inputs, execute exact-key receipts,
+audit all outputs, score held-out sites, independently validate evidence and
+generate six point/box figures. Native inference and the original spec bundle
+are unchanged. Same published binary and171 native source hashes; existing
+Linux71/71 native and91/91 reference tests are inherited, not rerun here.
+
+Evidence:15400/15400 inference commands succeeded;347600 output files and all
+keys verified. Strict held-out checks passed6991/7000; nine fixed-branch IO
+rounding mismatches of at most4e-10 remain errors in the unchanged sealed check.
+Primary prediction uses198 common families; synteny agreement200, final-G DCS
+the100 common multi-copy families, and reported-D DCS43 common D-positive
+families. All14000 train/test processes succeeded. A separate200-family
+precision sensitivity is identified in the report. Initial pilot quote-format
+failures, amended evaluator, canceled untimed serial merge, and IO-parallel
+equivalence proofs are preserved.
+
+Independent postorder tree/pair reconstruction passed1400 trees; direct
+resampling passed343 marginal intervals, six corrected primary contrasts and
+six block contrasts; scalar quartiles passed121 box groups. All15400 parsed
+tree byte hashes match inventories, all1400 method-family repeated topologies
+agree, and200 allocation records confirm one CPU and maximum24 concurrent
+families on node-895a5. All six figures were visually reviewed. Formal event recall,
+whole-event FPR and ILS detection accuracy remain unavailable from these real
+data; X retains its cause-unspecified discordance meaning.
+
+<!-- RF POWER 20261027 -->
+## Independent 120-family RF confirmation, 0.1.24-dev (2026-10-27 JST)
+
+The [registered six-method study](rf_power_benchmark_20261027.md) compares GeneRax DL/DTL and aioi DL/DLX/DTL/DTLX on120 new independent families. Both50/100-site profiles have120/120 common successful families. The profiles are paired, not240 independent families. Difficulty was chosen using only NJ trees from24 separate pilot families. Exactly one standard ML DTLX configuration; penalty0, companion off.
+
+Fresh Linux results for all six methods:4320/4320 measured commands and1440/1440 warmups succeeded. Partial/failed/timeout/late-output/output-error/missing are all0. One warmup+3 measured repetitions; accuracy uses prespecified repetition0 and runtime the family median of3 attempts. Shirokane Grid Engine array130654448 ran at most24 families concurrently on one EPYC9654 host; each family used one allocated/pinned CPU with six methods serially. Both binaries use GCC13.2 Release.120s whole-command ceilings do not match consumed CPU or likelihood counts. Native allowance10000000 evaluations/1000 rounds/K24/SPR5/seed0.
+
+| Method · challenging50 sites | mean nRF ↓ | T2 micro F1 ↑ | D recall ↑ | X recall ↑ | family-median wall s ↓ |
+|---|---:|---:|---:|---:|---:|
+| GeneRax_DL | 0.14534 | 0.0000 | 0.5836 | 0.0000 | 0.2893 |
+| GeneRax_DTL | 0.10762 | 0.2165 | 0.5985 | 0.0000 | 0.2982 |
+| aioi_DL | 0.13800 | 0.0000 | 0.6134 | 0.0000 | 0.3617 |
+| aioi_DLX | 0.11129 | 0.0000 | 0.5985 | 0.2867 | 1.2602 |
+| aioi_DTL | 0.10793 | 0.2340 | 0.6468 | 0.0000 | 0.6732 |
+| aioi_DTLX | 0.09492 | 0.2561 | 0.6468 | 0.2238 | 3.4025 |
+
+Paired stratified family bootstrap10000 draws: DTLX−DTL mean nRF−0.01300,98.75% interval[−0.02242,−0.00442]; DLX−DL−0.02671,[−0.04049,−0.01447]. These are the preregistered four-contrast Bonferroni intervals. aioi DTL−GeneRax DTL0.00031,[−0.01330,0.01364]. Event recall denominators: D72,T34,T2 31,Lobs74,X58 common truth-positive families; micro counts also retain truth-zero families. Mean DCS, X recall and runtime remain distinct readouts.
+
+Independent verification:5760 exact inventories/keys,2880 rooted/unrooted RF checks,960 native likelihood states; max absolute sequence error7.96e−13 and reconciliation error1.71e−13. All repeated scientific states agree. Linux delivery passed native71/71, reference-enabled91/91, install/version. Three initial reference tests failed at the macOS identity collector; an explicit GNU collector connection repaired the benchmark helper and the full reference suite passed. Native source171 hashes still match published0.1.24.
+
+This new16-species/12–24-gene suite is separate from the historical112-input/20-family standing regression and prior48-family refresh. Model origins/recipients/search/stopping rules differ across tools; shared-node load remains. All statuses, source/engine/input receipts, full event metrics and linear, whisker-range boxplots are linked in the readout.
+Presentation-only update: the [mean-DCS readout](rf_power_mean_dcs_20261027.md) replaces relative removal selectivity in the main point and box plots. The mean within each reported-D-positive family is averaged over the common all-six subset (64/67 families); no-D is undefined. Separate final-G species-overlap means use the same75 multi-copy families and each reported reconciliation root. All120-family D counts/precision/recall accompany support. DCS is not accuracy. All1440 outputs and3437 reported-D scores were checked, and96 family-bootstrap intervals independently reproduced. Original inference, timing and registered RF contrasts are unchanged.
+
+<!-- END RF POWER 20261027 -->
+
+<!-- PREVIOUS SIX REFRESH 20261027 -->
+## Previous six-model event benchmark, 0.1.24-dev (2026-10-27 JST)
+
+The current [six-model readout and boxplots](dtlx_event_stability_20261027_n48.md)
+replace the prior multi-variant entrypoint. GeneRax DL/DTL reuse288 exact verified
+historical measured rows; aioi DL/DLX/DTL/DTLX contribute576 fresh measured rows.
+One standard ML DTLX configuration (penalty0, companion off), no variant selection.
+The unchanged48-family cohort has IID24/stress24; common complete families
+48/48. This explicit extension is distinct from
+the inherited112-input/20-family standing panel, whose historical records remain.
+One warmup+3 repeats; family-level timing medians;1 worker;60s whole-command
+ceiling; native10000000 evaluations/1000rounds/SPR5/seed0. Equal ceilings do not
+match consumed CPU or likelihood counts. Cached GeneRax timings are not a new
+contemporaneous speed control. All statuses/denominators and independent checks
+are linked in the readout. Existing inputs are reused; no new independent cohort
+or product inference change is claimed.
+<!-- END PREVIOUS SIX REFRESH 20261027 -->
+
 ## Reconciliation viewer and figures, 0.1.23-dev (2026-10-27 JST)
 
 Published-source preparation is based on refreshed main

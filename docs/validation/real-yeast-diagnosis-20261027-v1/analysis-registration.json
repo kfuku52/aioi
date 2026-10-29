@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-10-27T14:23:39.132002+00:00",
+  "scope": "Before confirmation H/native-training evidence is read; original published G metrics already known",
+  "files": {
+    "real_yeast_archive_export.py": "e78b730104fee6c7c03e29f63645977a6f6bdae930f4cef75a147d1bcf6dfff4",
+    "real_yeast_diagnose.py": "dd8b0fb08f33928290024888ad8f933b2cc8653c6500b44600ac5c6def3d9827",
+    "real_yeast_diagnosis_report.py": "a78996a47c6af7673630d61dc7d4222964b68adddf9824ca1abf922b0ad6b31c",
+    "real_yeast_diagnosis_verify.py": "32cb273acdcc413b9f5418af58ad27df53a72cd060cd81e18b146af963fa0440",
+    "real_yeast_diagnosis_tests.py": "bafd24a5ec94107e7ea03f1f01d801dd981dc0d34545365a6d7b385742ee37ed"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-10-27T07:35:18.216343+00:00",
+  "reason": "IQ-TREE2.4.0 reads redundant quoted native gene names as different labels",
+  "old_protocol_sha256": "d551aefc52ce39ac5c5651d873647dfc5779f22800334e19aa7317106dac80c7",
+  "old_pipeline_sha256": {
+    "real_yeast_run.py": "4688f708b71703b0a94514253285c74233e4c222a5a1a6a217bec431021665da",
+    "real_yeast_data.py": "44f5c8064fce774d9c41178a162857a91267c8bcd9f4ca5a20a5afeec42d2321",
+    "real_yeast_metrics.py": "87d1418ba9077307ab4c0d0544fb62196710eac23d0ad5ef86ffda04187b65b1",
+    "real_yeast_20261027_design.json": "e78ced1fc47668fd16ef148370f8ca1b0a4a06e0f485a9078c8940c0d48f4903",
+    "real_yeast_family.sge": "2f770ee03b74d5d543fc4c7fc5e566a8514c058494bb5965261a2d74fa943b80",
+    "real_yeast_align.sge": "4fd7ab393c989bdd81b2d47122901124b140f6eab55ae813527ae1a3986495a4",
+    "fair_compare.py": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "fair_compare_linux.py": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "latest_six_refresh.py": "20524c67d67da61b5dbd7d52daf590dfff316c2a4edeced3dd6e4daaeea6c5d3",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "event_counts.py": "4a70093d712a001688a6d0b0e1ab972b37bab7f325e4139a7fd9e609dbeeaebb"
+  },
+  "new_pipeline_sha256": {
+    "real_yeast_run.py": "aeedc78f78c49833c6977b333be760688bfe71e63a584b36f83a3a9550da0c6a",
+    "real_yeast_data.py": "44f5c8064fce774d9c41178a162857a91267c8bcd9f4ca5a20a5afeec42d2321",
+    "real_yeast_metrics.py": "3389cbea7ab66d2e6ad4442b4bad2da211677c865ce1f156b46b4cdb818ab697",
+    "real_yeast_20261027_design.json": "e78ced1fc47668fd16ef148370f8ca1b0a4a06e0f485a9078c8940c0d48f4903",
+    "real_yeast_family.sge": "2f770ee03b74d5d543fc4c7fc5e566a8514c058494bb5965261a2d74fa943b80",
+    "real_yeast_align.sge": "4fd7ab393c989bdd81b2d47122901124b140f6eab55ae813527ae1a3986495a4",
+    "fair_compare.py": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "fair_compare_linux.py": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+    "latest_six_refresh.py": "20524c67d67da61b5dbd7d52daf590dfff316c2a4edeced3dd6e4daaeea6c5d3",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "event_counts.py": "4a70093d712a001688a6d0b0e1ab972b37bab7f325e4139a7fd9e609dbeeaebb",
+    "generax_newick.py": "a7be4bc105e5cad5fe9496db8b3807efa84dcf48ba18c278d70dc5882070bdac"
+  },
+  "changed_inference_commands": false,
+  "changed_inputs": false,
+  "changed_models_or_budgets": false,
+  "old_pilot_inference_reused": "Only exact engine/input/command keys and verified original output inventories",
+  "heldout_scoring": "Fresh safe-unquoted input for all7 methods; original failed evaluations retained",
+  "original_pilot_results_sha256": "7e0c14630f24425f75a148e9287c2655ecbdf9ad7ee8fa31d9b1d2f9a369634c"
+}

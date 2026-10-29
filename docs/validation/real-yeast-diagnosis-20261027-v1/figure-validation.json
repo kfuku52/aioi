@@ -1,0 +1,95 @@
+{
+  "status": "passed",
+  "figures": 3,
+  "axes": [
+    {
+      "figure": "point-histories",
+      "panel": "Common min(D+L) root",
+      "limits": [
+        0.5323581188877234,
+        0.8041165192276198
+      ],
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear"
+    },
+    {
+      "figure": "point-histories",
+      "panel": "Reported reconciliation root",
+      "limits": [
+        0.468036429741082,
+        0.8013295029658521
+      ],
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear"
+    },
+    {
+      "figure": "point-histories",
+      "panel": "Decoder: same reported H and root",
+      "limits": [
+        0.468036429741082,
+        0.8194119288886774
+      ],
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear"
+    },
+    {
+      "figure": "box-histories",
+      "panel": "Common min(D+L) root",
+      "limits": [
+        0.033684210526315775,
+        1.0
+      ],
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear"
+    },
+    {
+      "figure": "box-histories",
+      "panel": "Reported reconciliation root",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear"
+    },
+    {
+      "figure": "box-histories",
+      "panel": "Decoder: same reported H and root",
+      "limits": [
+        0.0,
+        1.0
+      ],
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear"
+    },
+    {
+      "figure": "point-fit",
+      "panel": "Training objective components",
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear",
+      "limits": [
+        -0.007077358874698285,
+        0.021154436990770274
+      ]
+    },
+    {
+      "figure": "point-fit",
+      "panel": "Train vs held-out sequence prediction",
+      "individual_points": 0,
+      "outlier_markers": 0,
+      "scale": "linear",
+      "limits": [
+        -0.01149104083664445,
+        0.021662227955873015
+      ]
+    }
+  ],
+  "box_groups": 36
+}

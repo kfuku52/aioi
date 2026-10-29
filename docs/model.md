@@ -261,5 +261,5 @@ Auxiliary root likelihood evaluations and candidate histories are reported apart
 from the primary search allowance.
 
 The experimental choices have not met all independent recall/selectivity guards
-and remain off by default. See [results and limits](dtlx_event_stability_20261027.md)
+and remain off by default. See [results and limits](dtlx_event_stability_20261027_historical.md)
 and [publication validation](event_inference_publication_20261027.md).

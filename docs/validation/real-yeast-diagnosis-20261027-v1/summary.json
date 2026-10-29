@@ -1,0 +1,2049 @@
+{
+  "scope": "Exploratory paired200-family diagnostics; strict198 prediction, representative-H evaluation is not latent-history truth",
+  "families": 200,
+  "strict_prediction_families": 198,
+  "estimates": [
+    {
+      "method": "GeneRax_DL",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7047083702986157,
+      "ci95": [
+        0.6808454083570268,
+        0.7284501280728198
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7031128234887076,
+      "ci95": [
+        0.6777223307101514,
+        0.729287232878686
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7723128981521461,
+      "ci95": [
+        0.7377543892202274,
+        0.8058511081106758
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7047083702986157,
+      "ci95": [
+        0.6808454083570268,
+        0.7284501280728198
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7031128234887076,
+      "ci95": [
+        0.6777223307101514,
+        0.729287232878686
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7723128981521461,
+      "ci95": [
+        0.7377543892202274,
+        0.8058511081106758
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7047083702986157,
+      "ci95": [
+        0.6808454083570268,
+        0.7284501280728198
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7031128234887076,
+      "ci95": [
+        0.6777223307101514,
+        0.729287232878686
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7723128981521461,
+      "ci95": [
+        0.7377543892202274,
+        0.8058511081106758
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7047083702986157,
+      "ci95": [
+        0.6808454083570268,
+        0.7284501280728198
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7031128234887076,
+      "ci95": [
+        0.6777223307101514,
+        0.729287232878686
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7723128981521461,
+      "ci95": [
+        0.7377543892202274,
+        0.8058511081106758
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7047083702986157,
+      "ci95": [
+        0.6808454083570268,
+        0.7284501280728198
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7031128234887076,
+      "ci95": [
+        0.6777223307101514,
+        0.729287232878686
+      ]
+    },
+    {
+      "method": "GeneRax_DL",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7723128981521461,
+      "ci95": [
+        0.7377543892202274,
+        0.8058511081106758
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6026508597636113,
+      "ci95": [
+        0.5723581188877235,
+        0.6330258748803965
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7019870186464336,
+      "ci95": [
+        0.6737995498504705,
+        0.7314586457067535
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6090235472605239,
+      "ci95": [
+        0.5671429926873055,
+        0.6500586582144087
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.5401202152245537,
+      "ci95": [
+        0.508036429741082,
+        0.5723985269850117
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7518004783828723,
+      "ci95": [
+        0.7236254363561805,
+        0.7804637272878782
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.5158346933743911,
+      "ci95": [
+        0.4700431956849477,
+        0.5615727941229454
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6026508597636113,
+      "ci95": [
+        0.5723581188877235,
+        0.6330258748803965
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7019870186464336,
+      "ci95": [
+        0.6737995498504705,
+        0.7314586457067535
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6090235472605239,
+      "ci95": [
+        0.5671429926873055,
+        0.6500586582144087
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.5401202152245537,
+      "ci95": [
+        0.508036429741082,
+        0.5723985269850117
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7518004783828723,
+      "ci95": [
+        0.7236254363561805,
+        0.7804637272878782
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.5158346933743911,
+      "ci95": [
+        0.4700431956849477,
+        0.5615727941229454
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7399573308591879,
+      "ci95": [
+        0.7228600976424892,
+        0.7573589843526471
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.672122166227079,
+      "ci95": [
+        0.6496154186601832,
+        0.6956252319269823
+      ]
+    },
+    {
+      "method": "GeneRax_DTL",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.8652979670999812,
+      "ci95": [
+        0.8437838003752753,
+        0.8854524318022918
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7190456040413794,
+      "ci95": [
+        0.6967367985671125,
+        0.7416547878579309
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7072729454819858,
+      "ci95": [
+        0.6821581656159024,
+        0.7335514819017865
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7944922951378989,
+      "ci95": [
+        0.7621496158489842,
+        0.8263184350132159
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7190456040413794,
+      "ci95": [
+        0.6967367985671125,
+        0.7416547878579309
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7072729454819858,
+      "ci95": [
+        0.6821581656159024,
+        0.7335514819017865
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7944922951378989,
+      "ci95": [
+        0.7621496158489842,
+        0.8263184350132159
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7190456040413794,
+      "ci95": [
+        0.6967367985671125,
+        0.7416547878579309
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7072729454819858,
+      "ci95": [
+        0.6821581656159024,
+        0.7335514819017865
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7944922951378989,
+      "ci95": [
+        0.7621496158489842,
+        0.8263184350132159
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7190456040413794,
+      "ci95": [
+        0.6967367985671125,
+        0.7416547878579309
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7072729454819858,
+      "ci95": [
+        0.6821581656159024,
+        0.7335514819017865
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7944922951378989,
+      "ci95": [
+        0.7621496158489842,
+        0.8263184350132159
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7190456040413794,
+      "ci95": [
+        0.6967367985671125,
+        0.7416547878579309
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7072729454819858,
+      "ci95": [
+        0.6821581656159024,
+        0.7335514819017865
+      ]
+    },
+    {
+      "method": "aioi_DL",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7944922951378989,
+      "ci95": [
+        0.7621496158489842,
+        0.8263184350132159
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.675833701607012,
+      "ci95": [
+        0.6512978310434884,
+        0.7010191508515309
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6928186720578386,
+      "ci95": [
+        0.666862098747413,
+        0.7202704291802435
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7264006971793364,
+      "ci95": [
+        0.6915934439162758,
+        0.7611322267815275
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6623076643142473,
+      "ci95": [
+        0.6353057228004478,
+        0.6895997267105453
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6936260237235012,
+      "ci95": [
+        0.6668603865093083,
+        0.7210313713714954
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.7110127182144231,
+      "ci95": [
+        0.6730093811949528,
+        0.7483553963922934
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7428282201417744,
+      "ci95": [
+        0.722304350687332,
+        0.7641165192276198
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7004128681443333,
+      "ci95": [
+        0.6759121504088064,
+        0.7254568317652175
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.8414370566836251,
+      "ci95": [
+        0.8120794737043227,
+        0.8700248264348801
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7399947537429574,
+      "ci95": [
+        0.7192905886179815,
+        0.7613295029658521
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7026124395743131,
+      "ci95": [
+        0.6777007403439335,
+        0.7280538107201269
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.8345101676560495,
+      "ci95": [
+        0.8042191813590177,
+        0.8638399809212901
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7399947537429574,
+      "ci95": [
+        0.7192905886179815,
+        0.7613295029658521
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7026124395743131,
+      "ci95": [
+        0.6777007403439335,
+        0.7280538107201269
+      ]
+    },
+    {
+      "method": "aioi_DLX",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.8345101676560495,
+      "ci95": [
+        0.8042191813590177,
+        0.8638399809212901
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6090271926634062,
+      "ci95": [
+        0.5801705360886514,
+        0.638239005419874
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6974817528873192,
+      "ci95": [
+        0.6701483487884443,
+        0.7259988390070036
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6188270983654167,
+      "ci95": [
+        0.5780709779630954,
+        0.6592119263814331
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.5573168612933072,
+      "ci95": [
+        0.5267726328929708,
+        0.5885043832931083
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7708609671432164,
+      "ci95": [
+        0.7428153731218069,
+        0.7993051451347526
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.527730218341756,
+      "ci95": [
+        0.48506475874495636,
+        0.5715154251829339
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6090271926634062,
+      "ci95": [
+        0.5801705360886514,
+        0.638239005419874
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6974817528873192,
+      "ci95": [
+        0.6701483487884443,
+        0.7259988390070036
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6188270983654167,
+      "ci95": [
+        0.5780709779630954,
+        0.6592119263814331
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.5573168612933072,
+      "ci95": [
+        0.5267726328929708,
+        0.5885043832931083
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7708609671432164,
+      "ci95": [
+        0.7428153731218069,
+        0.7993051451347526
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.527730218341756,
+      "ci95": [
+        0.48506475874495636,
+        0.5715154251829339
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7451671481951678,
+      "ci95": [
+        0.7282586866047853,
+        0.7625382247403251
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6675395136052755,
+      "ci95": [
+        0.6441508169566872,
+        0.6919049648781479
+      ]
+    },
+    {
+      "method": "aioi_DTL",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.882670543350212,
+      "ci95": [
+        0.8648836229182019,
+        0.9000076612774485
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6050188015397218,
+      "ci95": [
+        0.5757693303349823,
+        0.6346369953699506
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6924515440552387,
+      "ci95": [
+        0.6647887400382694,
+        0.7206018083278897
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6139931721857887,
+      "ci95": [
+        0.5740268042459423,
+        0.6539174435031743
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.564990044262839,
+      "ci95": [
+        0.533434823582131,
+        0.5969466982063047
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7463309818446727,
+      "ci95": [
+        0.7178075407628081,
+        0.7748752931637519
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.5510702640101369,
+      "ci95": [
+        0.5072556550935479,
+        0.5950470830057474
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.6299518852825372,
+      "ci95": [
+        0.6002394892413506,
+        0.6596674869947139
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6934155830989193,
+      "ci95": [
+        0.6665418029220146,
+        0.721438585460262
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6632271434758812,
+      "ci95": [
+        0.6207415865389829,
+        0.705850389650109
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.5983134746251969,
+      "ci95": [
+        0.5664474156369361,
+        0.6304145554301213
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7482858974970915,
+      "ci95": [
+        0.7204860771642457,
+        0.7762468136829522
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.6071456578115707,
+      "ci95": [
+        0.5604561723718711,
+        0.6543943332358455
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.7622954377099065,
+      "ci95": [
+        0.7461200682296052,
+        0.7794119288886774
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.6716320950935595,
+      "ci95": [
+        0.6486943805300984,
+        0.6957798853581157
+      ]
+    },
+    {
+      "method": "aioi_DTLX",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.9187955031162132,
+      "ci95": [
+        0.9031615357104288,
+        0.933375448846904
+      ]
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "G_common",
+      "metric": "F1",
+      "n": 200,
+      "mean": 0.5074883212807147,
+      "ci95": [
+        0.4800341792528747,
+        0.5358924336129616
+      ]
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "G_common",
+      "metric": "precision",
+      "n": 200,
+      "mean": 0.7023583389404797,
+      "ci95": [
+        0.6724277986988423,
+        0.7327798587954124
+      ]
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "G_common",
+      "metric": "recall",
+      "n": 200,
+      "mean": 0.45554037246001344,
+      "ci95": [
+        0.42148258446358167,
+        0.4900797750505681
+      ]
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "G_reported",
+      "metric": "F1",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "G_reported",
+      "metric": "precision",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "G_reported",
+      "metric": "recall",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "H_common",
+      "metric": "F1",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "H_common",
+      "metric": "precision",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "H_common",
+      "metric": "recall",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "H_reported",
+      "metric": "F1",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "H_reported",
+      "metric": "precision",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "H_reported",
+      "metric": "recall",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "native_events",
+      "metric": "F1",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "native_events",
+      "metric": "precision",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    },
+    {
+      "method": "IQTree_ML",
+      "view": "native_events",
+      "metric": "recall",
+      "n": 0,
+      "mean": null,
+      "ci95": null
+    }
+  ],
+  "contrasts": [
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "G_F1",
+      "n": 200,
+      "mean": -0.10205751053500425,
+      "ci95": [
+        -0.12616829409829106,
+        -0.0795885231894173
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "H_F1",
+      "n": 200,
+      "mean": -0.10205751053500425,
+      "ci95": [
+        -0.12616829409829106,
+        -0.0795885231894173
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "H_rescue",
+      "n": 200,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "event_F1",
+      "n": 200,
+      "mean": 0.03524896056057231,
+      "ci95": [
+        0.016177374868171526,
+        0.05371098037250111
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "decoder_rescue",
+      "n": 200,
+      "mean": 0.19983711563463433,
+      "ci95": [
+        0.17162226923934118,
+        0.22843993571185792
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "full_native_joint",
+      "n": 200,
+      "mean": 0.012851287906604307,
+      "ci95": [
+        0.010174131524392522,
+        0.015670864915783875
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "full_native_sequence",
+      "n": 200,
+      "mean": 0.012607376878271731,
+      "ci95": [
+        0.009770723842671646,
+        0.015626618668795222
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "full_native_reconciliation",
+      "n": 200,
+      "mean": 0.00024391102833261138,
+      "ci95": [
+        -0.003386278725859463,
+        0.003837158925762554
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "native_joint",
+      "n": 198,
+      "mean": 0.015355646537893099,
+      "ci95": [
+        0.013058625143374263,
+        0.017819908907037905
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "native_sequence",
+      "n": 198,
+      "mean": 0.01420926652244132,
+      "ci95": [
+        0.011760059584680562,
+        0.017110118803942753
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "native_reconciliation",
+      "n": 198,
+      "mean": 0.0011463800154515493,
+      "ci95": [
+        -0.001626140346014571,
+        0.0038297622501846334
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "common_train",
+      "n": 198,
+      "mean": 0.014249140493064343,
+      "ci95": [
+        0.011788582813586973,
+        0.017162646705546316
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "common_test",
+      "n": 198,
+      "mean": -0.0024631046822002063,
+      "ci95": [
+        -0.006684214382802982,
+        0.0018695818143129239
+      ]
+    },
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "metric": "generalization_gap",
+      "n": 198,
+      "mean": 0.01671224517526455,
+      "ci95": [
+        0.011930165203514783,
+        0.0217138710744227
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "G_F1",
+      "n": 200,
+      "mean": -0.11001841137797314,
+      "ci95": [
+        -0.13326419103147324,
+        -0.08759698989484146
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "H_F1",
+      "n": 200,
+      "mean": -0.11001841137797314,
+      "ci95": [
+        -0.13326419103147324,
+        -0.08759698989484146
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "H_rescue",
+      "n": 200,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "event_F1",
+      "n": 200,
+      "mean": 0.02612154415378842,
+      "ci95": [
+        0.006836398866930332,
+        0.04484501567362144
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "decoder_rescue",
+      "n": 200,
+      "mean": 0.1878502869018606,
+      "ci95": [
+        0.1565490581213894,
+        0.21836057110591742
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "full_native_joint",
+      "n": 200,
+      "mean": 0.012078693046393077,
+      "ci95": [
+        0.009910811507478237,
+        0.014495279313298567
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "full_native_sequence",
+      "n": 200,
+      "mean": 0.01293120035680922,
+      "ci95": [
+        0.009869924226253926,
+        0.0164146760751666
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "full_native_reconciliation",
+      "n": 200,
+      "mean": -0.0008525073104162611,
+      "ci95": [
+        -0.0039464637382265475,
+        0.002184531562968705
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "native_joint",
+      "n": 198,
+      "mean": 0.013723473354968693,
+      "ci95": [
+        0.011559144986609652,
+        0.01610288784194514
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "native_sequence",
+      "n": 198,
+      "mean": 0.015205381777079363,
+      "ci95": [
+        0.012553298013247383,
+        0.01824163265544415
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "native_reconciliation",
+      "n": 198,
+      "mean": -0.0014819084221105285,
+      "ci95": [
+        -0.004164554539372164,
+        0.0011255271420599615
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "common_train",
+      "n": 198,
+      "mean": 0.015205408734560591,
+      "ci95": [
+        0.012553308501062115,
+        0.01824165260426407
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "common_test",
+      "n": 198,
+      "mean": -0.002860754183088366,
+      "ci95": [
+        -0.007264165145150998,
+        0.001699476301492434
+      ]
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "metric": "generalization_gap",
+      "n": 198,
+      "mean": 0.018066162917648957,
+      "ci95": [
+        0.012993623126324294,
+        0.023414425729813226
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "G_F1",
+      "n": 200,
+      "mean": -0.0432119024343674,
+      "ci95": [
+        -0.05865287407510945,
+        -0.02842647392146589
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "H_F1",
+      "n": 200,
+      "mean": 0.023782616100394987,
+      "ci95": [
+        0.011991035039282082,
+        0.03610914666256608
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "H_rescue",
+      "n": 200,
+      "mean": 0.06699451853476239,
+      "ci95": [
+        0.055226475889828715,
+        0.07913904254446849
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "event_F1",
+      "n": 200,
+      "mean": 0.020949149701577977,
+      "ci95": [
+        0.008805171055468025,
+        0.03356039577302593
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "decoder_rescue",
+      "n": 200,
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "full_native_joint",
+      "n": 200,
+      "mean": 0.008286336756554859,
+      "ci95": [
+        0.006576795650714184,
+        0.010148676043165997
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "full_native_sequence",
+      "n": 200,
+      "mean": 0.008257487960427409,
+      "ci95": [
+        0.005395824796419048,
+        0.01142624764904589
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "full_native_reconciliation",
+      "n": 200,
+      "mean": 2.884879612733645e-05,
+      "ci95": [
+        -0.0027776747080924457,
+        0.0028353588818781934
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "native_joint",
+      "n": 198,
+      "mean": 0.010196725622196286,
+      "ci95": [
+        0.008613505937370258,
+        0.011941162311213635
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "native_sequence",
+      "n": 198,
+      "mean": 0.008206421358525824,
+      "ci95": [
+        0.006105411618144407,
+        0.010697331392553511
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "native_reconciliation",
+      "n": 198,
+      "mean": 0.0019903042636706023,
+      "ci95": [
+        -0.00010671217947215874,
+        0.004076402124022945
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "common_train",
+      "n": 198,
+      "mean": 0.008206425727142317,
+      "ci95": [
+        0.006105412481576155,
+        0.010697333007912535
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "common_test",
+      "n": 198,
+      "mean": -0.004630153161571766,
+      "ci95": [
+        -0.008070465485035504,
+        -0.0012921538056756847
+      ]
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "metric": "generalization_gap",
+      "n": 198,
+      "mean": 0.012836578888714083,
+      "ci95": [
+        0.009181794771180245,
+        0.01678589863511954
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "G_F1",
+      "n": 200,
+      "mean": -0.004008391123684354,
+      "ci95": [
+        -0.012191716728824712,
+        0.004219228592983059
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "H_F1",
+      "n": 200,
+      "mean": 0.02092469261913099,
+      "ci95": [
+        0.0095383155146178,
+        0.032428831702947226
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "H_rescue",
+      "n": 200,
+      "mean": 0.024933083742815346,
+      "ci95": [
+        0.013857351383702386,
+        0.03594174767223041
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "event_F1",
+      "n": 200,
+      "mean": 0.01712828951473866,
+      "ci95": [
+        0.009274451385007453,
+        0.025559207170458134
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "decoder_rescue",
+      "n": 200,
+      "mean": 0.1639819630847095,
+      "ci95": [
+        0.13434649621817382,
+        0.19433084975791337
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "full_native_joint",
+      "n": 200,
+      "mean": 0.0037039647078348126,
+      "ci95": [
+        0.002870541559865369,
+        0.004597239706076792
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "full_native_sequence",
+      "n": 200,
+      "mean": 0.0029248837475562917,
+      "ci95": [
+        0.0017276443003557827,
+        0.004274868140254025
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "full_native_reconciliation",
+      "n": 200,
+      "mean": 0.0007790809602785088,
+      "ci95": [
+        -0.0004149271986061807,
+        0.0019290119056865288
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "native_joint",
+      "n": 198,
+      "mean": 0.004305256368714032,
+      "ci95": [
+        0.0035382797318202885,
+        0.005117841113106089
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "native_sequence",
+      "n": 198,
+      "mean": 0.0028174272960187364,
+      "ci95": [
+        0.0020684664599472653,
+        0.0036239596195592663
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "native_reconciliation",
+      "n": 198,
+      "mean": 0.0014878290726949898,
+      "ci95": [
+        0.0006818951696869706,
+        0.0023137204792178802
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "common_train",
+      "n": 198,
+      "mean": 0.0028174303800221167,
+      "ci95": [
+        0.002068470567309259,
+        0.0036239588038358053
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "common_test",
+      "n": 198,
+      "mean": -0.0021728458373245023,
+      "ci95": [
+        -0.0042979501355667,
+        3.1726158096759014e-06
+      ]
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "metric": "generalization_gap",
+      "n": 198,
+      "mean": 0.004990276217346619,
+      "ci95": [
+        0.0027690549587265716,
+        0.007281825173018517
+      ]
+    }
+  ],
+  "sign_groups": [
+    {
+      "first": "GeneRax_DTL",
+      "second": "GeneRax_DL",
+      "signs": {
+        "native_joint_up": 163,
+        "native_joint_down": 24,
+        "train_sequence_up_test_down": 89,
+        "reconciliation_up_native_sequence_down": 11,
+        "joint_up_test_down": 78,
+        "n": 198
+      },
+      "all200_common_test": {
+        "n": 200,
+        "mean": -0.0027269271347179426,
+        "ci95": [
+          -0.006922632955489113,
+          0.0015783331484048877
+        ]
+      }
+    },
+    {
+      "first": "aioi_DTL",
+      "second": "aioi_DL",
+      "signs": {
+        "native_joint_up": 165,
+        "native_joint_down": 19,
+        "train_sequence_up_test_down": 100,
+        "reconciliation_up_native_sequence_down": 9,
+        "joint_up_test_down": 88,
+        "n": 198
+      },
+      "all200_common_test": {
+        "n": 200,
+        "mean": -0.002855953866309333,
+        "ci95": [
+          -0.007220533319236476,
+          0.0016537426244436063
+        ]
+      }
+    },
+    {
+      "first": "aioi_DLX",
+      "second": "aioi_DL",
+      "signs": {
+        "native_joint_up": 181,
+        "native_joint_down": 0,
+        "train_sequence_up_test_down": 86,
+        "reconciliation_up_native_sequence_down": 30,
+        "joint_up_test_down": 100,
+        "n": 198
+      },
+      "all200_common_test": {
+        "n": 200,
+        "mean": -0.004658795835451852,
+        "ci95": [
+          -0.008072257961845429,
+          -0.0013473353183346838
+        ]
+      }
+    },
+    {
+      "first": "aioi_DTLX",
+      "second": "aioi_DTL",
+      "signs": {
+        "native_joint_up": 161,
+        "native_joint_down": 0,
+        "train_sequence_up_test_down": 74,
+        "reconciliation_up_native_sequence_down": 27,
+        "joint_up_test_down": 86,
+        "n": 198
+      },
+      "all200_common_test": {
+        "n": 200,
+        "mean": -0.0021589030326015202,
+        "ci95": [
+          -0.004259504728245932,
+          -6.289868654147257e-06
+        ]
+      }
+    }
+  ],
+  "eta_groups": [
+    {
+      "method": "aioi_DLX",
+      "group": "eta_zero",
+      "n": 78,
+      "mean_G_F1_change": 0.012570943562572915,
+      "lower": 0,
+      "equal": 71,
+      "higher": 7,
+      "mean_H_rescue": 0.0
+    },
+    {
+      "method": "aioi_DLX",
+      "group": "eta_positive",
+      "n": 122,
+      "mean_G_F1_change": -0.07887634495700137,
+      "lower": 80,
+      "equal": 30,
+      "higher": 12,
+      "mean_H_rescue": 0.10982707956518424
+    },
+    {
+      "method": "aioi_DTLX",
+      "group": "eta_zero",
+      "n": 99,
+      "mean_G_F1_change": 0.0003871233379430096,
+      "lower": 0,
+      "equal": 98,
+      "higher": 1,
+      "mean_H_rescue": 0.0
+    },
+    {
+      "method": "aioi_DTLX",
+      "group": "eta_positive",
+      "n": 101,
+      "mean_G_F1_change": -0.008316865694982462,
+      "lower": 36,
+      "equal": 49,
+      "higher": 16,
+      "mean_H_rescue": 0.049372443055079894
+    }
+  ],
+  "cv_eta_groups": [
+    {
+      "method": "aioi_DLX",
+      "group": "eta_zero",
+      "folds": 369,
+      "families": 138,
+      "train": {
+        "n": 138,
+        "mean": -0.001429848170137827,
+        "ci95": [
+          -0.0023769750290039433,
+          -0.0006438667385276197
+        ]
+      },
+      "test": {
+        "n": 138,
+        "mean": 0.00038649651165842874,
+        "ci95": [
+          -0.0012676210629671027,
+          0.0019890607278711483
+        ]
+      },
+      "scope": "Within-family mean over qualifying training-fit eta folds; not independent fold replicates or causal groups"
+    },
+    {
+      "method": "aioi_DLX",
+      "group": "eta_positive",
+      "folds": 621,
+      "families": 175,
+      "train": {
+        "n": 175,
+        "mean": 0.013768245701973455,
+        "ci95": [
+          0.011160649582989597,
+          0.016717179442336378
+        ]
+      },
+      "test": {
+        "n": 175,
+        "mean": -0.01243821266869501,
+        "ci95": [
+          -0.01822629235811635,
+          -0.006738386076369409
+        ]
+      },
+      "scope": "Within-family mean over qualifying training-fit eta folds; not independent fold replicates or causal groups"
+    },
+    {
+      "method": "aioi_DTLX",
+      "group": "eta_zero",
+      "folds": 528,
+      "families": 172,
+      "train": {
+        "n": 172,
+        "mean": -0.00028223221549705037,
+        "ci95": [
+          -0.0007493335945341411,
+          5.384466075083232e-05
+        ]
+      },
+      "test": {
+        "n": 172,
+        "mean": -0.0008751392888429022,
+        "ci95": [
+          -0.002557559830571491,
+          0.0002694845410375715
+        ]
+      },
+      "scope": "Within-family mean over qualifying training-fit eta folds; not independent fold replicates or causal groups"
+    },
+    {
+      "method": "aioi_DTLX",
+      "group": "eta_positive",
+      "folds": 462,
+      "families": 158,
+      "train": {
+        "n": 158,
+        "mean": 0.006523797341439678,
+        "ci95": [
+          0.004833159922301521,
+          0.008234105494971038
+        ]
+      },
+      "test": {
+        "n": 158,
+        "mean": -0.00980979420727289,
+        "ci95": [
+          -0.014659330261174388,
+          -0.005096917361563814
+        ]
+      },
+      "scope": "Within-family mean over qualifying training-fit eta folds; not independent fold replicates or causal groups"
+    }
+  ],
+  "boundary_diagnostics": [
+    {
+      "model": "aioi_DLX",
+      "baseline": "aioi_DL",
+      "profiles": [
+        "full"
+      ],
+      "fits": 200,
+      "families": 200,
+      "boundary_lower_than_standalone": 0,
+      "boundary_equal_to_standalone": 200,
+      "boundary_higher_than_standalone": 0,
+      "final_joint_below_own_boundary": 0,
+      "final_joint_above_own_boundary": 138,
+      "mean_boundary_minus_standalone": 0.0,
+      "maximum_absolute_boundary_difference": 0.0
+    },
+    {
+      "model": "aioi_DLX",
+      "baseline": "aioi_DL",
+      "profiles": [
+        "cv0",
+        "cv1",
+        "cv2",
+        "cv3",
+        "cv4"
+      ],
+      "fits": 1000,
+      "families": 200,
+      "boundary_lower_than_standalone": 0,
+      "boundary_equal_to_standalone": 1000,
+      "boundary_higher_than_standalone": 0,
+      "final_joint_below_own_boundary": 0,
+      "final_joint_above_own_boundary": 711,
+      "mean_boundary_minus_standalone": 0.0,
+      "maximum_absolute_boundary_difference": 0.0
+    },
+    {
+      "model": "aioi_DTLX",
+      "baseline": "aioi_DTL",
+      "profiles": [
+        "full"
+      ],
+      "fits": 200,
+      "families": 200,
+      "boundary_lower_than_standalone": 0,
+      "boundary_equal_to_standalone": 200,
+      "boundary_higher_than_standalone": 0,
+      "final_joint_below_own_boundary": 0,
+      "final_joint_above_own_boundary": 120,
+      "mean_boundary_minus_standalone": -4.5474735088646414e-14,
+      "maximum_absolute_boundary_difference": 3.637978807091713e-12
+    },
+    {
+      "model": "aioi_DTLX",
+      "baseline": "aioi_DTL",
+      "profiles": [
+        "cv0",
+        "cv1",
+        "cv2",
+        "cv3",
+        "cv4"
+      ],
+      "fits": 1000,
+      "families": 200,
+      "boundary_lower_than_standalone": 0,
+      "boundary_equal_to_standalone": 1000,
+      "boundary_higher_than_standalone": 0,
+      "final_joint_below_own_boundary": 0,
+      "final_joint_above_own_boundary": 577,
+      "mean_boundary_minus_standalone": -1.1368683772161603e-16,
+      "maximum_absolute_boundary_difference": 3.637978807091713e-12
+    }
+  ],
+  "bootstrap": {
+    "draws": 10000,
+    "seed": 2026102731,
+    "unit": "family",
+    "strata": [
+      "single_copy",
+      "multi_copy"
+    ],
+    "indices_sha256": "22e0da99325262ebcdff05c52da0912a5258a8c360fc7a177d6bcd7a7a696325"
+  },
+  "native_search_stop_reasons": {
+    "no-improving-tested-move": 4800
+  }
+}

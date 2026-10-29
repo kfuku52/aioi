@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "local_report_links": 44,
+  "frozen_native_files": 171,
+  "frozen_timing_pipeline_files": 12,
+  "common_independent_families_per_profile": 120,
+  "all_figures_visually_reviewed": true,
+  "rendered_box_values": 34001
+}

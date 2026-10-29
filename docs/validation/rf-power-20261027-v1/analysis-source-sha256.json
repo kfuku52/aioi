@@ -1,0 +1,12 @@
+{
+  "rf_power_analyze.py": "c6e42962dd36c5b542976d5a57ab1b5452afca9a927ce2f4864dbcc4fcc49419",
+  "rf_power_boxplots.py": "58cbfd4f3625fa27199ce296c01099085c4458f9e71a1655bec91d5a842e9b29",
+  "rf_power_validate.py": "c5bf6ffd6768dae6fd4c5dc8939ee3a2d41a1202ed4e81173eaeefe02e550cc0",
+  "conditions_verify.py": "de02db292cc9b624c026d12dc76ac7af3d383660de2e0e533b6e690a495ed653",
+  "event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+  "event_counts.py": "4a70093d712a001688a6d0b0e1ab972b37bab7f325e4139a7fd9e609dbeeaebb",
+  "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+  "latest_six_boxplots.py": "ed22cfd30035e2d92840e7905f9c1ae47e486821ce1276188abac3f4fa9290c5",
+  "fair_compare_linux.py": "3ec9830ab5bd5fabb3979641a8e1ec94a531aff097e3024aa655d66cfdfaac04",
+  "rf_power_report.py": "ca1544032dc2d169f4993b184e77ec708d513f0618cdd1e57610c91723779ac1"
+}

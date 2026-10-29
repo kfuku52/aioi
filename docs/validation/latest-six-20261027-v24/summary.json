@@ -1,0 +1,4923 @@
+{
+  "version": "0.1.24-dev",
+  "commit": "354f58aae045f08a61220539c7e462933005a6c9",
+  "planned_families": 48,
+  "common_complete_families": 48,
+  "excluded_families": [],
+  "boxes": "family distributions; median/Q1/Q3 and1.5IQR whiskers, not confidence intervals; individual points and outliers hidden; axis ranges use visible whiskers",
+  "reused_GeneRax": {
+    "measured": 288,
+    "warmups": 96,
+    "first_started_at": "2026-10-26T22:34:21.224865+00:00",
+    "last_started_at": "2026-10-26T22:50:44.462054+00:00",
+    "original_host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+    }
+  },
+  "panels": {
+    "IID": {
+      "families": 24,
+      "methods": {
+        "GeneRax_DL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 13,
+                "FP": 20,
+                "FN": 12,
+                "true_events": 25,
+                "predicted_events": 33,
+                "candidate_sites": 3094,
+                "candidate_negative_sites": 3069,
+                "candidate_TP": 13,
+                "candidate_TN": 3063,
+                "candidate_FP": 6,
+                "FP_outside_candidates": 14
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4482758620689655,
+                  "numerator": 26,
+                  "denominator": 58
+                },
+                "precision": {
+                  "value": 0.3939393939393939,
+                  "numerator": 13,
+                  "denominator": 33
+                },
+                "recall": {
+                  "value": 0.52,
+                  "numerator": 13,
+                  "denominator": 25
+                },
+                "FDR": {
+                  "value": 0.6060606060606061,
+                  "numerator": 20,
+                  "denominator": 33
+                },
+                "event_accuracy": {
+                  "value": 0.28888888888888886,
+                  "numerator": 13,
+                  "denominator": 45
+                },
+                "candidate_FPR": {
+                  "value": 0.0019550342130987292,
+                  "numerator": 6,
+                  "denominator": 3069
+                },
+                "candidate_accuracy": {
+                  "value": 0.9941822882999354,
+                  "numerator": 3076,
+                  "denominator": 3094
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 17,
+                "true_events": 17,
+                "predicted_events": 0,
+                "candidate_sites": 219020,
+                "candidate_negative_sites": 219003,
+                "candidate_TP": 0,
+                "candidate_TN": 219003,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219003
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999223815176697,
+                  "numerator": 219003,
+                  "denominator": 219020
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 11,
+                "true_events": 11,
+                "predicted_events": 0,
+                "candidate_sites": 104696,
+                "candidate_negative_sites": 104685,
+                "candidate_TP": 0,
+                "candidate_TN": 104685,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 104685
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998949339038741,
+                  "numerator": 104685,
+                  "denominator": 104696
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 19,
+                "FP": 66,
+                "FN": 15,
+                "true_events": 34,
+                "predicted_events": 85,
+                "candidate_sites": 6740,
+                "candidate_negative_sites": 6706,
+                "candidate_TP": 19,
+                "candidate_TN": 6643,
+                "candidate_FP": 63,
+                "FP_outside_candidates": 3
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.31932773109243695,
+                  "numerator": 38,
+                  "denominator": 119
+                },
+                "precision": {
+                  "value": 0.2235294117647059,
+                  "numerator": 19,
+                  "denominator": 85
+                },
+                "recall": {
+                  "value": 0.5588235294117647,
+                  "numerator": 19,
+                  "denominator": 34
+                },
+                "FDR": {
+                  "value": 0.7764705882352941,
+                  "numerator": 66,
+                  "denominator": 85
+                },
+                "event_accuracy": {
+                  "value": 0.19,
+                  "numerator": 19,
+                  "denominator": 100
+                },
+                "candidate_FPR": {
+                  "value": 0.009394572025052192,
+                  "numerator": 63,
+                  "denominator": 6706
+                },
+                "candidate_accuracy": {
+                  "value": 0.988427299703264,
+                  "numerator": 6662,
+                  "denominator": 6740
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 9,
+                "true_events": 9,
+                "predicted_events": 0,
+                "candidate_sites": 228,
+                "candidate_negative_sites": 219,
+                "candidate_TP": 0,
+                "candidate_TN": 219,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219
+                },
+                "candidate_accuracy": {
+                  "value": 0.9605263157894737,
+                  "numerator": 219,
+                  "denominator": 228
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.1098293749964796,
+          "wall_family_mean": 0.15771881938174678,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.0033564814814814816,
+          "baseline_D_nodes": 21,
+          "DCS_variable_families": 3
+        },
+        "GeneRax_DTL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 10,
+                "FP": 6,
+                "FN": 15,
+                "true_events": 25,
+                "predicted_events": 16,
+                "candidate_sites": 3094,
+                "candidate_negative_sites": 3069,
+                "candidate_TP": 10,
+                "candidate_TN": 3066,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 3
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4878048780487805,
+                  "numerator": 20,
+                  "denominator": 41
+                },
+                "precision": {
+                  "value": 0.625,
+                  "numerator": 10,
+                  "denominator": 16
+                },
+                "recall": {
+                  "value": 0.4,
+                  "numerator": 10,
+                  "denominator": 25
+                },
+                "FDR": {
+                  "value": 0.375,
+                  "numerator": 6,
+                  "denominator": 16
+                },
+                "event_accuracy": {
+                  "value": 0.3225806451612903,
+                  "numerator": 10,
+                  "denominator": 31
+                },
+                "candidate_FPR": {
+                  "value": 0.0009775171065493646,
+                  "numerator": 3,
+                  "denominator": 3069
+                },
+                "candidate_accuracy": {
+                  "value": 0.9941822882999354,
+                  "numerator": 3076,
+                  "denominator": 3094
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 2,
+                "FP": 20,
+                "FN": 15,
+                "true_events": 17,
+                "predicted_events": 22,
+                "candidate_sites": 219020,
+                "candidate_negative_sites": 219003,
+                "candidate_TP": 2,
+                "candidate_TN": 218994,
+                "candidate_FP": 9,
+                "FP_outside_candidates": 11
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.10256410256410256,
+                  "numerator": 4,
+                  "denominator": 39
+                },
+                "precision": {
+                  "value": 0.09090909090909091,
+                  "numerator": 2,
+                  "denominator": 22
+                },
+                "recall": {
+                  "value": 0.11764705882352941,
+                  "numerator": 2,
+                  "denominator": 17
+                },
+                "FDR": {
+                  "value": 0.9090909090909091,
+                  "numerator": 20,
+                  "denominator": 22
+                },
+                "event_accuracy": {
+                  "value": 0.05405405405405406,
+                  "numerator": 2,
+                  "denominator": 37
+                },
+                "candidate_FPR": {
+                  "value": 4.1095327461267655e-05,
+                  "numerator": 9,
+                  "denominator": 219003
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998904209661218,
+                  "numerator": 218996,
+                  "denominator": 219020
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 2,
+                "FP": 20,
+                "FN": 9,
+                "true_events": 11,
+                "predicted_events": 22,
+                "candidate_sites": 104696,
+                "candidate_negative_sites": 104685,
+                "candidate_TP": 2,
+                "candidate_TN": 104676,
+                "candidate_FP": 9,
+                "FP_outside_candidates": 11
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.12121212121212122,
+                  "numerator": 4,
+                  "denominator": 33
+                },
+                "precision": {
+                  "value": 0.09090909090909091,
+                  "numerator": 2,
+                  "denominator": 22
+                },
+                "recall": {
+                  "value": 0.18181818181818182,
+                  "numerator": 2,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": 0.9090909090909091,
+                  "numerator": 20,
+                  "denominator": 22
+                },
+                "event_accuracy": {
+                  "value": 0.06451612903225806,
+                  "numerator": 2,
+                  "denominator": 31
+                },
+                "candidate_FPR": {
+                  "value": 8.597220232124946e-05,
+                  "numerator": 9,
+                  "denominator": 104685
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998280736608849,
+                  "numerator": 104678,
+                  "denominator": 104696
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 10,
+                "FP": 1,
+                "FN": 24,
+                "true_events": 34,
+                "predicted_events": 11,
+                "candidate_sites": 6740,
+                "candidate_negative_sites": 6706,
+                "candidate_TP": 10,
+                "candidate_TN": 6705,
+                "candidate_FP": 1,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4444444444444444,
+                  "numerator": 20,
+                  "denominator": 45
+                },
+                "precision": {
+                  "value": 0.9090909090909091,
+                  "numerator": 10,
+                  "denominator": 11
+                },
+                "recall": {
+                  "value": 0.29411764705882354,
+                  "numerator": 10,
+                  "denominator": 34
+                },
+                "FDR": {
+                  "value": 0.09090909090909091,
+                  "numerator": 1,
+                  "denominator": 11
+                },
+                "event_accuracy": {
+                  "value": 0.2857142857142857,
+                  "numerator": 10,
+                  "denominator": 35
+                },
+                "candidate_FPR": {
+                  "value": 0.00014912019087384433,
+                  "numerator": 1,
+                  "denominator": 6706
+                },
+                "candidate_accuracy": {
+                  "value": 0.9962908011869436,
+                  "numerator": 6715,
+                  "denominator": 6740
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 9,
+                "true_events": 9,
+                "predicted_events": 0,
+                "candidate_sites": 228,
+                "candidate_negative_sites": 219,
+                "candidate_TP": 0,
+                "candidate_TN": 219,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219
+                },
+                "candidate_accuracy": {
+                  "value": 0.9605263157894737,
+                  "numerator": 219,
+                  "denominator": 228
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.11101879202760756,
+          "wall_family_mean": 0.16023852080009723,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.009837962962962963,
+          "baseline_D_nodes": 21,
+          "DCS_variable_families": 3
+        },
+        "aioi_DL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 13,
+                "FP": 19,
+                "FN": 12,
+                "true_events": 25,
+                "predicted_events": 32,
+                "candidate_sites": 3094,
+                "candidate_negative_sites": 3069,
+                "candidate_TP": 13,
+                "candidate_TN": 3066,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 16
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.45614035087719296,
+                  "numerator": 26,
+                  "denominator": 57
+                },
+                "precision": {
+                  "value": 0.40625,
+                  "numerator": 13,
+                  "denominator": 32
+                },
+                "recall": {
+                  "value": 0.52,
+                  "numerator": 13,
+                  "denominator": 25
+                },
+                "FDR": {
+                  "value": 0.59375,
+                  "numerator": 19,
+                  "denominator": 32
+                },
+                "event_accuracy": {
+                  "value": 0.29545454545454547,
+                  "numerator": 13,
+                  "denominator": 44
+                },
+                "candidate_FPR": {
+                  "value": 0.0009775171065493646,
+                  "numerator": 3,
+                  "denominator": 3069
+                },
+                "candidate_accuracy": {
+                  "value": 0.9951519069166128,
+                  "numerator": 3079,
+                  "denominator": 3094
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 17,
+                "true_events": 17,
+                "predicted_events": 0,
+                "candidate_sites": 219020,
+                "candidate_negative_sites": 219003,
+                "candidate_TP": 0,
+                "candidate_TN": 219003,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219003
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999223815176697,
+                  "numerator": 219003,
+                  "denominator": 219020
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 11,
+                "true_events": 11,
+                "predicted_events": 0,
+                "candidate_sites": 104696,
+                "candidate_negative_sites": 104685,
+                "candidate_TP": 0,
+                "candidate_TN": 104685,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 104685
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998949339038741,
+                  "numerator": 104685,
+                  "denominator": 104696
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 17,
+                "FP": 65,
+                "FN": 17,
+                "true_events": 34,
+                "predicted_events": 82,
+                "candidate_sites": 6740,
+                "candidate_negative_sites": 6706,
+                "candidate_TP": 17,
+                "candidate_TN": 6644,
+                "candidate_FP": 62,
+                "FP_outside_candidates": 3
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.29310344827586204,
+                  "numerator": 34,
+                  "denominator": 116
+                },
+                "precision": {
+                  "value": 0.2073170731707317,
+                  "numerator": 17,
+                  "denominator": 82
+                },
+                "recall": {
+                  "value": 0.5,
+                  "numerator": 17,
+                  "denominator": 34
+                },
+                "FDR": {
+                  "value": 0.7926829268292683,
+                  "numerator": 65,
+                  "denominator": 82
+                },
+                "event_accuracy": {
+                  "value": 0.1717171717171717,
+                  "numerator": 17,
+                  "denominator": 99
+                },
+                "candidate_FPR": {
+                  "value": 0.009245451834178348,
+                  "numerator": 62,
+                  "denominator": 6706
+                },
+                "candidate_accuracy": {
+                  "value": 0.9882789317507419,
+                  "numerator": 6661,
+                  "denominator": 6740
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 9,
+                "true_events": 9,
+                "predicted_events": 0,
+                "candidate_sites": 228,
+                "candidate_negative_sites": 219,
+                "candidate_TP": 0,
+                "candidate_TN": 219,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219
+                },
+                "candidate_accuracy": {
+                  "value": 0.9605263157894737,
+                  "numerator": 219,
+                  "denominator": 228
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.1658441880135797,
+          "wall_family_mean": 0.2083350174022295,
+          "RF_mean": 0.020833333333333332,
+          "selectivity_mean": 0.005844907407407407,
+          "baseline_D_nodes": 21,
+          "DCS_variable_families": 3
+        },
+        "aioi_DLX": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 13,
+                "FP": 14,
+                "FN": 12,
+                "true_events": 25,
+                "predicted_events": 27,
+                "candidate_sites": 3094,
+                "candidate_negative_sites": 3069,
+                "candidate_TP": 13,
+                "candidate_TN": 3067,
+                "candidate_FP": 2,
+                "FP_outside_candidates": 12
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5,
+                  "numerator": 26,
+                  "denominator": 52
+                },
+                "precision": {
+                  "value": 0.48148148148148145,
+                  "numerator": 13,
+                  "denominator": 27
+                },
+                "recall": {
+                  "value": 0.52,
+                  "numerator": 13,
+                  "denominator": 25
+                },
+                "FDR": {
+                  "value": 0.5185185185185185,
+                  "numerator": 14,
+                  "denominator": 27
+                },
+                "event_accuracy": {
+                  "value": 0.3333333333333333,
+                  "numerator": 13,
+                  "denominator": 39
+                },
+                "candidate_FPR": {
+                  "value": 0.0006516780710329097,
+                  "numerator": 2,
+                  "denominator": 3069
+                },
+                "candidate_accuracy": {
+                  "value": 0.995475113122172,
+                  "numerator": 3080,
+                  "denominator": 3094
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 17,
+                "true_events": 17,
+                "predicted_events": 0,
+                "candidate_sites": 219020,
+                "candidate_negative_sites": 219003,
+                "candidate_TP": 0,
+                "candidate_TN": 219003,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 17
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219003
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999223815176697,
+                  "numerator": 219003,
+                  "denominator": 219020
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 11,
+                "true_events": 11,
+                "predicted_events": 0,
+                "candidate_sites": 104696,
+                "candidate_negative_sites": 104685,
+                "candidate_TP": 0,
+                "candidate_TN": 104685,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 104685
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998949339038741,
+                  "numerator": 104685,
+                  "denominator": 104696
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 14,
+                "FP": 40,
+                "FN": 20,
+                "true_events": 34,
+                "predicted_events": 54,
+                "candidate_sites": 6740,
+                "candidate_negative_sites": 6706,
+                "candidate_TP": 14,
+                "candidate_TN": 6671,
+                "candidate_FP": 35,
+                "FP_outside_candidates": 5
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.3181818181818182,
+                  "numerator": 28,
+                  "denominator": 88
+                },
+                "precision": {
+                  "value": 0.25925925925925924,
+                  "numerator": 14,
+                  "denominator": 54
+                },
+                "recall": {
+                  "value": 0.4117647058823529,
+                  "numerator": 14,
+                  "denominator": 34
+                },
+                "FDR": {
+                  "value": 0.7407407407407407,
+                  "numerator": 40,
+                  "denominator": 54
+                },
+                "event_accuracy": {
+                  "value": 0.1891891891891892,
+                  "numerator": 14,
+                  "denominator": 74
+                },
+                "candidate_FPR": {
+                  "value": 0.005219206680584551,
+                  "numerator": 35,
+                  "denominator": 6706
+                },
+                "candidate_accuracy": {
+                  "value": 0.9918397626112759,
+                  "numerator": 6685,
+                  "denominator": 6740
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 6,
+                "FP": 13,
+                "FN": 3,
+                "true_events": 9,
+                "predicted_events": 19,
+                "candidate_sites": 228,
+                "candidate_negative_sites": 219,
+                "candidate_TP": 6,
+                "candidate_TN": 216,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 10
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.42857142857142855,
+                  "numerator": 12,
+                  "denominator": 28
+                },
+                "precision": {
+                  "value": 0.3157894736842105,
+                  "numerator": 6,
+                  "denominator": 19
+                },
+                "recall": {
+                  "value": 0.6666666666666666,
+                  "numerator": 6,
+                  "denominator": 9
+                },
+                "FDR": {
+                  "value": 0.6842105263157895,
+                  "numerator": 13,
+                  "denominator": 19
+                },
+                "event_accuracy": {
+                  "value": 0.2727272727272727,
+                  "numerator": 6,
+                  "denominator": 22
+                },
+                "candidate_FPR": {
+                  "value": 0.0136986301369863,
+                  "numerator": 3,
+                  "denominator": 219
+                },
+                "candidate_accuracy": {
+                  "value": 0.9736842105263158,
+                  "numerator": 222,
+                  "denominator": 228
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.3438751039211638,
+          "wall_family_mean": 0.43641565456831205,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.01568287037037037,
+          "baseline_D_nodes": 21,
+          "DCS_variable_families": 3
+        },
+        "aioi_DTL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 14,
+                "FP": 7,
+                "FN": 11,
+                "true_events": 25,
+                "predicted_events": 21,
+                "candidate_sites": 3094,
+                "candidate_negative_sites": 3069,
+                "candidate_TP": 14,
+                "candidate_TN": 3066,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 4
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.6086956521739131,
+                  "numerator": 28,
+                  "denominator": 46
+                },
+                "precision": {
+                  "value": 0.6666666666666666,
+                  "numerator": 14,
+                  "denominator": 21
+                },
+                "recall": {
+                  "value": 0.56,
+                  "numerator": 14,
+                  "denominator": 25
+                },
+                "FDR": {
+                  "value": 0.3333333333333333,
+                  "numerator": 7,
+                  "denominator": 21
+                },
+                "event_accuracy": {
+                  "value": 0.4375,
+                  "numerator": 14,
+                  "denominator": 32
+                },
+                "candidate_FPR": {
+                  "value": 0.0009775171065493646,
+                  "numerator": 3,
+                  "denominator": 3069
+                },
+                "candidate_accuracy": {
+                  "value": 0.995475113122172,
+                  "numerator": 3080,
+                  "denominator": 3094
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 2,
+                "FP": 16,
+                "FN": 15,
+                "true_events": 17,
+                "predicted_events": 18,
+                "candidate_sites": 219020,
+                "candidate_negative_sites": 219003,
+                "candidate_TP": 2,
+                "candidate_TN": 218995,
+                "candidate_FP": 8,
+                "FP_outside_candidates": 8
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.11428571428571428,
+                  "numerator": 4,
+                  "denominator": 35
+                },
+                "precision": {
+                  "value": 0.1111111111111111,
+                  "numerator": 2,
+                  "denominator": 18
+                },
+                "recall": {
+                  "value": 0.11764705882352941,
+                  "numerator": 2,
+                  "denominator": 17
+                },
+                "FDR": {
+                  "value": 0.8888888888888888,
+                  "numerator": 16,
+                  "denominator": 18
+                },
+                "event_accuracy": {
+                  "value": 0.06060606060606061,
+                  "numerator": 2,
+                  "denominator": 33
+                },
+                "candidate_FPR": {
+                  "value": 3.652917996557125e-05,
+                  "numerator": 8,
+                  "denominator": 219003
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998949867592001,
+                  "numerator": 218997,
+                  "denominator": 219020
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 2,
+                "FP": 16,
+                "FN": 9,
+                "true_events": 11,
+                "predicted_events": 18,
+                "candidate_sites": 104696,
+                "candidate_negative_sites": 104685,
+                "candidate_TP": 2,
+                "candidate_TN": 104677,
+                "candidate_FP": 8,
+                "FP_outside_candidates": 8
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.13793103448275862,
+                  "numerator": 4,
+                  "denominator": 29
+                },
+                "precision": {
+                  "value": 0.1111111111111111,
+                  "numerator": 2,
+                  "denominator": 18
+                },
+                "recall": {
+                  "value": 0.18181818181818182,
+                  "numerator": 2,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": 0.8888888888888888,
+                  "numerator": 16,
+                  "denominator": 18
+                },
+                "event_accuracy": {
+                  "value": 0.07407407407407407,
+                  "numerator": 2,
+                  "denominator": 27
+                },
+                "candidate_FPR": {
+                  "value": 7.641973539666619e-05,
+                  "numerator": 8,
+                  "denominator": 104685
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998376251241691,
+                  "numerator": 104679,
+                  "denominator": 104696
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 13,
+                "FP": 1,
+                "FN": 21,
+                "true_events": 34,
+                "predicted_events": 14,
+                "candidate_sites": 6740,
+                "candidate_negative_sites": 6706,
+                "candidate_TP": 13,
+                "candidate_TN": 6705,
+                "candidate_FP": 1,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5416666666666666,
+                  "numerator": 26,
+                  "denominator": 48
+                },
+                "precision": {
+                  "value": 0.9285714285714286,
+                  "numerator": 13,
+                  "denominator": 14
+                },
+                "recall": {
+                  "value": 0.38235294117647056,
+                  "numerator": 13,
+                  "denominator": 34
+                },
+                "FDR": {
+                  "value": 0.07142857142857142,
+                  "numerator": 1,
+                  "denominator": 14
+                },
+                "event_accuracy": {
+                  "value": 0.37142857142857144,
+                  "numerator": 13,
+                  "denominator": 35
+                },
+                "candidate_FPR": {
+                  "value": 0.00014912019087384433,
+                  "numerator": 1,
+                  "denominator": 6706
+                },
+                "candidate_accuracy": {
+                  "value": 0.9967359050445104,
+                  "numerator": 6718,
+                  "denominator": 6740
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 9,
+                "true_events": 9,
+                "predicted_events": 0,
+                "candidate_sites": 228,
+                "candidate_negative_sites": 219,
+                "candidate_TP": 0,
+                "candidate_TN": 219,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 9
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 219
+                },
+                "candidate_accuracy": {
+                  "value": 0.9605263157894737,
+                  "numerator": 219,
+                  "denominator": 228
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.17539595800917596,
+          "wall_family_mean": 0.2193650746582231,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.0,
+          "baseline_D_nodes": 21,
+          "DCS_variable_families": 3
+        },
+        "aioi_DTLX": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 14,
+                "FP": 10,
+                "FN": 11,
+                "true_events": 25,
+                "predicted_events": 24,
+                "candidate_sites": 3094,
+                "candidate_negative_sites": 3069,
+                "candidate_TP": 14,
+                "candidate_TN": 3069,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 10
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5714285714285714,
+                  "numerator": 28,
+                  "denominator": 49
+                },
+                "precision": {
+                  "value": 0.5833333333333334,
+                  "numerator": 14,
+                  "denominator": 24
+                },
+                "recall": {
+                  "value": 0.56,
+                  "numerator": 14,
+                  "denominator": 25
+                },
+                "FDR": {
+                  "value": 0.4166666666666667,
+                  "numerator": 10,
+                  "denominator": 24
+                },
+                "event_accuracy": {
+                  "value": 0.4,
+                  "numerator": 14,
+                  "denominator": 35
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 3069
+                },
+                "candidate_accuracy": {
+                  "value": 0.9964447317388494,
+                  "numerator": 3083,
+                  "denominator": 3094
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 2,
+                "FP": 13,
+                "FN": 15,
+                "true_events": 17,
+                "predicted_events": 15,
+                "candidate_sites": 219020,
+                "candidate_negative_sites": 219003,
+                "candidate_TP": 2,
+                "candidate_TN": 218999,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 9
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.125,
+                  "numerator": 4,
+                  "denominator": 32
+                },
+                "precision": {
+                  "value": 0.13333333333333333,
+                  "numerator": 2,
+                  "denominator": 15
+                },
+                "recall": {
+                  "value": 0.11764705882352941,
+                  "numerator": 2,
+                  "denominator": 17
+                },
+                "FDR": {
+                  "value": 0.8666666666666667,
+                  "numerator": 13,
+                  "denominator": 15
+                },
+                "event_accuracy": {
+                  "value": 0.06666666666666667,
+                  "numerator": 2,
+                  "denominator": 30
+                },
+                "candidate_FPR": {
+                  "value": 1.8264589982785625e-05,
+                  "numerator": 4,
+                  "denominator": 219003
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999132499315131,
+                  "numerator": 219001,
+                  "denominator": 219020
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 2,
+                "FP": 13,
+                "FN": 9,
+                "true_events": 11,
+                "predicted_events": 15,
+                "candidate_sites": 104696,
+                "candidate_negative_sites": 104685,
+                "candidate_TP": 2,
+                "candidate_TN": 104681,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 9
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.15384615384615385,
+                  "numerator": 4,
+                  "denominator": 26
+                },
+                "precision": {
+                  "value": 0.13333333333333333,
+                  "numerator": 2,
+                  "denominator": 15
+                },
+                "recall": {
+                  "value": 0.18181818181818182,
+                  "numerator": 2,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": 0.8666666666666667,
+                  "numerator": 13,
+                  "denominator": 15
+                },
+                "event_accuracy": {
+                  "value": 0.08333333333333333,
+                  "numerator": 2,
+                  "denominator": 24
+                },
+                "candidate_FPR": {
+                  "value": 3.820986769833309e-05,
+                  "numerator": 4,
+                  "denominator": 104685
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998758309773057,
+                  "numerator": 104683,
+                  "denominator": 104696
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 12,
+                "FP": 1,
+                "FN": 22,
+                "true_events": 34,
+                "predicted_events": 13,
+                "candidate_sites": 6740,
+                "candidate_negative_sites": 6706,
+                "candidate_TP": 12,
+                "candidate_TN": 6705,
+                "candidate_FP": 1,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5106382978723404,
+                  "numerator": 24,
+                  "denominator": 47
+                },
+                "precision": {
+                  "value": 0.9230769230769231,
+                  "numerator": 12,
+                  "denominator": 13
+                },
+                "recall": {
+                  "value": 0.35294117647058826,
+                  "numerator": 12,
+                  "denominator": 34
+                },
+                "FDR": {
+                  "value": 0.07692307692307693,
+                  "numerator": 1,
+                  "denominator": 13
+                },
+                "event_accuracy": {
+                  "value": 0.34285714285714286,
+                  "numerator": 12,
+                  "denominator": 35
+                },
+                "candidate_FPR": {
+                  "value": 0.00014912019087384433,
+                  "numerator": 1,
+                  "denominator": 6706
+                },
+                "candidate_accuracy": {
+                  "value": 0.9965875370919881,
+                  "numerator": 6717,
+                  "denominator": 6740
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 4,
+                "FP": 11,
+                "FN": 5,
+                "true_events": 9,
+                "predicted_events": 15,
+                "candidate_sites": 228,
+                "candidate_negative_sites": 219,
+                "candidate_TP": 4,
+                "candidate_TN": 216,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 8
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.3333333333333333,
+                  "numerator": 8,
+                  "denominator": 24
+                },
+                "precision": {
+                  "value": 0.26666666666666666,
+                  "numerator": 4,
+                  "denominator": 15
+                },
+                "recall": {
+                  "value": 0.4444444444444444,
+                  "numerator": 4,
+                  "denominator": 9
+                },
+                "FDR": {
+                  "value": 0.7333333333333333,
+                  "numerator": 11,
+                  "denominator": 15
+                },
+                "event_accuracy": {
+                  "value": 0.2,
+                  "numerator": 4,
+                  "denominator": 20
+                },
+                "candidate_FPR": {
+                  "value": 0.0136986301369863,
+                  "numerator": 3,
+                  "denominator": 219
+                },
+                "candidate_accuracy": {
+                  "value": 0.9649122807017544,
+                  "numerator": 220,
+                  "denominator": 228
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.4281040210626088,
+          "wall_family_mean": 0.5331500764586963,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.015277777777777779,
+          "baseline_D_nodes": 21,
+          "DCS_variable_families": 3
+        }
+      },
+      "truth_positive_families": {
+        "D": 14,
+        "T": 7,
+        "T2": 7,
+        "Lobs": 14,
+        "X": 5
+      }
+    },
+    "DCSstress": {
+      "families": 24,
+      "methods": {
+        "GeneRax_DL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 52,
+                "FP": 56,
+                "FN": 47,
+                "true_events": 99,
+                "predicted_events": 108,
+                "candidate_sites": 4969,
+                "candidate_negative_sites": 4870,
+                "candidate_TP": 52,
+                "candidate_TN": 4863,
+                "candidate_FP": 7,
+                "FP_outside_candidates": 49
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5024154589371981,
+                  "numerator": 104,
+                  "denominator": 207
+                },
+                "precision": {
+                  "value": 0.48148148148148145,
+                  "numerator": 52,
+                  "denominator": 108
+                },
+                "recall": {
+                  "value": 0.5252525252525253,
+                  "numerator": 52,
+                  "denominator": 99
+                },
+                "FDR": {
+                  "value": 0.5185185185185185,
+                  "numerator": 56,
+                  "denominator": 108
+                },
+                "event_accuracy": {
+                  "value": 0.33548387096774196,
+                  "numerator": 52,
+                  "denominator": 155
+                },
+                "candidate_FPR": {
+                  "value": 0.001437371663244353,
+                  "numerator": 7,
+                  "denominator": 4870
+                },
+                "candidate_accuracy": {
+                  "value": 0.9891326222579996,
+                  "numerator": 4915,
+                  "denominator": 4969
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 11,
+                "true_events": 11,
+                "predicted_events": 0,
+                "candidate_sites": 354384,
+                "candidate_negative_sites": 354373,
+                "candidate_TP": 0,
+                "candidate_TN": 354373,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 354373
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999689602239379,
+                  "numerator": 354373,
+                  "denominator": 354384
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 8,
+                "true_events": 8,
+                "predicted_events": 0,
+                "candidate_sites": 172412,
+                "candidate_negative_sites": 172404,
+                "candidate_TP": 0,
+                "candidate_TN": 172404,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 172404
+                },
+                "candidate_accuracy": {
+                  "value": 0.999953599517435,
+                  "numerator": 172404,
+                  "denominator": 172412
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 49,
+                "FP": 88,
+                "FN": 48,
+                "true_events": 97,
+                "predicted_events": 137,
+                "candidate_sites": 10490,
+                "candidate_negative_sites": 10393,
+                "candidate_TP": 49,
+                "candidate_TN": 10309,
+                "candidate_FP": 84,
+                "FP_outside_candidates": 4
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4188034188034188,
+                  "numerator": 98,
+                  "denominator": 234
+                },
+                "precision": {
+                  "value": 0.35766423357664234,
+                  "numerator": 49,
+                  "denominator": 137
+                },
+                "recall": {
+                  "value": 0.5051546391752577,
+                  "numerator": 49,
+                  "denominator": 97
+                },
+                "FDR": {
+                  "value": 0.6423357664233577,
+                  "numerator": 88,
+                  "denominator": 137
+                },
+                "event_accuracy": {
+                  "value": 0.2648648648648649,
+                  "numerator": 49,
+                  "denominator": 185
+                },
+                "candidate_FPR": {
+                  "value": 0.008082363129029154,
+                  "numerator": 84,
+                  "denominator": 10393
+                },
+                "candidate_accuracy": {
+                  "value": 0.9874165872259295,
+                  "numerator": 10358,
+                  "denominator": 10490
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 38,
+                "true_events": 38,
+                "predicted_events": 0,
+                "candidate_sites": 382,
+                "candidate_negative_sites": 344,
+                "candidate_TP": 0,
+                "candidate_TN": 344,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 344
+                },
+                "candidate_accuracy": {
+                  "value": 0.900523560209424,
+                  "numerator": 344,
+                  "denominator": 382
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.3589562914567068,
+          "wall_family_mean": 0.3600760902578865,
+          "RF_mean": 0.004629629629629629,
+          "selectivity_mean": 0.029444444444444447,
+          "baseline_D_nodes": 93,
+          "DCS_variable_families": 16
+        },
+        "GeneRax_DTL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 43,
+                "FP": 32,
+                "FN": 56,
+                "true_events": 99,
+                "predicted_events": 75,
+                "candidate_sites": 4969,
+                "candidate_negative_sites": 4870,
+                "candidate_TP": 43,
+                "candidate_TN": 4867,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 29
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4942528735632184,
+                  "numerator": 86,
+                  "denominator": 174
+                },
+                "precision": {
+                  "value": 0.5733333333333334,
+                  "numerator": 43,
+                  "denominator": 75
+                },
+                "recall": {
+                  "value": 0.43434343434343436,
+                  "numerator": 43,
+                  "denominator": 99
+                },
+                "FDR": {
+                  "value": 0.4266666666666667,
+                  "numerator": 32,
+                  "denominator": 75
+                },
+                "event_accuracy": {
+                  "value": 0.3282442748091603,
+                  "numerator": 43,
+                  "denominator": 131
+                },
+                "candidate_FPR": {
+                  "value": 0.0006160164271047228,
+                  "numerator": 3,
+                  "denominator": 4870
+                },
+                "candidate_accuracy": {
+                  "value": 0.9881263835781847,
+                  "numerator": 4910,
+                  "denominator": 4969
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 2,
+                "FP": 41,
+                "FN": 9,
+                "true_events": 11,
+                "predicted_events": 43,
+                "candidate_sites": 354384,
+                "candidate_negative_sites": 354373,
+                "candidate_TP": 2,
+                "candidate_TN": 354362,
+                "candidate_FP": 11,
+                "FP_outside_candidates": 30
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.07407407407407407,
+                  "numerator": 4,
+                  "denominator": 54
+                },
+                "precision": {
+                  "value": 0.046511627906976744,
+                  "numerator": 2,
+                  "denominator": 43
+                },
+                "recall": {
+                  "value": 0.18181818181818182,
+                  "numerator": 2,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": 0.9534883720930233,
+                  "numerator": 41,
+                  "denominator": 43
+                },
+                "event_accuracy": {
+                  "value": 0.038461538461538464,
+                  "numerator": 2,
+                  "denominator": 52
+                },
+                "candidate_FPR": {
+                  "value": 3.104073955972944e-05,
+                  "numerator": 11,
+                  "denominator": 354373
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999435640435234,
+                  "numerator": 354364,
+                  "denominator": 354384
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 2,
+                "FP": 41,
+                "FN": 6,
+                "true_events": 8,
+                "predicted_events": 43,
+                "candidate_sites": 172412,
+                "candidate_negative_sites": 172404,
+                "candidate_TP": 2,
+                "candidate_TN": 172393,
+                "candidate_FP": 11,
+                "FP_outside_candidates": 30
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0784313725490196,
+                  "numerator": 4,
+                  "denominator": 51
+                },
+                "precision": {
+                  "value": 0.046511627906976744,
+                  "numerator": 2,
+                  "denominator": 43
+                },
+                "recall": {
+                  "value": 0.25,
+                  "numerator": 2,
+                  "denominator": 8
+                },
+                "FDR": {
+                  "value": 0.9534883720930233,
+                  "numerator": 41,
+                  "denominator": 43
+                },
+                "event_accuracy": {
+                  "value": 0.04081632653061224,
+                  "numerator": 2,
+                  "denominator": 49
+                },
+                "candidate_FPR": {
+                  "value": 6.38036240458458e-05,
+                  "numerator": 11,
+                  "denominator": 172404
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999013989745493,
+                  "numerator": 172395,
+                  "denominator": 172412
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 15,
+                "FP": 9,
+                "FN": 82,
+                "true_events": 97,
+                "predicted_events": 24,
+                "candidate_sites": 10490,
+                "candidate_negative_sites": 10393,
+                "candidate_TP": 15,
+                "candidate_TN": 10385,
+                "candidate_FP": 8,
+                "FP_outside_candidates": 1
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.24793388429752067,
+                  "numerator": 30,
+                  "denominator": 121
+                },
+                "precision": {
+                  "value": 0.625,
+                  "numerator": 15,
+                  "denominator": 24
+                },
+                "recall": {
+                  "value": 0.15463917525773196,
+                  "numerator": 15,
+                  "denominator": 97
+                },
+                "FDR": {
+                  "value": 0.375,
+                  "numerator": 9,
+                  "denominator": 24
+                },
+                "event_accuracy": {
+                  "value": 0.14150943396226415,
+                  "numerator": 15,
+                  "denominator": 106
+                },
+                "candidate_FPR": {
+                  "value": 0.000769748869431348,
+                  "numerator": 8,
+                  "denominator": 10393
+                },
+                "candidate_accuracy": {
+                  "value": 0.9914204003813155,
+                  "numerator": 10400,
+                  "denominator": 10490
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 38,
+                "true_events": 38,
+                "predicted_events": 0,
+                "candidate_sites": 382,
+                "candidate_negative_sites": 344,
+                "candidate_TP": 0,
+                "candidate_TN": 344,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 344
+                },
+                "candidate_accuracy": {
+                  "value": 0.900523560209424,
+                  "numerator": 344,
+                  "denominator": 382
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.3644882704829797,
+          "wall_family_mean": 0.3607782968659497,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.043042642983119175,
+          "baseline_D_nodes": 93,
+          "DCS_variable_families": 16
+        },
+        "aioi_DL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 52,
+                "FP": 56,
+                "FN": 47,
+                "true_events": 99,
+                "predicted_events": 108,
+                "candidate_sites": 4969,
+                "candidate_negative_sites": 4870,
+                "candidate_TP": 52,
+                "candidate_TN": 4863,
+                "candidate_FP": 7,
+                "FP_outside_candidates": 49
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5024154589371981,
+                  "numerator": 104,
+                  "denominator": 207
+                },
+                "precision": {
+                  "value": 0.48148148148148145,
+                  "numerator": 52,
+                  "denominator": 108
+                },
+                "recall": {
+                  "value": 0.5252525252525253,
+                  "numerator": 52,
+                  "denominator": 99
+                },
+                "FDR": {
+                  "value": 0.5185185185185185,
+                  "numerator": 56,
+                  "denominator": 108
+                },
+                "event_accuracy": {
+                  "value": 0.33548387096774196,
+                  "numerator": 52,
+                  "denominator": 155
+                },
+                "candidate_FPR": {
+                  "value": 0.001437371663244353,
+                  "numerator": 7,
+                  "denominator": 4870
+                },
+                "candidate_accuracy": {
+                  "value": 0.9891326222579996,
+                  "numerator": 4915,
+                  "denominator": 4969
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 11,
+                "true_events": 11,
+                "predicted_events": 0,
+                "candidate_sites": 354384,
+                "candidate_negative_sites": 354373,
+                "candidate_TP": 0,
+                "candidate_TN": 354373,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 354373
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999689602239379,
+                  "numerator": 354373,
+                  "denominator": 354384
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 8,
+                "true_events": 8,
+                "predicted_events": 0,
+                "candidate_sites": 172412,
+                "candidate_negative_sites": 172404,
+                "candidate_TP": 0,
+                "candidate_TN": 172404,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 172404
+                },
+                "candidate_accuracy": {
+                  "value": 0.999953599517435,
+                  "numerator": 172404,
+                  "denominator": 172412
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 49,
+                "FP": 88,
+                "FN": 48,
+                "true_events": 97,
+                "predicted_events": 137,
+                "candidate_sites": 10490,
+                "candidate_negative_sites": 10393,
+                "candidate_TP": 49,
+                "candidate_TN": 10309,
+                "candidate_FP": 84,
+                "FP_outside_candidates": 4
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4188034188034188,
+                  "numerator": 98,
+                  "denominator": 234
+                },
+                "precision": {
+                  "value": 0.35766423357664234,
+                  "numerator": 49,
+                  "denominator": 137
+                },
+                "recall": {
+                  "value": 0.5051546391752577,
+                  "numerator": 49,
+                  "denominator": 97
+                },
+                "FDR": {
+                  "value": 0.6423357664233577,
+                  "numerator": 88,
+                  "denominator": 137
+                },
+                "event_accuracy": {
+                  "value": 0.2648648648648649,
+                  "numerator": 49,
+                  "denominator": 185
+                },
+                "candidate_FPR": {
+                  "value": 0.008082363129029154,
+                  "numerator": 84,
+                  "denominator": 10393
+                },
+                "candidate_accuracy": {
+                  "value": 0.9874165872259295,
+                  "numerator": 10358,
+                  "denominator": 10490
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 38,
+                "true_events": 38,
+                "predicted_events": 0,
+                "candidate_sites": 382,
+                "candidate_negative_sites": 344,
+                "candidate_TP": 0,
+                "candidate_TN": 344,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 344
+                },
+                "candidate_accuracy": {
+                  "value": 0.900523560209424,
+                  "numerator": 344,
+                  "denominator": 382
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.5361178959719837,
+          "wall_family_mean": 0.528209307284366,
+          "RF_mean": 0.004629629629629629,
+          "selectivity_mean": 0.029444444444444447,
+          "baseline_D_nodes": 93,
+          "DCS_variable_families": 16
+        },
+        "aioi_DLX": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 45,
+                "FP": 53,
+                "FN": 54,
+                "true_events": 99,
+                "predicted_events": 98,
+                "candidate_sites": 4969,
+                "candidate_negative_sites": 4870,
+                "candidate_TP": 45,
+                "candidate_TN": 4865,
+                "candidate_FP": 5,
+                "FP_outside_candidates": 48
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.45685279187817257,
+                  "numerator": 90,
+                  "denominator": 197
+                },
+                "precision": {
+                  "value": 0.45918367346938777,
+                  "numerator": 45,
+                  "denominator": 98
+                },
+                "recall": {
+                  "value": 0.45454545454545453,
+                  "numerator": 45,
+                  "denominator": 99
+                },
+                "FDR": {
+                  "value": 0.5408163265306123,
+                  "numerator": 53,
+                  "denominator": 98
+                },
+                "event_accuracy": {
+                  "value": 0.29605263157894735,
+                  "numerator": 45,
+                  "denominator": 152
+                },
+                "candidate_FPR": {
+                  "value": 0.001026694045174538,
+                  "numerator": 5,
+                  "denominator": 4870
+                },
+                "candidate_accuracy": {
+                  "value": 0.9881263835781847,
+                  "numerator": 4910,
+                  "denominator": 4969
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 11,
+                "true_events": 11,
+                "predicted_events": 0,
+                "candidate_sites": 354384,
+                "candidate_negative_sites": 354373,
+                "candidate_TP": 0,
+                "candidate_TN": 354373,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 11
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 354373
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999689602239379,
+                  "numerator": 354373,
+                  "denominator": 354384
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 8,
+                "true_events": 8,
+                "predicted_events": 0,
+                "candidate_sites": 172412,
+                "candidate_negative_sites": 172404,
+                "candidate_TP": 0,
+                "candidate_TN": 172404,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 8
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 172404
+                },
+                "candidate_accuracy": {
+                  "value": 0.999953599517435,
+                  "numerator": 172404,
+                  "denominator": 172412
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 37,
+                "FP": 47,
+                "FN": 60,
+                "true_events": 97,
+                "predicted_events": 84,
+                "candidate_sites": 10490,
+                "candidate_negative_sites": 10393,
+                "candidate_TP": 37,
+                "candidate_TN": 10360,
+                "candidate_FP": 33,
+                "FP_outside_candidates": 14
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4088397790055249,
+                  "numerator": 74,
+                  "denominator": 181
+                },
+                "precision": {
+                  "value": 0.44047619047619047,
+                  "numerator": 37,
+                  "denominator": 84
+                },
+                "recall": {
+                  "value": 0.38144329896907214,
+                  "numerator": 37,
+                  "denominator": 97
+                },
+                "FDR": {
+                  "value": 0.5595238095238095,
+                  "numerator": 47,
+                  "denominator": 84
+                },
+                "event_accuracy": {
+                  "value": 0.2569444444444444,
+                  "numerator": 37,
+                  "denominator": 144
+                },
+                "candidate_FPR": {
+                  "value": 0.0031752140864043108,
+                  "numerator": 33,
+                  "denominator": 10393
+                },
+                "candidate_accuracy": {
+                  "value": 0.9911344137273594,
+                  "numerator": 10397,
+                  "denominator": 10490
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 10,
+                "FP": 25,
+                "FN": 28,
+                "true_events": 38,
+                "predicted_events": 35,
+                "candidate_sites": 382,
+                "candidate_negative_sites": 344,
+                "candidate_TP": 10,
+                "candidate_TN": 343,
+                "candidate_FP": 1,
+                "FP_outside_candidates": 24
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.273972602739726,
+                  "numerator": 20,
+                  "denominator": 73
+                },
+                "precision": {
+                  "value": 0.2857142857142857,
+                  "numerator": 10,
+                  "denominator": 35
+                },
+                "recall": {
+                  "value": 0.2631578947368421,
+                  "numerator": 10,
+                  "denominator": 38
+                },
+                "FDR": {
+                  "value": 0.7142857142857143,
+                  "numerator": 25,
+                  "denominator": 35
+                },
+                "event_accuracy": {
+                  "value": 0.15873015873015872,
+                  "numerator": 10,
+                  "denominator": 63
+                },
+                "candidate_FPR": {
+                  "value": 0.0029069767441860465,
+                  "numerator": 1,
+                  "denominator": 344
+                },
+                "candidate_accuracy": {
+                  "value": 0.9240837696335078,
+                  "numerator": 353,
+                  "denominator": 382
+                }
+              }
+            }
+          },
+          "wall_family_median": 1.019148729450535,
+          "wall_family_mean": 1.1054853072904127,
+          "RF_mean": 0.004629629629629629,
+          "selectivity_mean": 0.0484485229276896,
+          "baseline_D_nodes": 93,
+          "DCS_variable_families": 16
+        },
+        "aioi_DTL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 53,
+                "FP": 40,
+                "FN": 46,
+                "true_events": 99,
+                "predicted_events": 93,
+                "candidate_sites": 4969,
+                "candidate_negative_sites": 4870,
+                "candidate_TP": 53,
+                "candidate_TN": 4866,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 36
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5520833333333334,
+                  "numerator": 106,
+                  "denominator": 192
+                },
+                "precision": {
+                  "value": 0.5698924731182796,
+                  "numerator": 53,
+                  "denominator": 93
+                },
+                "recall": {
+                  "value": 0.5353535353535354,
+                  "numerator": 53,
+                  "denominator": 99
+                },
+                "FDR": {
+                  "value": 0.43010752688172044,
+                  "numerator": 40,
+                  "denominator": 93
+                },
+                "event_accuracy": {
+                  "value": 0.381294964028777,
+                  "numerator": 53,
+                  "denominator": 139
+                },
+                "candidate_FPR": {
+                  "value": 0.0008213552361396304,
+                  "numerator": 4,
+                  "denominator": 4870
+                },
+                "candidate_accuracy": {
+                  "value": 0.9899376132018515,
+                  "numerator": 4919,
+                  "denominator": 4969
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 2,
+                "FP": 15,
+                "FN": 9,
+                "true_events": 11,
+                "predicted_events": 17,
+                "candidate_sites": 354384,
+                "candidate_negative_sites": 354373,
+                "candidate_TP": 2,
+                "candidate_TN": 354369,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 11
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.14285714285714285,
+                  "numerator": 4,
+                  "denominator": 28
+                },
+                "precision": {
+                  "value": 0.11764705882352941,
+                  "numerator": 2,
+                  "denominator": 17
+                },
+                "recall": {
+                  "value": 0.18181818181818182,
+                  "numerator": 2,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": 0.8823529411764706,
+                  "numerator": 15,
+                  "denominator": 17
+                },
+                "event_accuracy": {
+                  "value": 0.07692307692307693,
+                  "numerator": 2,
+                  "denominator": 26
+                },
+                "candidate_FPR": {
+                  "value": 1.1287541658083431e-05,
+                  "numerator": 4,
+                  "denominator": 354373
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999633166282902,
+                  "numerator": 354371,
+                  "denominator": 354384
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 2,
+                "FP": 15,
+                "FN": 6,
+                "true_events": 8,
+                "predicted_events": 17,
+                "candidate_sites": 172412,
+                "candidate_negative_sites": 172404,
+                "candidate_TP": 2,
+                "candidate_TN": 172400,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 11
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.16,
+                  "numerator": 4,
+                  "denominator": 25
+                },
+                "precision": {
+                  "value": 0.11764705882352941,
+                  "numerator": 2,
+                  "denominator": 17
+                },
+                "recall": {
+                  "value": 0.25,
+                  "numerator": 2,
+                  "denominator": 8
+                },
+                "FDR": {
+                  "value": 0.8823529411764706,
+                  "numerator": 15,
+                  "denominator": 17
+                },
+                "event_accuracy": {
+                  "value": 0.08695652173913043,
+                  "numerator": 2,
+                  "denominator": 23
+                },
+                "candidate_FPR": {
+                  "value": 2.320131783485302e-05,
+                  "numerator": 4,
+                  "denominator": 172404
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999419993967937,
+                  "numerator": 172402,
+                  "denominator": 172412
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 39,
+                "FP": 26,
+                "FN": 58,
+                "true_events": 97,
+                "predicted_events": 65,
+                "candidate_sites": 10490,
+                "candidate_negative_sites": 10393,
+                "candidate_TP": 39,
+                "candidate_TN": 10369,
+                "candidate_FP": 24,
+                "FP_outside_candidates": 2
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.48148148148148145,
+                  "numerator": 78,
+                  "denominator": 162
+                },
+                "precision": {
+                  "value": 0.6,
+                  "numerator": 39,
+                  "denominator": 65
+                },
+                "recall": {
+                  "value": 0.4020618556701031,
+                  "numerator": 39,
+                  "denominator": 97
+                },
+                "FDR": {
+                  "value": 0.4,
+                  "numerator": 26,
+                  "denominator": 65
+                },
+                "event_accuracy": {
+                  "value": 0.3170731707317073,
+                  "numerator": 39,
+                  "denominator": 123
+                },
+                "candidate_FPR": {
+                  "value": 0.002309246608294044,
+                  "numerator": 24,
+                  "denominator": 10393
+                },
+                "candidate_accuracy": {
+                  "value": 0.9921830314585319,
+                  "numerator": 10408,
+                  "denominator": 10490
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 38,
+                "true_events": 38,
+                "predicted_events": 0,
+                "candidate_sites": 382,
+                "candidate_negative_sites": 344,
+                "candidate_TP": 0,
+                "candidate_TN": 344,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 38
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 344
+                },
+                "candidate_accuracy": {
+                  "value": 0.900523560209424,
+                  "numerator": 344,
+                  "denominator": 382
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.6088747499743477,
+          "wall_family_mean": 0.5819535886209147,
+          "RF_mean": 0.004629629629629629,
+          "selectivity_mean": 0.0,
+          "baseline_D_nodes": 93,
+          "DCS_variable_families": 16
+        },
+        "aioi_DTLX": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 44,
+                "FP": 50,
+                "FN": 55,
+                "true_events": 99,
+                "predicted_events": 94,
+                "candidate_sites": 4969,
+                "candidate_negative_sites": 4870,
+                "candidate_TP": 44,
+                "candidate_TN": 4867,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 47
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.45595854922279794,
+                  "numerator": 88,
+                  "denominator": 193
+                },
+                "precision": {
+                  "value": 0.46808510638297873,
+                  "numerator": 44,
+                  "denominator": 94
+                },
+                "recall": {
+                  "value": 0.4444444444444444,
+                  "numerator": 44,
+                  "denominator": 99
+                },
+                "FDR": {
+                  "value": 0.5319148936170213,
+                  "numerator": 50,
+                  "denominator": 94
+                },
+                "event_accuracy": {
+                  "value": 0.2953020134228188,
+                  "numerator": 44,
+                  "denominator": 149
+                },
+                "candidate_FPR": {
+                  "value": 0.0006160164271047228,
+                  "numerator": 3,
+                  "denominator": 4870
+                },
+                "candidate_accuracy": {
+                  "value": 0.9883276313141477,
+                  "numerator": 4911,
+                  "denominator": 4969
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 2,
+                "FP": 11,
+                "FN": 9,
+                "true_events": 11,
+                "predicted_events": 13,
+                "candidate_sites": 354384,
+                "candidate_negative_sites": 354373,
+                "candidate_TP": 2,
+                "candidate_TN": 354369,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 7
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.16666666666666666,
+                  "numerator": 4,
+                  "denominator": 24
+                },
+                "precision": {
+                  "value": 0.15384615384615385,
+                  "numerator": 2,
+                  "denominator": 13
+                },
+                "recall": {
+                  "value": 0.18181818181818182,
+                  "numerator": 2,
+                  "denominator": 11
+                },
+                "FDR": {
+                  "value": 0.8461538461538461,
+                  "numerator": 11,
+                  "denominator": 13
+                },
+                "event_accuracy": {
+                  "value": 0.09090909090909091,
+                  "numerator": 2,
+                  "denominator": 22
+                },
+                "candidate_FPR": {
+                  "value": 1.1287541658083431e-05,
+                  "numerator": 4,
+                  "denominator": 354373
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999633166282902,
+                  "numerator": 354371,
+                  "denominator": 354384
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 2,
+                "FP": 11,
+                "FN": 6,
+                "true_events": 8,
+                "predicted_events": 13,
+                "candidate_sites": 172412,
+                "candidate_negative_sites": 172404,
+                "candidate_TP": 2,
+                "candidate_TN": 172400,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 7
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.19047619047619047,
+                  "numerator": 4,
+                  "denominator": 21
+                },
+                "precision": {
+                  "value": 0.15384615384615385,
+                  "numerator": 2,
+                  "denominator": 13
+                },
+                "recall": {
+                  "value": 0.25,
+                  "numerator": 2,
+                  "denominator": 8
+                },
+                "FDR": {
+                  "value": 0.8461538461538461,
+                  "numerator": 11,
+                  "denominator": 13
+                },
+                "event_accuracy": {
+                  "value": 0.10526315789473684,
+                  "numerator": 2,
+                  "denominator": 19
+                },
+                "candidate_FPR": {
+                  "value": 2.320131783485302e-05,
+                  "numerator": 4,
+                  "denominator": 172404
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999419993967937,
+                  "numerator": 172402,
+                  "denominator": 172412
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 26,
+                "FP": 16,
+                "FN": 71,
+                "true_events": 97,
+                "predicted_events": 42,
+                "candidate_sites": 10490,
+                "candidate_negative_sites": 10393,
+                "candidate_TP": 26,
+                "candidate_TN": 10382,
+                "candidate_FP": 11,
+                "FP_outside_candidates": 5
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.37410071942446044,
+                  "numerator": 52,
+                  "denominator": 139
+                },
+                "precision": {
+                  "value": 0.6190476190476191,
+                  "numerator": 26,
+                  "denominator": 42
+                },
+                "recall": {
+                  "value": 0.26804123711340205,
+                  "numerator": 26,
+                  "denominator": 97
+                },
+                "FDR": {
+                  "value": 0.38095238095238093,
+                  "numerator": 16,
+                  "denominator": 42
+                },
+                "event_accuracy": {
+                  "value": 0.23008849557522124,
+                  "numerator": 26,
+                  "denominator": 113
+                },
+                "candidate_FPR": {
+                  "value": 0.0010584046954681034,
+                  "numerator": 11,
+                  "denominator": 10393
+                },
+                "candidate_accuracy": {
+                  "value": 0.9921830314585319,
+                  "numerator": 10408,
+                  "denominator": 10490
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 10,
+                "FP": 20,
+                "FN": 28,
+                "true_events": 38,
+                "predicted_events": 30,
+                "candidate_sites": 382,
+                "candidate_negative_sites": 344,
+                "candidate_TP": 10,
+                "candidate_TN": 343,
+                "candidate_FP": 1,
+                "FP_outside_candidates": 19
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.29411764705882354,
+                  "numerator": 20,
+                  "denominator": 68
+                },
+                "precision": {
+                  "value": 0.3333333333333333,
+                  "numerator": 10,
+                  "denominator": 30
+                },
+                "recall": {
+                  "value": 0.2631578947368421,
+                  "numerator": 10,
+                  "denominator": 38
+                },
+                "FDR": {
+                  "value": 0.6666666666666666,
+                  "numerator": 20,
+                  "denominator": 30
+                },
+                "event_accuracy": {
+                  "value": 0.1724137931034483,
+                  "numerator": 10,
+                  "denominator": 58
+                },
+                "candidate_FPR": {
+                  "value": 0.0029069767441860465,
+                  "numerator": 1,
+                  "denominator": 344
+                },
+                "candidate_accuracy": {
+                  "value": 0.9240837696335078,
+                  "numerator": 353,
+                  "denominator": 382
+                }
+              }
+            }
+          },
+          "wall_family_median": 1.2318103539873846,
+          "wall_family_mean": 1.248016099081724,
+          "RF_mean": 0.004629629629629629,
+          "selectivity_mean": 0.041002535273368605,
+          "baseline_D_nodes": 93,
+          "DCS_variable_families": 16
+        }
+      },
+      "truth_positive_families": {
+        "D": 24,
+        "T": 9,
+        "T2": 6,
+        "Lobs": 23,
+        "X": 22
+      }
+    },
+    "all": {
+      "families": 48,
+      "methods": {
+        "GeneRax_DL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 65,
+                "FP": 76,
+                "FN": 59,
+                "true_events": 124,
+                "predicted_events": 141,
+                "candidate_sites": 8063,
+                "candidate_negative_sites": 7939,
+                "candidate_TP": 65,
+                "candidate_TN": 7926,
+                "candidate_FP": 13,
+                "FP_outside_candidates": 63
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.49056603773584906,
+                  "numerator": 130,
+                  "denominator": 265
+                },
+                "precision": {
+                  "value": 0.46099290780141844,
+                  "numerator": 65,
+                  "denominator": 141
+                },
+                "recall": {
+                  "value": 0.5241935483870968,
+                  "numerator": 65,
+                  "denominator": 124
+                },
+                "FDR": {
+                  "value": 0.5390070921985816,
+                  "numerator": 76,
+                  "denominator": 141
+                },
+                "event_accuracy": {
+                  "value": 0.325,
+                  "numerator": 65,
+                  "denominator": 200
+                },
+                "candidate_FPR": {
+                  "value": 0.0016374858294495528,
+                  "numerator": 13,
+                  "denominator": 7939
+                },
+                "candidate_accuracy": {
+                  "value": 0.9910703212203894,
+                  "numerator": 7991,
+                  "denominator": 8063
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 28,
+                "true_events": 28,
+                "predicted_events": 0,
+                "candidate_sites": 573404,
+                "candidate_negative_sites": 573376,
+                "candidate_TP": 0,
+                "candidate_TN": 573376,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 573376
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999511688094258,
+                  "numerator": 573376,
+                  "denominator": 573404
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 19,
+                "true_events": 19,
+                "predicted_events": 0,
+                "candidate_sites": 277108,
+                "candidate_negative_sites": 277089,
+                "candidate_TP": 0,
+                "candidate_TN": 277089,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 277089
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999314346752891,
+                  "numerator": 277089,
+                  "denominator": 277108
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 68,
+                "FP": 154,
+                "FN": 63,
+                "true_events": 131,
+                "predicted_events": 222,
+                "candidate_sites": 17230,
+                "candidate_negative_sites": 17099,
+                "candidate_TP": 68,
+                "candidate_TN": 16952,
+                "candidate_FP": 147,
+                "FP_outside_candidates": 7
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.38526912181303113,
+                  "numerator": 136,
+                  "denominator": 353
+                },
+                "precision": {
+                  "value": 0.3063063063063063,
+                  "numerator": 68,
+                  "denominator": 222
+                },
+                "recall": {
+                  "value": 0.5190839694656488,
+                  "numerator": 68,
+                  "denominator": 131
+                },
+                "FDR": {
+                  "value": 0.6936936936936937,
+                  "numerator": 154,
+                  "denominator": 222
+                },
+                "event_accuracy": {
+                  "value": 0.23859649122807017,
+                  "numerator": 68,
+                  "denominator": 285
+                },
+                "candidate_FPR": {
+                  "value": 0.00859699397625592,
+                  "numerator": 147,
+                  "denominator": 17099
+                },
+                "candidate_accuracy": {
+                  "value": 0.987811955890888,
+                  "numerator": 17020,
+                  "denominator": 17230
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 47,
+                "true_events": 47,
+                "predicted_events": 0,
+                "candidate_sites": 610,
+                "candidate_negative_sites": 563,
+                "candidate_TP": 0,
+                "candidate_TN": 563,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 563
+                },
+                "candidate_accuracy": {
+                  "value": 0.9229508196721311,
+                  "numerator": 563,
+                  "denominator": 610
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.17847045848611742,
+          "wall_family_mean": 0.25889745481981663,
+          "RF_mean": 0.0023148148148148147,
+          "selectivity_mean": 0.016400462962962964,
+          "baseline_D_nodes": 114,
+          "DCS_variable_families": 19
+        },
+        "GeneRax_DTL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 53,
+                "FP": 38,
+                "FN": 71,
+                "true_events": 124,
+                "predicted_events": 91,
+                "candidate_sites": 8063,
+                "candidate_negative_sites": 7939,
+                "candidate_TP": 53,
+                "candidate_TN": 7933,
+                "candidate_FP": 6,
+                "FP_outside_candidates": 32
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4930232558139535,
+                  "numerator": 106,
+                  "denominator": 215
+                },
+                "precision": {
+                  "value": 0.5824175824175825,
+                  "numerator": 53,
+                  "denominator": 91
+                },
+                "recall": {
+                  "value": 0.4274193548387097,
+                  "numerator": 53,
+                  "denominator": 124
+                },
+                "FDR": {
+                  "value": 0.4175824175824176,
+                  "numerator": 38,
+                  "denominator": 91
+                },
+                "event_accuracy": {
+                  "value": 0.3271604938271605,
+                  "numerator": 53,
+                  "denominator": 162
+                },
+                "candidate_FPR": {
+                  "value": 0.0007557626905151782,
+                  "numerator": 6,
+                  "denominator": 7939
+                },
+                "candidate_accuracy": {
+                  "value": 0.990450204638472,
+                  "numerator": 7986,
+                  "denominator": 8063
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 4,
+                "FP": 61,
+                "FN": 24,
+                "true_events": 28,
+                "predicted_events": 65,
+                "candidate_sites": 573404,
+                "candidate_negative_sites": 573376,
+                "candidate_TP": 4,
+                "candidate_TN": 573356,
+                "candidate_FP": 20,
+                "FP_outside_candidates": 41
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.08602150537634409,
+                  "numerator": 8,
+                  "denominator": 93
+                },
+                "precision": {
+                  "value": 0.06153846153846154,
+                  "numerator": 4,
+                  "denominator": 65
+                },
+                "recall": {
+                  "value": 0.14285714285714285,
+                  "numerator": 4,
+                  "denominator": 28
+                },
+                "FDR": {
+                  "value": 0.9384615384615385,
+                  "numerator": 61,
+                  "denominator": 65
+                },
+                "event_accuracy": {
+                  "value": 0.0449438202247191,
+                  "numerator": 4,
+                  "denominator": 89
+                },
+                "candidate_FPR": {
+                  "value": 3.488112512557205e-05,
+                  "numerator": 20,
+                  "denominator": 573376
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999232652719549,
+                  "numerator": 573360,
+                  "denominator": 573404
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 4,
+                "FP": 61,
+                "FN": 15,
+                "true_events": 19,
+                "predicted_events": 65,
+                "candidate_sites": 277108,
+                "candidate_negative_sites": 277089,
+                "candidate_TP": 4,
+                "candidate_TN": 277069,
+                "candidate_FP": 20,
+                "FP_outside_candidates": 41
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.09523809523809523,
+                  "numerator": 8,
+                  "denominator": 84
+                },
+                "precision": {
+                  "value": 0.06153846153846154,
+                  "numerator": 4,
+                  "denominator": 65
+                },
+                "recall": {
+                  "value": 0.21052631578947367,
+                  "numerator": 4,
+                  "denominator": 19
+                },
+                "FDR": {
+                  "value": 0.9384615384615385,
+                  "numerator": 61,
+                  "denominator": 65
+                },
+                "event_accuracy": {
+                  "value": 0.05,
+                  "numerator": 4,
+                  "denominator": 80
+                },
+                "candidate_FPR": {
+                  "value": 7.217897498637622e-05,
+                  "numerator": 20,
+                  "denominator": 277089
+                },
+                "candidate_accuracy": {
+                  "value": 0.9998736954544798,
+                  "numerator": 277073,
+                  "denominator": 277108
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 25,
+                "FP": 10,
+                "FN": 106,
+                "true_events": 131,
+                "predicted_events": 35,
+                "candidate_sites": 17230,
+                "candidate_negative_sites": 17099,
+                "candidate_TP": 25,
+                "candidate_TN": 17090,
+                "candidate_FP": 9,
+                "FP_outside_candidates": 1
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.30120481927710846,
+                  "numerator": 50,
+                  "denominator": 166
+                },
+                "precision": {
+                  "value": 0.7142857142857143,
+                  "numerator": 25,
+                  "denominator": 35
+                },
+                "recall": {
+                  "value": 0.19083969465648856,
+                  "numerator": 25,
+                  "denominator": 131
+                },
+                "FDR": {
+                  "value": 0.2857142857142857,
+                  "numerator": 10,
+                  "denominator": 35
+                },
+                "event_accuracy": {
+                  "value": 0.1773049645390071,
+                  "numerator": 25,
+                  "denominator": 141
+                },
+                "candidate_FPR": {
+                  "value": 0.0005263465699748524,
+                  "numerator": 9,
+                  "denominator": 17099
+                },
+                "candidate_accuracy": {
+                  "value": 0.9933255948926292,
+                  "numerator": 17115,
+                  "denominator": 17230
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 47,
+                "true_events": 47,
+                "predicted_events": 0,
+                "candidate_sites": 610,
+                "candidate_negative_sites": 563,
+                "candidate_TP": 0,
+                "candidate_TN": 563,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 563
+                },
+                "candidate_accuracy": {
+                  "value": 0.9229508196721311,
+                  "numerator": 563,
+                  "denominator": 610
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.1812793334829621,
+          "wall_family_mean": 0.26050840883302345,
+          "RF_mean": 0.0,
+          "selectivity_mean": 0.026440302973041067,
+          "baseline_D_nodes": 114,
+          "DCS_variable_families": 19
+        },
+        "aioi_DL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 65,
+                "FP": 75,
+                "FN": 59,
+                "true_events": 124,
+                "predicted_events": 140,
+                "candidate_sites": 8063,
+                "candidate_negative_sites": 7939,
+                "candidate_TP": 65,
+                "candidate_TN": 7929,
+                "candidate_FP": 10,
+                "FP_outside_candidates": 65
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.49242424242424243,
+                  "numerator": 130,
+                  "denominator": 264
+                },
+                "precision": {
+                  "value": 0.4642857142857143,
+                  "numerator": 65,
+                  "denominator": 140
+                },
+                "recall": {
+                  "value": 0.5241935483870968,
+                  "numerator": 65,
+                  "denominator": 124
+                },
+                "FDR": {
+                  "value": 0.5357142857142857,
+                  "numerator": 75,
+                  "denominator": 140
+                },
+                "event_accuracy": {
+                  "value": 0.32663316582914576,
+                  "numerator": 65,
+                  "denominator": 199
+                },
+                "candidate_FPR": {
+                  "value": 0.0012596044841919638,
+                  "numerator": 10,
+                  "denominator": 7939
+                },
+                "candidate_accuracy": {
+                  "value": 0.9914423911695399,
+                  "numerator": 7994,
+                  "denominator": 8063
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 28,
+                "true_events": 28,
+                "predicted_events": 0,
+                "candidate_sites": 573404,
+                "candidate_negative_sites": 573376,
+                "candidate_TP": 0,
+                "candidate_TN": 573376,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 573376
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999511688094258,
+                  "numerator": 573376,
+                  "denominator": 573404
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 19,
+                "true_events": 19,
+                "predicted_events": 0,
+                "candidate_sites": 277108,
+                "candidate_negative_sites": 277089,
+                "candidate_TP": 0,
+                "candidate_TN": 277089,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 277089
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999314346752891,
+                  "numerator": 277089,
+                  "denominator": 277108
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 66,
+                "FP": 153,
+                "FN": 65,
+                "true_events": 131,
+                "predicted_events": 219,
+                "candidate_sites": 17230,
+                "candidate_negative_sites": 17099,
+                "candidate_TP": 66,
+                "candidate_TN": 16953,
+                "candidate_FP": 146,
+                "FP_outside_candidates": 7
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.37714285714285717,
+                  "numerator": 132,
+                  "denominator": 350
+                },
+                "precision": {
+                  "value": 0.3013698630136986,
+                  "numerator": 66,
+                  "denominator": 219
+                },
+                "recall": {
+                  "value": 0.5038167938931297,
+                  "numerator": 66,
+                  "denominator": 131
+                },
+                "FDR": {
+                  "value": 0.6986301369863014,
+                  "numerator": 153,
+                  "denominator": 219
+                },
+                "event_accuracy": {
+                  "value": 0.2323943661971831,
+                  "numerator": 66,
+                  "denominator": 284
+                },
+                "candidate_FPR": {
+                  "value": 0.008538511024036494,
+                  "numerator": 146,
+                  "denominator": 17099
+                },
+                "candidate_accuracy": {
+                  "value": 0.9877539175856065,
+                  "numerator": 17019,
+                  "denominator": 17230
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 47,
+                "true_events": 47,
+                "predicted_events": 0,
+                "candidate_sites": 610,
+                "candidate_negative_sites": 563,
+                "candidate_TP": 0,
+                "candidate_TN": 563,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 563
+                },
+                "candidate_accuracy": {
+                  "value": 0.9229508196721311,
+                  "numerator": 563,
+                  "denominator": 610
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.2580776874674484,
+          "wall_family_mean": 0.3682721623432978,
+          "RF_mean": 0.01273148148148148,
+          "selectivity_mean": 0.017644675925925928,
+          "baseline_D_nodes": 114,
+          "DCS_variable_families": 19
+        },
+        "aioi_DLX": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 58,
+                "FP": 67,
+                "FN": 66,
+                "true_events": 124,
+                "predicted_events": 125,
+                "candidate_sites": 8063,
+                "candidate_negative_sites": 7939,
+                "candidate_TP": 58,
+                "candidate_TN": 7932,
+                "candidate_FP": 7,
+                "FP_outside_candidates": 60
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.46586345381526106,
+                  "numerator": 116,
+                  "denominator": 249
+                },
+                "precision": {
+                  "value": 0.464,
+                  "numerator": 58,
+                  "denominator": 125
+                },
+                "recall": {
+                  "value": 0.46774193548387094,
+                  "numerator": 58,
+                  "denominator": 124
+                },
+                "FDR": {
+                  "value": 0.536,
+                  "numerator": 67,
+                  "denominator": 125
+                },
+                "event_accuracy": {
+                  "value": 0.3036649214659686,
+                  "numerator": 58,
+                  "denominator": 191
+                },
+                "candidate_FPR": {
+                  "value": 0.0008817231389343746,
+                  "numerator": 7,
+                  "denominator": 7939
+                },
+                "candidate_accuracy": {
+                  "value": 0.9909462979040059,
+                  "numerator": 7990,
+                  "denominator": 8063
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 28,
+                "true_events": 28,
+                "predicted_events": 0,
+                "candidate_sites": 573404,
+                "candidate_negative_sites": 573376,
+                "candidate_TP": 0,
+                "candidate_TN": 573376,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 28
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 573376
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999511688094258,
+                  "numerator": 573376,
+                  "denominator": 573404
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 19,
+                "true_events": 19,
+                "predicted_events": 0,
+                "candidate_sites": 277108,
+                "candidate_negative_sites": 277089,
+                "candidate_TP": 0,
+                "candidate_TN": 277089,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 19
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 277089
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999314346752891,
+                  "numerator": 277089,
+                  "denominator": 277108
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 51,
+                "FP": 87,
+                "FN": 80,
+                "true_events": 131,
+                "predicted_events": 138,
+                "candidate_sites": 17230,
+                "candidate_negative_sites": 17099,
+                "candidate_TP": 51,
+                "candidate_TN": 17031,
+                "candidate_FP": 68,
+                "FP_outside_candidates": 19
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.379182156133829,
+                  "numerator": 102,
+                  "denominator": 269
+                },
+                "precision": {
+                  "value": 0.3695652173913043,
+                  "numerator": 51,
+                  "denominator": 138
+                },
+                "recall": {
+                  "value": 0.3893129770992366,
+                  "numerator": 51,
+                  "denominator": 131
+                },
+                "FDR": {
+                  "value": 0.6304347826086957,
+                  "numerator": 87,
+                  "denominator": 138
+                },
+                "event_accuracy": {
+                  "value": 0.23394495412844038,
+                  "numerator": 51,
+                  "denominator": 218
+                },
+                "candidate_FPR": {
+                  "value": 0.003976840750921106,
+                  "numerator": 68,
+                  "denominator": 17099
+                },
+                "candidate_accuracy": {
+                  "value": 0.9914103308183401,
+                  "numerator": 17082,
+                  "denominator": 17230
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 16,
+                "FP": 38,
+                "FN": 31,
+                "true_events": 47,
+                "predicted_events": 54,
+                "candidate_sites": 610,
+                "candidate_negative_sites": 563,
+                "candidate_TP": 16,
+                "candidate_TN": 559,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 34
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.31683168316831684,
+                  "numerator": 32,
+                  "denominator": 101
+                },
+                "precision": {
+                  "value": 0.2962962962962963,
+                  "numerator": 16,
+                  "denominator": 54
+                },
+                "recall": {
+                  "value": 0.3404255319148936,
+                  "numerator": 16,
+                  "denominator": 47
+                },
+                "FDR": {
+                  "value": 0.7037037037037037,
+                  "numerator": 38,
+                  "denominator": 54
+                },
+                "event_accuracy": {
+                  "value": 0.18823529411764706,
+                  "numerator": 16,
+                  "denominator": 85
+                },
+                "candidate_FPR": {
+                  "value": 0.007104795737122558,
+                  "numerator": 4,
+                  "denominator": 563
+                },
+                "candidate_accuracy": {
+                  "value": 0.9426229508196722,
+                  "numerator": 575,
+                  "denominator": 610
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.5681952290469781,
+          "wall_family_mean": 0.7709504809293625,
+          "RF_mean": 0.0023148148148148147,
+          "selectivity_mean": 0.03206569664902999,
+          "baseline_D_nodes": 114,
+          "DCS_variable_families": 19
+        },
+        "aioi_DTL": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 67,
+                "FP": 47,
+                "FN": 57,
+                "true_events": 124,
+                "predicted_events": 114,
+                "candidate_sites": 8063,
+                "candidate_negative_sites": 7939,
+                "candidate_TP": 67,
+                "candidate_TN": 7932,
+                "candidate_FP": 7,
+                "FP_outside_candidates": 40
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.5630252100840336,
+                  "numerator": 134,
+                  "denominator": 238
+                },
+                "precision": {
+                  "value": 0.5877192982456141,
+                  "numerator": 67,
+                  "denominator": 114
+                },
+                "recall": {
+                  "value": 0.5403225806451613,
+                  "numerator": 67,
+                  "denominator": 124
+                },
+                "FDR": {
+                  "value": 0.41228070175438597,
+                  "numerator": 47,
+                  "denominator": 114
+                },
+                "event_accuracy": {
+                  "value": 0.391812865497076,
+                  "numerator": 67,
+                  "denominator": 171
+                },
+                "candidate_FPR": {
+                  "value": 0.0008817231389343746,
+                  "numerator": 7,
+                  "denominator": 7939
+                },
+                "candidate_accuracy": {
+                  "value": 0.9920625077514573,
+                  "numerator": 7999,
+                  "denominator": 8063
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 4,
+                "FP": 31,
+                "FN": 24,
+                "true_events": 28,
+                "predicted_events": 35,
+                "candidate_sites": 573404,
+                "candidate_negative_sites": 573376,
+                "candidate_TP": 4,
+                "candidate_TN": 573364,
+                "candidate_FP": 12,
+                "FP_outside_candidates": 19
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.12698412698412698,
+                  "numerator": 8,
+                  "denominator": 63
+                },
+                "precision": {
+                  "value": 0.11428571428571428,
+                  "numerator": 4,
+                  "denominator": 35
+                },
+                "recall": {
+                  "value": 0.14285714285714285,
+                  "numerator": 4,
+                  "denominator": 28
+                },
+                "FDR": {
+                  "value": 0.8857142857142857,
+                  "numerator": 31,
+                  "denominator": 35
+                },
+                "event_accuracy": {
+                  "value": 0.06779661016949153,
+                  "numerator": 4,
+                  "denominator": 59
+                },
+                "candidate_FPR": {
+                  "value": 2.092867507534323e-05,
+                  "numerator": 12,
+                  "denominator": 573376
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999372170406904,
+                  "numerator": 573368,
+                  "denominator": 573404
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 4,
+                "FP": 31,
+                "FN": 15,
+                "true_events": 19,
+                "predicted_events": 35,
+                "candidate_sites": 277108,
+                "candidate_negative_sites": 277089,
+                "candidate_TP": 4,
+                "candidate_TN": 277077,
+                "candidate_FP": 12,
+                "FP_outside_candidates": 19
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.14814814814814814,
+                  "numerator": 8,
+                  "denominator": 54
+                },
+                "precision": {
+                  "value": 0.11428571428571428,
+                  "numerator": 4,
+                  "denominator": 35
+                },
+                "recall": {
+                  "value": 0.21052631578947367,
+                  "numerator": 4,
+                  "denominator": 19
+                },
+                "FDR": {
+                  "value": 0.8857142857142857,
+                  "numerator": 31,
+                  "denominator": 35
+                },
+                "event_accuracy": {
+                  "value": 0.08,
+                  "numerator": 4,
+                  "denominator": 50
+                },
+                "candidate_FPR": {
+                  "value": 4.330738499182573e-05,
+                  "numerator": 12,
+                  "denominator": 277089
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999025650648844,
+                  "numerator": 277081,
+                  "denominator": 277108
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 52,
+                "FP": 27,
+                "FN": 79,
+                "true_events": 131,
+                "predicted_events": 79,
+                "candidate_sites": 17230,
+                "candidate_negative_sites": 17099,
+                "candidate_TP": 52,
+                "candidate_TN": 17074,
+                "candidate_FP": 25,
+                "FP_outside_candidates": 2
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.49523809523809526,
+                  "numerator": 104,
+                  "denominator": 210
+                },
+                "precision": {
+                  "value": 0.6582278481012658,
+                  "numerator": 52,
+                  "denominator": 79
+                },
+                "recall": {
+                  "value": 0.3969465648854962,
+                  "numerator": 52,
+                  "denominator": 131
+                },
+                "FDR": {
+                  "value": 0.34177215189873417,
+                  "numerator": 27,
+                  "denominator": 79
+                },
+                "event_accuracy": {
+                  "value": 0.3291139240506329,
+                  "numerator": 52,
+                  "denominator": 158
+                },
+                "candidate_FPR": {
+                  "value": 0.0014620738054857009,
+                  "numerator": 25,
+                  "denominator": 17099
+                },
+                "candidate_accuracy": {
+                  "value": 0.9939640162507255,
+                  "numerator": 17126,
+                  "denominator": 17230
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 0,
+                "FP": 0,
+                "FN": 47,
+                "true_events": 47,
+                "predicted_events": 0,
+                "candidate_sites": 610,
+                "candidate_negative_sites": 563,
+                "candidate_TP": 0,
+                "candidate_TN": 563,
+                "candidate_FP": 0,
+                "FP_outside_candidates": 0
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "precision": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "recall": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "FDR": {
+                  "value": null,
+                  "numerator": 0,
+                  "denominator": 0
+                },
+                "event_accuracy": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 47
+                },
+                "candidate_FPR": {
+                  "value": 0.0,
+                  "numerator": 0,
+                  "denominator": 563
+                },
+                "candidate_accuracy": {
+                  "value": 0.9229508196721311,
+                  "numerator": 563,
+                  "denominator": 610
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.2654699379927479,
+          "wall_family_mean": 0.40065933163956896,
+          "RF_mean": 0.0023148148148148147,
+          "selectivity_mean": 0.0,
+          "baseline_D_nodes": 114,
+          "DCS_variable_families": 19
+        },
+        "aioi_DTLX": {
+          "events": {
+            "D": {
+              "counts": {
+                "TP": 58,
+                "FP": 60,
+                "FN": 66,
+                "true_events": 124,
+                "predicted_events": 118,
+                "candidate_sites": 8063,
+                "candidate_negative_sites": 7939,
+                "candidate_TP": 58,
+                "candidate_TN": 7936,
+                "candidate_FP": 3,
+                "FP_outside_candidates": 57
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.4793388429752066,
+                  "numerator": 116,
+                  "denominator": 242
+                },
+                "precision": {
+                  "value": 0.4915254237288136,
+                  "numerator": 58,
+                  "denominator": 118
+                },
+                "recall": {
+                  "value": 0.46774193548387094,
+                  "numerator": 58,
+                  "denominator": 124
+                },
+                "FDR": {
+                  "value": 0.5084745762711864,
+                  "numerator": 60,
+                  "denominator": 118
+                },
+                "event_accuracy": {
+                  "value": 0.31521739130434784,
+                  "numerator": 58,
+                  "denominator": 184
+                },
+                "candidate_FPR": {
+                  "value": 0.0003778813452575891,
+                  "numerator": 3,
+                  "denominator": 7939
+                },
+                "candidate_accuracy": {
+                  "value": 0.9914423911695399,
+                  "numerator": 7994,
+                  "denominator": 8063
+                }
+              }
+            },
+            "T": {
+              "counts": {
+                "TP": 4,
+                "FP": 24,
+                "FN": 24,
+                "true_events": 28,
+                "predicted_events": 28,
+                "candidate_sites": 573404,
+                "candidate_negative_sites": 573376,
+                "candidate_TP": 4,
+                "candidate_TN": 573368,
+                "candidate_FP": 8,
+                "FP_outside_candidates": 16
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.14285714285714285,
+                  "numerator": 8,
+                  "denominator": 56
+                },
+                "precision": {
+                  "value": 0.14285714285714285,
+                  "numerator": 4,
+                  "denominator": 28
+                },
+                "recall": {
+                  "value": 0.14285714285714285,
+                  "numerator": 4,
+                  "denominator": 28
+                },
+                "FDR": {
+                  "value": 0.8571428571428571,
+                  "numerator": 24,
+                  "denominator": 28
+                },
+                "event_accuracy": {
+                  "value": 0.07692307692307693,
+                  "numerator": 4,
+                  "denominator": 52
+                },
+                "candidate_FPR": {
+                  "value": 1.395245005022882e-05,
+                  "numerator": 8,
+                  "denominator": 573376
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999441929250581,
+                  "numerator": 573372,
+                  "denominator": 573404
+                }
+              }
+            },
+            "T2": {
+              "counts": {
+                "TP": 4,
+                "FP": 24,
+                "FN": 15,
+                "true_events": 19,
+                "predicted_events": 28,
+                "candidate_sites": 277108,
+                "candidate_negative_sites": 277089,
+                "candidate_TP": 4,
+                "candidate_TN": 277081,
+                "candidate_FP": 8,
+                "FP_outside_candidates": 16
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.1702127659574468,
+                  "numerator": 8,
+                  "denominator": 47
+                },
+                "precision": {
+                  "value": 0.14285714285714285,
+                  "numerator": 4,
+                  "denominator": 28
+                },
+                "recall": {
+                  "value": 0.21052631578947367,
+                  "numerator": 4,
+                  "denominator": 19
+                },
+                "FDR": {
+                  "value": 0.8571428571428571,
+                  "numerator": 24,
+                  "denominator": 28
+                },
+                "event_accuracy": {
+                  "value": 0.09302325581395349,
+                  "numerator": 4,
+                  "denominator": 43
+                },
+                "candidate_FPR": {
+                  "value": 2.8871589994550487e-05,
+                  "numerator": 8,
+                  "denominator": 277089
+                },
+                "candidate_accuracy": {
+                  "value": 0.9999169998700868,
+                  "numerator": 277085,
+                  "denominator": 277108
+                }
+              }
+            },
+            "Lobs": {
+              "counts": {
+                "TP": 38,
+                "FP": 17,
+                "FN": 93,
+                "true_events": 131,
+                "predicted_events": 55,
+                "candidate_sites": 17230,
+                "candidate_negative_sites": 17099,
+                "candidate_TP": 38,
+                "candidate_TN": 17087,
+                "candidate_FP": 12,
+                "FP_outside_candidates": 5
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.40860215053763443,
+                  "numerator": 76,
+                  "denominator": 186
+                },
+                "precision": {
+                  "value": 0.6909090909090909,
+                  "numerator": 38,
+                  "denominator": 55
+                },
+                "recall": {
+                  "value": 0.2900763358778626,
+                  "numerator": 38,
+                  "denominator": 131
+                },
+                "FDR": {
+                  "value": 0.3090909090909091,
+                  "numerator": 17,
+                  "denominator": 55
+                },
+                "event_accuracy": {
+                  "value": 0.25675675675675674,
+                  "numerator": 38,
+                  "denominator": 148
+                },
+                "candidate_FPR": {
+                  "value": 0.0007017954266331364,
+                  "numerator": 12,
+                  "denominator": 17099
+                },
+                "candidate_accuracy": {
+                  "value": 0.993905977945444,
+                  "numerator": 17125,
+                  "denominator": 17230
+                }
+              }
+            },
+            "X": {
+              "counts": {
+                "TP": 14,
+                "FP": 31,
+                "FN": 33,
+                "true_events": 47,
+                "predicted_events": 45,
+                "candidate_sites": 610,
+                "candidate_negative_sites": 563,
+                "candidate_TP": 14,
+                "candidate_TN": 559,
+                "candidate_FP": 4,
+                "FP_outside_candidates": 27
+              },
+              "ratios": {
+                "F1": {
+                  "value": 0.30434782608695654,
+                  "numerator": 28,
+                  "denominator": 92
+                },
+                "precision": {
+                  "value": 0.3111111111111111,
+                  "numerator": 14,
+                  "denominator": 45
+                },
+                "recall": {
+                  "value": 0.2978723404255319,
+                  "numerator": 14,
+                  "denominator": 47
+                },
+                "FDR": {
+                  "value": 0.6888888888888889,
+                  "numerator": 31,
+                  "denominator": 45
+                },
+                "event_accuracy": {
+                  "value": 0.1794871794871795,
+                  "numerator": 14,
+                  "denominator": 78
+                },
+                "candidate_FPR": {
+                  "value": 0.007104795737122558,
+                  "numerator": 4,
+                  "denominator": 563
+                },
+                "candidate_accuracy": {
+                  "value": 0.9393442622950819,
+                  "numerator": 573,
+                  "denominator": 610
+                }
+              }
+            }
+          },
+          "wall_family_median": 0.643374582985416,
+          "wall_family_mean": 0.8905830877702101,
+          "RF_mean": 0.0023148148148148147,
+          "selectivity_mean": 0.028140156525573192,
+          "baseline_D_nodes": 114,
+          "DCS_variable_families": 19
+        }
+      },
+      "truth_positive_families": {
+        "D": 38,
+        "T": 16,
+        "T2": 13,
+        "Lobs": 37,
+        "X": 27
+      }
+    }
+  }
+}

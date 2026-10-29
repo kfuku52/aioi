@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "collected": {
+    "status": "passed",
+    "checks": {
+      "run_inventories": 864,
+      "GeneRax_XML_counts": 288,
+      "native_contracts": 576
+    },
+    "planned_rows": 864,
+    "statuses": {
+      "success": 864
+    },
+    "warmup_statuses": {
+      "success": 288
+    },
+    "warmup_rows": 288,
+    "nondeterministic_successes": []
+  },
+  "checks": {
+    "independent_RF": 288,
+    "independent_native_states": 192
+  },
+  "independent_max_abs_error": {
+    "reconciliation": 9.379164112033322e-13,
+    "sequence": 2.3646862246096134e-11
+  },
+  "verifier_amendment": {
+    "reason": "Parse Newick before calling trees.metrics; expand the inherited three-event collector to all five requested event kinds. Original verifier attempts failed before producing figures.",
+    "executed_collector_sha256": "2669dc49ecc68519b67a17a89ca86afdf497a5b1fba9dfb4da2751c3ec993dbe",
+    "final_verifier_source_sha256": "20524c67d67da61b5dbd7d52daf590dfff316c2a4edeced3dd6e4daaeea6c5d3",
+    "all_module_AST_except_verify_unchanged": true,
+    "archived_source": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/latest-six-20261027-v24/timing-pipeline/latest_six_refresh.py"
+  },
+  "repeated_native_state_comparisons": 384,
+  "rows": 864,
+  "by_method": {
+    "GeneRax_DL": {
+      "success": 144,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "late-output": 0,
+      "output-error": 0,
+      "missing": 0,
+      "unavailable": 0
+    },
+    "GeneRax_DTL": {
+      "success": 144,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "late-output": 0,
+      "output-error": 0,
+      "missing": 0,
+      "unavailable": 0
+    },
+    "aioi_DL": {
+      "success": 144,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "late-output": 0,
+      "output-error": 0,
+      "missing": 0,
+      "unavailable": 0
+    },
+    "aioi_DLX": {
+      "success": 144,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "late-output": 0,
+      "output-error": 0,
+      "missing": 0,
+      "unavailable": 0
+    },
+    "aioi_DTL": {
+      "success": 144,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "late-output": 0,
+      "output-error": 0,
+      "missing": 0,
+      "unavailable": 0
+    },
+    "aioi_DTLX": {
+      "success": 144,
+      "partial": 0,
+      "failed": 0,
+      "timeout": 0,
+      "late-output": 0,
+      "output-error": 0,
+      "missing": 0,
+      "unavailable": 0
+    }
+  },
+  "reused_measured_rows": 288,
+  "fresh_measured_rows": 576,
+  "verified_at": "2026-10-27T01:41:28.289254+00:00"
+}

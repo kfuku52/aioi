@@ -1,0 +1,912 @@
+[
+  {
+    "figure": "RF",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "RF",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "raw_RF",
+    "limits": [
+      -0.1,
+      15.120000000000001
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "RF",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "RF",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "raw_RF",
+    "limits": [
+      -0.1,
+      15.120000000000001
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T2_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "D_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "X_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "selectivity",
+    "limits": [
+      -0.05,
+      0.05
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "wall",
+    "limits": [
+      0.0,
+      10.099393962617032
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "D_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T2_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "Lobs_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "X_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "D_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T2_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "Lobs_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "X_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "D_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T2_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "Lobs_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "X_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "D_FP",
+    "limits": [
+      -0.1,
+      7.5600000000000005
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T_FP",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T2_FP",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "Lobs_FP",
+    "limits": [
+      -0.1,
+      16.2
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "challenging-events",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "X_FP",
+    "limits": [
+      -0.1,
+      2.16
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T2_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "D_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "X_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "selectivity",
+    "limits": [
+      -0.05,
+      0.05
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "wall",
+    "limits": [
+      0.0,
+      10.099393962617032
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "D_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T2_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "Lobs_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "X_F1",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "D_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T2_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "Lobs_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "X_precision",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "D_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T2_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "Lobs_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "X_recall",
+    "limits": [
+      0.0,
+      1.0
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "D_FP",
+    "limits": [
+      -0.1,
+      7.5600000000000005
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T_FP",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T2_FP",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "Lobs_FP",
+    "limits": [
+      -0.1,
+      16.2
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "moderate-events",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "X_FP",
+    "limits": [
+      -0.1,
+      2.16
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "generator-sensitivity",
+    "profile": "challenging",
+    "generator": "undated_forward",
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "generator-sensitivity",
+    "profile": "challenging",
+    "generator": "finite_time_asymmetree",
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "generator-sensitivity",
+    "profile": "moderate",
+    "generator": "undated_forward",
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "generator-sensitivity",
+    "profile": "moderate",
+    "generator": "finite_time_asymmetree",
+    "metric": "RF",
+    "limits": [
+      0.0,
+      0.54
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "D_count_absolute_error",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T_count_absolute_error",
+    "limits": [
+      -0.1,
+      2.16
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "T2_count_absolute_error",
+    "limits": [
+      -0.1,
+      2.16
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "Lobs_count_absolute_error",
+    "limits": [
+      -0.1,
+      16.2
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "challenging",
+    "generator": null,
+    "metric": "X_count_absolute_error",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "D_count_absolute_error",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T_count_absolute_error",
+    "limits": [
+      -0.1,
+      2.16
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "T2_count_absolute_error",
+    "limits": [
+      -0.1,
+      2.16
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "Lobs_count_absolute_error",
+    "limits": [
+      -0.1,
+      16.2
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  },
+  {
+    "figure": "event-counts",
+    "profile": "moderate",
+    "generator": null,
+    "metric": "X_count_absolute_error",
+    "limits": [
+      -0.1,
+      5.4
+    ],
+    "scale": "linear",
+    "points": 0,
+    "outliers_visible": false
+  }
+]

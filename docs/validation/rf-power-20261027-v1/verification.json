@@ -1,0 +1,26 @@
+{
+  "status": "passed",
+  "verified_at": "2026-10-27T04:39:47.811538+00:00",
+  "planned_rows": 4320,
+  "actual_rows": 4320,
+  "statuses": {
+    "success": 4320
+  },
+  "warmup_rows": 1440,
+  "warmup_statuses": {
+    "success": 1440
+  },
+  "checks": {
+    "inventories_and_keys": 5760,
+    "GeneRax_XML_counts_model_contracts": 1440,
+    "independent_RF": 2880,
+    "native_contracts": 2880,
+    "independent_native_likelihoods": 960
+  },
+  "maximum_independent_error": {
+    "sequence": 7.958078640513122e-13,
+    "reconciliation": 1.7053025658242404e-13
+  },
+  "allocated_families": 120,
+  "no_reuse": true
+}

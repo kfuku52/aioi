@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "regular_files": 14,
+  "directories_including_root": 1,
+  "total_entries": 15,
+  "archive_members_extracted": 0,
+  "per_evaluate_output_files": 0,
+  "final_bundle_sha256": "3df435cf9af34140416225bf2a38c68949b64c85c32f7077343994b9c4f48998",
+  "entries": [
+    "boundary-probe-registration.json",
+    "boundary-probe.sqlite",
+    "evidence.sqlite",
+    "execution-amendment.json",
+    "export.stderr",
+    "export.stdout",
+    "final-analysis-artifacts.tar.gz",
+    "probe.stderr",
+    "probe.stdout",
+    "real_yeast_archive_export.py",
+    "real_yeast_boundary_probe.py",
+    "real_yeast_boundary_probe.sge",
+    "real_yeast_diagnosis.sge",
+    "registration.json"
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "status": "passed",
+  "policy": "Per-box1.5IQR visible whiskers determine limits with padding; main IID/stress cohorts share each metric range. No individual points or outlier markers.",
+  "figures": [
+    {
+      "file": "docs/figures/latest-six-20261027-v24-iid.png",
+      "axes": [
+        {
+          "title": "Transfer F1 \u00b7 true T2 > 0",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.18181818181818182
+        },
+        {
+          "title": "Duplication recall \u00b7 true D > 0",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "X recall \u00b7 true X > 0",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "Low-DCS removal selectivity (\u00d710\u207b\u00b3)",
+          "ylim": [
+            -37.261904761904766,
+            200.95238095238096
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.0
+        },
+        {
+          "title": "Whole-command wall time (s)",
+          "ylim": [
+            0.0,
+            2.519302975651808
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.023085250053554773,
+          "visible_line_max": 0.7166917499853298
+        },
+        {
+          "title": "Normalized unrooted RF error",
+          "ylim": [
+            0.0,
+            0.01
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.0
+        }
+      ]
+    },
+    {
+      "file": "docs/figures/latest-six-20261027-v24-dcsstress.png",
+      "axes": [
+        {
+          "title": "Transfer F1 \u00b7 true T2 > 0",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "Duplication recall \u00b7 true D > 0",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "X recall \u00b7 true X > 0",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "Low-DCS removal selectivity (\u00d710\u207b\u00b3)",
+          "ylim": [
+            -37.261904761904766,
+            200.95238095238096
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": -20.833333333333336,
+          "visible_line_max": 184.52380952380955
+        },
+        {
+          "title": "Whole-command wall time (s)",
+          "ylim": [
+            0.0,
+            2.519302975651808
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.10645312501583248,
+          "visible_line_max": 2.3343979589408264
+        },
+        {
+          "title": "Normalized unrooted RF error",
+          "ylim": [
+            0.0,
+            0.01
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.0
+        }
+      ]
+    },
+    {
+      "file": "docs/figures/latest-six-20261027-v24-event-detail.png",
+      "axes": [
+        {
+          "title": "D \u00b7 F1",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "T2 \u00b7 F1",
+          "ylim": [
+            0.0,
+            0.19636363636363638
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.18181818181818182
+        },
+        {
+          "title": "Lobs \u00b7 F1",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "X \u00b7 F1",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "D \u00b7 precision",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "T2 \u00b7 precision",
+          "ylim": [
+            0.0,
+            0.135
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.125
+        },
+        {
+          "title": "Lobs \u00b7 precision",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "X \u00b7 precision",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "D \u00b7 recall",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "T2 \u00b7 recall",
+          "ylim": [
+            0.0,
+            0.27
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 0.25
+        },
+        {
+          "title": "Lobs \u00b7 recall",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "X \u00b7 recall",
+          "ylim": [
+            0.0,
+            1.0
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 1.0
+        },
+        {
+          "title": "D \u00b7 false positives / family",
+          "ylim": [
+            -0.1,
+            5.4
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 5.0
+        },
+        {
+          "title": "T2 \u00b7 false positives / family",
+          "ylim": [
+            -0.1,
+            4.32
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 4.0
+        },
+        {
+          "title": "Lobs \u00b7 false positives / family",
+          "ylim": [
+            -0.1,
+            9.72
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 9.0
+        },
+        {
+          "title": "X \u00b7 false positives / family",
+          "ylim": [
+            -0.1,
+            2.16
+          ],
+          "scale": "linear",
+          "individual_point_collections": 0,
+          "point_or_outlier_markers": 0,
+          "visible_line_min": 0.0,
+          "visible_line_max": 2.0
+        }
+      ]
+    }
+  ],
+  "axes_checked": 28
+}

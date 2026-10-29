@@ -1,0 +1,39 @@
+{
+  "ready": true,
+  "job": "130684199",
+  "command": [
+    "qsub",
+    "-terse",
+    "-N",
+    "aioi_yeast_diag_db",
+    "-q",
+    "mjobs.q@node-895a5i",
+    "-binding",
+    "linear:1",
+    "-l",
+    "s_vmem=4G,mem_req=4G",
+    "-l",
+    "h_rt=01:00:00",
+    "-wd",
+    "/opt/benchmark/compute/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1",
+    "-o",
+    "/opt/benchmark/compute/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1/export.stdout",
+    "-e",
+    "/opt/benchmark/compute/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1/export.stderr",
+    "/opt/benchmark/compute/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1/real_yeast_diagnosis.sge"
+  ],
+  "stdout": "130684199\n",
+  "stderr": "",
+  "archive": {
+    "archive_bytes": 3549102080,
+    "archive_path": "/hshare1/ZETTAI_path_WA_slash_home_KARA/opt/benchmark/compute/benchmark_work/aioi-real-yeast-20261027-v1/.kfauto-raw-archives/br-c0e6b244f641d8864206b8799acd834f/snapshot.tar",
+    "archive_sha256": "3e3c44d289baa40066e1524db10d97f85f6ed044fb1d6297b6709d111655be57",
+    "entries": 473001,
+    "logical_bytes": 2590517757,
+    "manifest_sha256": "909fc68ae9cfd6927984caa4b9834362be9a5d2ccba427720a47ba4dd8c0bb6e",
+    "metadata_sha256": "e81278adc01c99e236d0dc4932b111c5b890230b3e417f6932a784757fcc23af",
+    "source_inodes": 473001
+  },
+  "exporter_sha256": "e78b730104fee6c7c03e29f63645977a6f6bdae930f4cef75a147d1bcf6dfff4",
+  "recorded_at": "2026-10-27T14:36:13.195233+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "aioi-real-yeast-diagnosis-1",
+  "id": "real-yeast-diagnosis-20261027-v1",
+  "scope": "Post hoc diagnosis of the completed real-yeast-20261027-v1 cohort; no new inference, independent confirmation cohort, model tuning or causal identification is claimed",
+  "families": 200,
+  "methods": ["GeneRax_DL", "GeneRax_DTL", "aioi_DL", "aioi_DLX", "aioi_DTL", "aioi_DTLX", "IQTree_ML"],
+  "profiles": ["full", "cv0", "cv1", "cv2", "cv3", "cv4"],
+  "repetition": 0,
+  "tree_evaluation": {
+    "common_G": "Existing min(D+L) rooting and LCA DL decoder, reproduced exactly",
+    "common_H": "Same rooting/decoder applied to the representative latent H, with H=G for non-X reconciliation models",
+    "reported_roots": "G and H also evaluated at their reported reconciliation roots to separate root choice from topology changes",
+    "event_decoder": "Reported bifurcating speciation events define ortholog pairs; transfers are not silently relabelled speciation",
+    "reference": "Original POInT synteny tracks, never passed to inference or root choice",
+    "limitation": "Representative H is a Viterbi derivation, not a posterior tree or known copy-history truth; final-G and latent-H targets remain distinct"
+  },
+  "likelihood_diagnosis": {
+    "native": "Matched changes in final training sequence, reconciliation and joint scores, full and five CV fits",
+    "common_scoring": "Original IQ-TREE train-only branch fit and fixed-test evaluation for all seven methods",
+    "aggregation": "Sum LL across five folds / sum corresponding site counts within family; folds are never independent replicates",
+    "primary_prediction_families": "Original strict common198-family set; retain nine failed equality checks",
+    "precision_sensitivity": "All200 families shown separately using the existing documented rounding diagnosis",
+    "parameter_groups": "Eta and transfer associations are descriptive; CV uses parameters from its own training fit, never full-data eta"
+  },
+  "contrasts": [["GeneRax_DTL", "GeneRax_DL"], ["aioi_DTL", "aioi_DL"], ["aioi_DLX", "aioi_DL"], ["aioi_DTLX", "aioi_DTL"]],
+  "statistics": {
+    "unit": "family",
+    "bootstrap_draws": 10000,
+    "seed": 2026102731,
+    "strata": ["single_copy", "multi_copy"],
+    "intervals": "Descriptive95% paired stratified family-bootstrap intervals; new post hoc contrasts are not confirmatory significance tests"
+  },
+  "storage": {
+    "source": "Completed, hash-verified cold TAR archives, read-only single-pass streaming",
+    "extraction": "No member extraction to HOME or to original raw paths",
+    "evidence": "One SQLite database with per-member zlib-compressed bytes and original receipt/inventory SHA256",
+    "live_database": "Single writer in node-local TMPDIR; integrity check and copy hash before atomic publication",
+    "new_shared_execution_files_ceiling": 20,
+    "scheduler": "One Grid Engine postprocessing job, explicit -wd task root, one CPU; no inference timing claims",
+    "preservation": "No sealed code, execution keys, historical outputs, readiness records or archive-owner files are modified"
+  },
+  "figures": "Point/error-bar and box versions; no individual observations or fliers; whisker-based box axes; support and reference agreement are not true event accuracy",
+  "deliverable": "Verified diagnosis, visual evidence and prioritized improvement proposals; native inference changes require a later explicit implementation task"
+}

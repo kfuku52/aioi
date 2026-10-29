@@ -1,0 +1,8 @@
+#!/bin/bash
+set -euo pipefail
+work="$HOME/benchmark_work/aioi-real-yeast-20261027-v1"
+old="$HOME/benchmark_work/aioi-rf-power-20261027-v1"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset LD_LIBRARY_PATH LD_PRELOAD
+exec "$old/dev/bin/python" "$old/repo/benchmarks/generax/real_yeast_data.py" align \
+  --directory "$work/run" --mafft "$work/deps/mafft-linux64/mafft.bat"

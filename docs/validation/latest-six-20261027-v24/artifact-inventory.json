@@ -1,0 +1,136 @@
+{
+  "files": {
+    "docs/validation/latest-six-20261027-v24/axis-ranges.json": {
+      "bytes": 9739,
+      "sha256": "b7c3a84bfbfcdf518ab21205965ce002059e067f60176434bb944500ac1630b9"
+    },
+    "docs/validation/latest-six-20261027-v24/box-statistics.json": {
+      "bytes": 26860,
+      "sha256": "682737a9c7e1428e3fa6e0232d48f0a4960647f8d44533242a2784ceb545f980"
+    },
+    "docs/validation/latest-six-20261027-v24/boxplot-tests.log": {
+      "bytes": 100,
+      "sha256": "a6707d4eff38012da33ddc34bc6dc076a3b17151cfc9aef223c8790cbe64c3da"
+    },
+    "docs/validation/latest-six-20261027-v24/boxplot-values.csv": {
+      "bytes": 275748,
+      "sha256": "41617ec9d157623e660e4c28b01aa9d1a07b98dc2a5982be7f34f86569a6b448"
+    },
+    "docs/validation/latest-six-20261027-v24/cache-tests.log": {
+      "bytes": 100,
+      "sha256": "99dcf24e3a6b485dc9a7e1c00533d30846e8b99d29e595a71cd60ed49d9ef7e4"
+    },
+    "docs/validation/latest-six-20261027-v24/event-metrics.csv": {
+      "bytes": 227744,
+      "sha256": "f6c86e40205c10b898175f11d8783a92c11843b2ff62bbcd63ff196e9f9bc687"
+    },
+    "docs/validation/latest-six-20261027-v24/execution-rows.json": {
+      "bytes": 6027564,
+      "sha256": "22575622823289609525814522bb015071b54c820f3365e945b2ba8eb25e47eb"
+    },
+    "docs/validation/latest-six-20261027-v24/family-metrics.csv": {
+      "bytes": 58226,
+      "sha256": "054b0ef8a9d1f4f095f3f57a93b5d97d890e389395ad0840f5462fe2caed8fc1"
+    },
+    "docs/validation/latest-six-20261027-v24/figure-qa.json": {
+      "bytes": 1743,
+      "sha256": "ea3a9172b6b6693729a24427d7e6dc9250cc549bcaf495acdbcc5bad1daceebe"
+    },
+    "docs/validation/latest-six-20261027-v24/final-analysis-source.json": {
+      "bytes": 777,
+      "sha256": "4d012966788a07ac31383b0e0f45f80e68a3ba36baea9227ea0ff78f882d77c6"
+    },
+    "docs/validation/latest-six-20261027-v24/independent-verification.log": {
+      "bytes": 1039,
+      "sha256": "9cd037861a60874ff849717c220ef54dbead3a5cf46909d711469f65ddbcac77"
+    },
+    "docs/validation/latest-six-20261027-v24/native-tests.log": {
+      "bytes": 9116,
+      "sha256": "17fe5241c52358338fa3c932fa3259c7771395e7548ac9dc10a8df688202612e"
+    },
+    "docs/validation/latest-six-20261027-v24/preflight-attempt-1.log": {
+      "bytes": 489,
+      "sha256": "9d8b0259595e6b1f4f66f6d951a5f388fe8244d08ec86a0e48d17aa027af4150"
+    },
+    "docs/validation/latest-six-20261027-v24/preflight-passed.log": {
+      "bytes": 118,
+      "sha256": "d58af84fd33302b6581440aa9d326bc735f78dbfc52df60246dfe6d775878cfb"
+    },
+    "docs/validation/latest-six-20261027-v24/protocol.json": {
+      "bytes": 99239,
+      "sha256": "f6680e911ac6fd900170c6e2ff8b583a88fdc64bbce778431e020effd71c46b8"
+    },
+    "docs/validation/latest-six-20261027-v24/quantitative-validation.json": {
+      "bytes": 434,
+      "sha256": "e0ea5665002e98c43595ab3433da460e14cb4fac29e768d82c9c4c20e3f414ae"
+    },
+    "docs/validation/latest-six-20261027-v24/quantitative-validation.log": {
+      "bytes": 412,
+      "sha256": "907681fc037f61fb4d9c46f744be70ea9941553cca432824bb3aac05593ac44b"
+    },
+    "docs/validation/latest-six-20261027-v24/reference-tests.log": {
+      "bytes": 11535,
+      "sha256": "0de255d4169187be83326dda0fac24f139689cfb91c7791bff8b2276437cb046"
+    },
+    "docs/validation/latest-six-20261027-v24/release-receipt.json": {
+      "bytes": 23112,
+      "sha256": "b56e8c01231a1a857a6dcd82fc6dabea9c1c8fe36965c7ac2bd7535f5a325ba7"
+    },
+    "docs/validation/latest-six-20261027-v24/summary.json": {
+      "bytes": 157501,
+      "sha256": "d3ba5ab921dd58762ad5586f656dc430cd5cec59e73cd0afe640f5b6e3974152"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/dlx_six_study.py": {
+      "bytes": 10649,
+      "sha256": "e7a33367032eb00262b6a1e15ac67011e3dad303fdc8e26cbce738253ac5ffd2"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_accuracy.py": {
+      "bytes": 9396,
+      "sha256": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_counts.py": {
+      "bytes": 17034,
+      "sha256": "4a70093d712a001688a6d0b0e1ab972b37bab7f325e4139a7fd9e609dbeeaebb"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_improvement_analysis.py": {
+      "bytes": 18332,
+      "sha256": "37743281b7289e5e2e98b9759ff3f255e46aa528501c9b7908e28e5482a23e77"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/event_improvement_study.py": {
+      "bytes": 12321,
+      "sha256": "e99cab36b23ce7994cc735653ff9609b89af1c3430490bc6d59d6a977ca979f5"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/fair_compare.py": {
+      "bytes": 41531,
+      "sha256": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/latest_six_refresh.py": {
+      "bytes": 16723,
+      "sha256": "2669dc49ecc68519b67a17a89ca86afdf497a5b1fba9dfb4da2751c3ec993dbe"
+    },
+    "docs/validation/latest-six-20261027-v24/timing-pipeline/trees.py": {
+      "bytes": 6408,
+      "sha256": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943"
+    },
+    "docs/validation/latest-six-20261027-v24/validation-history.json": {
+      "bytes": 1786,
+      "sha256": "612d13d63ae25ada7830efa28e8dccdecc958c49f8d57d556e49f1248ef99406"
+    },
+    "docs/validation/latest-six-20261027-v24/verification-attempt-1.log": {
+      "bytes": 930,
+      "sha256": "98ff14a6e2f8cffdd8c9de9081524474cddabfa87851cf53b8202a7d55b651ca"
+    },
+    "docs/validation/latest-six-20261027-v24/verification-attempt-2.log": {
+      "bytes": 536,
+      "sha256": "a8c2a76f1f730c934588e4541783d45d7a6b05496948fa22140805a36493220c"
+    },
+    "docs/validation/latest-six-20261027-v24/verification.json": {
+      "bytes": 2614,
+      "sha256": "97cefaec8918507967d3b45caa2988e86b5791fde1fb368822075bb985d3431f"
+    },
+    "docs/validation/latest-six-20261027-v24/whisker-only-render-check.py": {
+      "bytes": 1996,
+      "sha256": "2af8c8f269d1ed76d0d68b398c76867d65ce37de995532458870be221383a612"
+    }
+  }
+}

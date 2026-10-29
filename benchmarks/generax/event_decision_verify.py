@@ -8,12 +8,17 @@ import argparse
 from collections import Counter
 import json
 import math
+import platform
 from pathlib import Path
 import subprocess
 import tempfile
 import numpy as np
 import jsonschema
 import fair_compare as f
+
+if platform.system() == 'Linux':
+    from fair_compare_linux import install
+    install(vars(f))
 from event_counts import CountInside, shape, tips, multiply, marked
 from event_accuracy import species_clades, native_events, key
 

@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "finished_at": "2026-10-27T15:14:30.060568+00:00",
+  "count_identity_groups": 6200,
+  "original_common_G_family_checks": 1400,
+  "independent_weighted_intervals": 149,
+  "maximum_interval_error": 2.220446049250313e-16,
+  "independent_box_groups": 36,
+  "fold_aggregation_checks": 1400,
+  "compressed_original_BLOB_hash_checks": 66800,
+  "database_sha256": "ae0dc2cc90b408bcc1256a16955297894c6dc3551a027ba24493a5cbc3308ee7",
+  "independently_decoded_speciation_pair_families": 1200,
+  "boundary_probe": {
+    "status": "passed",
+    "fixed_evaluate_calls": 388,
+    "independent_boundary_identity_cases": 194,
+    "recoverable_negative_fits": 174,
+    "maximum_original_replay_error": 3.637978807091713e-12,
+    "all_commands_stdout_only": true,
+    "database_sha256": "9fdc77c3d7ba8164e51002c805147b4a5bdf445d6f349903b2bd5b93f6ad88cb"
+  },
+  "archive_members_extracted": 0,
+  "raw_original_paths_read": false,
+  "script_sha256": "b01e7f6bb69c8743612175a0c10dcf30f600e189345ef68c9f5579d6b91a634b"
+}

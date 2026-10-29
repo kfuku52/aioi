@@ -1,0 +1,59 @@
+{
+  "status": "closed",
+  "preflight": [
+    {
+      "attempt": 1,
+      "result": "rejected",
+      "reason": "Historical engine descriptor included a known descriptive loader_policy field. Executable/path/library hashes were identical; exact old keys were retained. Final compatibility check accepts only that known annotation difference and rejects all fingerprint changes."
+    },
+    {
+      "attempt": 2,
+      "result": "passed",
+      "measured_cache_rows": 288,
+      "warmup_cache_rows": 96
+    }
+  ],
+  "verifier": [
+    {
+      "attempt": 1,
+      "result": "API type error before figures",
+      "reason": "Independent trees.metrics requires parsed Newick."
+    },
+    {
+      "attempt": 2,
+      "result": "coverage error before figures",
+      "reason": "Inherited focused collector retained D/T2/X only. Final verifier independently rescored all D/T/T2/Lobs/X and proved the original3 scores unchanged."
+    },
+    {
+      "attempt": 3,
+      "result": "passed",
+      "proof": "Only verify() AST changed; all executed collector/command/registration functions and all native sources remained exact."
+    }
+  ],
+  "figure_layout": [
+    {
+      "attempt": 1,
+      "result": "footer overlap observed"
+    },
+    {
+      "attempt": 2,
+      "result": "passed",
+      "all_nine_numeric_and_provenance_files_unchanged": true
+    }
+  ],
+  "native_measurement_restarts": 0,
+  "variant_selection": false,
+  "figure_style_changes": [
+    {
+      "reason": "User requested no individual points/outliers and outlier-free axis ranges",
+      "result": "passed",
+      "all_numeric_values_unchanged": true
+    },
+    {
+      "reason": "User requested linear wall time",
+      "result": "passed",
+      "wall_time_scale": "linear",
+      "numeric_values_unchanged": true
+    }
+  ]
+}

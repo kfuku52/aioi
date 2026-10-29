@@ -1,0 +1,12 @@
+#!/bin/bash
+# Hold this job on the confirmation array; analyze only after timing finishes.
+set -euo pipefail
+work="$HOME/benchmark_work/aioi-rf-power-20261027-v1"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset LD_LIBRARY_PATH LD_PRELOAD
+cd "$work/repo"
+base=benchmarks/results/rf-power-20261027-v1
+"$work/dev/bin/python" benchmarks/generax/rf_power_run.py merge --directory "$base"
+"$work/dev/bin/python" benchmarks/generax/rf_power_analyze.py --directory "$base"
+"$work/dev/bin/python" benchmarks/generax/rf_power_boxplots.py --directory "$base"
+"$work/dev/bin/python" benchmarks/generax/rf_power_validate.py --directory "$base"

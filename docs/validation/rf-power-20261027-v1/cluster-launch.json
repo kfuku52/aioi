@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "recorded_at": "2026-10-27T04:25:09.802043+00:00",
+  "scheduler": "Grid Engine",
+  "ssh_alias": "compute.example.invalid",
+  "remote_directory": "/opt/benchmark/compute/benchmark_work/aioi-rf-power-20261027-v1",
+  "queue": "mjobs.q@node-895a5i",
+  "array_job": 130654448,
+  "tasks": 120,
+  "concurrency_limit": 24,
+  "analysis_job": 130654450,
+  "analysis_hold_on_array": true,
+  "build_jobs": [
+    130653487,
+    130654055,
+    130654221
+  ],
+  "protocol_sha256": "2adee5c1061e37ab43254aced42243edc166860bf4366d27edd57abc659e259f",
+  "native_source_files": 171,
+  "all_native_source_and_pipeline_hashes_match_local": true,
+  "scientific_design_and_selection_unchanged": true,
+  "verification": "passed"
+}

@@ -17,7 +17,7 @@ KINDS=('D','T2','X')
 STATUSES=('success','partial','failed','timeout','late-output','output-error','missing')
 
 
-def collect(base,phase):
+def collect(base,phase,*,engine_matches=None):
     folder=base/phase/'execution';protocol=f.read(folder/'protocol.json');rows=f.read(folder/'results.json')
     data={d['id']:d for d in protocol['datasets']};choices={v['name']:v for v in protocol['choices']}
     reps=protocol['design']['repetitions'] if phase=='confirmation' else 1
@@ -25,7 +25,8 @@ def collect(base,phase):
     if {(r['dataset'],r['method'],r['repetition']) for r in rows}!=expected or len(rows)!=len(expected):raise ValueError('Measurement matrix differs')
     f.datasets(protocol['config'])
     for engine in protocol['engines'].values():
-        if f.engine(Path(engine['path']))!=engine:raise ValueError('Measured engine changed')
+        actual=f.engine(Path(engine['path']))
+        if not (actual==engine if engine_matches is None else engine_matches(actual,engine)):raise ValueError('Measured engine changed')
     warmups=[]
     for receipt in (folder/'inputs').glob('*-r-1-*/receipt.json'):
         row=f.read(receipt)

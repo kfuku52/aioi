@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+diag_work="$HOME/benchmark_work/aioi-real-yeast-diagnosis-20261027-v1"
+diag_source="$HOME/benchmark_work/aioi-real-yeast-20261027-v1"
+diag_python="$HOME/benchmark_work/aioi-rf-power-20261027-v1/dev/bin/python"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+unset LD_LIBRARY_PATH LD_PRELOAD
+: "${TMPDIR:?Grid Engine must provide node-local TMPDIR}"
+exec "$diag_python" -u "$diag_work/real_yeast_archive_export.py" \
+  --source-base "$diag_source/run" \
+  --runs-metadata "$diag_source/.kfauto-raw-archives/br-c0e6b244f641d8864206b8799acd834f/archive.json" \
+  --heldout-metadata "$diag_source/.kfauto-raw-archives/br-b6914ed6f8dda293cfbe1ecdfd47ca8b/archive.json" \
+  --output "$diag_work/evidence.sqlite"

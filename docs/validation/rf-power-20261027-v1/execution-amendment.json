@@ -1,0 +1,25 @@
+{
+  "schema": "aioi-rf-power-execution-amendment-1",
+  "recorded_at": "2026-10-27T04:04:55.954821+00:00",
+  "reason": "User explicitly approved Shirokane Grid Engine after Slurm was found unavailable",
+  "scheduler": "Grid Engine",
+  "queue": "mjobs.q@node-895a5i",
+  "host": "node-895a5",
+  "host_selection": "Available schedulable EPYC node selected before inference; no accuracy or performance measurements used",
+  "family_array": {
+    "tasks": 120,
+    "concurrency_limit": 24,
+    "slots_per_task": 1,
+    "memory_per_slot": "4G",
+    "binding": "linear:1",
+    "scheduler_wall_limit": "02:00:00"
+  },
+  "timing": "All six methods serial within family on one pinned CPU; independent families parallel on one host; no builds/tests/analysis on the timing host during confirmation",
+  "scientific_design_changes": false,
+  "prototype": "Mac feasibility excluded; actual Linux release checks and feasibility required before seal",
+  "reuse": "none; both GeneRax methods measured afresh on Linux",
+  "source": "354f58aae045f08a61220539c7e462933005a6c9",
+  "compiler": "GCC13.2.0 for both binaries, Release, no extra fast-math, default portable compiler ISA plus packaged kernel dispatch",
+  "loader": "embedded GCC lib64 rpath in both binaries; no LD_LIBRARY_PATH/LD_PRELOAD",
+  "outputs": "Retain all raw receipts, scheduler allocations, failed and missing slots"
+}

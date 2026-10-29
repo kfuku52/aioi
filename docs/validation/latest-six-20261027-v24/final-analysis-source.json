@@ -1,0 +1,11 @@
+{
+  "measured_commit": "354f58aae045f08a61220539c7e462933005a6c9",
+  "files": {
+    "benchmarks/generax/latest_six_refresh_tests.py": "d79611615b43dda8753459c9e30d36a893f4ecf745bfc95c7cfd3aeaf7f93d3c",
+    "benchmarks/generax/latest_six_validate.py": "0b653eb6a1c7becf199cf97c9083dcc9853e8d6c55282c0279122fe24e13ccb2",
+    "benchmarks/generax/latest_six_boxplots.py": "ed22cfd30035e2d92840e7905f9c1ae47e486821ce1276188abac3f4fa9290c5",
+    "benchmarks/generax/latest_six_refresh.py": "20524c67d67da61b5dbd7d52daf590dfff316c2a4edeced3dd6e4daaeea6c5d3",
+    "benchmarks/generax/latest_six_boxplot_tests.py": "c80a718ee0af758f2cda97ae8c8513353406eeeb730e800d9b0252ef433f622a"
+  },
+  "historical_report_sha256": "8adb42986dcd9f383e053d9c174f66a2f0970717ede830ed5fc37d17735142e3"
+}
