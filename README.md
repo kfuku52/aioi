@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.28-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.29-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -27,6 +27,10 @@ RAM-budget cache maintenance and its verification are recorded in the
 The [0.1.28 evidence publication](docs/benchmark_evidence_publication_20261029.md)
 adds the 120-family simulations and 200-family yeast comparison, measured with
 0.1.24-dev, plus the T/X diagnostic follow-up and archived verification records.
+
+For DTL-family inference, `--mad-rooting` weights root edges using gene branch
+lengths and uses safeguarded Newton by default on supported trees.
+See the [model and flags](docs/model.md) and the [independent benchmark](docs/mad_newton_independent_20261110.md).
 
 Numerical models: DNA JC/HKY/GTR and AA LG/WAG, conditional-mean Gamma and invariant sites;
 dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label scaling.

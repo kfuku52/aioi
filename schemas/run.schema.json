@@ -172,6 +172,7 @@
         "log_reconciliation": {"type": ["number", "null"]},
         "log_ascertainment_correction": {"type": ["number", "null"]},
         "log_parameter_prior": {"type": ["number", "null"]},
+        "log_mad_root_weight": {"type": "number", "description": "Log mean-one MAD edge weight in the joint search objective when enabled."},
         "objective_value": {"type": ["number", "null"]},
         "objective_kind": {"enum": ["joint_tree_ml", "joint_tree_map", "penalized_joint_tree", "sequence_ml"]}
       },

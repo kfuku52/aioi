@@ -203,11 +203,42 @@ from production fitting and is not a universal false-positive guarantee.
 
 `--root-support conditional` (default when reconciliation is available) reports
 all root positions on the returned unrooted topology at fixed fitted D/T/L/eta.
-Normalized weights use equal root weights, with entropy and returned-root weight.
+By default it normalizes reconciliation likelihoods with equal prior weight per
+root edge. It also reports entropy and the weight of the returned root.
 They do not integrate parameter or topology uncertainty and are not bootstrap
 support. These full diagnostic evaluations occur after final score verification,
 are counted separately in the root-support object and are included in end-to-end
 runtime. `--root-support off` disables their cost explicitly.
+
+`--mad-rooting` uses gene branch lengths to weight root edges for DL, DLX, DTL
+and DTLX. For an edge, find the position that minimizes the sum of squared
+relative deviations for tip pairs separated by that edge. With minimized
+deviation `m`, the raw weight is `(m + 0.01)^-2` as in GeneRax 2.1.3. Normalize
+the edge weights to mean one. Coincident tips contribute no relative-distance
+information. Computing the weights uses quadratic time and linear working
+space in the number of tips per phylogram.
+
+`infer` adds the log weight of the candidate root edge to its joint objective.
+Branch-length trials recompute the normalized root weight for the trial
+phylogram. For up to 64 tips they reuse a traversal plan and working buffers
+while the topology is fixed, and compute only the selected edge's log weight.
+Larger trees use the full weight calculation. When Brent revisits the two
+branch-length bounds, it can use the scores already computed for that
+coordinate while counting the same logical trials. `evaluate` scores the
+supplied root. The run reports the contribution separately in
+`scores.log_mad_root_weight`, with objective kind `penalized_joint_tree`.
+Conditional root support normalizes the product of the MAD weight and the
+reconciliation likelihood for each root on the returned tree. Use MAD with
+`--event-inference off` and omit `--memory-limit`.
+
+For constant undated reconciliation, `infer --mad-rooting` defaults to a
+safeguarded Newton branch search using derivatives of the sequence likelihood
+and the normalized MAD term. It checks both bounds and an interior probe, then
+verifies the accepted candidate with the full likelihood. Brent is used when
+the derivative or convergence checks fail, on trees with more than 64 tips,
+and for other reconciliation modes. Pass `--mad-branch-brent` to select Brent
+explicitly. `--mad-branch-newton` remains an explicit selection on supported
+inputs.
 
 The optional AIOI_BUILD_BENCHMARKS target aioi_dtlx_profile evaluates a fixed-tree
 T/eta grid while locally optimizing D and L with three simplex starts and Brent

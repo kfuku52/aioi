@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.28 LANGUAGES CXX)
+project(aioi VERSION 0.1.29 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -33,6 +33,7 @@ add_library(aioi_core
     src/search/nni_candidates.cpp
     src/search/spr_candidates.cpp
     src/search/root_candidates.cpp
+    src/search/mad_rooting.cpp
     src/search/tree_update.cpp
     src/search/optimize.cpp
     src/search/parameters.cpp
@@ -273,6 +274,9 @@ if(BUILD_TESTING)
     add_executable(aioi_root_stream_tests tests/unit/root_stream_tests.cpp)
     target_link_libraries(aioi_root_stream_tests PRIVATE aioi_core)
     add_test(NAME root_stream_correctness COMMAND aioi_root_stream_tests)
+    add_executable(aioi_mad_rooting_tests tests/unit/mad_rooting_tests.cpp)
+    target_link_libraries(aioi_mad_rooting_tests PRIVATE aioi_core)
+    add_test(NAME mad_rooting_correctness COMMAND aioi_mad_rooting_tests)
     add_executable(aioi_inside_reuse_tests tests/unit/inside_reuse_tests.cpp)
     target_link_libraries(aioi_inside_reuse_tests PRIVATE aioi_core)
     add_test(NAME inside_reuse_correctness COMMAND aioi_inside_reuse_tests)
@@ -342,6 +346,9 @@ if(BUILD_TESTING)
     add_test(NAME dated_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/dated_contract.cmake")
+    add_test(NAME mad_rooting_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/mad_rooting_contract.cmake")
     add_test(NAME analysis_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         "-DAIOI_SOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}"

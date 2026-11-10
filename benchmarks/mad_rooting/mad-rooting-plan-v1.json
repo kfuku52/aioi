@@ -1,0 +1,24 @@
+{
+  "study": "mad-rooting-v1",
+  "families": 120,
+  "warmup_families": 2,
+  "repetitions": 3,
+  "seed": 2026111000,
+  "simulation": {
+    "species_count": 8,
+    "genes": [6, 16],
+    "minimum_covered_species": 4,
+    "sites": 300,
+    "rates": {"duplication": 0.15, "transfer": 0.10, "loss": 0.20},
+    "strata": ["clock", "rate_variable"],
+    "lognormal_rate_sigma": 0.75,
+    "mean_root_tip_substitutions": 0.25,
+    "description": "Independent forward donor-total DTL, complete detection. Set leaves at age zero and each ancestor at the maximum child age plus its simulated edge length. For rate_variable multiply each edge duration by an independent mean-one lognormal rate. Rescale mean root-tip distance to 0.25 and simulate JC. No admission filter on transfer count, NJ accuracy or engine output. Event histories are undated; the clock is a property of the sequence phylogram."
+  },
+  "conditions": ["aioi_off", "aioi_on", "generax_off", "generax_on"],
+  "limits": {"threads": 1, "wall_seconds": 180, "aioi_total_evaluations": 500000, "rss_postcheck_bytes": 6442450944},
+  "search": "Same sequence-only JC-NJ start with a seeded arbitrary root, JC, fitted branch lengths and family-specific ML rates, initial D/T/L=.1, nominal SPR radius 5. aioi root-search all. GeneRax unrooted-gene-tree scores all root edges and emits an inferred root. GeneRax marginalizes root candidates in its search; aioi searches a joint score at one root. Enable native representative history output on both. The only command difference within an engine is --mad-rooting.",
+  "metrics": "Primary: correct returned-G root bipartition; directed T2 pooled micro F1 using both observed gene child clades and donor/recipient species clades, preserving multiplicity; wall seconds from process start through emitted reconciliation. Repetition zero for accuracy, median of 3 for each family's time, repeats audited for science consistency. Keep failed/partial/timeout/missing counts. Valid partial output contributes to accuracy and is separately labelled. No output means incorrect root and no predicted T2 in the intention-to-run table; also provide common-valid sensitivity. No post-hoc family exclusion.",
+  "statistics": {"bootstrap_draws": 4000, "bootstrap_seed": 20261110, "units": "paired resampling of independent families within each rate stratum"},
+  "visualization": "Root and T2 F1 boxes represent bootstrap statistics. Wall uses family medians on a linear axis. No points or fliers. Set display range using 1.5 IQR whiskers, retain all data in statistics. Show better direction."
+}

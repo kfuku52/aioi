@@ -13,6 +13,10 @@ class LocalMscGuide;
 struct JointScore {
     double sequence=0,reconciliation=0,ascertainment_correction=0,objective=0;
     double parameter_prior=0;
+    double log_mad_root_weight=0;
+    void update_objective() {
+        objective=sequence+reconciliation+parameter_prior+log_mad_root_weight;
+    }
 };
 struct SearchOptions {
     std::size_t max_evaluations=10000,max_rounds=10;
@@ -22,6 +26,8 @@ struct SearchOptions {
     bool stream_nni=true,stream_spr=true;
     RootCacheLimits root_cache;
     InsideCacheLimits inside_cache;
+    bool mad_rooting=false;
+    bool mad_branch_newton=false;
 };
 struct SearchResult {
     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;

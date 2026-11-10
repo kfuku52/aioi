@@ -1,8 +1,10 @@
 #include "aioi/search.hpp"
+#include "aioi/detail/mad_rooting.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/local_msc.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/detail/candidate_selection.hpp"
 #include <algorithm>
@@ -21,7 +23,7 @@ JointScore score_tree(const Tree& tree,SequenceLikelihood& sequence,const Reconc
     JointScore score;score.sequence=sequence.evaluate(tree);
     if(dtl) {const auto r=dtl->evaluate(tree,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
     score.parameter_prior=eta_regularization(eta,penalty,precision,center);
-    score.objective=score.sequence+score.reconciliation+score.parameter_prior;return score;
+    score.update_objective();return score;
 }
 namespace {
 template<class Input>
@@ -36,7 +38,7 @@ RootEtaProfile profile_root_eta_impl(const Input& tree,const ReconciliationBacke
         ++evaluations;++best.evaluations;progress_poll();
         const auto r=dtl.evaluate(tree,value);auto s=baseline;
         s.reconciliation=r.log_likelihood;s.ascertainment_correction=r.log_ascertainment_correction;
-        s.parameter_prior=eta_regularization(value,penalty,precision,center);s.objective=s.sequence+s.reconciliation+s.parameter_prior;
+        s.parameter_prior=eta_regularization(value,penalty,precision,center);s.update_objective();
         objective=s.objective;
         if(s.objective>best.score.objective) {best.score=s;best.eta=value;}
         return true;
@@ -149,25 +151,31 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");
     if(options.topology_moves!="nni"&&options.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
     if(options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
+    if(options.mad_rooting&&!model.reconciliation) unsupported("MAD rooting requires a reconciliation model");
     if(tree.unrooted) {
         if(options.root_search=="fixed") unsupported("A fixed root requires a rooted input tree");
         RootCandidates roots(tree);if(!roots.next()) invalid("No root candidates");tree=roots.tree();
     }
-    SearchResult result;result.tree=std::move(tree);result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);result.evaluations=1;
-    ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.28-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    SearchResult result;result.tree=std::move(tree);
+    result.score=score_tree(result.tree,seq,model.reconciliation,model.eta,model.eta_penalty,
+                            model.eta_precision,model.eta_center);
+    if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
+    result.evaluations=1;
+    ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
+    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.29-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr) {
         if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
         // Undated reconciliation does not depend on substitution branch lengths.
-        if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);score.objective=score.sequence+score.reconciliation+score.parameter_prior;}
+        if(same_topology) {score=*same_topology;score.sequence=seq.evaluate(candidate);}
         else if(view) {
             score.sequence=seq.evaluate(*view);
             if(model.reconciliation) {const auto r=model.reconciliation->evaluate(*view,model.eta);
                 score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;}
             score.parameter_prior=eta_regularization(model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
-            score.objective=score.sequence+score.reconciliation+score.parameter_prior;
         } else score=score_tree(candidate,seq,model.reconciliation,model.eta,model.eta_penalty,model.eta_precision,model.eta_center);
+        if(options.mad_rooting) detail::apply_mad_root_weight(score,candidate);
+        else if(same_topology||view) score.update_objective();
         ++result.evaluations;progress_poll();return true;
     };
     auto optimize=[&](Tree& current,JointScore& current_score,const std::vector<NodeId>& ids,unsigned passes) {
@@ -175,6 +183,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         ProgressPhase progress_phase("branch_optimization");
         auto branch_scope=seq.branch_scope(current);
         EdgeLikelihood profile;
+        const bool reuse_endpoints=MemoryBudget::current()==nullptr;
+        std::optional<detail::MadBranchTrials> mad_trials;
+        if(options.mad_rooting) mad_trials.emplace(current);
         for(unsigned pass=0;pass<passes;++pass) {
             const double before=current_score.objective;
             for(auto id:ids) {
@@ -182,11 +193,19 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 const double original=current.nodes[id].length.value_or(.1);
                 seq.prepare_edge_likelihood(current,id,profile);
                 double best_length=original,best_objective=current_score.objective;
-                auto trial=[&](double length,double& objective) {
+                auto trial=[&](double length,double& objective,const double* cached=nullptr) {
                     if(length==original) {objective=current_score.objective;return true;}
                     // Reserve one full BEAGLE verification for the best proposal.
                     if(result.evaluations+1>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
-                    objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;++result.evaluations;progress_poll();
+                    if(cached) objective=*cached;
+                    else {
+                        objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
+                        if(mad_trials) {
+                            TimingScope mad_timing(TimingPhase::mad_branch_trial);
+                            objective+=mad_trials->log_weight(current,id,length);
+                        }
+                    }
+                    ++result.evaluations;progress_poll();
                     if(objective>best_objective+1e-8) {best_length=length;best_objective=objective;}
                     return true;
                 };
@@ -194,31 +213,102 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 // Analytic spectral derivatives accelerate branch trials. A
                 // bracketed step and the original Brent path guard zero mass,
                 // nonconcave mixtures and failed Newton proposals.
-                for(unsigned iteration=0;iteration<12;++iteration) {
-                    if(result.evaluations+1>=options.max_evaluations) {complete=false;result.budget_exhausted=true;result.stop_reason="max-evaluations";break;}
-                    const auto d=profile.derivatives(x);++result.evaluations;progress_poll();
-                    const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
-                    if(objective>best_objective+1e-8) {best_length=x;best_objective=objective;}
-                    if(!std::isfinite(d[1])||!std::isfinite(d[2])) {if(x==0) {x=1e-5;continue;}break;}
-                    if(std::abs(d[1])<1e-5&&d[2]<0) {stationary=true;break;}
-                    if(d[1]>0) lower=x;else upper=x;
-                    if((x==0&&d[1]<0)||(x==10&&d[1]>0)) {stationary=true;break;}
-                    double next=d[2]<0?x-d[1]/d[2]:(lower+upper)*.5;
-                    if(!(next>lower&&next<upper)) next=(lower+upper)*.5;
-                    if(std::abs(next-x)<1e-7*(1+x)) break;x=next;
+                // The unweighted search uses spectral derivatives alone.
+                if(!options.mad_rooting) {
+                    TimingScope newton_timing(TimingPhase::branch_newton);
+                    for(unsigned iteration=0;iteration<12;++iteration) {
+                        if(result.evaluations+1>=options.max_evaluations) {complete=false;result.budget_exhausted=true;result.stop_reason="max-evaluations";break;}
+                        const auto d=profile.derivatives(x);++result.evaluations;progress_poll();
+                        const double objective=d[0]+current_score.reconciliation+current_score.parameter_prior;
+                        if(objective>best_objective+1e-8) {best_length=x;best_objective=objective;}
+                        if(!std::isfinite(d[1])||!std::isfinite(d[2])) {if(x==0) {x=1e-5;continue;}break;}
+                        if(std::abs(d[1])<1e-5&&d[2]<0) {stationary=true;break;}
+                        if(d[1]>0) lower=x;else upper=x;
+                        if((x==0&&d[1]<0)||(x==10&&d[1]>0)) {stationary=true;break;}
+                        double next=d[2]<0?x-d[1]/d[2]:(lower+upper)*.5;
+                        if(!(next>lower&&next<upper)) next=(lower+upper)*.5;
+                        if(std::abs(next-x)<1e-7*(1+x)) break;x=next;
+                    }
                 }
                 // Check both exact boundaries even after local convergence.
                 // Neither Newton nor Brent certifies a global mixture maximum.
-                double endpoint=0;if(complete&&(!trial(0,endpoint)||!trial(10,endpoint))) complete=false;
-                const auto maximum=complete&&!stationary?maximize_bounded(0,10,best_length,best_objective,trial,1e-7,options.branch_iterations):ScalarMaximum{best_length,best_objective,complete};
+                double at_lower=0,at_upper=0;
+                if(complete) {
+                    TimingScope endpoint_timing(TimingPhase::branch_endpoint_checks);
+                    if(!trial(0,at_lower)||!trial(10,at_upper)) complete=false;
+                }
+                if(complete&&mad_trials&&options.mad_branch_newton&&original<=10) {
+                    TimingScope newton_timing(TimingPhase::branch_newton);
+                    const double brent_start=best_length, brent_score=best_objective;
+                    // At zero, coincident tip pairs can disappear from the MAD
+                    // sum. Use derivatives inside the interval and score the
+                    // actual endpoints through the ordinary objective.
+                    constexpr double lo=1e-6, hi=10-lo;
+                    x=std::clamp(original,lo,hi);
+                    for(unsigned iteration=0;iteration<8;++iteration) {
+                        if(result.evaluations+1>=options.max_evaluations) break;
+                        std::optional<std::array<double,2>> mad;
+                        {
+                            TimingScope timing_mad(TimingPhase::mad_branch_derivatives);
+                            mad=mad_trials->derivatives(current,id,x);
+                        }
+                        if(!mad) break;
+                        const auto d=profile.derivatives(x);
+                        ++result.evaluations;progress_poll();
+                        timing_count(TimingCounter::mad_newton_iterations);
+                        const double slope=d[1]+(*mad)[0], curvature=d[2]+(*mad)[1];
+                        if(!std::isfinite(slope)||!std::isfinite(curvature)||curvature>=0) break;
+                        const double step=-slope/curvature;
+                        if((x==lo&&slope<=0)||(x==hi&&slope>=0)||std::abs(step)<=1e-7*(1+x)) {
+                            double score=0;
+                            const double candidate=x==lo&&slope<=0 ? 0 : x==hi&&slope>=0 ? 10 : x;
+                            const double* cached=reuse_endpoints&&candidate==0 ? &at_lower
+                                : reuse_endpoints&&candidate==10 ? &at_upper : nullptr;
+                            if(!trial(candidate,score,cached)) {complete=false;break;}
+                            if(!std::isfinite(score)||score<brent_score-1e-8) break;
+                            // The first interior probe that Brent would take
+                            // can reject a stationary point in a worse basin.
+                            constexpr double golden=.3819660112501051;
+                            const double guard=brent_start+golden*(brent_start<5?10-brent_start:-brent_start);
+                            const double proposed=best_objective;
+                            if(!trial(guard,score)) {complete=false;break;}
+                            stationary=score<=proposed+1e-8;
+                            if(stationary) timing_count(TimingCounter::mad_newton_coordinates);
+                            break;
+                        }
+                        if(slope>0) lower=x;
+                        else upper=x;
+                        const double next=std::clamp(x+step,lo,hi);
+                        if(!(next>lower&&next<upper)) break;
+                        x=next;
+                    }
+                    if(!stationary) {best_length=brent_start;best_objective=brent_score;}
+                }
+                if(complete&&!stationary) {
+                    TimingScope brent_timing(TimingPhase::branch_brent);
+                    auto brent_trial=[&](double length,double& objective) {
+                        if(length!=0&&length!=10) return trial(length,objective);
+                        TimingScope endpoint_timing(TimingPhase::branch_brent_endpoint);
+                        // The coordinate has not moved since these probes. Keep the
+                        // logical trial and its budget check, and preserve the normal
+                        // likelihood path when RSS polling is active.
+                        const double* cached=reuse_endpoints?(length==0?&at_lower:&at_upper):nullptr;
+                        return trial(length,objective,cached);
+                    };
+                    const auto maximum=maximize_bounded(0,10,best_length,best_objective,brent_trial,1e-7,options.branch_iterations);
+                    complete=maximum.complete;
+                    if(options.mad_rooting) timing_count(TimingCounter::mad_brent_interior_trials,
+                                                        maximum.trials-std::min<std::size_t>(2,maximum.trials));
+                }
                 if(best_length!=original) {
+                    TimingScope verification_timing(TimingPhase::branch_coordinate_verify);
                     seq.set_branch_length(current,id,best_length);JointScore verified;
                     if(!evaluate(current,verified,&current_score)) {seq.set_branch_length(current,id,original);return false;}
                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
                     if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
                     else seq.set_branch_length(current,id,original);
                 }
-                if(!maximum.complete) return false;
+                if(!complete) return false;
             }
             if(!(current_score.objective>before+1e-7)) break;
         }
@@ -247,8 +337,15 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
     struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr_move;};
-    auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile,const CandidateTreeView* view=nullptr) {
+    auto root_weights=[&](const Tree& t) {
+        std::optional<detail::MadRootWeights> weights;
+        if(options.mad_rooting) weights.emplace(t);
+        return weights;
+    };
+    auto root_score=[&](const Tree& t,JointScore& score,double& eta,bool profile,
+                        const std::optional<detail::MadRootWeights>& weights,const CandidateTreeView* view=nullptr) {
         TimingScope timing(TimingPhase::root_scoring);
+        if(weights) score.log_mad_root_weight=weights->log_weight(t);
         if(model.reconciliation&&profile&&model.profile_root_eta) {
             const auto fitted=view?profile_root_eta(*view,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint):profile_root_eta(t,*model.reconciliation,score,eta,model.eta_penalty,result.evaluations,options.max_evaluations,model.eta_precision,model.eta_center,model.eta_hint);
             score=fitted.score;eta=fitted.eta;result.root_eta_evaluations+=fitted.evaluations;
@@ -257,7 +354,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
             if(model.reconciliation) {
                 const auto r=view?model.reconciliation->evaluate(*view,eta):model.reconciliation->evaluate(t,eta);score.reconciliation=r.log_likelihood;score.ascertainment_correction=r.log_ascertainment_correction;
-                score.parameter_prior=eta_regularization(eta,model.eta_penalty,model.eta_precision,model.eta_center);score.objective=score.sequence+score.reconciliation+score.parameter_prior;
+                score.parameter_prior=eta_regularization(eta,model.eta_penalty,model.eta_precision,model.eta_center);score.update_objective();
             }
             ++result.evaluations;progress_poll();
         }
@@ -294,10 +391,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             // silently drops roots or calls a sampled scan exhaustive.
             RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
             RootInsideReuse reuse(model.reconciliation,current);
+            const auto weights=root_weights(current);
             RootCandidates roots(current);while(roots.next()) {
                 const auto view=roots.view();const auto& t=view.tree();
                 JointScore s=result.score;double eta=model.eta;++result.root_candidates;
-                const bool complete=root_score(t,s,eta,parameters_active,&view);
+                const bool complete=root_score(t,s,eta,parameters_active,weights,&view);
                 retain_root(t,s,eta);
                 if(!complete) {commit();return result;}
             }
@@ -362,10 +460,11 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                     ProgressPhase progress_phase("candidate_root_refinement");
                     RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
                     RootInsideReuse reuse(model.reconciliation,candidate.tree);
+                    const auto weights=root_weights(candidate.tree);
                     RootCandidates roots(candidate.tree);while(roots.next()) {
                         const auto view=roots.view();const auto& t=view.tree();
                         auto s=candidate.score;double eta=candidate.eta;++result.root_candidates;
-                        const bool complete=root_score(t,s,eta,false,&view);
+                        const bool complete=root_score(t,s,eta,false,weights,&view);
                         if(s.objective>candidate.score.objective+1e-8) {candidate.tree=t;candidate.score=s;candidate.eta=eta;}
                         if(!complete) {retain(candidate);commit();return result;}
                     }
@@ -389,9 +488,10 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(model.reconciliation&&options.root_search!="fixed") {
                 RootCacheBudget cache_budget(model.reconciliation,options.root_cache);
                 RootInsideReuse reuse(model.reconciliation,result.tree);
+                const auto weights=root_weights(result.tree);
                 RootCandidates roots(result.tree);while(roots.next()) {
                     auto score=result.score;double eta=model.eta;++result.root_candidates;
-                    const bool complete=root_score(roots.tree(),score,eta,true);retain_root(roots.tree(),score,eta);
+                    const bool complete=root_score(roots.tree(),score,eta,true,weights);retain_root(roots.tree(),score,eta);
                     if(!complete) {commit();return result;}
                 }
             }

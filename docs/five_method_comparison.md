@@ -1,3 +1,139 @@
+<!-- BEGIN MAD PUBLICATION 20261110 -->
+## MAD公開候補の常設比較（0.1.29-dev、2026-11-10）
+
+MADの変更を切り出したRelease実行物を `fair_compare.py --aioi` に指定した。MADなしの20独立家族・
+112入力、1 worker、wall上限60秒、aioiは総評価上限50万。全560件を同じホストで新規計測し、
+partial・failed・timeout・missingは各0件だった。
+
+| 手法 | 成功 / 入力 | RF ↓ | Quartet誤り ↓ | Wall秒 ↓ | Peak MiB ↓ |
+|---|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | .1300 | .0628 | .1779 | 11.2605 |
+| GeneRax DTL | 112 / 112 | .0981 | .0466 | .1843 | 11.3085 |
+| aioi DL | 112 / 112 | .1336 | .0667 | .2843 | 6.7075 |
+| aioi DTL | 112 / 112 | .1046 | .0510 | .2925 | 6.7240 |
+| aioi DTLX | 112 / 112 | .0866 | .0426 | .9070 | 8.2977 |
+
+研究時の複合ソースでの常設比較とは、樹と目的関数が541/560件、精度指標が556/560件で一致した。
+この常設比較はMAD ONの性能比較とは別であり、実時間はそれぞれの実行物・測定時刻の記録である。
+[集計と実行条件](validation/mad-publication-20261110/standing.json)・
+[全実行行](validation/mad-publication-20261110/standing-results.csv)。
+<!-- END MAD PUBLICATION 20261110 -->
+
+<!-- BEGIN DEFAULT MAD NEWTON 20261110 -->
+## MADのNewton既定化後の常設比較（2026-11-10）
+
+最終Release（SHA-256 `76fd421ad0991c4cf7412f26110e92776689c2140a5ac41422312b1ea6f024f3`）を
+`fair_compare.py --aioi` に指定した。MADなし、20独立家族・112入力、1 worker、wall上限60秒、
+aioiは総評価上限50万。全560件成功。partial・failed・timeout・missingは各0件で、
+樹のSHA・目的関数・精度指標は前版と全件一致した。
+
+| 手法 | 成功 / 入力 | 再利用 | RF ↓ | Quartet誤り ↓ | Wall秒 ↓ | Peak MiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | .1300 | .0628 | .1756 | 11.2572 |
+| GeneRax DTL | 112 / 112 | 112 | .0981 | .0466 | .1816 | 11.3051 |
+| aioi DL | 112 / 112 | 0 | .1332 | .0664 | .2090 | 6.5553 |
+| aioi DTL | 112 / 112 | 0 | .1057 | .0510 | .2222 | 6.5900 |
+| aioi DTLX | 112 / 112 | 0 | .0877 | .0428 | .6231 | 8.2288 |
+
+GeneRaxの224件は同一ホストの2026-11-10 11:33–11:36 JST計測を厳密キーと出力インベントリで照合した。
+aioiの336件は13:37–13:40 JSTに新規計測した。epochは `mad-rooting-default-20261110`。
+記録は `~/.cache/aioi/mad-rooting-20261110/newton-independent-v1/five/` に保存した。
+MAD ONでの性能は[独立108家族のNewton対Brent比較](mad_newton_independent_20261110.md)を参照。
+<!-- END DEFAULT MAD NEWTON 20261110 -->
+
+<!-- BEGIN MAD NEWTON 20261110 -->
+## MAD Newton実装後の常設比較（2026-11-10）
+
+最終Release（SHA-256 `350b167279578370ce0f4554d62758d936844b4862cdcf9d563a8b5e00e1c279`）で
+`fair_compare.py --aioi` を実行した。MADなし、20独立家族・112入力、1 worker、wall上限60秒、
+aioiは総評価上限50万。560件全件成功、partial・failed・timeout・missingは各0件。
+樹のSHA・目的関数・精度指標は前版と全件一致した。
+
+| 手法 | 成功 / 入力 | 再利用 | RF ↓ | Quartet誤り ↓ | Wall秒 ↓ | Peak MiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | .1300 | .0628 | .1756 | 11.2572 |
+| GeneRax DTL | 112 / 112 | 112 | .0981 | .0466 | .1816 | 11.3051 |
+| aioi DL | 112 / 112 | 0 | .1332 | .0664 | .2151 | 6.6713 |
+| aioi DTL | 112 / 112 | 0 | .1057 | .0510 | .2372 | 6.7024 |
+| aioi DTLX | 112 / 112 | 0 | .0877 | .0428 | .6483 | 8.2394 |
+
+GeneRaxの224件は2026-11-10 11:33–11:36 JSTの同一ホスト計測を厳密キーと出力インベントリで照合した。
+aioiは12:57–13:00 JSTの新規計測。epochは `mad-rooting-default-20261110`、記録は
+`~/.cache/aioi/mad-rooting-20261110/newton-v1/five/`。MAD ONの枝長探索は別の
+[120家族の対応比較](mad_newton_20261110.md)で検証した。
+<!-- END MAD NEWTON 20261110 -->
+
+<!-- BEGIN MAD BRENT SPEED 20261110 -->
+## Brentの両端再利用後の常設比較（2026-11-10）
+
+`fair_compare.py --aioi` に最終Release（SHA-256 `80527d606b670545be603b75ae32ff17df609cf1148ad4664063099389140e17`）を渡した。
+MADなしの常設条件、20独立家族・112入力、1 worker、入力ごとのwall上限60秒、aioiは総評価上限50万。
+560件すべて成功し、partial・failed・timeout・missingは各0件。樹のSHA、目的関数、精度指標は前版と全件一致した。
+
+| 手法 | 成功 / 入力 | 再利用 | RF ↓ | Quartet誤り ↓ | Wall秒 ↓ | Peak MiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | .1300 | .0628 | .1756 | 11.2572 |
+| GeneRax DTL | 112 / 112 | 112 | .0981 | .0466 | .1816 | 11.3051 |
+| aioi DL | 112 / 112 | 0 | .1332 | .0664 | .2157 | 6.5946 |
+| aioi DTL | 112 / 112 | 0 | .1057 | .0510 | .2296 | 6.6554 |
+| aioi DTLX | 112 / 112 | 0 | .0877 | .0428 | .6488 | 8.2686 |
+
+GeneRaxの224件は、同一ホストで2026-11-10 11:33–11:36 JSTに測った実行キーと出力インベントリの一致分。
+aioiの336件は12:38–12:40 JSTの新規計測。家族を等しく重み付けしたaioiのwall平均は前版の別時刻の測定より
+1.5–2.8%高かった。epochは `mad-rooting-default-20261110`。全行はローカルの
+`~/.cache/aioi/mad-rooting-20261110/brent-v1/five/` に保存した。
+MADの時間差は[同じ120家族を同時期に計測した比較](mad_brent_speed_20261110.md)に示す。
+<!-- END MAD BRENT SPEED 20261110 -->
+
+<!-- BEGIN MAD ROOTING SPEED 20261110 -->
+## MAD高速化後の常設比較（2026-11-10）
+
+最終Releaseバイナリ（SHA-256 `b0d51d3ce68b23a7d901ffb929cc3c87c85baf752b456cdd1c354d2a5eaf5922`）を
+`fair_compare.py --aioi` に渡し、下のMADなし常設条件で再比較した。20独立家族・112入力、
+1 worker、入力ごとにwall上限60秒、aioiは総評価上限50万。平均は家族を等しく重み付けする。
+560件すべて成功し、partial・failed・timeout・missingは各0件。樹のSHA・目的関数・精度指標は
+高速化前の常設比較と全560件で一致した。
+
+| 手法 | 成功 / 入力 | 再利用 | RF ↓ | Quartet誤り ↓ | Wall秒 ↓ | Peak MiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | .1300 | .0628 | .1756 | 11.2572 |
+| GeneRax DTL | 112 / 112 | 112 | .0981 | .0466 | .1816 | 11.3051 |
+| aioi DL | 112 / 112 | 0 | .1332 | .0664 | .2119 | 6.6280 |
+| aioi DTL | 112 / 112 | 0 | .1057 | .0510 | .2263 | 6.6860 |
+| aioi DTLX | 112 / 112 | 0 | .0877 | .0428 | .6313 | 8.4062 |
+
+GeneRaxの224件は、同一ホストの2026-11-10 11:33–11:36 JSTの計測を厳密な実行キーと
+出力インベントリの照合後に再利用した。aioiの336件は12:21–12:23 JSTの新規計測。
+epochは `mad-rooting-default-20261110`。記録はローカルの
+`~/.cache/aioi/mad-rooting-20261110/speed-v1/five/` に保存した。
+共通の時間上限と消費時間は別である。これとは別に、同じ120家族の根探索付きDTLで
+aioiとGeneRaxのON/OFFを全条件新規計測した。[MAD高速化の比較図と詳細](mad_rooting_speed_20261110.md)。
+<!-- END MAD ROOTING SPEED 20261110 -->
+
+<!-- BEGIN MAD ROOTING 20261110 -->
+## MAD実装後の常設比較（2026-11-10）
+
+`fair_compare.py --aioi` にMAD実装後のReleaseバイナリを渡し、常設のMADなし条件を実行した。
+20独立家族・112入力、1 worker、入力ごとにwall上限60秒。aioiの総評価上限は50万で、
+GeneRaxは固有の停止規則を使う。時間は消費時間の計測値で、共通の上限とは別である。
+全560実行が成功し、部分終了・失敗・タイムアウト・欠損は各0件だった。
+前回の常設比較と全560件で樹のSHA・目的関数・樹精度指標が一致した。
+
+| 手法 | 成功 / 入力 | 再利用 | RF ↓ | Quartet誤り ↓ | Wall秒 ↓ | Peak MiB ↓ |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | .1300 | .0628 | .1756 | 11.2572 |
+| GeneRax DTL | 112 / 112 | 112 | .0981 | .0466 | .1816 | 11.3051 |
+| aioi DL | 112 / 112 | 0 | .1332 | .0664 | .2119 | 6.5849 |
+| aioi DTL | 112 / 112 | 0 | .1057 | .0510 | .2238 | 6.6033 |
+| aioi DTLX | 112 / 112 | 0 | .0877 | .0428 | .6265 | 8.2183 |
+
+GeneRaxの224件は2026-11-10 11:33–11:36 JSTに同じホストと条件で計測し、実行キーと
+出力インベントリの照合後に再利用した。aioiの336件は最終バイナリで新規計測した。
+実行epochは `mad-rooting-default-20261110`。最終バイナリのSHA-256は
+`d53e1d122cc5f52c5df3c4d3f2ae26b0593b57d9b2db31b138b547a3df7c98c9`。
+全行と条件はローカルの `~/.cache/aioi/mad-rooting-20261110/five-final/` に保存した。
+<!-- END MAD ROOTING 20261110 -->
+
 <!-- BEGIN BENCHMARK EVIDENCE PUBLICATION 20261029 -->
 The [0.1.28-dev evidence publication](benchmark_evidence_publication_20261029.md)
 adds the historical48-family, independent120-family and empirical200-family
