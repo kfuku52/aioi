@@ -1,0 +1,251 @@
+{
+  "excluded_control_markers": [
+    "Ang353_g4471",
+    "Ang353_g5326",
+    "Ang353_g5339",
+    "Ang353_g5406",
+    "Ang353_g5427",
+    "Ang353_g5449",
+    "Ang353_g5502",
+    "Ang353_g5721",
+    "Ang353_g5913",
+    "Ang353_g5960",
+    "Ang353_g5981",
+    "Ang353_g6050",
+    "Ang353_g6139",
+    "Ang353_g6175",
+    "Ang353_g6226",
+    "Ang353_g6389",
+    "Ang353_g6405",
+    "Ang353_g6487",
+    "Ang353_g6494",
+    "Ang353_g6527",
+    "Ang353_g6859",
+    "Ang353_g6978",
+    "Ang353_g7313",
+    "Ang353_g7572"
+  ],
+  "quartets": [
+    {
+      "quartet": [
+        "Asem",
+        "Imem",
+        "Osat",
+        "Sbic"
+      ],
+      "reference_split": "Asem,Osat|Imem,Sbic",
+      "counts": {
+        "Asem,Osat|Imem,Sbic": 174,
+        "Asem,Imem|Osat,Sbic": 3,
+        "Asem,Sbic|Imem,Osat": 1
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Imem",
+        "Osat",
+        "Sita"
+      ],
+      "reference_split": "Asem,Sita|Imem,Osat",
+      "counts": {
+        "Asem,Sita|Imem,Osat": 160,
+        "Asem,Imem|Osat,Sita": 4,
+        "Asem,Osat|Imem,Sita": 5
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Imem",
+        "Osat",
+        "Ttri"
+      ],
+      "reference_split": "Asem,Osat|Imem,Ttri",
+      "counts": {
+        "Asem,Osat|Imem,Ttri": 171,
+        "Asem,Imem|Osat,Ttri": 1,
+        "Asem,Ttri|Imem,Osat": 1
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Imem",
+        "Sbic",
+        "Sita"
+      ],
+      "reference_split": "Asem,Sita|Imem,Sbic",
+      "counts": {
+        "Asem,Sita|Imem,Sbic": 173,
+        "Asem,Sbic|Imem,Sita": 3,
+        "Asem,Imem|Sbic,Sita": 1
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Imem",
+        "Sbic",
+        "Ttri"
+      ],
+      "reference_split": "Asem,Sbic|Imem,Ttri",
+      "counts": {
+        "Asem,Sbic|Imem,Ttri": 117,
+        "Asem,Imem|Sbic,Ttri": 34,
+        "Asem,Ttri|Imem,Sbic": 30
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Imem",
+        "Sita",
+        "Ttri"
+      ],
+      "reference_split": "Asem,Sita|Imem,Ttri",
+      "counts": {
+        "Asem,Sita|Imem,Ttri": 165,
+        "Asem,Imem|Sita,Ttri": 3
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Osat",
+        "Sbic",
+        "Sita"
+      ],
+      "reference_split": "Asem,Sita|Osat,Sbic",
+      "counts": {
+        "Asem,Sita|Osat,Sbic": 168,
+        "Asem,Sbic|Osat,Sita": 3,
+        "Asem,Osat|Sbic,Sita": 3
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Osat",
+        "Sbic",
+        "Ttri"
+      ],
+      "reference_split": "Asem,Osat|Sbic,Ttri",
+      "counts": {
+        "Asem,Osat|Sbic,Ttri": 169,
+        "Asem,Ttri|Osat,Sbic": 4
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Osat",
+        "Sita",
+        "Ttri"
+      ],
+      "reference_split": "Asem,Sita|Osat,Ttri",
+      "counts": {
+        "Asem,Sita|Osat,Ttri": 153,
+        "Asem,Ttri|Osat,Sita": 3,
+        "Asem,Osat|Sita,Ttri": 6
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Asem",
+        "Sbic",
+        "Sita",
+        "Ttri"
+      ],
+      "reference_split": "Asem,Sita|Sbic,Ttri",
+      "counts": {
+        "Asem,Sita|Sbic,Ttri": 165,
+        "Asem,Sbic|Sita,Ttri": 4
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Imem",
+        "Osat",
+        "Sbic",
+        "Sita"
+      ],
+      "reference_split": "Imem,Sbic|Osat,Sita",
+      "counts": {
+        "Imem,Sbic|Osat,Sita": 218,
+        "Imem,Sita|Osat,Sbic": 5,
+        "Imem,Osat|Sbic,Sita": 1
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Imem",
+        "Osat",
+        "Sbic",
+        "Ttri"
+      ],
+      "reference_split": "Imem,Ttri|Osat,Sbic",
+      "counts": {
+        "Imem,Ttri|Osat,Sbic": 154,
+        "Imem,Osat|Sbic,Ttri": 45,
+        "Imem,Sbic|Osat,Ttri": 34
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Imem",
+        "Osat",
+        "Sita",
+        "Ttri"
+      ],
+      "reference_split": "Imem,Ttri|Osat,Sita",
+      "counts": {
+        "Imem,Ttri|Osat,Sita": 212,
+        "Imem,Sita|Osat,Ttri": 1,
+        "Imem,Osat|Sita,Ttri": 2
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Imem",
+        "Sbic",
+        "Sita",
+        "Ttri"
+      ],
+      "reference_split": "Imem,Ttri|Sbic,Sita",
+      "counts": {
+        "Imem,Ttri|Sbic,Sita": 143,
+        "Imem,Sita|Sbic,Ttri": 45,
+        "Imem,Sbic|Sita,Ttri": 33
+      },
+      "reference_has_plurality": true
+    },
+    {
+      "quartet": [
+        "Osat",
+        "Sbic",
+        "Sita",
+        "Ttri"
+      ],
+      "reference_split": "Osat,Sita|Sbic,Ttri",
+      "counts": {
+        "Osat,Sita|Sbic,Ttri": 209,
+        "Osat,Sbic|Sita,Ttri": 7
+      },
+      "reference_has_plurality": true
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+family	mode	method	status	exact	tp	different_pairs	fp	same_pairs	wall_seconds	cpu_seconds	peak_rss_bytes	total_evaluations	validation_error
+pillar03683-full	full	Species_overlap	success	True	3	3	0	3					
+pillar03683-full	full	aioi_DL	success	True	3	3	0	3	1.374902833	1.348109	12419072	14211	
+pillar03683-full	full	aioi_DTL	success	False	0	3	0	3	1.6249561249999998	1.618284	12582912	16963	
+pillar03683-full	full	GeneRax_DL	success	True	3	3	0	3	1.2695550829999998	1.281084	13729792		
+pillar03683-full	full	GeneRax_DTL	success	False	0	3	0	3	1.272076792	1.282515	13860864		
+pillar03683-full	full	aioi_DTLX	success	False	0	3	0	3	3.8905689170000004	3.851827	15384576	41189	
+pillar03683-full	full	aioi_DLX	success	False	2	3	0	3	2.7235514159999994	2.6997769999999996	15646720	28861	
+pillar03683-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar03683-masked	masked	aioi_DL	success	True	2	2	0	1	0.924937916	0.901392	10944512	11759	
+pillar03683-masked	masked	aioi_DTL	success	False	0	2	0	1	1.1184486669999998	1.113478	10338304	14625	
+pillar03683-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.40897087500000007	0.406766	12926976		
+pillar03683-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.40733374999999983	0.402527	12976128		
+pillar03683-masked	masked	aioi_DTLX	success	False	0	2	0	1	1.924326583	1.88913	12664832	28051	
+pillar03683-masked	masked	aioi_DLX	success	False	0	2	0	1	1.698574625	1.684662	13008896	24629	
+pillar11356-full	full	Species_overlap	success	True	3	3	0	3					
+pillar11356-full	full	aioi_DL	success	False	1	3	0	3	0.30553654199999997	0.282834	6324224	47692	
+pillar11356-full	full	aioi_DLX	success	False	1	3	0	3	0.482112792	0.476794	6914048	83195	
+pillar11356-full	full	GeneRax_DL	success	True	3	3	2	3	0.19399745899999998	0.18184899999999998	11862016		
+pillar11356-full	full	aioi_DTLX	success	False	1	3	0	3	0.42294612499999995	0.42036499999999993	6766592	54335	
+pillar11356-full	full	aioi_DTL	success	False	1	3	0	3	0.17106858300000005	0.168874	6242304	22051	
+pillar11356-full	full	GeneRax_DTL	success	False	1	3	0	3	0.179264667	0.16948999999999997	11894784		
+pillar11356-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar11356-masked	masked	aioi_DL	success	False	0	2	0	1	0.162787542	0.134443	5931008	22902	
+pillar11356-masked	masked	aioi_DLX	success	False	0	2	0	1	0.26897762500000005	0.26231	6406144	48824	
+pillar11356-masked	masked	GeneRax_DL	success	False	0	2	0	1	0.149271708	0.11216899999999999	11698176		
+pillar11356-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.24880383299999986	0.24437799999999998	6619136	36106	
+pillar11356-masked	masked	aioi_DTL	success	False	0	2	0	1	0.14744320899999996	0.144087	5718016	19111	
+pillar11356-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.104605375	0.09437	11747328		
+pillar11362-full	full	Species_overlap	success	False	3	3	0	3					
+pillar11362-full	full	aioi_DTL	success	False	0	3	0	3	1.0475821250000001	1.0410890000000002	10027008	16888	
+pillar11362-full	full	aioi_DTLX	success	False	0	3	0	3	2.505655125	2.480416	11321344	40957	
+pillar11362-full	full	aioi_DLX	success	False	2	3	0	3	2.0062932919999996	1.9884789999999999	11927552	33220	
+pillar11362-full	full	aioi_DL	success	True	3	3	0	3	1.081006833	1.071255	10665984	17897	
+pillar11362-full	full	GeneRax_DTL	success	False	0	3	0	3	0.7673658750000003	0.764397	12910592		
+pillar11362-full	full	GeneRax_DL	success	True	3	3	0	3	0.7675370420000007	0.7636209999999999	12976128		
+pillar11362-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar11362-masked	masked	aioi_DTL	success	False	0	2	0	1	0.7666355420000002	0.7602279999999999	8536064	13754	
+pillar11362-masked	masked	aioi_DTLX	success	False	0	2	0	1	1.244508917	1.2373560000000001	10174464	25879	
+pillar11362-masked	masked	aioi_DLX	success	False	0	2	0	1	1.2555464169999997	1.229012	10469376	26907	
+pillar11362-masked	masked	aioi_DL	success	True	2	2	0	1	0.7209516670000005	0.717398	9781248	14256	
+pillar11362-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.31726862499999964	0.299187	12812288		
+pillar11362-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.29180591700000047	0.283221	12533760		
+pillar03457-full	full	Species_overlap	success	False	3	3	0	3					
+pillar03457-full	full	aioi_DLX	success	False	2	3	0	3	3.1572686250000004	3.139545	10551296	61814	
+pillar03457-full	full	aioi_DTL	success	False	0	3	0	3	1.333576666999999	1.312145	10043392	23249	
+pillar03457-full	full	aioi_DL	success	True	3	3	0	3	2.3464521250000008	2.335727	9814016	46556	
+pillar03457-full	full	GeneRax_DL	success	True	3	3	0	3	0.7103309580000001	0.716812	12730368		
+pillar03457-full	full	aioi_DTLX	success	False	0	3	0	3	2.8825661670000002	2.869289	10485760	52564	
+pillar03457-full	full	GeneRax_DTL	success	False	0	3	0	3	0.7260828329999995	0.732877	12828672		
+pillar03457-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar03457-masked	masked	aioi_DLX	success	False	0	2	0	1	2.431105208999999	2.408489	9388032	67371	
+pillar03457-masked	masked	aioi_DTL	success	False	0	2	0	1	0.8028415829999993	0.7992539999999999	8601600	18649	
+pillar03457-masked	masked	aioi_DL	success	True	2	2	0	1	1.4630704999999988	1.444018	8699904	35771	
+pillar03457-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.28169316700000024	0.273543	12288000		
+pillar03457-masked	masked	aioi_DTLX	success	False	0	2	0	1	1.8119639579999998	1.8016439999999998	9617408	50023	
+pillar03457-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.26887304100000087	0.261423	12353536		
+pillar09652-full	full	Species_overlap	success	False	3	3	0	3					
+pillar09652-full	full	GeneRax_DL	success	True	3	3	0	3	0.20568866700000044	0.19702199999999997	11845632		
+pillar09652-full	full	aioi_DLX	success	False	2	3	0	3	0.37436824999999985	0.37146299999999993	7012352	30730	
+pillar09652-full	full	aioi_DL	success	True	3	3	0	3	0.19951791599999957	0.19550199999999998	6176768	16798	
+pillar09652-full	full	aioi_DTLX	success	False	0	3	0	3	0.5217986250000006	0.4714	6701056	38639	
+pillar09652-full	full	GeneRax_DTL	success	False	0	3	0	3	0.21035520800000107	0.198538	11862016		
+pillar09652-full	full	aioi_DTL	success	False	0	3	0	3	0.19493787499999904	0.192029	6062080	15976	
+pillar09652-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar09652-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.13956745800000014	0.11229899999999998	11665408		
+pillar09652-masked	masked	aioi_DLX	success	False	0	2	0	1	0.22467583299999916	0.212921	6275072	24685	
+pillar09652-masked	masked	aioi_DL	success	True	2	2	0	1	0.12744587499999938	0.12462	5865472	13011	
+pillar09652-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.2190177500000008	0.215846	6324224	23029	
+pillar09652-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.1090950829999997	0.096138	11681792		
+pillar09652-masked	masked	aioi_DTL	success	False	0	2	0	1	0.13243920800000097	0.13038599999999997	5783552	12421	
+pillar11850-full	full	Species_overlap	success	False	3	3	0	3					
+pillar11850-full	full	GeneRax_DL	success	True	3	3	0	3	0.4730296659999986	0.46912	12419072		
+pillar11850-full	full	aioi_DTL	success	False	0	3	0	3	0.6380110000000005	0.632732	8699904	18250	
+pillar11850-full	full	aioi_DTLX	success	False	0	3	0	3	1.5106933750000007	1.501229	8994816	43980	
+pillar11850-full	full	aioi_DLX	success	False	2	3	0	3	1.1573295420000012	1.1501499999999998	9682944	34891	
+pillar11850-full	full	GeneRax_DTL	success	False	0	3	0	3	0.48757641599999957	0.48135399999999995	12435456		
+pillar11850-full	full	aioi_DL	success	True	3	3	0	3	0.6378595000000011	0.632589	7913472	18921	
+pillar11850-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar11850-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.20878837500000103	0.197546	12206080		
+pillar11850-masked	masked	aioi_DTL	success	False	0	2	0	1	0.4344817499999998	0.42870899999999995	7077888	14741	
+pillar11850-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.7130805420000002	0.708299	8110080	26873	
+pillar11850-masked	masked	aioi_DLX	success	False	0	2	0	1	0.6871776670000003	0.683121	8257536	26864	
+pillar11850-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.21432945799999992	0.201169	12238848		
+pillar11850-masked	masked	aioi_DL	success	True	2	2	0	1	0.41108662500000115	0.4067	7766016	14086	
+pillar11852-full	full	Species_overlap	success	False	6	9	5	6					
+pillar11852-full	full	aioi_DLX	success	False	5	9	4	6	0.5521805830000002	0.5489149999999999	7667712	104069	
+pillar11852-full	full	aioi_DTL	success	False	5	9	4	6	0.19721866600000126	0.19443	6488064	30657	
+pillar11852-full	full	aioi_DTLX	success	False	5	9	4	6	0.46733262500000095	0.461336	7602176	66939	
+pillar11852-full	full	GeneRax_DTL	success	False	5	9	4	6	0.22130308300000046	0.20999	11599872		
+pillar11852-full	full	aioi_DL	success	False	5	9	4	6	0.2763313750000016	0.271517	6520832	55003	
+pillar11852-full	full	GeneRax_DL	success	False	5	9	4	6	0.2375032499999996	0.229399	11567104		
+pillar11852-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar11852-masked	masked	aioi_DLX	success	False	0	2	0	1	0.13157204200000017	0.12948199999999999	5980160	43617	
+pillar11852-masked	masked	aioi_DTL	success	False	0	2	0	1	0.06342691600000094	0.06147	5455872	18878	
+pillar11852-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.15374100000000013	0.149118	5865472	45006	
+pillar11852-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.08598808300000016	0.074297	11436032		
+pillar11852-masked	masked	aioi_DL	success	False	0	2	0	1	0.06138137499999985	0.059174	5390336	18676	
+pillar11852-masked	masked	GeneRax_DL	success	False	0	2	0	1	0.0850282499999988	0.07474900000000001	11403264		
+pillar11853-full	full	Species_overlap	success	False	3	9	0	6					
+pillar11853-full	full	aioi_DL	success	False	3	9	0	6	0.14698858300000062	0.144263	6406144	29592	
+pillar11853-full	full	GeneRax_DTL	success	False	3	9	0	6	0.33470791699999936	0.329392	11862016		
+pillar11853-full	full	aioi_DTL	success	False	3	9	0	6	0.15571591699999843	0.152341	6389760	31575	
+pillar11853-full	full	aioi_DTLX	success	False	3	9	0	6	0.3678637920000014	0.365185	7471104	75874	
+pillar11853-full	full	aioi_DLX	success	False	3	9	0	6	0.3421590000000023	0.33508699999999997	7143424	71813	
+pillar11853-full	full	GeneRax_DL	success	False	3	9	0	6	0.25089279100000184	0.245333	11763712		
+pillar11853-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar11853-masked	masked	aioi_DL	success	False	0	2	0	1	0.08626208399999946	0.083853	5521408	19664	
+pillar11853-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.10273558399999949	0.0917	11632640		
+pillar11853-masked	masked	aioi_DTL	success	False	0	2	0	1	0.09721616700000091	0.09400599999999999	5603328	20245	
+pillar11853-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.21187062499999954	0.20901299999999998	6078464	49295	
+pillar11853-masked	masked	aioi_DLX	success	False	0	2	0	1	0.18774916699999977	0.185333	6127616	47772	
+pillar11853-masked	masked	GeneRax_DL	success	False	0	2	0	1	0.1109325830000003	0.09763	11616256		
+pillar11967-full	full	Species_overlap	success	False	6	6	0	4					
+pillar11967-full	full	GeneRax_DTL	success	False	0	6	0	4	0.6393464579999986	0.6305689999999999	12582912		
+pillar11967-full	full	aioi_DTLX	success	False	4	6	0	4	1.3916962090000027	1.3862940000000001	10010624	61541	
+pillar11967-full	full	GeneRax_DL	success	True	6	6	0	4	0.6209379170000027	0.6176969999999999	12533760		
+pillar11967-full	full	aioi_DL	success	True	6	6	0	4	0.5413890409999986	0.538792	8683520	22756	
+pillar11967-full	full	aioi_DTL	success	False	0	6	0	4	0.6588476249999999	0.654761	9109504	26730	
+pillar11967-full	full	aioi_DLX	success	False	4	6	0	4	0.9519432919999993	0.94568	9895936	43468	
+pillar11967-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar11967-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.1672653749999995	0.15991299999999997	12156928		
+pillar11967-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.5769016249999979	0.572821	8175616	28472	
+pillar11967-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.1683777080000013	0.160345	12075008		
+pillar11967-masked	masked	aioi_DL	success	True	2	2	0	1	0.27208216700000065	0.269339	7127040	12531	
+pillar11967-masked	masked	aioi_DTL	success	False	0	2	0	1	0.3438945839999974	0.340887	7405568	14903	
+pillar11967-masked	masked	aioi_DLX	success	False	0	2	0	1	0.5013708339999994	0.49806	7929856	26097	
+pillar03550-full	full	Species_overlap	success	True	3	3	0	3					
+pillar03550-full	full	GeneRax_DTL	success	False	0	3	0	3	0.36464033300000054	0.358875	12304384		
+pillar03550-full	full	GeneRax_DL	success	True	3	3	0	3	0.368203084000001	0.366281	12337152		
+pillar03550-full	full	aioi_DL	success	True	3	3	0	3	0.5241599159999986	0.521127	8142848	17763	
+pillar03550-full	full	aioi_DLX	success	False	2	3	0	3	1.0518992920000017	1.046512	9289728	36213	
+pillar03550-full	full	aioi_DTL	success	False	0	3	0	3	0.6056366250000025	0.6013979999999999	8192000	20169	
+pillar03550-full	full	aioi_DTLX	success	False	0	3	0	3	1.3977662090000003	1.386957	9011200	47603	
+pillar03550-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar03550-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.16252599999999973	0.15409	12124160		
+pillar03550-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.16783241700000318	0.158887	12075008		
+pillar03550-masked	masked	aioi_DL	success	True	2	2	0	1	0.2749001669999984	0.270906	7651328	10960	
+pillar03550-masked	masked	aioi_DLX	success	False	0	2	0	1	0.5018022500000008	0.49822399999999994	8192000	22807	
+pillar03550-masked	masked	aioi_DTL	success	False	0	2	0	1	0.3511139579999991	0.346927	7536640	13491	
+pillar03550-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.5778319999999972	0.5747329999999999	8421376	25391	
+pillar05498-full	full	Species_overlap	success	False	1	4	0	2					
+pillar05498-full	full	aioi_DLX	success	False	1	4	0	2	0.2946861250000019	0.291396	6520832	47435	
+pillar05498-full	full	aioi_DTL	success	False	1	4	0	2	0.13531624999999892	0.133181	6078464	20567	
+pillar05498-full	full	aioi_DL	success	False	1	4	0	2	0.12746066699999758	0.125133	6012928	19226	
+pillar05498-full	full	GeneRax_DTL	success	False	1	4	0	2	0.17173712499999993	0.161448	11829248		
+pillar05498-full	full	aioi_DTLX	success	False	1	4	0	2	0.3158099159999992	0.312899	6635520	49606	
+pillar05498-full	full	GeneRax_DL	success	False	1	4	0	2	0.18527120800000318	0.17237399999999997	11763712		
+pillar05498-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar05498-masked	masked	aioi_DLX	success	False	0	2	0	1	0.9361778749999985	0.931195	6422528	245308	
+pillar05498-masked	masked	aioi_DTL	success	False	0	2	0	1	0.4595835830000006	0.455049	5816320	117806	
+pillar05498-masked	masked	aioi_DL	success	False	0	2	0	1	0.4508626669999991	0.448027	5849088	117064	
+pillar05498-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.1098868330000009	0.098937	11681792		
+pillar05498-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.9491926670000019	0.945507	6324224	247634	
+pillar05498-masked	masked	GeneRax_DL	success	False	0	2	0	1	0.11242320899999925	0.100023	11681792		
+pillar03093-full	full	Species_overlap	success	False	3	3	0	3					
+pillar03093-full	full	GeneRax_DTL	success	False	0	3	0	3	0.45769679200000013	0.451061	12435456		
+pillar03093-full	full	aioi_DTL	success	False	0	3	0	3	0.6251066660000006	0.6202939999999999	8486912	20073	
+pillar03093-full	full	GeneRax_DL	success	True	3	3	0	3	0.4501343750000011	0.44223599999999996	12419072		
+pillar03093-full	full	aioi_DLX	success	False	2	3	0	3	1.037068750000003	1.031122	9355264	33443	
+pillar03093-full	full	aioi_DL	success	True	3	3	0	3	0.5602731249999984	0.557486	8175616	18048	
+pillar03093-full	full	aioi_DTLX	success	False	0	3	0	3	1.428387875000002	1.423573	8945664	47463	
+pillar03093-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar03093-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.1815855409999969	0.170952	12140544		
+pillar03093-masked	masked	aioi_DTL	success	False	0	2	0	1	0.5274734999999993	0.523241	7340032	19263	
+pillar03093-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.19026070800000028	0.17707099999999998	12107776		
+pillar03093-masked	masked	aioi_DLX	success	False	0	2	0	1	0.6723132089999986	0.6684760000000001	8192000	27706	
+pillar03093-masked	masked	aioi_DL	success	True	2	2	0	1	0.3938681250000009	0.390928	7684096	14716	
+pillar03093-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.8067430410000007	0.802553	8241152	32613	
+pillar02739-full	full	Species_overlap	success	True	3	3	0	3					
+pillar02739-full	full	aioi_DTLX	success	False	0	3	0	3	2.7623785420000004	2.754074	13549568	34280	
+pillar02739-full	full	GeneRax_DTL	success	False	0	3	0	3	0.9341367500000004	0.948634	13336576		
+pillar02739-full	full	aioi_DTL	success	False	0	3	0	3	1.5782018330000014	1.573931	12845056	18921	
+pillar02739-full	full	GeneRax_DL	success	True	3	3	2	3	0.9324038749999985	0.9415199999999999	13549568		
+pillar02739-full	full	aioi_DL	success	True	3	3	2	3	1.1394610000000007	1.132121	12304384	14364	
+pillar02739-full	full	aioi_DLX	success	True	3	3	0	3	2.493548999999998	2.479155	13729792	31833	
+pillar02739-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar02739-masked	masked	aioi_DTLX	success	False	0	2	0	1	1.665679334	1.659138	12009472	27715	
+pillar02739-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.35798204099999964	0.35438	12845056		
+pillar02739-masked	masked	aioi_DTL	success	False	0	2	0	1	1.0056277919999985	1.000899	11239424	14816	
+pillar02739-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.3799139589999996	0.37632	12877824		
+pillar02739-masked	masked	aioi_DL	success	True	2	2	0	1	0.7949090000000005	0.789975	11288576	12166	
+pillar02739-masked	masked	aioi_DLX	success	False	0	2	0	1	1.4579365829999986	1.450621	11927552	24958	
+pillar02753-full	full	Species_overlap	success	False	7	9	2	6					
+pillar02753-full	full	aioi_DLX	success	False	5	9	0	6	0.6065660000000008	0.602908	7716864	117726	
+pillar02753-full	full	GeneRax_DTL	success	False	5	9	0	6	0.31207999999999814	0.308327	11829248		
+pillar02753-full	full	aioi_DL	success	False	5	9	0	6	0.2826728749999994	0.279019	6635520	53507	
+pillar02753-full	full	aioi_DTLX	success	False	5	9	0	6	0.6650837500000009	0.661562	7536640	123504	
+pillar02753-full	full	GeneRax_DL	success	False	5	9	0	6	0.31182920800000247	0.305735	11780096		
+pillar02753-full	full	aioi_DTL	success	False	5	9	0	6	0.296153541999999	0.294321	6537216	55504	
+pillar02753-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar02753-masked	masked	aioi_DLX	success	False	0	2	0	1	0.18635062500000288	0.18282199999999998	6111232	47385	
+pillar02753-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.09736408299999866	0.087116	11583488		
+pillar02753-masked	masked	aioi_DL	success	False	0	2	0	1	0.08493170799999916	0.08222399999999999	5373952	19817	
+pillar02753-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.20092191699999873	0.198379	5898240	48839	
+pillar02753-masked	masked	GeneRax_DL	success	False	0	2	0	1	0.10354758400000108	0.090149	11599872		
+pillar02753-masked	masked	aioi_DTL	success	False	0	2	0	1	0.0866815410000008	0.08453999999999999	5455872	20006	
+pillar02822-full	full	Species_overlap	success	True	3	3	0	3					
+pillar02822-full	full	GeneRax_DTL	success	False	0	3	0	3	0.7998663330000007	0.8097319999999999	13090816		
+pillar02822-full	full	aioi_DTL	success	False	0	3	0	3	1.4291229169999973	1.4215229999999999	11403264	18512	
+pillar02822-full	full	aioi_DL	success	True	3	3	0	3	1.2392202920000024	1.2335399999999999	11386880	16480	
+pillar02822-full	full	aioi_DLX	success	False	2	3	0	3	2.463054833000001	2.45089	12746752	33225	
+pillar02822-full	full	aioi_DTLX	success	False	0	3	0	3	3.236406167000002	3.2280390000000003	12304384	43618	
+pillar02822-full	full	GeneRax_DL	success	True	3	3	0	3	0.814288083000001	0.821887	13025280		
+pillar02822-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar02822-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.30633608400000156	0.299514	12697600		
+pillar02822-masked	masked	aioi_DTL	success	False	0	2	0	1	0.8175006670000009	0.811956	10289152	13873	
+pillar02822-masked	masked	aioi_DL	success	True	2	2	0	1	0.6519563749999975	0.64301	10485760	11219	
+pillar02822-masked	masked	aioi_DLX	success	False	0	2	0	1	1.180247958999999	1.173011	10862592	23274	
+pillar02822-masked	masked	aioi_DTLX	success	False	0	2	0	1	1.3670767910000023	1.357945	11075584	26115	
+pillar02822-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.31276820900000146	0.305909	12828672		
+pillar02849-full	full	Species_overlap	success	False	3	3	0	3					
+pillar02849-full	full	GeneRax_DTL	success	False	0	3	0	3	1.1483844590000025	1.1595529999999998	13516800		
+pillar02849-full	full	aioi_DTLX	success	False	0	3	0	3	5.647882750000001	5.626931	14270464	70530	
+pillar02849-full	full	aioi_DL	success	True	3	3	0	3	1.8401847080000024	1.827605	13910016	22638	
+pillar02849-full	full	aioi_DTL	success	False	0	3	0	3	2.6108371669999997	2.5847390000000003	13402112	31326	
+pillar02849-full	full	aioi_DLX	success	False	2	3	0	3	3.3652586659999955	3.3412699999999997	14761984	41297	
+pillar02849-full	full	GeneRax_DL	success	True	3	3	0	3	1.1729473749999997	1.188518	13484032		
+pillar02849-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar02849-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.3758432499999991	0.371525	12812288		
+pillar02849-masked	masked	aioi_DTLX	success	False	0	2	0	1	1.7436095830000014	1.737677	11649024	29165	
+pillar02849-masked	masked	aioi_DL	success	True	2	2	0	1	0.9846740830000016	0.978202	10076160	14856	
+pillar02849-masked	masked	aioi_DTL	success	False	0	2	0	1	1.0606057910000004	1.0546090000000001	11386880	15657	
+pillar02849-masked	masked	aioi_DLX	success	False	0	2	0	1	1.6626556669999957	1.6523560000000002	12107776	28038	
+pillar02849-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.3886267910000001	0.382428	12877824		
+pillar03969-full	full	Species_overlap	success	False	3	3	0	3					
+pillar03969-full	full	aioi_DTLX	success	False	1	3	0	3	1.0008377920000022	0.9968299999999999	7553024	58366	
+pillar03969-full	full	aioi_DL	success	True	3	3	2	3	0.36244095899999706	0.360245	6881280	22777	
+pillar03969-full	full	GeneRax_DL	success	True	3	3	2	3	0.29268720900000034	0.28565399999999996	12091392		
+pillar03969-full	full	aioi_DLX	success	True	3	3	0	3	0.7259916249999989	0.722676	7667712	45612	
+pillar03969-full	full	GeneRax_DTL	success	False	1	3	0	3	0.2917518329999993	0.284148	12156928		
+pillar03969-full	full	aioi_DTL	success	False	1	3	0	3	0.4204420829999975	0.417031	6946816	23841	
+pillar03969-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar03969-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.42771375000000234	0.424218	6963200	31332	
+pillar03969-masked	masked	aioi_DL	success	True	2	2	0	1	0.2439120829999979	0.23939199999999997	6438912	16789	
+pillar03969-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.1533816669999979	0.142409	11829248		
+pillar03969-masked	masked	aioi_DLX	success	False	0	2	0	1	0.40397670800000185	0.40105899999999994	6914048	31594	
+pillar03969-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.14119941699999572	0.12933699999999998	11862016		
+pillar03969-masked	masked	aioi_DTL	success	False	0	2	0	1	0.2620453749999996	0.257878	6373376	16790	
+pillar01838-full	full	Species_overlap	success	False	3	3	0	3					
+pillar01838-full	full	aioi_DL	success	True	3	3	0	3	0.21200137499999983	0.209524	6160384	20489	
+pillar01838-full	full	GeneRax_DL	success	True	3	3	0	3	0.2139790420000054	0.20714899999999997	11829248		
+pillar01838-full	full	GeneRax_DTL	success	False	0	3	0	3	0.2187167079999952	0.210469	11894784		
+pillar01838-full	full	aioi_DLX	success	False	2	3	0	3	0.38957383300000004	0.38603299999999996	7061504	37450	
+pillar01838-full	full	aioi_DTL	success	False	0	3	0	3	0.208658290999999	0.19933199999999998	6242304	19253	
+pillar01838-full	full	aioi_DTLX	success	False	0	3	0	3	0.5080824590000006	0.49948299999999995	7110656	46506	
+pillar01838-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar01838-masked	masked	aioi_DL	success	True	2	2	0	1	0.17206458300000094	0.169223	5849088	17279	
+pillar01838-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.12295862500000254	0.110483	11714560		
+pillar01838-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.13346979199999964	0.11675799999999999	11698176		
+pillar01838-masked	masked	aioi_DLX	success	False	0	2	0	1	0.27392141699999684	0.27078399999999997	6455296	31904	
+pillar01838-masked	masked	aioi_DTL	success	False	0	2	0	1	0.1693315420000019	0.166431	5931008	15273	
+pillar01838-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.2848815839999972	0.279224	6619136	29082	
+pillar00839-full	full	Species_overlap	success	False	1	4	0	6					
+pillar00839-full	full	aioi_DL	success	False	1	4	0	6	0.1379374170000034	0.135329	6193152	26777	
+pillar00839-full	full	aioi_DTL	success	False	1	4	0	6	0.14857745899999486	0.14362799999999998	6340608	27813	
+pillar00839-full	full	GeneRax_DL	success	False	1	4	0	6	0.20772245799999922	0.199222	11763712		
+pillar00839-full	full	aioi_DTLX	success	False	1	4	0	6	0.34247562500000583	0.337495	7192576	64952	
+pillar00839-full	full	aioi_DLX	success	False	1	4	0	6	0.31384841700000266	0.304873	7094272	62515	
+pillar00839-full	full	GeneRax_DTL	success	False	1	4	0	6	0.2183624999999978	0.210581	11862016		
+pillar00839-masked	masked	Species_overlap	success	False	0	3	0	3					
+pillar00839-masked	masked	aioi_DL	success	False	0	3	0	3	0.11131820800000014	0.10718399999999999	5914624	24199	
+pillar00839-masked	masked	aioi_DTL	success	False	0	3	0	3	0.11607216600000214	0.113213	5980160	25143	
+pillar00839-masked	masked	GeneRax_DL	success	False	0	3	0	3	0.15291116600000265	0.1432	11665408		
+pillar00839-masked	masked	aioi_DTLX	success	False	0	3	0	3	0.2519589999999994	0.24753999999999998	7028736	59274	
+pillar00839-masked	masked	aioi_DLX	success	False	0	3	0	3	0.24576066600000246	0.23660599999999998	6832128	57953	
+pillar00839-masked	masked	GeneRax_DTL	success	False	0	3	0	3	0.15353533300000066	0.141517	11747328		
+pillar02630-full	full	Species_overlap	success	False	3	3	0	3					
+pillar02630-full	full	aioi_DLX	success	False	2	3	0	3	5.125949709000004	5.086529	12599296	79967	
+pillar02630-full	full	GeneRax_DL	success	True	3	3	0	3	0.9768642920000019	0.97187	13156352		
+pillar02630-full	full	GeneRax_DTL	success	False	0	3	0	3	1.0513324580000045	1.05961	13205504		
+pillar02630-full	full	aioi_DL	success	True	3	3	0	3	2.8345932909999974	2.7933190000000003	11780096	43522	
+pillar02630-full	full	aioi_DTLX	success	False	0	3	0	3	3.841436833000003	3.826447	12320768	57510	
+pillar02630-full	full	aioi_DTL	success	False	0	3	0	3	1.7881631670000004	1.782287	11911168	26081	
+pillar02630-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar02630-masked	masked	aioi_DLX	success	False	0	2	0	1	2.895385791999999	2.869378	11059200	54527	
+pillar02630-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.37344537499999575	0.365624	12632064		
+pillar02630-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.3740589580000062	0.3660439999999999	12697600		
+pillar02630-masked	masked	aioi_DL	success	True	2	2	0	1	1.6402603749999969	1.6316609999999998	10518528	28036	
+pillar02630-masked	masked	aioi_DTLX	success	False	0	2	0	1	3.176846750000003	3.130896	11419648	59124	
+pillar02630-masked	masked	aioi_DTL	success	False	0	2	0	1	1.8437091659999965	1.8297510000000001	9371648	30935	
+pillar12489-full	full	Species_overlap	success	True	8	8	0	7					
+pillar12489-full	full	GeneRax_DL	success	True	8	8	0	7	0.3696654159999966	0.36496599999999996	11943936		
+pillar12489-full	full	aioi_DL	success	False	4	8	0	7	0.6497799999999998	0.636486	7536640	81324	
+pillar12489-full	full	aioi_DTL	success	False	0	8	0	7	0.4259127910000018	0.42345399999999994	7159808	38854	
+pillar12489-full	full	aioi_DTLX	success	False	0	8	0	7	0.9860919579999958	0.9774079999999999	8273920	87216	
+pillar12489-full	full	aioi_DLX	success	False	4	8	0	7	1.3110698750000012	1.299777	8585216	165180	
+pillar12489-full	full	GeneRax_DTL	success	False	0	8	0	7	0.4185677500000011	0.41412299999999996	11993088		
+pillar12489-masked	masked	Species_overlap	success	False	0	4	0	2					
+pillar12489-masked	masked	GeneRax_DL	success	False	0	4	0	2	0.21163295899999923	0.20398999999999998	11845632		
+pillar12489-masked	masked	aioi_DL	success	False	0	4	0	2	0.2557590420000011	0.252177	6209536	37587	
+pillar12489-masked	masked	aioi_DTL	success	False	0	4	0	2	0.38213324999999543	0.377315	6373376	56203	
+pillar12489-masked	masked	aioi_DTLX	success	False	0	4	0	2	0.7790999579999962	0.770694	7684096	115559	
+pillar12489-masked	masked	aioi_DLX	success	False	0	4	0	2	0.604656999999996	0.60012	7405568	94564	
+pillar12489-masked	masked	GeneRax_DTL	success	False	0	4	0	2	0.21031274999999994	0.20016299999999998	11878400		
+pillar09106-full	full	Species_overlap	success	True	4	4	0	6					
+pillar09106-full	full	aioi_DTL	success	False	1	4	0	6	0.187588667	0.183962	6602752	23228	
+pillar09106-full	full	GeneRax_DTL	success	False	0	4	0	6	0.23662720899999812	0.228822	11862016		
+pillar09106-full	full	GeneRax_DL	success	False	1	4	0	6	0.2292434170000064	0.22023199999999998	11845632		
+pillar09106-full	full	aioi_DTLX	success	False	1	4	0	6	0.4490209580000055	0.44454899999999997	7471104	55498	
+pillar09106-full	full	aioi_DLX	success	False	1	4	0	6	0.7280130830000004	0.719084	7684096	119408	
+pillar09106-full	full	aioi_DL	success	False	1	4	0	6	0.2994240829999981	0.294122	6471680	49012	
+pillar09106-masked	masked	Species_overlap	success	False	0	3	0	3					
+pillar09106-masked	masked	aioi_DTL	success	False	0	3	0	3	0.3011855840000024	0.29227299999999995	6389760	53444	
+pillar09106-masked	masked	GeneRax_DTL	success	False	0	3	0	3	0.1860035420000017	0.172953	11780096		
+pillar09106-masked	masked	GeneRax_DL	success	False	0	3	0	3	0.19454195799999496	0.177525	11812864		
+pillar09106-masked	masked	aioi_DTLX	success	False	0	3	0	3	0.6945837499999996	0.671859	7815168	120221	
+pillar09106-masked	masked	aioi_DLX	success	False	0	3	0	3	0.590680374999998	0.581344	7274496	112457	
+pillar09106-masked	masked	aioi_DL	success	False	0	3	0	3	0.27600575000000305	0.272564	6111232	51890	
+pillar10056-full	full	Species_overlap	success	True	3	3	0	3					
+pillar10056-full	full	aioi_DTLX	success	False	0	3	0	3	0.5205051659999995	0.499677	6799360	46512	
+pillar10056-full	full	GeneRax_DL	success	True	3	3	0	3	0.20003004199999452	0.19052	11796480		
+pillar10056-full	full	aioi_DL	success	True	3	3	0	3	0.19912183300000663	0.196428	6242304	19167	
+pillar10056-full	full	aioi_DTL	success	False	0	3	0	3	0.21776458299999746	0.21497599999999997	6160384	20278	
+pillar10056-full	full	aioi_DLX	success	False	2	3	0	3	0.3813509169999989	0.373027	7110656	35433	
+pillar10056-full	full	GeneRax_DTL	success	False	0	3	0	3	0.19780025000000023	0.18719399999999997	11829248		
+pillar10056-masked	masked	Species_overlap	success	False	0	2	0	1					
+pillar10056-masked	masked	aioi_DTLX	success	False	0	2	0	1	0.23263425000000382	0.22764099999999998	6307840	26593	
+pillar10056-masked	masked	GeneRax_DL	success	True	2	2	0	1	0.1105884159999988	0.09651299999999999	11649024		
+pillar10056-masked	masked	aioi_DL	success	True	2	2	0	1	0.13059362500000304	0.127292	5898240	14171	
+pillar10056-masked	masked	aioi_DTL	success	False	0	2	0	1	0.1305194160000056	0.12764	5652480	14200	
+pillar10056-masked	masked	aioi_DLX	success	False	0	2	0	1	0.2166656670000009	0.213578	6406144	26560	
+pillar10056-masked	masked	GeneRax_DTL	success	False	0	2	0	1	0.10234291700000142	0.09223399999999998	11632640		

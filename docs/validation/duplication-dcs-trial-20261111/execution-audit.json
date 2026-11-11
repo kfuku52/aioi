@@ -1,0 +1,38 @@
+{
+  "source_revision": "56ccc41",
+  "source_sha256": {
+    "benchmarks/yeast_duplication_20261111/dcs_confirmation.py": "23516b2074c2de1ec9699938c7b9293607e2bd2d2339b67ce4e8d18fdad1a2f5",
+    "benchmarks/yeast_duplication_20261111/dcs_report.py": "37a9f682d8b9a578e410daddd204f4ebfd1609a0427e991b5bf46cd9d399e197",
+    "benchmarks/yeast_duplication_20261111/dcs_run.py": "c087ee8b811ab708e7f6532525498e2b0f72c4bd0de9b92783a101af2118f16e",
+    "benchmarks/yeast_duplication_20261111/dcs_trial.cpp": "40b0873c0c4aa929918992a96e00de1dfb97023041432389c45c1ce1a3ca7905",
+    "docs/duplication_dcs_trial_20261111.md": "de8b1949266016cd0da3c99c16368e1d9378bf11f9019be1bdc955bfef4eb50b",
+    "src/reconciliation/event_decision.cpp": "efa51b53112ac71c45d03bb48421dd1050f92fb95fbe006e5705f92e182cadcd",
+    "src/reconciliation/history.cpp": "a952103e2ac74e95515621d03d0a1504bc57ef89101e92b7b8b4111a15057537"
+  },
+  "baseline_binary_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "probe_binary_sha256": "7b5fb3f393b9b9c437d8762bec5db85c91e6beeb1e53e7b02b64b340ea9b3f70",
+  "yeast_archives": {
+    "pilot-inputs.zip": "1cd47daca7fbff07b2a62e71c6908c96bbba82ce67a5d760ed42897a93ac6605",
+    "pilot-run-evidence.zip": "ed9d1c826d23fc2cf4e241c7d2dd016a464559da384d8277716185a727ce7269"
+  },
+  "ordinary_fits": {
+    "success": 120
+  },
+  "reranks": {
+    "success": 166
+  },
+  "masked_diagnostics": {
+    "success": 23
+  },
+  "rerun_semantic_checks": 189,
+  "ordinary_fit_max_evaluations": 189518,
+  "ordinary_fit_max_wall_s": 0.6635232497937977,
+  "ordinary_fit_peak_rss_bytes": 8716288,
+  "rerank_median_wall_s": 0.07900316710583866,
+  "asan_ubsan": "fully instrumented aioi_core and probe, three targeted cases passed",
+  "evidence_zip": {
+    "members": 846,
+    "sha256": "c295e0302c07580f7e41737de55d574b9bd8a0bc52f82a03549afddf8a44be01",
+    "bytes": 1171407
+  }
+}

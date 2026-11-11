@@ -1,0 +1,1218 @@
+[
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "GeneRax_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "no_transfer": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "GeneRax_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "GeneRax_DTL",
+    "metric": "recall",
+    "numerator": 3,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 1.0,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "all_scheduled_bounds": [
+      1.0,
+      1.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "correct_direction": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "GeneRax_DTL",
+    "metric": "fpr",
+    "numerator": 9,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.375,
+    "ci95": [
+      0.18799292819600227,
+      0.5940636159920559
+    ],
+    "all_scheduled_bounds": [
+      0.375,
+      0.375
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "false_positive": 9,
+      "no_transfer": 15
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "no_transfer": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DLX",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "no_transfer": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DLX",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DTL",
+    "metric": "recall",
+    "numerator": 3,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 1.0,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "all_scheduled_bounds": [
+      1.0,
+      1.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "correct_direction": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DTL",
+    "metric": "fpr",
+    "numerator": 9,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.375,
+    "ci95": [
+      0.18799292819600227,
+      0.5940636159920559
+    ],
+    "all_scheduled_bounds": [
+      0.375,
+      0.375
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "false_positive": 9,
+      "no_transfer": 15
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DTLX",
+    "metric": "recall",
+    "numerator": 3,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 1.0,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "all_scheduled_bounds": [
+      1.0,
+      1.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "correct_direction": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "fixed",
+    "method": "aioi_DTLX",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "GeneRax_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "no_transfer": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "GeneRax_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "GeneRax_DTL",
+    "metric": "recall",
+    "numerator": 3,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 1.0,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "all_scheduled_bounds": [
+      1.0,
+      1.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "correct_direction": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "GeneRax_DTL",
+    "metric": "fpr",
+    "numerator": 1,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.041666666666666664,
+    "ci95": [
+      0.0010543524454697483,
+      0.21120168345697307
+    ],
+    "all_scheduled_bounds": [
+      0.041666666666666664,
+      0.041666666666666664
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 23,
+      "false_positive": 1
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "no_transfer": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DLX",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.7075982261787133
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "no_transfer": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DLX",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DTL",
+    "metric": "recall",
+    "numerator": 3,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 1.0,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "all_scheduled_bounds": [
+      1.0,
+      1.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "correct_direction": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DTL",
+    "metric": "fpr",
+    "numerator": 1,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.041666666666666664,
+    "ci95": [
+      0.0010543524454697483,
+      0.21120168345697307
+    ],
+    "all_scheduled_bounds": [
+      0.041666666666666664,
+      0.041666666666666664
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 23,
+      "false_positive": 1
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DTLX",
+    "metric": "recall",
+    "numerator": 3,
+    "denominator": 3,
+    "scheduled": 3,
+    "completed": 3,
+    "rate": 1.0,
+    "ci95": [
+      0.2924017738212867,
+      1.0
+    ],
+    "all_scheduled_bounds": [
+      1.0,
+      1.0
+    ],
+    "statuses": {
+      "success": 3
+    },
+    "scores": {
+      "correct_direction": 3
+    }
+  },
+  {
+    "cohort": "grass",
+    "mode": "search",
+    "method": "aioi_DTLX",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "GeneRax_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "GeneRax_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "GeneRax_DTL",
+    "metric": "recall",
+    "numerator": 1,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.5,
+    "ci95": [
+      0.01257911709342506,
+      0.9874208829065749
+    ],
+    "all_scheduled_bounds": [
+      0.5,
+      0.5
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "other_transfer": 1,
+      "correct_direction": 1
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "GeneRax_DTL",
+    "metric": "fpr",
+    "numerator": 19,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.7916666666666666,
+    "ci95": [
+      0.5784871563627474,
+      0.9286813828019449
+    ],
+    "all_scheduled_bounds": [
+      0.7916666666666666,
+      0.7916666666666666
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 5,
+      "false_positive": 19
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DLX",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DLX",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DTL",
+    "metric": "recall",
+    "numerator": 1,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.5,
+    "ci95": [
+      0.01257911709342506,
+      0.9874208829065749
+    ],
+    "all_scheduled_bounds": [
+      0.5,
+      0.5
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "other_transfer": 1,
+      "correct_direction": 1
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DTL",
+    "metric": "fpr",
+    "numerator": 19,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.7916666666666666,
+    "ci95": [
+      0.5784871563627474,
+      0.9286813828019449
+    ],
+    "all_scheduled_bounds": [
+      0.7916666666666666,
+      0.7916666666666666
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 5,
+      "false_positive": 19
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DTLX",
+    "metric": "recall",
+    "numerator": 1,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.5,
+    "ci95": [
+      0.01257911709342506,
+      0.9874208829065749
+    ],
+    "all_scheduled_bounds": [
+      0.5,
+      0.5
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "other_transfer": 1,
+      "correct_direction": 1
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "fixed",
+    "method": "aioi_DTLX",
+    "metric": "fpr",
+    "numerator": 6,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.25,
+    "ci95": [
+      0.09773040947453301,
+      0.4671128024226693
+    ],
+    "all_scheduled_bounds": [
+      0.25,
+      0.25
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 18,
+      "false_positive": 6
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "GeneRax_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "GeneRax_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "GeneRax_DTL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 1,
+      "other_transfer": 1
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "GeneRax_DTL",
+    "metric": "fpr",
+    "numerator": 4,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.16666666666666666,
+    "ci95": [
+      0.047353626607257136,
+      0.37384171348868267
+    ],
+    "all_scheduled_bounds": [
+      0.16666666666666666,
+      0.16666666666666666
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 20,
+      "false_positive": 4
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DL",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DL",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DLX",
+    "metric": "recall",
+    "numerator": 0,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.841886116991581
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DLX",
+    "metric": "fpr",
+    "numerator": 0,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.0,
+    "ci95": [
+      0.0,
+      0.14247359772252563
+    ],
+    "all_scheduled_bounds": [
+      0.0,
+      0.0
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 24
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DTL",
+    "metric": "recall",
+    "numerator": 1,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.5,
+    "ci95": [
+      0.01257911709342506,
+      0.9874208829065749
+    ],
+    "all_scheduled_bounds": [
+      0.5,
+      0.5
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 1,
+      "correct_direction": 1
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DTL",
+    "metric": "fpr",
+    "numerator": 2,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.08333333333333333,
+    "ci95": [
+      0.010256341281250157,
+      0.26997280155760356
+    ],
+    "all_scheduled_bounds": [
+      0.08333333333333333,
+      0.08333333333333333
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 22,
+      "false_positive": 2
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DTLX",
+    "metric": "recall",
+    "numerator": 1,
+    "denominator": 2,
+    "scheduled": 2,
+    "completed": 2,
+    "rate": 0.5,
+    "ci95": [
+      0.01257911709342506,
+      0.9874208829065749
+    ],
+    "all_scheduled_bounds": [
+      0.5,
+      0.5
+    ],
+    "statuses": {
+      "success": 2
+    },
+    "scores": {
+      "no_transfer": 1,
+      "correct_direction": 1
+    }
+  },
+  {
+    "cohort": "dodder",
+    "mode": "search",
+    "method": "aioi_DTLX",
+    "metric": "fpr",
+    "numerator": 1,
+    "denominator": 24,
+    "scheduled": 24,
+    "completed": 24,
+    "rate": 0.041666666666666664,
+    "ci95": [
+      0.0010543524454697483,
+      0.21120168345697307
+    ],
+    "all_scheduled_bounds": [
+      0.041666666666666664,
+      0.041666666666666664
+    ],
+    "statuses": {
+      "success": 24
+    },
+    "scores": {
+      "no_transfer": 23,
+      "false_positive": 1
+    }
+  }
+]

@@ -1,0 +1,220 @@
+{
+  "synthetic_full": {
+    "scheduled": 60,
+    "statuses": {
+      "success": 60
+    },
+    "anchors": 60,
+    "changed_D_splits": 2,
+    "counts": {
+      "baseline": {
+        "heldout_tp": 350,
+        "heldout_calls": 431,
+        "heldout_positives": 477,
+        "exact_tp": 94,
+        "exact_calls": 157,
+        "exact_positives": 159,
+        "transfers": 65,
+        "x": 35
+      },
+      "neutral": {
+        "heldout_tp": 350,
+        "heldout_calls": 431,
+        "heldout_positives": 477,
+        "exact_tp": 94,
+        "exact_calls": 157,
+        "exact_positives": 159,
+        "transfers": 65,
+        "x": 35
+      },
+      "anchored": {
+        "heldout_tp": 358,
+        "heldout_calls": 445,
+        "heldout_positives": 477,
+        "exact_tp": 94,
+        "exact_calls": 159,
+        "exact_positives": 159,
+        "transfers": 63,
+        "x": 35
+      }
+    },
+    "positive_anchor_infeasible": 0,
+    "positive_anchor_finite": 16,
+    "positive_anchor_median_log_odds_to_tie": 2.1381632456036748,
+    "positive_anchor_above_supplied_log_odds": 7,
+    "paired_ci95": {
+      "precision": [
+        -0.021788620878479617,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        0.055299539170506895
+      ]
+    },
+    "median_probe_wall_s": 0.007019603857770562
+  },
+  "synthetic_masked": {
+    "scheduled": 60,
+    "statuses": {
+      "success": 60
+    },
+    "anchors": 60,
+    "changed_D_splits": 0,
+    "counts": {
+      "baseline": {
+        "heldout_tp": 0,
+        "heldout_calls": 0,
+        "heldout_positives": 29,
+        "exact_tp": 0,
+        "exact_calls": 0,
+        "exact_positives": 36,
+        "transfers": 34,
+        "x": 16
+      },
+      "neutral": {
+        "heldout_tp": 0,
+        "heldout_calls": 0,
+        "heldout_positives": 29,
+        "exact_tp": 0,
+        "exact_calls": 0,
+        "exact_positives": 36,
+        "transfers": 34,
+        "x": 16
+      },
+      "anchored": {
+        "heldout_tp": 0,
+        "heldout_calls": 0,
+        "heldout_positives": 29,
+        "exact_tp": 0,
+        "exact_calls": 0,
+        "exact_positives": 36,
+        "transfers": 34,
+        "x": 16
+      }
+    },
+    "positive_anchor_infeasible": 0,
+    "positive_anchor_finite": 11,
+    "positive_anchor_median_log_odds_to_tie": 8.879922706645148,
+    "positive_anchor_above_supplied_log_odds": 11,
+    "paired_ci95": {
+      "precision": null,
+      "recall": [
+        0.0,
+        0.0
+      ]
+    },
+    "median_probe_wall_s": 0.0059635203797370195
+  },
+  "yeast_masked": {
+    "scheduled": 23,
+    "statuses": {
+      "success": 23
+    },
+    "anchors": 22,
+    "changed_D_splits": 0,
+    "counts": {
+      "baseline": {
+        "heldout_tp": 0,
+        "heldout_calls": 0,
+        "heldout_positives": 4,
+        "exact_tp": 0,
+        "exact_calls": 0,
+        "exact_positives": 23,
+        "transfers": 0,
+        "x": 33
+      },
+      "neutral": {
+        "heldout_tp": 0,
+        "heldout_calls": 0,
+        "heldout_positives": 4,
+        "exact_tp": 0,
+        "exact_calls": 0,
+        "exact_positives": 23,
+        "transfers": 0,
+        "x": 33
+      },
+      "anchored": {
+        "heldout_tp": 0,
+        "heldout_calls": 0,
+        "heldout_positives": 4,
+        "exact_tp": 0,
+        "exact_calls": 0,
+        "exact_positives": 23,
+        "transfers": 0,
+        "x": 33
+      }
+    },
+    "positive_anchor_infeasible": 0,
+    "positive_anchor_finite": 22,
+    "positive_anchor_median_log_odds_to_tie": 9.748556789609346,
+    "positive_anchor_above_supplied_log_odds": 22,
+    "paired_ci95": {
+      "precision": null,
+      "recall": [
+        0.0,
+        0.0
+      ]
+    },
+    "median_probe_wall_s": 0.006122041027992964
+  },
+  "synthetic_combined": {
+    "scheduled": 120,
+    "statuses": {
+      "success": 120
+    },
+    "anchors": 120,
+    "changed_D_splits": 2,
+    "counts": {
+      "baseline": {
+        "heldout_tp": 350,
+        "heldout_calls": 431,
+        "heldout_positives": 506,
+        "exact_tp": 94,
+        "exact_calls": 157,
+        "exact_positives": 195,
+        "transfers": 99,
+        "x": 51
+      },
+      "neutral": {
+        "heldout_tp": 350,
+        "heldout_calls": 431,
+        "heldout_positives": 506,
+        "exact_tp": 94,
+        "exact_calls": 157,
+        "exact_positives": 195,
+        "transfers": 99,
+        "x": 51
+      },
+      "anchored": {
+        "heldout_tp": 358,
+        "heldout_calls": 445,
+        "heldout_positives": 506,
+        "exact_tp": 94,
+        "exact_calls": 159,
+        "exact_positives": 195,
+        "transfers": 97,
+        "x": 51
+      }
+    },
+    "positive_anchor_infeasible": 0,
+    "positive_anchor_finite": 27,
+    "positive_anchor_median_log_odds_to_tie": 7.03114088286387,
+    "positive_anchor_above_supplied_log_odds": 18,
+    "paired_ci95": {
+      "precision": [
+        -0.02216247961724899,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        0.051950163657480716
+      ]
+    },
+    "median_probe_wall_s": 0.006453708512708545
+  },
+  "synthetic_anchor_correct": 119,
+  "synthetic_fit_status": {
+    "success": 120
+  }
+}

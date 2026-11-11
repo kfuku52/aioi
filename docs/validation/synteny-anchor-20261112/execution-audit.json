@@ -1,0 +1,36 @@
+{
+  "source_revision": "56ccc41",
+  "source_sha256": {
+    "benchmarks/yeast_duplication_20261111/synteny_anchor_benchmark.py": "c4bb1d40f249292a21fdc1769e0e3d64727ae66ef07f8f204c33aba02c1b0126",
+    "benchmarks/yeast_duplication_20261111/synteny_anchor_report.py": "33f1abbece78eade4a19350644911dcfe415ec7b49ba9d5cce1be8951c8b561c",
+    "benchmarks/yeast_duplication_20261111/synteny_anchor_trial.cpp": "9b0f4b8eae7ffcd13d30db1071fd3a91749d428e1887c85161ad6166447f2a27"
+  },
+  "fit_statuses": {
+    "success": 120
+  },
+  "probe_statuses": {
+    "success": 143
+  },
+  "validated_reconciliation_documents": 143,
+  "probe_median_wall_s": 0.006361875217407942,
+  "probe_max_peak_rss_bytes": 4603904,
+  "fit_max_evaluations": 158132,
+  "sanitizer_fixtures": [
+    "anchor-006",
+    "anchor-043"
+  ],
+  "sanitizer_checks": [
+    "empty",
+    "neutral",
+    "positive",
+    "invalid probability",
+    "repeated endpoint"
+  ],
+  "native_binary_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "probe_binary_sha256": "b45b9c3989c124d8e3b2c1f6cbb3c3889e057e9db2ca443f03ec761e97068abc",
+  "archive": {
+    "sha256": "65f7b9013c5269b50c2c585205e608b3d73724e184756cacecf01c15838b78ee",
+    "members": 1130,
+    "bytes": 1571643
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "cohorts": {
+    "grass": {
+      "rows": 324,
+      "statuses": {
+        "success": 324
+      },
+      "max_aioi_total_evaluations": 257482,
+      "max_wall_seconds": 12.622921291999997,
+      "max_peak_rss_bytes": 38797312,
+      "execution": {
+        "input_manifest_sha256": "0310bc504bbcb8717d154b3b1d37497965ff3995bc3027639760a68c4d02f238",
+        "history_decoder_sha256": "13168b5a32ecb7f95e252ba63777bce4fc97583cb869c2c32bf4b04d4044e721",
+        "binaries": {
+          "aioi": {
+            "path": "/opt/benchmark/user/.cache/aioi/native-tip-default-20261111.WTS5Fj/candidate/aioi",
+            "sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507"
+          },
+          "GeneRax": {
+            "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+            "sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+          }
+        },
+        "wall_limit_seconds": 180,
+        "memory_watchdog_bytes": 6442450944,
+        "machine": "arm64"
+      }
+    },
+    "dodder": {
+      "rows": 312,
+      "statuses": {
+        "success": 312
+      },
+      "max_aioi_total_evaluations": 139753,
+      "max_wall_seconds": 15.432748624999988,
+      "max_peak_rss_bytes": 27688960,
+      "execution": {
+        "input_manifest_sha256": "89086752dd6679f85636f2660f4dfaeaa3b73e5a8f6d2a8b3e151e8b0c1d8873",
+        "history_decoder_sha256": "13168b5a32ecb7f95e252ba63777bce4fc97583cb869c2c32bf4b04d4044e721",
+        "binaries": {
+          "aioi": {
+            "path": "/opt/benchmark/user/.cache/aioi/native-tip-default-20261111.WTS5Fj/candidate/aioi",
+            "sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507"
+          },
+          "GeneRax": {
+            "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+            "sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+          }
+        },
+        "wall_limit_seconds": 180,
+        "memory_watchdog_bytes": 6442450944,
+        "machine": "arm64"
+      }
+    }
+  },
+  "original_attempt": {
+    "rows": 311,
+    "statuses": {
+      "success": 207,
+      "failed": 104
+    },
+    "missing_vs_planned_grass": 13,
+    "reason": "Unsupported --x-activation-penalty from the prior experimental CLI."
+  },
+  "archive": {
+    "filename": "pilot-run-evidence.zip",
+    "sha256": "4907958107da59b01713acb3e150eaded15028940155e45fa0bde83d10b3c1d7",
+    "members": 1278
+  }
+}

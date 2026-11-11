@@ -1,0 +1,794 @@
+{
+  "metrics": [
+    {
+      "mode": "full",
+      "method": "GeneRax_DL",
+      "metric": "exact",
+      "numerator": 17,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.5652173913043478,
+        0.9130434782608695
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "GeneRax_DL",
+      "metric": "recall",
+      "numerator": 75,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.6310679611650486,
+        0.9135802469135802
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "GeneRax_DL",
+      "metric": "fpr",
+      "numerator": 10,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.021739130434782608,
+        0.23078947368421024
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "GeneRax_DTL",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "GeneRax_DTL",
+      "metric": "recall",
+      "numerator": 17,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.058823529411764705,
+        0.28448451079338377
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "GeneRax_DTL",
+      "metric": "fpr",
+      "numerator": 4,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.13793103448275862
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DL",
+      "metric": "exact",
+      "numerator": 15,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.43478260869565216,
+        0.8260869565217391
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DL",
+      "metric": "recall",
+      "numerator": 69,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.5806451612903226,
+        0.8478260869565217
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DL",
+      "metric": "fpr",
+      "numerator": 8,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.20224719101123595
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DLX",
+      "metric": "exact",
+      "numerator": 2,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.21739130434782608
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DLX",
+      "metric": "recall",
+      "numerator": 55,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.4854368932038835,
+        0.6413043478260869
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DLX",
+      "metric": "fpr",
+      "numerator": 4,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.13793103448275862
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DTL",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DTL",
+      "metric": "recall",
+      "numerator": 18,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.07058823529411765,
+        0.29310344827586204
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DTL",
+      "metric": "fpr",
+      "numerator": 4,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.13793103448275862
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DTLX",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DTLX",
+      "metric": "recall",
+      "numerator": 22,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.10255681818181818,
+        0.3333333333333333
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "aioi_DTLX",
+      "metric": "fpr",
+      "numerator": 4,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.13793103448275862
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "Species_overlap",
+      "metric": "exact",
+      "numerator": 8,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.17391304347826086,
+        0.5217391304347826
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "Species_overlap",
+      "metric": "recall",
+      "numerator": 81,
+      "denominator": 98,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.7,
+        0.9489795918367347
+      ]
+    },
+    {
+      "mode": "full",
+      "method": "Species_overlap",
+      "metric": "fpr",
+      "numerator": 7,
+      "denominator": 88,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.2
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "GeneRax_DL",
+      "metric": "exact",
+      "numerator": 15,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.43478260869565216,
+        0.8260869565217391
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "GeneRax_DL",
+      "metric": "recall",
+      "numerator": 30,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.38596491228070173,
+        0.8085106382978723
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "GeneRax_DL",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "GeneRax_DTL",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "GeneRax_DTL",
+      "metric": "recall",
+      "numerator": 0,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "GeneRax_DTL",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DL",
+      "metric": "exact",
+      "numerator": 15,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.43478260869565216,
+        0.8260869565217391
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DL",
+      "metric": "recall",
+      "numerator": 30,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.38596491228070173,
+        0.8085106382978723
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DL",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DLX",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DLX",
+      "metric": "recall",
+      "numerator": 0,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DLX",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DTL",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DTL",
+      "metric": "recall",
+      "numerator": 0,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DTL",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DTLX",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DTLX",
+      "metric": "recall",
+      "numerator": 0,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "aioi_DTLX",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "Species_overlap",
+      "metric": "exact",
+      "numerator": 0,
+      "denominator": 23,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "Species_overlap",
+      "metric": "recall",
+      "numerator": 0,
+      "denominator": 50,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "mode": "masked",
+      "method": "Species_overlap",
+      "metric": "fpr",
+      "numerator": 0,
+      "denominator": 28,
+      "scheduled": 23,
+      "complete": 23,
+      "statuses": {
+        "success": 23
+      },
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "mode": "full",
+      "control": "aioi_DTL",
+      "families": 23,
+      "exact_improved": 0,
+      "exact_regressed": 0,
+      "exact_p_unadjusted": 1.0,
+      "exact": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall": {
+        "difference": 0.04081632653061224,
+        "ci95": [
+          0.0,
+          0.13043478260869565
+        ]
+      },
+      "fpr": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "full",
+      "control": "GeneRax_DTL",
+      "families": 23,
+      "exact_improved": 0,
+      "exact_regressed": 0,
+      "exact_p_unadjusted": 1.0,
+      "exact": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall": {
+        "difference": 0.05102040816326531,
+        "ci95": [
+          0.0,
+          0.1414141414141414
+        ]
+      },
+      "fpr": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "masked",
+      "control": "aioi_DTL",
+      "families": 23,
+      "exact_improved": 0,
+      "exact_regressed": 0,
+      "exact_p_unadjusted": 1.0,
+      "exact": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fpr": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "mode": "masked",
+      "control": "GeneRax_DTL",
+      "families": 23,
+      "exact_improved": 0,
+      "exact_regressed": 0,
+      "exact_p_unadjusted": 1.0,
+      "exact": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "recall": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "fpr": {
+        "difference": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ]
+}

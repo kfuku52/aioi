@@ -1,0 +1,114 @@
+{
+  "archive": "pilot-inputs.zip",
+  "sha256": "cd94fb229d9d964fcfe941a31803b0e0c4f266cd061c44c355e6ae0bf38de64b",
+  "source": [
+    {
+      "dataset": "Grass alignment release",
+      "name": "Alignments.zip",
+      "size": 1660002,
+      "sha256": "3241141bc7e489d1c682ab8c85aa3b080f52095d8b65fcf5f852abccabcb42e7"
+    },
+    {
+      "dataset": "Grass species tree",
+      "name": "astralpro_trees.zip",
+      "size": 195026,
+      "sha256": "e8544739490cb6e16d99b287b1b639ad4322246b12c4af2aaf48cbf83ce5b1ce"
+    },
+    {
+      "dataset": "Grass marker alignments",
+      "name": "grass-markers.zip",
+      "size": 49410466,
+      "sha256": "b69bf4b12119acb372000da18a39d22ae1e8d0235cd76ff8b773a06a4688ac88"
+    },
+    {
+      "dataset": "Cuscuta source alignments",
+      "name": "dodder-vogel-alignments.zip",
+      "size": 591136,
+      "sha256": "c553dff1aef2a40489affd1495f3ead2fcc65268bb01915949c467f91e918eb8"
+    },
+    {
+      "dataset": "Cuscuta species tree",
+      "name": "Kew-trees.zip",
+      "size": 1692529,
+      "sha256": "a13734f0549661ee4a1273b3ef61b4326da29789d3b3ce7b1723f362dee65f66"
+    },
+    {
+      "dataset": "Cuscuta Cerda to Vogel orthogroups",
+      "name": "Cerda_orthogroups.tsv",
+      "size": 4484393,
+      "sha256": "79cd97541a7a896f9f64999ae78c07d367f499ca4add9a77d5590243ff333f18"
+    },
+    {
+      "dataset": "Cuscuta longest isoforms",
+      "name": "Ccam.faa",
+      "size": 24154676,
+      "sha256": "8b766f9d557d6e3405b9c0fb84184c90315d4355befbd476039ca17fadde01ac"
+    },
+    {
+      "dataset": "Cuscuta filtered GFF",
+      "name": "Ccam-genes.gff.gz",
+      "size": 1700996,
+      "sha256": "a5e24cf1e1e77da0a9414b78b430294a4873b279981d6ea53a6ab909251569e7"
+    },
+    {
+      "dataset": "Sesame CYP81Q",
+      "name": "BAE48234.1.faa",
+      "size": 561,
+      "sha256": "c31f371a70538e10756a133903775c4fa0eb033096fdd63785aeb3d71f9668ee"
+    },
+    {
+      "dataset": "Cuscuta australis CYP81Q",
+      "name": "RAL50776.1.faa",
+      "size": 585,
+      "sha256": "61f50eadde590421b7ab9855017e8f13b2c7df9457543b64c159b288c3e4982e"
+    },
+    {
+      "dataset": "NCBI package Asem-genome",
+      "name": "Asem-genome.zip",
+      "size": 222279947,
+      "sha256": "faa2141369b054850c42f76e5c013ca1e19496cfb56fa40f9bc524b154560f74"
+    },
+    {
+      "dataset": "NCBI package Sbic-genome",
+      "name": "Sbic-genome.zip",
+      "size": 206103394,
+      "sha256": "948af49c20be68425f4103b71d114a1c4f6821a2fe9fa23f79e2b3b0386dec3a"
+    },
+    {
+      "dataset": "NCBI package Sita-genome",
+      "name": "Sita-genome.zip",
+      "size": 127660698,
+      "sha256": "4d6753b82ef0ab92b8ae89c601f79151488333b38413f1fd4e28c9141500ce10"
+    },
+    {
+      "dataset": "NCBI package Inil",
+      "name": "Inil.zip",
+      "size": 40979538,
+      "sha256": "a987deac884c531d0876103ca7015b9ac05bf595908e2d552932c83cb0615a8d"
+    },
+    {
+      "dataset": "NCBI package Slyc",
+      "name": "Slyc.zip",
+      "size": 33434941,
+      "sha256": "899d0717c175416eec4a5297835c3a51bef617c59aedb6cd11dd5bcb84ff5cc6"
+    },
+    {
+      "dataset": "NCBI package Dcar",
+      "name": "Dcar.zip",
+      "size": 38070796,
+      "sha256": "c29bdbc26d6adffa978d431590923b7c720a921fe3717976e96738fba2a62a83"
+    },
+    {
+      "dataset": "NCBI package Atha",
+      "name": "Atha.zip",
+      "size": 48996578,
+      "sha256": "2c31ebe15455fbf5927391df9ae5802aaeb0d261f0c2ee8e957caaf868f7f2b9"
+    },
+    {
+      "dataset": "NCBI package Sind",
+      "name": "Sind.zip",
+      "size": 30606021,
+      "sha256": "dbe00fb4b92c20747219a043291e8e17049242e48c349fbfb72e86b9941e6340"
+    }
+  ]
+}

@@ -1,3 +1,36 @@
+## External synteny anchor prototype (0.1.30-dev)
+
+The standalone decoder tested one uncertain pair-level anchor in a matched
+fixed-tree comparison. All 120 ordinary fits and 143 probe inputs completed.
+The masked yeast pilot recovered zero duplications. All 22 supplied positive
+anchors had finite D alternatives, with a median 9.75-nat gap against the
+best non-D explanation for that pair. The prototype remains experimental.
+[Design, results and evidence](synteny_anchor_trial_20261112.md).
+
+## DCS history reranking trial (0.1.30-dev)
+
+The standalone benchmark reused the native sampler and replay. It completed
+166/166 reranks with zero changes to representative histories and 23/23
+masked-yeast constrained-maximum diagnostics. The DCS reranker did not pass
+the registered precision gate. [Design, diagnosis and evidence](duplication_dcs_trial_20261111.md).
+
+## Yeast WGD duplication pilot (0.1.30-dev)
+
+The existing release binary and GeneRax 2.1.3 completed all 276 ordinary
+searches across six methods, 23 synteny-phased families and two observation
+conditions. The audit verifies input and output inventories, likelihoods,
+resource limits and all 322 scores, including the species-overlap control.
+The pilot measures recovery of ancestral WGD copy groups.
+[Design, results and evidence](yeast_duplication_20261111.md).
+
+## Natural plant HGT pilot (0.1.30-dev)
+
+The existing release binary completed 636/636 matched evaluations across six
+methods, 53 families and two search conditions. Output leaf mappings, fixed
+rooted topologies, emitted transfer endpoints and evaluation ceilings passed
+validation. The pilot uses five directional positives and 48 syntenic controls.
+[Benchmark and limits](natural_hgt_benchmark_20261111.md).
+
 ## Compact tip partials in the shared native workspace (0.1.30-dev)
 
 With the default memory policy, shared native likelihood workspaces for

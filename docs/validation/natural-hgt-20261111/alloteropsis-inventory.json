@@ -1,0 +1,46 @@
+{
+  "archive_sha256": "3241141bc7e489d1c682ab8c85aa3b080f52095d8b65fcf5f852abccabcb42e7",
+  "workbook_sha256": "459ac3d73869d755b0ccb4ffee19b92791c9bbf6f93036e17701dea5628c9d61",
+  "archive_alignments": 179,
+  "archive_sequences": 11895,
+  "archive_scan_types": {
+    "P": 108,
+    "S": 71
+  },
+  "final_candidates": 168,
+  "final_blocks": 84,
+  "final_candidate_alignments": 168,
+  "final_candidates_with_alignment": 166,
+  "final_candidates_with_alignment_by_type": {
+    "P": 98,
+    "S": 68
+  },
+  "final_blocks_with_alignment": 82,
+  "final_candidates_missing_alignment": [
+    "LGT-037a",
+    "LGT-042a"
+  ],
+  "final_candidates_with_multiple_alignments": {
+    "LGT-009": [
+      "Alignments/ASEM_KWT3_06263.phy",
+      "Alignments/ASEM_KWT3_06264.phy"
+    ],
+    "LGT-026": [
+      "Alignments/ASEM_ZAM15-05-10_04719.phy",
+      "Alignments/ASEM_ZAM15-05-10_04720.phy"
+    ]
+  },
+  "archive_scan_only_alignments": 11,
+  "archive_candidates_split_after_scan": {
+    "ASEM_ZAM15-05-10_04117": [
+      "LGT-037",
+      "LGT-037b"
+    ],
+    "ASEM_ZAM15-05-10_42046": [
+      "LGT-042",
+      "LGT-042b"
+    ]
+  },
+  "final_alignments_with_one_reference_locus_tip": 164,
+  "final_alignments_with_primary_short_read_pass": 98
+}
