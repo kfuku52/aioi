@@ -1,7 +1,26 @@
+## 末端部分尤度を圧縮した公開版（0.1.30-dev、2026-11-11）
+
+公開するRelease実行物で常設5手法をApple M2 Max上で新規実行した。
+112入力・20家族、各60秒上限、1 CPU、aioi総評価上限50万。全560件成功。
+partial・failed・timeout・missing・再利用は0。RF・wall・RSSは家族を等しく重み付けした平均。
+
+| 手法 | 成功 / 予定 | RF ↓ | wall秒 ↓ | peak RSS MiB ↓ |
+|---|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 0.1300 | 0.1907 | 11.27 |
+| GeneRax_DTL | 112/112 | 0.0981 | 0.1981 | 11.31 |
+| aioi_DL | 112/112 | 0.1336 | 0.3006 | 6.66 |
+| aioi_DTL | 112/112 | 0.1046 | 0.3085 | 6.69 |
+| aioi_DTLX | 112/112 | 0.0866 | 0.9418 | 8.28 |
+
+大規模多カテゴリの省メモリ効果は、別の1,000〜1,200配列の尤度・枝長微分試験で測定した。
+[大規模計測](native_tip_compaction_20261111.md) ·
+[常設の全560行](validation/native-tip-compaction-20261111/standing-results.csv) ·
+[集計](validation/native-tip-compaction-20261111/standing-summary.json)。
+
 <!-- BEGIN BENCHMARK EVIDENCE PUBLICATION 20261029 -->
 The [0.1.28-dev evidence publication](benchmark_evidence_publication_20261029.md)
 adds the historical48-family, independent120-family and empirical200-family
-readouts measured with0.1.24-dev. The latest standing comparison immediately
+readouts measured with0.1.24-dev. The historical standing comparison immediately
 below is measured0.1.27-dev evidence. No0.1.28 timing rerun is claimed.
 <!-- END BENCHMARK EVIDENCE PUBLICATION 20261029 -->
 

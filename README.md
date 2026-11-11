@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.28-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.30-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -33,7 +33,10 @@ dated and undated DL/DTL/DTLX, sampling, origin, ascertainment and copy-label sc
 Default ML estimates applicable substitution/ASRV and shared DTL/X1 parameters; explicit fixed
 mode preserves supplied values. Numerical evaluation uses double precision with an
 independent CPU BEAGLE final check. LG/WAG AA likelihoods use fixed empirical Q
-with Gamma/+I fitting. JTT/codon likelihoods, FreeRate,
+with Gamma/+I fitting. The shared native root workspace stores one partial
+per tip and site for large multi-rate alignments under the default memory policy.
+[Paired memory and runtime measurements](docs/native_tip_compaction_20261111.md).
+JTT/codon likelihoods, FreeRate,
 MAP priors and resume remain unsupported (exit 3). Undated representative
 traceback is opt-in and independently re-scored.
 Experimental time inputs use `--species-units time` and optionally an age table, time-unit

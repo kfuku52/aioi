@@ -1,0 +1,150 @@
+{
+  "exact": true,
+  "inputs": {
+    "tree.nwk": "d2cfecc1801b035e2d2cbacfcccba9f472058fdca6c6ccada93d8ddc04185296",
+    "input.fasta": "930e1540cb3e01439be1de1bd78ae77c75f64d8daaef2a0cce5a9ed7e3255d0f",
+    "mapping.tsv": "c2f0aa100b7e714fc9fd585d0fb9699d61015ed0bb60e1dc63f9d8ee8985f20b"
+  },
+  "fixture": {
+    "seed": 2026111108,
+    "tips": 1000,
+    "sites": 96,
+    "tree": "balanced"
+  },
+  "command": [
+    "infer",
+    "--species-tree",
+    "tree.nwk",
+    "--gene-tree",
+    "tree.nwk",
+    "--alignment",
+    "input.fasta",
+    "--mapping",
+    "mapping.tsv",
+    "--datatype",
+    "dna",
+    "--model",
+    "HKY+G4+I",
+    "--reconciliation",
+    "none",
+    "--parameter-mode",
+    "fixed",
+    "--root-search",
+    "fixed",
+    "--root-support",
+    "off",
+    "--max-evaluations",
+    "200",
+    "--max-rounds",
+    "1",
+    "--threads",
+    "1"
+  ],
+  "run": {
+    "code": 6,
+    "scores": {
+      "feasible": true,
+      "log_sequence": -140324.4472856486,
+      "log_reconciliation": 0,
+      "log_ascertainment_correction": 0,
+      "log_parameter_prior": 0,
+      "objective_value": -140324.4472856486,
+      "objective_kind": "sequence_ml"
+    },
+    "model": {
+      "datatype": "dna",
+      "substitution": "HKY+G4+I",
+      "parameter_mode": "fixed",
+      "criterion": "ml",
+      "x_penalty": 0,
+      "eta_penalty_formula": "-lambda*eta_unnormalized",
+      "frequencies": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "exchangeabilities": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "kappa": 2,
+      "gamma_shape": 1,
+      "invariant_fraction": 0.1,
+      "category_rates": [
+        0,
+        0.15217086960517462,
+        0.529724284706058,
+        1.1111111111111096,
+        2.6514381790221018
+      ],
+      "category_weights": [
+        0.1,
+        0.225,
+        0.225,
+        0.225,
+        0.225
+      ],
+      "reconciliation": "none",
+      "dtl_mode": "none",
+      "discordance_model": "none",
+      "eta": null,
+      "observation_mode": "complete-assumption",
+      "ascertainment": "at-least-one",
+      "species_units": "topology",
+      "coalescent_lengths_used": false,
+      "origin": {
+        "mode": "uniform",
+        "includes_root_ancestor_branch": true
+      },
+      "dtl_parameters": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0.1,
+        "transfer": 0.1,
+        "loss": 0.1
+      }
+    },
+    "search": {
+      "seed": 0,
+      "exhaustive": false,
+      "stop_reason": "max-evaluations",
+      "evaluations": 200,
+      "accepted_moves": 0,
+      "branch_updates": 6,
+      "rounds": 0,
+      "root_search_mode": "fixed",
+      "root_scan": "all_edges_when_enabled",
+      "topology_moves": "spr",
+      "spr_radius": 0,
+      "candidate_refinements": 8,
+      "root_moves": 0,
+      "spr_moves": 0,
+      "root_candidates": 0,
+      "root_eta_profile_enabled": false,
+      "root_eta_evaluations": 0,
+      "topology_candidates": 0,
+      "stall_rescue_candidates": 0,
+      "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_native_root",
+      "local_msc_selected_extra": 0,
+      "local_msc_selection_rounds": 0,
+      "local_msc_profile_evaluations_charged": 0,
+      "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+      "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+      "parameter_warmup_round_cap": 5,
+      "final_verification_evaluations": 1,
+      "cache": "dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B",
+      "branch_trial_bounds": [
+        0,
+        10
+      ],
+      "initialized_branches": 0
+    },
+    "native_prepare_calls": 14
+  },
+  "output_tree_sha256": "0e4cf180acf1ba7afffa28ec28cd117e6b2727ed23b5748cf36ed062e5b55acd",
+  "trace_sha256": "6b504d410d2124d94c3999be2bf2837d141625fdae022063b4ee61469ee4f296"
+}

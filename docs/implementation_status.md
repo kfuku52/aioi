@@ -1,3 +1,14 @@
+## Compact tip partials in the shared native workspace (0.1.30-dev)
+
+With the default memory policy, shared native likelihood workspaces for
+alignments of at least 1,000 sequences and multiple rate categories store one
+partial per tip and site. The paired Release benchmark matched all 42 root
+and edge-profile outputs bit for bit. The five large multi-rate conditions
+reduced peak RSS by 30–42%. The versioned CLI passed the 1,000-tip budget-limited
+comparison, 99 Release checks with references, five Linux ARM64 sanitizer
+checks, and the installed version contract with an empty PATH.
+[Measurements and verification](native_tip_compaction_20261111.md).
+
 <!-- BEGIN BENCHMARK EVIDENCE PUBLICATION 20261029 -->
 ## Comparative benchmark evidence published as 0.1.28-dev (2026-10-29)
 

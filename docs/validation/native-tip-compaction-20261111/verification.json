@@ -1,0 +1,83 @@
+{
+  "base_commit": "8ae79ba4c819b4bec0899565437ccd585525adfc",
+  "version": "0.1.30-dev",
+  "macos_release_ctest": {
+    "passed": 99,
+    "total": 99,
+    "reference_enabled": true
+  },
+  "linux_arm64_clang": {
+    "passed": 5,
+    "total": 5,
+    "asan": true,
+    "ubsan": true,
+    "leak_detection": true
+  },
+  "x86_64_avx_compile": {
+    "passed": true,
+    "mode": "AppleClang cross-target syntax check"
+  },
+  "installed_empty_PATH": {
+    "passed": true,
+    "version_contract": true,
+    "initial_wrapper_issue": "Incorrect CMake variable name AIOI; rerun used AIOI_EXECUTABLE."
+  },
+  "workspace_transcript": {
+    "matched": 18,
+    "sha256": "da5c6fc9aa79cb3445cfa6097e1375061659af3561a4f87f96621bc79a008125"
+  },
+  "original_spec_bundle": {
+    "entries_verified": 21,
+    "manifest_matches_base": true
+  },
+  "cli_check": "cli-large.json",
+  "paired_timings": "paired.json",
+  "candidate_executable_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "candidate_source_sha256": "c973ddc179630885fd0932884f523c03c0112b4c93c9819115ec897b27f52ccc",
+  "standing": {
+    "methods": {
+      "GeneRax_DL": 112,
+      "GeneRax_DTL": 112,
+      "aioi_DL": 112,
+      "aioi_DTL": 112,
+      "aioi_DTLX": 112
+    },
+    "statuses": {
+      "success": 560
+    },
+    "reuse": 0,
+    "inputs": 112,
+    "independent_families": 20,
+    "engine_inventory": {
+      "aioi": {
+        "sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+        "libraries": {
+          "libhmsbeagle-cpu.41.so": "66602857c2fbb43d5f9b662e769c1133d01dd24b49d2e08e6690d98e4e6a79b3",
+          "libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+        }
+      },
+      "GeneRax": {
+        "sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+        "libraries": {}
+      }
+    },
+    "host": {
+      "platform": "macOS-27.0.1-arm64-arm-64bit",
+      "processor": "Apple M2 Max",
+      "threads": 1,
+      "environment": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+    },
+    "runner_sha256": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "runner_config_relocated_sha256": "0e9804ecd03d2ec15396983026164fdc891db01d84804094b530a9bfc251a750",
+    "result_sha256": "ecd83e74f34ec439756207200856e30dc5b8607dfa309006d5fdb66f2b258777",
+    "wall_cap_seconds": 60,
+    "aioi_total_evaluation_cap": 500000,
+    "collector_csv_sha256": "d46010bbe7706368eaa5246019b1249a3b6c57aa00c767fbc9b2cc71fb5411fd",
+    "published_csv_line_endings": "LF"
+  }
+}

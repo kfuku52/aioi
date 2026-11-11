@@ -78,5 +78,16 @@ int main() {try {
             }
             std::cout<<model<<' '<<phase<<' '<<bits.size()<<' '<<aioi::sha256(bits)<<'\n';
         }
+        // Consecutive views use the partial traversal instead of checking every
+        // row. Interleave a public tree to exercise the layout check on return.
+        aioi::NniCandidates moves(tree);
+        aioi::SequenceLikelihood independent(alignment,substitution,false);
+        for(unsigned i=0;i<3;++i) {
+            if(!moves.next()) throw std::runtime_error("Missing consecutive NNI");
+            const double value=likelihood.evaluate(moves.view());
+            near(value,independent.evaluate(moves.tree()));
+            if(i==1) near(likelihood.evaluate(tree),independent.evaluate(tree));
+        }
+        near(likelihood.evaluate(tree),independent.evaluate(tree));
     }
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

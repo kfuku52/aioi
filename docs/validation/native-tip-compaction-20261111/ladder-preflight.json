@@ -1,0 +1,312 @@
+{
+  "note": "The initial 1000-tip pure ladder hit the existing Newick nesting limit of 512 in both versions. The replacement fixture joins four 250-tip ladders with a balanced backbone. All cells were rerun with the updated shared probe source.",
+  "old_probe_sha256": "8dd81884ce9e67c16272cca86683e6d4883d3bd8a0f73c2b7770dd4bbf5d8bfd",
+  "initial_ladder": {
+    "label": "1000-tip ladder LG",
+    "parameters": [
+      1000,
+      480,
+      "LG+G4+I",
+      "ladder",
+      2026111179
+    ],
+    "exact": false,
+    "ratios": {},
+    "medians": {
+      "base": {
+        "wall_seconds": 0.014154624659568071,
+        "cpu_seconds": 0.012657,
+        "peak_RSS_bytes": 8830976
+      },
+      "candidate": {
+        "wall_seconds": 0.013959582895040512,
+        "cpu_seconds": 0.012431,
+        "peak_RSS_bytes": 8814592
+      }
+    },
+    "rows": [
+      {
+        "warmup": true,
+        "order": [
+          "base",
+          "candidate"
+        ],
+        "base": {
+          "argv": [
+            "probe-base",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.014353292062878609,
+          "cpu_seconds": 0.012903999999999999,
+          "peak_RSS_bytes": 8830976,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        },
+        "candidate": {
+          "argv": [
+            "probe-candidate",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.01449637534096837,
+          "cpu_seconds": 0.012839,
+          "peak_RSS_bytes": 8814592,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        }
+      },
+      {
+        "warmup": false,
+        "order": [
+          "candidate",
+          "base"
+        ],
+        "candidate": {
+          "argv": [
+            "probe-candidate",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.014240041840821505,
+          "cpu_seconds": 0.012641,
+          "peak_RSS_bytes": 8798208,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        },
+        "base": {
+          "argv": [
+            "probe-base",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.013948124833405018,
+          "cpu_seconds": 0.012523999999999999,
+          "peak_RSS_bytes": 8830976,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        }
+      },
+      {
+        "warmup": false,
+        "order": [
+          "base",
+          "candidate"
+        ],
+        "base": {
+          "argv": [
+            "probe-base",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.014154624659568071,
+          "cpu_seconds": 0.012657,
+          "peak_RSS_bytes": 8994816,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        },
+        "candidate": {
+          "argv": [
+            "probe-candidate",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.013768167234957218,
+          "cpu_seconds": 0.012409,
+          "peak_RSS_bytes": 8814592,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        }
+      },
+      {
+        "warmup": false,
+        "order": [
+          "candidate",
+          "base"
+        ],
+        "candidate": {
+          "argv": [
+            "probe-candidate",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.013907500077039003,
+          "cpu_seconds": 0.012384,
+          "peak_RSS_bytes": 8798208,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        },
+        "base": {
+          "argv": [
+            "probe-base",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.01370341656729579,
+          "cpu_seconds": 0.012465,
+          "peak_RSS_bytes": 8830976,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        }
+      },
+      {
+        "warmup": false,
+        "order": [
+          "base",
+          "candidate"
+        ],
+        "base": {
+          "argv": [
+            "probe-base",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.014246500097215176,
+          "cpu_seconds": 0.012737,
+          "peak_RSS_bytes": 8830976,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        },
+        "candidate": {
+          "argv": [
+            "probe-candidate",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.013959582895040512,
+          "cpu_seconds": 0.012431,
+          "peak_RSS_bytes": 8814592,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        }
+      },
+      {
+        "warmup": false,
+        "order": [
+          "candidate",
+          "base"
+        ],
+        "candidate": {
+          "argv": [
+            "probe-candidate",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.014384415931999683,
+          "cpu_seconds": 0.01276,
+          "peak_RSS_bytes": 8814592,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        },
+        "base": {
+          "argv": [
+            "probe-base",
+            "1000",
+            "480",
+            "LG+G4+I",
+            "ladder",
+            "2026111179"
+          ],
+          "exit_code": 1,
+          "timed_out": false,
+          "wall_seconds": 0.01441774982959032,
+          "cpu_seconds": 0.012861000000000001,
+          "peak_RSS_bytes": 8863744,
+          "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+          "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+          "stdout": "",
+          "stderr": "Newick nesting exceeds the M0 parser limit of 512",
+          "status": "failed"
+        }
+      }
+    ]
+  }
+}

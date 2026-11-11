@@ -1,0 +1,2218 @@
+{
+  "base_commit": "8ae79ba4c819b4bec0899565437ccd585525adfc",
+  "candidate_version": "0.1.30-dev",
+  "machine": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "engines": {
+    "base": {
+      "native_sha256": "161728bf6c11d6d90347c5d8bc65d1142bc67921ea0e9ca4662b452f1ed1f14f",
+      "core_sha256": "3788619640a9e005d76c8c4caf4feaf898b07d2fc46bc8520b6bd5b116068380",
+      "probe_sha256": "34516e0f60b28b033a1c3323936a3995e55b3c01bdbbca7ba826ec2afef3bbf9"
+    },
+    "candidate": {
+      "native_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+      "core_sha256": "11f37df013471b8bf9ea7e72831576d923ab5863ce356511a5b7fc8560e33ebd",
+      "probe_sha256": "ad289164d574c19e33282d8c21d8f5439a44b39014f53545de133c943412fd2a"
+    }
+  },
+  "repeats": 5,
+  "warmups": 1,
+  "probe_sha256": "4fdf28cd29166b88a057441f3f2258b81122b75a96f02c8d3658433e55755b3e",
+  "harness_sha256": "3a128ccfc4e3c49986f7ab4905f4950c6024c2dc3eaa919529c1d92ba6a47521",
+  "protocol": "serial 1 CPU, 90 s cap, 6 GiB peak RSS limit, root score and 3 branch profiles with derivatives; per-cell warmup and alternating paired order",
+  "cells": [
+    {
+      "label": "1000-tip LG",
+      "parameters": [
+        1000,
+        768,
+        "LG+G4+I",
+        "balanced",
+        2026111101
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 0.7576559390527289,
+        "cpu_seconds": 0.8309940457737821,
+        "peak_RSS_bytes": 0.6240785344135464
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 0.8511868747882545,
+          "cpu_seconds": 0.8139859999999999,
+          "peak_RSS_bytes": 1346355200
+        },
+        "candidate": {
+          "wall_seconds": 0.6535341669805348,
+          "cpu_seconds": 0.645713,
+          "peak_RSS_bytes": 840548352
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.5685667502693832,
+            "cpu_seconds": 0.85352,
+            "peak_RSS_bytes": 1335984128,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.8663246668875217,
+            "cpu_seconds": 0.6603589999999999,
+            "peak_RSS_bytes": 840564736,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6449067909270525,
+            "cpu_seconds": 0.6344749999999999,
+            "peak_RSS_bytes": 839860224,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.8511868747882545,
+            "cpu_seconds": 0.8139859999999999,
+            "peak_RSS_bytes": 1346273280,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.7641309578903019,
+            "cpu_seconds": 0.761218,
+            "peak_RSS_bytes": 1346355200,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6535341669805348,
+            "cpu_seconds": 0.645713,
+            "peak_RSS_bytes": 841318400,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6322095417417586,
+            "cpu_seconds": 0.6237459999999999,
+            "peak_RSS_bytes": 839876608,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.9050404587760568,
+            "cpu_seconds": 0.8299859999999999,
+            "peak_RSS_bytes": 1346519040,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.7153524998575449,
+            "cpu_seconds": 0.7131689999999999,
+            "peak_RSS_bytes": 1346863104,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6592017919756472,
+            "cpu_seconds": 0.6514479999999999,
+            "peak_RSS_bytes": 840548352,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.7149889171123505,
+            "cpu_seconds": 0.699633,
+            "peak_RSS_bytes": 842481664,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.1582532497122884,
+            "cpu_seconds": 0.841923,
+            "peak_RSS_bytes": 1343242240,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 aioi-native-double-shared ad4590e4b495f6cf425e1d2948afc915079217d64ebf9bf40063b5fae798a9c9",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "label": "1000-tip GTR",
+      "parameters": [
+        1000,
+        1536,
+        "GTR+G4+I",
+        "balanced",
+        2026111101
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 0.8606034697706945,
+        "cpu_seconds": 0.8466405824201632,
+        "peak_RSS_bytes": 0.6131972478228858
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 0.227461707778275,
+          "cpu_seconds": 0.225679,
+          "peak_RSS_bytes": 645316608
+        },
+        "candidate": {
+          "wall_seconds": 0.1968655837699771,
+          "cpu_seconds": 0.19211599999999998,
+          "peak_RSS_bytes": 395706368
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.18531445786356926,
+            "cpu_seconds": 0.181942,
+            "peak_RSS_bytes": 395575296,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.22325683292001486,
+            "cpu_seconds": 0.21312599999999998,
+            "peak_RSS_bytes": 647790592,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.2258672914467752,
+            "cpu_seconds": 0.21960599999999997,
+            "peak_RSS_bytes": 645398528,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.1968655837699771,
+            "cpu_seconds": 0.19410499999999997,
+            "peak_RSS_bytes": 395608064,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.200420499779284,
+            "cpu_seconds": 0.19280799999999998,
+            "peak_RSS_bytes": 396886016,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.23448754101991653,
+            "cpu_seconds": 0.230897,
+            "peak_RSS_bytes": 645316608,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.227461707778275,
+            "cpu_seconds": 0.225679,
+            "peak_RSS_bytes": 645283840,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.19441004237160087,
+            "cpu_seconds": 0.191069,
+            "peak_RSS_bytes": 395608064,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.19786912528797984,
+            "cpu_seconds": 0.19211599999999998,
+            "peak_RSS_bytes": 395837440,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.22991904197260737,
+            "cpu_seconds": 0.227888,
+            "peak_RSS_bytes": 645300224,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.22568208305165172,
+            "cpu_seconds": 0.22087099999999998,
+            "peak_RSS_bytes": 645316608,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1536",
+              "GTR+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.1949970000423491,
+            "cpu_seconds": 0.187598,
+            "peak_RSS_bytes": 395706368,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1487 4 5 aioi-native-double-shared 5485b93b03c206d0e2b9c77aa186f2f79e02e77c9f1bf2523338de3702a0ac8e",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "label": "1000-tip WAG",
+      "parameters": [
+        1000,
+        1056,
+        "WAG+G8+I",
+        "balanced",
+        2026111179
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 0.8991010036002371,
+        "cpu_seconds": 0.8977382806031494,
+        "peak_RSS_bytes": 0.5779539316440601
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 1.6542388750240207,
+          "cpu_seconds": 1.6486129999999999,
+          "peak_RSS_bytes": 3269804032
+        },
+        "candidate": {
+          "wall_seconds": 1.4873278327286243,
+          "cpu_seconds": 1.4836569999999998,
+          "peak_RSS_bytes": 1889796096
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 2.053036707919091,
+            "cpu_seconds": 1.847924,
+            "peak_RSS_bytes": 3269607424,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.5021126247011125,
+            "cpu_seconds": 1.4919959999999999,
+            "peak_RSS_bytes": 1887961088,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.4873278327286243,
+            "cpu_seconds": 1.4800229999999999,
+            "peak_RSS_bytes": 1889157120,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.6542388750240207,
+            "cpu_seconds": 1.6486129999999999,
+            "peak_RSS_bytes": 3269558272,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.759897209238261,
+            "cpu_seconds": 1.7149059999999998,
+            "peak_RSS_bytes": 3275653120,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.4968586252070963,
+            "cpu_seconds": 1.492367,
+            "peak_RSS_bytes": 1889714176,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.4811235410161316,
+            "cpu_seconds": 1.476866,
+            "peak_RSS_bytes": 1889796096,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.635336833074689,
+            "cpu_seconds": 1.6292389999999999,
+            "peak_RSS_bytes": 3269804032,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.6699516251683235,
+            "cpu_seconds": 1.666647,
+            "peak_RSS_bytes": 3271933952,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.4880152908153832,
+            "cpu_seconds": 1.4836569999999998,
+            "peak_RSS_bytes": 1892417536,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.4864361248910427,
+            "cpu_seconds": 1.484186,
+            "peak_RSS_bytes": 1892483072,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "1056",
+              "WAG+G8+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 1.6271528326906264,
+            "cpu_seconds": 1.622271,
+            "peak_RSS_bytes": 3269623808,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1022 20 9 aioi-native-double-shared 3bb7ab60f2f7ce60cb44eab383eb9a854911a41b627493fe0f78acb864527cbd",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "label": "1200-tip GTR",
+      "parameters": [
+        1200,
+        1104,
+        "GTR+G4+I",
+        "balanced",
+        2026111179
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 0.8288890591517262,
+        "cpu_seconds": 0.8344370500859052,
+        "peak_RSS_bytes": 0.6134137373143109
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 0.18898570770397782,
+          "cpu_seconds": 0.182823,
+          "peak_RSS_bytes": 556974080
+        },
+        "candidate": {
+          "wall_seconds": 0.15737229213118553,
+          "cpu_seconds": 0.153575,
+          "peak_RSS_bytes": 341671936
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.15990179078653455,
+            "cpu_seconds": 0.15502,
+            "peak_RSS_bytes": 343195648,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.19030241668224335,
+            "cpu_seconds": 0.18367499999999998,
+            "peak_RSS_bytes": 556941312,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.1902177077718079,
+            "cpu_seconds": 0.187209,
+            "peak_RSS_bytes": 557023232,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.15737229213118553,
+            "cpu_seconds": 0.15582,
+            "peak_RSS_bytes": 341590016,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.15315862512215972,
+            "cpu_seconds": 0.14879499999999998,
+            "peak_RSS_bytes": 341671936,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.18715524999424815,
+            "cpu_seconds": 0.182823,
+            "peak_RSS_bytes": 558219264,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.1909667500294745,
+            "cpu_seconds": 0.18392399999999998,
+            "peak_RSS_bytes": 556974080,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.158290249761194,
+            "cpu_seconds": 0.153473,
+            "peak_RSS_bytes": 341655552,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.1595823341049254,
+            "cpu_seconds": 0.153691,
+            "peak_RSS_bytes": 343736320,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.18898570770397782,
+            "cpu_seconds": 0.182803,
+            "peak_RSS_bytes": 556941312,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.1855541248805821,
+            "cpu_seconds": 0.180502,
+            "peak_RSS_bytes": 556974080,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1200",
+              "1104",
+              "GTR+G4+I",
+              "balanced",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.15651945816352963,
+            "cpu_seconds": 0.153575,
+            "peak_RSS_bytes": 341671936,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "1069 4 5 aioi-native-double-shared 615fff616821ae3e37a8016e8e89a23d2d330680e5ac9df60b019e5ff3f2b5f3",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "label": "1000-tip bounded-ladder LG",
+      "parameters": [
+        1000,
+        480,
+        "LG+G4+I",
+        "ladder",
+        2026111179
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 0.9566031007225697,
+        "cpu_seconds": 0.9454434868602667,
+        "peak_RSS_bytes": 0.6986615857943809
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 0.6673983749933541,
+          "cpu_seconds": 0.6591859999999999,
+          "peak_RSS_bytes": 1049083904
+        },
+        "candidate": {
+          "wall_seconds": 0.627390209119767,
+          "cpu_seconds": 0.618708,
+          "peak_RSS_bytes": 732954624
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6509074158966541,
+            "cpu_seconds": 0.6445639999999999,
+            "peak_RSS_bytes": 1048641536,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6245154580101371,
+            "cpu_seconds": 0.6176379999999999,
+            "peak_RSS_bytes": 732594176,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.7467308342456818,
+            "cpu_seconds": 0.6071259999999999,
+            "peak_RSS_bytes": 732594176,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6710299174301326,
+            "cpu_seconds": 0.6591859999999999,
+            "peak_RSS_bytes": 1048821760,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6726885423995554,
+            "cpu_seconds": 0.668553,
+            "peak_RSS_bytes": 1049083904,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.629427082836628,
+            "cpu_seconds": 0.614209,
+            "peak_RSS_bytes": 732954624,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6235696668736637,
+            "cpu_seconds": 0.620796,
+            "peak_RSS_bytes": 732610560,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6478883749805391,
+            "cpu_seconds": 0.6364249999999999,
+            "peak_RSS_bytes": 1049133056,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6673983749933541,
+            "cpu_seconds": 0.6592979999999999,
+            "peak_RSS_bytes": 1049116672,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.627390209119767,
+            "cpu_seconds": 0.623329,
+            "peak_RSS_bytes": 733036544,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6218419577926397,
+            "cpu_seconds": 0.618708,
+            "peak_RSS_bytes": 734101504,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "480",
+              "LG+G4+I",
+              "ladder",
+              "2026111179"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.6500522079877555,
+            "cpu_seconds": 0.6390279999999999,
+            "peak_RSS_bytes": 1049083904,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "465 20 5 aioi-native-double-shared fccd01bc02d7bee9a525d1f6b52a17291d0ab62a04db97ebd3a01b6b88b65c88",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "label": "300-tip LG control",
+      "parameters": [
+        300,
+        768,
+        "LG+G4+I",
+        "balanced",
+        2026111101
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 1.00984558106753,
+        "cpu_seconds": 0.9671798360881726,
+        "peak_RSS_bytes": 0.9996347532301512
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 0.4509700001217425,
+          "cpu_seconds": 0.44590699999999994,
+          "peak_RSS_bytes": 717373440
+        },
+        "candidate": {
+          "wall_seconds": 0.4620766253210604,
+          "cpu_seconds": 0.43807799999999997,
+          "peak_RSS_bytes": 716898304
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.43367566587403417,
+            "cpu_seconds": 0.422801,
+            "peak_RSS_bytes": 717406208,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.4380581662990153,
+            "cpu_seconds": 0.427299,
+            "peak_RSS_bytes": 716587008,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.45023745810613036,
+            "cpu_seconds": 0.437435,
+            "peak_RSS_bytes": 716980224,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.4620766253210604,
+            "cpu_seconds": 0.443926,
+            "peak_RSS_bytes": 719634432,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.4318760419264436,
+            "cpu_seconds": 0.42992899999999995,
+            "peak_RSS_bytes": 717455360,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.4509700001217425,
+            "cpu_seconds": 0.44590699999999994,
+            "peak_RSS_bytes": 717717504,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.44235570915043354,
+            "cpu_seconds": 0.439295,
+            "peak_RSS_bytes": 718028800,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.44671095814555883,
+            "cpu_seconds": 0.43807799999999997,
+            "peak_RSS_bytes": 716800000,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.4753246670588851,
+            "cpu_seconds": 0.43499299999999996,
+            "peak_RSS_bytes": 716718080,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.4544489588588476,
+            "cpu_seconds": 0.449754,
+            "peak_RSS_bytes": 716849152,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.5322690419852734,
+            "cpu_seconds": 0.49190199999999995,
+            "peak_RSS_bytes": 717373440,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "300",
+              "768",
+              "LG+G4+I",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.47364591620862484,
+            "cpu_seconds": 0.462017,
+            "peak_RSS_bytes": 716898304,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "744 20 5 4.1.0 (PRE-RELEASE):CPU (arm64):CPU-Double e54aebb31f9dbb0fe5a4f4ef95be79023069e957eae9f0fad249285364bf278f",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    },
+    {
+      "label": "1000-tip JC control",
+      "parameters": [
+        1000,
+        512,
+        "JC",
+        "balanced",
+        2026111101
+      ],
+      "exact": true,
+      "ratios": {
+        "wall_seconds": 1.0182539262275276,
+        "cpu_seconds": 1.004675373250631,
+        "peak_RSS_bytes": 1.0027075812274369
+      },
+      "medians": {
+        "base": {
+          "wall_seconds": 0.032989040948450565,
+          "cpu_seconds": 0.031332,
+          "peak_RSS_bytes": 54460416
+        },
+        "candidate": {
+          "wall_seconds": 0.03345337510108948,
+          "cpu_seconds": 0.031004,
+          "peak_RSS_bytes": 54673408
+        }
+      },
+      "rows": [
+        {
+          "warmup": true,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.03393229190260172,
+            "cpu_seconds": 0.031581,
+            "peak_RSS_bytes": 54689792,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.035352165810763836,
+            "cpu_seconds": 0.031878,
+            "peak_RSS_bytes": 55066624,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.0348149579949677,
+            "cpu_seconds": 0.032233,
+            "peak_RSS_bytes": 54706176,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.0335062500089407,
+            "cpu_seconds": 0.032083,
+            "peak_RSS_bytes": 54460416,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.034925667103379965,
+            "cpu_seconds": 0.031952,
+            "peak_RSS_bytes": 54575104,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.033947082702070475,
+            "cpu_seconds": 0.031689999999999996,
+            "peak_RSS_bytes": 54673408,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.03345337510108948,
+            "cpu_seconds": 0.031004,
+            "peak_RSS_bytes": 55214080,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.03285366669297218,
+            "cpu_seconds": 0.030577999999999998,
+            "peak_RSS_bytes": 54444032,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "base",
+            "candidate"
+          ],
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.032989040948450565,
+            "cpu_seconds": 0.031332,
+            "peak_RSS_bytes": 54460416,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          },
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.03296962473541498,
+            "cpu_seconds": 0.030801999999999996,
+            "peak_RSS_bytes": 54607872,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          }
+        },
+        {
+          "warmup": false,
+          "order": [
+            "candidate",
+            "base"
+          ],
+          "candidate": {
+            "argv": [
+              "probe-candidate",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.03317270800471306,
+            "cpu_seconds": 0.030966,
+            "peak_RSS_bytes": 54525952,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          },
+          "base": {
+            "argv": [
+              "probe-base",
+              "1000",
+              "512",
+              "JC",
+              "balanced",
+              "2026111101"
+            ],
+            "exit_code": 0,
+            "timed_out": false,
+            "wall_seconds": 0.03227154165506363,
+            "cpu_seconds": 0.030517,
+            "peak_RSS_bytes": 54689792,
+            "measurement": "blocking-wait4-child-and-waited-descendants-deadline-timer",
+            "rss_definition": "command maximum; not sum of concurrent descendant RSS",
+            "stdout": "496 4 1 aioi-native-double-shared 5e93d1afa7ad656427601b720fb8a27ac2752fcb12733b91c9afa297246e7b0c",
+            "stderr": "",
+            "status": "success"
+          }
+        }
+      ]
+    }
+  ]
+}
