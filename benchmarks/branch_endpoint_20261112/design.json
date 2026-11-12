@@ -1,0 +1,9 @@
+{
+  "candidate": "Reuse the exact scalar likelihood at the two branch bounds within one prepared branch profile when the Brent fallback asks for a value already tested after Newton. Preserve the logical evaluation debit, callback order, incumbent checks, and verification.",
+  "baseline": "22ce696; production native source remains 56ccc418",
+  "baseline_profile": "Run all three models on the first three selected families with timing instrumentation before editing source.",
+  "development_inputs": "Largest 12 YGOB follow-up families by leaves times alignment sites, ties by family ID. Sealed WAG alignment, species tree and starting tree; fresh aioi DL/DTL/DTLX. Source cohort docs/validation/locuskit-synteny-real-yeast-20261112/evidence.zip.",
+  "execution": "One CPU, same CLI commands/caps (180 s, 6 GiB and 500000 total evaluations), one family at a time, alternating before/after order over three paired repetitions. Separate profiled runs measure edge_evaluate calls and exclusive time. Same local arm64 machine and Release flags.",
+  "exactness": "Require identical exit status, final sequence/reconciliation scores, rooted tree with lengths, fitted model, representative history, logical evaluation count and complete search trace. No numerical tolerance for paired output equivalence.",
+  "adopt_if": "Require fewer actual edge_evaluate calls in the measured profiling panel and at least a 2 percent median paired CPU improvement over all successful runs, no family-model median CPU regression above 10 percent, and zero output mismatch or additional unsuccessful cases. Refresh the standing five-method benchmark and run the numeric/reference/sanitizer checks before adopting."
+}

@@ -29,8 +29,17 @@ jointの改善幅は0.0130〜1.9078 natで、同じDTLモデル内の探索の�
 [集計](validation/dtl-boundary-20261112/summary.json) ·
 [家族別記録](validation/dtl-boundary-20261112/rows.jsonl.gz)
 
+## 2. 枝長探索での端点再評価
+
+Newton後に0と10の枝長を確認し、Brentへ移る場合に同じ枝長をもう一度
+採点している。準備済みの同じ枝プロファイル内で端点の値を再利用する
+候補を登録した。論理評価数、候補順、メモリ監視、全尤度での採否を揃える。
+[事前計画](../benchmarks/branch_endpoint_20261112/design.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
 先行のシンテニー結果はローカルコミット `886ca85` に保存済み。
-各検討の途中ではこの節と実行ログを照合し、同じ比較の二重実行を避ける。
+DTL初期化の開発検証は `22ce696` で完了した。
+端点候補の凍結基準・計測ログは
+`/private/tmp/aioi-branch-endpoint-20261112.3EazZwC6`。同じ比較の二重実行を避ける。
