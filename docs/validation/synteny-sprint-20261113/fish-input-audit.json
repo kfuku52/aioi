@@ -1,0 +1,66 @@
+{
+  "atlas_sha256": "e7a6791b243e94d48171b5a32d0692e5cddd64cd143ce95dc442f90e18557f58",
+  "outgroup_gff_sha256": "a714931a35265672de580e32ca87392eaa139547a306f1439db6928db72b080d",
+  "species": {
+    "Danio.rerio": {
+      "assembly": "GRCz11",
+      "protein_filename": "Danio_rerio.GRCz11.pep.all.fa.gz",
+      "protein_sha256": "d1bb709f9e8840783b78c6132d2b86dabbb2b63b434bcba098ed6aaa962ae76a",
+      "protein_records": 52089,
+      "protein_gene_ids": 30313,
+      "protein_genes_multiple_isoforms": 12676,
+      "coordinate_gene_ids": 25606,
+      "coordinate_genes_multiple_loci": 0,
+      "unique_coordinate_and_protein": 25592,
+      "protein_without_unique_coordinate": 4721
+    },
+    "Gasterosteus.aculeatus": {
+      "assembly": "BROADS1",
+      "protein_filename": "Gasterosteus_aculeatus.BROADS1.pep.all.fa.gz",
+      "protein_sha256": "25ad36165ac1627090a2f0f01684f25f6ae043491c9a067fbaf56753acd25315",
+      "protein_records": 27576,
+      "protein_gene_ids": 20787,
+      "protein_genes_multiple_isoforms": 5289,
+      "coordinate_gene_ids": 20787,
+      "coordinate_genes_multiple_loci": 0,
+      "unique_coordinate_and_protein": 20787,
+      "protein_without_unique_coordinate": 0
+    },
+    "Oryzias.latipes": {
+      "assembly": "ASM223467v1",
+      "protein_filename": "Oryzias_latipes.ASM223467v1.pep.all.fa.gz",
+      "protein_sha256": "56f84fb32da06783c23592e05dea0330e431d72cb3d530791c280eb695fe639c",
+      "protein_records": 37468,
+      "protein_gene_ids": 23622,
+      "protein_genes_multiple_isoforms": 8284,
+      "coordinate_gene_ids": 23622,
+      "coordinate_genes_multiple_loci": 0,
+      "unique_coordinate_and_protein": 23622,
+      "protein_without_unique_coordinate": 0
+    },
+    "Tetraodon.nigroviridis": {
+      "assembly": "TETRAODON8",
+      "protein_filename": "Tetraodon_nigroviridis.TETRAODON8.pep.all.fa.gz",
+      "protein_sha256": "ca100ad6aaedbff9877aa69020fefd8b44a9cf7d8a02d58d43a70c15eb42b9e1",
+      "protein_records": 23118,
+      "protein_gene_ids": 19602,
+      "protein_genes_multiple_isoforms": 2702,
+      "coordinate_gene_ids": 19602,
+      "coordinate_genes_multiple_loci": 0,
+      "unique_coordinate_and_protein": 19602,
+      "protein_without_unique_coordinate": 0
+    },
+    "Lepisosteus.oculatus": {
+      "assembly": "LepOcu1",
+      "protein_filename": "Lepisosteus_oculatus.LepOcu1.pep.all.fa.gz",
+      "protein_sha256": "2b3d67a9dde7d1efdcef3ce0a7b1292842fad5ef2a4dd431e8e756f93db04c15",
+      "protein_records": 22483,
+      "protein_gene_ids": 18341,
+      "protein_genes_multiple_isoforms": 3784,
+      "coordinate_gene_ids": 18341,
+      "coordinate_genes_multiple_loci": 0,
+      "unique_coordinate_and_protein": 18341,
+      "protein_without_unique_coordinate": 0
+    }
+  }
+}

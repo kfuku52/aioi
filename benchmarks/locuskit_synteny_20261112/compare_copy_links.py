@@ -24,7 +24,32 @@ def has_block(left, right):
     return same_side == {-1, 1}
 
 
-def copy_links(context, mapping, rename, outgroups, *, require_block=False):
+def reference_predictions(groups, usable, mapping, candidates):
+    votes = defaultdict(set)
+    for left, right in usable:
+        assignments = {}
+        support = defaultdict(set)
+        for gene in candidates:
+            if mapping[gene] == mapping[left]:
+                continue
+            matches = []
+            for reference, alternative in ((left, right), (right, left)):
+                alternative_groups = set.union(*groups[alternative])
+                if all((query & side) - alternative_groups for query, side in
+                       zip(groups[gene], groups[reference], strict=True)):
+                    matches.append(reference)
+            if len(matches) == 1:
+                assignments[gene] = matches[0]
+                support[matches[0]].add(mapping[gene])
+        if min(len(support[left]), len(support[right])) >= 2:
+            for a, b in combinations(assignments, 2):
+                if mapping[a] != mapping[b]:
+                    votes[pair(a, b)].add(assignments[a] != assignments[b])
+    return {p: next(iter(values)) for p, values in votes.items() if len(values) == 1}
+
+
+def copy_links(context, mapping, rename, outgroups, *, require_block=False,
+               allow_single_copy_queries=False):
     species = defaultdict(list)
     for gene, taxon in sorted(mapping.items()):
         if gene not in outgroups:
@@ -64,6 +89,9 @@ def copy_links(context, mapping, rename, outgroups, *, require_block=False):
                 or physical[a] in neighbors[b] or physical[b] in neighbors[a]):
             continue
         usable.append(genes)
+
+    if allow_single_copy_queries:
+        return reference_predictions(groups, usable, mapping, observed - set(outgroups)), len(usable)
 
     def supports(a, b, a_other, b_other):
         other = set.union(*groups[a_other], *groups[b_other])
