@@ -4,6 +4,7 @@ from collections import Counter
 from io import StringIO
 import json
 from pathlib import Path
+from statistics import median
 import sys
 
 from Bio import Phylo
@@ -56,10 +57,17 @@ def summarize(root, cohort):
         statuses = Counter(row["status"] for row in selected)
         success = statuses["success"]
         positives = sum(bool(row["transfers"]) for row in selected if row["status"] == "success")
+        estimate = binomtest(positives, success).proportion_ci(.95, method="exact") if success else None
+        resource_medians = {
+            metric: median(row[metric] for row in selected if row["status"] == "success")
+            for metric in ("wall_seconds", "cpu_seconds", "peak_rss_bytes")
+        } if success else None
         counts[method] = {
             "statuses": dict(statuses), "false_positives": positives, "completed": success,
             "scheduled": n, "completed_fpr": positives / success if success else None,
+            "completed_fpr_exact_95_percent_interval": [estimate.low, estimate.high] if estimate else None,
             "scheduled_fpr_range": [positives / n, (positives + n - success) / n],
+            "completed_resource_medians": resource_medians,
         }
 
     pair = Counter()
