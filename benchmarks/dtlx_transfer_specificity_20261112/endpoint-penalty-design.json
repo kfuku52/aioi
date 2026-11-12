@@ -1,0 +1,6 @@
+{
+  "purpose": "Check whether the fixed-state likelihood cost distinguishes eta-one alternative histories that recover more true T2 events. This is a readout of the completed studies.",
+  "population": "DTL and DTLX generated families with an exact eta-one fit and a feasible fixed-state eta-zero alternative. Compare the original development and independent prospective panels.",
+  "outcome": "A beneficial family has a larger count of correctly recovered directional T2 events under its eta-zero alternative. The predictor is the alternate minus fitted joint log-likelihood on the same tree and D/T/L rates, with larger values expected to favor the alternative.",
+  "analysis": "Compute family-level AUC in each panel using pairwise ranking with half credit for ties. Give a 95% stratified bootstrap interval using 10000 draws and seed 5111226. Report the two group sizes and medians. Do not select or fit an objective cutoff."
+}

@@ -472,6 +472,16 @@ DLの偽陽性家族が1件増え、事前の偽陽性基準に届かなかっ�
 [独立確認の対応集計](validation/dtlx-eta-endpoint-confirmation-20261112/endpoint-summary.json) ·
 [全6手法](validation/dtlx-eta-endpoint-confirmation-20261112/six-method-summary.json)
 
+## 20. 目的値差から代替転移リストの有効性を予測できるか
+
+η=1で代替状態が有限だったDTL・DTLX生成家族について、代替状態のjoint尤度の低下幅が、
+正解T2が増える家族を識別できるか調べた。開発33家族のAUCは0.505（95%区間0.296～0.713）、
+独立34家族では0.443（0.237～0.652）。どちらも0.5を含む。独立群では正解が増えた
+11家族の目的値差の中央値が−3.65 nat、残る23家族では−2.49 natだった。
+この試験では、目的値差による代替リストの選別を支持する精度を確認できなかった。
+[事前計画](../benchmarks/dtlx_transfer_specificity_20261112/endpoint-penalty-design.json) ·
+[全家族とAUC](validation/dtlx-eta-endpoint-penalty-20261112/summary.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -507,4 +517,5 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-transfer-specificity-crossed-20261112.f59niTjA` に保存した。
 η=1の代替転移リストは独立確認を完了し、偽陽性基準未達で見送り。
 原本は `/private/tmp/aioi-eta-endpoint-confirmation-20261112.oqYQIlds` に保存した。
+目的値差による選別の評価も完了。全実行が終了している。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

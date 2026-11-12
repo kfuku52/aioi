@@ -24,6 +24,10 @@ false-positive families. The zero-eta replay was feasible for 38 of 41
 endpoint fits. The alternate report was not adopted.
 [Prospective comparison](accuracy_sprint_20261112.md#19-η1での別の条件付き転移リストを検証する).
 
+Likelihood cost did not separate alternative reports that recovered true
+T2 events. The independent AUC was 0.443 with a 95% interval of 0.237–0.652.
+[Discrimination analysis](accuracy_sprint_20261112.md#20-目的値差から代替転移リストの有効性を予測できるか).
+
 ## Exact amino-acid sibling-tip outside messages (0.1.30-dev)
 
 The portable native likelihood uses the corresponding transition column

@@ -1,0 +1,430 @@
+{
+  "development": {
+    "gain_families": 9,
+    "other_families": 24,
+    "median_objective_change_gain": -3.3023343733824504,
+    "median_objective_change_other": -4.016844656078149,
+    "AUC": 0.5046296296296297,
+    "bootstrap_95_percent_interval": [
+      0.2962962962962963,
+      0.7129629629629629
+    ],
+    "families": [
+      {
+        "family": "DTL-011",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -0.7296563441906301
+      },
+      {
+        "family": "DTL-031",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -6.239088465354143
+      },
+      {
+        "family": "DTL-034",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -4.1201466801101105
+      },
+      {
+        "family": "DTL-037",
+        "cohort": "DTL",
+        "T2_true_count_change": 2,
+        "objective_change": -0.6639634232413982
+      },
+      {
+        "family": "DTL-040",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -8.792798290017345
+      },
+      {
+        "family": "DTL-054",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -3.9135426320461875
+      },
+      {
+        "family": "DTL-055",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -5.520248450076679
+      },
+      {
+        "family": "DTL-061",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -2.823634409360011
+      },
+      {
+        "family": "DTL-066",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -0.38733869328325454
+      },
+      {
+        "family": "DTL-082",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -7.60481052727971
+      },
+      {
+        "family": "DTL-090",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -0.7229867055016257
+      },
+      {
+        "family": "DTL-091",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -3.3023343733824504
+      },
+      {
+        "family": "DTL-105",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -5.568086935427232
+      },
+      {
+        "family": "DTL-111",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -0.3171924734874665
+      },
+      {
+        "family": "DTLX-022",
+        "cohort": "DTLX",
+        "T2_true_count_change": 1,
+        "objective_change": -2.9379470268742125
+      },
+      {
+        "family": "DTLX-026",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -2.867864538773347
+      },
+      {
+        "family": "DTLX-028",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.7236239580644224
+      },
+      {
+        "family": "DTLX-029",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -7.661239388963963
+      },
+      {
+        "family": "DTLX-031",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.7236239580644224
+      },
+      {
+        "family": "DTLX-032",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -8.792798290017345
+      },
+      {
+        "family": "DTLX-033",
+        "cohort": "DTLX",
+        "T2_true_count_change": 2,
+        "objective_change": -1.5711495417127708
+      },
+      {
+        "family": "DTLX-047",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -5.846752709556085
+      },
+      {
+        "family": "DTLX-049",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -3.9074748385257863
+      },
+      {
+        "family": "DTLX-066",
+        "cohort": "DTLX",
+        "T2_true_count_change": 1,
+        "objective_change": -5.993709127541479
+      },
+      {
+        "family": "DTLX-072",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -11.24289827835878
+      },
+      {
+        "family": "DTLX-073",
+        "cohort": "DTLX",
+        "T2_true_count_change": 2,
+        "objective_change": -2.021972055542392
+      },
+      {
+        "family": "DTLX-088",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -4.149370617647605
+      },
+      {
+        "family": "DTLX-091",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -25.179834536834278
+      },
+      {
+        "family": "DTLX-100",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -5.034739698463227
+      },
+      {
+        "family": "DTLX-103",
+        "cohort": "DTLX",
+        "T2_true_count_change": 1,
+        "objective_change": -7.591521591468791
+      },
+      {
+        "family": "DTLX-104",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -3.2911042928265033
+      },
+      {
+        "family": "DTLX-106",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.45554515728758815
+      },
+      {
+        "family": "DTLX-118",
+        "cohort": "DTLX",
+        "T2_true_count_change": -1,
+        "objective_change": -4.30836943763893
+      }
+    ]
+  },
+  "confirmation": {
+    "gain_families": 11,
+    "other_families": 23,
+    "median_objective_change_gain": -3.650855983716042,
+    "median_objective_change_other": -2.494020237314203,
+    "AUC": 0.4426877470355731,
+    "bootstrap_95_percent_interval": [
+      0.23715415019762845,
+      0.6521739130434783
+    ],
+    "families": [
+      {
+        "family": "DTL-011",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -8.768277006786548
+      },
+      {
+        "family": "DTL-022",
+        "cohort": "DTL",
+        "T2_true_count_change": 2,
+        "objective_change": -0.8843931158637588
+      },
+      {
+        "family": "DTL-030",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -4.676345326812452
+      },
+      {
+        "family": "DTL-033",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -1.7061295413325297
+      },
+      {
+        "family": "DTL-034",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -1.7750554731428565
+      },
+      {
+        "family": "DTL-045",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -0.33471086349800316
+      },
+      {
+        "family": "DTL-049",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -4.422897007433903
+      },
+      {
+        "family": "DTL-053",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -3.650855983716042
+      },
+      {
+        "family": "DTL-056",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -2.5966037066980334
+      },
+      {
+        "family": "DTL-060",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -4.754765943369648
+      },
+      {
+        "family": "DTL-064",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -1.986963314612467
+      },
+      {
+        "family": "DTL-071",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -11.079877356063662
+      },
+      {
+        "family": "DTL-082",
+        "cohort": "DTL",
+        "T2_true_count_change": 1,
+        "objective_change": -2.794732846355828
+      },
+      {
+        "family": "DTL-083",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -0.6829701056958584
+      },
+      {
+        "family": "DTL-093",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -11.475637182801165
+      },
+      {
+        "family": "DTL-094",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -2.494020237314203
+      },
+      {
+        "family": "DTL-101",
+        "cohort": "DTL",
+        "T2_true_count_change": 0,
+        "objective_change": -2.2619613936929
+      },
+      {
+        "family": "DTLX-000",
+        "cohort": "DTLX",
+        "T2_true_count_change": 2,
+        "objective_change": -5.224747205691074
+      },
+      {
+        "family": "DTLX-003",
+        "cohort": "DTLX",
+        "T2_true_count_change": 1,
+        "objective_change": -1.7191232611846772
+      },
+      {
+        "family": "DTLX-021",
+        "cohort": "DTLX",
+        "T2_true_count_change": 1,
+        "objective_change": -0.19419135300847756
+      },
+      {
+        "family": "DTLX-026",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -3.4130110896095402
+      },
+      {
+        "family": "DTLX-031",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.7669047124882127
+      },
+      {
+        "family": "DTLX-034",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.20443402466264615
+      },
+      {
+        "family": "DTLX-047",
+        "cohort": "DTLX",
+        "T2_true_count_change": 2,
+        "objective_change": -4.970678691665739
+      },
+      {
+        "family": "DTLX-049",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -1.7915302809421974
+      },
+      {
+        "family": "DTLX-050",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.0928301244305203
+      },
+      {
+        "family": "DTLX-052",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -4.112955277038282
+      },
+      {
+        "family": "DTLX-056",
+        "cohort": "DTLX",
+        "T2_true_count_change": 2,
+        "objective_change": -0.7702235568602873
+      },
+      {
+        "family": "DTLX-062",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -9.334618199177157
+      },
+      {
+        "family": "DTLX-074",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -3.9589504902788804
+      },
+      {
+        "family": "DTLX-076",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -3.000778830450713
+      },
+      {
+        "family": "DTLX-081",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -0.6536799625467893
+      },
+      {
+        "family": "DTLX-102",
+        "cohort": "DTLX",
+        "T2_true_count_change": 1,
+        "objective_change": -3.8758939475852685
+      },
+      {
+        "family": "DTLX-110",
+        "cohort": "DTLX",
+        "T2_true_count_change": 0,
+        "objective_change": -3.456635840428362
+      }
+    ]
+  }
+}
