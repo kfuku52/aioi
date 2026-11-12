@@ -1,0 +1,313 @@
+{
+  "species_tree": "(O,((R,S),(D,C)));",
+  "rows": [
+    {
+      "cassette": [
+        "focal"
+      ],
+      "history": "ancestral_duplication",
+      "events": [
+        [
+          "D",
+          "ingroup_stem",
+          "source",
+          "target"
+        ],
+        [
+          "L",
+          "S",
+          "target"
+        ],
+        [
+          "L",
+          "C",
+          "target"
+        ],
+        [
+          "L",
+          "R",
+          "source"
+        ],
+        [
+          "L",
+          "D",
+          "source"
+        ]
+      ],
+      "status": "ok",
+      "derived": [
+        [
+          "focal",
+          "target_right"
+        ],
+        [
+          "target_left",
+          "focal"
+        ]
+      ],
+      "sha256": {
+        "context.tsv": "bd6683bb5e5631ffd06c48883e8b208a78e44d5860672c69750cc2c63fb3887d",
+        "focals.tsv": "feb0d7d80393f0d698a8f3b5dbedc1d1f7ea90745c782c4948a455774a91a6ef",
+        "groups.tsv": "3e3462fe755f38219c42dd5c2a6bf3ffbe83ca67a4d4b33e166e1b9ea595245a",
+        "loci.tsv": "8c82e07918ba2a29ef225bd7ae53343a68efb43d56f914947441a9875fabc6ec"
+      },
+      "wall_s": 0.100581875,
+      "cpu_s": 0.071764
+    },
+    {
+      "cassette": [
+        "focal"
+      ],
+      "history": "D_to_R",
+      "events": [
+        [
+          "D",
+          "D",
+          "source",
+          "target"
+        ],
+        [
+          "T",
+          "D",
+          "R",
+          "target"
+        ],
+        [
+          "L",
+          "R",
+          "source"
+        ],
+        [
+          "L",
+          "D",
+          "source"
+        ]
+      ],
+      "status": "ok",
+      "derived": [
+        [
+          "focal",
+          "target_right"
+        ],
+        [
+          "target_left",
+          "focal"
+        ]
+      ],
+      "sha256": {
+        "context.tsv": "bd6683bb5e5631ffd06c48883e8b208a78e44d5860672c69750cc2c63fb3887d",
+        "focals.tsv": "feb0d7d80393f0d698a8f3b5dbedc1d1f7ea90745c782c4948a455774a91a6ef",
+        "groups.tsv": "3e3462fe755f38219c42dd5c2a6bf3ffbe83ca67a4d4b33e166e1b9ea595245a",
+        "loci.tsv": "8c82e07918ba2a29ef225bd7ae53343a68efb43d56f914947441a9875fabc6ec"
+      },
+      "wall_s": 0.068339167,
+      "cpu_s": 0.064808
+    },
+    {
+      "cassette": [
+        "focal"
+      ],
+      "history": "R_to_D",
+      "events": [
+        [
+          "D",
+          "R",
+          "source",
+          "target"
+        ],
+        [
+          "T",
+          "R",
+          "D",
+          "target"
+        ],
+        [
+          "L",
+          "R",
+          "source"
+        ],
+        [
+          "L",
+          "D",
+          "source"
+        ]
+      ],
+      "status": "ok",
+      "derived": [
+        [
+          "focal",
+          "target_right"
+        ],
+        [
+          "target_left",
+          "focal"
+        ]
+      ],
+      "sha256": {
+        "context.tsv": "bd6683bb5e5631ffd06c48883e8b208a78e44d5860672c69750cc2c63fb3887d",
+        "focals.tsv": "feb0d7d80393f0d698a8f3b5dbedc1d1f7ea90745c782c4948a455774a91a6ef",
+        "groups.tsv": "3e3462fe755f38219c42dd5c2a6bf3ffbe83ca67a4d4b33e166e1b9ea595245a",
+        "loci.tsv": "8c82e07918ba2a29ef225bd7ae53343a68efb43d56f914947441a9875fabc6ec"
+      },
+      "wall_s": 0.07183999999999999,
+      "cpu_s": 0.06811
+    },
+    {
+      "cassette": [
+        "u",
+        "focal",
+        "v"
+      ],
+      "history": "ancestral_duplication",
+      "events": [
+        [
+          "D",
+          "ingroup_stem",
+          "source",
+          "target"
+        ],
+        [
+          "L",
+          "S",
+          "target"
+        ],
+        [
+          "L",
+          "C",
+          "target"
+        ],
+        [
+          "L",
+          "R",
+          "source"
+        ],
+        [
+          "L",
+          "D",
+          "source"
+        ]
+      ],
+      "status": "ok",
+      "derived": [
+        [
+          "target_left",
+          "u"
+        ],
+        [
+          "v",
+          "target_right"
+        ]
+      ],
+      "sha256": {
+        "context.tsv": "6c52804b2bb341bfc56158717a735496aebfdba112768c5faae7994e6ed0d91c",
+        "focals.tsv": "feb0d7d80393f0d698a8f3b5dbedc1d1f7ea90745c782c4948a455774a91a6ef",
+        "groups.tsv": "9bed9f4470a7f9d1409feebd34d119d35fd1d5b12c15bf96cebe09140e8f4c6b",
+        "loci.tsv": "4115b44288f89c689566ed8bbd83ab6ab8b476536dd755b817607303e92166cf"
+      },
+      "wall_s": 0.06862737500000005,
+      "cpu_s": 0.06515299999999999
+    },
+    {
+      "cassette": [
+        "u",
+        "focal",
+        "v"
+      ],
+      "history": "D_to_R",
+      "events": [
+        [
+          "D",
+          "D",
+          "source",
+          "target"
+        ],
+        [
+          "T",
+          "D",
+          "R",
+          "target"
+        ],
+        [
+          "L",
+          "R",
+          "source"
+        ],
+        [
+          "L",
+          "D",
+          "source"
+        ]
+      ],
+      "status": "ok",
+      "derived": [
+        [
+          "target_left",
+          "u"
+        ],
+        [
+          "v",
+          "target_right"
+        ]
+      ],
+      "sha256": {
+        "context.tsv": "6c52804b2bb341bfc56158717a735496aebfdba112768c5faae7994e6ed0d91c",
+        "focals.tsv": "feb0d7d80393f0d698a8f3b5dbedc1d1f7ea90745c782c4948a455774a91a6ef",
+        "groups.tsv": "9bed9f4470a7f9d1409feebd34d119d35fd1d5b12c15bf96cebe09140e8f4c6b",
+        "loci.tsv": "4115b44288f89c689566ed8bbd83ab6ab8b476536dd755b817607303e92166cf"
+      },
+      "wall_s": 0.06860766699999998,
+      "cpu_s": 0.06523299999999999
+    },
+    {
+      "cassette": [
+        "u",
+        "focal",
+        "v"
+      ],
+      "history": "R_to_D",
+      "events": [
+        [
+          "D",
+          "R",
+          "source",
+          "target"
+        ],
+        [
+          "T",
+          "R",
+          "D",
+          "target"
+        ],
+        [
+          "L",
+          "R",
+          "source"
+        ],
+        [
+          "L",
+          "D",
+          "source"
+        ]
+      ],
+      "status": "ok",
+      "derived": [
+        [
+          "target_left",
+          "u"
+        ],
+        [
+          "v",
+          "target_right"
+        ]
+      ],
+      "sha256": {
+        "context.tsv": "6c52804b2bb341bfc56158717a735496aebfdba112768c5faae7994e6ed0d91c",
+        "focals.tsv": "feb0d7d80393f0d698a8f3b5dbedc1d1f7ea90745c782c4948a455774a91a6ef",
+        "groups.tsv": "9bed9f4470a7f9d1409feebd34d119d35fd1d5b12c15bf96cebe09140e8f4c6b",
+        "loci.tsv": "4115b44288f89c689566ed8bbd83ab6ab8b476536dd755b817607303e92166cf"
+      },
+      "wall_s": 0.06818562499999997,
+      "cpu_s": 0.06461499999999999
+    }
+  ]
+}
