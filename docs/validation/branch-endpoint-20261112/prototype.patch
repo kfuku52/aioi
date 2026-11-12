@@ -1,0 +1,19 @@
+diff --git a/src/search/nni.cpp b/src/search/nni.cpp
+index fd077ea..54d6af8 100644
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -5,0 +6 @@
++#include "aioi/memory.hpp"
+@@ -184,0 +186 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
++                std::optional<double> zero_objective,upper_objective;
+@@ -189 +191,9 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+-                    objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;++result.evaluations;progress_poll();
++                    // Brent may request both values just tested after Newton.
++                    // Keep the evaluation charge and resource poll at each request.
++                    auto* cached=length==0?&zero_objective:length==10?&upper_objective:nullptr;
++                    if(cached&&cached->has_value()) {MemoryBudget::poll();objective=**cached;}
++                    else {
++                        objective=profile.evaluate(length)+current_score.reconciliation+current_score.parameter_prior;
++                        if(cached) *cached=objective;
++                    }
++                    ++result.evaluations;progress_poll();

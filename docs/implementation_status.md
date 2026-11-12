@@ -1,3 +1,11 @@
+## Branch-bound objective reuse trial (0.1.30-dev)
+
+On 12 real yeast families, all 144 before/after pairs retained identical
+likelihoods, trees, history and search traces. Actual branch-profile calls
+decreased by 8.04%. The median paired whole-run CPU decrease was 1.16%, below
+the registered 2% gate. The prototype was reverted.
+[Design and evidence](accuracy_sprint_20261112.md#2-枝長探索での端点再評価).
+
 ## DTL zero-transfer initialization trial (0.1.30-dev)
 
 Ten yeast cases confirmed an exact feasible T=0 state with higher joint

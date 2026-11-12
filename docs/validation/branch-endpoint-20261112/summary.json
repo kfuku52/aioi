@@ -1,0 +1,85 @@
+{
+  "mismatch": [],
+  "unsuccessful": [],
+  "cpu_seconds_median_paired_ratio": 0.9884115016160089,
+  "wall_seconds_median_paired_ratio": 0.991972894467779,
+  "peak_rss_bytes_median_paired_ratio": 1.0022923557674068,
+  "family_model_median_cpu_ratios": {
+    "pillar12353/DL": 0.991087343484647,
+    "pillar12353/DTL": 0.9857978248647928,
+    "pillar12353/DTLX": 0.9842394904772174,
+    "pillar10057/DL": 0.9907550278935756,
+    "pillar10057/DTL": 0.9910084016984617,
+    "pillar10057/DTLX": 0.9997508404969085,
+    "pillar05026/DL": 0.9731839428968481,
+    "pillar05026/DTL": 0.96794549782996,
+    "pillar05026/DTLX": 0.9808447059548381,
+    "pillar10241/DL": 1.0084091820249517,
+    "pillar10241/DTL": 0.9810909553006958,
+    "pillar10241/DTLX": 0.977300282783854,
+    "pillar10356/DL": 0.9843152773892457,
+    "pillar10356/DTL": 0.9819613892207911,
+    "pillar10356/DTLX": 0.9833762231314338,
+    "pillar02105/DL": 0.9909272646205349,
+    "pillar02105/DTL": 0.9941357289226853,
+    "pillar02105/DTLX": 0.9939167375241229,
+    "pillar09383/DL": 0.9785522042337113,
+    "pillar09383/DTL": 0.9671165840753372,
+    "pillar09383/DTLX": 0.9882346190235372,
+    "pillar00207/DL": 0.9987481114475077,
+    "pillar00207/DTL": 1.0183825459748237,
+    "pillar00207/DTLX": 0.9970227483329673,
+    "pillar09017/DL": 0.9900586013309427,
+    "pillar09017/DTL": 1.0039957745384995,
+    "pillar09017/DTLX": 1.0051313619661848,
+    "pillar09015/DL": 1.018488505753775,
+    "pillar09015/DTL": 0.9657149602574913,
+    "pillar09015/DTLX": 0.9774930359647002,
+    "pillar00322/DL": 1.0091240132268358,
+    "pillar00322/DTL": 1.0018395795952926,
+    "pillar00322/DTLX": 0.9668818947570513,
+    "pillar01886/DL": 1.0190568843893972,
+    "pillar01886/DTL": 0.983571882319158,
+    "pillar01886/DTLX": 0.95248590328385
+  },
+  "binaries": {
+    "baseline": "3c4b8d51743d3dc4304847a1cc9fea301ee10ae7e94c8cd333737ac4a5abff44",
+    "candidate": "10430b31075c73f48f941051fbad5af75239443e38afeb96929738320a977812"
+  },
+  "archive_sha256": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b",
+  "design_sha256": "5ad0fef554e87743303181032a14e67ee6582d03d1a4770e92cf739bfc12e4a3",
+  "script_sha256": "096c6ee54a981ff6cb27eccb5e2d63d55027ffce8d883e9a627471e538708e86",
+  "pair_counts": {
+    "profiled": 36,
+    "timed": 108
+  },
+  "profiled_edge_evaluate_calls": {
+    "baseline": 1330169,
+    "candidate": 1223178
+  },
+  "paired_ratios_by_model": {
+    "DL": {
+      "wall_seconds": 0.9971568997494908,
+      "cpu_seconds": 0.9908411462570552,
+      "peak_rss_bytes": 1.0075460714995599
+    },
+    "DTL": {
+      "wall_seconds": 0.9874481955647278,
+      "cpu_seconds": 0.9884874188774123,
+      "peak_rss_bytes": 1.0066427629007038
+    },
+    "DTLX": {
+      "wall_seconds": 0.9872458905772246,
+      "cpu_seconds": 0.9845687593438495,
+      "peak_rss_bytes": 1.0
+    }
+  },
+  "machine": {
+    "system": "Darwin",
+    "release": "27.0.0",
+    "machine": "arm64",
+    "cpu": "Apple M2 Max"
+  },
+  "adopted": false,
+  "rows_gzip_sha256": "343a65c167481a33690cbeaec2937abd093a7da7e94be35e44f188c03064da73"
+}
