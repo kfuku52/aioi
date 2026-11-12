@@ -78,6 +78,38 @@ void analytic() {
     aioi::DatedDtl a(s,t,quality(s),m,{2,0,0},"uniform",false),b(s,t,quality(s),m,{2,5,0},"uniform",false);
     close(a.evaluate(aioi::parse_newick("(a,b);",false)).log_likelihood,b.evaluate(aioi::parse_newick("(a,b);",false)).log_likelihood,1e-8,"Zero recipients imply zero transfer hazard");
 }
+void rare_ascertainment() {
+    const auto s=aioi::parse_newick("S;",true),g=aioi::parse_newick("a;",false);
+    const auto t=times(s);
+    for(const auto origin:{"crown","uniform"}) for(const auto rho:{1e-8,1e-18,1e-200}) {
+        for(const auto rates:std::vector<aioi::DtlParameters>{{0,0,0},{.7,0,.2},{.3,0,.3},{.2,0,.7}}) {
+            const auto nonempty=[&](double x) {
+                const auto diff=rates.duplication-rates.loss;
+                if(diff==0) return rho/(1+rates.duplication*x*rho);
+                return rho*std::exp(diff*x)/(1+rho*rates.duplication*std::expm1(diff*x)/diff);
+            };
+            const auto single=[&](double x) {
+                const auto diff=rates.duplication-rates.loss;
+                const auto integral=diff==0?x:std::expm1(diff*x)/diff;
+                return rho*std::exp(diff*x)/std::pow(1+rho*rates.duplication*integral,2);
+            };
+            const bool crown=std::string_view(origin)=="crown";
+            const double z=crown?rho:integrated(nonempty,t.stem);
+            const double raw=crown?rho:integrated(single,t.stem);
+            const aioi::DatedDtl d(s,t,quality(s,rho),{{"a","S"}},rates,origin,true);
+            close(d.ascertainment_probability()/z,1,5e-8,"Rare observation normalizer against birth-death closed form");
+            const auto score=d.evaluate(g);
+            close(score.log_unconditional,std::log(raw),5e-8,"Rare singleton unconditional probability");
+            close(score.log_likelihood,std::log(raw/z),5e-8,"Rare singleton conditioned probability");
+        }
+    }
+    const aioi::DatedDtl empty(s,t,quality(s,0),{{"a","S"}},{.3,.2,.5},"uniform",false);
+    close(empty.ascertainment_probability(),0,0,"Zero detection retains exact zero normalizer");
+    bool rejected=false;
+    try {const aioi::DatedDtl conditioned(s,t,quality(s,0),{{"a","S"}},{.3,.2,.5});}
+    catch(const aioi::Error& error) {rejected=error.code()==aioi::ExitCode::input;}
+    expect(rejected,"Conditioning on truly zero detection is rejected");
+}
 void dated_x_and_time() {
     const auto s=aioi::parse_newick("((A:0.5,B:0.5)AB:0.5,C:1)R;",true);const auto t=times(s,.7);
     const std::map<std::string,std::string> m{{"a","A"},{"b","B"},{"c","C"},{"d","A"},{"e","C"}};
@@ -129,4 +161,4 @@ void scaled_undated() {
     auto missing=s;missing.nodes[missing.nodes[missing.root].children[0]].length.reset();bool rejected=false;try{aioi::substitution_branch_weights(missing);}catch(const aioi::Error&){rejected=true;}expect(rejected,"Missing substitution branch rejected");
 }
 }
-int main() {try {analytic();dated_x_and_time();scaled_undated();std::cout<<checks<<" dated/scaled checks passed\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}
+int main() {try {analytic();rare_ascertainment();dated_x_and_time();scaled_undated();std::cout<<checks<<" dated/scaled checks passed\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}

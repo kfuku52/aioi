@@ -1,0 +1,1109 @@
+{
+  "rows": 24,
+  "max_relative_z_error": 4.3392289761357006e-11,
+  "max_conditional_log_error": 1.2220979783705843e-10,
+  "baseline_conditioned_failures": 17,
+  "candidate_conditioned_failures": 0,
+  "records": [
+    {
+      "case": "singleton-zero",
+      "detection": [
+        1e-18
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 1e-18,
+      "expected_raw": -41.44653167389282,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -41.44653167389282
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-18,
+          "log_reconciliation": -41.44653167389282
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-18,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "singleton-zero",
+      "detection": [
+        1e-18
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 1.0000000000000005e-18,
+      "expected_raw": -41.44653167389282,
+      "relative_z_error": 2.55351295663786e-15,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -41.44653167389283
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 9.99999999999998e-19,
+          "log_reconciliation": -41.44653167389283
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 9.99999999999998e-19,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "singleton-birth-loss",
+      "detection": [
+        1e-200
+      ],
+      "rates": [
+        0.7,
+        0,
+        0.2
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 1e-200,
+      "expected_raw": -460.51701859880916,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -460.51701859880916
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-200,
+          "log_reconciliation": -460.51701859880916
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-200,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "singleton-birth-loss",
+      "detection": [
+        1e-200
+      ],
+      "rates": [
+        0.7,
+        0,
+        0.2
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 1.2974425414002511e-200,
+      "expected_raw": -460.2566235478164,
+      "relative_z_error": 1.3722356584366935e-13,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -460.2566235478164
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.297442541400073e-200,
+          "log_reconciliation": -460.2566235478164
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.297442541400073e-200,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "singleton-critical",
+      "detection": [
+        1e-08
+      ],
+      "rates": [
+        0.3,
+        0,
+        0.3
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 1e-08,
+      "expected_raw": -18.420680743952367,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.0000000050247593e-08,
+          "log_reconciliation": -18.420680743952367
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.0000000050247593e-08,
+          "log_reconciliation": -5.024759275329416e-09
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-08,
+          "log_reconciliation": -18.420680743952367
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-08,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "singleton-critical",
+      "detection": [
+        1e-08
+      ],
+      "rates": [
+        0.3,
+        0,
+        0.3
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 9.999999985000003e-09,
+      "expected_raw": -18.420680746952353,
+      "relative_z_error": 6.8833827526759706e-15,
+      "conditional_log_error": 1.0658141036401503e-14,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.0000000050247593e-08,
+          "log_reconciliation": -18.420680746952353
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 9.999999985000072e-09,
+          "log_reconciliation": -18.420680746952353
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 9.999999985000072e-09,
+          "log_reconciliation": -1.4999770314716443e-09
+        }
+      }
+    },
+    {
+      "case": "singleton-subcritical",
+      "detection": [
+        1e-18
+      ],
+      "rates": [
+        0.2,
+        0,
+        0.7
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 1e-18,
+      "expected_raw": -41.44653167389282,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -41.44653167389282
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-18,
+          "log_reconciliation": -41.44653167389282
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-18,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "singleton-subcritical",
+      "detection": [
+        1e-18
+      ],
+      "rates": [
+        0.2,
+        0,
+        0.7
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 7.869386805747312e-19,
+      "expected_raw": -41.686136622900065,
+      "relative_z_error": 2.2648549702353193e-14,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -41.686136622900065
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 7.86938680574749e-19,
+          "log_reconciliation": -41.686136622900065
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 7.86938680574749e-19,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "two-zero",
+      "detection": [
+        1e-18,
+        2e-18
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 3.0000000000000002e-18,
+      "expected_raw": -82.1999161672257,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -82.1999161672257
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.0000000000000002e-18,
+          "log_reconciliation": -82.1999161672257
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.0000000000000002e-18,
+          "log_reconciliation": -41.85199678200098
+        }
+      }
+    },
+    {
+      "case": "two-zero",
+      "detection": [
+        1e-18,
+        2e-18
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 1.999999999999999e-18,
+      "expected_raw": -83.2985284558938,
+      "relative_z_error": 6.8833827526759706e-15,
+      "conditional_log_error": 2.842170943040401e-14,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.3877787807814457e-14,
+          "log_reconciliation": -83.29852845589382
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.000000000000013e-18,
+          "log_reconciliation": -83.29852845589382
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.000000000000013e-18,
+          "log_reconciliation": -42.54514396256095
+        }
+      }
+    },
+    {
+      "case": "two-zero-large",
+      "detection": [
+        0.0001,
+        0.0002
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 0.00029998000000000004,
+      "expected_raw": -17.72753356339242,
+      "relative_z_error": 7.51620987671231e-14,
+      "conditional_log_error": 7.638334409421077e-14,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.0002999799999999775,
+          "log_reconciliation": -17.72753356339242
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.0002999799999999775,
+          "log_reconciliation": -9.615738811195284
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.0002999799999999775,
+          "log_reconciliation": -17.72753356339242
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.0002999799999999775,
+          "log_reconciliation": -9.615738811195284
+        }
+      }
+    },
+    {
+      "case": "two-zero-large",
+      "detection": [
+        0.0001,
+        0.0002
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 0.00019999333333333325,
+      "expected_raw": -18.82614585206053,
+      "relative_z_error": 4.3392289761357006e-11,
+      "conditional_log_error": 1.2220979783705843e-10,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.00019999333332465508,
+          "log_reconciliation": -18.82614585206054
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.00019999333332465508,
+          "log_reconciliation": -10.308919326633182
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.00019999333332465508,
+          "log_reconciliation": -18.82614585206054
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.00019999333332465508,
+          "log_reconciliation": -10.308919326633182
+        }
+      }
+    },
+    {
+      "case": "two-zero-near-threshold",
+      "detection": [
+        2e-07,
+        4e-07
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 5.999999199999999e-07,
+      "expected_raw": -30.156749760236806,
+      "relative_z_error": 2.220446049250313e-16,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 5.999999199701733e-07,
+          "log_reconciliation": -30.156749760236806
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 5.999999199701733e-07,
+          "log_reconciliation": -15.830413445123488
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 5.9999992e-07,
+          "log_reconciliation": -30.156749760236806
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 5.9999992e-07,
+          "log_reconciliation": -15.8304134451732
+        }
+      }
+    },
+    {
+      "case": "two-zero-near-threshold",
+      "detection": [
+        2e-07,
+        4e-07
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 3.9999997333333345e-07,
+      "expected_raw": -31.255362048904917,
+      "relative_z_error": 1.1102230246251565e-15,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.9999996703787843e-07,
+          "log_reconciliation": -31.255362048904928
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.9999996703787843e-07,
+          "log_reconciliation": -16.52356063780338
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.99999973333333e-07,
+          "log_reconciliation": -31.255362048904928
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.99999973333333e-07,
+          "log_reconciliation": -16.52356069239982
+        }
+      }
+    },
+    {
+      "case": "simultaneous-mixed-zero",
+      "detection": [
+        0,
+        1e-18,
+        2e-18
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 3.0000000000000002e-18,
+      "expected_raw": -82.1999161672257,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -82.1999161672257
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.0000000000000002e-18,
+          "log_reconciliation": -82.1999161672257
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.0000000000000002e-18,
+          "log_reconciliation": -41.85199678200098
+        }
+      }
+    },
+    {
+      "case": "simultaneous-mixed-zero",
+      "detection": [
+        0,
+        1e-18,
+        2e-18
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 1.4999999999999991e-18,
+      "expected_raw": -83.58621052834559,
+      "relative_z_error": 6.8833827526759706e-15,
+      "conditional_log_error": 1.4210854715202004e-14,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.5765166949677223e-14,
+          "log_reconciliation": -83.58621052834559
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.5000000000000095e-18,
+          "log_reconciliation": -83.58621052834559
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.5000000000000095e-18,
+          "log_reconciliation": -42.54514396256094
+        }
+      }
+    },
+    {
+      "case": "simultaneous-zero-stem",
+      "detection": [
+        0,
+        1e-18,
+        0
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 0,
+      "origin": "crown",
+      "expected_z": 1e-18,
+      "expected_raw": -41.44653167389282,
+      "relative_z_error": 0.0,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -41.44653167389282
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-18,
+          "log_reconciliation": -41.44653167389282
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1e-18,
+          "log_reconciliation": 0
+        }
+      }
+    },
+    {
+      "case": "simultaneous-zero-stem",
+      "detection": [
+        0,
+        1e-18,
+        0
+      ],
+      "rates": [
+        0,
+        0,
+        0
+      ],
+      "stem": 0,
+      "origin": "uniform",
+      "expected_z": 3.333333333333335e-19,
+      "expected_raw": -42.54514396256093,
+      "relative_z_error": 2.4424906541753444e-15,
+      "conditional_log_error": 7.105427357601002e-15,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.3877787807814457e-14,
+          "log_reconciliation": -42.54514396256094
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.3333333333333267e-19,
+          "log_reconciliation": -42.54514396256094
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 3.3333333333333267e-19,
+          "log_reconciliation": -7.105427357601002e-15
+        }
+      }
+    },
+    {
+      "case": "two-unequal-transfer",
+      "detection": [
+        1e-18,
+        3e-22
+      ],
+      "rates": [
+        0.4,
+        0.6,
+        0.2
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 2.2262085907710044e-18,
+      "expected_raw": -89.15908502788032,
+      "relative_z_error": 1.695754647812464e-12,
+      "conditional_log_error": 9.947598300641403e-14,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0,
+          "log_reconciliation": -89.15908502788032
+        },
+        "at-least-one": {
+          "exit": 2,
+          "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.2262085907672292e-18,
+          "log_reconciliation": -89.15908502788032
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.2262085907672292e-18,
+          "log_reconciliation": -48.51285330899639
+        }
+      }
+    },
+    {
+      "case": "two-unequal-transfer",
+      "detection": [
+        1e-18,
+        3e-22
+      ],
+      "rates": [
+        0.4,
+        0.6,
+        0.2
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 1.3322764498821939e-18,
+      "expected_raw": -89.73156990721107,
+      "relative_z_error": 1.549094186259481e-12,
+      "conditional_log_error": 9.237055564881302e-14,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.3877787807814457e-14,
+          "log_reconciliation": -89.73156990721107
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.33227644988013e-18,
+          "log_reconciliation": -89.73156990721107
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.33227644988013e-18,
+          "log_reconciliation": -48.57192732885848
+        }
+      }
+    },
+    {
+      "case": "two-symmetric-transfer",
+      "detection": [
+        1e-12,
+        1e-12
+      ],
+      "rates": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 2.983649395277745e-12,
+      "expected_raw": -54.26571630197019,
+      "relative_z_error": 5.240252676230739e-14,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.9829472225628706e-12,
+          "log_reconciliation": -54.26571630197019
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.9836493952775885e-12,
+          "log_reconciliation": -54.26571630197019
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 2.9836493952775885e-12,
+          "log_reconciliation": -27.727842366599976
+        }
+      }
+    },
+    {
+      "case": "two-symmetric-transfer",
+      "detection": [
+        1e-12,
+        1e-12
+      ],
+      "rates": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 1.8142576278272315e-12,
+      "expected_raw": -54.986884534328205,
+      "relative_z_error": 4.96269692007445e-14,
+      "conditional_log_error": 7.105427357601002e-15,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.8034462812011043e-12,
+          "log_reconciliation": -54.986884534328205
+        },
+        "at-least-one": {
+          "exit": 4,
+          "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+          "z": null,
+          "log_reconciliation": null
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.8142576278271414e-12,
+          "log_reconciliation": -54.986884534328205
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 1.8142576278271414e-12,
+          "log_reconciliation": -27.951539781963906
+        }
+      }
+    },
+    {
+      "case": "two-ordinary-transfer",
+      "detection": [
+        0.4,
+        0.9
+      ],
+      "rates": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "stem": 1.0,
+      "origin": "crown",
+      "expected_z": 0.8718304828272961,
+      "expected_raw": -1.8748186135706015,
+      "relative_z_error": 4.707345624410664e-14,
+      "conditional_log_error": 3.1086244689504383e-15,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.8718304828273372,
+          "log_reconciliation": -1.8748186135706015
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.8718304828273372,
+          "log_reconciliation": -1.737658339171822
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.8718304828273372,
+          "log_reconciliation": -1.8748186135706015
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.8718304828273372,
+          "log_reconciliation": -1.737658339171822
+        }
+      }
+    },
+    {
+      "case": "two-ordinary-transfer",
+      "detection": [
+        0.4,
+        0.9
+      ],
+      "rates": [
+        0.3,
+        0.4,
+        0.3
+      ],
+      "stem": 1.0,
+      "origin": "uniform",
+      "expected_z": 0.6824336343323479,
+      "expected_raw": -2.6482697274162152,
+      "relative_z_error": 6.217248937900877e-15,
+      "conditional_log_error": 0.0,
+      "baseline": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.6824336343323522,
+          "log_reconciliation": -2.6482697274162152
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.6824336343323522,
+          "log_reconciliation": -2.2661797316916847
+        }
+      },
+      "candidate": {
+        "none": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.6824336343323522,
+          "log_reconciliation": -2.6482697274162152
+        },
+        "at-least-one": {
+          "exit": 0,
+          "stderr": "",
+          "z": 0.6824336343323522,
+          "log_reconciliation": -2.2661797316916847
+        }
+      }
+    }
+  ]
+}

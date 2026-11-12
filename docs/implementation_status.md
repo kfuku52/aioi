@@ -1,3 +1,15 @@
+## Dated ascertainment with rare detection (0.1.30-dev)
+
+For a preliminary dated nonempty probability below 1e−6, integrate the
+complementary ODE directly on the existing epoch grid with the same origin
+measure. The 24 fixed CLI conditions included 17 conditioned failures on the
+baseline and all passed after the repair. Against independently integrated
+DOP853 values the largest relative normalizer error was 4.34e−11. Ordinary
+control values were identical. Reference CTest passed 89/89 and the affected
+dated ASan/UBSan checks passed 2/2. The standing comparison passed 560/560
+with identical scientific and search outputs in the shared conditions.
+[Design and evidence](accuracy_sprint_20261112.md#9-時間付きdtlで検出確率が小さいときの条件付き尤度).
+
 ## Stable very-short-branch substitution likelihood (0.1.30-dev)
 
 The transition matrix and branch-profile objective use nonnegative

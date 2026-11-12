@@ -1,0 +1,72 @@
+{
+  "rows": 560,
+  "methods": {
+    "GeneRax_DL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 112,
+      "median_ratio_wall_seconds": 1.0,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0
+    },
+    "GeneRax_DTL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 112,
+      "median_ratio_wall_seconds": 1.0,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0
+    },
+    "aioi_DL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 0,
+      "median_ratio_wall_seconds": 0.9248582810632695,
+      "median_ratio_cpu_seconds": 0.95,
+      "median_ratio_process_peak_rss_bytes": 0.9900510168030412
+    },
+    "aioi_DTL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 0,
+      "median_ratio_wall_seconds": 0.9215052677521802,
+      "median_ratio_cpu_seconds": 0.9473684210526315,
+      "median_ratio_process_peak_rss_bytes": 0.9911242603550295
+    },
+    "aioi_DTLX": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 0,
+      "median_ratio_wall_seconds": 0.925514035325967,
+      "median_ratio_cpu_seconds": 0.9438717067583047,
+      "median_ratio_process_peak_rss_bytes": 0.9952106785826816
+    }
+  },
+  "changes": [],
+  "native_state_changes": []
+}

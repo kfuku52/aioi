@@ -1,0 +1,23 @@
+{
+  "candidate_binary_sha256": "a0a675afcd831881f6107c48c88d0d9e72c221b0a959e9a583300a24bf73e06a",
+  "baseline": "53c6380",
+  "tests": {
+    "reference-full.log": {
+      "result": "100% tests passed out of 89",
+      "sha256": "1f4050a2c1ae4a9be77b3ca3c9313bb0b8f546ecd426c6da48cd365fed47f2ad"
+    },
+    "sanitize-test.log": {
+      "result": "100% tests passed out of 2",
+      "sha256": "9ecb34b8917d55878917ccaaeec74cd1fc11ef3850e3315a11faf2ee982d8dbc"
+    }
+  },
+  "inventory": {
+    "baseline-zero-event.json": "02a8fa64c3e8f8cc86116258a856cdd5437e70209b3640c4fb8b7596a75164ab",
+    "dated-cross-check.json": "06001204987b80fc5adfa257b8df0a7fea297220edc8465907556a0a40d84697",
+    "standing-audit.json": "480fcc5608a895cd4ae367ad9b8640737952fab16c705b6dd14e8d08da22d96a",
+    "standing-paired.json": "c3366092e241a7171d5fb0403f3a262cca9b42fbe01b12dad413fc21d300a120",
+    "standing-protocol.json.gz": "734852a73fb0ab4096e89cf80102c0d8c182056d2a45ba5e9151e50de9e93867",
+    "standing-results.json.gz": "f5367f7bdac705b131aef4a1cd2f5db7e6c46c3c89d0d64a857d89325eb0c74b",
+    "standing-summary.json.gz": "646da9651864fea3323df835f802c29a97499b626a0eca27f4d3730b4581bd54"
+  }
+}

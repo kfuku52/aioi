@@ -214,6 +214,25 @@ Reference CTest 89/89、Debug ASan/UBSan 74/74が成功。最後に追加したG
 [対応比較](validation/short-branch-20261112/standing-paired.json) ·
 [検証とファイル照合](validation/short-branch-20261112/verification.json)
 
+## 9. 時間付きDTLで検出確率が小さいときの条件付き尤度
+
+2種・D/T/Lなし・検出確率1e−18と2e−18で、基準版は両方の起源事前分布で
+条件付き評価に失敗した。空観測確率から引く計算では、有効な非空観測確率が
+丸めで消える。基準の推定値が1e−6未満の場合だけ、同じ時刻格子で
+非空観測確率を直接積分する。通常の条件は既存経路を使う。
+枝上の非空確率を `p` とすると、各イベントの寄与は重複 `D p(1−p)`、
+欠失 `−L p`、転移 `T (1−p) mean(p_recipient)`。種分岐では両子の
+検出確率をBernoulliの和事象として合成する。起源の重み付けは従来と同じ。
+**採用。** 修正後は固定入力24条件のすべてに成功し、DOP853との最大相対差は
+4.34e−11、条件付き対数尤度の最大差は1.23e−10未満。基準の条件付き評価は
+17/24で失敗した。1葉ケースも含めるため、両実行物で根支持の診断を無効にした。
+通常検出率の4条件は基準と一致した。Reference CTest 89/89と、時間付きモデルの
+ASan/UBSan 2/2が成功。常設5手法では560/560件成功し、全樹・RFと、aioi 336件の
+尤度・探索軌跡・調停状態は一致した。
+[事前計画と判定条件](../benchmarks/dated_rare_detection_20261112/design.json) ·
+[24条件の照合](validation/dated-rare-detection-20261112/dated-cross-check.json) ·
+[検証とファイル照合](validation/dated-rare-detection-20261112/verification.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -228,5 +247,8 @@ DTL初期化の開発検証は `22ce696` で完了した。
 近傍1樹形の再推定の開発検証は `663c93f`。独立確認も終了し、見送り。
 極短枝の数値修正は採用済み。実行物と監査の原本は
 `/private/tmp/aioi-short-branch-20261112.Vwh81VdF` に保存した。
-未完了ジョブはない。
+時間付きDTLの非空観測確率の修正は採用済み。実行物、ログと比較の原本は
+`/private/tmp/aioi-dated-rare-20261112.dpRhPSaY` にある。
+別件として、1葉遺伝子樹の既定の根支持出力がクラッシュすることをASanで確認した。
+同フォルダの `singleton-asan.log` に記録した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

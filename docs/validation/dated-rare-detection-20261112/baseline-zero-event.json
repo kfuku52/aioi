@@ -1,0 +1,34 @@
+[
+  {
+    "origin": "crown",
+    "mode": "at-least-one",
+    "exit": 2,
+    "stderr": "aioi: At-least-one ascertainment has zero probability\n",
+    "z": null,
+    "reconciliation": null
+  },
+  {
+    "origin": "crown",
+    "mode": "none",
+    "exit": 0,
+    "stderr": "",
+    "z": 0,
+    "reconciliation": -82.1999161672257
+  },
+  {
+    "origin": "uniform",
+    "mode": "at-least-one",
+    "exit": 4,
+    "stderr": "aioi: Returned search state failed final score verification (dated: reduce --dated-max-step)\n",
+    "z": null,
+    "reconciliation": null
+  },
+  {
+    "origin": "uniform",
+    "mode": "none",
+    "exit": 0,
+    "stderr": "",
+    "z": 1.3877787807814457e-14,
+    "reconciliation": -83.29852845589382
+  }
+]

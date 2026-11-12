@@ -85,7 +85,8 @@ struct DatedDtl::Impl {
         if(samples>std::numeric_limits<std::size_t>::max()/(2*n)) throw Error(ExitCode::resource,"Dated storage size overflow");
         e=extinction(false);e_ext=extinction(true);
         z=1-origin_value(e);
-        if(z < -1e-12||z>1+1e-12) throw Error(ExitCode::numerical,"Dated ascertainment probability outside [0,1]");
+        if(!(z>=-1e-12&&z<=1+1e-12)) throw Error(ExitCode::numerical,"Dated ascertainment probability outside [0,1]");
+        if(z<1e-6) z=rare_nonempty_origin();
         z=std::clamp(z,0.,1.);if(condition&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
     }
     double at(const std::vector<double>& f,std::size_t k,NodeId id) const {return f[2*n*k+id];}
@@ -97,6 +98,55 @@ struct DatedDtl::Impl {
     }
     void store(std::vector<double>& out,std::size_t k,const std::vector<double>& v,const std::vector<double>& d) const {
         for(NodeId id=0;id<n;++id) {out[2*n*k+id]=v[id];out[2*n*k+n+id]=d[id];}
+    }
+    double rare_nonempty_origin() const {
+        // Integrate the complementary ODE directly when 1-E loses digits.
+        // Only adjacent endpoints are needed for the Hermite origin integral.
+        std::vector<double> current(n,0);
+        long double sum=0,volume=0;
+        for(const auto& ep:epochs) {
+            for(auto id:order) if(age[id]==ep.low) {
+                const auto& children=species.nodes[id].children;
+                if(children.empty()) current[id]=rho[id];
+                else {
+                    const double left=current[children[0]],right=current[children[1]];
+                    current[id]=left+(1-left)*right;
+                }
+            }
+            if(origin=="crown"&&ep.offset==crown_sample) return current[species.root];
+            if(ep.steps==0) continue;
+            const double transfer=ep.active.size()>1?rates.transfer:0;
+            const auto rhs=[&](double,const std::vector<double>& y) {
+                std::vector<double> d(n,0);
+                for(auto id:ep.active) d[id]=rates.duplication*y[id]*(1-y[id])-rates.loss*y[id];
+                if(transfer==0) return d;
+                const auto peak=*std::max_element(ep.active.begin(),ep.active.end(),[&](auto a,auto b) {return y[a]<y[b];});
+                // Exclude the largest value explicitly so it cannot round away
+                // the other recipients in its own row of the transfer kernel.
+                double others=0;
+                for(auto id:ep.active) if(id!=peak) others+=y[id];
+                const double denom=static_cast<double>(ep.active.size()-1);
+                for(auto id:ep.active) {
+                    const double recipient_sum=id==peak?others:y[peak]+(others-y[id]);
+                    d[id]+=transfer*(1-y[id])*(recipient_sum/denom);
+                }
+                return d;
+            };
+            volume+=static_cast<long double>(ep.high-ep.low)*ep.active.size();
+            auto previous_slope=rhs(0,current);
+            for(std::size_t j=0;j<ep.steps;++j) {
+                auto next=rk4(current,ep.h,rhs);
+                for(auto id:ep.active) {
+                    if(!(next[id]>=0&&next[id]<=1)) throw Error(ExitCode::numerical,"Dated nonempty ODE left [0,1]; reduce dated-max-step");
+                }
+                auto slope=rhs(0,next);
+                for(auto id:ep.active) sum+=ep.h*(current[id]+next[id])/2+ep.h*ep.h*(previous_slope[id]-slope[id])/12;
+                current.swap(next);
+                previous_slope.swap(slope);
+            }
+        }
+        if(!(volume>0)) invalid("Uniform branch-time origin has zero volume");
+        return static_cast<double>(sum/volume);
     }
     std::vector<double> extinction(bool biological) const {
         std::vector<double> out(2*n*samples),current(n,0);
