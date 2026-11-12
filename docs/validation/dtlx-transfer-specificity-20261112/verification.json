@@ -1,0 +1,19 @@
+{
+  "families": 360,
+  "input_hash_checks": 1800,
+  "executions": 2160,
+  "statuses": {
+    "success": 2160
+  },
+  "max_wall_seconds": 0.7585860420949757,
+  "max_peak_rss_bytes": 12058624,
+  "max_native_total_evaluations": 176961,
+  "initial_attempt": "Python import failed before input generation. Retried with the existing benchmark dependency paths.",
+  "inventory": {
+    "manifest.json.gz": "a1deb61b8a4e66f17f4a0cd01e80a5d1a233a4b2e4c59f4064c73936a9235fd7",
+    "rows.jsonl.gz": "854dee3542737d2762002a1fba74748096d36714fada82177af5dde0e8d4662d",
+    "summary.json": "580cd821885eb478d4575bbdc5d4e5f2d319d4950f19f4269084efa0dc0b4826",
+    "transfer-accuracy.pdf": "58f04bf653854aeddc2720d39f66132f8bd5451a869cfa20a8f352a1e69b4efb",
+    "transfer-accuracy.png": "9bda2a6d4e2d4b4bc8cff93a27d6b76954b4179b19f82e4ec7e0683cb1c1b90b"
+  }
+}

@@ -1,0 +1,835 @@
+{
+  "cohorts": {
+    "DL": {
+      "scheduled_families": 120,
+      "complete_all_six": 120,
+      "methods": {
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "D": {
+            "tp": 234,
+            "fp": 31,
+            "fn": 49,
+            "precision": 0.8830188679245283,
+            "recall": 0.8268551236749117,
+            "f1": 0.8540145985401459
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.038700396825396825,
+          "mean_unrooted_rf": 0.02257936507936508,
+          "root_accuracy": 0.875,
+          "median_wall_seconds": 0.10146199958398938,
+          "median_cpu_seconds": 0.08883949999999999,
+          "median_peak_rss_bytes": 11771904.0
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 78,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 191,
+            "fp": 22,
+            "fn": 92,
+            "precision": 0.8967136150234741,
+            "recall": 0.6749116607773852,
+            "f1": 0.7701612903225806
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 51,
+          "families_with_any_T": 51,
+          "mean_rooted_rf": 0.07743055555555554,
+          "mean_unrooted_rf": 0.028389550264550263,
+          "root_accuracy": 0.7333333333333333,
+          "median_wall_seconds": 0.10066327056847513,
+          "median_cpu_seconds": 0.0889865,
+          "median_peak_rss_bytes": 11796480.0
+        },
+        "aioi_DL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "D": {
+            "tp": 235,
+            "fp": 29,
+            "fn": 48,
+            "precision": 0.8901515151515151,
+            "recall": 0.8303886925795053,
+            "f1": 0.8592321755027422
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.04217261904761904,
+          "mean_unrooted_rf": 0.027023809523809523,
+          "root_accuracy": 0.875,
+          "median_wall_seconds": 0.07004279154352844,
+          "median_cpu_seconds": 0.06542999999999999,
+          "median_peak_rss_bytes": 5734400.0
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "D": {
+            "tp": 215,
+            "fp": 46,
+            "fn": 68,
+            "precision": 0.8237547892720306,
+            "recall": 0.7597173144876325,
+            "f1": 0.7904411764705882
+          },
+          "X": {
+            "tp": 0,
+            "fp": 24,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.045922619047619045,
+          "mean_unrooted_rf": 0.02431547619047619,
+          "root_accuracy": 0.8416666666666667,
+          "median_wall_seconds": 0.15249593765474856,
+          "median_cpu_seconds": 0.14793449999999997,
+          "median_peak_rss_bytes": 6619136.0
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 41,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 206,
+            "fp": 31,
+            "fn": 77,
+            "precision": 0.869198312236287,
+            "recall": 0.7279151943462897,
+            "f1": 0.7923076923076923
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 33,
+          "families_with_any_T": 33,
+          "mean_rooted_rf": 0.07081349206349205,
+          "mean_unrooted_rf": 0.023621031746031747,
+          "root_accuracy": 0.7333333333333333,
+          "median_wall_seconds": 0.071912229526788,
+          "median_cpu_seconds": 0.068508,
+          "median_peak_rss_bytes": 5693440.0
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 35,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 198,
+            "fp": 44,
+            "fn": 85,
+            "precision": 0.8181818181818182,
+            "recall": 0.6996466431095406,
+            "f1": 0.7542857142857143
+          },
+          "X": {
+            "tp": 0,
+            "fp": 21,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "families_with_T2": 29,
+          "families_with_any_T": 29,
+          "mean_rooted_rf": 0.07162367724867723,
+          "mean_unrooted_rf": 0.023621031746031747,
+          "root_accuracy": 0.7333333333333333,
+          "median_wall_seconds": 0.1784272708464414,
+          "median_cpu_seconds": 0.17542449999999998,
+          "median_peak_rss_bytes": 6782976.0
+        }
+      },
+      "DTLX_vs_DTL": {
+        "families": 120,
+        "DTLX_minus_DTL_bootstrap_95_percent_intervals": {
+          "family_T2_FPR": [
+            -0.07500000000000001,
+            0.0
+          ],
+          "rooted_RF": [
+            -0.00914351851851851,
+            0.010188078703703689
+          ]
+        },
+        "T2_truth_recovered": {
+          "DTL_only": 0,
+          "DTLX_only": 0,
+          "both": 0
+        },
+        "families_with_dtl_only_truth_and_eta": []
+      }
+    },
+    "DTL": {
+      "scheduled_families": 120,
+      "complete_all_six": 120,
+      "methods": {
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 165,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 178,
+            "fp": 182,
+            "fn": 89,
+            "precision": 0.49444444444444446,
+            "recall": 0.6666666666666666,
+            "f1": 0.5677830940988836
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.30761904761904757,
+          "mean_unrooted_rf": 0.10377976190476192,
+          "root_accuracy": 0.25833333333333336,
+          "median_wall_seconds": 0.10713756247423589,
+          "median_cpu_seconds": 0.09566,
+          "median_peak_rss_bytes": 11780096.0
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 57,
+            "fp": 155,
+            "fn": 108,
+            "precision": 0.2688679245283019,
+            "recall": 0.34545454545454546,
+            "f1": 0.30238726790450926
+          },
+          "D": {
+            "tp": 165,
+            "fp": 40,
+            "fn": 102,
+            "precision": 0.8048780487804879,
+            "recall": 0.6179775280898876,
+            "f1": 0.6991525423728814
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 104,
+          "families_with_any_T": 104,
+          "mean_rooted_rf": 0.1956679894179894,
+          "mean_unrooted_rf": 0.040773809523809525,
+          "root_accuracy": 0.39166666666666666,
+          "median_wall_seconds": 0.1073911041021347,
+          "median_cpu_seconds": 0.09476949999999999,
+          "median_peak_rss_bytes": 11812864.0
+        },
+        "aioi_DL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 165,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 176,
+            "fp": 186,
+            "fn": 91,
+            "precision": 0.4861878453038674,
+            "recall": 0.6591760299625468,
+            "f1": 0.5596184419713831
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.305271164021164,
+          "mean_unrooted_rf": 0.10890542328042327,
+          "root_accuracy": 0.25833333333333336,
+          "median_wall_seconds": 0.08763406239449978,
+          "median_cpu_seconds": 0.08497750000000001,
+          "median_peak_rss_bytes": 5881856.0
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 165,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 132,
+            "fp": 181,
+            "fn": 135,
+            "precision": 0.4217252396166134,
+            "recall": 0.4943820224719101,
+            "f1": 0.45517241379310347
+          },
+          "X": {
+            "tp": 0,
+            "fp": 154,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.29125330687830686,
+          "mean_unrooted_rf": 0.07915343915343916,
+          "root_accuracy": 0.21666666666666667,
+          "median_wall_seconds": 0.18104631267488003,
+          "median_cpu_seconds": 0.1772155,
+          "median_peak_rss_bytes": 6963200.0
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 51,
+            "fp": 118,
+            "fn": 114,
+            "precision": 0.30177514792899407,
+            "recall": 0.3090909090909091,
+            "f1": 0.30538922155688625
+          },
+          "D": {
+            "tp": 179,
+            "fp": 53,
+            "fn": 88,
+            "precision": 0.771551724137931,
+            "recall": 0.6704119850187266,
+            "f1": 0.717434869739479
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "f1": null
+          },
+          "families_with_T2": 93,
+          "families_with_any_T": 93,
+          "mean_rooted_rf": 0.17759589947089946,
+          "mean_unrooted_rf": 0.03556547619047619,
+          "root_accuracy": 0.45,
+          "median_wall_seconds": 0.08360177115537226,
+          "median_cpu_seconds": 0.0798845,
+          "median_peak_rss_bytes": 5881856.0
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 47,
+            "fp": 110,
+            "fn": 118,
+            "precision": 0.29936305732484075,
+            "recall": 0.28484848484848485,
+            "f1": 0.2919254658385093
+          },
+          "D": {
+            "tp": 162,
+            "fp": 76,
+            "fn": 105,
+            "precision": 0.680672268907563,
+            "recall": 0.6067415730337079,
+            "f1": 0.6415841584158416
+          },
+          "X": {
+            "tp": 0,
+            "fp": 43,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "f1": 0.0
+          },
+          "families_with_T2": 90,
+          "families_with_any_T": 90,
+          "mean_rooted_rf": 0.18853174603174602,
+          "mean_unrooted_rf": 0.04000992063492063,
+          "root_accuracy": 0.375,
+          "median_wall_seconds": 0.21393441641703248,
+          "median_cpu_seconds": 0.20702549999999997,
+          "median_peak_rss_bytes": 6930432.0
+        }
+      },
+      "DTLX_vs_DTL": {
+        "families": 120,
+        "DTLX_minus_DTL_bootstrap_95_percent_intervals": {
+          "T2_F1": [
+            -0.043068659666793664,
+            0.013309047317010499
+          ],
+          "T2_recall": [
+            -0.05555555555555558,
+            0.0
+          ],
+          "T2_precision": [
+            -0.031943310351058754,
+            0.025670508261309573
+          ],
+          "rooted_RF": [
+            -0.008144841269841248,
+            0.03138971560846562
+          ]
+        },
+        "T2_truth_recovered": {
+          "DTL_only": 5,
+          "DTLX_only": 1,
+          "both": 46
+        },
+        "families_with_dtl_only_truth_and_eta": [
+          [
+            "DTL-031",
+            1,
+            1
+          ],
+          [
+            "DTL-034",
+            1,
+            1
+          ],
+          [
+            "DTL-047",
+            0.6666639303435423,
+            1
+          ],
+          [
+            "DTL-091",
+            1,
+            1
+          ],
+          [
+            "DTL-105",
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    "DTLX": {
+      "scheduled_families": 120,
+      "complete_all_six": 120,
+      "methods": {
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 164,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 147,
+            "fp": 256,
+            "fn": 151,
+            "precision": 0.36476426799007444,
+            "recall": 0.49328859060402686,
+            "f1": 0.4194008559201141
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.2821560846560846,
+          "mean_unrooted_rf": 0.07518849206349205,
+          "root_accuracy": 0.225,
+          "median_wall_seconds": 0.11218352057039738,
+          "median_cpu_seconds": 0.09905,
+          "median_peak_rss_bytes": 11812864.0
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 39,
+            "fp": 198,
+            "fn": 125,
+            "precision": 0.16455696202531644,
+            "recall": 0.23780487804878048,
+            "f1": 0.19451371571072318
+          },
+          "D": {
+            "tp": 142,
+            "fp": 88,
+            "fn": 156,
+            "precision": 0.6173913043478261,
+            "recall": 0.47651006711409394,
+            "f1": 0.5378787878787878
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "families_with_T2": 103,
+          "families_with_any_T": 103,
+          "mean_rooted_rf": 0.21197420634920636,
+          "mean_unrooted_rf": 0.03728835978835979,
+          "root_accuracy": 0.3333333333333333,
+          "median_wall_seconds": 0.11568829161114991,
+          "median_cpu_seconds": 0.10245499999999999,
+          "median_peak_rss_bytes": 11829248.0
+        },
+        "aioi_DL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 164,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 147,
+            "fp": 257,
+            "fn": 151,
+            "precision": 0.36386138613861385,
+            "recall": 0.49328859060402686,
+            "f1": 0.4188034188034188
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.2882969576719577,
+          "mean_unrooted_rf": 0.08302579365079366,
+          "root_accuracy": 0.21666666666666667,
+          "median_wall_seconds": 0.08787922956980765,
+          "median_cpu_seconds": 0.0838275,
+          "median_peak_rss_bytes": 5996544.0
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 164,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "D": {
+            "tp": 143,
+            "fp": 202,
+            "fn": 155,
+            "precision": 0.4144927536231884,
+            "recall": 0.4798657718120805,
+            "f1": 0.4447900466562986
+          },
+          "X": {
+            "tp": 21,
+            "fp": 144,
+            "fn": 69,
+            "precision": 0.12727272727272726,
+            "recall": 0.23333333333333334,
+            "f1": 0.16470588235294117
+          },
+          "families_with_T2": 0,
+          "families_with_any_T": 0,
+          "mean_rooted_rf": 0.27361772486772484,
+          "mean_unrooted_rf": 0.06707671957671955,
+          "root_accuracy": 0.25833333333333336,
+          "median_wall_seconds": 0.18955206242389977,
+          "median_cpu_seconds": 0.18537399999999998,
+          "median_peak_rss_bytes": 7102464.0
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 37,
+            "fp": 147,
+            "fn": 127,
+            "precision": 0.20108695652173914,
+            "recall": 0.22560975609756098,
+            "f1": 0.21264367816091953
+          },
+          "D": {
+            "tp": 150,
+            "fp": 113,
+            "fn": 148,
+            "precision": 0.5703422053231939,
+            "recall": 0.5033557046979866,
+            "f1": 0.5347593582887701
+          },
+          "X": {
+            "tp": 0,
+            "fp": 0,
+            "fn": 90,
+            "precision": null,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "families_with_T2": 94,
+          "families_with_any_T": 94,
+          "mean_rooted_rf": 0.20534391534391536,
+          "mean_unrooted_rf": 0.04583002645502646,
+          "root_accuracy": 0.3416666666666667,
+          "median_wall_seconds": 0.09020689548924565,
+          "median_cpu_seconds": 0.085501,
+          "median_peak_rss_bytes": 5939200.0
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 120
+          },
+          "T2": {
+            "tp": 30,
+            "fp": 117,
+            "fn": 134,
+            "precision": 0.20408163265306123,
+            "recall": 0.18292682926829268,
+            "f1": 0.19292604501607716
+          },
+          "D": {
+            "tp": 156,
+            "fp": 127,
+            "fn": 142,
+            "precision": 0.5512367491166078,
+            "recall": 0.5234899328859061,
+            "f1": 0.5370051635111877
+          },
+          "X": {
+            "tp": 18,
+            "fp": 62,
+            "fn": 72,
+            "precision": 0.225,
+            "recall": 0.2,
+            "f1": 0.21176470588235294
+          },
+          "families_with_T2": 86,
+          "families_with_any_T": 86,
+          "mean_rooted_rf": 0.20978835978835977,
+          "mean_unrooted_rf": 0.04208002645502645,
+          "root_accuracy": 0.31666666666666665,
+          "median_wall_seconds": 0.2110855623614043,
+          "median_cpu_seconds": 0.205612,
+          "median_peak_rss_bytes": 7110656.0
+        }
+      },
+      "DTLX_vs_DTL": {
+        "families": 120,
+        "DTLX_minus_DTL_bootstrap_95_percent_intervals": {
+          "T2_F1": [
+            -0.06232453987034856,
+            0.02117407507527119
+          ],
+          "T2_recall": [
+            -0.08536585365853658,
+            0.0
+          ],
+          "T2_precision": [
+            -0.041757645548918046,
+            0.04806996797836592
+          ],
+          "rooted_RF": [
+            -0.014134093915343891,
+            0.023810515873015855
+          ]
+        },
+        "T2_truth_recovered": {
+          "DTL_only": 9,
+          "DTLX_only": 2,
+          "both": 28
+        },
+        "families_with_dtl_only_truth_and_eta": [
+          [
+            "DTLX-022",
+            1,
+            1
+          ],
+          [
+            "DTLX-026",
+            1,
+            1
+          ],
+          [
+            "DTLX-033",
+            1,
+            1
+          ],
+          [
+            "DTLX-045",
+            0.4775622411453487,
+            1
+          ],
+          [
+            "DTLX-066",
+            1,
+            1
+          ],
+          [
+            "DTLX-073",
+            1,
+            2
+          ],
+          [
+            "DTLX-101",
+            0.20000025983393507,
+            1
+          ],
+          [
+            "DTLX-103",
+            1,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "hashes": {
+    "aioi": "e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "manifest": "3fe85bf0669ad3e0b9542c5552cdf79f3b372e2a71759665e1c2a952c29cf393",
+    "design": "b22ded0926fbc77419b9c9e7d94a122d798d0fb0d07171903a5f60bdd9b182df",
+    "script": "f3004fa279d6ba6628279d45021462ad0366b0adfad3c236d11bf807eb35c20b"
+  }
+}

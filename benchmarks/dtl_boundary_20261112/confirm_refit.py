@@ -16,7 +16,7 @@ import numpy as np
 from local_refit import HERE, assess, execute, make_command, sha, status
 
 sys.path.insert(0, str(HERE.parent / "yeast_duplication_20261111"))
-from dcs_confirmation import INPUTS, SPECIES, forward, jc_sequences, nj_start
+from dcs_confirmation import INPUTS, SPECIES, forward, forward_x1, jc_sequences, nj_start
 from dtlx_generate import newick
 from event_accuracy import generax_events, native_events, truth_events
 from trees import metrics, parse
@@ -45,8 +45,10 @@ def generate(cohort, index, output):
             break
     else:
         raise RuntimeError(f"Simulation admission exhausted: {family}")
-    seq = jc_sequences(tree, 150, np.random.default_rng(seed + 701))
-    truth = truth_events(SPECIES, {"events": events}, [])
+    blocks = []
+    observed_tree = forward_x1(tree, cohort["eta"], np.random.default_rng(seed + 301), blocks) if "eta" in cohort else tree
+    seq = jc_sequences(observed_tree, 150, np.random.default_rng(seed + 701))
+    truth = truth_events(SPECIES, {"events": events}, blocks)
     d_pairs = {tuple(sorted((a, b))) for signature in truth["D"]
                for a, b in product(*d_signature(signature))}
     folder = output / "inputs" / family
@@ -56,10 +58,13 @@ def generate(cohort, index, output):
     (folder / "mapping.json").write_text(json.dumps(mapping, sort_keys=True) + "\n")
     (folder / "alignment.fasta").write_text("".join(f">{g}\n{s}\n" for g, s in sorted(seq.items())))
     (folder / "initial.nwk").write_text(nj_start(seq, seed + 100))
-    return {"family": family, "cohort": cohort["name"], "seed": seed, "attempt": attempt,
+    case = {"family": family, "cohort": cohort["name"], "seed": seed, "attempt": attempt,
             "datatype": "dna", "model": "JC", "leaves": len(mapping), "sites": 150,
             "reference": [(a, b, (a, b) in d_pairs) for a, b in combinations(sorted(mapping), 2)],
-            "truth": truth, "tree": newick(tree), "inputs": {k: sha(folder / k) for k in INPUTS}}
+            "truth": truth, "tree": newick(observed_tree), "inputs": {k: sha(folder / k) for k in INPUTS}}
+    if "eta" in cohort:
+        case.update(latent_tree=newick(tree), generating_eta=cohort["eta"], x_blocks=blocks)
+    return case
 
 
 def event_score(case, tree, calls):

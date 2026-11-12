@@ -1,3 +1,14 @@
+## Directional transfer sensitivity on known histories (0.1.30-dev)
+
+All 2,160 normal searches succeeded across 120 DL, 120 DTL, and 120 DTLX
+simulations. The new DTLX cohort used independent forward X1 draws. aioi
+DTLX reduced the DL cohort's family T2 false positives from 33 to 29. Its
+paired directional T2 F1 estimates were 1.35 points lower in DTL-generated
+families and 1.97 points lower in DTLX-generated families, with intervals
+spanning zero. Of 14 true T2 events recovered only by aioi DTL, 11 had a
+fitted DTLX eta of one. All estimates used the existing search and models.
+[Counts, figures and audit](accuracy_sprint_20261112.md#17-方向付き転移の真値がある場合の感度).
+
 ## Exact amino-acid sibling-tip outside messages (0.1.30-dev)
 
 The portable native likelihood uses the corresponding transition column

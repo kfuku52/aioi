@@ -1,0 +1,14 @@
+{
+  "purpose": "Measure the transfer sensitivity cost accompanying the held-out plant false-positive result. Use known directional transfer truth and ordinary search on shared inputs.",
+  "binary": "5fab831, e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5; GeneRax 2.1.3",
+  "cohorts": [
+    {"name": "DL", "families": 120, "first_seed": 623126411, "D": 0.25, "T": 0, "L": 0.35},
+    {"name": "DTL", "families": 120, "first_seed": 521126411, "D": 0.25, "T": 0.12, "L": 0.35},
+    {"name": "DTLX", "families": 120, "first_seed": 731126411, "D": 0.25, "T": 0.12, "L": 0.35, "eta": 0.2}
+  ],
+  "generation": "Freeze six species, 6–12 observed genes, at least four represented species and at least one species with multiple observed copies. Use the original refit seed and input recipes for the first two cohorts and verify exact manifest matches. DTLX uses new independent seeds and the same DTL histories with a forward X1 channel. Simulate 150 JC sites on observed G with the frozen seed rule and use the same JC-corrected NJ start for all six arms. Admit families without using realized events or any method output.",
+  "methods": "GeneRax DL/DTL and aioi DL/DLX/DTL/DTLX; normal search only. Fresh one-CPU runs with one job at a time, common 6 GiB and 180 s limits and 500000 total native evaluations.",
+  "primary": "Per cohort, compare pooled exact directional T2 F1, precision and recall. T2 matches observed recipient gene descendants and both species branches in direction. For the DL cohort compare family T2 false-positive rate. Use 10000 paired family-bootstrap draws per cohort (seed 121126411) with percentile 95% intervals for DTLX minus DTL. Report event counts and incomplete rows.",
+  "secondary": "Report any-T family false positives in DL, duplication precision and recall on paired descendant clades, X precision/recall where truth is positive, rooted and unrooted RF against observed G, root accuracy and process wall/CPU/RSS. Quantify matched known T2 recovered by DTL only, DTLX only or both and describe their fitted eta. Do not tune a threshold or change the model based on this diagnostic.",
+  "limits": "DL and DTL are reused simulated truth families from the earlier rate-refit experiment but all estimates are fresh. The new DTLX cohort tests X1-generated discordance. It does not establish sensitivity for additional natural positive blocks."
+}

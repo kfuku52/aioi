@@ -394,6 +394,39 @@ exclusive時間の中央値は2.15%短縮した。CPUが事前基準の3%に届�
 [事前計画](../benchmarks/aa_edge_tip_projection_20261112/design.json) ·
 [6家族の実測](validation/aa-edge-tip-projection-20261112/plant-summary.json)
 
+## 17. 方向付き転移の真値がある場合の感度
+
+植物の垂直継承対照で観測した偽陽性低下に対応する感度を測るため、DL・DTL・
+DTLX生成則で各120家族を登録した。DL・DTLは以前の率再推定試験の真値と入力を
+再生成し、全ハッシュを一致させた。DTLXは新規seedで、既知のDTL履歴にX1を
+適用してから配列を生成した。6手法の通常探索2,160件を新規に実行する。
+初回はシミュレータの依存パスが不足して入力生成前に停止し、既存環境で再開した。
+全2,160件が成功し、partial・failed・timeout・missingは各0。
+
+| 手法 | DLでのT2偽陽性 ↓ | DTLでの方向付きT2 F1 ↑ | DTLXでの方向付きT2 F1 ↑ |
+|---|---:|---:|---:|
+| GeneRax DTL | 51/120 | 30.24% | 19.45% |
+| aioi DTL | 33/120 | 30.54% | 21.26% |
+| aioi DTLX | 29/120 | 29.19% | 19.29% |
+
+T2は観測された両子を持つ転移で、受容側遺伝子集合・供与枝・受容枝を方向付きで照合。
+DLでのDTLX−DTL偽陽性率差は−3.33ポイント（対応95%区間 −7.50～0.00）。
+方向付きF1差はDTL生成で−1.35ポイント（−4.31～+1.33）、DTLX生成で
+−1.97ポイント（−6.23～+2.12）。再現率はDTL生成で30.91%から28.48%、
+DTLX生成で22.56%から18.29%に低下した。DTLのみが回収した正解T2は14件、
+DTLXのみは3件、両方は74件。DTLのみの14件中11件でDTLXの推定ηが1だった。
+
+重複再現率はDTL生成でaioi DTL 67.04%、DTLX 60.67%。DTLX生成では50.34%、52.35%。
+DTLX生成のX再現率はaioi DLX 23.33%、DTLX 20.00%。根付きRFと実測wall・CPU・RSSを
+含む全6手法の値は集計に記録した。図の区間は家族を再標本化した95%区間。
+
+![真値付き360家族の方向付き転移と樹形精度](validation/dtlx-transfer-specificity-20261112/transfer-accuracy.png)
+
+[事前計画](../benchmarks/dtlx_transfer_specificity_20261112/design.json) ·
+[全6手法と対応区間](validation/dtlx-transfer-specificity-20261112/summary.json) ·
+[真値と入力ハッシュ](validation/dtlx-transfer-specificity-20261112/manifest.json.gz) ·
+[実行監査](validation/dtlx-transfer-specificity-20261112/verification.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -423,4 +456,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-aa-outside-tip-20261112.O65aPtf5` に保存した。
 アミノ酸の枝プロファイルで右側射影を省く候補は見送り。計測原本と試作は
 `/private/tmp/aioi-aa-edge-tip-projection-20261112.KO8p2mgW` に保存した。
+真値付き転移の6手法比較2,160件は完了。原本は
+`/private/tmp/aioi-transfer-specificity-20261112.IBokrRTw` に保存した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。
