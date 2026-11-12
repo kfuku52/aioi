@@ -505,7 +505,9 @@ LOCUSKITの座位識別子キャッシュはCPU基準未達で撤回。
 根・代表履歴に現れた。§15の固定Gでは転移を出した36家族全てで固定T=0が
 不可能だった。§16のD/L再推定は36家族に代替履歴を出したが、近傍根拠が
 成立するのは1家族だった。次はこの不足が入力の観測不足と判定規則のどちらに
-由来するかを検討する。
+由来するかを検討する。21:33 JSTに保存済みClaude sessionへ新結果の解釈を依頼した。
+`/private/tmp/aioi-synteny-refit-opus.CfUDOP/verification.json` を照合し、実行中の
+レビューは重複起動しない。
 初期樹の一手診断と、イベントを含む通常探索の評価は別に扱う。
 [魚類アトラス原著](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528989/) ·
 [配布元](https://zenodo.org/records/5776772)
