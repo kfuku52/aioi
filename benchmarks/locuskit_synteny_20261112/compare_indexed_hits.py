@@ -14,14 +14,16 @@ import tempfile
 from audit_fish_inputs import sha
 
 
-def run(manifest, loci, hits, source, root, jobs):
+def run(manifest, loci, hits, source, root, jobs, homology_option="--hits_tsv"):
     output_dir = root / "context"
     jobs_path = root / "jobs.tsv"
     root.mkdir()
     jobs_path.write_text(manifest.replace("profile/", "context/"))
     command = ["/usr/bin/time", "-lp", sys.executable, "-m", "locuskit", "neighbors-batch",
-               "--manifest_tsv", jobs_path, "--loci_tsv", loci, "--hits_tsv", hits, "--window",
-               "4", "--evalue_cutoff", "0.01", "--jobs", str(jobs)]
+               "--manifest_tsv", jobs_path, "--loci_tsv", loci, homology_option, hits, "--window",
+               "4", "--jobs", str(jobs)]
+    if homology_option == "--hits_tsv":
+        command.extend(("--evalue_cutoff", "0.01"))
     env = os.environ | {"PYTHONPATH": str(source)}
     try:
         result = subprocess.run(command, env=env, capture_output=True, text=True, timeout=180)
@@ -39,7 +41,7 @@ def run(manifest, loci, hits, source, root, jobs):
     return row | {"hashes": {path.stem: sha(path) for path in output_dir.glob("*.tsv")}}
 
 
-def panel(root, manifest, loci, hits, size, sources):
+def panel(root, manifest, loci, hits, size, sources, homology_option="--hits_tsv"):
     manifest = manifest.read_text()
     expected = {Path(row.split("\t")[1]).stem for row in manifest.splitlines()[1:]}
     if len(expected) != size:
@@ -47,12 +49,12 @@ def panel(root, manifest, loci, hits, size, sources):
     pairs = []
     for index in range(6):
         order = ("baseline", "candidate") if index % 2 == 0 else ("candidate", "baseline")
-        pair = {arm: run(manifest, loci, hits, sources[arm], root / f"{index}-{arm}", 1)
+        pair = {arm: run(manifest, loci, hits, sources[arm], root / f"{index}-{arm}", 1, homology_option)
                 for arm in order}
         pairs.append(pair)
         print(size, index, {arm: {k: v for k, v in row.items() if k != "hashes"}
                             for arm, row in pair.items()}, flush=True)
-    parallel = run(manifest, loci, hits, sources["candidate"], root / "parallel", 2)
+    parallel = run(manifest, loci, hits, sources["candidate"], root / "parallel", 2, homology_option)
     reference = pairs[0]["baseline"]["hashes"]
     all_runs = [parallel, *(row for pair in pairs for row in pair.values())]
     valid = expected == reference.keys() and all(
