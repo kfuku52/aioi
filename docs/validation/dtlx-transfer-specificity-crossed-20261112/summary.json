@@ -1,0 +1,432 @@
+{
+  "families": 240,
+  "statuses": {
+    "success": 1915,
+    "infeasible": 5
+  },
+  "diagonals": 480,
+  "max_diagonal_score_diff": 4.547473508864641e-13,
+  "diagnoses": [
+    {
+      "family": "DTL-031",
+      "cohort": "DTL",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g003"
+            ],
+            [
+              "S3"
+            ],
+            [
+              "S0"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTL-034",
+      "cohort": "DTL",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g007",
+              "g008",
+              "g009"
+            ],
+            [
+              "S1"
+            ],
+            [
+              "S3",
+              "S4",
+              "S5"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 0,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 0,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTL-047",
+      "cohort": "DTL",
+      "eta": 0.6666639303435423,
+      "lost": [
+        {
+          "event": [
+            [
+              "g004"
+            ],
+            [
+              "S3"
+            ],
+            [
+              "S5"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTL-091",
+      "cohort": "DTL",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g002"
+            ],
+            [
+              "S0"
+            ],
+            [
+              "S1"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTL-105",
+      "cohort": "DTL",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g003"
+            ],
+            [
+              "S2"
+            ],
+            [
+              "S4"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-022",
+      "cohort": "DTLX",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g005"
+            ],
+            [
+              "S0"
+            ],
+            [
+              "S5"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-026",
+      "cohort": "DTLX",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g003"
+            ],
+            [
+              "S0"
+            ],
+            [
+              "S5"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 0,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 0,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-033",
+      "cohort": "DTLX",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g007"
+            ],
+            [
+              "S4"
+            ],
+            [
+              "S0"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-045",
+      "cohort": "DTLX",
+      "eta": 0.4775622411453487,
+      "lost": [
+        {
+          "event": [
+            [
+              "g003",
+              "g004"
+            ],
+            [
+              "S2"
+            ],
+            [
+              "S5"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 0,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 0,
+            "eta_tree": 0,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-066",
+      "cohort": "DTLX",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g009"
+            ],
+            [
+              "S2"
+            ],
+            [
+              "S4"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-073",
+      "cohort": "DTLX",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g007"
+            ],
+            [
+              "S3"
+            ],
+            [
+              "S2"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        },
+        {
+          "event": [
+            [
+              "g004"
+            ],
+            [
+              "S4"
+            ],
+            [
+              "S2"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-101",
+      "cohort": "DTLX",
+      "eta": 0.20000025983393507,
+      "lost": [
+        {
+          "event": [
+            [
+              "g001",
+              "g002",
+              "g003",
+              "g004",
+              "g005",
+              "g006"
+            ],
+            [
+              "S3"
+            ],
+            [
+              "S0",
+              "S1",
+              "S2"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 0,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 0,
+            "eta_tree": 0,
+            "rates_tree": 1
+          }
+        }
+      ]
+    },
+    {
+      "family": "DTLX-103",
+      "cohort": "DTLX",
+      "eta": 1,
+      "lost": [
+        {
+          "event": [
+            [
+              "g008"
+            ],
+            [
+              "S3"
+            ],
+            [
+              "S4"
+            ]
+          ],
+          "lost_count": 1,
+          "restores": {
+            "eta_only": 1,
+            "rates_only": 0,
+            "tree_only": 0,
+            "eta_rates": 1,
+            "eta_tree": 1,
+            "rates_tree": 0
+          }
+        }
+      ]
+    }
+  ],
+  "lost": 14,
+  "restored": {
+    "eta_only": 10,
+    "rates_only": 0,
+    "tree_only": 0,
+    "eta_rates": 11,
+    "eta_tree": 11,
+    "rates_tree": 1
+  },
+  "rows_sha256": "d12750d7a0d96c5b8cddd4d3226b0848154b18c600ae897e21b714dace70478e"
+}

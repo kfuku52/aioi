@@ -427,6 +427,23 @@ DTLX生成のX再現率はaioi DLX 23.33%、DTLX 20.00%。根付きRFと実測wa
 [真値と入力ハッシュ](validation/dtlx-transfer-specificity-20261112/manifest.json.gz) ·
 [実行監査](validation/dtlx-transfer-specificity-20261112/verification.json)
 
+## 18. 正解T2の見逃しをη・樹・D/T/L率に切り分ける
+
+方向付き転移の真値があるDTL・DTLX生成の全240家族で、通常探索が返した樹と
+D/T/L率、ηを8通りに交差する。推定ηが1の見逃しについて、ηだけを0に戻す、
+樹だけを戻す、率だけを戻す操作で正解T2が復活するかを区別する。
+
+1,920件のうち1,915件が成功し、5件は指定条件で有限の調停履歴が存在しなかった。
+partial・failed・timeout・missingは各0。通常探索と同じ480状態では方向付きT2が
+全件一致し、対数尤度の最大差は4.55e−13 nat。
+DTLのみが回収した正解T2 14件のうち、DTLXの返却樹とD/T/L率を保ってηだけを0にすると
+10件が復活した。推定η=1だった11件に限ると9件。率だけ、樹だけでは各0件。
+ηと率、ηと樹を同時に変えた場合はそれぞれ11件だった。
+これは返却状態での寄与の診断で、ηに制約を置いた通常探索の精度は未検証。
+[事前計画](../benchmarks/dtlx_transfer_specificity_20261112/crossed-design.json) ·
+[転移ごとの復活条件](validation/dtlx-transfer-specificity-crossed-20261112/summary.json) ·
+[全1,920件](validation/dtlx-transfer-specificity-crossed-20261112/rows.jsonl.gz)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -458,4 +475,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-aa-edge-tip-projection-20261112.KO8p2mgW` に保存した。
 真値付き転移の6手法比較2,160件は完了。原本は
 `/private/tmp/aioi-transfer-specificity-20261112.IBokrRTw` に保存した。
+正例コホートの交差評価1,920件も完了。原本は
+`/private/tmp/aioi-transfer-specificity-crossed-20261112.f59niTjA` に保存した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

@@ -1,0 +1,7 @@
+{
+  "purpose": "Separate eta, reconciliation rates, and returned rooted trees in the T2 sensitivity losses observed in the completed 360-family normal-search comparison.",
+  "source": "Use all 240 DTL and DTLX generating-law families from b31500e. The completed normal-search archives are fixed. The known transfer losses are 5 DTL-only events in the DTL cohort and 9 in the DTLX cohort.",
+  "conditions": "At each family's DTL and DTLX returned gene tree, cross its DTL and DTLX fitted D/T/L rates with eta zero or the fitted DTLX eta. Hold JC, branch lengths, input alignment, and all other options fixed. Use the same DTLX backend across the eight arms, with the pre-existing native Viterbi representative. Do not re-estimate a parameter.",
+  "readout": "Require that the 480 normal-search diagonal replays match scores and directional T2 calls. Retain all 1920 arms, including structural infeasibility. Among events recovered by ordinary DTL but missed by DTLX, quantify restoration by eta alone, by the DTL rates at fixed DTLX tree and eta, and by the DTL rooted tree at fixed DTLX rates and eta. Count combinations separately when a single change is insufficient.",
+  "limits": "This fixed-state diagnosis compares returned states in two specified generating laws. It cannot estimate the effect of a new ML constraint or an independent natural positive recall rate. It does not select an eta cap or change product code."
+}

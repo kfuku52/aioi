@@ -9,6 +9,13 @@ spanning zero. Of 14 true T2 events recovered only by aioi DTL, 11 had a
 fitted DTLX eta of one. All estimates used the existing search and models.
 [Counts, figures and audit](accuracy_sprint_20261112.md#17-方向付き転移の真値がある場合の感度).
 
+The fixed-state follow-up recovered 10 of those 14 transfers by setting eta
+to zero at the returned DTLX gene tree and D/T/L rates. Among the 11 lost
+events with eta one, nine recovered. Changing only the tree or only the
+rates recovered none. The crossed analysis reproduced all 480 original
+directional T2 lists.
+[Crossed states and diagnoses](accuracy_sprint_20261112.md#18-正解t2の見逃しをη樹dtl率に切り分ける).
+
 ## Exact amino-acid sibling-tip outside messages (0.1.30-dev)
 
 The portable native likelihood uses the corresponding transition column
