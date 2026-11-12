@@ -1,3 +1,23 @@
+## アミノ酸の枝尤度を高速化した後（2026-11-12）
+
+常設のDNA 112入力・20家族で、560件すべて成功した。partial・failed・timeout・missingは
+各0。aioi 336件は新規実行、GeneRax 224件は同日のキーと出力を照合して再利用した。
+全560件の樹・RFと、aioi 336件の目的値・探索軌跡・調停状態は基準と一致した。
+aioiの各手法の対応CPU中央値比は1.000だった。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | RSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .2060 | 11.2787 |
+| GeneRax DTL | .0981 | .2178 | 11.3276 |
+| aioi DL | .1336 | .3034 | 6.6680 |
+| aioi DTL | .1046 | .3108 | 6.7074 |
+| aioi DTLX | .0866 | .9469 | 8.2271 |
+
+表は家族均等平均。アミノ酸の高速化は、別のLG+G4とWAGの計時で確認した。
+[対応比較](validation/aa-outside-tip-20261112/standing-paired.json) ·
+[監査](validation/aa-outside-tip-20261112/standing-audit.json) ·
+[アミノ酸の対応比較](accuracy_sprint_20261112.md#15-アミノ酸の枝尤度で一意に観測された姉妹葉を使う)
+
 ## 1葉の根支持修正後（2026-11-12）
 
 常設112入力・20家族の560件すべてが成功。partial・failed・timeout・missingは各0。

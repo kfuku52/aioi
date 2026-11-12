@@ -1,3 +1,15 @@
+## Exact amino-acid sibling-tip outside messages (0.1.30-dev)
+
+The portable native likelihood uses the corresponding transition column
+when an amino-acid sibling tip has a single observed state. The 120 full
+inference pairs on Cuscuta LG+G4 and independent yeast WAG inputs had exact
+scientific and search outputs. Median paired CPU reductions were 3.14% and
+2.89%, respectively. Reference CTest passed 89/89 and relevant ASan/UBSan
+tests passed 4/4. All 560 standing DNA slots succeeded with identical trees
+and RF. All 336 native slots also retained the same scores, search traces
+and reconciliation states. These timings were measured on Apple Silicon.
+[Performance and verification](accuracy_sprint_20261112.md#15-アミノ酸の枝尤度で一意に観測された姉妹葉を使う).
+
 ## Held-out plant vertical-inheritance comparison (0.1.30-dev)
 
 All 804 normal searches succeeded across 34 grass and 100 Cuscuta controls.

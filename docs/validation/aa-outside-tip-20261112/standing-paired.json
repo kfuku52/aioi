@@ -1,0 +1,72 @@
+{
+  "rows": 560,
+  "methods": {
+    "GeneRax_DL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 112,
+      "candidate_reused": 112,
+      "median_ratio_wall_seconds": 1.0,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0
+    },
+    "GeneRax_DTL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 112,
+      "candidate_reused": 112,
+      "median_ratio_wall_seconds": 1.0,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0
+    },
+    "aioi_DL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 0,
+      "median_ratio_wall_seconds": 1.0175053158223983,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0079686314191751
+    },
+    "aioi_DTL": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 0,
+      "median_ratio_wall_seconds": 1.0154964625562712,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0109017816475125
+    },
+    "aioi_DTLX": {
+      "baseline": {
+        "success": 112
+      },
+      "candidate": {
+        "success": 112
+      },
+      "baseline_reused": 0,
+      "candidate_reused": 0,
+      "median_ratio_wall_seconds": 1.0152825435049793,
+      "median_ratio_cpu_seconds": 1.0,
+      "median_ratio_process_peak_rss_bytes": 1.0218962669969502
+    }
+  },
+  "changes": [],
+  "native_state_changes": []
+}

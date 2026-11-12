@@ -1,0 +1,187 @@
+{
+  "pairs": 96,
+  "timed_pairs": 72,
+  "profiled_pairs": 24,
+  "mismatch": [],
+  "unsuccessful": [],
+  "cpu_seconds_median_ratio": 0.9710504757442993,
+  "wall_seconds_median_ratio": 0.9695558820614688,
+  "peak_rss_bytes_median_ratio": 1.0051598704615947,
+  "cpu_median_by_family_model": {
+    "pillar00207/DTL": 0.9705195133303758,
+    "pillar00207/DTLX": 0.9811148533209941,
+    "pillar00322/DTL": 0.9675101249560724,
+    "pillar00322/DTLX": 0.9664868270919783,
+    "pillar01886/DTL": 0.9856058217305734,
+    "pillar01886/DTLX": 0.980162519500767,
+    "pillar02105/DTL": 0.9823964396547044,
+    "pillar02105/DTLX": 0.9729704776429795,
+    "pillar05026/DTL": 0.9596813483237009,
+    "pillar05026/DTLX": 0.9599705986185932,
+    "pillar09015/DTL": 0.9732252113646085,
+    "pillar09015/DTLX": 0.9715188956910413,
+    "pillar09017/DTL": 0.967398221622096,
+    "pillar09017/DTLX": 0.9750750852021076,
+    "pillar09383/DTL": 0.9523442338532717,
+    "pillar09383/DTLX": 0.949818835013413,
+    "pillar10057/DTL": 0.9795001752716097,
+    "pillar10057/DTLX": 0.9808182726465364,
+    "pillar10241/DTL": 0.9667215349914745,
+    "pillar10241/DTLX": 0.9696479338541043,
+    "pillar10356/DTL": 0.9624597659034168,
+    "pillar10356/DTLX": 0.9584447225445537,
+    "pillar12353/DTL": 0.9682926883995975,
+    "pillar12353/DTLX": 0.9817889957494784
+  },
+  "edge_outside_profile_ratios": [
+    {
+      "family": "pillar12353",
+      "model": "DTL",
+      "inclusive_seconds": 0.8398089751412553,
+      "exclusive_seconds": 0.8398089751412553
+    },
+    {
+      "family": "pillar12353",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8363987219337585,
+      "exclusive_seconds": 0.8363987219337585
+    },
+    {
+      "family": "pillar10057",
+      "model": "DTL",
+      "inclusive_seconds": 0.8489693829870465,
+      "exclusive_seconds": 0.8489693829870465
+    },
+    {
+      "family": "pillar10057",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8488878462814373,
+      "exclusive_seconds": 0.8488878462814373
+    },
+    {
+      "family": "pillar05026",
+      "model": "DTL",
+      "inclusive_seconds": 0.7886760316257964,
+      "exclusive_seconds": 0.7886760316257964
+    },
+    {
+      "family": "pillar05026",
+      "model": "DTLX",
+      "inclusive_seconds": 0.7830437900608077,
+      "exclusive_seconds": 0.7830437900608077
+    },
+    {
+      "family": "pillar10241",
+      "model": "DTL",
+      "inclusive_seconds": 0.8200470995230622,
+      "exclusive_seconds": 0.8200470995230622
+    },
+    {
+      "family": "pillar10241",
+      "model": "DTLX",
+      "inclusive_seconds": 0.813609905966135,
+      "exclusive_seconds": 0.813609905966135
+    },
+    {
+      "family": "pillar10356",
+      "model": "DTL",
+      "inclusive_seconds": 0.7989454956993218,
+      "exclusive_seconds": 0.7989454956993218
+    },
+    {
+      "family": "pillar10356",
+      "model": "DTLX",
+      "inclusive_seconds": 0.79465965549199,
+      "exclusive_seconds": 0.79465965549199
+    },
+    {
+      "family": "pillar02105",
+      "model": "DTL",
+      "inclusive_seconds": 0.8792941007773447,
+      "exclusive_seconds": 0.8792941007773447
+    },
+    {
+      "family": "pillar02105",
+      "model": "DTLX",
+      "inclusive_seconds": 0.898418865219336,
+      "exclusive_seconds": 0.898418865219336
+    },
+    {
+      "family": "pillar09383",
+      "model": "DTL",
+      "inclusive_seconds": 0.8192811814891752,
+      "exclusive_seconds": 0.8192811814891752
+    },
+    {
+      "family": "pillar09383",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8037652083824723,
+      "exclusive_seconds": 0.8037652083824723
+    },
+    {
+      "family": "pillar00207",
+      "model": "DTL",
+      "inclusive_seconds": 0.8596207117691282,
+      "exclusive_seconds": 0.8596207117691282
+    },
+    {
+      "family": "pillar00207",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8250799371074371,
+      "exclusive_seconds": 0.8250799371074371
+    },
+    {
+      "family": "pillar09017",
+      "model": "DTL",
+      "inclusive_seconds": 0.8224414899494923,
+      "exclusive_seconds": 0.8224414899494923
+    },
+    {
+      "family": "pillar09017",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8185853743736218,
+      "exclusive_seconds": 0.8185853743736218
+    },
+    {
+      "family": "pillar09015",
+      "model": "DTL",
+      "inclusive_seconds": 0.8241053237185212,
+      "exclusive_seconds": 0.8241053237185212
+    },
+    {
+      "family": "pillar09015",
+      "model": "DTLX",
+      "inclusive_seconds": 0.7722390776029537,
+      "exclusive_seconds": 0.7722390776029537
+    },
+    {
+      "family": "pillar00322",
+      "model": "DTL",
+      "inclusive_seconds": 0.8052079817003391,
+      "exclusive_seconds": 0.8052079817003391
+    },
+    {
+      "family": "pillar00322",
+      "model": "DTLX",
+      "inclusive_seconds": 0.7943992434722053,
+      "exclusive_seconds": 0.7943992434722053
+    },
+    {
+      "family": "pillar01886",
+      "model": "DTL",
+      "inclusive_seconds": 0.8297882607114079,
+      "exclusive_seconds": 0.8297882607114079
+    },
+    {
+      "family": "pillar01886",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8219346915221928,
+      "exclusive_seconds": 0.8219346915221928
+    }
+  ],
+  "binaries": {
+    "baseline": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542",
+    "candidate": "e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5"
+  },
+  "archive_sha256": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b"
+}

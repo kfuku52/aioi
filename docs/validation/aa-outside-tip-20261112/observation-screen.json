@@ -1,0 +1,32 @@
+[
+  {
+    "family": "dodder-heldout-089",
+    "unique_columns": 133,
+    "unambiguous_fraction": 1.0
+  },
+  {
+    "family": "dodder-heldout-049",
+    "unique_columns": 153,
+    "unambiguous_fraction": 0.9444444444444444
+  },
+  {
+    "family": "dodder-heldout-015",
+    "unique_columns": 225,
+    "unambiguous_fraction": 0.9822222222222222
+  },
+  {
+    "family": "dodder-heldout-038",
+    "unique_columns": 244,
+    "unambiguous_fraction": 0.9842896174863388
+  },
+  {
+    "family": "dodder-heldout-074",
+    "unique_columns": 425,
+    "unambiguous_fraction": 0.9525490196078431
+  },
+  {
+    "family": "dodder-heldout-068",
+    "unique_columns": 766,
+    "unambiguous_fraction": 0.7647954743255004
+  }
+]

@@ -353,6 +353,35 @@ DTLX/DTLのCPU比中央値は2.00。上記3項目のexclusive時間増分は、�
 [DTL/DTLXの時間内訳](validation/root-eta-endpoint-20261112/dtl-dtlx-profile-comparison.json) ·
 [全タイミング](validation/root-eta-endpoint-20261112/rows.jsonl.gz)
 
+## 15. アミノ酸の枝尤度で一意に観測された姉妹葉を使う
+
+枝の外側メッセージでは、姉妹葉が1状態に確定していても、20×20行列と
+one-hotベクトルを毎パターン掛けていた。該当する遷移行列の列を直接使う
+候補を事前登録した。サイズ順で固定した *Cuscuta* 6家族で、一意な観測は
+重複を除いた列中の76.5～100%。分岐とパターンの添字、正規化、スケール加算は
+同じ順序で処理する。初回の試作をx86専用分岐に入れていたため、このARMホストの
+両実行物はSHA-256が同じだった。初回計測を除外し、ARMで実行される分岐に
+修正した。計測スクリプトは同一ハッシュの実行物を拒否する。修正後は実行物の
+ハッシュが異なり、数値試験2件が通過した。
+
+**採用。** *Cuscuta* 6家族のDTLXと、独立した酵母12家族のDTL・DTLXの
+全120ペアで、目的値、推定モデル、枝長付き樹、代表調停、探索軌跡が完全に一致した。
+partial・failed・timeout・missingは各0。CPUとwallの比は家族内で算出した。
+
+| 比較 | 通常計時ペア | CPU短縮 | wall短縮 | 外側メッセージの時間短縮 |
+|---|---:|---:|---:|---:|
+| *Cuscuta* LG+G4 | 18 | 3.14% | 2.82% | 19.39% |
+| 独立酵母 WAG | 72 | 2.89% | 3.04% | 17.90% |
+
+外側メッセージは別の計測付き30ペア、ほかは通常計時での対応中央値。
+Reference CTest 89/89、関連ASan/UBSan 4/4が成功。常設DNAの5手法は560/560件成功し、
+全樹・RFとaioi 336件の尤度・探索軌跡・調停状態が基準と一致した。
+効果を確認した実行環境はApple Siliconの汎用カーネル。
+[事前計画](../benchmarks/aa_outside_tip_20261112/design.json) ·
+[植物6家族](validation/aa-outside-tip-20261112/plant-summary.json) ·
+[酵母12家族](validation/aa-outside-tip-20261112/yeast-summary.json) ·
+[検証とファイル照合](validation/aa-outside-tip-20261112/verification.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -378,4 +407,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-natural-heldout-crossed-20261112.hkjvsCUG` に保存した。
 根ごとのη端点評価を再利用する案は見送り。計測原本は
 `/private/tmp/aioi-root-eta-endpoint-20261112.4ldNVfng` にある。
+アミノ酸の外側メッセージは採用済み。凍結した実行物と検証原本は
+`/private/tmp/aioi-aa-outside-tip-20261112.O65aPtf5` に保存した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

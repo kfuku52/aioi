@@ -1,0 +1,37 @@
+{
+  "candidate_binary_sha256": "e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5",
+  "baseline_binary_sha256": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542",
+  "source_sha256": "068900d815c8d027ddf5da46232156bce1058cef6ae8856d36c02ff7aec8f4ba",
+  "initial_attempt": {
+    "status": "excluded",
+    "reason": "x86-only source branch built to identical arm64 binaries",
+    "fingerprint": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542",
+    "pairs_excluded": 24
+  },
+  "tests": {
+    "targeted-test-arm.log": {
+      "result": "100% tests passed out of 2",
+      "sha256": "fdb07c29e586b5b5067b50b88e743c97d1ee776b1d35b3860b86e0402ae76fff"
+    },
+    "full-reference-arm.log": {
+      "result": "100% tests passed out of 89",
+      "sha256": "2beed46c8bff56c932ef887365af66d67c465137d10c3bc471f98c1a420f4bab"
+    },
+    "sanitizer-arm-test.log": {
+      "result": "100% tests passed out of 4",
+      "sha256": "fe3535770aac28624b71f9a37a89d667d3ea79a9f7e2b9e9a884c286a4159bfd"
+    }
+  },
+  "inventory": {
+    "observation-screen.json": "00c8b58ca0f1994edd932d316931b359d90f20eba5f7f5f4c1bdbb6fee9ab9a1",
+    "plant-rows.jsonl.gz": "80f617023a4a7329d41f5fcf144b60ff49ccf8bdbe34b176853aeed6b001785a",
+    "plant-summary.json": "bbec6c355a001b77c7537c12be035e0d31ed47c5a3a678176637255454f50019",
+    "standing-audit.json": "0722da2593937cfb4008937f74af73bfeac54e9ac575f6f4b085cdbaa60deb1f",
+    "standing-paired.json": "93157e72b67f94c49c177aeceb9930ccc8ea54cc5d8aa1a3eb3124e54228c700",
+    "standing-protocol.json.gz": "98a5f937bd94d04a53f3c8c2a1039ad6fd699541a5e19157fde84a40efe1cccc",
+    "standing-results.json.gz": "c597cbafbd5134e81753a317bb0f5d52b82e0ceb5e7226f1aa9213b8af8959f0",
+    "standing-summary.json.gz": "e906887ea33fcb698ab643589fe60a289a59a52a137be7d96193881318130bde",
+    "yeast-rows.jsonl.gz": "ee1e5f0a845f54989971cec0126abda8524952ed8103ae37bc92499b86b909f8",
+    "yeast-summary.json": "181fd19f42087c7b8c26e75462fc76752813706c2ff3500ae7de773861537fc3"
+  }
+}

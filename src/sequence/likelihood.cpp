@@ -801,20 +801,34 @@ struct SequenceLikelihood::Impl {
         m.values.resize(sites*cats*substitution.states);m.scales.resize(sites*cats);
         const bool sibling_tip=compact_tip(sibling);
         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
-        for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
-            const auto k=site*cats+cat,offset=k*substitution.states;
-            const auto sibling_offset=(sibling_tip?site:k)*substitution.states;
-            if(substitution.rates[cat]==0) {
-                for(unsigned i=0;i<substitution.states;++i) m.values[offset+i]=source.values[offset+i]*native_partials[sibling][sibling_offset+i];
-            } else {
-                for(unsigned i=0;i<substitution.states;++i) {
-                    double value=0;for(unsigned j=0;j<substitution.states;++j) value+=native_matrices[sibling][cat*(substitution.states*substitution.states)+i*substitution.states+j]*native_partials[sibling][sibling_offset+j];
-                    m.values[offset+i]=source.values[offset+i]*value;
+            const auto states=substitution.states;
+            const bool observed_sibling=states==20&&tree.nodes[sibling].leaf();
+            for(std::size_t site=0;site<sites;++site) {
+                std::size_t observed=states;
+                if(observed_sibling) {
+                    const auto mask=patterns.masks[site][dependencies[sibling][1]];
+                    if(std::has_single_bit(mask)) observed=static_cast<std::size_t>(std::countr_zero(mask));
+                }
+                for(std::size_t cat=0;cat<cats;++cat) {
+                    const auto k=site*cats+cat,offset=k*states;
+                    const auto sibling_offset=(sibling_tip?site:k)*states;
+                    const auto* matrix=native_matrices[sibling].data()+cat*states*states;
+                    if(substitution.rates[cat]==0) {
+                        for(unsigned i=0;i<states;++i) m.values[offset+i]=source.values[offset+i]*native_partials[sibling][sibling_offset+i];
+                    } else if(observed<states) {
+                        // The original sum begins at positive zero and the tip is one-hot.
+                        for(unsigned i=0;i<states;++i) m.values[offset+i]=source.values[offset+i]*(matrix[i*states+observed]+0.0);
+                    } else {
+                        for(unsigned i=0;i<states;++i) {
+                            double value=0;
+                            for(unsigned j=0;j<states;++j) value+=matrix[i*states+j]*native_partials[sibling][sibling_offset+j];
+                            m.values[offset+i]=source.values[offset+i]*value;
+                        }
+                    }
+                    // Preserve the original two additions and normalization order.
+                    m.scales[k]=source.scales[k];m.scales[k]+=native_scales[sibling][k]+normalize(m.values.data()+offset);
                 }
             }
-            // Preserve the original two additions and normalization order.
-            m.scales[k]=source.scales[k];m.scales[k]+=native_scales[sibling][k]+normalize(m.values.data()+offset);
-        }
         } else {
         for(std::size_t cat=0;cat<cats;++cat) {
             auto kernel=substitution.states==20?native_sibling_rows<20>:native_sibling_rows<4>;

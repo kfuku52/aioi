@@ -1,0 +1,61 @@
+{
+  "pairs": 24,
+  "timed_pairs": 18,
+  "profiled_pairs": 6,
+  "mismatch": [],
+  "unsuccessful": [],
+  "cpu_seconds_median_ratio": 0.9685998546046459,
+  "wall_seconds_median_ratio": 0.9717620462568347,
+  "peak_rss_bytes_median_ratio": 0.9990384641952249,
+  "cpu_median_by_family_model": {
+    "dodder-heldout-015/DTLX": 0.960990271945859,
+    "dodder-heldout-038/DTLX": 0.9615795835462123,
+    "dodder-heldout-049/DTLX": 0.9806077766347503,
+    "dodder-heldout-068/DTLX": 0.970778615729965,
+    "dodder-heldout-074/DTLX": 0.9717622855267816,
+    "dodder-heldout-089/DTLX": 0.9664210934793268
+  },
+  "edge_outside_profile_ratios": [
+    {
+      "family": "dodder-heldout-089",
+      "model": "DTLX",
+      "inclusive_seconds": 0.7766518703938537,
+      "exclusive_seconds": 0.7766518703938537
+    },
+    {
+      "family": "dodder-heldout-049",
+      "model": "DTLX",
+      "inclusive_seconds": 0.850851628130885,
+      "exclusive_seconds": 0.850851628130885
+    },
+    {
+      "family": "dodder-heldout-015",
+      "model": "DTLX",
+      "inclusive_seconds": 0.7577744204683647,
+      "exclusive_seconds": 0.7577744204683647
+    },
+    {
+      "family": "dodder-heldout-038",
+      "model": "DTLX",
+      "inclusive_seconds": 0.7916790799325754,
+      "exclusive_seconds": 0.7916790799325754
+    },
+    {
+      "family": "dodder-heldout-074",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8204638729291187,
+      "exclusive_seconds": 0.8204638729291187
+    },
+    {
+      "family": "dodder-heldout-068",
+      "model": "DTLX",
+      "inclusive_seconds": 0.8469126622781807,
+      "exclusive_seconds": 0.8469126622781807
+    }
+  ],
+  "binaries": {
+    "baseline": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542",
+    "candidate": "e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5"
+  },
+  "archive_sha256": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e"
+}
