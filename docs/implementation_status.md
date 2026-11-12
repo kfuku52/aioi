@@ -6,7 +6,11 @@ transfer. The corresponding GeneRax DTL count was 16. All 12 discordant
 aioi pairs were DTL-only. The paired reduction was 12 percentage points
 with a conservative 95% interval of 1.47–21.23 points. The analysis used
 the existing models and held-out controls. The five directional positive
-blocks remain in the earlier comparison.
+blocks are recorded in the earlier comparison. A follow-up crossed 1,072
+fixed states. All 268 diagonal states reproduced their original scores and
+transfers. At DTL rates, the DTLX tree and fitted eta removed all transfers in
+the 13 discordant controls. For nine controls the unrooted topology was shared,
+and the root and eta changes were both required in the tested states.
 [Design, audit and figures](accuracy_sprint_20261112.md#12-独立した植物の垂直継承対照).
 
 ## Singleton conditional root support (0.1.30-dev)

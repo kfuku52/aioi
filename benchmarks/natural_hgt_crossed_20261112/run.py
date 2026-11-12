@@ -127,7 +127,7 @@ def run(args, manifest, inputs, archived, cohort, rows, decoder):
         print(f"{cohort}/{name}: 8 states", flush=True)
 
 
-def summarize(rows):
+def summarize(rows, expected_families=53):
     families = defaultdict(dict)
     for row in rows:
         arm = row["tree"], row["rates"], row["x"]
@@ -135,10 +135,10 @@ def summarize(rows):
         if arm in families[key]:
             raise ValueError(f"Duplicate arm {key} {arm}")
         families[key][arm] = row
-    if len(families) != 53 or any(len(arms) != 8 for arms in families.values()):
-        raise ValueError("Expected exactly 53 complete eight-arm families")
+    if len(families) != expected_families or any(len(arms) != 8 for arms in families.values()):
+        raise ValueError(f"Expected exactly {expected_families} complete eight-arm families")
     diagonal = [row["archive_match"] for row in rows if "archive_match" in row]
-    if len(diagonal) != 106 or any(not check["events_equal"] or check["delta"] is None for check in diagonal):
+    if len(diagonal) != 2 * expected_families or any(not check["events_equal"] or check["delta"] is None for check in diagonal):
         raise ValueError("A native diagonal did not reproduce the archived transfer history")
     max_diff = max(abs(delta) for check in diagonal for delta in check["delta"].values())
     if max_diff > 1e-6:
@@ -166,11 +166,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--aioi", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--study", choices=("pilot", "heldout"), default="pilot")
     args = parser.parse_args()
     args.aioi = args.aioi.resolve()
     args.output = args.output.resolve()
-    seal = json.loads((HERE / "design.json").read_text())
-    source = BENCHMARKS.parent / "docs/validation/natural-hgt-20261111"
+    validation = BENCHMARKS.parent / "docs/validation"
+    if args.study == "heldout":
+        seal_path = HERE / "heldout-design.json"
+        source = validation / "natural-hgt-heldout-controls-20261112"
+        inputs_name, evidence_name = "inputs.zip", "run-evidence.zip"
+    else:
+        seal_path = HERE / "design.json"
+        source = validation / "natural-hgt-20261111"
+        inputs_name, evidence_name = "pilot-inputs.zip", "pilot-run-evidence.zip"
+    seal = json.loads(seal_path.read_text())
     for name, digest in seal["inputs_sha256"].items():
         if sha(source / name) != digest:
             raise ValueError(f"Input archive SHA changed: {name}")
@@ -178,7 +187,7 @@ def main():
         raise ValueError("Unexpected aioi SHA")
     (args.output / "scratch").mkdir(parents=True, exist_ok=False)
     rows = args.output / "rows.jsonl"
-    with ZipFile(source / "pilot-inputs.zip") as inputs, ZipFile(source / "pilot-run-evidence.zip") as archived:
+    with ZipFile(source / inputs_name) as inputs, ZipFile(source / evidence_name) as archived:
         decoder_path = args.output / "scratch" / "metrics.py"
         decoder_path.write_bytes(inputs.read("decoder/metrics.py"))
         spec = importlib.util.spec_from_file_location("natural_hgt_pilot_metrics", decoder_path)
@@ -189,7 +198,7 @@ def main():
             for cohort in ("grass", "dodder"):
                 run(args, json.loads(inputs.read(f"{cohort}/manifest.json")), inputs, archived, cohort, handle, decoder)
     result = [json.loads(line) for line in rows.read_text().splitlines()]
-    summary = summarize(result)
+    summary = summarize(result, seal.get("expected_families", 53))
     (args.output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps(summary["statuses"], sort_keys=True), flush=True)
 

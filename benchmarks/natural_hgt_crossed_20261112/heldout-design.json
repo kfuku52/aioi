@@ -1,0 +1,14 @@
+{
+  "purpose": "Test whether the root and X mechanism seen in the development controls recurs in the separately enrolled 134 held-out plant controls. Diagnose each state without re-fitting.",
+  "baseline": "a8adfa3 benchmark archive; native executable is the already validated 13b5ca0 build",
+  "expected_families": 134,
+  "conditions": "Cross the returned DTL/DTLX gene trees and fitted D/T/L rates with eta zero or fitted DTLX eta. Preserve each tree's branch lengths and fitted substitution parameters. Evaluate all eight arms on every family, with both normal-search diagonals and representative transfer lists independently reproduced first.",
+  "primary_mechanism": "Among the held-out DTL-only transfer families with the same unrooted topology, test if replacing only the root and eta suffices to remove all reported transfers when D/T/L rates are fixed to the DTL values. Compare root-only and eta-only changes, and count families where the native DTLX rates are also needed.",
+  "secondary_mechanism": "Report crossed results in changed-unrooted families separately, using the predeclared eight arms. Verify transfer-positive families shared by both models and retain infeasible crossed combinations and all other statuses.",
+  "limits": "Diagnosis at returned states on held-out vertical controls. It follows the completed primary FPR benchmark. Changes in rooted tree and eta are controlled, while the effect of returning a new tree in an independent search is measured in the primary benchmark.",
+  "inputs_sha256": {
+    "inputs.zip": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e",
+    "run-evidence.zip": "7f570ce91ec26f88f0deeb77b4f25ea44e583596dca0ec627085378a780603fc"
+  },
+  "binary_sha256": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542"
+}

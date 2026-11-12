@@ -319,6 +319,23 @@ DTLXで偽陽性が消えた2家族は、DTLと無根樹が同じで、根だけ
 [実行監査](validation/natural-hgt-heldout-controls-20261112/execution-audit.json) ·
 [図のPDF](validation/natural-hgt-heldout-controls-20261112/heldout-control-results.pdf)
 
+## 13. 独立植物対照で根とXの効果を再確認
+
+独立134家族の通常探索で得た樹・D/T/L率・ηを全8条件に交差させた。
+1,072件のうち969件が成功し、103件は指定条件で有限の調停履歴が存在しなかった。
+partial・failed・timeout・missingは各0。通常探索と同じ組み合わせの268件では
+配列・調停・joint尤度と方向付き転移リストが完全に一致した。
+
+DTLで転移がありDTLXで消えた13家族は、すべてDTLのD/T/L率のままDTLXの返却樹と
+推定ηを使うと転移が消えた。無根樹が同じ9家族（草本1、*Cuscuta* 8）は
+根とηを変えるだけで再現した。元の根でηだけを変えた場合と、DTLXの根でη=0を
+使った場合は、9家族すべてで転移が残った。無根樹が異なる4家族でも、DTL率での
+4条件のうちDTLXの返却樹とηを組み合わせた条件だけで転移が消えた。通常探索では13家族とも
+推定T率が0だった。交差評価では正のDTL推定T率を用いた状態で差を再現できた。
+[事前計画](../benchmarks/natural_hgt_crossed_20261112/heldout-design.json) ·
+[集計と転移リスト](validation/natural-hgt-heldout-crossed-20261112/summary.json) ·
+[全1,072件](validation/natural-hgt-heldout-crossed-20261112/rows.jsonl.gz)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -340,4 +357,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 植物の交差評価と独立垂直継承対照134家族の通常探索804件は完了した。
 実行原本は `/private/tmp/aioi-natural-heldout-20261112.PwRrkREv` にあり、
 入力・主要出力のアーカイブは復元とSHA-256を照合済み。
+独立対照の交差評価1,072件も完了。原本は
+`/private/tmp/aioi-natural-heldout-crossed-20261112.hkjvsCUG` に保存した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

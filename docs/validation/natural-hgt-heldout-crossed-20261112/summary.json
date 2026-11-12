@@ -1,0 +1,4465 @@
+{
+  "families": 134,
+  "rows": 1072,
+  "statuses": {
+    "success": 969,
+    "infeasible": 103
+  },
+  "diagonals": 268,
+  "max_diagonal_score_diff": 0.0,
+  "families_with_labels_or_transfers": [
+    {
+      "cohort": "grass",
+      "family": "grass-heldout-029",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 1.9560323430441713,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10536498854026745
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.649764487829632,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2198.576329662394
+          },
+          "transfers": [
+            [
+              [
+                "Asem"
+              ],
+              [
+                "Osat"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10536498854026745
+          },
+          "x": "fitted",
+          "eta": 0.3333631054375707,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -8.409305469205261,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2199.33587064377
+          },
+          "transfers": [
+            [
+              [
+                "Asem"
+              ],
+              [
+                "Osat"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333631054375707,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10536498854026745
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -11.086355978589037,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2202.0129211531535
+          },
+          "transfers": [
+            [
+              [
+                "Asem",
+                "Sita"
+              ],
+              [
+                "Osat"
+              ],
+              [
+                "g0002"
+              ]
+            ],
+            [
+              [
+                "Sita"
+              ],
+              [
+                "Imem",
+                "Sbic",
+                "Ttri"
+              ],
+              [
+                "g0001",
+                "g0003",
+                "g0005"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10536498854026745
+          },
+          "x": "fitted",
+          "eta": 0.3333631054375707,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -6.589620470657536,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2197.516185645222
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333631054375707,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.693732144785574,
+            "log_sequence": -2190.9265651745645,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2196.62029731935
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-002",
+      "label": "vertical",
+      "same_unrooted": false,
+      "same_rooted": false,
+      "joint_change": 1.202304212794843,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965166879472
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.475894259224811,
+            "log_sequence": -4134.353194311292,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4141.829088570517
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965166879472
+          },
+          "x": "fitted",
+          "eta": 0.33332623061201294,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -8.047153396301074,
+            "log_sequence": -4134.353194311292,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4142.400347707593
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -4134.353194311292,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33332623061201294,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -4134.353194311292,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965166879472
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.36075079839397,
+            "log_sequence": -4135.626199399139,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4145.986950197534
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965166879472
+          },
+          "x": "fitted",
+          "eta": 0.33332623061201294,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.909616450959934,
+            "log_sequence": -4135.626199399139,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4141.535815850099
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -4135.626199399139,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33332623061201294,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.0005849585832856,
+            "log_sequence": -4135.626199399139,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4140.6267843577225
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-003",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": true,
+      "joint_change": 0.0,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3043.1079789943115,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3050.178428826791
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-005",
+      "label": "vertical",
+      "same_unrooted": false,
+      "same_rooted": false,
+      "joint_change": 2.7134792337819817,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.02868348000242468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.21891715570216877
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.02401308548821763,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.39996715027931,
+            "log_sequence": -3445.6546039178784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3455.0545710681577
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.02868348000242468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.21891715570216877
+          },
+          "x": "fitted",
+          "eta": 0.3333256012682599,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.02401308548821763,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.081062118938437,
+            "log_sequence": -3445.6546039178784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3455.735666036817
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3445.6546039178784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333256012682599,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3445.6546039178784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.02868348000242468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.21891715570216877
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.02401308548821763,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.043963427701632,
+            "log_sequence": -3447.3405068757293,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3456.384470303431
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.02868348000242468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.21891715570216877
+          },
+          "x": "fitted",
+          "eta": 0.3333256012682599,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.02401308548821763,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -6.925776463482206,
+            "log_sequence": -3447.3405068757293,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3454.2662833392114
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3447.3405068757293,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333256012682599,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.000584958646305,
+            "log_sequence": -3447.3405068757293,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3452.3410918343757
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-029",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 2.6279459696788763,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030159283626
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.628530929974766,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4564.589941595651
+          },
+          "transfers": [
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030159283626
+          },
+          "x": "fitted",
+          "eta": 0.3333158937553026,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.940021197563397,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4564.90143186324
+          },
+          "transfers": [
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333158937553026,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030159283626
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.533259440838803,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4566.4946701065155
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030159283626
+          },
+          "x": "fitted",
+          "eta": 0.3333158937553026,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.908702773193097,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4562.870113438869
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333158937553026,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.000584960295727,
+            "log_sequence": -4556.961410665676,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -4561.961995625972
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-037",
+      "label": "vertical",
+      "same_unrooted": false,
+      "same_rooted": false,
+      "joint_change": 4.582695059989419,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.13220160416593468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.140971926747522
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11710084077535007,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.998590365967335,
+            "log_sequence": -3976.8985184907247,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3987.897108856692
+          },
+          "transfers": [
+            [
+              [
+                "Atha"
+              ],
+              [
+                "Slyc"
+              ],
+              [
+                "g0005"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.13220160416593468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.140971926747522
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11710084077535007,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -13.525738008824979,
+            "log_sequence": -3976.8985184907247,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3990.4242564995498
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3976.8985184907247,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3976.8985184907247,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.13220160416593468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.140971926747522
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11710084077535007,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -11.773183746515958,
+            "log_sequence": -3979.530224162784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3991.3034079093
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.13220160416593468,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.140971926747522
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11710084077535007,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.90208531704382,
+            "log_sequence": -3979.530224162784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3985.432309479828
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3979.530224162784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -3.7841896339182615,
+            "log_sequence": -3979.530224162784,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3983.3144137967024
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-046",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 5.969329289862799,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433578039887,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436326934617
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795157045348,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.753518912335954,
+            "log_sequence": -6984.866003166231,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -6994.619522078568
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433578039887,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436326934617
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795157045348,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -8.437177529519543,
+            "log_sequence": -6984.866003166231,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -6993.303180695751
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -6984.866003166231,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -6984.866003166231,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433578039887,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436326934617
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795157045348,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -11.761196377405723,
+            "log_sequence": -6984.866003154786,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -6996.627199532192
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433578039887,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436326934617
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795157045348,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.871082349259914,
+            "log_sequence": -6984.866003154786,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -6990.737085504046
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -6984.866003154786,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -3.7841896339182615,
+            "log_sequence": -6984.866003154786,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -6988.650192788705
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-049",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 5.969329278417717,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433569978206,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436315378563
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795150911312,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.753518912336054,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2744.310302538886
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433569978206,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436315378563
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795150911312,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -8.437177529015539,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2742.9939611555656
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433569978206,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436315378563
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795150911312,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -13.117516557483476,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2747.6743001840337
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ],
+            [
+              [
+                "Dcar"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.12655433569978206,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.14221436315378563
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.11201795150911312,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.81506929226842,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2740.3718529188186
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -3.7841896339182615,
+            "log_sequence": -2734.55678362655,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2738.340973260468
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-053",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": true,
+      "joint_change": 1.4245415513869375e-08,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965163843589
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.475894259224766,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.691550688918
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965163843589
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.475894259224766,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.691550688918
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10743595459615582
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.47589424497953,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.6915506746727
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10743595459615582
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.47589424497953,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.6915506746727
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965163843589
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.475894259224766,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.691550688918
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10745965163843589
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.475894259224766,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.691550688918
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10743595459615582
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.47589424497953,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.6915506746727
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10743595459615582
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.47589424497953,
+            "log_sequence": -3421.2156564296934,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3428.6915506746727
+          },
+          "transfers": [
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-063",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": true,
+      "joint_change": 1.72244654095266e-08,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3452.4987710445994,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.569220877079
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3452.4987710445994,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.569220877079
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10742604542052253
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449831018211,
+            "log_sequence": -3452.4987710445994,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.5692208756177
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10742604542052253
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449831018211,
+            "log_sequence": -3452.4987710445994,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.5692208756177
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3452.498771028836,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.5692208613154
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173497603957
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449832479645,
+            "log_sequence": -3452.498771028836,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.5692208613154
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10742604542052253
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449831018211,
+            "log_sequence": -3452.498771028836,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.5692208598543
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10742604542052253
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.070449831018211,
+            "log_sequence": -3452.498771028836,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3459.5692208598543
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-065",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 2.627945969679331,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.62853092997476,
+            "log_sequence": -3916.1254365652685,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3923.753967495243
+          },
+          "transfers": [
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.940021197977588,
+            "log_sequence": -3916.1254365652685,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3924.0654577632463
+          },
+          "transfers": [
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3916.1254365652685,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3916.1254365652685,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.533259440762713,
+            "log_sequence": -3916.125436565268,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3925.658696006031
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.908702773267356,
+            "log_sequence": -3916.125436565268,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3922.0341393385356
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3916.125436565268,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.000584960295674,
+            "log_sequence": -3916.125436565268,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3921.126021525564
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-074",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": true,
+      "joint_change": 0.0,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10744173496577397
+          },
+          "x": "fitted",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.0704498324796425,
+            "log_sequence": -5793.462543745873,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5800.532993578352
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-075",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 2.627945969677512,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.62853092997476,
+            "log_sequence": -3983.3816644466046,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3991.0101953765793
+          },
+          "transfers": [
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.940021197977588,
+            "log_sequence": -3983.3816644466046,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3991.3216856445824
+          },
+          "transfers": [
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3983.3816644466046,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3983.3816644466046,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -9.533259440762713,
+            "log_sequence": -3983.381664446606,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3992.914923887369
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10778030160131849
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.908702773267356,
+            "log_sequence": -3983.381664446606,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3989.2903672198736
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3983.381664446606,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33331589398388944,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.000584960295674,
+            "log_sequence": -3983.381664446606,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3988.382249406902
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-079",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 1.7819699340502666,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -6.7825548926736134,
+            "log_sequence": -2525.6258816037744,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2532.408436496448
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "fitted",
+          "eta": 0.3333408099718062,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.690030399287377,
+            "log_sequence": -2525.6258816037744,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2533.315912003062
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2525.6258816037744,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333408099718062,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2525.6258816037744,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.360585489660654,
+            "log_sequence": -2525.6258816037775,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2535.986467093438
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "fitted",
+          "eta": 0.3333408099718062,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.909760863176166,
+            "log_sequence": -2525.6258816037775,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2531.5356424669535
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2525.6258816037775,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.3333408099718062,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.0005849586200775,
+            "log_sequence": -2525.6258816037775,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2530.6264665623976
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-080",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 1.7819699340525403,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118287728
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -6.782554892673614,
+            "log_sequence": -5226.752824666239,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5233.535379558913
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118287728
+          },
+          "x": "fitted",
+          "eta": 0.33334081005737115,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.690030399537015,
+            "log_sequence": -5226.752824666239,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5234.442855065776
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -5226.752824666239,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33334081005737115,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -5226.752824666239,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118287728
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.36058548965099,
+            "log_sequence": -5226.75282466624,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5237.113410155891
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118287728
+          },
+          "x": "fitted",
+          "eta": 0.33334081005737115,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.909760863185861,
+            "log_sequence": -5226.75282466624,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5232.662585529425
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -5226.75282466624,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33334081005737115,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.000584958620086,
+            "log_sequence": -5226.75282466624,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -5231.75340962486
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-087",
+      "label": "vertical",
+      "same_unrooted": true,
+      "same_rooted": false,
+      "joint_change": 1.78196994900145,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -6.7825548926736134,
+            "log_sequence": -2812.0156380869867,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2818.79819297966
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "fitted",
+          "eta": 0.33334078693444896,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -7.690030332043369,
+            "log_sequence": -2812.0156380869867,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2819.70566841903
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2812.0156380869867,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33334078693444896,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2812.0156380869867,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.360585489660654,
+            "log_sequence": -2812.015638072041,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2822.3762235617014
+          },
+          "transfers": [
+            [
+              [
+                "Ccam",
+                "Inil",
+                "Sind",
+                "Slyc"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Sind"
+              ],
+              [
+                "Dcar"
+              ],
+              [
+                "g0002"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.10747756118182994
+          },
+          "x": "fitted",
+          "eta": 0.33334078693444896,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.90976086283632,
+            "log_sequence": -2812.015638072041,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2817.925398934877
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -2812.015638072041,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 0.33334078693444896,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.000584958617756,
+            "log_sequence": -2812.015638072041,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -2817.0162230306587
+          },
+          "transfers": []
+        }
+      ]
+    },
+    {
+      "cohort": "dodder",
+      "family": "dodder-heldout-090",
+      "label": "vertical",
+      "same_unrooted": false,
+      "same_rooted": false,
+      "joint_change": 5.781422983325228,
+      "arms": [
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.1396319541275158,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.1448160504457993
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.12329314990124282,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -10.891988230956798,
+            "log_sequence": -3975.836863867709,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3986.728852098666
+          },
+          "transfers": [
+            [
+              [
+                "Atha"
+              ],
+              [
+                "Ccam",
+                "Inil"
+              ],
+              [
+                "g0001",
+                "g0003"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.1396319541275158,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.1448160504457993
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.12329314990124282,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -13.355179969282462,
+            "log_sequence": -3975.836863867709,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3989.192043836991
+          },
+          "transfers": [
+            [
+              [
+                "Ccam"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3975.836863867709,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTL",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3975.836863867709,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.1396319541275158,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.1448160504457993
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.12329314990124282,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -13.42238021837789,
+            "log_sequence": -3977.1632394814224,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3990.5856196998
+          },
+          "transfers": [
+            [
+              [
+                "Dcar"
+              ],
+              [
+                "Atha"
+              ],
+              [
+                "g0000"
+              ]
+            ],
+            [
+              [
+                "Slyc"
+              ],
+              [
+                "Sind"
+              ],
+              [
+                "g0004"
+              ]
+            ]
+          ]
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTL",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0.1396319541275158,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0.1448160504457993
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": 0.12329314990124282,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -5.914791158754075,
+            "log_sequence": -3977.1632394814224,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3983.0780306401766
+          },
+          "transfers": []
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "zero",
+          "eta": 0,
+          "status": "infeasible",
+          "scores": {
+            "feasible": false,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": null,
+            "log_sequence": -3977.1632394814224,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": null
+          },
+          "transfers": null
+        },
+        {
+          "tree": "DTLX",
+          "rates": "DTLX",
+          "rate_values": {
+            "duplication": 0,
+            "loss": 0,
+            "semantics": "undated_dimensionless_propensities",
+            "transfer": 0
+          },
+          "x": "fitted",
+          "eta": 1,
+          "status": "success",
+          "scores": {
+            "feasible": true,
+            "log_ascertainment_correction": -2.2204460492503128e-16,
+            "log_parameter_prior": 0,
+            "log_reconciliation": -3.7841896339182615,
+            "log_sequence": -3977.1632394814224,
+            "objective_kind": "joint_tree_ml",
+            "objective_value": -3980.9474291153406
+          },
+          "transfers": []
+        }
+      ]
+    }
+  ],
+  "rows_sha256": "9a558276edc2e3bd323bd1103f863478254b88004041dedf2064eb82fcbfada9"
+}
