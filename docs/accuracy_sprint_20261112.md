@@ -250,6 +250,37 @@ ASan/UBSanのCLI回帰1/1が成功。常設5手法では全560件が成功し、
 [CLIの対応比較](validation/singleton-root-support-20261112/singleton-cli.json) ·
 [検証とファイル照合](validation/singleton-root-support-20261112/verification.json)
 
+## 11. 自然HGT対照でDTLXの偽陽性が減った理由
+
+既存の通常探索53家族について、aioi DTLとDTLXの返却樹・推定D/T/L率・ηを
+8通りに組み替え、各樹の枝長と置換パラメータを固定して再採点した。
+424件のうち396件が成功し、28件は指定した率とηで有限の履歴が存在しなかった。
+partial・failed・timeout・missingは各0。元の組み合わせ106件は、方向付き
+転移リストが全件一致し、尤度の最大差は4.55e−13 natだった。
+
+DTLXで偽陽性が消えた2家族は、DTLと無根樹が同じで、根だけが違った。
+いずれもDTLのD/T/L率を保ったまま、DTLXが選んだ根とηを組み合わせると
+代表履歴の転移が消えた。ηだけを切り替えた場合は、両家族とも転移が残った。
+通常探索のDTLXでは転移率が0で、DTLに対するjoint尤度の差は
+草本で+6.2643 nat、*Cuscuta* で+1.7820 natだった。
+残る偽陽性1家族では、DTLXの推定ηは0で、両手法が同じ2転移を返した。
+
+| 垂直継承対照 | DTLの根・η=0 | DTLの根・推定η | DTLXの根・η=0 | DTLXの根・推定η |
+|---|---:|---:|---:|---:|
+| grass-vertical-03 | 1 | 1 | 2 | 0 |
+| dodder-vertical-02 | 1 | 1 | 2 | 0 |
+| dodder-vertical-24 | 2 | 2 | 2 | 2 |
+
+表は全列でDTLが推定したD/T/L率を使用し、代表履歴の転移数を表示した。
+元のGeneRax DTLは同じ3家族でそれぞれ1、1、2件の転移を予測した。
+この交差評価は既存対照での原因を特定するもので、独立データでの偽陽性率は未検証。
+初回は転移デコーダの引数形式が異なり集計前に停止した。元のベンチで使用した
+デコーダに揃え、424件を新しい作業先で完了した。製品モデルの変更はない。
+[元の6手法比較](natural_hgt_benchmark_20261111.md#6手法の先行比較結果) ·
+[事前計画](../benchmarks/natural_hgt_crossed_20261112/design.json) ·
+[集計](validation/natural-hgt-crossed-20261112/summary.json) ·
+[全424件](validation/natural-hgt-crossed-20261112/rows.jsonl.gz)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -267,5 +298,8 @@ DTL初期化の開発検証は `22ce696` で完了した。
 時間付きDTLの非空観測確率の修正は採用済み。実行物、ログと比較の原本は
 `/private/tmp/aioi-dated-rare-20261112.dpRhPSaY` にある。
 1葉の根支持の修正は採用済み。実行物と検証原本は
-`/private/tmp/aioi-singleton-root-20261112.tvf7eTH4` にある。未完了の実行はない。
+`/private/tmp/aioi-singleton-root-20261112.tvf7eTH4` にある。
+植物の交差評価は完了。既存の2家族で見つけた効果を確認するには、同じ分割を
+持つ家族を後から選ばず、独立した垂直継承対照と方向付き正例を固定する。
+未完了の実行はない。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

@@ -1,0 +1,14 @@
+{
+  "purpose": "Explain the two fewer false-positive families observed for aioi DTLX in the archived normal-search natural-HGT comparison. This is a diagnostic on the existing data.",
+  "baseline": "13b5ca0; use the exact validated executable from the preceding standing comparison. Freeze the original pilot-inputs.zip and pilot-run-evidence.zip by SHA-256.",
+  "families": "All 53 archived families, with original 5 directional positive blocks and 48 vertical controls. Preserve the original GeneRax and aioi normal-search readout.",
+  "factorial": "Within each family, evaluate the rooted DTL or DTLX returned gene tree with its fixed branch lengths and fitted substitution parameters. Independently set reconciliation rates to the fitted DTL or DTLX values, and eta to zero or the fitted DTLX eta. Use the DTLX native objective in all eight fixed-state arms, no re-estimation, and default Viterbi derivation.",
+  "budget": "One CPU, 6 GiB, 180 seconds per state. Retain all 424 slots, including structural infeasibility. Compare the two diagonal scores and transfer histories to the archived normal-search states before interpreting the crossed states.",
+  "readout": "Rooted and unrooted topology equality, log sequence/reconciliation/joint likelihood, fitted D/T/L and eta, directed transfer list, original label, and the status of every state. Separate changes at fixed tree from changes requiring a different root or topology.",
+  "limits": "The design identifies mechanisms at the returned states. It does not retune a default, estimate an out-of-sample FPR, or attribute archived negative labels to every unannotated event.",
+  "inputs_sha256": {
+    "pilot-inputs.zip": "cd94fb229d9d964fcfe941a31803b0e0c4f266cd061c44c355e6ae0bf38de64b",
+    "pilot-run-evidence.zip": "4907958107da59b01713acb3e150eaded15028940155e45fa0bde83d10b3c1d7"
+  },
+  "binary_sha256": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542"
+}
