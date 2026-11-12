@@ -1,0 +1,65 @@
+{
+  "pairs": 24,
+  "timed_pairs": 18,
+  "profiled_pairs": 6,
+  "mismatch": [],
+  "unsuccessful": [],
+  "cpu_seconds_median_ratio": 0.9963289188249305,
+  "wall_seconds_median_ratio": 0.9993107617775967,
+  "peak_rss_bytes_median_ratio": 1.0018815851668879,
+  "cpu_median_by_family_model": {
+    "dodder-heldout-015/DTLX": 0.9864190030163092,
+    "dodder-heldout-038/DTLX": 0.9858427036677421,
+    "dodder-heldout-049/DTLX": 1.0056377548465498,
+    "dodder-heldout-068/DTLX": 0.9963553962338639,
+    "dodder-heldout-074/DTLX": 0.9961478964146475,
+    "dodder-heldout-089/DTLX": 1.0168144752896366
+  },
+  "edge_outside_profile_ratios": [
+    {
+      "family": "dodder-heldout-089",
+      "model": "DTLX",
+      "inclusive_seconds": 1.018588642892192,
+      "exclusive_seconds": 1.018588642892192
+    },
+    {
+      "family": "dodder-heldout-049",
+      "model": "DTLX",
+      "inclusive_seconds": 1.0184825442180991,
+      "exclusive_seconds": 1.0184825442180991
+    },
+    {
+      "family": "dodder-heldout-015",
+      "model": "DTLX",
+      "inclusive_seconds": 0.9782554281284985,
+      "exclusive_seconds": 0.9782554281284985
+    },
+    {
+      "family": "dodder-heldout-038",
+      "model": "DTLX",
+      "inclusive_seconds": 0.9787868598554174,
+      "exclusive_seconds": 0.9787868598554174
+    },
+    {
+      "family": "dodder-heldout-074",
+      "model": "DTLX",
+      "inclusive_seconds": 0.9756170057209921,
+      "exclusive_seconds": 0.9756170057209921
+    },
+    {
+      "family": "dodder-heldout-068",
+      "model": "DTLX",
+      "inclusive_seconds": 0.9733518512214532,
+      "exclusive_seconds": 0.9733518512214532
+    }
+  ],
+  "binaries": {
+    "baseline": "e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5",
+    "candidate": "80d513b8df46e1355ac82d0d19b71b9dd3437e7ece79f6ae071f01e1f6294637"
+  },
+  "archive_sha256": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e",
+  "decision": "rejected-development-cpu-gate",
+  "targeted_tests": "2/2 passed",
+  "rows_sha256": "56bfd8b5c4087139950c671ce05613ba7e5b5d6856cba7135702441ef9f37ca7",
+  "patch_sha256": "806babd1bbe1709062c5c7568218ce733f99cdbf7f2e33ffb7da956d72f2f26d"
+}

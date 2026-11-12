@@ -382,6 +382,18 @@ Reference CTest 89/89、関連ASan/UBSan 4/4が成功。常設DNAの5手法は56
 [酵母12家族](validation/aa-outside-tip-20261112/yeast-summary.json) ·
 [検証とファイル照合](validation/aa-outside-tip-20261112/verification.json)
 
+## 16. 一意な末端状態から枝尤度の右側射影を求める
+
+アミノ酸の枝プロファイルを作るとき、ARMでは末端の状態が一意でも左右に
+20×20の固有基底射影を行っていた。一意な場合に右側の基底行を直接使い、
+左側の加算順を保つ候補を登録した。基準は直前に採用した姉妹葉の最適化を含む。
+*Cuscuta* 6家族の全24ペアが成功し、科学出力と探索軌跡は完全に一致した。
+通常計時18ペアのCPU中央値は0.37%短縮、wallは0.07%短縮。外側計算の
+exclusive時間の中央値は2.15%短縮した。CPUが事前基準の3%に届かず見送り、
+試作を取り下げた。数値試験2/2は成功した。
+[事前計画](../benchmarks/aa_edge_tip_projection_20261112/design.json) ·
+[6家族の実測](validation/aa-edge-tip-projection-20261112/plant-summary.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -409,4 +421,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-root-eta-endpoint-20261112.4ldNVfng` にある。
 アミノ酸の外側メッセージは採用済み。凍結した実行物と検証原本は
 `/private/tmp/aioi-aa-outside-tip-20261112.O65aPtf5` に保存した。
+アミノ酸の枝プロファイルで右側射影を省く候補は見送り。計測原本と試作は
+`/private/tmp/aioi-aa-edge-tip-projection-20261112.KO8p2mgW` に保存した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

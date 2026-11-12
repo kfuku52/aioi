@@ -1,0 +1,34 @@
+diff --git a/src/sequence/likelihood.cpp b/src/sequence/likelihood.cpp
+index f6330ff..9151e82 100644
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -1061,7 +1061,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
+     profile.coefficients.resize(count*categories*n);profile.log_scales.resize(count*categories);
+     profile.inside.resize(count*categories*n);profile.outside.resize(count*categories*n);
+     impl_->prepare_native(tree);
+-    const bool observed_leaf=native_fixed_rows&&n==20&&tree.nodes[edge].leaf();
++    const bool observed_leaf=n==20&&tree.nodes[edge].leaf();
+     const bool edge_tip=impl_->compact_tip(edge);
+     auto& path=impl_->edge_path;path.clear();for(auto id=*tree.nodes[edge].parent;id!=tree.root;id=*tree.nodes[id].parent) path.push_back(id);std::reverse(path.begin(),path.end());
+     timing_count(TimingCounter::edge_path_hops,path.size()+1);
+@@ -1108,9 +1108,17 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
+             if(observed<n) {
+                 // The native leaf vector is exactly one-hot. Adding positive
+                 // zero preserves the old dot product's signed-zero result.
+-                for(unsigned k=0;k<n;++k) {
+-                    double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
+-                    profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);
++                if constexpr(native_fixed_rows) {
++                    for(unsigned k=0;k<n;++k) {
++                        double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
++                        profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);
++                    }
++                } else {
++                    std::array<double,20> projected_left{};
++                    for(unsigned i=0;i<20;++i) for(unsigned k=0;k<20;++k)
++                        projected_left[k]+=outside[i]*left_basis[i*20+k];
++                    for(unsigned k=0;k<20;++k)
++                        profile.coefficients[offset+k]=projected_left[k]*(right_basis[observed*20+k]+0.0);
+                 }
+             } else {
+             if(n==20&&!native_fixed_rows) {

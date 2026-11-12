@@ -10,6 +10,11 @@ and RF. All 336 native slots also retained the same scores, search traces
 and reconciliation states. These timings were measured on Apple Silicon.
 [Performance and verification](accuracy_sprint_20261112.md#15-アミノ酸の枝尤度で一意に観測された姉妹葉を使う).
 
+The separate one-hot edge projection trial had identical outputs in 24
+paired Cuscuta runs. Its 0.37% median paired CPU saving missed the 3% gate,
+and the prototype was reverted.
+[Trial results](accuracy_sprint_20261112.md#16-一意な末端状態から枝尤度の右側射影を求める).
+
 ## Held-out plant vertical-inheritance comparison (0.1.30-dev)
 
 All 804 normal searches succeeded across 34 grass and 100 Cuscuta controls.
