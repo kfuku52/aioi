@@ -1,3 +1,26 @@
+## Real-yeast LOCUSKIT follow-up (0.1.30-dev)
+
+The existing native binary completed the six-method comparison on 158 YGOB
+families outside the 23-family pilot. All 948 ordinary searches and all 474
+fixed-tree probes completed. The audit verified input, tree and history hashes,
+6,216 pair scores and the restored evidence archive. The DL, DTL and DTLX
+synteny arms each matched the corresponding neutral D splits in all 158
+families. The prototype remains experimental.
+[Protocol, audit and figures](locuskit_synteny_real_yeast_20261112.md).
+
+## LOCUSKIT context benchmark (0.1.30-dev)
+
+A development-only bridge extracted strand-aware neighborhoods with LOCUSKIT
+and supplied at most one anchor to the existing fixed-G decoder. All 996
+ordinary searches and 166 combined probes completed. Held-out D F1 improved
+by 1.55 percentage points in the 120-family simulation, with a paired 95%
+interval of 0.00 to 5.29 points. A single family changed its duplication splits.
+The yeast pilot showed zero changes. The registered adoption criterion was
+unmet. A follow-up extended the experimental decoder to constant undated DL and
+DTL, with zero X rate in both. All 332 new replays completed. DL had no D split
+changes and DTL changed two simulated families. All 166 DTLX outputs matched
+their archived JSON. [Protocol, audit, and figures](locuskit_synteny_benchmark_20261112.md).
+
 ## External synteny anchor prototype (0.1.30-dev)
 
 The standalone decoder tested one uncertain pair-level anchor in a matched

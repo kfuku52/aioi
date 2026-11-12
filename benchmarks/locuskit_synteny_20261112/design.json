@@ -1,0 +1,39 @@
+{
+  "source": "56ccc41891ff208743dadae341731a2a9d002fd0",
+  "locuskit": "80f9a6c291f1ef84c859169a96b721f7586104a9",
+  "baseline_methods": ["GeneRax_DL", "GeneRax_DTL", "aioi_DL", "aioi_DLX", "aioi_DTL", "aioi_DTLX"],
+  "matched_history_arms": ["DTLX_neutral", "DTLX_synteny"],
+  "synthetic": {
+    "families": 120,
+    "seed": 110612411,
+    "sites": 100,
+    "admission": "6–12 genes, >=4 species, at least one repeated species in the unmasked sample; no accuracy or event selection",
+    "strata": "30 families each: full/conserved, full/noisy, masked/conserved, masked/noisy; X1 eta 0 or 0.2 balanced within stratum",
+    "local_context": "four ordered genes on each side of each focal locus; inherited at S; D child 2 changes block with probability 0.75 conserved or 0.45 noisy; T recipient changes block with probability 0.85 in both; independent terminal neighbor replacement 0.10 conserved or 0.35 noisy. Replacement generates independent groups. Mask one uniformly drawn observed gene per species before fitting and choosing evidence."
+  },
+  "yeast": {
+    "families": 23,
+    "cases": 46,
+    "inputs": "sealed yeast duplication pilot input archive, full and masked; six YGOB v7 ON-feature coordinate tables and YGOB v7 proteins; DIAMOND 2.2.8 for flank grouping; no phased labels or YGOB pillar group passed to anchor selection",
+    "limitations": "retrospective WGD pilot selected using phased flanks; coding neighbors and noncoding validation use different features but the same genomes and related synteny; score WGD copy-pair recovery, not individual T or X accuracy"
+  },
+  "anchor": {
+    "window": 4,
+    "evalue_cutoff": 0.01,
+    "probability": 0.95,
+    "rule": "Exclude focal genes as neighbor evidence. Only cross-species pairs among eligible focal genes with at least two known groups on each side of each focal. Shared means at least one group shared on each corresponding side. Prefer D if neither side intersects and each endpoint has a shared-context partner in another species. Otherwise use other for pairs sharing both sides. Within each category prefer higher independent support/shared-group count, then lexicographic endpoints. No candidate means abstain. Yeast eligible focal genes omit the two pre-WGD outgroups.",
+    "calibration": "Fixed 0.95 weight retained from original prototype. Empirical correctness and abstentions measured without tuning."
+  },
+  "execution": {
+    "cpu_threads_per_job": 1,
+    "max_parallel_families": 4,
+    "wall_seconds": 180,
+    "memory_gib": 6,
+    "aioi_likelihood_evaluation_ceiling": 500000,
+    "initial_tree": "same per input across all methods, ordinary SPR and root search before fixed-G postprocessing",
+    "runtime": "Ordinary inference and history probe measured with wait4. LOCUSKIT preparation measured separately. Synteny arm includes per-family extraction and probe in addition to the common fit; one-time shared locus/FASTA staging recorded separately.",
+    "reuse": "fresh ordinary fits; hashes of executables, inputs, context, histories and results recorded"
+  },
+  "primary": "Micro duplication precision, recall, F1 and FPR on pairs disjoint from both anchor endpoints, same excluded endpoints for all methods. All-pair metrics and exact D child splits secondary. True labeled rooted/normalized unrooted RF and directional T donor/recipient/recipient-gene matches secondary in simulation. Per-family resampling with 10000 draws, within stratum. All status rows and common-success denominator reported.",
+  "success_gate": "Matched no-anchor comparison requires a positive held-out F1 gain with 95% paired interval above zero and no >1 pp precision decrease in the synthetic confirmation. Yeast is supporting retrospective evidence only."
+}

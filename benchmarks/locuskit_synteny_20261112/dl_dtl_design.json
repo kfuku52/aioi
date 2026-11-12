@@ -1,0 +1,11 @@
+{
+  "basis": "locuskit-synteny-20261112/evidence.zip",
+  "basis_sha256": "fcf2a612ddfef996cc6ab1222423accf456254ae4412a30db6a252584005f9d0",
+  "cases": "all 166 previously sealed inputs: 120 independent simulated families, 23 yeast families with full and masked inputs",
+  "arms": "ordinary emitted DL or DTL; same two rate states without the anchor; same states with the previously sealed single anchor",
+  "model_constraints": "DL transfer 0; DL and DTL eta 0 in both states; previous DTLX repeated as regression control",
+  "rate_candidates": "archived MLE state and preexisting anchor trial alternative (D/L floor 0.1, fitted T)",
+  "primary": "D precision, recall, F1, false-positive rate on pairs with both endpoints disjoint from the previously selected anchor; all pairs and exact D splits secondary",
+  "evaluation": "family paired bootstrap, 10000 draws, stratified for simulation. Separate yeast full and mask. Examine 95% interval and >1 pp precision deterioration as in the original experiment; analysis of the existing cohort, not an independent confirmation",
+  "runtime": "one thread per probe, up to four parallel families, original 180 s and 6 GiB watchdog, timestamps kept separate from archived ordinary fits"
+}

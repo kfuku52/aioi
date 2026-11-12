@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "families_and_masks": 166,
+  "baseline_runs": 996,
+  "combined_probes": 166,
+  "method_arm_status": {
+    "success": 1328
+  },
+  "pair_predictions_independently_rescored": 31328,
+  "verified_context_tables": 166,
+  "max_aioi_likelihood_evaluations": 247634,
+  "archive": {
+    "bytes": 7717737,
+    "members": 3940,
+    "sha256": "fcf2a612ddfef996cc6ab1222423accf456254ae4412a30db6a252584005f9d0"
+  }
+}

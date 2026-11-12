@@ -252,9 +252,11 @@ Json run(int argc, char** argv) {
     if (argc != 6) invalid("Usage: synteny-anchor-trial SPECIES MAPPING G RUN_JSON ANCHOR_TSV");
     const auto run = parse_json(read_text(argv[4]));
     const auto& model = run.at("model");
-    if (run.at("status").string() != "success" || model.at("reconciliation").string() != "DTLX" ||
+    const auto reconciliation = model.at("reconciliation").string();
+    if (run.at("status").string() != "success" ||
+        (reconciliation != "DL" && reconciliation != "DTL" && reconciliation != "DTLX") ||
         model.at("dtl_mode").string() != "undated" || run.at("undated_branch_model").string() != "constant")
-        invalid("Expected a successful constant undated DTLX result");
+        invalid("Expected a successful constant undated DL, DTL, or DTLX result");
     const auto& report = run.at("outputs").at("reconciliation_document").at("reconciliations").array().at(0);
     const auto& cond = report.at("model").at("conditions");
     Input in{parse_newick(read_text(argv[1]), true), parse_newick(read_text(argv[3]), false), {},
@@ -264,7 +266,10 @@ Json run(int argc, char** argv) {
     const auto& params = model.at("dtl_parameters");
     const DtlParameters fitted{params.at("duplication").number(), params.at("transfer").number(),
                                params.at("loss").number()};
-    const double eta = model.at("eta").number();
+    const bool uses_x = reconciliation == "DTLX";
+    const double eta = uses_x ? model.at("eta").number() : 0.;
+    if (reconciliation == "DL" && fitted.transfer != 0.)
+        invalid("DL requires zero transfer rate");
     const auto anchor = read_anchor(argv[5], in);
     const auto baseline = decode(in, fitted, eta, std::nullopt);
     if (std::abs(baseline.history.log_weight - report.at("summary").at("log_weight").number()) > 1e-8)
@@ -272,7 +277,7 @@ Json run(int argc, char** argv) {
     auto neutral = baseline;
     auto selected = anchor && anchor->probability > .5 ? decode(in, fitted, eta, anchor) : baseline;
     const DtlParameters rescue{std::max(.1, fitted.duplication), fitted.transfer, std::max(.1, fitted.loss)};
-    const double rescue_eta = std::clamp(eta, .25, .75);
+    const double rescue_eta = uses_x ? std::clamp(eta, .25, .75) : 0.;
     std::string rescue_status = "unused";
     const bool rescue_possible = anchor && legal_rates(in, rescue);
     if (rescue_possible) {
@@ -308,7 +313,7 @@ Json run(int argc, char** argv) {
                                   {"log_odds_for_D_to_tie", optional_score(std::max(0., other - d))}};
     }
     auto document = parse_json(history_document_json(
-        in.species, in.gene, selected.history, selected.rates, in.origin, in.ascertain, selected.eta, "DTLX"));
+        in.species, in.gene, selected.history, selected.rates, in.origin, in.ascertain, selected.eta, reconciliation));
     if (anchor && anchor->probability > .5) {
         auto& document_object = std::get<Json::Object>(document.value);
         auto& rec = std::get<Json::Array>(document_object.at("reconciliations").value).front();

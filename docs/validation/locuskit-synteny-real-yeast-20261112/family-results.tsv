@@ -1,0 +1,1897 @@
+family	method	status	anchor	heldout_tp	heldout_fp	heldout_fn	heldout_tn	wall_s	cpu_s	peak_rss_bytes
+pillar00207	aioi_DL	success	D	1	0	0	1	3.7566071250475943	3.6971369999999997	20332544
+pillar00207	GeneRax_DL	success	D	1	0	0	1	3.5583932497538626	3.520414	15171584
+pillar00207	aioi_DTL	success	D	1	0	0	1	4.131866957992315	3.887984	21807104
+pillar00207	GeneRax_DTL	success	D	1	0	0	1	3.512696042191237	3.59162	15007744
+pillar00207	aioi_DLX	success	D	1	0	0	1	8.783781125210226	8.247828	21970944
+pillar00207	aioi_DTLX	success	D	1	0	0	1	8.615938916336745	8.256172	22953984
+pillar00207	aioi_DL_neutral	success	D	1	0	0	1			
+pillar00207	aioi_DL_synteny	success	D	1	0	0	1	4.232871374581009	4.090891	45334528
+pillar00207	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar00207	aioi_DTL_synteny	success	D	1	0	0	1	4.607036248780787	4.28167	45334528
+pillar00207	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar00207	aioi_DTLX_synteny	success	D	1	0	0	1	9.092070707120001	8.650024	45334528
+pillar00215	GeneRax_DTL	success	other	0	0	0	0	0.35270337481051683	0.335472	12222464
+pillar00215	aioi_DTL	success	other	0	0	0	0	0.2625334579497576	0.25818599999999997	7061504
+pillar00215	GeneRax_DL	success	other	0	0	0	0	0.34052795777097344	0.332655	12222464
+pillar00215	aioi_DTLX	success	other	0	0	0	0	0.6322909579612315	0.603541	7995392
+pillar00215	aioi_DLX	success	other	0	0	0	0	0.6030002920888364	0.592126	7815168
+pillar00215	aioi_DL	success	other	0	0	0	0	0.25877387542277575	0.25305099999999997	7061504
+pillar00215	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00215	aioi_DL_synteny	success	other	0	0	0	0	0.7079965830780566	0.6189819999999999	45252608
+pillar00215	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00215	aioi_DTL_synteny	success	other	0	0	0	0	0.7060030410066247	0.6235769999999999	45252608
+pillar00215	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00215	aioi_DTLX_synteny	success	other	0	0	0	0	1.0760354991070926	0.969108	45252608
+pillar00322	aioi_DL	success	other	0	0	0	0	1.4248318327590823	1.378048	13565952
+pillar00322	aioi_DTLX	success	other	0	0	0	0	3.069668082986027	2.997305	15319040
+pillar00322	GeneRax_DL	success	other	0	0	0	0	1.2698063752613962	1.214785	13828096
+pillar00322	GeneRax_DTL	success	other	0	0	0	0	1.2309474172070622	1.188199	13746176
+pillar00322	aioi_DTL	success	other	0	0	0	0	1.6657998748123646	1.526863	14221312
+pillar00322	aioi_DLX	success	other	0	0	0	0	3.0784199996851385	2.94916	14974976
+pillar00322	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00322	aioi_DL_synteny	success	other	0	0	0	0	1.8562882486730814	1.7385739999999998	45039616
+pillar00322	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00322	aioi_DTL_synteny	success	other	0	0	0	0	2.1005676658824086	1.89015	45039616
+pillar00322	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00322	aioi_DTLX_synteny	success	other	0	0	0	0	3.500994831789285	3.357792	45039616
+pillar00437	aioi_DLX	success	other	0	0	0	0	0.9351227921433747	0.906042	9486336
+pillar00437	GeneRax_DL	success	other	0	0	0	0	0.49770483281463385	0.492749	12599296
+pillar00437	aioi_DTLX	success	other	0	0	0	0	0.9900125418789685	0.952398	9224192
+pillar00437	aioi_DTL	success	other	0	0	0	0	0.4243716672062874	0.41556499999999996	8699904
+pillar00437	aioi_DL	success	other	0	0	0	0	0.4032222502864897	0.39647799999999994	8683520
+pillar00437	GeneRax_DTL	success	other	0	0	0	0	0.4913734579458833	0.486961	12599296
+pillar00437	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00437	aioi_DL_synteny	success	other	0	0	0	0	0.8481575418263674	0.7662749999999999	45072384
+pillar00437	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00437	aioi_DTL_synteny	success	other	0	0	0	0	0.8648281674832106	0.784851	45072384
+pillar00437	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00437	aioi_DTLX_synteny	success	other	0	0	0	0	1.4306753342971206	1.3218869999999998	45072384
+pillar00550	aioi_DTL	success	other	0	0	0	0	1.0957905002869666	1.07946	9617408
+pillar00550	aioi_DLX	success	other	0	0	0	0	2.017400000244379	1.943302	11026432
+pillar00550	aioi_DL	success	other	0	0	0	0	1.11514116730541	1.0546639999999998	10043392
+pillar00550	GeneRax_DTL	success	other	0	0	0	0	0.7605570829473436	0.695052	12943360
+pillar00550	aioi_DTLX	success	other	0	0	0	0	2.3193736248649657	2.150416	10747904
+pillar00550	GeneRax_DL	success	other	0	0	0	0	0.6765106250531971	0.671207	12877824
+pillar00550	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00550	aioi_DL_synteny	success	other	0	0	0	0	1.4411338344216347	1.3669899999999997	43892736
+pillar00550	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00550	aioi_DTL_synteny	success	other	0	0	0	0	1.422160000540316	1.392276	43892736
+pillar00550	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00550	aioi_DTLX_synteny	success	other	0	0	0	0	2.6451105419546366	2.4627929999999996	43892736
+pillar00668	GeneRax_DTL	success	other	0	0	0	0	0.7318367920815945	0.728205	13074432
+pillar00668	aioi_DTLX	success	other	0	0	0	0	2.4096623337827623	2.287523	10960896
+pillar00668	aioi_DLX	success	other	0	0	0	0	2.265438915695995	2.0581679999999998	11026432
+pillar00668	aioi_DL	success	other	0	0	0	0	1.310603708960116	1.27578	10846208
+pillar00668	GeneRax_DL	success	other	0	0	0	0	0.7675439999438822	0.7625919999999999	13123584
+pillar00668	aioi_DTL	success	other	0	0	0	0	0.9702287917025387	0.952337	10715136
+pillar00668	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00668	aioi_DL_synteny	success	other	0	0	0	0	1.6843026261776686	1.606446	44679168
+pillar00668	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00668	aioi_DTL_synteny	success	other	0	0	0	0	1.342119833920151	1.2825289999999998	44679168
+pillar00668	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00668	aioi_DTLX_synteny	success	other	0	0	0	0	2.7806472084484994	2.6174370000000002	44679168
+pillar00751	aioi_DL	success	other	0	0	0	0	0.6540203751064837	0.637182	7716864
+pillar00751	GeneRax_DTL	success	other	0	0	0	0	0.5527874999679625	0.5477099999999999	11960320
+pillar00751	aioi_DTL	success	other	0	0	0	0	0.6122602918185294	0.6010479999999999	7815168
+pillar00751	aioi_DLX	success	other	0	0	0	0	1.4027875838801265	1.380689	8814592
+pillar00751	aioi_DTLX	success	other	0	0	0	0	1.43787212530151	1.4074360000000001	9371648
+pillar00751	GeneRax_DL	success	other	0	0	0	0	0.4797647907398641	0.449851	11943936
+pillar00751	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00751	aioi_DL_synteny	success	other	0	0	0	0	1.075297541450709	1.024474	45318144
+pillar00751	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00751	aioi_DTL_synteny	success	other	0	0	0	0	1.0334167503751814	0.989215	45318144
+pillar00751	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00751	aioi_DTLX_synteny	success	other	0	0	0	0	1.8604270424693823	1.7963940000000003	45318144
+pillar00832	aioi_DTLX	success	D	1	0	0	1	0.7857475415803492	0.760998	8863744
+pillar00832	aioi_DTL	success	D	1	0	0	1	0.329044290818274	0.312509	7831552
+pillar00832	aioi_DLX	success	D	0	1	1	0	0.7818171661347151	0.7615669999999999	9027584
+pillar00832	aioi_DL	success	D	0	1	1	0	0.32737841736525297	0.321764	7798784
+pillar00832	GeneRax_DTL	success	D	1	0	0	1	0.49915862502530217	0.47617	11845632
+pillar00832	GeneRax_DL	success	D	0	0	1	1	0.3973543746396899	0.388628	11829248
+pillar00832	aioi_DL_neutral	success	D	0	1	1	0			
+pillar00832	aioi_DL_synteny	success	D	0	1	1	0	0.6967365834861994	0.663435	45006848
+pillar00832	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar00832	aioi_DTL_synteny	success	D	1	0	0	1	0.6983573334291577	0.65409	45006848
+pillar00832	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar00832	aioi_DTLX_synteny	success	D	1	0	0	1	1.155557000078261	1.1031309999999999	45006848
+pillar00886	aioi_DTL	success	other	0	0	0	0	0.11503141699358821	0.109646	5783552
+pillar00886	aioi_DLX	success	other	0	0	0	0	0.225638167001307	0.215101	6684672
+pillar00886	aioi_DL	success	other	0	0	0	0	0.10725529165938497	0.100163	5799936
+pillar00886	GeneRax_DL	success	other	0	0	0	0	0.16411929205060005	0.152838	11649024
+pillar00886	aioi_DTLX	success	other	0	0	0	0	0.23578287521377206	0.22964299999999999	6766592
+pillar00886	GeneRax_DTL	success	other	0	0	0	0	0.17729245824739337	0.153864	11681792
+pillar00886	aioi_DL_neutral	success	other	0	0	0	0			
+pillar00886	aioi_DL_synteny	success	other	0	0	0	0	0.4651252506300807	0.44437699999999997	44941312
+pillar00886	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar00886	aioi_DTL_synteny	success	other	0	0	0	0	0.47627120884135365	0.456036	44941312
+pillar00886	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar00886	aioi_DTLX_synteny	success	other	0	0	0	0	0.5957483341917396	0.575645	44941312
+pillar00930	aioi_DLX	success	other	1	0	0	1	4.338339417241514	3.993912	16875520
+pillar00930	aioi_DTLX	success	other	1	0	0	1	7.918868584092706	7.6646209999999995	16646144
+pillar00930	aioi_DL	success	other	1	1	0	0	2.4908714997582138	2.3661399999999997	14139392
+pillar00930	GeneRax_DL	success	other	1	1	0	0	2.4691874999552965	2.397119	13893632
+pillar00930	GeneRax_DTL	success	other	0	0	1	1	2.4732797499746084	2.4988279999999996	13680640
+pillar00930	aioi_DTL	success	other	0	0	1	1	5.904714333824813	5.69935	15548416
+pillar00930	aioi_DL_neutral	success	other	1	1	0	0			
+pillar00930	aioi_DL_synteny	success	other	1	1	0	0	2.87366895750165	2.722213	44810240
+pillar00930	aioi_DTL_neutral	success	other	0	0	1	1			
+pillar00930	aioi_DTL_synteny	success	other	0	0	1	1	6.289818249642849	6.05512	44810240
+pillar00930	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar00930	aioi_DTLX_synteny	success	other	1	0	0	1	8.29976558405906	8.021922	44810240
+pillar01000	aioi_DLX	success	other	0	0	0	0	1.7506326250731945	1.7127899999999998	9748480
+pillar01000	GeneRax_DTL	success	other	0	0	0	0	0.7831048751249909	0.518527	12648448
+pillar01000	aioi_DTLX	success	other	0	0	0	0	2.1173091251403093	1.9996509999999998	9781248
+pillar01000	aioi_DTL	success	other	0	0	0	0	0.904817916918546	0.866058	8634368
+pillar01000	GeneRax_DL	success	other	0	0	0	0	0.5611811247654259	0.537088	12566528
+pillar01000	aioi_DL	success	other	0	0	0	0	1.1694457088597119	1.1155760000000001	8110080
+pillar01000	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01000	aioi_DL_synteny	success	other	0	0	0	0	1.486230500973761	1.4175460000000002	44695552
+pillar01000	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01000	aioi_DTL_synteny	success	other	0	0	0	0	1.2214684579521418	1.16716	44695552
+pillar01000	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01000	aioi_DTLX_synteny	success	other	0	0	0	0	2.43358554225415	2.301468	44695552
+pillar01210	aioi_DTL	success	other	0	0	0	1	0.2167189996689558	0.213259	6864896
+pillar01210	aioi_DL	success	other	0	0	0	1	0.21525391703471541	0.20923199999999997	6750208
+pillar01210	GeneRax_DTL	success	other	0	0	0	1	0.3090037079527974	0.297821	12140544
+pillar01210	aioi_DLX	success	other	0	0	0	1	0.8159490418620408	0.521531	7569408
+pillar01210	aioi_DTLX	success	other	0	0	0	1	0.4996599997393787	0.487876	7684096
+pillar01210	GeneRax_DL	success	other	0	0	0	1	0.37974724965170026	0.31847099999999995	12173312
+pillar01210	aioi_DL_neutral	success	other	0	0	0	1			
+pillar01210	aioi_DL_synteny	success	other	0	0	0	1	0.5609121667221189	0.526545	45252608
+pillar01210	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar01210	aioi_DTL_synteny	success	other	0	0	0	1	0.5548905413597822	0.5289170000000001	45252608
+pillar01210	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar01210	aioi_DTLX_synteny	success	other	0	0	0	1	0.8421681243926287	0.806184	45252608
+pillar01300	aioi_DTL	success	D	1	0	0	1	1.1941931252367795	1.146404	11927552
+pillar01300	GeneRax_DTL	success	D	1	0	0	1	1.1499366662465036	1.1516060000000001	13402112
+pillar01300	aioi_DTLX	success	D	1	0	0	1	2.6908100000582635	2.5984499999999997	13189120
+pillar01300	GeneRax_DL	success	D	1	0	0	1	1.2330889999866486	1.202825	13369344
+pillar01300	aioi_DL	success	D	1	0	0	1	1.1615470829419792	1.123311	10698752
+pillar01300	aioi_DLX	success	D	1	0	0	1	2.7158071254380047	2.55794	12435456
+pillar01300	aioi_DL_neutral	success	D	1	0	0	1			
+pillar01300	aioi_DL_synteny	success	D	1	0	0	1	1.5550277922302485	1.471498	45531136
+pillar01300	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar01300	aioi_DTL_synteny	success	D	1	0	0	1	1.5855354592204094	1.494743	45531136
+pillar01300	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar01300	aioi_DTLX_synteny	success	D	1	0	0	1	3.0825154171325266	2.947329	45531136
+pillar01321	aioi_DTL	success	other	0	0	0	1	0.3279659589752555	0.31423599999999996	6373376
+pillar01321	aioi_DLX	success	other	0	0	0	1	0.5960308751091361	0.5714769999999999	7159808
+pillar01321	aioi_DL	success	other	0	0	0	1	0.27445683302357793	0.266102	6225920
+pillar01321	GeneRax_DTL	success	other	0	0	0	1	0.2275566658936441	0.21297099999999997	11829248
+pillar01321	GeneRax_DL	success	other	0	0	0	1	0.2670487919822335	0.24749699999999997	11780096
+pillar01321	aioi_DTLX	success	other	0	0	0	1	0.7121412912383676	0.676435	7487488
+pillar01321	aioi_DL_neutral	success	other	0	0	0	1			
+pillar01321	aioi_DL_synteny	success	other	0	0	0	1	0.6234535411931574	0.5943829999999999	44318720
+pillar01321	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar01321	aioi_DTL_synteny	success	other	0	0	0	1	0.6801092498935759	0.643465	44318720
+pillar01321	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar01321	aioi_DTLX_synteny	success	other	0	0	0	1	1.0651684571057558	1.0082689999999999	44318720
+pillar01676	aioi_DL	success	other	0	0	0	0	0.5197350420057774	0.5099389999999999	8585216
+pillar01676	GeneRax_DL	success	other	0	0	0	0	0.541320082731545	0.5252209999999999	12566528
+pillar01676	GeneRax_DTL	success	other	0	0	0	0	0.5206275419332087	0.5193679999999999	12599296
+pillar01676	aioi_DTLX	success	other	0	0	0	0	1.1341470419429243	1.087281	9895936
+pillar01676	aioi_DLX	success	other	0	0	0	0	1.2181897503323853	1.064568	10010624
+pillar01676	aioi_DTL	success	other	0	0	0	0	0.5804075417108834	0.552819	8765440
+pillar01676	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01676	aioi_DL_synteny	success	other	0	0	0	0	0.8842552923597395	0.8456649999999999	45826048
+pillar01676	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01676	aioi_DTL_synteny	success	other	0	0	0	0	0.944073208142072	0.8883519999999999	45826048
+pillar01676	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01676	aioi_DTLX_synteny	success	other	0	0	0	0	1.4969245833344758	1.42248	45826048
+pillar01731	aioi_DTLX	success	other	0	0	0	1	0.3077884577214718	0.292785	7421952
+pillar01731	aioi_DTL	success	other	0	0	0	1	0.1619718330912292	0.152444	6307840
+pillar01731	GeneRax_DL	success	other	0	0	0	1	0.21231362503021955	0.189062	11812864
+pillar01731	aioi_DL	success	other	0	0	0	1	0.1461664168164134	0.137967	6291456
+pillar01731	GeneRax_DTL	success	other	0	0	0	1	0.22150483261793852	0.190074	11894784
+pillar01731	aioi_DLX	success	other	0	0	0	1	0.28288616705685854	0.27363	7372800
+pillar01731	aioi_DL_neutral	success	other	0	0	0	1			
+pillar01731	aioi_DL_synteny	success	other	0	0	0	1	0.5879920404404402	0.48595000000000005	44908544
+pillar01731	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar01731	aioi_DTL_synteny	success	other	0	0	0	1	0.6031764149665833	0.5002610000000001	44908544
+pillar01731	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar01731	aioi_DTLX_synteny	success	other	0	0	0	1	0.7496272483840585	0.640763	44908544
+pillar01734	aioi_DL	success	other	0	0	0	0	0.12993449997156858	0.126365	5996544
+pillar01734	aioi_DLX	success	other	0	0	0	0	0.2927577500231564	0.284184	6946816
+pillar01734	aioi_DTL	success	other	0	0	0	0	0.13762141624465585	0.13319399999999998	6242304
+pillar01734	GeneRax_DL	success	other	0	0	0	0	0.20724133402109146	0.18847999999999998	11796480
+pillar01734	aioi_DTLX	success	other	0	0	0	0	0.313576125074178	0.29853899999999994	7176192
+pillar01734	GeneRax_DTL	success	other	0	0	0	0	0.1985015831887722	0.17809199999999997	11812864
+pillar01734	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01734	aioi_DL_synteny	success	other	0	0	0	0	0.4885984999127686	0.454433	44646400
+pillar01734	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01734	aioi_DTL_synteny	success	other	0	0	0	0	0.49541029008105397	0.46094799999999997	44646400
+pillar01734	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01734	aioi_DTLX_synteny	success	other	0	0	0	0	0.6722747082822025	0.6267079999999999	44646400
+pillar01806	aioi_DL	success	other	0	1	0	0	0.2503234171308577	0.24213999999999997	7864320
+pillar01806	aioi_DTL	success	other	0	0	0	1	0.4408147498033941	0.429436	8077312
+pillar01806	aioi_DLX	success	other	0	1	0	0	0.5889853327535093	0.581138	8863744
+pillar01806	GeneRax_DL	success	other	0	1	0	0	0.4889632500708103	0.47444699999999995	11976704
+pillar01806	GeneRax_DTL	success	other	0	0	0	1	0.41554545890539885	0.41434299999999996	12025856
+pillar01806	aioi_DTLX	success	other	0	0	0	1	1.0470662503503263	1.036505	8896512
+pillar01806	aioi_DL_neutral	success	other	0	1	0	0			
+pillar01806	aioi_DL_synteny	success	other	0	1	0	0	0.6908505409955978	0.6243979999999999	45367296
+pillar01806	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar01806	aioi_DTL_synteny	success	other	0	0	0	1	0.8799027488566935	0.8121099999999999	45367296
+pillar01806	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar01806	aioi_DTLX_synteny	success	other	0	0	0	1	1.489849166944623	1.4204089999999998	45367296
+pillar01814	aioi_DLX	success	other	0	0	0	0	0.7015859582461417	0.689373	8765440
+pillar01814	aioi_DTLX	success	other	0	0	0	0	0.7328896247781813	0.724053	8781824
+pillar01814	GeneRax_DL	success	other	0	0	0	0	0.45935595827177167	0.461126	12091392
+pillar01814	aioi_DTL	success	other	0	0	0	0	0.32841666601598263	0.324419	7716864
+pillar01814	aioi_DL	success	other	0	0	0	0	0.325016750022769	0.310038	7864320
+pillar01814	GeneRax_DTL	success	other	0	0	0	0	0.5337537080049515	0.517363	12173312
+pillar01814	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01814	aioi_DL_synteny	success	other	0	0	0	0	0.7378703751601279	0.683342	44630016
+pillar01814	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01814	aioi_DTL_synteny	success	other	0	0	0	0	0.7405301239341497	0.6978310000000001	44630016
+pillar01814	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01814	aioi_DTLX_synteny	success	other	0	0	0	0	1.1471420829184353	1.09857	44630016
+pillar01865	aioi_DL	success	D	1	0	0	1	0.5819311668165028	0.5735290000000001	8126464
+pillar01865	GeneRax_DL	success	D	1	0	0	1	0.5705850832164288	0.572066	12156928
+pillar01865	GeneRax_DTL	success	D	1	0	0	1	0.6155948750674725	0.622541	12238848
+pillar01865	aioi_DTLX	success	D	1	0	0	1	1.33551958296448	1.316053	9043968
+pillar01865	aioi_DLX	success	D	1	0	0	1	1.3487442499026656	1.270474	9043968
+pillar01865	aioi_DTL	success	D	1	0	0	1	0.6549812913872302	0.623582	8306688
+pillar01865	aioi_DL_neutral	success	D	1	0	0	1			
+pillar01865	aioi_DL_synteny	success	D	1	0	0	1	0.9761471664533019	0.9255500000000001	45121536
+pillar01865	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar01865	aioi_DTL_synteny	success	D	1	0	0	1	1.0475519578903913	0.974256	45121536
+pillar01865	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar01865	aioi_DTLX_synteny	success	D	1	0	0	1	1.7268921248614788	1.667338	45121536
+pillar01886	GeneRax_DTL	success	other	0	0	1	1	1.5129634160548449	1.4954290000000001	13221888
+pillar01886	aioi_DL	success	other	1	0	0	1	3.02321866620332	2.844767	12648448
+pillar01886	aioi_DTLX	success	other	0	0	1	1	6.949433624744415	6.371306	13008896
+pillar01886	aioi_DLX	success	other	1	0	0	1	10.42236395785585	6.679568	13729792
+pillar01886	GeneRax_DL	success	other	1	0	0	1	3.152369957882911	1.976513	13320192
+pillar01886	aioi_DTL	success	other	0	0	1	1	4.891122582834214	3.2655659999999997	11730944
+pillar01886	aioi_DL_neutral	success	other	1	0	0	1			
+pillar01886	aioi_DL_synteny	success	other	1	0	0	1	3.431580832693726	3.201025	45400064
+pillar01886	aioi_DTL_neutral	success	other	0	0	1	1			
+pillar01886	aioi_DTL_synteny	success	other	0	0	1	1	5.281777373980731	3.6190489999999995	45400064
+pillar01886	aioi_DTLX_neutral	success	other	0	0	1	1			
+pillar01886	aioi_DTLX_synteny	success	other	0	0	1	1	7.349037333391607	6.729976	45400064
+pillar01896	aioi_DTL	success	other	0	0	0	0	0.36349533405154943	0.334071	6733824
+pillar01896	aioi_DLX	success	other	0	0	0	0	0.7008777498267591	0.668044	7503872
+pillar01896	aioi_DL	success	other	0	0	0	0	0.3220689999870956	0.31082499999999996	6619136
+pillar01896	GeneRax_DTL	success	other	0	0	0	0	0.3243924588896334	0.28276	12009472
+pillar01896	GeneRax_DL	success	other	0	0	0	0	0.35131912492215633	0.300865	11976704
+pillar01896	aioi_DTLX	success	other	0	0	0	0	0.7687970828264952	0.7148549999999999	7553024
+pillar01896	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01896	aioi_DL_synteny	success	other	0	0	0	0	0.7064613760448992	0.6385969999999999	44580864
+pillar01896	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01896	aioi_DTL_synteny	success	other	0	0	0	0	0.7464185431599617	0.662024	44580864
+pillar01896	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01896	aioi_DTLX_synteny	success	other	0	0	0	0	1.1508509586565197	1.042976	44580864
+pillar01901	aioi_DL	success	other	0	0	0	0	0.15117745893076062	0.137977	5996544
+pillar01901	aioi_DTLX	success	other	0	0	0	0	0.38741133408620954	0.337825	6897664
+pillar01901	aioi_DLX	success	other	0	0	0	0	0.31653312500566244	0.288666	6684672
+pillar01901	GeneRax_DL	success	other	0	0	0	0	0.19827233394607902	0.157256	11599872
+pillar01901	aioi_DTL	success	other	0	0	0	0	0.14589983318001032	0.140315	5865472
+pillar01901	GeneRax_DTL	success	other	0	0	0	0	0.18762208288535476	0.155747	11632640
+pillar01901	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01901	aioi_DL_synteny	success	other	0	0	0	0	0.6122384592890739	0.534889	45334528
+pillar01901	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01901	aioi_DTL_synteny	success	other	0	0	0	0	0.6108675422146916	0.539883	45334528
+pillar01901	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01901	aioi_DTLX_synteny	success	other	0	0	0	0	0.846772501245141	0.734186	45334528
+pillar01984	aioi_DLX	success	other	0	0	0	0	4.758606832940131	4.417827	16089088
+pillar01984	aioi_DTL	success	other	0	0	0	0	2.255364708136767	2.059946	14155776
+pillar01984	GeneRax_DTL	success	other	0	0	0	0	5.1284728748723865	3.410516	14548992
+pillar01984	aioi_DL	success	other	0	0	0	0	3.738507832866162	2.306406	15056896
+pillar01984	aioi_DTLX	success	other	0	0	0	0	7.558743124827743	5.103419	19169280
+pillar01984	GeneRax_DL	success	other	0	0	0	0	4.8109053750522435	3.318718	14532608
+pillar01984	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01984	aioi_DL_synteny	success	other	0	0	0	0	4.202280417084694	2.714864	45449216
+pillar01984	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01984	aioi_DTL_synteny	success	other	0	0	0	0	2.708124917000532	2.466762	45449216
+pillar01984	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01984	aioi_DTLX_synteny	success	other	0	0	0	0	8.014042583759874	5.5111479999999995	45449216
+pillar01997	aioi_DTL	success	other	0	0	0	0	0.3538192920386791	0.33326799999999995	7733248
+pillar01997	aioi_DL	success	other	0	0	0	0	0.34648937499150634	0.32413899999999995	8126464
+pillar01997	GeneRax_DTL	success	other	0	0	0	0	0.45285741705447435	0.38024899999999995	12664832
+pillar01997	aioi_DLX	success	other	0	0	0	0	0.7361373747698963	0.713032	9125888
+pillar01997	aioi_DTLX	success	other	0	0	0	0	0.9112206250429153	0.7679549999999999	9355264
+pillar01997	GeneRax_DL	success	other	0	0	0	0	0.39620500011369586	0.376315	12632064
+pillar01997	aioi_DL_neutral	success	other	0	0	0	0			
+pillar01997	aioi_DL_synteny	success	other	0	0	0	0	0.7737150844186544	0.6859839999999999	44875776
+pillar01997	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar01997	aioi_DTL_synteny	success	other	0	0	0	0	0.7755088750272989	0.6940199999999999	44875776
+pillar01997	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar01997	aioi_DTLX_synteny	success	other	0	0	0	0	1.3353534583002329	1.1295899999999999	44875776
+pillar02077	GeneRax_DL	success	other	0	0	0	0	0.5129281249828637	0.456349	12566528
+pillar02077	aioi_DTLX	success	other	0	0	0	0	1.1281083328649402	1.078206	9814016
+pillar02077	aioi_DTL	success	other	0	0	0	0	0.6223852089606225	0.538059	8912896
+pillar02077	aioi_DL	success	other	0	0	0	0	0.49356162501499057	0.46491	8306688
+pillar02077	GeneRax_DTL	success	other	0	0	0	0	0.5078961667604744	0.456128	12615680
+pillar02077	aioi_DLX	success	other	0	0	0	0	1.1381362089887261	1.047527	9584640
+pillar02077	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02077	aioi_DL_synteny	success	other	0	0	0	0	0.8671513325534761	0.7997809999999999	45023232
+pillar02077	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02077	aioi_DTL_synteny	success	other	0	0	0	0	0.9979996676556766	0.8737659999999998	45023232
+pillar02077	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02077	aioi_DTLX_synteny	success	other	0	0	0	0	1.502926541492343	1.4136749999999998	45023232
+pillar02105	GeneRax_DL	success	D	1	0	0	1	4.642609207890928	4.061462	15597568
+pillar02105	GeneRax_DTL	success	D	1	0	0	1	6.814798624720424	4.298964000000001	15581184
+pillar02105	aioi_DTL	success	D	1	0	0	1	5.759632749948651	3.876601	20299776
+pillar02105	aioi_DTLX	success	D	1	0	0	1	12.707835415843874	8.793275000000001	22822912
+pillar02105	aioi_DL	success	D	1	0	0	1	4.491428625304252	3.603893	19136512
+pillar02105	aioi_DLX	success	D	1	0	0	1	11.52528745913878	8.071508	22904832
+pillar02105	aioi_DL_neutral	success	D	1	0	0	1			
+pillar02105	aioi_DL_synteny	success	D	1	0	0	1	4.994589375797659	4.018784	45481984
+pillar02105	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar02105	aioi_DTL_synteny	success	D	1	0	0	1	6.310952542349696	4.296652	45481984
+pillar02105	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar02105	aioi_DTLX_synteny	success	D	1	0	0	1	13.238235583063215	9.207306	45481984
+pillar02120	GeneRax_DTL	success	other	0	0	0	0	0.33897224999964237	0.20990399999999998	11763712
+pillar02120	GeneRax_DL	success	other	0	0	0	0	0.269832958932966	0.20199	11730944
+pillar02120	aioi_DL	success	other	0	0	0	0	0.2235345421358943	0.19927599999999998	6094848
+pillar02120	aioi_DLX	success	other	0	0	0	0	0.4717197916470468	0.42243499999999995	7143424
+pillar02120	aioi_DTL	success	other	0	0	0	0	0.24117404222488403	0.21223599999999998	6225920
+pillar02120	aioi_DTLX	success	other	0	0	0	0	0.6182347498834133	0.499303	7421952
+pillar02120	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02120	aioi_DL_synteny	success	other	0	0	0	0	0.6898475424386561	0.5837899999999999	45563904
+pillar02120	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02120	aioi_DTL_synteny	success	other	0	0	0	0	0.6907470426522195	0.5946149999999999	45563904
+pillar02120	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02120	aioi_DTLX_synteny	success	other	0	0	0	0	1.0588902500458062	0.879764	45563904
+pillar02126	aioi_DTL	success	other	0	0	0	0	0.6428817082196474	0.379573	8421376
+pillar02126	GeneRax_DTL	success	other	0	0	0	0	1.143059791997075	0.502083	12861440
+pillar02126	GeneRax_DL	success	other	0	0	0	0	1.0902857496403158	0.5617099999999999	12779520
+pillar02126	aioi_DLX	success	other	0	0	0	0	1.8976782909594476	0.953545	8437760
+pillar02126	aioi_DTLX	success	other	0	0	0	0	1.0525426669046283	0.796889	9568256
+pillar02126	aioi_DL	success	other	0	0	0	0	0.5983094172552228	0.338861	8372224
+pillar02126	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02126	aioi_DL_synteny	success	other	0	0	0	0	1.213962959125638	0.7332650000000001	44580864
+pillar02126	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02126	aioi_DTL_synteny	success	other	0	0	0	0	1.251510251313448	0.7762370000000001	44580864
+pillar02126	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02126	aioi_DTLX_synteny	success	other	0	0	0	0	1.6559745417907834	1.1927780000000001	44580864
+pillar02443	aioi_DTL	success	other	0	0	0	0	0.2833864577114582	0.187559	6176768
+pillar02443	GeneRax_DL	success	other	0	0	0	0	0.7328794170171022	0.234441	11812864
+pillar02443	aioi_DLX	success	other	0	0	0	0	0.4635687922127545	0.33608899999999997	7045120
+pillar02443	aioi_DTLX	success	other	0	0	0	0	0.5179641246795654	0.33515799999999996	7307264
+pillar02443	aioi_DL	success	other	0	0	0	0	0.4130293340422213	0.16196899999999997	6012928
+pillar02443	GeneRax_DTL	success	other	0	0	0	0	0.5484905410557985	0.21163500000000002	11796480
+pillar02443	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02443	aioi_DL_synteny	success	other	0	0	0	0	1.4218094181269407	0.604351	44417024
+pillar02443	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02443	aioi_DTL_synteny	success	other	0	0	0	0	1.4002344580367208	0.6289499999999999	44417024
+pillar02443	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02443	aioi_DTLX_synteny	success	other	0	0	0	0	1.533575624693185	0.7764319999999999	44417024
+pillar02519	aioi_DLX	success	other	0	0	0	0	1.5144542078487575	1.044357	9715712
+pillar02519	GeneRax_DL	success	other	0	0	0	0	1.131266999989748	0.583533	12812288
+pillar02519	aioi_DTL	success	other	0	0	0	0	0.8145650830119848	0.592641	8667136
+pillar02519	aioi_DL	success	other	0	0	0	0	0.9727245420217514	0.598765	9011200
+pillar02519	GeneRax_DTL	success	other	0	0	0	0	1.1894232924096286	0.578654	12861440
+pillar02519	aioi_DTLX	success	other	0	0	0	0	1.532841291744262	1.0921130000000001	10043392
+pillar02519	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02519	aioi_DL_synteny	success	other	0	0	0	0	1.8265026677399874	1.012164	45039616
+pillar02519	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02519	aioi_DTL_synteny	success	other	0	0	0	0	1.6743266247212887	1.009352	45039616
+pillar02519	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02519	aioi_DTLX_synteny	success	other	0	0	0	0	2.3872380424290895	1.505657	45039616
+pillar02576	aioi_DL	success	other	0	0	0	0	0.6175985001027584	0.44213699999999995	8716288
+pillar02576	aioi_DLX	success	other	0	0	0	0	1.3097938341088593	0.999034	8798208
+pillar02576	aioi_DTLX	success	other	0	0	0	0	1.5217607500962913	1.038344	9895936
+pillar02576	aioi_DTL	success	other	0	0	0	0	0.6579398745670915	0.43690399999999996	8716288
+pillar02576	GeneRax_DTL	success	other	0	0	0	0	0.9097640002146363	0.593236	12779520
+pillar02576	GeneRax_DL	success	other	0	0	0	0	1.2901595002040267	0.616363	12763136
+pillar02576	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02576	aioi_DL_synteny	success	other	0	0	0	0	1.5752521669492126	0.897106	44941312
+pillar02576	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02576	aioi_DTL_synteny	success	other	0	0	0	0	1.6297133336775005	0.8930179999999999	44941312
+pillar02576	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02576	aioi_DTLX_synteny	success	other	0	0	0	0	2.4893473340198398	1.494911	44941312
+pillar02671	aioi_DLX	success	other	0	0	0	1	3.6639499999582767	2.704398	11190272
+pillar02671	aioi_DL	success	other	0	0	0	1	2.011229708325118	1.305715	10567680
+pillar02671	GeneRax_DL	success	other	0	0	0	1	1.2882508328184485	0.839653	13320192
+pillar02671	GeneRax_DTL	success	other	0	0	0	1	1.2129122917540371	0.847472	13500416
+pillar02671	aioi_DTLX	success	other	0	0	0	1	3.3091283747926354	2.5645640000000003	11272192
+pillar02671	aioi_DTL	success	other	0	0	0	1	1.7354527916759253	1.270171	10731520
+pillar02671	aioi_DL_neutral	success	other	0	0	0	1			
+pillar02671	aioi_DL_synteny	success	other	0	0	0	1	2.9963006656616926	1.7462199999999999	45318144
+pillar02671	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar02671	aioi_DTL_synteny	success	other	0	0	0	1	2.717064832802862	1.7103579999999998	45318144
+pillar02671	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar02671	aioi_DTLX_synteny	success	other	0	0	0	1	4.292668373789638	3.0054330000000005	45318144
+pillar02754	GeneRax_DTL	success	other	0	0	0	0	0.41618979116901755	0.143425	11452416
+pillar02754	aioi_DTL	success	other	0	0	0	0	0.1868193750269711	0.060416	5324800
+pillar02754	aioi_DL	success	other	0	0	0	0	0.10723979212343693	0.041059	5324800
+pillar02754	aioi_DTLX	success	other	0	0	0	0	0.17558570764958858	0.11081399999999998	5898240
+pillar02754	GeneRax_DL	success	other	0	0	0	0	0.45256304228678346	0.146656	11436032
+pillar02754	aioi_DLX	success	other	0	0	0	0	0.19599133310839534	0.10954599999999999	5816320
+pillar02754	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02754	aioi_DL_synteny	success	other	0	0	0	0	0.7315201256424189	0.407952	45481984
+pillar02754	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02754	aioi_DTL_synteny	success	other	0	0	0	0	0.8125468329526484	0.43003699999999995	45481984
+pillar02754	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02754	aioi_DTLX_synteny	success	other	0	0	0	0	0.7961162077262998	0.47694999999999993	45481984
+pillar02804	aioi_DLX	success	other	0	0	0	0	0.3969001662917435	0.285567	6750208
+pillar02804	aioi_DL	success	other	0	0	0	0	0.16420549992471933	0.128912	5865472
+pillar02804	GeneRax_DTL	success	other	0	0	0	0	0.40018341643735766	0.18908899999999998	11780096
+pillar02804	GeneRax_DL	success	other	0	0	0	0	0.4860373749397695	0.17975599999999997	11780096
+pillar02804	aioi_DTL	success	other	0	0	0	0	0.21592083293944597	0.13843299999999997	6045696
+pillar02804	aioi_DTLX	success	other	0	0	0	0	0.5066973329521716	0.29707	7045120
+pillar02804	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02804	aioi_DL_synteny	success	other	0	0	0	0	0.9729679166339338	0.519775	45105152
+pillar02804	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02804	aioi_DTL_synteny	success	other	0	0	0	0	1.0186768327839673	0.5301119999999999	45105152
+pillar02804	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02804	aioi_DTLX_synteny	success	other	0	0	0	0	1.3339964165352285	0.688444	45105152
+pillar02841	aioi_DL	success	other	0	0	0	0	0.4143283753655851	0.310245	6291456
+pillar02841	GeneRax_DL	success	other	0	0	0	0	0.524364666081965	0.249057	11796480
+pillar02841	aioi_DLX	success	other	0	0	0	0	0.7495068749412894	0.559619	7421952
+pillar02841	GeneRax_DTL	success	other	0	0	0	0	0.67838174989447	0.251833	11862016
+pillar02841	aioi_DTLX	success	other	0	0	0	0	0.7509858752600849	0.48125599999999996	7651328
+pillar02841	aioi_DTL	success	other	0	0	0	0	0.21440595807507634	0.186202	6291456
+pillar02841	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02841	aioi_DL_synteny	success	other	0	0	0	0	1.4113389174453914	0.75369	46317568
+pillar02841	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02841	aioi_DTL_synteny	success	other	0	0	0	0	1.1909077502787113	0.625115	46317568
+pillar02841	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02841	aioi_DTLX_synteny	success	other	0	0	0	0	1.7240129583515227	0.9209639999999999	46317568
+pillar02893	aioi_DTL	success	other	1	0	0	1	3.630359583068639	2.693292	12288000
+pillar02893	GeneRax_DTL	success	other	1	0	0	1	2.417205916251987	1.738681	13631488
+pillar02893	GeneRax_DL	success	other	1	0	0	1	2.54541620798409	1.719371	13582336
+pillar02893	aioi_DTLX	success	other	1	0	0	1	7.486015625298023	4.962754	14614528
+pillar02893	aioi_DL	success	other	1	0	0	1	3.7214411669410765	2.709753	13369344
+pillar02893	aioi_DLX	success	other	1	0	0	1	6.540160916745663	4.972577	15695872
+pillar02893	aioi_DL_neutral	success	other	1	0	0	1			
+pillar02893	aioi_DL_synteny	success	other	1	0	0	1	4.619736667256802	3.1569469999999997	44974080
+pillar02893	aioi_DTL_neutral	success	other	1	0	0	1			
+pillar02893	aioi_DTL_synteny	success	other	1	0	0	1	4.530034790746868	3.1404249999999996	44974080
+pillar02893	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar02893	aioi_DTLX_synteny	success	other	1	0	0	1	8.383267999161035	5.410013	44974080
+pillar02922	aioi_DTLX	success	other	1	0	0	1	4.968723083846271	3.639078	13844480
+pillar02922	aioi_DLX	success	other	1	0	0	1	5.4760999996215105	3.64649	13549568
+pillar02922	aioi_DL	success	other	1	0	0	1	2.6129269171506166	1.6764459999999999	11878400
+pillar02922	GeneRax_DL	success	other	1	0	0	1	2.255939207971096	1.311175	13205504
+pillar02922	aioi_DTL	success	other	1	0	0	1	2.3093146667815745	1.716567	11943936
+pillar02922	GeneRax_DTL	success	other	1	0	0	1	2.2713696672581136	1.473975	13254656
+pillar02922	aioi_DL_neutral	success	other	1	0	0	1			
+pillar02922	aioi_DL_synteny	success	other	1	0	0	1	3.3729310845956206	2.1241839999999996	45187072
+pillar02922	aioi_DTL_neutral	success	other	1	0	0	1			
+pillar02922	aioi_DTL_synteny	success	other	1	0	0	1	3.0505967088975012	2.163855	45187072
+pillar02922	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar02922	aioi_DTLX_synteny	success	other	1	0	0	1	5.785238043405116	4.090115	45187072
+pillar02931	aioi_DLX	success	other	0	0	0	0	3.0259091672487557	2.1178350000000004	9895936
+pillar02931	GeneRax_DTL	success	other	0	0	0	0	0.9572303337045014	0.45908	12713984
+pillar02931	aioi_DL	success	other	0	0	0	0	1.8178691249340773	1.212614	8585216
+pillar02931	aioi_DTLX	success	other	0	0	0	0	2.629206375218928	1.45624	9289728
+pillar02931	GeneRax_DL	success	other	0	0	0	0	1.088775749783963	0.531136	12664832
+pillar02931	aioi_DTL	success	other	0	0	0	0	0.9357845420017838	0.6547890000000001	8830976
+pillar02931	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02931	aioi_DL_synteny	success	other	0	0	0	0	2.5970656662248075	1.603872	45203456
+pillar02931	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02931	aioi_DTL_synteny	success	other	0	0	0	0	1.7044855426065624	1.046014	45203456
+pillar02931	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02931	aioi_DTLX_synteny	success	other	0	0	0	0	3.4011127087287605	1.8463789999999998	45203456
+pillar02942	aioi_DL	success	other	0	0	0	0	0.7379309996031225	0.48067699999999997	8519680
+pillar02942	aioi_DTL	success	other	0	0	0	0	0.9479445000179112	0.5869139999999999	8798208
+pillar02942	GeneRax_DL	success	other	0	0	0	0	0.9810036667622626	0.491263	12713984
+pillar02942	GeneRax_DTL	success	other	0	0	0	0	1.2264296249486506	0.576773	12746752
+pillar02942	aioi_DLX	success	other	0	0	0	0	1.6662912918254733	1.138935	9551872
+pillar02942	aioi_DTLX	success	other	0	0	0	0	1.3751017921604216	1.069434	9601024
+pillar02942	aioi_DL_neutral	success	other	0	0	0	0			
+pillar02942	aioi_DL_synteny	success	other	0	0	0	0	1.756331832613796	0.853885	45236224
+pillar02942	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar02942	aioi_DTL_synteny	success	other	0	0	0	0	1.9373320415616035	0.9586779999999999	45236224
+pillar02942	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar02942	aioi_DTLX_synteny	success	other	0	0	0	0	2.391875209286809	1.440477	45236224
+pillar02972	GeneRax_DTL	success	D	0	0	0	0	0.979702124837786	0.556045	12107776
+pillar02972	aioi_DTL	success	D	0	0	0	0	0.867373582907021	0.569088	7487488
+pillar02972	aioi_DL	success	D	0	0	0	0	0.5261544999666512	0.342296	7323648
+pillar02972	GeneRax_DL	success	D	0	0	0	0	1.1376795419491827	0.669496	12042240
+pillar02972	aioi_DLX	success	D	0	0	0	0	1.320018708705902	0.9070389999999999	8650752
+pillar02972	aioi_DTLX	success	D	0	0	0	0	1.6724928342737257	1.185708	8880128
+pillar02972	aioi_DL_neutral	success	D	0	0	0	0			
+pillar02972	aioi_DL_synteny	success	D	0	0	0	0	1.4900409579277039	0.7592000000000001	45006848
+pillar02972	aioi_DTL_neutral	success	D	0	0	0	0			
+pillar02972	aioi_DTL_synteny	success	D	0	0	0	0	1.8318917085416615	0.986167	45006848
+pillar02972	aioi_DTLX_neutral	success	D	0	0	0	0			
+pillar02972	aioi_DTLX_synteny	success	D	0	0	0	0	2.638096292503178	1.602891	45006848
+pillar03021	aioi_DTL	success	other	0	0	0	0	5.4337821658700705	4.28391	11862016
+pillar03021	aioi_DL	success	other	0	0	0	0	4.714608249720186	3.7208609999999998	12206080
+pillar03021	aioi_DLX	success	other	0	0	0	0	10.801515374798328	8.096964999999999	13615104
+pillar03021	GeneRax_DTL	success	other	0	0	0	0	3.6557446671649814	2.2019189999999997	13172736
+pillar03021	aioi_DTLX	success	other	0	0	0	0	13.063813458196819	9.312972	13533184
+pillar03021	GeneRax_DL	success	other	0	0	0	0	2.9824637910351157	1.782687	13139968
+pillar03021	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03021	aioi_DL_synteny	success	other	0	0	0	0	5.922711750492454	4.215585	45203456
+pillar03021	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03021	aioi_DTL_synteny	success	other	0	0	0	0	6.641007041558623	4.777983999999999	45203456
+pillar03021	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03021	aioi_DTLX_synteny	success	other	0	0	0	0	14.272184708155692	9.806656	45203456
+pillar03022	aioi_DTLX	success	other	0	0	0	1	1.271745125297457	1.002174	9404416
+pillar03022	GeneRax_DL	success	other	0	0	0	1	0.7623564158566296	0.529104	12615680
+pillar03022	aioi_DL	success	other	0	0	0	1	0.5504093337804079	0.42851999999999996	8585216
+pillar03022	aioi_DTL	success	other	0	0	0	1	0.5196305001154542	0.43107599999999996	8798208
+pillar03022	aioi_DLX	success	other	0	0	0	1	1.3085093749687076	0.9783029999999999	10190848
+pillar03022	GeneRax_DTL	success	other	0	0	0	1	0.9572301669977605	0.557725	12615680
+pillar03022	aioi_DL_neutral	success	other	0	0	0	1			
+pillar03022	aioi_DL_synteny	success	other	0	0	0	1	1.5785960839129984	0.849081	44892160
+pillar03022	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar03022	aioi_DTL_synteny	success	other	0	0	0	1	1.54796899901703	0.850695	44892160
+pillar03022	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar03022	aioi_DTLX_synteny	success	other	0	0	0	1	2.27238129125908	1.4242759999999999	44892160
+pillar03085	GeneRax_DL	success	D	1	0	0	1	1.831871666945517	1.326357	12500992
+pillar03085	GeneRax_DTL	success	D	0	0	1	1	1.7564931246452034	1.157649	12615680
+pillar03085	aioi_DLX	success	D	1	0	0	1	4.179669791832566	3.195882	10125312
+pillar03085	aioi_DTL	success	D	1	0	0	1	2.3639122918248177	1.720834	9617408
+pillar03085	aioi_DL	success	D	1	0	0	1	2.0985570419579744	1.542634	9568256
+pillar03085	aioi_DTLX	success	D	1	0	0	1	5.088059541769326	3.7692959999999998	10240000
+pillar03085	aioi_DL_neutral	success	D	1	0	0	1			
+pillar03085	aioi_DL_synteny	success	D	1	0	0	1	2.8125008326023817	1.949759	45318144
+pillar03085	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar03085	aioi_DTL_synteny	success	D	1	0	0	1	3.074673915281892	2.130061	45318144
+pillar03085	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar03085	aioi_DTLX_synteny	success	D	1	0	0	1	5.817096582613885	4.181526	45318144
+pillar03095	aioi_DTLX	success	other	0	0	0	0	2.875031500123441	2.231788	10387456
+pillar03095	aioi_DL	success	other	0	0	0	0	1.7397222500294447	1.476501	9699328
+pillar03095	aioi_DTL	success	other	0	0	0	0	1.3778873328119516	0.973012	9076736
+pillar03095	aioi_DLX	success	other	0	0	0	0	4.274802875239402	3.263012	11157504
+pillar03095	GeneRax_DL	success	other	0	0	0	0	1.141217916738242	0.671648	13058048
+pillar03095	GeneRax_DTL	success	other	0	0	0	0	0.9195488332770765	0.589548	13041664
+pillar03095	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03095	aioi_DL_synteny	success	other	0	0	0	0	2.392059708945453	1.857821	44892160
+pillar03095	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03095	aioi_DTL_synteny	success	other	0	0	0	0	2.0479614166542888	1.353059	44892160
+pillar03095	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03095	aioi_DTLX_synteny	success	other	0	0	0	0	3.519795957952738	2.6146459999999996	44892160
+pillar03105	GeneRax_DL	success	other	0	0	0	0	0.8202155418694019	0.32471	12271616
+pillar03105	aioi_DLX	success	other	0	0	0	0	1.5477311247959733	1.2007919999999999	8929280
+pillar03105	aioi_DL	success	other	0	0	0	0	0.9120932091027498	0.5997459999999999	8257536
+pillar03105	aioi_DTLX	success	other	0	0	0	0	1.5962672918103635	1.206062	9207808
+pillar03105	aioi_DTL	success	other	0	0	0	0	0.7790474998764694	0.583322	7831552
+pillar03105	GeneRax_DTL	success	other	0	0	0	0	0.7137634172104299	0.292643	12353536
+pillar03105	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03105	aioi_DL_synteny	success	other	0	0	0	0	1.7663554181344807	1.0584349999999998	45350912
+pillar03105	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03105	aioi_DTL_synteny	success	other	0	0	0	0	1.6651465836912394	1.043743	45350912
+pillar03105	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03105	aioi_DTLX_synteny	success	other	0	0	0	0	2.4954925011843443	1.66329	45350912
+pillar03128	aioi_DL	success	other	0	0	0	0	1.623612083029002	1.1585619999999999	11517952
+pillar03128	aioi_DLX	success	other	0	0	0	0	2.6886414997279644	2.121437	12779520
+pillar03128	aioi_DTLX	success	other	0	0	0	0	2.288392291869968	1.6971150000000002	12697600
+pillar03128	GeneRax_DTL	success	other	0	0	0	0	2.02469987468794	1.1818849999999999	13107200
+pillar03128	GeneRax_DL	success	other	0	0	0	0	2.1021205000579357	1.233819	13172736
+pillar03128	aioi_DTL	success	other	0	0	0	0	1.427061542402953	0.911829	11337728
+pillar03128	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03128	aioi_DL_synteny	success	other	0	0	0	0	2.3735674996860325	1.578284	45006848
+pillar03128	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03128	aioi_DTL_synteny	success	other	0	0	0	0	2.1724408343434334	1.328776	45006848
+pillar03128	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03128	aioi_DTLX_synteny	success	other	0	0	0	0	3.0393972927704453	2.114145	45006848
+pillar03137	aioi_DLX	success	other	0	0	0	0	1.6147985002025962	1.237547	9977856
+pillar03137	GeneRax_DTL	success	other	0	0	0	0	1.0169958746992052	0.48374599999999995	12599296
+pillar03137	aioi_DL	success	other	0	0	0	0	0.7533091250807047	0.578738	7995392
+pillar03137	aioi_DTLX	success	other	0	0	0	0	1.6967307077720761	1.2544629999999999	9715712
+pillar03137	GeneRax_DL	success	other	0	0	0	0	0.8841357501223683	0.45889499999999994	12648448
+pillar03137	aioi_DTL	success	other	0	0	0	0	1.1182884592562914	0.6349779999999999	8306688
+pillar03137	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03137	aioi_DL_synteny	success	other	0	0	0	0	1.5593454171903431	0.967352	45678592
+pillar03137	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03137	aioi_DTL_synteny	success	other	0	0	0	0	1.9173697922378778	1.021802	45678592
+pillar03137	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03137	aioi_DTLX_synteny	success	other	0	0	0	0	2.4914444987662137	1.642486	45678592
+pillar03140	aioi_DL	success	other	0	0	0	0	0.40506558399647474	0.30367099999999997	6406144
+pillar03140	aioi_DTL	success	other	0	0	0	0	0.41675537498667836	0.30816199999999994	6488064
+pillar03140	GeneRax_DL	success	other	0	0	0	0	0.8735110419802368	0.26725899999999997	11845632
+pillar03140	GeneRax_DTL	success	other	0	0	0	0	0.7104101660661399	0.313818	11845632
+pillar03140	aioi_DTLX	success	other	0	0	0	0	1.2844297499395907	0.903967	7913472
+pillar03140	aioi_DLX	success	other	0	0	0	0	1.0209690001793206	0.760713	7733248
+pillar03140	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03140	aioi_DL_synteny	success	other	0	0	0	0	1.2218141262419522	0.705324	45137920
+pillar03140	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03140	aioi_DTL_synteny	success	other	0	0	0	0	1.2431664587929845	0.7101259999999999	45137920
+pillar03140	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03140	aioi_DTLX_synteny	success	other	0	0	0	0	2.100285124965012	1.307562	45137920
+pillar03158	aioi_DL	success	other	0	0	0	0	0.2773423329927027	0.168535	6176768
+pillar03158	aioi_DTL	success	other	0	0	0	0	0.2505877907387912	0.185273	6176768
+pillar03158	GeneRax_DL	success	other	0	0	0	0	0.5558406668715179	0.23245	11845632
+pillar03158	aioi_DLX	success	other	0	0	0	0	0.523775250185281	0.352283	7454720
+pillar03158	GeneRax_DTL	success	other	0	0	0	0	0.5640297499485314	0.241746	11927552
+pillar03158	aioi_DTLX	success	other	0	0	0	0	0.5108815841376781	0.351317	7487488
+pillar03158	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03158	aioi_DL_synteny	success	other	0	0	0	0	1.2441332917660475	0.627758	45645824
+pillar03158	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03158	aioi_DTL_synteny	success	other	0	0	0	0	1.2272752076387405	0.646104	45645824
+pillar03158	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03158	aioi_DTLX_synteny	success	other	0	0	0	0	1.4748942088335752	0.811839	45645824
+pillar03201	aioi_DTL	success	other	0	0	0	0	1.4160504997707903	1.007391	8601600
+pillar03201	GeneRax_DTL	success	other	0	0	0	0	1.0261193332262337	0.526722	12795904
+pillar03201	aioi_DL	success	other	0	0	0	0	1.2892487910576165	0.9549559999999999	8912896
+pillar03201	aioi_DTLX	success	other	0	0	0	0	2.6842480837367475	2.152583	9682944
+pillar03201	GeneRax_DL	success	other	0	0	0	0	1.1024286658503115	0.6488649999999999	12877824
+pillar03201	aioi_DLX	success	other	0	0	0	0	2.410349624697119	1.679324	9830400
+pillar03201	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03201	aioi_DL_synteny	success	other	0	0	0	0	2.3401292078197002	1.35648	45334528
+pillar03201	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03201	aioi_DTL_synteny	success	other	0	0	0	0	2.4713855404406786	1.4086159999999999	45334528
+pillar03201	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03201	aioi_DTLX_synteny	success	other	0	0	0	0	3.7343050008639693	2.5543259999999997	45334528
+pillar03214	aioi_DLX	success	other	0	0	0	0	1.666551916860044	1.155877	9486336
+pillar03214	GeneRax_DTL	success	other	0	0	0	0	1.0649410411715508	0.530364	12795904
+pillar03214	aioi_DTLX	success	other	0	0	0	0	1.6684170830994844	1.17263	10371072
+pillar03214	aioi_DTL	success	other	0	0	0	0	0.7456919997930527	0.532341	8994816
+pillar03214	aioi_DL	success	other	0	0	0	0	0.785105749964714	0.544906	8749056
+pillar03214	GeneRax_DL	success	other	0	0	0	0	1.181547500193119	0.547055	12763136
+pillar03214	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03214	aioi_DL_synteny	success	other	0	0	0	0	1.6834825840778649	0.9326249999999999	45727744
+pillar03214	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03214	aioi_DTL_synteny	success	other	0	0	0	0	1.6429942497052252	0.9196329999999999	45727744
+pillar03214	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03214	aioi_DTLX_synteny	success	other	0	0	0	0	2.5721250833012164	1.561435	45727744
+pillar03215	GeneRax_DTL	success	other	0	0	0	0	0.6348694581538439	0.265381	11960320
+pillar03215	aioi_DLX	success	other	0	0	0	0	0.7510029161348939	0.506967	7536640
+pillar03215	GeneRax_DL	success	other	0	0	0	0	0.7590062920935452	0.304515	11894784
+pillar03215	aioi_DTLX	success	other	0	0	0	0	0.632979332935065	0.507185	7733248
+pillar03215	aioi_DL	success	other	0	0	0	0	0.3439684580080211	0.23858	6504448
+pillar03215	aioi_DTL	success	other	0	0	0	0	0.31213283259421587	0.226287	6471680
+pillar03215	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03215	aioi_DL_synteny	success	other	0	0	0	0	1.1654954585246742	0.634014	44810240
+pillar03215	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03215	aioi_DTL_synteny	success	other	0	0	0	0	1.137090084142983	0.6196200000000001	44810240
+pillar03215	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03215	aioi_DTLX_synteny	success	other	0	0	0	0	1.4522609170526266	0.9008290000000001	44810240
+pillar03251	aioi_DTLX	success	other	0	0	0	0	0.596836875192821	0.43679799999999996	7192576
+pillar03251	aioi_DLX	success	other	0	0	0	0	0.7120353328064084	0.468922	6995968
+pillar03251	GeneRax_DL	success	other	0	0	0	0	0.7375097502954304	0.277064	11878400
+pillar03251	aioi_DL	success	other	0	0	0	0	0.31820924999192357	0.20815899999999998	6275072
+pillar03251	GeneRax_DTL	success	other	0	0	0	0	0.49433266604319215	0.24683899999999998	11894784
+pillar03251	aioi_DTL	success	other	0	0	0	0	0.49560829205438495	0.244969	6307840
+pillar03251	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03251	aioi_DL_synteny	success	other	0	0	0	0	1.0996049167588353	0.595729	44515328
+pillar03251	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03251	aioi_DTL_synteny	success	other	0	0	0	0	1.210307750850916	0.628756	44515328
+pillar03251	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03251	aioi_DTLX_synteny	success	other	0	0	0	0	1.3063386250287294	0.821329	44515328
+pillar03300	aioi_DTLX	success	other	0	0	0	0	2.8865290000103414	2.140911	13500416
+pillar03300	GeneRax_DTL	success	other	0	0	0	0	2.435798750258982	1.367451	13287424
+pillar03300	aioi_DL	success	other	0	0	0	0	2.561941832769662	1.857006	11698176
+pillar03300	aioi_DLX	success	other	0	0	0	0	3.9159634578973055	2.850551	12976128
+pillar03300	GeneRax_DL	success	other	0	0	0	0	2.139903834089637	1.332822	13320192
+pillar03300	aioi_DTL	success	other	0	0	0	0	1.793266374617815	1.204078	11485184
+pillar03300	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03300	aioi_DL_synteny	success	other	0	0	0	0	3.500495499931276	2.25439	44810240
+pillar03300	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03300	aioi_DTL_synteny	success	other	0	0	0	0	2.741543875541538	1.5989099999999998	44810240
+pillar03300	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03300	aioi_DTLX_synteny	success	other	0	0	0	0	3.7814782918430865	2.537974	44810240
+pillar03385	aioi_DL	success	other	0	0	0	1	2.3792619579471648	1.657689	13172736
+pillar03385	aioi_DTLX	success	other	0	0	0	1	3.5941282496787608	2.498614	11321344
+pillar03385	GeneRax_DL	success	other	0	0	0	1	1.3744554589502513	0.9816889999999999	13631488
+pillar03385	aioi_DLX	success	other	0	0	0	1	4.0264481250196695	3.068935	12976128
+pillar03385	GeneRax_DTL	success	other	0	0	0	1	1.8373963329941034	0.974277	13631488
+pillar03385	aioi_DTL	success	other	0	0	0	1	2.040536125190556	1.4688009999999998	11616256
+pillar03385	aioi_DL_neutral	success	other	0	0	0	1			
+pillar03385	aioi_DL_synteny	success	other	0	0	0	1	3.08980833273381	2.054657	44974080
+pillar03385	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar03385	aioi_DTL_synteny	success	other	0	0	0	1	2.7002106667496264	1.863702	44974080
+pillar03385	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar03385	aioi_DTLX_synteny	success	other	0	0	0	1	4.238646499812603	2.8945209999999997	44974080
+pillar03433	GeneRax_DL	success	other	0	0	0	0	2.2669084588997066	1.3097400000000001	13844480
+pillar03433	aioi_DLX	success	other	0	0	0	0	8.715779833961278	6.408132	13500416
+pillar03433	aioi_DTLX	success	other	0	0	0	0	13.315698000136763	8.353757	13467648
+pillar03433	aioi_DL	success	other	0	0	0	0	4.674859874881804	3.4848869999999996	12730368
+pillar03433	aioi_DTL	success	other	0	0	0	0	6.228841333184391	4.346779	13500416
+pillar03433	GeneRax_DTL	success	other	0	0	0	0	2.679037583991885	1.428122	13975552
+pillar03433	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03433	aioi_DL_synteny	success	other	0	0	0	0	5.650449791457504	3.8915649999999995	45285376
+pillar03433	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03433	aioi_DTL_synteny	success	other	0	0	0	0	7.205199500080198	4.752299999999999	45285376
+pillar03433	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03433	aioi_DTLX_synteny	success	other	0	0	0	0	14.295078084338456	8.761695000000001	45285376
+pillar03445	aioi_DTL	success	other	0	0	0	0	0.8159555839374661	0.557245	7913472
+pillar03445	aioi_DL	success	other	0	0	0	0	0.6644241251051426	0.5098309999999999	8634368
+pillar03445	GeneRax_DTL	success	other	0	0	0	0	1.1262292498722672	0.5381579999999999	12779520
+pillar03445	GeneRax_DL	success	other	0	0	0	0	1.108180666808039	0.53916	12828672
+pillar03445	aioi_DTLX	success	other	0	0	0	0	1.5317014590837061	1.1731509999999998	9650176
+pillar03445	aioi_DLX	success	other	0	0	0	0	1.8218214167281985	1.247601	9830400
+pillar03445	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03445	aioi_DL_synteny	success	other	0	0	0	0	1.5108970003202558	0.9213359999999999	44744704
+pillar03445	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03445	aioi_DTL_synteny	success	other	0	0	0	0	1.656884875614196	0.970271	44744704
+pillar03445	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03445	aioi_DTLX_synteny	success	other	0	0	0	0	2.366607209201902	1.5823489999999998	44744704
+pillar03639	GeneRax_DTL	success	other	0	0	0	0	2.3486373745836318	1.108012	13631488
+pillar03639	aioi_DLX	success	other	0	0	0	0	6.591376167256385	3.761177	13254656
+pillar03639	aioi_DTLX	success	other	0	0	0	0	4.743653208948672	3.731883	13991936
+pillar03639	aioi_DL	success	other	0	0	0	0	3.113540125079453	2.1883280000000003	12730368
+pillar03639	aioi_DTL	success	other	0	0	0	0	3.2524239169433713	2.3005039999999997	11517952
+pillar03639	GeneRax_DL	success	other	0	0	0	0	1.9396310839802027	1.193237	13451264
+pillar03639	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03639	aioi_DL_synteny	success	other	0	0	0	0	3.928834834136069	2.5555630000000003	44843008
+pillar03639	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03639	aioi_DTL_synteny	success	other	0	0	0	0	4.065176500938833	2.6662909999999993	44843008
+pillar03639	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03639	aioi_DTLX_synteny	success	other	0	0	0	0	5.56253437558189	4.100516	44843008
+pillar03646	GeneRax_DTL	success	other	0	0	0	0	1.4415112501010299	0.708032	13156352
+pillar03646	aioi_DTLX	success	other	0	0	0	0	2.511406125035137	1.34652	11010048
+pillar03646	aioi_DTL	success	other	0	0	0	0	0.9307807087898254	0.605498	9928704
+pillar03646	aioi_DL	success	other	0	0	0	0	1.2993282498791814	0.643308	9273344
+pillar03646	GeneRax_DL	success	other	0	0	0	0	1.346276666969061	0.729795	13156352
+pillar03646	aioi_DLX	success	other	0	0	0	0	1.8509795418940485	1.3667799999999999	10731520
+pillar03646	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03646	aioi_DL_synteny	success	other	0	0	0	0	2.4729814156889915	1.034332	45039616
+pillar03646	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03646	aioi_DTL_synteny	success	other	0	0	0	0	2.0971129168756306	0.9937509999999999	45039616
+pillar03646	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03646	aioi_DTLX_synteny	success	other	0	0	0	0	3.6765178749337792	1.7331409999999998	45039616
+pillar03664	aioi_DL	success	other	0	0	0	1	0.7429063748568296	0.508598	7127040
+pillar03664	aioi_DTL	success	other	0	0	0	1	0.9966106247156858	0.5288579999999999	6848512
+pillar03664	GeneRax_DTL	success	other	0	0	0	1	1.308932582847774	0.476541	12255232
+pillar03664	GeneRax_DL	success	other	0	0	0	1	0.79387720907107	0.45933399999999996	12140544
+pillar03664	aioi_DTLX	success	other	0	0	0	1	1.8237123331055045	1.1490310000000001	8011776
+pillar03664	aioi_DLX	success	other	0	0	0	1	1.7349682501517236	1.0581649999999998	8323072
+pillar03664	aioi_DL_neutral	success	other	0	0	0	1			
+pillar03664	aioi_DL_synteny	success	other	0	0	0	1	1.9206516253761947	0.899969	45056000
+pillar03664	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar03664	aioi_DTL_synteny	success	other	0	0	0	1	2.169455667026341	0.9182219999999999	45056000
+pillar03664	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar03664	aioi_DTLX_synteny	success	other	0	0	0	1	2.9958864175714552	1.538211	45056000
+pillar03674	aioi_DL	success	other	0	0	0	0	0.8372932909987867	0.648057	8077312
+pillar03674	aioi_DLX	success	other	0	0	0	0	1.934829416219145	1.3745779999999999	8536064
+pillar03674	GeneRax_DL	success	other	0	0	0	0	1.009919666685164	0.5979349999999999	12091392
+pillar03674	aioi_DTLX	success	other	0	0	0	0	1.899221083149314	1.416368	8732672
+pillar03674	GeneRax_DTL	success	other	0	0	0	0	1.7855998752638698	1.124698	12091392
+pillar03674	aioi_DTL	success	other	0	0	0	0	1.0716539998538792	0.7063769999999999	8011776
+pillar03674	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03674	aioi_DL_synteny	success	other	0	0	0	0	1.8175417087040842	1.142428	45940736
+pillar03674	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03674	aioi_DTL_synteny	success	other	0	0	0	0	2.077326625585556	1.2005919999999999	45940736
+pillar03674	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03674	aioi_DTLX_synteny	success	other	0	0	0	0	2.8829461252316833	1.912096	45940736
+pillar03689	aioi_DLX	success	other	0	0	0	0	1.4254099996760488	0.895214	7258112
+pillar03689	aioi_DL	success	other	0	0	0	0	0.5489474590867758	0.390809	6946816
+pillar03689	aioi_DTLX	success	other	0	0	0	0	1.217972000129521	0.865997	7684096
+pillar03689	aioi_DTL	success	other	0	0	0	0	0.645857083145529	0.411838	6995968
+pillar03689	GeneRax_DTL	success	other	0	0	0	0	0.7302326671779156	0.407099	12337152
+pillar03689	GeneRax_DL	success	other	0	0	0	0	0.7693368750624359	0.403656	12255232
+pillar03689	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03689	aioi_DL_synteny	success	other	0	0	0	0	1.3332045008428395	0.846454	45694976
+pillar03689	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03689	aioi_DTL_synteny	success	other	0	0	0	0	1.4645827081985772	0.8708689999999999	45694976
+pillar03689	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03689	aioi_DTLX_synteny	success	other	0	0	0	0	2.027912875171751	1.322959	45694976
+pillar03695	aioi_DTL	success	other	0	0	0	0	0.7938574589788914	0.525928	8830976
+pillar03695	aioi_DL	success	other	0	0	0	0	0.7980630421079695	0.481078	8699904
+pillar03695	GeneRax_DL	success	other	0	0	0	0	0.9746867497451603	0.5324479999999999	12746752
+pillar03695	aioi_DLX	success	other	0	0	0	0	1.252327083144337	0.9022199999999999	9945088
+pillar03695	aioi_DTLX	success	other	0	0	0	0	1.7895182501524687	0.993681	9748480
+pillar03695	GeneRax_DTL	success	other	0	0	0	0	1.0555759170092642	0.529211	12795904
+pillar03695	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03695	aioi_DL_synteny	success	other	0	0	0	0	1.711284541990608	0.878647	45105152
+pillar03695	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03695	aioi_DTL_synteny	success	other	0	0	0	0	1.7028458747081459	0.9217799999999999	45105152
+pillar03695	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03695	aioi_DTLX_synteny	success	other	0	0	0	0	2.6953763742931187	1.3914499999999999	45105152
+pillar03696	aioi_DLX	success	D	0	0	0	0	2.89506429200992	2.025402	12468224
+pillar03696	aioi_DTLX	success	D	0	0	0	0	3.3428174587897956	2.0654280000000003	11108352
+pillar03696	GeneRax_DTL	success	D	0	0	0	0	1.9916203748434782	1.297659	13172736
+pillar03696	aioi_DL	success	D	0	0	0	0	1.187430207617581	0.861784	11583488
+pillar03696	aioi_DTL	success	D	0	0	0	0	1.2550890832208097	0.924352	11517952
+pillar03696	GeneRax_DL	success	D	0	0	0	0	1.757091708946973	1.3200500000000002	13172736
+pillar03696	aioi_DL_neutral	success	D	0	0	0	0			
+pillar03696	aioi_DL_synteny	success	D	0	0	0	0	2.1944953319616616	1.302562	45301760
+pillar03696	aioi_DTL_neutral	success	D	0	0	0	0			
+pillar03696	aioi_DTL_synteny	success	D	0	0	0	0	2.264472959097475	1.364415	45301760
+pillar03696	aioi_DTLX_neutral	success	D	0	0	0	0			
+pillar03696	aioi_DTLX_synteny	success	D	0	0	0	0	4.340886250138283	2.501732	45301760
+pillar03704	aioi_DTLX	success	other	0	0	0	0	2.397552457638085	1.405181	11649024
+pillar03704	GeneRax_DTL	success	other	0	0	0	0	1.497090042103082	0.8118779999999999	13238272
+pillar03704	aioi_DL	success	other	0	0	0	0	0.8523033340461552	0.6108830000000001	9732096
+pillar03704	aioi_DLX	success	other	0	0	0	0	1.9476935840211809	1.369378	11272192
+pillar03704	aioi_DTL	success	other	0	0	0	0	0.6852574171498418	0.546232	10715136
+pillar03704	GeneRax_DL	success	other	0	0	0	0	1.20420724991709	0.817534	13156352
+pillar03704	aioi_DL_neutral	success	other	0	0	0	0			
+pillar03704	aioi_DL_synteny	success	other	0	0	0	0	1.6425033761188388	1.0707110000000002	44924928
+pillar03704	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar03704	aioi_DTL_synteny	success	other	0	0	0	0	1.4879469177685678	1.0080710000000002	44924928
+pillar03704	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar03704	aioi_DTLX_synteny	success	other	0	0	0	0	3.1948381667025387	1.8662390000000002	44924928
+pillar04035	aioi_DLX	success	other	0	0	0	1	1.421954583376646	0.954439	9863168
+pillar04035	GeneRax_DL	success	other	0	0	0	1	0.9412682917900383	0.489168	12763136
+pillar04035	aioi_DTL	success	other	0	0	0	1	0.6758656250312924	0.45454	8093696
+pillar04035	GeneRax_DTL	success	other	0	0	0	1	0.7336486661806703	0.450047	12746752
+pillar04035	aioi_DL	success	other	0	0	0	1	0.4519646670669317	0.38059799999999994	7929856
+pillar04035	aioi_DTLX	success	other	0	0	0	1	1.177605708129704	0.9298649999999999	10092544
+pillar04035	aioi_DL_neutral	success	other	0	0	0	1			
+pillar04035	aioi_DL_synteny	success	other	0	0	0	1	1.5341007085517049	0.838108	45563904
+pillar04035	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar04035	aioi_DTL_synteny	success	other	0	0	0	1	1.7554552503861487	0.909744	45563904
+pillar04035	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar04035	aioi_DTLX_synteny	success	other	0	0	0	1	2.255588250234723	1.387578	45563904
+pillar04421	aioi_DTL	success	other	0	0	0	0	0.6388841252774	0.430903	6356992
+pillar04421	GeneRax_DTL	success	other	0	0	0	0	0.7225430407561362	0.32847899999999997	11960320
+pillar04421	aioi_DTLX	success	other	0	0	0	0	1.3221585000865161	0.9512519999999999	7749632
+pillar04421	aioi_DLX	success	other	0	0	0	0	1.0266734999604523	0.77871	7471104
+pillar04421	aioi_DL	success	other	0	0	0	0	0.48804324958473444	0.36342199999999997	6176768
+pillar04421	GeneRax_DL	success	other	0	0	0	0	0.5059112091548741	0.300494	11878400
+pillar04421	aioi_DL_neutral	success	other	0	0	0	0			
+pillar04421	aioi_DL_synteny	success	other	0	0	0	0	1.3389810407534242	0.780022	45367296
+pillar04421	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar04421	aioi_DTL_synteny	success	other	0	0	0	0	1.489741166587919	0.8486959999999999	45367296
+pillar04421	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar04421	aioi_DTLX_synteny	success	other	0	0	0	0	2.159373791888356	1.365098	45367296
+pillar04617	aioi_DL	success	other	0	0	0	1	2.7107258341275156	2.138506	9928704
+pillar04617	aioi_DTLX	success	other	0	0	0	1	3.3524037087336183	2.556524	11124736
+pillar04617	GeneRax_DL	success	other	0	0	0	1	1.1844113329425454	0.852162	12926976
+pillar04617	aioi_DTL	success	other	0	0	0	1	1.5337549997493625	1.153769	8486912
+pillar04617	GeneRax_DTL	success	other	0	0	0	1	0.9189260420389473	0.736198	13074432
+pillar04617	aioi_DLX	success	other	0	0	0	1	3.658729207701981	3.047464	11239424
+pillar04617	aioi_DL_neutral	success	other	0	0	0	1			
+pillar04617	aioi_DL_synteny	success	other	0	0	0	1	3.530501584056765	2.597667	44793856
+pillar04617	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar04617	aioi_DTL_synteny	success	other	0	0	0	1	2.349716166034341	1.610782	44793856
+pillar04617	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar04617	aioi_DTLX_synteny	success	other	0	0	0	1	4.166728458832949	3.013312	44793856
+pillar04651	aioi_DTL	success	other	1	0	0	0	4.40941624995321	3.3530499999999996	13828096
+pillar04651	GeneRax_DTL	success	other	1	0	0	0	2.9853723337873816	2.2583930000000003	13697024
+pillar04651	GeneRax_DL	success	other	1	0	0	0	2.4801042079925537	2.092813	13533184
+pillar04651	aioi_DLX	success	other	1	0	0	0	6.4454049579799175	5.194304	14974976
+pillar04651	aioi_DTLX	success	other	1	0	0	0	6.487290167249739	5.332053	15990784
+pillar04651	aioi_DL	success	other	1	0	0	0	3.8083450412377715	3.1581870000000003	13991936
+pillar04651	aioi_DL_neutral	success	other	1	0	0	0			
+pillar04651	aioi_DL_synteny	success	other	1	0	0	0	4.601994207594544	3.660208	45465600
+pillar04651	aioi_DTL_neutral	success	other	1	0	0	0			
+pillar04651	aioi_DTL_synteny	success	other	1	0	0	0	5.205516915768385	3.8560209999999993	45465600
+pillar04651	aioi_DTLX_neutral	success	other	1	0	0	0			
+pillar04651	aioi_DTLX_synteny	success	other	1	0	0	0	7.278463792055845	5.832908000000001	45465600
+pillar05026	aioi_DLX	success	other	0	0	0	0	2.6084742499515414	1.878199	11911168
+pillar05026	GeneRax_DTL	success	other	0	0	0	0	1.180410749744624	0.873768	13418496
+pillar05026	aioi_DL	success	other	0	0	0	0	1.1370459161698818	0.820515	10928128
+pillar05026	aioi_DTLX	success	other	0	0	0	0	2.3393120002001524	1.8284070000000001	12075008
+pillar05026	aioi_DTL	success	other	0	0	0	0	1.0690937503241003	0.810824	10895360
+pillar05026	GeneRax_DL	success	other	0	0	0	0	0.9924540831707418	0.827714	13418496
+pillar05026	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05026	aioi_DL_synteny	success	other	0	0	0	0	1.8765418753027916	1.262208	45170688
+pillar05026	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05026	aioi_DTL_synteny	success	other	0	0	0	0	1.8077328340150416	1.253253	45170688
+pillar05026	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05026	aioi_DTLX_synteny	success	other	0	0	0	0	3.076470584142953	2.269882	45170688
+pillar05478	aioi_DTLX	success	other	0	0	0	0	1.450176333077252	1.0948719999999998	9895936
+pillar05478	aioi_DTL	success	other	0	0	0	0	0.7450248752720654	0.618288	8617984
+pillar05478	GeneRax_DTL	success	other	0	0	0	0	0.804510791786015	0.499226	12812288
+pillar05478	aioi_DLX	success	other	0	0	0	0	1.6143694170750678	1.2551480000000002	10420224
+pillar05478	aioi_DL	success	other	0	0	0	0	0.7749300417490304	0.567259	9125888
+pillar05478	GeneRax_DL	success	other	0	0	0	0	0.9486010000109673	0.564747	12779520
+pillar05478	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05478	aioi_DL_synteny	success	other	0	0	0	0	1.5843896246515214	1.041696	45842432
+pillar05478	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05478	aioi_DTL_synteny	success	other	0	0	0	0	1.5542749161832035	1.093505	45842432
+pillar05478	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05478	aioi_DTLX_synteny	success	other	0	0	0	0	2.2620620001107454	1.5705109999999998	45842432
+pillar05583	aioi_DL	success	other	0	0	0	0	0.16646783286705613	0.14433100000000001	6029312
+pillar05583	GeneRax_DTL	success	other	0	0	0	0	0.3361888751387596	0.21662199999999998	11730944
+pillar05583	GeneRax_DL	success	other	0	0	0	0	0.25152104208245873	0.20041299999999998	11747328
+pillar05583	aioi_DLX	success	other	0	0	0	0	0.3168877079151571	0.28378499999999995	7028736
+pillar05583	aioi_DTLX	success	other	0	0	0	0	0.3572853752411902	0.319554	7356416
+pillar05583	aioi_DTL	success	other	0	0	0	0	0.2124925423413515	0.173448	6078464
+pillar05583	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05583	aioi_DL_synteny	success	other	0	0	0	0	0.8565940409898758	0.578302	45563904
+pillar05583	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05583	aioi_DTL_synteny	success	other	0	0	0	0	0.9071110421791673	0.609807	45563904
+pillar05583	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05583	aioi_DTLX_synteny	success	other	0	0	0	0	1.053036458324641	0.753304	45563904
+pillar05587	aioi_DTLX	success	other	0	0	0	0	1.200196874793619	1.064031	9912320
+pillar05587	aioi_DLX	success	other	0	0	0	0	1.4032017500139773	1.122603	9076736
+pillar05587	GeneRax_DL	success	other	0	0	0	0	0.8161332500167191	0.461516	12713984
+pillar05587	aioi_DTL	success	other	0	0	0	0	0.601241874974221	0.49908699999999995	7897088
+pillar05587	GeneRax_DTL	success	other	0	0	0	0	0.903718083165586	0.473078	12779520
+pillar05587	aioi_DL	success	other	0	0	0	0	0.7166036670096219	0.5414629999999999	8110080
+pillar05587	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05587	aioi_DL_synteny	success	other	0	0	0	0	1.2407507081516087	0.955889	45694976
+pillar05587	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05587	aioi_DTL_synteny	success	other	0	0	0	0	1.1166032082401216	0.9148689999999999	45694976
+pillar05587	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05587	aioi_DTLX_synteny	success	other	0	0	0	0	1.7184764579869807	1.48144	45694976
+pillar05762	aioi_DL	success	other	0	0	0	0	0.5888427081517875	0.48243899999999995	7143424
+pillar05762	aioi_DTL	success	other	0	0	0	0	0.6263251663185656	0.52064	7192576
+pillar05762	GeneRax_DTL	success	other	0	0	0	0	0.9840436251834035	0.47218799999999994	12320768
+pillar05762	GeneRax_DL	success	other	0	0	0	0	0.5726837911643088	0.429877	12189696
+pillar05762	aioi_DTLX	success	other	0	0	0	0	1.3521117912605405	1.0245149999999998	8110080
+pillar05762	aioi_DLX	success	other	0	0	0	0	1.282803832553327	0.96726	7946240
+pillar05762	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05762	aioi_DL_synteny	success	other	0	0	0	0	1.1022120411507785	0.8636519999999999	45219840
+pillar05762	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05762	aioi_DTL_synteny	success	other	0	0	0	0	1.1322718323208392	0.899567	45219840
+pillar05762	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05762	aioi_DTLX_synteny	success	other	0	0	0	0	1.862558790948242	1.404598	45219840
+pillar05763	aioi_DTL	success	other	0	0	0	0	0.3415350839495659	0.291319	6438912
+pillar05763	GeneRax_DL	success	other	0	0	0	0	0.6124020423740149	0.255283	11829248
+pillar05763	aioi_DL	success	other	0	0	0	0	0.4038734156638384	0.288774	6209536
+pillar05763	aioi_DLX	success	other	0	0	0	0	0.6965356669388711	0.5234719999999999	7503872
+pillar05763	aioi_DTLX	success	other	0	0	0	0	0.6811402919702232	0.549321	7585792
+pillar05763	GeneRax_DTL	success	other	0	0	0	0	0.37287029065191746	0.259911	11894784
+pillar05763	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05763	aioi_DL_synteny	success	other	0	0	0	0	1.041479748673737	0.6823569999999999	45645824
+pillar05763	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05763	aioi_DTL_synteny	success	other	0	0	0	0	0.9848222923465073	0.6839789999999999	45645824
+pillar05763	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05763	aioi_DTLX_synteny	success	other	0	0	0	0	1.3493974995799363	0.9440999999999999	45645824
+pillar05782	aioi_DTL	success	other	0	0	0	0	0.14843420777469873	0.126152	6225920
+pillar05782	GeneRax_DL	success	other	0	0	0	0	0.42129229195415974	0.245502	11763712
+pillar05782	GeneRax_DTL	success	other	0	0	0	0	0.40326633397489786	0.24679299999999998	11894784
+pillar05782	aioi_DLX	success	other	0	0	0	0	0.3995914589613676	0.318056	6881280
+pillar05782	aioi_DL	success	other	0	0	0	0	0.24140091706067324	0.16375699999999999	6144000
+pillar05782	aioi_DTLX	success	other	0	0	0	0	0.4034978752024472	0.32633599999999996	7110656
+pillar05782	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05782	aioi_DL_synteny	success	other	0	0	0	0	0.9589539999142289	0.587653	45629440
+pillar05782	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05782	aioi_DTL_synteny	success	other	0	0	0	0	0.8660112079232931	0.549777	45629440
+pillar05782	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05782	aioi_DTLX_synteny	success	other	0	0	0	0	1.1183557491749525	0.7507419999999999	45629440
+pillar05853	aioi_DL	success	other	0	0	0	0	1.1169340000487864	0.8577469999999999	7258112
+pillar05853	aioi_DLX	success	other	0	0	0	0	2.2007647501304746	1.813094	7864320
+pillar05853	GeneRax_DL	success	other	0	0	0	0	0.7291463748551905	0.48963799999999996	12206080
+pillar05853	aioi_DTLX	success	other	0	0	0	0	2.098878416698426	1.697301	7962624
+pillar05853	aioi_DTL	success	other	0	0	0	0	1.0021069999784231	0.808229	7258112
+pillar05853	GeneRax_DTL	success	other	0	0	0	0	0.646978875156492	0.45743799999999996	12271616
+pillar05853	aioi_DL_neutral	success	other	0	0	0	0			
+pillar05853	aioi_DL_synteny	success	other	0	0	0	0	1.669872332829982	1.2459089999999997	45056000
+pillar05853	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar05853	aioi_DTL_synteny	success	other	0	0	0	0	1.5505293747410178	1.196218	45056000
+pillar05853	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar05853	aioi_DTLX_synteny	success	other	0	0	0	0	2.652274249587208	2.084613	45056000
+pillar06321	aioi_DLX	success	other	0	0	0	0	1.250040833838284	1.044524	9486336
+pillar06321	aioi_DL	success	other	0	0	0	0	0.5258932500146329	0.450039	8454144
+pillar06321	GeneRax_DTL	success	other	0	0	0	0	0.65441804099828	0.46784899999999996	12779520
+pillar06321	aioi_DTLX	success	other	0	0	0	0	1.36433970881626	1.0370329999999999	9633792
+pillar06321	GeneRax_DL	success	other	0	0	0	0	0.6663102908059955	0.50125	12730368
+pillar06321	aioi_DTL	success	other	0	0	0	0	0.6200217087753117	0.481165	8486912
+pillar06321	aioi_DL_neutral	success	other	0	0	0	0			
+pillar06321	aioi_DL_synteny	success	other	0	0	0	0	1.2447865414433181	0.8858790000000001	45154304
+pillar06321	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar06321	aioi_DTL_synteny	success	other	0	0	0	0	1.3479000418446958	0.919061	45154304
+pillar06321	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar06321	aioi_DTLX_synteny	success	other	0	0	0	0	2.0817787921987474	1.4734979999999998	45154304
+pillar06329	GeneRax_DL	success	other	0	0	0	0	0.7833529156632721	0.645671	12713984
+pillar06329	aioi_DL	success	other	0	0	0	0	2.670961583033204	2.118323	8978432
+pillar06329	aioi_DTLX	success	other	0	0	0	0	5.501585875172168	4.456771	9895936
+pillar06329	aioi_DLX	success	other	0	0	0	0	5.911491124890745	4.646213	9748480
+pillar06329	aioi_DTL	success	other	0	0	0	0	2.932474374771118	2.208309	9027584
+pillar06329	GeneRax_DTL	success	other	0	0	0	0	1.1763461246155202	0.708012	12779520
+pillar06329	aioi_DL_neutral	success	other	0	0	0	0			
+pillar06329	aioi_DL_synteny	success	other	0	0	0	0	3.3078660406172276	2.553369	45350912
+pillar06329	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar06329	aioi_DTL_synteny	success	other	0	0	0	0	3.567846041638404	2.642085	45350912
+pillar06329	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar06329	aioi_DTLX_synteny	success	other	0	0	0	0	6.132700791116804	4.889214	45350912
+pillar06382	aioi_DTL	success	other	0	0	0	0	1.672827708069235	1.364753	10797056
+pillar06382	aioi_DL	success	other	0	0	0	0	1.604881833307445	1.2654249999999998	11468800
+pillar06382	GeneRax_DL	success	other	0	0	0	0	1.5136968339793384	0.9676089999999999	13434880
+pillar06382	GeneRax_DTL	success	other	0	0	0	0	1.180719125084579	0.941309	13500416
+pillar06382	aioi_DLX	success	other	0	0	0	0	3.6868694997392595	2.835647	12337152
+pillar06382	aioi_DTLX	success	other	0	0	0	0	3.951418375130743	2.94447	12632064
+pillar06382	aioi_DL_neutral	success	other	0	0	0	0			
+pillar06382	aioi_DL_synteny	success	other	0	0	0	0	2.1687000426463783	1.6926619999999999	45367296
+pillar06382	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar06382	aioi_DTL_synteny	success	other	0	0	0	0	2.2655851673334837	1.793479	45367296
+pillar06382	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar06382	aioi_DTLX_synteny	success	other	0	0	0	0	4.520952876191586	3.371809	45367296
+pillar06657	aioi_DTL	success	D	0	0	0	0	0.7268818747252226	0.5844739999999999	8617984
+pillar06657	aioi_DTLX	success	D	0	0	0	0	1.6669246670790017	1.2685359999999999	9224192
+pillar06657	GeneRax_DL	success	D	0	0	0	0	1.1594227501191199	0.886968	12435456
+pillar06657	GeneRax_DTL	success	D	0	0	0	0	0.9495849590748549	0.776388	12468224
+pillar06657	aioi_DLX	success	D	0	0	0	0	1.8479482079856098	1.330897	8929280
+pillar06657	aioi_DL	success	D	0	0	0	0	0.8003321248106658	0.592397	8536064
+pillar06657	aioi_DL_neutral	success	D	0	0	0	0			
+pillar06657	aioi_DL_synteny	success	D	0	0	0	0	1.5830388739705086	1.084754	45187072
+pillar06657	aioi_DTL_neutral	success	D	0	0	0	0			
+pillar06657	aioi_DTL_synteny	success	D	0	0	0	0	1.5018643741495907	1.073507	45187072
+pillar06657	aioi_DTLX_neutral	success	D	0	0	0	0			
+pillar06657	aioi_DTLX_synteny	success	D	0	0	0	0	2.4514112500473857	1.7608229999999998	45187072
+pillar06658	aioi_DTL	success	other	0	0	0	0	0.4980184999294579	0.398177	6668288
+pillar06658	aioi_DL	success	other	0	0	0	0	0.49831608310341835	0.390578	6586368
+pillar06658	aioi_DTLX	success	other	0	0	0	0	0.9827322498895228	0.8610289999999999	7782400
+pillar06658	GeneRax_DL	success	other	0	0	0	0	0.4559715841896832	0.319662	11943936
+pillar06658	GeneRax_DTL	success	other	0	0	0	0	1.0417010420933366	0.40666399999999997	11960320
+pillar06658	aioi_DLX	success	other	0	0	0	0	1.1943569160066545	0.906327	7520256
+pillar06658	aioi_DL_neutral	success	other	0	0	0	0			
+pillar06658	aioi_DL_synteny	success	other	0	0	0	0	1.5059818737208843	0.830775	45285376
+pillar06658	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar06658	aioi_DTL_synteny	success	other	0	0	0	0	1.5039870827458799	0.838112	45285376
+pillar06658	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar06658	aioi_DTLX_synteny	success	other	0	0	0	0	1.9929766245186329	1.304322	45285376
+pillar06713	aioi_DTL	success	other	0	0	0	0	3.6588397920131683	2.794721	12025856
+pillar06713	aioi_DL	success	other	0	0	0	0	4.692734875250608	3.822648	11911168
+pillar06713	aioi_DLX	success	other	0	0	0	0	9.010684249922633	7.964640999999999	14204928
+pillar06713	aioi_DTLX	success	other	0	0	0	0	6.9870702917687595	5.722215	14123008
+pillar06713	GeneRax_DL	success	other	0	0	0	0	1.739929583389312	1.372232	13778944
+pillar06713	GeneRax_DTL	success	other	0	0	0	0	1.474213041830808	1.2027549999999998	13860864
+pillar06713	aioi_DL_neutral	success	other	0	0	0	0			
+pillar06713	aioi_DL_synteny	success	other	0	0	0	0	5.462256583850831	4.233617	45727744
+pillar06713	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar06713	aioi_DTL_synteny	success	other	0	0	0	0	4.429990208242089	3.206892	45727744
+pillar06713	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar06713	aioi_DTLX_synteny	success	other	0	0	0	0	7.761339374817908	6.136059	45727744
+pillar07000	aioi_DTL	success	other	0	0	0	0	0.6733996667899191	0.532318	5881856
+pillar07000	aioi_DL	success	other	0	0	0	0	0.7067262078635395	0.5390099999999999	6045696
+pillar07000	GeneRax_DL	success	other	0	0	0	0	0.3954371251165867	0.22068	11681792
+pillar07000	GeneRax_DTL	success	other	0	0	0	0	0.300462709274143	0.17834899999999998	11714560
+pillar07000	aioi_DLX	success	other	0	0	0	0	1.3683720831759274	0.973591	6127616
+pillar07000	aioi_DTLX	success	other	0	0	0	0	1.4379803747870028	1.0849119999999999	6078464
+pillar07000	aioi_DL_neutral	success	other	0	0	0	0			
+pillar07000	aioi_DL_synteny	success	other	0	0	0	0	1.6339416252449155	1.018322	45793280
+pillar07000	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar07000	aioi_DTL_synteny	success	other	0	0	0	0	1.5921767088584602	1.01105	45793280
+pillar07000	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar07000	aioi_DTLX_synteny	success	other	0	0	0	0	2.357780667953193	1.563631	45793280
+pillar07116	aioi_DLX	success	other	0	0	0	1	2.6658909576945007	2.231243	9699328
+pillar07116	GeneRax_DL	success	other	0	0	0	1	0.658336500171572	0.572825	12730368
+pillar07116	aioi_DTLX	success	other	0	0	0	1	2.6429247916676104	2.294564	9748480
+pillar07116	aioi_DL	success	other	0	0	0	1	1.1491776248440146	1.0274	8257536
+pillar07116	aioi_DTL	success	other	0	0	0	1	1.283087291289121	1.146262	8339456
+pillar07116	GeneRax_DTL	success	other	0	0	0	1	0.8546962081454694	0.6279710000000001	12812288
+pillar07116	aioi_DL_neutral	success	other	0	0	0	1			
+pillar07116	aioi_DL_synteny	success	other	0	0	0	1	2.0923250829800963	1.468412	45465600
+pillar07116	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar07116	aioi_DTL_synteny	success	other	0	0	0	1	2.2279712492600083	1.5892689999999998	45465600
+pillar07116	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar07116	aioi_DTLX_synteny	success	other	0	0	0	1	3.585118916351348	2.734812	45465600
+pillar07312	GeneRax_DL	success	other	0	0	0	0	0.43027100013569	0.238875	11698176
+pillar07312	aioi_DTLX	success	other	0	0	0	0	0.396335041616112	0.307868	6979584
+pillar07312	aioi_DLX	success	other	0	0	0	0	0.3095400840975344	0.275864	6832128
+pillar07312	GeneRax_DTL	success	other	0	0	0	0	0.3720234581269324	0.233452	11730944
+pillar07312	aioi_DL	success	other	0	0	0	0	0.2047022501938045	0.133341	5963776
+pillar07312	aioi_DTL	success	other	0	0	0	0	0.16038408316671848	0.140959	6062080
+pillar07312	aioi_DL_neutral	success	other	0	0	0	0			
+pillar07312	aioi_DL_synteny	success	other	0	0	0	0	0.8472702093422413	0.5782109999999999	46350336
+pillar07312	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar07312	aioi_DTL_synteny	success	other	0	0	0	0	0.7985956673510373	0.583595	46350336
+pillar07312	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar07312	aioi_DTLX_synteny	success	other	0	0	0	0	1.0305750416591763	0.7503899999999999	46350336
+pillar07404	aioi_DLX	success	other	0	0	0	0	1.4073340827599168	1.158973	7684096
+pillar07404	aioi_DTLX	success	other	0	0	0	0	1.0033546248450875	0.909805	8339456
+pillar07404	aioi_DTL	success	other	0	0	0	0	0.47420808393508196	0.408284	7110656
+pillar07404	GeneRax_DTL	success	other	0	0	0	0	0.5628654169850051	0.41089899999999996	12255232
+pillar07404	GeneRax_DL	success	other	0	0	0	0	0.5226944168098271	0.416423	12206080
+pillar07404	aioi_DL	success	other	0	0	0	0	0.7571381246671081	0.673624	6930432
+pillar07404	aioi_DL_neutral	success	other	0	0	0	0			
+pillar07404	aioi_DL_synteny	success	other	0	0	0	0	1.406389749608934	1.066644	45203456
+pillar07404	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar07404	aioi_DTL_synteny	success	other	0	0	0	0	1.1217582919634879	0.8011769999999999	45203456
+pillar07404	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar07404	aioi_DTLX_synteny	success	other	0	0	0	0	1.6474568326957524	1.3004539999999998	45203456
+pillar07516	aioi_DL	success	other	0	0	0	0	1.65602383390069	1.441132	11796480
+pillar07516	GeneRax_DTL	success	other	0	0	0	0	1.2503953338600695	1.060628	13697024
+pillar07516	GeneRax_DL	success	other	0	0	0	0	1.179076333064586	1.0414679999999998	13598720
+pillar07516	aioi_DTL	success	other	0	0	0	0	1.719770707655698	1.5144810000000002	10600448
+pillar07516	aioi_DTLX	success	other	0	0	0	0	3.3415705831721425	2.9319539999999997	12926976
+pillar07516	aioi_DLX	success	other	0	0	0	0	3.106622915714979	2.818517	12222464
+pillar07516	aioi_DL_neutral	success	other	0	0	0	0			
+pillar07516	aioi_DL_synteny	success	other	0	0	0	0	2.129929292947054	1.821557	45154304
+pillar07516	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar07516	aioi_DTL_synteny	success	other	0	0	0	0	2.1954227071255445	1.8956680000000001	45154304
+pillar07516	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar07516	aioi_DTLX_synteny	success	other	0	0	0	0	3.8116780826821923	3.3105969999999996	45154304
+pillar07946	aioi_DL	success	other	0	0	0	0	0.5929644578136504	0.538041	6373376
+pillar07946	aioi_DLX	success	other	0	0	0	0	1.276043042074889	1.140518	7143424
+pillar07946	aioi_DTLX	success	other	0	0	0	0	1.3171234587207437	1.1184880000000001	7471104
+pillar07946	GeneRax_DTL	success	other	0	0	0	0	0.6863471250981092	0.355743	11960320
+pillar07946	GeneRax_DL	success	other	0	0	0	0	0.3802144997753203	0.302107	11862016
+pillar07946	aioi_DTL	success	other	0	0	0	0	0.6561094583012164	0.510918	6635520
+pillar07946	aioi_DL_neutral	success	other	0	0	0	0			
+pillar07946	aioi_DL_synteny	success	other	0	0	0	0	1.1322832498699427	0.969271	45727744
+pillar07946	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar07946	aioi_DTL_synteny	success	other	0	0	0	0	1.1951514584943652	0.9441189999999999	45727744
+pillar07946	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar07946	aioi_DTLX_synteny	success	other	0	0	0	0	1.8567437510937452	1.54984	45727744
+pillar08959	aioi_DL	success	other	0	0	0	0	1.6683485424146056	1.458267	9846784
+pillar08959	aioi_DLX	success	other	0	0	0	0	3.1376074999570847	2.840899	10256384
+pillar08959	GeneRax_DTL	success	other	0	0	0	0	0.6838767500594258	0.626085	12959744
+pillar08959	aioi_DTL	success	other	0	0	0	0	0.9456957918591797	0.847608	8601600
+pillar08959	aioi_DTLX	success	other	0	0	0	0	3.014609500300139	2.0335520000000002	10059776
+pillar08959	GeneRax_DL	success	other	0	0	0	0	0.9740900420583785	0.687177	13008896
+pillar08959	aioi_DL_neutral	success	other	0	0	0	0			
+pillar08959	aioi_DL_synteny	success	other	0	0	0	0	2.603161667473614	1.8927100000000001	45088768
+pillar08959	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar08959	aioi_DTL_synteny	success	other	0	0	0	0	1.8795462921261787	1.282028	45088768
+pillar08959	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar08959	aioi_DTLX_synteny	success	other	0	0	0	0	3.94835887523368	2.468813	45088768
+pillar09015	aioi_DTLX	success	other	1	0	0	1	7.042423916980624	5.832472	20791296
+pillar09015	aioi_DL	success	other	1	0	0	1	3.147080416791141	2.6981070000000003	18694144
+pillar09015	GeneRax_DTL	success	other	1	0	0	1	4.049070333130658	3.390587	14991360
+pillar09015	aioi_DLX	success	other	1	0	0	1	5.920663041993976	5.456236	19251200
+pillar09015	aioi_DTL	success	other	1	0	0	1	2.761253833770752	2.597848	19054592
+pillar09015	GeneRax_DL	success	other	1	0	0	1	3.7444718331098557	3.333996	14761984
+pillar09015	aioi_DL_neutral	success	other	1	0	0	1			
+pillar09015	aioi_DL_synteny	success	other	1	0	0	1	3.694622043054551	3.1261600000000005	45334528
+pillar09015	aioi_DTL_neutral	success	other	1	0	0	1			
+pillar09015	aioi_DTL_synteny	success	other	1	0	0	1	3.293070084415376	3.0257080000000003	45334528
+pillar09015	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar09015	aioi_DTLX_synteny	success	other	1	0	0	1	7.578265625052154	6.259371	45334528
+pillar09017	GeneRax_DTL	success	other	0	0	1	1	5.369035666808486	4.096646	15253504
+pillar09017	aioi_DLX	success	other	1	0	0	1	15.97241320926696	14.381264	23707648
+pillar09017	aioi_DTL	success	other	0	0	1	1	6.3776301252655685	5.5952839999999995	20676608
+pillar09017	GeneRax_DL	success	other	1	0	0	1	5.167321625165641	4.789127000000001	15073280
+pillar09017	aioi_DL	success	other	1	0	0	1	9.426449833903462	8.385739000000001	21987328
+pillar09017	aioi_DTLX	success	other	0	0	1	1	14.440149584319443	13.175311	20332544
+pillar09017	aioi_DL_neutral	success	other	1	0	0	1			
+pillar09017	aioi_DL_synteny	success	other	1	0	0	1	9.900907624978572	8.802132000000002	45236224
+pillar09017	aioi_DTL_neutral	success	other	0	0	1	1			
+pillar09017	aioi_DTL_synteny	success	other	0	0	1	1	6.8569428329356015	6.010498999999999	45236224
+pillar09017	aioi_DTLX_neutral	success	other	0	0	1	1			
+pillar09017	aioi_DTLX_synteny	success	other	0	0	1	1	14.921757416334003	13.591362000000002	45236224
+pillar09032	GeneRax_DL	success	other	1	0	0	1	2.8352924999780953	2.294286	14385152
+pillar09032	aioi_DL	success	other	1	0	0	1	2.550396750215441	2.2720450000000003	15466496
+pillar09032	GeneRax_DTL	success	other	1	0	0	1	2.1878158329054713	1.998819	14467072
+pillar09032	aioi_DTL	success	other	1	0	0	1	2.3639105833135545	2.204505	14417920
+pillar09032	aioi_DTLX	success	other	1	0	0	1	5.855380000080913	5.4021	15728640
+pillar09032	aioi_DLX	success	other	1	0	0	1	6.065996958874166	5.305063	16285696
+pillar09032	aioi_DL_neutral	success	other	1	0	0	1			
+pillar09032	aioi_DL_synteny	success	other	1	0	0	1	3.1875255424529314	2.732203	45760512
+pillar09032	aioi_DTL_neutral	success	other	1	0	0	1			
+pillar09032	aioi_DTL_synteny	success	other	1	0	0	1	3.010570291429758	2.665423	45760512
+pillar09032	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar09032	aioi_DTLX_synteny	success	other	1	0	0	1	6.49276354117319	5.862807	45760512
+pillar09084	aioi_DTL	success	other	0	0	0	1	0.4440156249329448	0.35900499999999996	6832128
+pillar09084	aioi_DL	success	other	0	0	0	1	0.4964989577420056	0.381314	6832128
+pillar09084	aioi_DTLX	success	other	0	0	0	1	0.8883102918043733	0.75901	7913472
+pillar09084	aioi_DLX	success	other	0	0	0	1	0.8058569999411702	0.741001	7651328
+pillar09084	GeneRax_DTL	success	other	0	0	0	1	0.44402754167094827	0.34000600000000003	12189696
+pillar09084	GeneRax_DL	success	other	0	0	0	1	0.4167173751629889	0.329894	12124160
+pillar09084	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09084	aioi_DL_synteny	success	other	0	0	0	1	1.2483641658909619	0.8067909999999999	46153728
+pillar09084	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09084	aioi_DTL_synteny	success	other	0	0	0	1	1.1959500000812113	0.7840909999999999	46153728
+pillar09084	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09084	aioi_DTLX_synteny	success	other	0	0	0	1	1.641093207988888	1.184027	46153728
+pillar09115	aioi_DTLX	success	other	0	0	0	0	0.6181875830516219	0.5873099999999999	7979008
+pillar09115	GeneRax_DTL	success	other	0	0	0	0	0.5247276658192277	0.40434899999999996	12271616
+pillar09115	aioi_DL	success	other	0	0	0	0	0.3696500421501696	0.276638	7127040
+pillar09115	aioi_DLX	success	other	0	0	0	0	0.677135624922812	0.595526	7847936
+pillar09115	GeneRax_DL	success	other	0	0	0	0	0.42704120837152004	0.383637	12255232
+pillar09115	aioi_DTL	success	other	0	0	0	0	0.2951552919112146	0.257067	6914048
+pillar09115	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09115	aioi_DL_synteny	success	other	0	0	0	0	0.8031890830025077	0.626396	45613056
+pillar09115	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09115	aioi_DTL_synteny	success	other	0	0	0	0	0.726117791607976	0.605429	45613056
+pillar09115	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09115	aioi_DTLX_synteny	success	other	0	0	0	0	1.049149623606354	0.9355589999999998	45613056
+pillar09259	aioi_DTL	success	other	1	0	0	1	0.9496127921156585	0.8661559999999999	9256960
+pillar09259	aioi_DL	success	other	1	0	0	1	0.978216374758631	0.8937890000000001	10665984
+pillar09259	aioi_DLX	success	other	1	0	0	1	2.0824572909623384	1.9503139999999999	12206080
+pillar09259	GeneRax_DTL	success	other	1	0	0	1	1.414617832750082	1.2537500000000001	13254656
+pillar09259	GeneRax_DL	success	other	1	0	0	1	1.6811657501384616	1.385722	13287424
+pillar09259	aioi_DTLX	success	other	1	0	0	1	2.330978165846318	1.9994539999999998	11780096
+pillar09259	aioi_DL_neutral	success	other	1	0	0	1			
+pillar09259	aioi_DL_synteny	success	other	1	0	0	1	1.4010740825906396	1.2755859999999999	44580864
+pillar09259	aioi_DTL_neutral	success	other	1	0	0	1			
+pillar09259	aioi_DTL_synteny	success	other	1	0	0	1	1.3727052086032927	1.24887	44580864
+pillar09259	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar09259	aioi_DTLX_synteny	success	other	1	0	0	1	2.7598809567280114	2.3855489999999997	44580864
+pillar09282	GeneRax_DTL	success	other	0	0	0	1	0.9266090840101242	0.655891	12910592
+pillar09282	aioi_DLX	success	other	0	0	0	1	3.173595374915749	2.813866	11124736
+pillar09282	GeneRax_DL	success	other	0	0	0	1	1.2056119590997696	0.9724789999999999	12828672
+pillar09282	aioi_DTL	success	other	0	0	0	1	1.0096021248027682	0.920797	9650176
+pillar09282	aioi_DL	success	other	0	0	0	1	1.9264317923225462	1.776065	9420800
+pillar09282	aioi_DTLX	success	other	0	0	0	1	2.2680701250210404	2.1569160000000003	10092544
+pillar09282	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09282	aioi_DL_synteny	success	other	0	0	0	1	2.415111750829965	2.14937	45957120
+pillar09282	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09282	aioi_DTL_synteny	success	other	0	0	0	1	1.4996446250006557	1.295449	45957120
+pillar09282	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09282	aioi_DTLX_synteny	success	other	0	0	0	1	2.7583222910761833	2.5302210000000005	45957120
+pillar09335	aioi_DL	success	other	0	0	0	0	0.30746070807799697	0.271227	6701056
+pillar09335	GeneRax_DL	success	other	0	0	0	0	0.23334154207259417	0.199409	12042240
+pillar09335	GeneRax_DTL	success	other	0	0	0	0	0.24775220826268196	0.20463699999999999	12058624
+pillar09335	aioi_DTL	success	other	0	0	0	0	0.3388004172593355	0.287158	6651904
+pillar09335	aioi_DTLX	success	other	0	0	0	0	0.7469056248664856	0.63088	7241728
+pillar09335	aioi_DLX	success	other	0	0	0	0	0.7239536251872778	0.576307	7323648
+pillar09335	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09335	aioi_DL_synteny	success	other	0	0	0	0	0.8226010417565703	0.667302	45367296
+pillar09335	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09335	aioi_DTL_synteny	success	other	0	0	0	0	0.8563892925158143	0.6844779999999999	45367296
+pillar09335	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09335	aioi_DTLX_synteny	success	other	0	0	0	0	1.2645502928644419	1.027807	45367296
+pillar09337	aioi_DTLX	success	other	0	0	0	0	0.45901195891201496	0.390279	7389184
+pillar09337	GeneRax_DL	success	other	0	0	0	0	0.256692708004266	0.158588	11649024
+pillar09337	aioi_DLX	success	other	0	0	0	0	0.4192777909338474	0.37010999999999994	6963200
+pillar09337	aioi_DL	success	other	0	0	0	0	0.18467054096981883	0.170725	5914624
+pillar09337	aioi_DTL	success	other	0	0	0	0	0.1858865418471396	0.17509699999999997	6062080
+pillar09337	GeneRax_DTL	success	other	0	0	0	0	0.17382045788690448	0.148482	11681792
+pillar09337	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09337	aioi_DL_synteny	success	other	0	0	0	0	0.9167726235464215	0.593367	45891584
+pillar09337	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09337	aioi_DTL_synteny	success	other	0	0	0	0	0.9183514155447483	0.598652	45891584
+pillar09337	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09337	aioi_DTLX_synteny	success	other	0	0	0	0	1.1916979169473052	0.812951	45891584
+pillar09338	GeneRax_DL	success	other	0	0	0	0	1.4084068331867456	1.27833	13516800
+pillar09338	GeneRax_DTL	success	other	0	0	0	0	1.413904834073037	1.305592	13664256
+pillar09338	aioi_DTL	success	other	0	0	0	0	3.6916738329455256	3.483651	13467648
+pillar09338	aioi_DTLX	success	other	0	0	0	0	9.004594249650836	7.900107	14532608
+pillar09338	aioi_DLX	success	other	0	0	0	0	7.455546374898404	6.894542	14532608
+pillar09338	aioi_DL	success	other	0	0	0	0	3.651834750082344	3.378412	12632064
+pillar09338	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09338	aioi_DL_synteny	success	other	0	0	0	0	4.348894791677594	3.785187	44990464
+pillar09338	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09338	aioi_DTL_synteny	success	other	0	0	0	0	4.3874217919074	3.8897779999999997	44990464
+pillar09338	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09338	aioi_DTLX_synteny	success	other	0	0	0	0	9.701037582475692	8.307103	44990464
+pillar09374	aioi_DLX	success	other	0	0	0	1	1.260883207898587	1.144181	8798208
+pillar09374	aioi_DTL	success	other	0	0	0	1	0.5846873340196908	0.5309820000000001	8290304
+pillar09374	GeneRax_DTL	success	other	0	0	0	1	0.7063549580052495	0.551064	12730368
+pillar09374	GeneRax_DL	success	other	0	0	0	1	0.5680354167707264	0.515981	12746752
+pillar09374	aioi_DL	success	other	0	0	0	1	0.5308076674118638	0.499453	8683520
+pillar09374	aioi_DTLX	success	other	0	0	0	1	1.207098790910095	1.133881	9601024
+pillar09374	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09374	aioi_DL_synteny	success	other	0	0	0	1	0.936506750062108	0.8534889999999999	44843008
+pillar09374	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09374	aioi_DTL_synteny	success	other	0	0	0	1	1.0012578340247273	0.8871040000000001	44843008
+pillar09374	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09374	aioi_DTLX_synteny	success	other	0	0	0	1	1.6242408747784793	1.489892	44843008
+pillar09383	aioi_DTLX	success	other	0	0	0	0	2.896298416890204	2.5556590000000003	12402688
+pillar09383	aioi_DTL	success	other	0	0	0	0	1.3650631662458181	1.1685459999999999	10993664
+pillar09383	GeneRax_DL	success	other	0	0	0	0	1.247661666944623	1.018205	13484032
+pillar09383	aioi_DL	success	other	0	0	0	0	1.3428793330676854	1.157968	10862592
+pillar09383	aioi_DLX	success	other	0	0	0	0	2.8766498337499797	2.5059139999999998	12255232
+pillar09383	GeneRax_DTL	success	other	0	0	0	0	1.0321668749675155	0.9387369999999999	13565952
+pillar09383	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09383	aioi_DL_synteny	success	other	0	0	0	0	1.747974875383079	1.526062	45842432
+pillar09383	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09383	aioi_DTL_synteny	success	other	0	0	0	0	1.7680778754875064	1.534776	45842432
+pillar09383	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09383	aioi_DTLX_synteny	success	other	0	0	0	0	3.302186543121934	2.9239560000000004	45842432
+pillar09386	aioi_DLX	success	other	0	0	0	1	4.286334249656647	3.787329	10993664
+pillar09386	aioi_DTLX	success	other	0	0	0	1	4.834082999732345	4.23189	10993664
+pillar09386	GeneRax_DL	success	other	0	0	0	1	0.8977077500894666	0.797175	13008896
+pillar09386	aioi_DTL	success	other	0	0	0	1	2.341823583934456	2.0604899999999997	9289728
+pillar09386	GeneRax_DTL	success	other	0	0	0	1	0.8215626669116318	0.774223	12976128
+pillar09386	aioi_DL	success	other	0	0	0	1	1.7556545827537775	1.630906	9584640
+pillar09386	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09386	aioi_DL_synteny	success	other	0	0	0	1	2.733861000277102	2.1110089999999997	45580288
+pillar09386	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09386	aioi_DTL_synteny	success	other	0	0	0	1	3.320466459263116	2.541486	45580288
+pillar09386	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09386	aioi_DTLX_synteny	success	other	0	0	0	1	5.812440250068903	4.713311999999999	45580288
+pillar09433	aioi_DL	success	D	0	0	0	0	2.3579219160601497	2.0725499999999997	11419648
+pillar09433	aioi_DLX	success	D	0	0	0	0	4.377634750213474	4.090535	12959744
+pillar09433	aioi_DTLX	success	D	0	0	0	0	5.065355374943465	4.567330999999999	12861440
+pillar09433	GeneRax_DTL	success	D	0	0	0	0	2.1607225416228175	1.47001	13467648
+pillar09433	aioi_DTL	success	D	0	0	0	0	2.8485220409929752	2.312665	11354112
+pillar09433	GeneRax_DL	success	D	0	0	0	0	2.2588422908447683	1.678178	13336576
+pillar09433	aioi_DL_neutral	success	D	0	0	0	0			
+pillar09433	aioi_DL_synteny	success	D	0	0	0	0	2.86090754205361	2.4765229999999994	45547520
+pillar09433	aioi_DTL_neutral	success	D	0	0	0	0			
+pillar09433	aioi_DTL_synteny	success	D	0	0	0	0	3.352143958210945	2.7184959999999996	45547520
+pillar09433	aioi_DTLX_neutral	success	D	0	0	0	0			
+pillar09433	aioi_DTLX_synteny	success	D	0	0	0	0	5.573420791886747	4.976058999999999	45547520
+pillar09452	aioi_DTL	success	other	0	0	0	0	0.4747189157642424	0.407308	6995968
+pillar09452	GeneRax_DL	success	other	0	0	0	0	0.523145082872361	0.427578	12173312
+pillar09452	GeneRax_DTL	success	other	0	0	0	0	0.42748175002634525	0.3697079999999999	12173312
+pillar09452	aioi_DTLX	success	other	0	0	0	0	0.9830946251749992	0.9401879999999999	7766016
+pillar09452	aioi_DLX	success	other	0	0	0	0	1.3095017499290407	1.2147789999999998	8208384
+pillar09452	aioi_DL	success	other	0	0	0	0	1.0634705829434097	0.8839929999999999	6979584
+pillar09452	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09452	aioi_DL_synteny	success	other	0	0	0	0	1.5477808737196028	1.262444	44875776
+pillar09452	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09452	aioi_DTL_synteny	success	other	0	0	0	0	0.9507464156486094	0.7856289999999999	44875776
+pillar09452	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09452	aioi_DTLX_synteny	success	other	0	0	0	0	1.4621993750333786	1.319559	44875776
+pillar09458	aioi_DTL	success	other	0	0	0	0	0.9874739162623882	0.84266	6914048
+pillar09458	GeneRax_DL	success	other	0	0	0	0	0.5829705419018865	0.347155	11894784
+pillar09458	GeneRax_DTL	success	other	0	0	0	0	0.5913008339703083	0.3566079999999999	11976704
+pillar09458	aioi_DLX	success	other	0	0	0	0	2.7080626250244677	2.008015	7340032
+pillar09458	aioi_DL	success	other	0	0	0	0	1.194616749882698	1.010319	6733824
+pillar09458	aioi_DTLX	success	other	0	0	0	0	2.283784958999604	1.778632	7454720
+pillar09458	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09458	aioi_DL_synteny	success	other	0	0	0	0	1.5856445003300905	1.356163	45613056
+pillar09458	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09458	aioi_DTL_synteny	success	other	0	0	0	0	1.380709083750844	1.190261	45613056
+pillar09458	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09458	aioi_DTLX_synteny	success	other	0	0	0	0	2.67707308428362	2.1260149999999998	45613056
+pillar09459	aioi_DL	success	other	0	0	0	0	0.4446564167737961	0.34331199999999995	6914048
+pillar09459	GeneRax_DL	success	other	0	0	0	0	0.7975533329881728	0.379185	12173312
+pillar09459	aioi_DLX	success	other	0	0	0	0	0.9975984171032906	0.7687189999999999	7897088
+pillar09459	aioi_DTL	success	other	0	0	0	0	0.41014008270576596	0.358262	6946816
+pillar09459	aioi_DTLX	success	other	0	0	0	0	0.9081180831417441	0.751402	7929856
+pillar09459	GeneRax_DTL	success	other	0	0	0	0	0.6096167080104351	0.407907	12206080
+pillar09459	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09459	aioi_DL_synteny	success	other	0	0	0	0	1.2284169592894614	0.791005	45645824
+pillar09459	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09459	aioi_DTL_synteny	success	other	0	0	0	0	1.2076037498191	0.805898	45645824
+pillar09459	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09459	aioi_DTLX_synteny	success	other	0	0	0	0	1.6877043331041932	1.197411	45645824
+pillar09508	GeneRax_DTL	success	other	0	0	0	0	1.0588548337109387	0.6101289999999999	13008896
+pillar09508	aioi_DTLX	success	other	0	0	0	0	1.8675929582677782	1.534496	10665984
+pillar09508	aioi_DLX	success	other	0	0	0	0	1.7695087091997266	1.430976	10534912
+pillar09508	GeneRax_DL	success	other	0	0	0	0	1.1257249168120325	0.592827	12926976
+pillar09508	aioi_DTL	success	other	0	0	0	0	0.8360277093015611	0.698969	9666560
+pillar09508	aioi_DL	success	other	0	0	0	0	0.7658662921749055	0.664418	9256960
+pillar09508	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09508	aioi_DL_synteny	success	other	0	0	0	0	1.5719060422852635	1.104749	45416448
+pillar09508	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09508	aioi_DTL_synteny	success	other	0	0	0	0	1.6445977920666337	1.141076	45416448
+pillar09508	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09508	aioi_DTLX_synteny	success	other	0	0	0	0	2.6773758330382407	1.975406	45416448
+pillar09541	GeneRax_DTL	success	other	0	0	0	1	0.711638250388205	0.34531599999999996	12189696
+pillar09541	aioi_DTL	success	other	0	0	0	1	0.9552777921780944	0.71107	6881280
+pillar09541	aioi_DLX	success	other	0	0	0	1	1.7295154170133173	1.4856470000000002	7929856
+pillar09541	GeneRax_DL	success	other	0	0	0	1	0.4925849582068622	0.359376	12140544
+pillar09541	aioi_DTLX	success	other	0	0	0	1	1.5823360001668334	1.380281	8011776
+pillar09541	aioi_DL	success	other	0	0	0	1	0.8308921251446009	0.630684	6946816
+pillar09541	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09541	aioi_DL_synteny	success	other	0	0	0	1	1.449246875476092	1.032334	44974080
+pillar09541	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09541	aioi_DTL_synteny	success	other	0	0	0	1	1.5695972093380988	1.110706	44974080
+pillar09541	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09541	aioi_DTLX_synteny	success	other	0	0	0	1	2.206109458114952	1.7816830000000001	44974080
+pillar09579	aioi_DTLX	success	other	0	0	0	0	7.385508832987398	6.374189	17203200
+pillar09579	aioi_DTL	success	other	0	0	0	0	3.492585792206228	3.16646	15335424
+pillar09579	aioi_DLX	success	other	0	0	0	0	7.0375236249528825	6.450982	16171008
+pillar09579	aioi_DL	success	other	0	0	0	0	4.174949875101447	3.5879939999999997	15433728
+pillar09579	GeneRax_DL	success	other	0	0	0	0	3.208994207903743	2.8661589999999997	14106624
+pillar09579	GeneRax_DTL	success	other	0	0	0	0	2.5396203752607107	2.3455120000000003	14090240
+pillar09579	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09579	aioi_DL_synteny	success	other	0	0	0	0	4.9831859595142305	4.072272	45940736
+pillar09579	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09579	aioi_DTL_synteny	success	other	0	0	0	0	4.29947395902127	3.649908	45940736
+pillar09579	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09579	aioi_DTLX_synteny	success	other	0	0	0	0	8.192577375099063	6.857007	45940736
+pillar09651	GeneRax_DL	success	other	0	0	0	0	1.595813165884465	1.424666	13959168
+pillar09651	aioi_DLX	success	other	0	0	0	0	10.427903208881617	9.160301	15007744
+pillar09651	aioi_DL	success	other	0	0	0	0	4.709783875383437	4.27326	13975552
+pillar09651	aioi_DTLX	success	other	0	0	0	0	12.237427707761526	10.887368	15876096
+pillar09651	GeneRax_DTL	success	other	0	0	0	0	1.610251541249454	1.441747	13910016
+pillar09651	aioi_DTL	success	other	0	0	0	0	6.655994291882962	5.658501	15007744
+pillar09651	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09651	aioi_DL_synteny	success	other	0	0	0	0	5.220840208698064	4.640845	44826624
+pillar09651	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09651	aioi_DTL_synteny	success	other	0	0	0	0	7.180037416052073	6.024315	44826624
+pillar09651	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09651	aioi_DTLX_synteny	success	other	0	0	0	0	12.749626957811415	11.254244000000002	44826624
+pillar09706	aioi_DL	success	other	0	0	0	0	0.25020008301362395	0.209949	6111232
+pillar09706	aioi_DTL	success	other	0	0	0	0	0.23426791606470942	0.21289499999999997	6144000
+pillar09706	GeneRax_DTL	success	other	0	0	0	0	0.25586279202252626	0.187658	11763712
+pillar09706	aioi_DTLX	success	other	0	0	0	0	0.5097785000689328	0.453992	6701056
+pillar09706	GeneRax_DL	success	other	0	0	0	0	0.2753594578243792	0.18240099999999998	11730944
+pillar09706	aioi_DLX	success	other	0	0	0	0	0.5984401251189411	0.460412	6553600
+pillar09706	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09706	aioi_DL_synteny	success	other	0	0	0	0	0.9099587076343596	0.628831	44580864
+pillar09706	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09706	aioi_DTL_synteny	success	other	0	0	0	0	0.8719784989953041	0.6308819999999999	44580864
+pillar09706	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09706	aioi_DTLX_synteny	success	other	0	0	0	0	1.1549924588762224	0.875766	44580864
+pillar09708	GeneRax_DL	success	other	0	0	0	0	0.47633233293890953	0.34276199999999996	11943936
+pillar09708	aioi_DL	success	other	0	0	0	0	0.5461735827848315	0.45423600000000003	6668288
+pillar09708	aioi_DTLX	success	other	0	0	0	0	0.8043037089519203	0.657793	7258112
+pillar09708	aioi_DTL	success	other	0	0	0	0	0.3095526662655175	0.260987	6504448
+pillar09708	GeneRax_DTL	success	other	0	0	0	0	0.4137088330462575	0.304018	11993088
+pillar09708	aioi_DLX	success	other	0	0	0	0	1.3430304168723524	1.153939	7438336
+pillar09708	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09708	aioi_DL_synteny	success	other	0	0	0	0	1.2367235403507948	0.914693	45678592
+pillar09708	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09708	aioi_DTL_synteny	success	other	0	0	0	0	1.000586082227528	0.720825	45678592
+pillar09708	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09708	aioi_DTLX_synteny	success	other	0	0	0	0	1.4940594159998	1.1191589999999998	45678592
+pillar09720	GeneRax_DL	success	other	0	0	0	0	0.9278652919456363	0.768902	13205504
+pillar09720	aioi_DTLX	success	other	0	0	0	0	2.6598919169045985	2.255156	11599872
+pillar09720	GeneRax_DTL	success	other	0	0	0	0	0.8267862498760223	0.734352	13221888
+pillar09720	aioi_DTL	success	other	0	0	0	0	1.0984717919491231	1.009819	11304960
+pillar09720	aioi_DL	success	other	0	0	0	0	1.0700061656534672	0.956373	9617408
+pillar09720	aioi_DLX	success	other	0	0	0	0	2.2351612499915063	2.003215	10813440
+pillar09720	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09720	aioi_DL_synteny	success	other	0	0	0	0	1.6411442495882511	1.360967	45449216
+pillar09720	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09720	aioi_DTL_synteny	success	other	0	0	0	0	1.6715312921442091	1.414771	45449216
+pillar09720	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09720	aioi_DTLX_synteny	success	other	0	0	0	0	3.234095291700214	2.660155	45449216
+pillar09734	aioi_DTL	success	other	0	0	0	0	0.27910908265039325	0.25481899999999996	6651904
+pillar09734	GeneRax_DTL	success	other	0	0	0	0	0.42884900001809	0.33719	12075008
+pillar09734	aioi_DL	success	other	0	0	0	0	0.2757697091437876	0.251532	6799360
+pillar09734	GeneRax_DL	success	other	0	0	0	0	0.4072860418818891	0.338074	12042240
+pillar09734	aioi_DLX	success	other	0	0	0	0	0.6046962076798081	0.551746	7733248
+pillar09734	aioi_DTLX	success	other	0	0	0	0	0.589222792070359	0.5501199999999999	7733248
+pillar09734	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09734	aioi_DL_synteny	success	other	0	0	0	0	0.7103466675616801	0.623016	45531136
+pillar09734	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09734	aioi_DTL_synteny	success	other	0	0	0	0	0.7141351238824427	0.6264259999999999	45531136
+pillar09734	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09734	aioi_DTLX_synteny	success	other	0	0	0	0	1.023852958343923	0.9218569999999999	45531136
+pillar09735	aioi_DTLX	success	other	0	0	0	0	1.7026354582048953	1.483949	11059200
+pillar09735	GeneRax_DL	success	other	0	0	0	0	0.714043416082859	0.647699	13008896
+pillar09735	aioi_DTL	success	other	0	0	0	0	0.6889190408401191	0.63264	9322496
+pillar09735	aioi_DLX	success	other	0	0	0	0	1.573675834108144	1.42693	11042816
+pillar09735	aioi_DL	success	other	0	0	0	0	0.6734499158337712	0.619054	9486336
+pillar09735	GeneRax_DTL	success	other	0	0	0	0	0.7630794169381261	0.6684019999999999	12959744
+pillar09735	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09735	aioi_DL_synteny	success	other	0	0	0	0	1.2861140398308635	0.9940069999999999	44793856
+pillar09735	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09735	aioi_DTL_synteny	success	other	0	0	0	0	1.308820123784244	1.010176	44793856
+pillar09735	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09735	aioi_DTLX_synteny	success	other	0	0	0	0	2.3178546661511064	1.85926	44793856
+pillar09736	GeneRax_DL	success	other	0	0	0	0	0.5025501251220703	0.44112799999999996	12484608
+pillar09736	GeneRax_DTL	success	other	0	0	0	0	0.5055220830254257	0.44049499999999997	12484608
+pillar09736	aioi_DTLX	success	other	0	0	0	0	0.8696467923000455	0.804612	9568256
+pillar09736	aioi_DLX	success	other	0	0	0	0	0.8686372088268399	0.7895099999999999	8994816
+pillar09736	aioi_DTL	success	other	0	0	0	0	0.38374308310449123	0.343766	8355840
+pillar09736	aioi_DL	success	other	0	0	0	0	0.3493730421178043	0.33600599999999997	8257536
+pillar09736	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09736	aioi_DL_synteny	success	other	0	0	0	0	0.7764555015601218	0.6885319999999999	44662784
+pillar09736	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09736	aioi_DTL_synteny	success	other	0	0	0	0	0.8088779174722731	0.6959690000000001	44662784
+pillar09736	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09736	aioi_DTLX_synteny	success	other	0	0	0	0	1.2945275427773595	1.155241	44662784
+pillar09737	aioi_DTLX	success	other	0	0	0	0	1.1104457499459386	0.918556	7634944
+pillar09737	aioi_DL	success	other	0	0	0	0	0.8845204589888453	0.709429	7012352
+pillar09737	GeneRax_DTL	success	other	0	0	0	0	0.3767635407857597	0.31087899999999996	12189696
+pillar09737	aioi_DLX	success	other	0	0	0	0	1.1992300832644105	1.051336	7749632
+pillar09737	aioi_DTL	success	other	0	0	0	0	0.4905884168110788	0.415197	6914048
+pillar09737	GeneRax_DL	success	other	0	0	0	0	0.4497602917253971	0.361112	12058624
+pillar09737	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09737	aioi_DL_synteny	success	other	0	0	0	0	1.4286445011384785	1.098262	45367296
+pillar09737	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09737	aioi_DTL_synteny	success	other	0	0	0	0	1.027636124752462	0.7999509999999999	45367296
+pillar09737	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09737	aioi_DTLX_synteny	success	other	0	0	0	0	1.6504538753069937	1.30443	45367296
+pillar09848	aioi_DLX	success	other	0	0	0	0	1.1578270830214024	0.989003	9420800
+pillar09848	GeneRax_DTL	success	other	0	0	0	0	0.5903653339482844	0.482855	12812288
+pillar09848	GeneRax_DL	success	other	0	0	0	0	0.6498436252586544	0.5067309999999999	12779520
+pillar09848	aioi_DL	success	other	0	0	0	0	0.5511047909967601	0.45635699999999996	8470528
+pillar09848	aioi_DTLX	success	other	0	0	0	0	1.146987124811858	1.0358450000000001	9535488
+pillar09848	aioi_DTL	success	other	0	0	0	0	0.5427267500199378	0.46956599999999993	7766016
+pillar09848	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09848	aioi_DL_synteny	success	other	0	0	0	0	1.1111892904154956	0.8499909999999999	45596672
+pillar09848	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09848	aioi_DTL_synteny	success	other	0	0	0	0	1.0983184995129704	0.8618299999999999	45596672
+pillar09848	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09848	aioi_DTLX_synteny	success	other	0	0	0	0	1.7046735403127968	1.429184	45596672
+pillar09856	aioi_DTLX	success	other	0	0	0	1	0.49666070891544223	0.460908	7028736
+pillar09856	aioi_DL	success	other	0	0	0	1	0.23827987490221858	0.213719	6029312
+pillar09856	GeneRax_DTL	success	other	0	0	0	1	0.3620134168304503	0.22621599999999997	11714560
+pillar09856	aioi_DTL	success	other	0	0	0	1	0.3282705000601709	0.275153	6176768
+pillar09856	GeneRax_DL	success	other	0	0	0	1	0.2932900837622583	0.19325799999999999	11665408
+pillar09856	aioi_DLX	success	other	0	0	0	1	0.45645820908248425	0.43013999999999997	6995968
+pillar09856	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09856	aioi_DL_synteny	success	other	0	0	0	1	0.8305516676045954	0.613216	46202880
+pillar09856	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09856	aioi_DTL_synteny	success	other	0	0	0	1	0.9199630003422499	0.673924	46202880
+pillar09856	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09856	aioi_DTLX_synteny	success	other	0	0	0	1	1.089424625504762	0.8594539999999999	46202880
+pillar09934	aioi_DLX	success	other	0	0	0	0	0.759611084125936	0.653886	7208960
+pillar09934	GeneRax_DTL	success	other	0	0	0	0	0.3675385406240821	0.243359	11943936
+pillar09934	GeneRax_DL	success	other	0	0	0	0	0.26933575002476573	0.22876799999999997	11878400
+pillar09934	aioi_DL	success	other	0	0	0	0	0.34102604212239385	0.305862	6209536
+pillar09934	aioi_DTLX	success	other	0	0	0	0	0.5160570829175413	0.458031	6832128
+pillar09934	aioi_DTL	success	other	0	0	0	0	0.21245133271440864	0.19294599999999998	6209536
+pillar09934	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09934	aioi_DL_synteny	success	other	0	0	0	0	0.8906424171291292	0.713148	45613056
+pillar09934	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09934	aioi_DTL_synteny	success	other	0	0	0	0	0.7589428746141493	0.5992109999999999	45613056
+pillar09934	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09934	aioi_DTLX_synteny	success	other	0	0	0	0	1.0615041246637702	0.863558	45613056
+pillar09936	aioi_DTLX	success	other	0	0	0	1	0.4472452918998897	0.40424499999999997	7389184
+pillar09936	aioi_DTL	success	other	0	0	0	1	0.2796996673569083	0.23871299999999998	6438912
+pillar09936	aioi_DL	success	other	0	0	0	1	0.22264649998396635	0.195768	6242304
+pillar09936	GeneRax_DL	success	other	0	0	0	1	0.35671320790424943	0.268101	11911168
+pillar09936	aioi_DLX	success	other	0	0	0	1	0.4864799166098237	0.425867	7405568
+pillar09936	GeneRax_DTL	success	other	0	0	0	1	0.3573951250873506	0.277405	11993088
+pillar09936	aioi_DL_neutral	success	other	0	0	0	1			
+pillar09936	aioi_DL_synteny	success	other	0	0	0	1	0.7046560421586037	0.581665	45367296
+pillar09936	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar09936	aioi_DTL_synteny	success	other	0	0	0	1	0.761885667219758	0.624967	45367296
+pillar09936	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar09936	aioi_DTLX_synteny	success	other	0	0	0	1	0.9248961671255529	0.790782	45367296
+pillar09988	aioi_DLX	success	other	0	0	0	0	5.175330250058323	4.600547	11927552
+pillar09988	GeneRax_DL	success	other	0	0	0	0	1.5406074998900294	1.097621	13352960
+pillar09988	GeneRax_DTL	success	other	0	0	0	0	1.2162371249869466	1.061796	13434880
+pillar09988	aioi_DTL	success	other	0	0	0	0	3.126909375190735	2.639383	10993664
+pillar09988	aioi_DL	success	other	0	0	0	0	2.7194642079994082	2.3736539999999997	10813440
+pillar09988	aioi_DTLX	success	other	0	0	0	0	5.813834124710411	5.024715	12451840
+pillar09988	aioi_DL_neutral	success	other	0	0	0	0			
+pillar09988	aioi_DL_synteny	success	other	0	0	0	0	3.2002882077358663	2.7672239999999997	45334528
+pillar09988	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar09988	aioi_DTL_synteny	success	other	0	0	0	0	3.604272291995585	3.0331710000000003	45334528
+pillar09988	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar09988	aioi_DTLX_synteny	success	other	0	0	0	0	6.289714582730085	5.418156	45334528
+pillar10055	aioi_DTLX	success	other	0	0	0	0	0.42088958295062184	0.37301	7307264
+pillar10055	GeneRax_DL	success	other	0	0	0	0	0.34552337508648634	0.251469	11829248
+pillar10055	aioi_DL	success	other	0	0	0	0	0.16917891707271338	0.137774	6111232
+pillar10055	aioi_DTL	success	other	0	0	0	0	0.21411791630089283	0.163043	6291456
+pillar10055	aioi_DLX	success	other	0	0	0	0	0.3443104587495327	0.309643	6979584
+pillar10055	GeneRax_DTL	success	other	0	0	0	0	0.24894487485289574	0.20481	11829248
+pillar10055	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10055	aioi_DL_synteny	success	other	0	0	0	0	0.8854428753256798	0.617618	45350912
+pillar10055	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10055	aioi_DTL_synteny	success	other	0	0	0	0	0.930718541610986	0.642443	45350912
+pillar10055	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10055	aioi_DTLX_synteny	success	other	0	0	0	0	1.1361326249316335	0.851925	45350912
+pillar10057	aioi_DTLX	success	other	1	0	0	1	11.486522959079593	9.911950000000001	25001984
+pillar10057	aioi_DLX	success	other	1	0	0	1	9.922290957998484	8.830857	24100864
+pillar10057	aioi_DTL	success	other	0	0	1	1	6.5568078751675785	5.6106359999999995	21757952
+pillar10057	GeneRax_DTL	success	other	0	0	1	1	4.738529208116233	4.362064	15745024
+pillar10057	aioi_DL	success	other	1	0	0	1	4.066556166857481	3.812049	24002560
+pillar10057	GeneRax_DL	success	other	1	0	0	1	4.012688749935478	3.957236	15466496
+pillar10057	aioi_DL_neutral	success	other	1	0	0	1			
+pillar10057	aioi_DL_synteny	success	other	1	0	0	1	4.7304224176332355	4.293062	45842432
+pillar10057	aioi_DTL_neutral	success	other	0	0	1	1			
+pillar10057	aioi_DTL_synteny	success	other	0	0	1	1	7.21662195911631	6.090647999999999	45842432
+pillar10057	aioi_DTLX_neutral	success	other	1	0	0	1			
+pillar10057	aioi_DTLX_synteny	success	other	1	0	0	1	12.150248542893678	10.394812000000002	45842432
+pillar10061	aioi_DLX	success	other	1	0	0	1	5.436966334003955	4.596102999999999	15171584
+pillar10061	aioi_DL	success	other	1	0	0	1	2.7606301670894027	2.3900609999999998	13271040
+pillar10061	aioi_DTLX	success	other	0	0	1	1	4.828730917070061	4.253475	13942784
+pillar10061	GeneRax_DTL	success	other	0	0	1	1	1.9686808330006897	1.578534	13697024
+pillar10061	GeneRax_DL	success	other	1	0	0	1	2.5150359580293298	2.1786060000000003	13615104
+pillar10061	aioi_DTL	success	other	0	0	1	1	1.811976124998182	1.724443	12288000
+pillar10061	aioi_DL_neutral	success	other	1	0	0	1			
+pillar10061	aioi_DL_synteny	success	other	1	0	0	1	3.378726209513843	2.8713349999999997	44662784
+pillar10061	aioi_DTL_neutral	success	other	0	0	1	1			
+pillar10061	aioi_DTL_synteny	success	other	0	0	1	1	2.429783917032182	2.205262	44662784
+pillar10061	aioi_DTLX_neutral	success	other	0	0	1	1			
+pillar10061	aioi_DTLX_synteny	success	other	0	0	1	1	5.448200083337724	4.7356370000000005	44662784
+pillar10063	aioi_DTL	success	other	1	0	0	2	8.456262208055705	7.358371	20398080
+pillar10063	GeneRax_DTL	success	other	1	0	0	2	4.535009459126741	4.075534	14827520
+pillar10063	GeneRax_DL	success	other	1	0	0	2	4.227416082751006	3.6684069999999998	14942208
+pillar10063	aioi_DLX	success	other	1	0	0	2	14.5234608752653	13.534472000000001	19054592
+pillar10063	aioi_DL	success	other	1	0	0	2	7.379085625056177	6.526496	19496960
+pillar10063	aioi_DTLX	success	other	1	0	0	2	16.80228208284825	15.213199000000001	21315584
+pillar10063	aioi_DL_neutral	success	other	1	0	0	2			
+pillar10063	aioi_DL_synteny	success	other	1	0	0	2	8.055059792008251	6.962274	45416448
+pillar10063	aioi_DTL_neutral	success	other	1	0	0	2			
+pillar10063	aioi_DTL_synteny	success	other	1	0	0	2	9.132721915841103	7.793766000000001	45416448
+pillar10063	aioi_DTLX_neutral	success	other	1	0	0	2			
+pillar10063	aioi_DTLX_synteny	success	other	1	0	0	2	17.48006729176268	15.649864	45416448
+pillar10064	aioi_DL	success	other	0	0	0	0	0.23434645822271705	0.212007	7405568
+pillar10064	aioi_DTLX	success	other	0	0	0	0	0.6607547081075609	0.5593469999999999	8667136
+pillar10064	aioi_DTL	success	other	0	0	0	0	0.2519383328035474	0.22698100000000002	7323648
+pillar10064	GeneRax_DL	success	other	0	0	0	0	0.4091414171271026	0.34562499999999996	11665408
+pillar10064	GeneRax_DTL	success	other	0	0	0	0	0.40056475019082427	0.365348	11747328
+pillar10064	aioi_DLX	success	other	0	0	0	0	0.5148843340575695	0.47928	8323072
+pillar10064	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10064	aioi_DL_synteny	success	other	0	0	0	0	0.9499276666902006	0.6793769999999999	45318144
+pillar10064	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10064	aioi_DTL_synteny	success	other	0	0	0	0	0.9683484160341322	0.69407	45318144
+pillar10064	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10064	aioi_DTLX_synteny	success	other	0	0	0	0	1.3750980412587523	1.0250549999999998	45318144
+pillar10170	aioi_DLX	success	other	0	0	0	0	2.2675724579021335	1.881214	10190848
+pillar10170	GeneRax_DL	success	other	0	0	0	0	0.9771436671726406	0.660453	13074432
+pillar10170	aioi_DL	success	other	0	0	0	0	1.0357399582862854	0.8785359999999999	9519104
+pillar10170	aioi_DTLX	success	other	0	0	0	0	2.1043965416029096	1.8861970000000001	10797056
+pillar10170	aioi_DTL	success	other	0	0	0	0	1.018146499991417	0.9007729999999999	10141696
+pillar10170	GeneRax_DTL	success	other	0	0	0	0	0.7177703748457134	0.5902399999999999	13025280
+pillar10170	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10170	aioi_DL_synteny	success	other	0	0	0	0	1.4316223333589733	1.2308789999999998	44564480
+pillar10170	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10170	aioi_DTL_synteny	success	other	0	0	0	0	1.4151625838130713	1.252926	44564480
+pillar10170	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10170	aioi_DTLX_synteny	success	other	0	0	0	0	2.5027645006775856	2.24092	44564480
+pillar10171	GeneRax_DTL	success	other	0	0	0	0	1.0054553751833737	0.690821	13123584
+pillar10171	aioi_DLX	success	other	0	0	0	0	1.7801110832951963	1.493895	9502720
+pillar10171	aioi_DTLX	success	other	0	0	0	0	1.6323240413330495	1.4534479999999999	10649600
+pillar10171	aioi_DL	success	other	0	0	0	0	0.6846475000493228	0.629385	9486336
+pillar10171	GeneRax_DL	success	other	0	0	0	0	0.7534273331984878	0.653427	13074432
+pillar10171	aioi_DTL	success	other	0	0	0	0	0.72629762487486	0.654095	8962048
+pillar10171	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10171	aioi_DL_synteny	success	other	0	0	0	0	1.1883142911829054	1.003841	45383680
+pillar10171	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10171	aioi_DTL_synteny	success	other	0	0	0	0	1.215238998644054	1.0262449999999999	45383680
+pillar10171	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10171	aioi_DTLX_synteny	success	other	0	0	0	0	2.127411457244307	1.8284919999999998	45383680
+pillar10236	GeneRax_DL	success	other	0	0	0	0	0.3407922498881817	0.30904	11878400
+pillar10236	aioi_DLX	success	other	0	0	0	0	0.8820194168947637	0.7953539999999999	7667712
+pillar10236	aioi_DTLX	success	other	0	0	0	0	0.9881167500279844	0.9035569999999999	7815168
+pillar10236	GeneRax_DTL	success	other	0	0	0	0	0.34206004068255424	0.293705	11976704
+pillar10236	aioi_DTL	success	other	0	0	0	0	0.525411874987185	0.461134	6815744
+pillar10236	aioi_DL	success	other	0	0	0	0	0.4564426667056978	0.38287499999999997	6619136
+pillar10236	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10236	aioi_DL_synteny	success	other	0	0	0	0	1.018736042547971	0.7816110000000001	45481984
+pillar10236	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10236	aioi_DTL_synteny	success	other	0	0	0	0	1.0900672506541014	0.860313	45481984
+pillar10236	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10236	aioi_DTLX_synteny	success	other	0	0	0	0	1.5515930838882923	1.302604	45481984
+pillar10238	GeneRax_DTL	success	other	0	0	0	1	0.2906653326936066	0.24160399999999999	11927552
+pillar10238	aioi_DTLX	success	other	0	0	0	1	0.7462761662900448	0.6523939999999999	7372800
+pillar10238	aioi_DTL	success	other	0	0	0	1	0.2985220421105623	0.264444	6569984
+pillar10238	GeneRax_DL	success	other	0	1	0	0	0.3096972079947591	0.260861	11829248
+pillar10238	aioi_DLX	success	other	0	0	0	1	0.5233928342349827	0.470757	7340032
+pillar10238	aioi_DL	success	other	0	1	0	0	0.3806867077946663	0.289111	6504448
+pillar10238	aioi_DL_neutral	success	other	0	1	0	0			
+pillar10238	aioi_DL_synteny	success	other	0	1	0	0	0.8018540414050221	0.656228	44613632
+pillar10238	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar10238	aioi_DTL_synteny	success	other	0	0	0	1	0.7267472101375461	0.6321890000000001	44613632
+pillar10238	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar10238	aioi_DTLX_synteny	success	other	0	0	0	1	1.157208416145295	1.018918	44613632
+pillar10239	aioi_DLX	success	other	0	0	0	0	0.34909962490200996	0.317757	6750208
+pillar10239	GeneRax_DL	success	other	0	0	0	0	0.2202961673028767	0.172834	11632640
+pillar10239	aioi_DTL	success	other	0	0	0	0	0.17863704077899456	0.161453	5963776
+pillar10239	aioi_DTLX	success	other	0	0	0	0	0.37425954081118107	0.339503	7012352
+pillar10239	GeneRax_DTL	success	other	0	0	0	0	0.22422616695985198	0.18505899999999997	11681792
+pillar10239	aioi_DL	success	other	0	0	0	0	0.140646334271878	0.135511	5865472
+pillar10239	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10239	aioi_DL_synteny	success	other	0	0	0	0	0.6807176666334271	0.530836	45318144
+pillar10239	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10239	aioi_DTL_synteny	success	other	0	0	0	0	0.7198198311962187	0.55687	45318144
+pillar10239	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10239	aioi_DTLX_synteny	success	other	0	0	0	0	0.9115331233479083	0.7348189999999999	45318144
+pillar10240	aioi_DTLX	success	other	0	0	0	0	0.8532757079228759	0.786859	7864320
+pillar10240	aioi_DLX	success	other	0	0	0	0	0.7648645001463592	0.729131	7782400
+pillar10240	GeneRax_DTL	success	other	0	0	0	0	0.39531504176557064	0.354678	12173312
+pillar10240	aioi_DTL	success	other	0	0	0	0	0.37370079196989536	0.34777899999999995	7028736
+pillar10240	aioi_DL	success	other	0	0	0	0	0.37484487472102046	0.34949899999999995	6799360
+pillar10240	GeneRax_DL	success	other	0	0	0	0	0.49206108320504427	0.405625	12124160
+pillar10240	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10240	aioi_DL_synteny	success	other	0	0	0	0	0.874808207154274	0.7410319999999999	45776896
+pillar10240	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10240	aioi_DTL_synteny	success	other	0	0	0	0	0.8710194588638842	0.7382509999999999	45776896
+pillar10240	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10240	aioi_DTLX_synteny	success	other	0	0	0	0	1.3522792495787144	1.177308	45776896
+pillar10241	aioi_DLX	success	other	0	0	0	0	3.567362541798502	3.392942	11829248
+pillar10241	GeneRax_DL	success	other	0	0	0	0	0.8226824584417045	0.783864	13271040
+pillar10241	aioi_DL	success	other	0	0	0	0	1.6286298339255154	1.547618	11010048
+pillar10241	GeneRax_DTL	success	other	0	0	0	0	0.7182573331519961	0.6969049999999999	13107200
+pillar10241	aioi_DTL	success	other	0	0	0	0	1.1029172497801483	1.04435	10846208
+pillar10241	aioi_DTLX	success	other	0	0	0	0	2.6183721660636365	2.4698710000000004	11141120
+pillar10241	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10241	aioi_DL_synteny	success	other	0	0	0	0	2.0100692100822926	1.8813849999999999	45105152
+pillar10241	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10241	aioi_DTL_synteny	success	other	0	0	0	0	1.4783711666241288	1.377805	45105152
+pillar10241	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10241	aioi_DTLX_synteny	success	other	0	0	0	0	2.9961012080311775	2.8034520000000005	45105152
+pillar10356	GeneRax_DL	success	other	0	0	0	0	0.9721482084132731	0.941583	13484032
+pillar10356	GeneRax_DTL	success	other	0	0	0	0	0.9360976247116923	0.908663	13533184
+pillar10356	aioi_DL	success	other	0	0	0	0	0.8703761668875813	0.815921	11370496
+pillar10356	aioi_DTL	success	other	0	0	0	0	0.8491630419157445	0.8130139999999999	11091968
+pillar10356	aioi_DLX	success	other	0	0	0	0	1.9071707911789417	1.820401	12697600
+pillar10356	aioi_DTLX	success	other	0	0	0	0	2.0243895421735942	1.889439	11911168
+pillar10356	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10356	aioi_DL_synteny	success	other	0	0	0	0	1.2717086682096124	1.182136	45645824
+pillar10356	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10356	aioi_DTL_synteny	success	other	0	0	0	0	1.249352001119405	1.1786729999999999	45645824
+pillar10356	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10356	aioi_DTLX_synteny	success	other	0	0	0	0	2.4235758762806654	2.25495	45645824
+pillar10374	aioi_DLX	success	other	0	0	0	0	0.5169444582425058	0.49495199999999995	8273920
+pillar10374	GeneRax_DTL	success	other	0	0	0	0	0.27922433288767934	0.244141	12500992
+pillar10374	aioi_DTL	success	other	0	0	0	0	0.2511899587698281	0.234626	7782400
+pillar10374	GeneRax_DL	success	other	0	0	0	0	0.29851387487724423	0.252793	12550144
+pillar10374	aioi_DTLX	success	other	0	0	0	0	0.5713872909545898	0.5313439999999999	8339456
+pillar10374	aioi_DL	success	other	0	0	0	0	0.23201945889741182	0.220248	7766016
+pillar10374	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10374	aioi_DL_synteny	success	other	0	0	0	0	0.6152389165945351	0.550212	45039616
+pillar10374	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10374	aioi_DTL_synteny	success	other	0	0	0	0	0.6358048748224974	0.563185	45039616
+pillar10374	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10374	aioi_DTLX_synteny	success	other	0	0	0	0	0.9544800827279687	0.861381	45039616
+pillar10428	aioi_DTL	success	other	0	0	0	0	0.40014983294531703	0.366426	7274496
+pillar10428	GeneRax_DL	success	other	0	0	0	0	0.45972729194909334	0.391096	12255232
+pillar10428	aioi_DLX	success	other	0	0	0	0	0.8089793329127133	0.7674169999999999	8044544
+pillar10428	aioi_DL	success	other	0	0	0	0	0.39986125007271767	0.360204	7143424
+pillar10428	aioi_DTLX	success	other	0	0	0	0	0.9411544590257108	0.820375	8372224
+pillar10428	GeneRax_DTL	success	other	0	0	0	0	0.47585425013676286	0.391868	12288000
+pillar10428	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10428	aioi_DL_synteny	success	other	0	0	0	0	0.8506225002929568	0.7389939999999999	45727744
+pillar10428	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10428	aioi_DTL_synteny	success	other	0	0	0	0	0.8495260407216847	0.744879	45727744
+pillar10428	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10428	aioi_DTLX_synteny	success	other	0	0	0	0	1.3912843340076506	1.198694	45727744
+pillar10452	GeneRax_DL	success	other	0	0	0	0	0.28885587491095066	0.252237	11927552
+pillar10452	aioi_DL	success	other	0	0	0	0	0.2180161247961223	0.203347	6242304
+pillar10452	GeneRax_DTL	success	other	0	0	0	0	0.3114527501165867	0.247967	11943936
+pillar10452	aioi_DTLX	success	other	0	0	0	0	0.45189379109069705	0.397808	7471104
+pillar10452	aioi_DLX	success	other	0	0	0	0	0.5065813339315355	0.427639	7520256
+pillar10452	aioi_DTL	success	other	0	0	0	0	0.27564362483099103	0.237971	6438912
+pillar10452	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10452	aioi_DL_synteny	success	other	0	0	0	0	0.6231829999014735	0.564834	44990464
+pillar10452	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10452	aioi_DTL_synteny	success	other	0	0	0	0	0.6807107497006655	0.5982559999999999	44990464
+pillar10452	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10452	aioi_DTLX_synteny	success	other	0	0	0	0	0.8560788319446146	0.759552	44990464
+pillar10453	aioi_DL	success	other	0	0	0	0	2.3386101671494544	1.776917	8536064
+pillar10453	aioi_DTLX	success	other	0	0	0	0	1.9881563331000507	1.814991	9338880
+pillar10453	GeneRax_DTL	success	other	0	0	0	0	0.6267053340561688	0.5176339999999999	12763136
+pillar10453	GeneRax_DL	success	other	0	0	0	0	0.6379057080484927	0.580139	12697600
+pillar10453	aioi_DLX	success	other	0	0	0	0	3.164257874712348	2.751815	9994240
+pillar10453	aioi_DTL	success	other	0	0	0	0	0.8558020419441164	0.782822	8896512
+pillar10453	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10453	aioi_DL_synteny	success	other	0	0	0	0	2.7890779171139	2.149432	45531136
+pillar10453	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10453	aioi_DTL_synteny	success	other	0	0	0	0	1.30766533408314	1.156952	45531136
+pillar10453	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10453	aioi_DTLX_synteny	success	other	0	0	0	0	2.4425627910532057	2.19029	45531136
+pillar10456	GeneRax_DL	success	other	0	0	0	0	1.0955964578315616	0.535145	12812288
+pillar10456	aioi_DLX	success	other	0	0	0	0	1.9893237501382828	1.813965	9682944
+pillar10456	aioi_DTLX	success	other	0	0	0	0	2.2291816249489784	1.9876679999999998	9830400
+pillar10456	aioi_DTL	success	other	0	0	0	0	1.1985074998810887	1.0049219999999999	9027584
+pillar10456	aioi_DL	success	other	0	0	0	0	1.0066008330322802	0.8998459999999999	8896512
+pillar10456	GeneRax_DTL	success	other	0	0	0	0	0.5986388339661062	0.5058459999999999	12845056
+pillar10456	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10456	aioi_DL_synteny	success	other	0	0	0	0	1.8190780407749116	1.2658559999999999	45236224
+pillar10456	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10456	aioi_DTL_synteny	success	other	0	0	0	0	2.008234499488026	1.3697219999999999	45236224
+pillar10456	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10456	aioi_DTLX_synteny	success	other	0	0	0	0	3.0386496665887535	2.3525889999999996	45236224
+pillar10504	aioi_DTLX	success	other	0	0	0	0	4.9382347501814365	4.4602710000000005	13074432
+pillar10504	aioi_DL	success	other	0	0	0	0	3.6672742920927703	3.2546839999999997	11878400
+pillar10504	GeneRax_DL	success	other	0	0	0	0	1.15059629175812	1.0445280000000001	13451264
+pillar10504	aioi_DTL	success	other	0	0	0	0	2.14453125	1.871312	11599872
+pillar10504	aioi_DLX	success	other	0	0	0	0	5.63259012484923	5.097265	13582336
+pillar10504	GeneRax_DTL	success	other	0	0	0	0	1.091948457993567	0.937524	13516800
+pillar10504	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10504	aioi_DL_synteny	success	other	0	0	0	0	4.800211958121508	3.6411929999999995	45563904
+pillar10504	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10504	aioi_DTL_synteny	success	other	0	0	0	0	3.2763152909465134	2.257709	45563904
+pillar10504	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10504	aioi_DTLX_synteny	success	other	0	0	0	0	6.072256417013705	4.845562	45563904
+pillar10516	GeneRax_DL	success	other	0	0	0	0	1.6825504167936742	1.600383	13484032
+pillar10516	GeneRax_DTL	success	other	0	0	0	0	1.8796453336253762	1.61984	13729792
+pillar10516	aioi_DTL	success	other	0	0	0	0	4.475993374828249	4.035134	12959744
+pillar10516	aioi_DTLX	success	other	0	0	0	0	9.295818999875337	8.585787	14893056
+pillar10516	aioi_DLX	success	other	0	0	0	0	5.0477239158935845	4.842471	14204928
+pillar10516	aioi_DL	success	other	0	0	0	0	2.242973709013313	2.1494709999999997	13336576
+pillar10516	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10516	aioi_DL_synteny	success	other	0	0	0	0	2.779983001295477	2.554128	45400064
+pillar10516	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10516	aioi_DTL_synteny	success	other	0	0	0	0	5.012420957908034	4.439325	45400064
+pillar10516	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10516	aioi_DTLX_synteny	success	other	0	0	0	0	9.83123820926994	8.989052	45400064
+pillar10540	aioi_DTL	success	other	0	0	0	1	0.48300670785829425	0.43284999999999996	8454144
+pillar10540	GeneRax_DL	success	other	0	0	0	1	0.555549249984324	0.490303	12681216
+pillar10540	aioi_DLX	success	other	0	0	0	1	1.0413638749159873	0.9168379999999999	8994816
+pillar10540	aioi_DTLX	success	other	0	0	0	1	1.0193594172596931	0.9069079999999999	9535488
+pillar10540	aioi_DL	success	other	0	0	0	1	0.4624293749220669	0.391389	8454144
+pillar10540	GeneRax_DTL	success	other	0	0	0	1	0.5965766669251025	0.513609	12713984
+pillar10540	aioi_DL_neutral	success	other	0	0	0	1			
+pillar10540	aioi_DL_synteny	success	other	0	0	0	1	0.9245000421069562	0.75587	45105152
+pillar10540	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar10540	aioi_DTL_synteny	success	other	0	0	0	1	0.9399908748455346	0.794775	45105152
+pillar10540	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar10540	aioi_DTLX_synteny	success	other	0	0	0	1	1.4769398751668632	1.269968	45105152
+pillar10551	aioi_DL	success	other	0	0	0	0	7.135563749819994	6.432422	18284544
+pillar10551	aioi_DLX	success	other	0	0	0	0	10.289245167281479	9.666218	19660800
+pillar10551	aioi_DTL	success	other	0	0	0	0	4.557806625030935	4.384581	18825216
+pillar10551	GeneRax_DTL	success	other	0	0	0	0	1.8653508331626654	1.786093	14680064
+pillar10551	aioi_DTLX	success	other	0	0	0	0	10.350294459145516	9.864677	16777216
+pillar10551	GeneRax_DL	success	other	0	0	0	0	1.8831002502702177	1.8741439999999998	14467072
+pillar10551	aioi_DL_neutral	success	other	0	0	0	0			
+pillar10551	aioi_DL_synteny	success	other	0	0	0	0	7.716644333209842	6.823994999999999	45940736
+pillar10551	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar10551	aioi_DTL_synteny	success	other	0	0	0	0	5.139967999886721	4.777083999999999	45940736
+pillar10551	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar10551	aioi_DTLX_synteny	success	other	0	0	0	0	10.930428709369153	10.256651	45940736
+pillar10845	aioi_DLX	success	other	0	0	0	1	3.6240717908367515	3.169786	11370496
+pillar10845	aioi_DTLX	success	other	0	0	0	1	3.4334464580751956	3.203979	12288000
+pillar10845	GeneRax_DTL	success	other	0	0	0	1	0.8543070000596344	0.82568	13320192
+pillar10845	aioi_DL	success	other	0	0	0	1	1.5156684997491539	1.423235	9371648
+pillar10845	GeneRax_DL	success	other	0	0	0	1	0.8966023330576718	0.860537	13320192
+pillar10845	aioi_DTL	success	other	0	0	0	1	1.5478146248497069	1.480172	9912320
+pillar10845	aioi_DL_neutral	success	other	0	0	0	1			
+pillar10845	aioi_DL_synteny	success	other	0	0	0	1	2.0468726656399667	1.787736	45154304
+pillar10845	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar10845	aioi_DTL_synteny	success	other	0	0	0	1	2.0794985415413976	1.84538	45154304
+pillar10845	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar10845	aioi_DTLX_synteny	success	other	0	0	0	1	3.9678142913617194	3.56982	45154304
+pillar11291	aioi_DTL	success	other	0	0	0	0	0.15744570922106504	0.147516	5849088
+pillar11291	aioi_DTLX	success	other	0	0	0	0	0.30356137501075864	0.26359899999999997	6406144
+pillar11291	aioi_DLX	success	other	0	0	0	0	0.3327959580346942	0.285618	6406144
+pillar11291	GeneRax_DL	success	other	0	0	0	0	0.2600330002605915	0.175545	11780096
+pillar11291	GeneRax_DTL	success	other	0	0	0	0	0.3819711245596409	0.17324	11714560
+pillar11291	aioi_DL	success	other	0	0	0	0	0.21151216700673103	0.16441399999999998	6012928
+pillar11291	aioi_DL_neutral	success	other	0	0	0	0			
+pillar11291	aioi_DL_synteny	success	other	0	0	0	0	0.728836917784065	0.5209539999999999	45744128
+pillar11291	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar11291	aioi_DTL_synteny	success	other	0	0	0	0	0.6764463339932263	0.507482	45744128
+pillar11291	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar11291	aioi_DTLX_synteny	success	other	0	0	0	0	0.8189110835082829	0.620492	45744128
+pillar11400	aioi_DLX	success	other	0	0	0	0	0.8598158331587911	0.812213	7946240
+pillar11400	aioi_DL	success	other	0	0	0	0	0.49101712508127093	0.451804	6881280
+pillar11400	aioi_DTLX	success	other	0	0	0	0	0.8072650833055377	0.7659139999999999	8650752
+pillar11400	GeneRax_DTL	success	other	0	0	0	0	0.3809022498317063	0.33866	11976704
+pillar11400	GeneRax_DL	success	other	0	0	0	0	0.41774470917880535	0.360106	11960320
+pillar11400	aioi_DTL	success	other	0	0	0	0	0.45540720876306295	0.43095	7061504
+pillar11400	aioi_DL_neutral	success	other	0	0	0	0			
+pillar11400	aioi_DL_synteny	success	other	0	0	0	0	0.9603244578465819	0.817569	45907968
+pillar11400	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar11400	aioi_DTL_synteny	success	other	0	0	0	0	0.9265722506679595	0.79687	45907968
+pillar11400	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar11400	aioi_DTLX_synteny	success	other	0	0	0	0	1.2759134992957115	1.1319949999999999	45907968
+pillar11438	aioi_DTL	success	other	0	0	0	0	0.2936055841855705	0.286578	7405568
+pillar11438	aioi_DL	success	other	0	0	0	0	0.4993829159066081	0.47969799999999996	7503872
+pillar11438	aioi_DTLX	success	other	0	0	0	0	0.6126071247272193	0.5839009999999999	8929280
+pillar11438	GeneRax_DTL	success	other	0	0	0	0	0.517983625177294	0.456895	11911168
+pillar11438	aioi_DLX	success	other	0	0	0	0	0.8396316668950021	0.793201	8519680
+pillar11438	GeneRax_DL	success	other	0	0	0	0	0.6516380836255848	0.598769	11976704
+pillar11438	aioi_DL_neutral	success	other	0	0	0	0			
+pillar11438	aioi_DL_synteny	success	other	0	0	0	0	0.9881587489508092	0.9059959999999999	45842432
+pillar11438	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar11438	aioi_DTL_synteny	success	other	0	0	0	0	0.7800623751245439	0.710421	45842432
+pillar11438	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar11438	aioi_DTLX_synteny	success	other	0	0	0	0	1.1043930826708674	1.0079889999999998	45842432
+pillar11440	aioi_DLX	success	other	0	0	0	0	1.1969497906975448	1.157051	10485760
+pillar11440	GeneRax_DTL	success	other	0	0	0	0	0.6819270830601454	0.622416	13074432
+pillar11440	aioi_DTL	success	other	0	0	0	0	0.5476339170709252	0.515288	9633792
+pillar11440	aioi_DL	success	other	0	0	0	0	0.5313058341853321	0.504416	8683520
+pillar11440	aioi_DTLX	success	other	0	0	0	0	1.1929267919622362	1.161284	10600448
+pillar11440	GeneRax_DL	success	other	0	0	0	0	0.6835779580287635	0.636887	13025280
+pillar11440	aioi_DL_neutral	success	other	0	0	0	0			
+pillar11440	aioi_DL_synteny	success	other	0	0	0	0	0.9741387516260147	0.867035	44957696
+pillar11440	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar11440	aioi_DTL_synteny	success	other	0	0	0	0	0.9937148345634341	0.878717	44957696
+pillar11440	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar11440	aioi_DTLX_synteny	success	other	0	0	0	0	1.638207834213972	1.525299	44957696
+pillar11523	aioi_DLX	success	other	0	0	0	1	0.5646006246097386	0.5486219999999999	7929856
+pillar11523	aioi_DTL	success	other	0	0	0	1	0.3312804172746837	0.298102	7028736
+pillar11523	GeneRax_DL	success	other	0	0	0	1	0.3270781668834388	0.29045899999999997	12058624
+pillar11523	aioi_DL	success	other	0	0	0	1	0.26573937525972724	0.256948	6799360
+pillar11523	aioi_DTLX	success	other	0	0	0	1	0.6360069997608662	0.6118509999999999	8241152
+pillar11523	GeneRax_DTL	success	other	0	0	0	1	0.31912633404135704	0.286798	12058624
+pillar11523	aioi_DL_neutral	success	other	0	0	0	1			
+pillar11523	aioi_DL_synteny	success	other	0	0	0	1	0.7013057093136013	0.6080479999999999	44187648
+pillar11523	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar11523	aioi_DTL_synteny	success	other	0	0	0	1	0.7649517515674233	0.6487649999999999	44187648
+pillar11523	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar11523	aioi_DTLX_synteny	success	other	0	0	0	1	1.0702452915720642	0.9626459999999999	44187648
+pillar11660	GeneRax_DTL	success	other	0	0	0	0	0.23850283306092024	0.202879	11796480
+pillar11660	aioi_DL	success	other	0	0	0	0	0.3623872920870781	0.350013	6193152
+pillar11660	aioi_DTLX	success	other	0	0	0	0	0.6713971248827875	0.629245	7618560
+pillar11660	GeneRax_DL	success	other	0	0	0	0	0.2633996671065688	0.218103	11780096
+pillar11660	aioi_DTL	success	other	0	0	0	0	0.4030118337832391	0.386305	6225920
+pillar11660	aioi_DLX	success	other	0	0	0	0	0.6205642092972994	0.576823	7307264
+pillar11660	aioi_DL_neutral	success	other	0	0	0	0			
+pillar11660	aioi_DL_synteny	success	other	0	0	0	0	0.7433677511289716	0.684812	44433408
+pillar11660	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar11660	aioi_DTL_synteny	success	other	0	0	0	0	0.7836817088536918	0.7218549999999999	44433408
+pillar11660	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar11660	aioi_DTLX_synteny	success	other	0	0	0	0	1.0518066249787807	0.9647830000000001	44433408
+pillar11854	aioi_DTL	success	other	0	0	0	1	0.754189542029053	0.729989	9863168
+pillar11854	aioi_DLX	success	other	0	0	0	1	1.9364518336951733	1.8629919999999998	11272192
+pillar11854	aioi_DTLX	success	other	0	0	0	1	1.6922866669483483	1.6165939999999999	11157504
+pillar11854	GeneRax_DTL	success	other	0	0	0	1	0.9702591658569872	0.7194429999999999	13172736
+pillar11854	GeneRax_DL	success	other	0	0	0	1	0.8377527091652155	0.743393	13107200
+pillar11854	aioi_DL	success	other	0	0	0	1	1.155164792202413	1.080545	8978432
+pillar11854	aioi_DL_neutral	success	other	0	0	0	1			
+pillar11854	aioi_DL_synteny	success	other	0	0	0	1	1.5227795829996467	1.4119329999999999	44974080
+pillar11854	aioi_DTL_neutral	success	other	0	0	0	1			
+pillar11854	aioi_DTL_synteny	success	other	0	0	0	1	1.1199378338642418	1.06063	44974080
+pillar11854	aioi_DTLX_neutral	success	other	0	0	0	1			
+pillar11854	aioi_DTLX_synteny	success	other	0	0	0	1	2.062474208883941	1.9500669999999998	44974080
+pillar11860	aioi_DLX	success	D	0	0	0	0	0.8690427499823272	0.832208	9158656
+pillar11860	aioi_DTL	success	D	0	0	0	0	0.38835645793005824	0.35642199999999996	7897088
+pillar11860	GeneRax_DL	success	D	0	0	0	0	0.4934576670639217	0.43142499999999995	11993088
+pillar11860	aioi_DL	success	D	0	0	0	0	0.4475423754192889	0.40544600000000003	8175616
+pillar11860	aioi_DTLX	success	D	0	0	0	0	0.8753333343192935	0.830101	8667136
+pillar11860	GeneRax_DTL	success	D	0	0	0	0	0.7401083749718964	0.505961	12009472
+pillar11860	aioi_DL_neutral	success	D	0	0	0	0			
+pillar11860	aioi_DL_synteny	success	D	0	0	0	0	0.8890797095373273	0.798496	45367296
+pillar11860	aioi_DTL_neutral	success	D	0	0	0	0			
+pillar11860	aioi_DTL_synteny	success	D	0	0	0	0	0.8259405000135303	0.7490519999999998	45367296
+pillar11860	aioi_DTLX_neutral	success	D	0	0	0	0			
+pillar11860	aioi_DTLX_synteny	success	D	0	0	0	0	1.3108082921244204	1.220952	45367296
+pillar12044	aioi_DLX	success	other	0	0	0	0	0.7496267082169652	0.696499	9093120
+pillar12044	GeneRax_DTL	success	other	0	0	0	0	0.34542737482115626	0.29196999999999995	12615680
+pillar12044	aioi_DTLX	success	other	0	0	0	0	0.7318099173717201	0.7015440000000001	8945664
+pillar12044	GeneRax_DL	success	other	0	0	0	0	0.49042266700416803	0.295172	12582912
+pillar12044	aioi_DL	success	other	0	0	0	0	0.35260537499561906	0.313623	8093696
+pillar12044	aioi_DTL	success	other	0	0	0	0	0.31225541699677706	0.300855	8470528
+pillar12044	aioi_DL_neutral	success	other	0	0	0	0			
+pillar12044	aioi_DL_synteny	success	other	0	0	0	0	0.7804469158872962	0.6584589999999999	45809664
+pillar12044	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar12044	aioi_DTL_synteny	success	other	0	0	0	0	0.739575625397265	0.643654	45809664
+pillar12044	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar12044	aioi_DTLX_synteny	success	other	0	0	0	0	1.1659857514314353	1.04331	45809664
+pillar12353	aioi_DL	success	other	0	0	0	0	3.5074608330614865	3.40399	19234816
+pillar12353	aioi_DLX	success	other	0	0	0	0	7.498740000184625	7.300451	20594688
+pillar12353	GeneRax_DL	success	other	0	0	0	0	3.290265958290547	3.330635	14647296
+pillar12353	aioi_DTL	success	other	0	0	0	0	3.4331060419790447	3.3319199999999998	18464768
+pillar12353	GeneRax_DTL	success	other	0	0	0	0	3.3956747921183705	3.453722	14614528
+pillar12353	aioi_DTLX	success	other	0	0	0	0	7.185316000133753	7.1628490000000005	18956288
+pillar12353	aioi_DL_neutral	success	other	0	0	0	0			
+pillar12353	aioi_DL_synteny	success	other	0	0	0	0	4.059709082823247	3.8618319999999997	44744704
+pillar12353	aioi_DTL_neutral	success	other	0	0	0	0			
+pillar12353	aioi_DTL_synteny	success	other	0	0	0	0	3.9845747090876102	3.790069	44744704
+pillar12353	aioi_DTLX_neutral	success	other	0	0	0	0			
+pillar12353	aioi_DTLX_synteny	success	other	0	0	0	0	7.7351453341543674	7.619563	44744704
+pillar12364	aioi_DTL	success	D	1	0	0	1	0.268414500169456	0.256745	7520256
+pillar12364	aioi_DL	success	D	1	0	0	1	0.2440160419791937	0.239785	7389184
+pillar12364	aioi_DLX	success	D	1	0	0	1	0.5908847497776151	0.561778	8634368
+pillar12364	aioi_DTLX	success	D	1	0	0	1	0.6402289173565805	0.5999709999999999	8617984
+pillar12364	GeneRax_DTL	success	D	1	0	0	1	0.46195583371445537	0.45679899999999996	12042240
+pillar12364	GeneRax_DL	success	D	1	0	0	1	0.5086300000548363	0.47191099999999997	11993088
+pillar12364	aioi_DL_neutral	success	D	1	0	0	1			
+pillar12364	aioi_DL_synteny	success	D	1	0	0	1	0.6813112921081483	0.628872	44564480
+pillar12364	aioi_DTL_neutral	success	D	1	0	0	1			
+pillar12364	aioi_DTL_synteny	success	D	1	0	0	1	0.7060588765889406	0.6465	44564480
+pillar12364	aioi_DTLX_neutral	success	D	1	0	0	1			
+pillar12364	aioi_DTLX_synteny	success	D	1	0	0	1	1.0784968347288668	0.9893469999999999	44564480

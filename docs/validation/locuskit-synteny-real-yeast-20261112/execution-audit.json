@@ -1,0 +1,12 @@
+{
+  "members": 4110,
+  "sha256": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b",
+  "bytes": 11230849,
+  "verified_pair_scores": 6216,
+  "max_aioi_likelihood_evaluations": 213106,
+  "anchors": {
+    "D_unlabeled": 12,
+    "other_unlabeled": 127,
+    "other_correct": 19
+  }
+}

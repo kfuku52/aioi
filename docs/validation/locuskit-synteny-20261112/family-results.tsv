@@ -1,0 +1,1329 @@
+family	stratum	method	status	anchor	heldout_tp	heldout_fp	heldout_fn	heldout_tn	wall_s	cpu_s	peak_rss_bytes
+sim-000	sim_full_conserved	GeneRax_DL	success	other	0	0	0	6	0.07983849989250302	0.06865299999999999	11681792
+sim-000	sim_full_conserved	aioi_DTLX	success	other	0	0	0	6	0.10966233303770423	0.10563600000000001	5898240
+sim-000	sim_full_conserved	aioi_DLX	success	other	0	0	0	6	0.09111658297479153	0.08764	5783552
+sim-000	sim_full_conserved	aioi_DTL	success	other	0	0	0	6	0.0486694579012692	0.04119199999999999	5308416
+sim-000	sim_full_conserved	GeneRax_DTL	success	other	0	0	0	6	0.10489679081365466	0.083149	11763712
+sim-000	sim_full_conserved	aioi_DL	success	other	0	0	0	6	0.041035457979887724	0.037373	5390336
+sim-000	sim_full_conserved	DTLX_neutral	success	other	0	0	0	6			
+sim-000	sim_full_conserved	DTLX_synteny	success	other	0	0	0	6	0.23666137363761663	0.20174	26279936
+sim-001	sim_full_conserved	aioi_DLX	success	D	4	0	4	2	0.15810216683894396	0.151539	6307840
+sim-001	sim_full_conserved	GeneRax_DL	success	D	4	0	4	2	0.11198870837688446	0.08685399999999999	11632640
+sim-001	sim_full_conserved	aioi_DTLX	success	D	4	0	4	2	0.19672516593709588	0.188004	6291456
+sim-001	sim_full_conserved	GeneRax_DTL	success	D	7	0	1	2	0.12294175010174513	0.099712	11665408
+sim-001	sim_full_conserved	aioi_DTL	success	D	4	0	4	2	0.07655679201707244	0.072952	5423104
+sim-001	sim_full_conserved	aioi_DL	success	D	4	0	4	2	0.07386658387258649	0.066992	5685248
+sim-001	sim_full_conserved	DTLX_neutral	success	D	4	0	4	2			
+sim-001	sim_full_conserved	DTLX_synteny	success	D	4	0	4	2	0.319257166236639	0.282601	26017792
+sim-002	sim_full_conserved	GeneRax_DL	success	D	11	0	3	7	0.10829404089599848	0.09913	11796480
+sim-002	sim_full_conserved	aioi_DL	success	D	11	0	3	7	0.08906533382833004	0.085535	6225920
+sim-002	sim_full_conserved	aioi_DTL	success	D	0	0	14	7	0.07441004225984216	0.069696	6373376
+sim-002	sim_full_conserved	aioi_DLX	success	D	10	0	4	7	0.2130218748934567	0.20510599999999998	7569408
+sim-002	sim_full_conserved	aioi_DTLX	success	D	0	0	14	7	0.21049479162320495	0.20035799999999998	7372800
+sim-002	sim_full_conserved	GeneRax_DTL	success	D	10	0	4	7	0.14482479076832533	0.115128	11878400
+sim-002	sim_full_conserved	DTLX_neutral	success	D	0	0	14	7			
+sim-002	sim_full_conserved	DTLX_synteny	success	D	10	0	4	7	0.3244929574429989	0.291043	26443776
+sim-003	sim_full_conserved	GeneRax_DL	success	D	1	6	0	3	0.0950099159963429	0.08204	11730944
+sim-003	sim_full_conserved	aioi_DL	success	D	1	6	0	3	0.058538082987070084	0.055645999999999994	5734400
+sim-003	sim_full_conserved	aioi_DTL	success	D	1	0	0	9	0.05861629219725728	0.054255	5586944
+sim-003	sim_full_conserved	aioi_DLX	success	D	1	6	0	3	0.10363999987021089	0.096696	6750208
+sim-003	sim_full_conserved	GeneRax_DTL	success	D	1	0	0	9	0.13165341690182686	0.09618199999999999	11780096
+sim-003	sim_full_conserved	aioi_DTLX	success	D	1	0	0	9	0.14926758268848062	0.142671	6356992
+sim-003	sim_full_conserved	DTLX_neutral	success	D	1	0	0	9			
+sim-003	sim_full_conserved	DTLX_synteny	success	D	1	0	0	9	0.2657419564202428	0.235929	26558464
+sim-004	sim_full_conserved	aioi_DLX	success	D	5	4	1	5	0.1529709999449551	0.145177	7421952
+sim-004	sim_full_conserved	aioi_DTLX	success	D	5	4	1	5	0.16170370811596513	0.152717	7143424
+sim-004	sim_full_conserved	GeneRax_DL	success	D	5	8	1	1	0.1310393330641091	0.101658	11796480
+sim-004	sim_full_conserved	aioi_DL	success	D	5	8	1	1	0.07124812481924891	0.066074	6438912
+sim-004	sim_full_conserved	GeneRax_DTL	success	D	5	0	1	9	0.1248912918381393	0.096662	11829248
+sim-004	sim_full_conserved	aioi_DTL	success	D	5	4	1	5	0.059353332966566086	0.053103	5865472
+sim-004	sim_full_conserved	DTLX_neutral	success	D	5	4	1	5			
+sim-004	sim_full_conserved	DTLX_synteny	success	D	5	4	1	5	0.2580276648513973	0.237263	26574848
+sim-005	sim_full_conserved	GeneRax_DL	success	D	3	0	1	17	0.1516214581206441	0.11551399999999999	11845632
+sim-005	sim_full_conserved	aioi_DTLX	success	D	3	4	1	13	0.24344091676175594	0.236528	7487488
+sim-005	sim_full_conserved	aioi_DTL	success	D	3	4	1	13	0.0955416252836585	0.09092399999999999	6144000
+sim-005	sim_full_conserved	aioi_DL	success	D	3	0	1	17	0.11040570912882686	0.103565	6324224
+sim-005	sim_full_conserved	GeneRax_DTL	success	D	3	4	1	13	0.1266062082722783	0.107898	11894784
+sim-005	sim_full_conserved	aioi_DLX	success	D	3	0	1	17	0.22154549974948168	0.21132599999999999	7569408
+sim-005	sim_full_conserved	DTLX_neutral	success	D	3	4	1	13			
+sim-005	sim_full_conserved	DTLX_synteny	success	D	3	4	1	13	0.33953270968049765	0.318828	26263552
+sim-006	sim_full_conserved	aioi_DL	success	other	8	10	0	3	0.11079945927485824	0.10286699999999999	6651904
+sim-006	sim_full_conserved	GeneRax_DL	success	other	8	10	0	3	0.12313737533986568	0.103574	11780096
+sim-006	sim_full_conserved	aioi_DTL	success	other	4	0	4	13	0.08618316613137722	0.081049	6356992
+sim-006	sim_full_conserved	GeneRax_DTL	success	other	4	0	4	13	0.1326123750768602	0.10391199999999999	11796480
+sim-006	sim_full_conserved	aioi_DLX	success	other	6	8	2	5	0.22044345829635859	0.212216	7520256
+sim-006	sim_full_conserved	aioi_DTLX	success	other	4	0	4	13	0.24534700019285083	0.230262	7421952
+sim-006	sim_full_conserved	DTLX_neutral	success	other	4	0	4	13			
+sim-006	sim_full_conserved	DTLX_synteny	success	other	4	0	4	13	0.3389040417969227	0.314465	26460160
+sim-007	sim_full_conserved	GeneRax_DTL	success	D	27	0	1	8	0.14300716714933515	0.129774	11960320
+sim-007	sim_full_conserved	aioi_DTLX	success	D	28	0	0	8	0.22301375027745962	0.217412	7716864
+sim-007	sim_full_conserved	aioi_DLX	success	D	22	0	6	8	0.48147441586479545	0.466065	8126464
+sim-007	sim_full_conserved	aioi_DL	success	D	22	0	6	8	0.1951187918893993	0.18464	7143424
+sim-007	sim_full_conserved	aioi_DTL	success	D	27	0	1	8	0.12211245764046907	0.117031	6717440
+sim-007	sim_full_conserved	GeneRax_DL	success	D	22	0	6	8	0.1606479580514133	0.138324	11894784
+sim-007	sim_full_conserved	DTLX_neutral	success	D	28	0	0	8			
+sim-007	sim_full_conserved	DTLX_synteny	success	D	28	0	0	8	0.3264972921460867	0.30235599999999996	26066944
+sim-008	sim_full_conserved	aioi_DL	success	D	3	2	1	4	0.06294554192572832	0.058253	5652480
+sim-008	sim_full_conserved	aioi_DTL	success	D	4	0	0	6	0.05027062492445111	0.044098	5619712
+sim-008	sim_full_conserved	GeneRax_DTL	success	D	0	0	4	6	0.11891983402892947	0.088501	11747328
+sim-008	sim_full_conserved	aioi_DLX	success	D	3	0	1	6	0.1111083747819066	0.10109199999999999	6651904
+sim-008	sim_full_conserved	GeneRax_DL	success	D	3	2	1	4	0.10733129223808646	0.088618	11730944
+sim-008	sim_full_conserved	aioi_DTLX	success	D	4	0	0	6	0.12630545860156417	0.122212	6537216
+sim-008	sim_full_conserved	DTLX_neutral	success	D	4	0	0	6			
+sim-008	sim_full_conserved	DTLX_synteny	success	D	4	0	0	6	0.21232412569224834	0.20056200000000002	25493504
+sim-009	sim_full_conserved	aioi_DTL	success	D	1	0	0	14	0.05791225004941225	0.052271	5799936
+sim-009	sim_full_conserved	aioi_DLX	success	D	1	0	0	14	0.151573084294796	0.145245	7028736
+sim-009	sim_full_conserved	GeneRax_DL	success	D	1	2	0	12	0.11572850029915571	0.102184	11780096
+sim-009	sim_full_conserved	aioi_DL	success	D	1	2	0	12	0.0775421247817576	0.06650199999999999	6111232
+sim-009	sim_full_conserved	GeneRax_DTL	success	D	1	0	0	14	0.11136699980124831	0.095915	11812864
+sim-009	sim_full_conserved	aioi_DTLX	success	D	1	0	0	14	0.13184512499719858	0.121834	7045120
+sim-009	sim_full_conserved	DTLX_neutral	success	D	1	0	0	14			
+sim-009	sim_full_conserved	DTLX_synteny	success	D	1	0	0	14	0.22825529193505645	0.203759	26394624
+sim-010	sim_full_conserved	aioi_DTL	success	D	5	6	1	9	0.10610745893791318	0.098465	6307840
+sim-010	sim_full_conserved	GeneRax_DL	success	D	6	0	0	15	0.13029883429408073	0.11545899999999999	11894784
+sim-010	sim_full_conserved	aioi_DL	success	D	6	0	0	15	0.10106941685080528	0.09294899999999999	6356992
+sim-010	sim_full_conserved	aioi_DTLX	success	D	5	6	1	9	0.22645225003361702	0.218075	7372800
+sim-010	sim_full_conserved	aioi_DLX	success	D	6	0	0	15	0.22413795813918114	0.218143	7520256
+sim-010	sim_full_conserved	GeneRax_DTL	success	D	5	6	1	9	0.12427975004538894	0.111205	11845632
+sim-010	sim_full_conserved	DTLX_neutral	success	D	5	6	1	9			
+sim-010	sim_full_conserved	DTLX_synteny	success	D	5	6	1	9	0.31912058452144265	0.299149	26099712
+sim-011	sim_full_conserved	aioi_DLX	success	D	2	0	0	13	0.15621316665783525	0.14719000000000002	6750208
+sim-011	sim_full_conserved	aioi_DL	success	D	2	0	0	13	0.06608629180118442	0.062099	5865472
+sim-011	sim_full_conserved	GeneRax_DL	success	D	2	0	0	13	0.1322770002298057	0.107814	11747328
+sim-011	sim_full_conserved	GeneRax_DTL	success	D	2	0	0	13	0.12386225024238229	0.10956199999999999	11796480
+sim-011	sim_full_conserved	aioi_DTL	success	D	2	0	0	13	0.09008087497204542	0.08344	5816320
+sim-011	sim_full_conserved	aioi_DTLX	success	D	2	0	0	13	0.19349908269941807	0.18750399999999998	7045120
+sim-011	sim_full_conserved	DTLX_neutral	success	D	2	0	0	13			
+sim-011	sim_full_conserved	DTLX_synteny	success	D	2	0	0	13	0.28605483332648873	0.27003099999999997	25821184
+sim-012	sim_full_conserved	aioi_DL	success	D	0	2	0	4	0.039394999854266644	0.034122	5373952
+sim-012	sim_full_conserved	aioi_DTL	success	D	0	0	0	6	0.04117974964901805	0.037952	5390336
+sim-012	sim_full_conserved	aioi_DTLX	success	D	0	0	0	6	0.11476570786908269	0.10857499999999999	5980160
+sim-012	sim_full_conserved	aioi_DLX	success	D	0	2	0	4	0.08416799968108535	0.078733	5881856
+sim-012	sim_full_conserved	GeneRax_DTL	success	D	0	0	0	6	0.08711641700938344	0.07304999999999999	11665408
+sim-012	sim_full_conserved	GeneRax_DL	success	D	0	2	0	4	0.09342520823702216	0.074764	11616256
+sim-012	sim_full_conserved	DTLX_neutral	success	D	0	0	0	6			
+sim-012	sim_full_conserved	DTLX_synteny	success	D	0	0	0	6	0.20450512506067753	0.188469	25821184
+sim-013	sim_full_conserved	GeneRax_DL	success	D	2	0	0	4	0.09671562490984797	0.08205799999999999	11681792
+sim-013	sim_full_conserved	GeneRax_DTL	success	D	2	0	0	4	0.10019291704520583	0.084773	11698176
+sim-013	sim_full_conserved	aioi_DL	success	D	2	0	0	4	0.04913062509149313	0.045911	5242880
+sim-013	sim_full_conserved	aioi_DTL	success	D	2	0	0	4	0.05416058283299208	0.049898	5357568
+sim-013	sim_full_conserved	aioi_DTLX	success	D	2	0	0	4	0.1378042078576982	0.129116	5832704
+sim-013	sim_full_conserved	aioi_DLX	success	D	2	0	0	4	0.10646683303639293	0.10153899999999999	5701632
+sim-013	sim_full_conserved	DTLX_neutral	success	D	2	0	0	4			
+sim-013	sim_full_conserved	DTLX_synteny	success	D	2	0	0	4	0.23332216683775187	0.213667	26181632
+sim-014	sim_full_conserved	GeneRax_DL	success	other	1	4	0	16	0.14453950012102723	0.11349199999999998	11862016
+sim-014	sim_full_conserved	aioi_DLX	success	other	1	4	0	16	0.2985554998740554	0.29211899999999996	7979008
+sim-014	sim_full_conserved	GeneRax_DTL	success	other	1	0	0	20	0.11936066579073668	0.10692099999999999	11878400
+sim-014	sim_full_conserved	aioi_DL	success	other	1	4	0	16	0.12877249997109175	0.12297999999999999	6635520
+sim-014	sim_full_conserved	aioi_DTLX	success	other	1	0	0	20	0.2289844579063356	0.217821	7553024
+sim-014	sim_full_conserved	aioi_DTL	success	other	1	0	0	20	0.08545420784503222	0.07939199999999999	6553600
+sim-014	sim_full_conserved	DTLX_neutral	success	other	1	0	0	20			
+sim-014	sim_full_conserved	DTLX_synteny	success	other	1	0	0	20	0.31867658300325274	0.299077	26411008
+sim-015	sim_full_conserved	aioi_DLX	success	D	5	8	0	8	0.29627604223787785	0.274745	7553024
+sim-015	sim_full_conserved	GeneRax_DL	success	D	5	13	0	3	0.12366512510925531	0.109804	11878400
+sim-015	sim_full_conserved	aioi_DTL	success	D	5	8	0	8	0.09261495806276798	0.08888299999999999	6406144
+sim-015	sim_full_conserved	aioi_DTLX	success	D	5	8	0	8	0.1616009590215981	0.15504099999999998	7274496
+sim-015	sim_full_conserved	aioi_DL	success	D	5	8	0	8	0.16450208285823464	0.156046	6520832
+sim-015	sim_full_conserved	GeneRax_DTL	success	D	5	8	0	8	0.13683700002729893	0.11357899999999999	11911168
+sim-015	sim_full_conserved	DTLX_neutral	success	D	5	8	0	8			
+sim-015	sim_full_conserved	DTLX_synteny	success	D	5	8	0	8	0.25215341662988067	0.236418	25460736
+sim-016	sim_full_conserved	aioi_DL	success	other	1	0	0	9	0.04390912503004074	0.040311999999999994	5668864
+sim-016	sim_full_conserved	GeneRax_DTL	success	other	1	0	0	9	0.10173349967226386	0.08685799999999999	11681792
+sim-016	sim_full_conserved	aioi_DLX	success	other	1	0	0	9	0.08278429182246327	0.07909	6455296
+sim-016	sim_full_conserved	aioi_DTLX	success	other	1	0	0	9	0.10690516605973244	0.10117699999999999	6504448
+sim-016	sim_full_conserved	GeneRax_DL	success	other	1	0	0	9	0.09372458280995488	0.082064	11681792
+sim-016	sim_full_conserved	aioi_DTL	success	other	1	0	0	9	0.05628529191017151	0.052483999999999996	5554176
+sim-016	sim_full_conserved	DTLX_neutral	success	other	1	0	0	9			
+sim-016	sim_full_conserved	DTLX_synteny	success	other	1	0	0	9	0.19939820701256394	0.18282299999999999	25804800
+sim-017	sim_full_conserved	GeneRax_DTL	success	other	1	0	4	1	0.12028799997642636	0.080051	11632640
+sim-017	sim_full_conserved	aioi_DTLX	success	other	0	0	5	1	0.1074810829013586	0.103124	6340608
+sim-017	sim_full_conserved	GeneRax_DL	success	other	3	0	2	1	0.0915804160758853	0.078717	11649024
+sim-017	sim_full_conserved	aioi_DL	success	other	3	0	2	1	0.048082792200148106	0.044001	5423104
+sim-017	sim_full_conserved	aioi_DTL	success	other	3	0	2	1	0.06135579198598862	0.057178	5455872
+sim-017	sim_full_conserved	aioi_DLX	success	other	2	0	3	1	0.08914483292028308	0.08087	6307840
+sim-017	sim_full_conserved	DTLX_neutral	success	other	0	0	5	1			
+sim-017	sim_full_conserved	DTLX_synteny	success	other	0	0	5	1	0.1994590419344604	0.18317899999999998	25837568
+sim-018	sim_full_conserved	aioi_DLX	success	D	12	10	0	6	0.3025468331761658	0.28284499999999996	7684096
+sim-018	sim_full_conserved	aioi_DL	success	D	7	0	5	16	0.17459683399647474	0.16996599999999998	6471680
+sim-018	sim_full_conserved	aioi_DTL	success	D	7	0	5	16	0.08713041618466377	0.082326	6504448
+sim-018	sim_full_conserved	aioi_DTLX	success	D	7	0	5	16	0.21770258294418454	0.20790499999999998	7438336
+sim-018	sim_full_conserved	GeneRax_DTL	success	D	0	0	12	16	0.14462050003930926	0.120889	11894784
+sim-018	sim_full_conserved	GeneRax_DL	success	D	7	7	5	9	0.14294991688802838	0.124051	11927552
+sim-018	sim_full_conserved	DTLX_neutral	success	D	7	0	5	16			
+sim-018	sim_full_conserved	DTLX_synteny	success	D	7	0	5	16	0.30709024984389544	0.288796	25657344
+sim-019	sim_full_conserved	aioi_DTL	success	D	4	0	10	14	0.10427479119971395	0.099365	6406144
+sim-019	sim_full_conserved	GeneRax_DL	success	D	10	5	4	9	0.14834391698241234	0.126073	11878400
+sim-019	sim_full_conserved	aioi_DTLX	success	D	10	3	4	11	0.19832341698929667	0.18867499999999998	7585792
+sim-019	sim_full_conserved	aioi_DL	success	D	10	5	4	9	0.12000824976712465	0.11330699999999999	6750208
+sim-019	sim_full_conserved	aioi_DLX	success	D	10	3	4	11	0.21316679194569588	0.20650499999999997	7651328
+sim-019	sim_full_conserved	GeneRax_DTL	success	D	4	6	10	8	0.13834787532687187	0.125373	11911168
+sim-019	sim_full_conserved	DTLX_neutral	success	D	10	3	4	11			
+sim-019	sim_full_conserved	DTLX_synteny	success	D	10	3	4	11	0.2998482920229435	0.27515399999999995	26460160
+sim-020	sim_full_conserved	aioi_DL	success	D	2	0	8	5	0.14643458323553205	0.141034	5980160
+sim-020	sim_full_conserved	aioi_DTL	success	D	2	0	8	5	0.16294862516224384	0.155078	5996544
+sim-020	sim_full_conserved	GeneRax_DTL	success	D	2	0	8	5	0.14456987520679832	0.12081	11829248
+sim-020	sim_full_conserved	aioi_DLX	success	D	2	0	8	5	0.21576533373445272	0.20739799999999997	7077888
+sim-020	sim_full_conserved	aioi_DTLX	success	D	2	0	8	5	0.2325322083197534	0.223097	7192576
+sim-020	sim_full_conserved	GeneRax_DL	success	D	2	0	8	5	0.13050070777535439	0.10809099999999999	11780096
+sim-020	sim_full_conserved	DTLX_neutral	success	D	2	0	8	5			
+sim-020	sim_full_conserved	DTLX_synteny	success	D	2	0	8	5	0.32709562545642257	0.30794299999999997	26427392
+sim-021	sim_full_conserved	GeneRax_DL	success	other	0	1	0	5	0.09909562487155199	0.07704599999999999	11583488
+sim-021	sim_full_conserved	GeneRax_DTL	success	other	0	0	0	6	0.09248487511649728	0.074308	11649024
+sim-021	sim_full_conserved	aioi_DLX	success	other	0	1	0	5	0.11375820823013783	0.105289	6111232
+sim-021	sim_full_conserved	aioi_DTLX	success	other	0	0	0	6	0.1095867920666933	0.10337999999999999	6029312
+sim-021	sim_full_conserved	aioi_DTL	success	other	0	0	0	6	0.041563499718904495	0.038037999999999995	5308416
+sim-021	sim_full_conserved	aioi_DL	success	other	0	1	0	5	0.06222691712900996	0.056926	5505024
+sim-021	sim_full_conserved	DTLX_neutral	success	other	0	0	0	6			
+sim-021	sim_full_conserved	DTLX_synteny	success	other	0	0	0	6	0.20967975025996566	0.18942799999999999	26492928
+sim-022	sim_full_conserved	aioi_DTL	success	other	1	0	0	9	0.0669932090677321	0.062657	5652480
+sim-022	sim_full_conserved	GeneRax_DL	success	other	1	0	0	9	0.09570595808327198	0.08314099999999999	11698176
+sim-022	sim_full_conserved	aioi_DL	success	other	1	0	0	9	0.05332095781341195	0.049012999999999994	5554176
+sim-022	sim_full_conserved	aioi_DTLX	success	other	1	0	0	9	0.16154624987393618	0.15435100000000002	6635520
+sim-022	sim_full_conserved	GeneRax_DTL	success	other	1	0	0	9	0.13020324986428022	0.105461	11780096
+sim-022	sim_full_conserved	aioi_DLX	success	other	1	0	0	9	0.12209912482649088	0.115308	6422528
+sim-022	sim_full_conserved	DTLX_neutral	success	other	1	0	0	9			
+sim-022	sim_full_conserved	DTLX_synteny	success	other	1	0	0	9	0.2539617498405278	0.23848200000000003	26247168
+sim-023	sim_full_conserved	aioi_DTL	success	D	14	0	0	22	0.09381179185584188	0.088418	6635520
+sim-023	sim_full_conserved	GeneRax_DTL	success	D	14	0	0	22	0.12400683388113976	0.108805	11862016
+sim-023	sim_full_conserved	aioi_DL	success	D	14	0	0	22	0.08960945811122656	0.08390199999999999	6717440
+sim-023	sim_full_conserved	aioi_DLX	success	D	14	0	0	22	0.2550310422666371	0.243422	8044544
+sim-023	sim_full_conserved	aioi_DTLX	success	D	14	0	0	22	0.26573204109445214	0.259247	8208384
+sim-023	sim_full_conserved	GeneRax_DL	success	D	14	0	0	22	0.12226316705346107	0.105802	11878400
+sim-023	sim_full_conserved	DTLX_neutral	success	D	14	0	0	22			
+sim-023	sim_full_conserved	DTLX_synteny	success	D	14	0	0	22	0.355191791895777	0.34077	26329088
+sim-024	sim_full_conserved	aioi_DTL	success	D	3	0	2	1	0.04306854214519262	0.036484	5160960
+sim-024	sim_full_conserved	aioi_DLX	success	D	5	0	0	1	0.0818987088277936	0.078472	5849088
+sim-024	sim_full_conserved	aioi_DTLX	success	D	3	0	2	1	0.11072170827537775	0.103507	5685248
+sim-024	sim_full_conserved	GeneRax_DL	success	D	5	0	0	1	0.12011420773342252	0.092552	11698176
+sim-024	sim_full_conserved	GeneRax_DTL	success	D	3	0	2	1	0.12208208302035928	0.10457799999999999	11681792
+sim-024	sim_full_conserved	aioi_DL	success	D	5	0	0	1	0.03949941694736481	0.035532	5292032
+sim-024	sim_full_conserved	DTLX_neutral	success	D	3	0	2	1			
+sim-024	sim_full_conserved	DTLX_synteny	success	D	3	0	2	1	0.19998954143375158	0.183604	25706496
+sim-025	sim_full_conserved	aioi_DL	success	D	1	3	0	6	0.0631131250411272	0.057696	5554176
+sim-025	sim_full_conserved	GeneRax_DL	success	D	1	3	0	6	0.1290603750385344	0.11005799999999999	11698176
+sim-025	sim_full_conserved	GeneRax_DTL	success	D	1	4	0	5	0.11645524995401502	0.09933499999999999	11747328
+sim-025	sim_full_conserved	aioi_DLX	success	D	1	3	0	6	0.1324825412593782	0.128493	6176768
+sim-025	sim_full_conserved	aioi_DTL	success	D	1	3	0	6	0.0658338749781251	0.062539	5505024
+sim-025	sim_full_conserved	aioi_DTLX	success	D	1	3	0	6	0.17289091600105166	0.16585599999999998	6422528
+sim-025	sim_full_conserved	DTLX_neutral	success	D	1	3	0	6			
+sim-025	sim_full_conserved	DTLX_synteny	success	D	1	3	0	6	0.27547420701012015	0.25376899999999997	26804224
+sim-026	sim_full_conserved	aioi_DL	success	D	2	0	2	2	0.061100874561816454	0.057876000000000004	5570560
+sim-026	sim_full_conserved	aioi_DTL	success	D	0	0	4	2	0.04999725008383393	0.046350999999999996	5308416
+sim-026	sim_full_conserved	GeneRax_DL	success	D	2	0	2	2	0.10057704197242856	0.08175099999999999	11681792
+sim-026	sim_full_conserved	aioi_DTLX	success	D	2	0	2	2	0.0937952920794487	0.090921	6225920
+sim-026	sim_full_conserved	aioi_DLX	success	D	2	0	2	2	0.09969762479886413	0.09561299999999999	6340608
+sim-026	sim_full_conserved	GeneRax_DTL	success	D	0	0	4	2	0.10372320795431733	0.082532	11681792
+sim-026	sim_full_conserved	DTLX_neutral	success	D	2	0	2	2			
+sim-026	sim_full_conserved	DTLX_synteny	success	D	2	0	2	2	0.18865600135177374	0.176251	26148864
+sim-027	sim_full_conserved	GeneRax_DTL	success	D	1	1	1	3	0.09952204208821058	0.08022	11649024
+sim-027	sim_full_conserved	aioi_DTL	success	D	1	1	1	3	0.04563945811241865	0.042367	5373952
+sim-027	sim_full_conserved	aioi_DL	success	D	2	2	0	2	0.040142124984413385	0.037593	5423104
+sim-027	sim_full_conserved	GeneRax_DL	success	D	2	3	0	1	0.10650791740044951	0.08477599999999999	11632640
+sim-027	sim_full_conserved	aioi_DTLX	success	D	1	1	1	3	0.11662679119035602	0.110096	6012928
+sim-027	sim_full_conserved	aioi_DLX	success	D	2	2	0	2	0.10256962524726987	0.09637499999999999	6275072
+sim-027	sim_full_conserved	DTLX_neutral	success	D	1	1	1	3			
+sim-027	sim_full_conserved	DTLX_synteny	success	D	1	1	1	3	0.20281937392428517	0.18852799999999997	26198016
+sim-028	sim_full_conserved	aioi_DL	success	D	3	14	0	11	0.14867737516760826	0.142711	6815744
+sim-028	sim_full_conserved	GeneRax_DTL	success	D	3	0	0	25	0.12941845785826445	0.11619299999999999	11812864
+sim-028	sim_full_conserved	aioi_DLX	success	D	3	12	0	13	0.2511992920190096	0.240063	7815168
+sim-028	sim_full_conserved	GeneRax_DL	success	D	3	18	0	7	0.13941012509167194	0.128908	11812864
+sim-028	sim_full_conserved	aioi_DTL	success	D	3	0	0	25	0.08177316701039672	0.075455	6602752
+sim-028	sim_full_conserved	aioi_DTLX	success	D	3	0	0	25	0.23489091591909528	0.22952999999999998	7667712
+sim-028	sim_full_conserved	DTLX_neutral	success	D	3	0	0	25			
+sim-028	sim_full_conserved	DTLX_synteny	success	D	3	0	0	25	0.3296630820259452	0.31409	25837568
+sim-029	sim_full_conserved	aioi_DLX	success	D	2	0	0	4	0.08081558393314481	0.07684	5586944
+sim-029	sim_full_conserved	aioi_DTLX	success	D	2	0	0	4	0.1083124172873795	0.103804	5701632
+sim-029	sim_full_conserved	GeneRax_DL	success	D	2	0	0	4	0.08317366568371654	0.067676	11649024
+sim-029	sim_full_conserved	GeneRax_DTL	success	D	2	0	0	4	0.10187229234725237	0.075889	11649024
+sim-029	sim_full_conserved	aioi_DTL	success	D	2	0	0	4	0.04048491641879082	0.036996	5275648
+sim-029	sim_full_conserved	aioi_DL	success	D	2	0	0	4	0.039803499821573496	0.035327	5324800
+sim-029	sim_full_conserved	DTLX_neutral	success	D	2	0	0	4			
+sim-029	sim_full_conserved	DTLX_synteny	success	D	2	0	0	4	0.2030538758262992	0.1886	25559040
+sim-030	sim_full_noisy	GeneRax_DTL	success	other	3	0	9	3	0.11236158292740583	0.09251199999999998	11796480
+sim-030	sim_full_noisy	aioi_DTLX	success	other	6	1	6	2	0.15054408414289355	0.142429	7110656
+sim-030	sim_full_noisy	aioi_DLX	success	other	3	2	9	1	0.13429170800372958	0.13022199999999998	6848512
+sim-030	sim_full_noisy	aioi_DTL	success	other	6	1	6	2	0.07604633271694183	0.072408	5718016
+sim-030	sim_full_noisy	aioi_DL	success	other	3	2	9	1	0.07178558316081762	0.065205	5914624
+sim-030	sim_full_noisy	GeneRax_DL	success	other	3	2	9	1	0.1093010832555592	0.09515399999999999	11780096
+sim-030	sim_full_noisy	DTLX_neutral	success	other	6	1	6	2			
+sim-030	sim_full_noisy	DTLX_synteny	success	other	6	1	6	2	0.24077095929533243	0.224142	26017792
+sim-031	sim_full_noisy	aioi_DTL	success	other	1	0	1	8	0.08393099997192621	0.079833	5603328
+sim-031	sim_full_noisy	aioi_DTLX	success	other	1	0	1	8	0.205485959071666	0.19630099999999998	6504448
+sim-031	sim_full_noisy	GeneRax_DTL	success	other	1	0	1	8	0.11171366693452	0.101474	11730944
+sim-031	sim_full_noisy	aioi_DL	success	other	1	0	1	8	0.07986408285796642	0.074799	5668864
+sim-031	sim_full_noisy	aioi_DLX	success	other	1	0	1	8	0.1800594162195921	0.17038399999999998	6356992
+sim-031	sim_full_noisy	GeneRax_DL	success	other	1	0	1	8	0.10033154115080833	0.081759	11698176
+sim-031	sim_full_noisy	DTLX_neutral	success	other	1	0	1	8			
+sim-031	sim_full_noisy	DTLX_synteny	success	other	1	0	1	8	0.2956550009548664	0.27952	25231360
+sim-032	sim_full_noisy	GeneRax_DL	success	other	10	5	2	19	0.12380074989050627	0.106906	11812864
+sim-032	sim_full_noisy	GeneRax_DTL	success	other	8	0	4	24	0.13494374975562096	0.11914299999999999	11878400
+sim-032	sim_full_noisy	aioi_DTLX	success	other	8	0	4	24	0.26862858422100544	0.25642	7749632
+sim-032	sim_full_noisy	aioi_DLX	success	other	10	5	2	19	0.287842458114028	0.28066199999999997	7831552
+sim-032	sim_full_noisy	aioi_DL	success	other	10	5	2	19	0.1188498749397695	0.112631	6881280
+sim-032	sim_full_noisy	aioi_DTL	success	other	8	0	4	24	0.0972230420447886	0.093856	6701056
+sim-032	sim_full_noisy	DTLX_neutral	success	other	8	0	4	24			
+sim-032	sim_full_noisy	DTLX_synteny	success	other	8	0	4	24	0.36090000020340085	0.33833799999999997	25985024
+sim-033	sim_full_noisy	aioi_DTLX	success	D	0	13	2	13	0.24503045808523893	0.234522	7684096
+sim-033	sim_full_noisy	GeneRax_DTL	success	D	0	0	2	26	0.13267808267846704	0.121479	11862016
+sim-033	sim_full_noisy	GeneRax_DL	success	D	1	15	1	11	0.1522854999639094	0.138259	11878400
+sim-033	sim_full_noisy	aioi_DLX	success	D	2	11	0	15	0.5698342081159353	0.562277	8060928
+sim-033	sim_full_noisy	aioi_DL	success	D	1	15	1	11	0.24556516716256738	0.224931	7340032
+sim-033	sim_full_noisy	aioi_DTL	success	D	0	12	2	14	0.1063655000180006	0.10088599999999999	6930432
+sim-033	sim_full_noisy	DTLX_neutral	success	D	0	13	2	13			
+sim-033	sim_full_noisy	DTLX_synteny	success	D	0	13	2	13	0.349049249663949	0.325434	26591232
+sim-034	sim_full_noisy	aioi_DTLX	success	D	10	0	0	5	0.16031441604718566	0.152564	6930432
+sim-034	sim_full_noisy	aioi_DTL	success	D	10	0	0	5	0.058683875016868114	0.054789	5881856
+sim-034	sim_full_noisy	aioi_DLX	success	D	7	0	3	5	0.12981391698122025	0.12567699999999998	6930432
+sim-034	sim_full_noisy	GeneRax_DTL	success	D	10	0	0	5	0.10981870768591762	0.09198999999999999	11747328
+sim-034	sim_full_noisy	GeneRax_DL	success	D	7	0	3	5	0.11104395892471075	0.09716	11681792
+sim-034	sim_full_noisy	aioi_DL	success	D	7	0	3	5	0.08142195828258991	0.077124	5881856
+sim-034	sim_full_noisy	DTLX_neutral	success	D	10	0	0	5			
+sim-034	sim_full_noisy	DTLX_synteny	success	D	10	0	0	5	0.2422324987128377	0.22792800000000002	25133056
+sim-035	sim_full_noisy	aioi_DTLX	success	D	15	6	2	5	0.26193212484940886	0.256131	7553024
+sim-035	sim_full_noisy	aioi_DLX	success	D	15	2	2	9	0.23087933333590627	0.225038	7487488
+sim-035	sim_full_noisy	GeneRax_DL	success	D	16	3	1	8	0.11957733426243067	0.105655	11796480
+sim-035	sim_full_noisy	aioi_DL	success	D	16	3	1	8	0.0909503330476582	0.087184	6717440
+sim-035	sim_full_noisy	aioi_DTL	success	D	5	3	12	8	0.13176904106512666	0.12761	6684672
+sim-035	sim_full_noisy	GeneRax_DTL	success	D	5	3	12	8	0.13493150006979704	0.11835299999999999	11878400
+sim-035	sim_full_noisy	DTLX_neutral	success	D	15	6	2	5			
+sim-035	sim_full_noisy	DTLX_synteny	success	D	15	6	2	5	0.3483295408077538	0.332684	25657344
+sim-036	sim_full_noisy	aioi_DTL	success	other	1	0	2	3	0.042201957665383816	0.039146999999999994	5210112
+sim-036	sim_full_noisy	aioi_DLX	success	other	1	0	2	3	0.07944929087534547	0.075315	5652480
+sim-036	sim_full_noisy	aioi_DL	success	other	1	0	2	3	0.036217540968209505	0.03181	5275648
+sim-036	sim_full_noisy	GeneRax_DL	success	other	1	0	2	3	0.09130066586658359	0.076984	11616256
+sim-036	sim_full_noisy	GeneRax_DTL	success	other	1	0	2	3	0.0987216248176992	0.08003099999999999	11681792
+sim-036	sim_full_noisy	aioi_DTLX	success	other	1	0	2	3	0.11394408298656344	0.097849	5799936
+sim-036	sim_full_noisy	DTLX_neutral	success	other	1	0	2	3			
+sim-036	sim_full_noisy	DTLX_synteny	success	other	1	0	2	3	0.215509083122015	0.178352	26181632
+sim-037	sim_full_noisy	GeneRax_DTL	success	D	9	0	23	13	0.12150370888411999	0.10930799999999999	11894784
+sim-037	sim_full_noisy	GeneRax_DL	success	D	32	3	0	10	0.15999216632917523	0.143195	11927552
+sim-037	sim_full_noisy	aioi_DLX	success	D	32	3	0	10	0.5912176659330726	0.569885	8798208
+sim-037	sim_full_noisy	aioi_DTLX	success	D	32	0	0	13	0.2815407500602305	0.275817	8011776
+sim-037	sim_full_noisy	aioi_DL	success	D	32	3	0	10	0.29574825009331107	0.28726799999999997	7815168
+sim-037	sim_full_noisy	aioi_DTL	success	D	32	0	0	13	0.09971299953758717	0.093918	6963200
+sim-037	sim_full_noisy	DTLX_neutral	success	D	32	0	0	13			
+sim-037	sim_full_noisy	DTLX_synteny	success	D	32	0	0	13	0.37334995763376355	0.355677	25952256
+sim-038	sim_full_noisy	aioi_DL	success	other	2	2	2	4	0.050261666998267174	0.042878	5799936
+sim-038	sim_full_noisy	aioi_DTLX	success	other	0	0	4	6	0.15392874972894788	0.142225	6701056
+sim-038	sim_full_noisy	GeneRax_DTL	success	other	0	0	4	6	0.10163083393126726	0.081532	11763712
+sim-038	sim_full_noisy	aioi_DLX	success	other	1	1	3	5	0.11306183272972703	0.10464299999999999	6750208
+sim-038	sim_full_noisy	GeneRax_DL	success	other	2	2	2	4	0.10394033323973417	0.081321	11714560
+sim-038	sim_full_noisy	aioi_DTL	success	other	0	0	4	6	0.05541712511330843	0.051124	5816320
+sim-038	sim_full_noisy	DTLX_neutral	success	other	0	0	4	6			
+sim-038	sim_full_noisy	DTLX_synteny	success	other	0	0	4	6	0.24452762445434928	0.222267	25985024
+sim-039	sim_full_noisy	GeneRax_DTL	success	other	1	0	0	5	0.0985165829770267	0.07649999999999998	11665408
+sim-039	sim_full_noisy	aioi_DLX	success	other	1	1	0	4	0.07017512479797006	0.064177	6062080
+sim-039	sim_full_noisy	GeneRax_DL	success	other	1	1	0	4	0.1000635833479464	0.07135999999999999	11665408
+sim-039	sim_full_noisy	aioi_DTL	success	other	1	0	0	5	0.04323433293029666	0.038668999999999995	5275648
+sim-039	sim_full_noisy	aioi_DL	success	other	1	1	0	4	0.03768233396112919	0.034175	5275648
+sim-039	sim_full_noisy	aioi_DTLX	success	other	1	0	0	5	0.12127154227346182	0.116379	5996544
+sim-039	sim_full_noisy	DTLX_neutral	success	other	1	0	0	5			
+sim-039	sim_full_noisy	DTLX_synteny	success	other	1	0	0	5	0.21160145848989487	0.193293	25706496
+sim-040	sim_full_noisy	aioi_DTL	success	D	16	0	0	12	0.09428212512284517	0.08927199999999999	6406144
+sim-040	sim_full_noisy	aioi_DTLX	success	D	16	0	0	12	0.27791012497618794	0.269935	8028160
+sim-040	sim_full_noisy	GeneRax_DL	success	D	16	0	0	12	0.11407366581261158	0.100138	11862016
+sim-040	sim_full_noisy	GeneRax_DTL	success	D	16	0	0	12	0.12204370833933353	0.110322	11878400
+sim-040	sim_full_noisy	aioi_DLX	success	D	16	0	0	12	0.25264683412387967	0.243238	7962624
+sim-040	sim_full_noisy	aioi_DL	success	D	16	0	0	12	0.08956379117444158	0.084719	6569984
+sim-040	sim_full_noisy	DTLX_neutral	success	D	16	0	0	12			
+sim-040	sim_full_noisy	DTLX_synteny	success	D	16	0	0	12	0.36651545809581876	0.348736	25051136
+sim-041	sim_full_noisy	GeneRax_DL	success	D	8	8	0	5	0.1163163329474628	0.10520099999999999	11763712
+sim-041	sim_full_noisy	aioi_DLX	success	D	6	7	2	6	0.22470445791259408	0.21997299999999997	7651328
+sim-041	sim_full_noisy	aioi_DTL	success	D	0	0	8	13	0.0813361662440002	0.076942	6406144
+sim-041	sim_full_noisy	aioi_DTLX	success	D	8	4	0	9	0.19019720796495676	0.18254099999999998	7520256
+sim-041	sim_full_noisy	aioi_DL	success	D	8	8	0	5	0.106499542016536	0.101438	6553600
+sim-041	sim_full_noisy	GeneRax_DTL	success	D	0	0	8	13	0.1162835001014173	0.10119600000000001	11780096
+sim-041	sim_full_noisy	DTLX_neutral	success	D	8	4	0	9			
+sim-041	sim_full_noisy	DTLX_synteny	success	D	8	4	0	9	0.2798900417983532	0.259723	25772032
+sim-042	sim_full_noisy	aioi_DLX	success	other	6	2	12	8	0.49509333400055766	0.485465	8044544
+sim-042	sim_full_noisy	GeneRax_DTL	success	other	2	0	16	10	0.13351945811882615	0.11785699999999999	11927552
+sim-042	sim_full_noisy	aioi_DTL	success	other	2	0	16	10	0.11181162483990192	0.104768	6586368
+sim-042	sim_full_noisy	aioi_DL	success	other	6	2	12	8	0.20961108291521668	0.205333	6897664
+sim-042	sim_full_noisy	GeneRax_DL	success	other	6	2	12	8	0.13147358316928148	0.116427	11894784
+sim-042	sim_full_noisy	aioi_DTLX	success	other	2	0	16	10	0.2418537917546928	0.236471	7618560
+sim-042	sim_full_noisy	DTLX_neutral	success	other	2	0	16	10			
+sim-042	sim_full_noisy	DTLX_synteny	success	other	2	0	16	10	0.3311634995043278	0.31641199999999997	25821184
+sim-043	sim_full_noisy	GeneRax_DTL	success	other	8	0	10	10	0.11529950005933642	0.104883	11894784
+sim-043	sim_full_noisy	aioi_DLX	success	other	18	0	0	10	0.2873535417020321	0.280699	7766016
+sim-043	sim_full_noisy	aioi_DL	success	other	18	4	0	6	0.11639366624876857	0.111478	6864896
+sim-043	sim_full_noisy	GeneRax_DL	success	other	18	4	0	6	0.11537774978205562	0.10444899999999999	11878400
+sim-043	sim_full_noisy	aioi_DTL	success	other	3	0	15	10	0.23567058332264423	0.22980099999999998	6963200
+sim-043	sim_full_noisy	aioi_DTLX	success	other	18	0	0	10	0.4046803331002593	0.392239	8077312
+sim-043	sim_full_noisy	DTLX_neutral	success	other	18	0	0	10			
+sim-043	sim_full_noisy	DTLX_synteny	success	other	18	0	0	10	0.4925035834312439	0.469607	25772032
+sim-044	sim_full_noisy	aioi_DTL	success	other	3	0	0	7	0.04886395810171962	0.045855	5472256
+sim-044	sim_full_noisy	aioi_DLX	success	other	3	0	0	7	0.1023042076267302	0.09736399999999999	6045696
+sim-044	sim_full_noisy	GeneRax_DTL	success	other	3	0	0	7	0.10059162508696318	0.081802	11763712
+sim-044	sim_full_noisy	GeneRax_DL	success	other	3	0	0	7	0.08826820785179734	0.075074	11730944
+sim-044	sim_full_noisy	aioi_DL	success	other	3	0	0	7	0.045052374713122845	0.042038	5570560
+sim-044	sim_full_noisy	aioi_DTLX	success	other	3	0	0	7	0.13581141596660018	0.132237	6176768
+sim-044	sim_full_noisy	DTLX_neutral	success	other	3	0	0	7			
+sim-044	sim_full_noisy	DTLX_synteny	success	other	3	0	0	7	0.2209294573403895	0.211254	26329088
+sim-045	sim_full_noisy	aioi_DTLX	success	other	2	0	0	8	0.1557625001296401	0.152127	6127616
+sim-045	sim_full_noisy	GeneRax_DL	success	other	2	0	0	8	0.09465199988335371	0.083408	11681792
+sim-045	sim_full_noisy	aioi_DLX	success	other	2	0	0	8	0.1332803750410676	0.128943	6586368
+sim-045	sim_full_noisy	aioi_DTL	success	other	2	0	0	8	0.0658355001360178	0.05938399999999999	5472256
+sim-045	sim_full_noisy	GeneRax_DTL	success	other	2	0	0	8	0.11312716733664274	0.093254	11747328
+sim-045	sim_full_noisy	aioi_DL	success	other	2	0	0	8	0.08182758325710893	0.077391	5619712
+sim-045	sim_full_noisy	DTLX_neutral	success	other	2	0	0	8			
+sim-045	sim_full_noisy	DTLX_synteny	success	other	2	0	0	8	0.24496758310124278	0.231989	25591808
+sim-046	sim_full_noisy	aioi_DTL	success	D	4	0	0	6	0.047770833130925894	0.044344999999999996	5406720
+sim-046	sim_full_noisy	aioi_DL	success	D	4	0	0	6	0.0446064998395741	0.039441000000000004	5685248
+sim-046	sim_full_noisy	GeneRax_DL	success	D	4	0	0	6	0.11041516670957208	0.087018	11780096
+sim-046	sim_full_noisy	aioi_DLX	success	D	4	0	0	6	0.09930791705846786	0.094823	6307840
+sim-046	sim_full_noisy	GeneRax_DTL	success	D	4	3	0	3	0.0995500423014164	0.08580499999999999	11796480
+sim-046	sim_full_noisy	aioi_DTLX	success	D	4	0	0	6	0.13982695899903774	0.129906	6307840
+sim-046	sim_full_noisy	DTLX_neutral	success	D	4	0	0	6			
+sim-046	sim_full_noisy	DTLX_synteny	success	D	4	0	0	6	0.22595283389091492	0.206343	25706496
+sim-047	sim_full_noisy	aioi_DLX	success	D	2	4	1	3	0.17929466580972075	0.172031	6848512
+sim-047	sim_full_noisy	aioi_DL	success	D	2	3	1	4	0.08719237521290779	0.082078	5767168
+sim-047	sim_full_noisy	aioi_DTLX	success	D	0	0	3	7	0.12545183300971985	0.11980299999999999	6815744
+sim-047	sim_full_noisy	GeneRax_DL	success	D	2	3	1	4	0.11438887473195791	0.093363	11714560
+sim-047	sim_full_noisy	GeneRax_DTL	success	D	0	0	3	7	0.09574987506493926	0.08154	11780096
+sim-047	sim_full_noisy	aioi_DTL	success	D	0	0	3	7	0.06678249966353178	0.06377	5783552
+sim-047	sim_full_noisy	DTLX_neutral	success	D	0	0	3	7			
+sim-047	sim_full_noisy	DTLX_synteny	success	D	0	0	3	7	0.2144037908874452	0.19876	25903104
+sim-048	sim_full_noisy	aioi_DTL	success	other	1	0	0	5	0.04100920772179961	0.038013	5324800
+sim-048	sim_full_noisy	aioi_DTLX	success	other	1	0	0	5	0.11511162482202053	0.107053	6258688
+sim-048	sim_full_noisy	aioi_DLX	success	other	1	0	0	5	0.09210866736248136	0.085127	5816320
+sim-048	sim_full_noisy	GeneRax_DL	success	other	1	0	0	5	0.09147754218429327	0.0731	11681792
+sim-048	sim_full_noisy	aioi_DL	success	other	1	0	0	5	0.03770116716623306	0.034782	5308416
+sim-048	sim_full_noisy	GeneRax_DTL	success	other	1	0	0	5	0.08443749975413084	0.069106	11649024
+sim-048	sim_full_noisy	DTLX_neutral	success	other	1	0	0	5			
+sim-048	sim_full_noisy	DTLX_synteny	success	other	1	0	0	5	0.2044262085109949	0.189827	25673728
+sim-049	sim_full_noisy	aioi_DTL	success	D	0	0	5	1	0.043775999918580055	0.038937	5390336
+sim-049	sim_full_noisy	GeneRax_DL	success	D	1	0	4	1	0.08643150003626943	0.070718	11599872
+sim-049	sim_full_noisy	aioi_DLX	success	D	1	0	4	1	0.07571183331310749	0.071245	6029312
+sim-049	sim_full_noisy	aioi_DL	success	D	1	0	4	1	0.04024420818313956	0.037314	5373952
+sim-049	sim_full_noisy	GeneRax_DTL	success	D	0	0	5	1	0.08972391672432423	0.072727	11665408
+sim-049	sim_full_noisy	aioi_DTLX	success	D	0	0	5	1	0.08110458310693502	0.07822499999999999	6144000
+sim-049	sim_full_noisy	DTLX_neutral	success	D	0	0	5	1			
+sim-049	sim_full_noisy	DTLX_synteny	success	D	0	0	5	1	0.17561362404376268	0.16403199999999998	25952256
+sim-050	sim_full_noisy	aioi_DLX	success	other	10	0	4	7	0.197116666007787	0.19160699999999997	7454720
+sim-050	sim_full_noisy	aioi_DL	success	other	10	0	4	7	0.0933759999461472	0.08934399999999999	6406144
+sim-050	sim_full_noisy	aioi_DTL	success	other	8	0	6	7	0.08625375013798475	0.082055	6258688
+sim-050	sim_full_noisy	aioi_DTLX	success	other	8	0	6	7	0.22516816621646285	0.21780799999999997	7159808
+sim-050	sim_full_noisy	GeneRax_DTL	success	other	8	0	6	7	0.12702383287250996	0.107294	11845632
+sim-050	sim_full_noisy	GeneRax_DL	success	other	10	0	4	7	0.1286003328859806	0.102794	11862016
+sim-050	sim_full_noisy	DTLX_neutral	success	other	8	0	6	7			
+sim-050	sim_full_noisy	DTLX_synteny	success	other	8	0	6	7	0.31659504072740674	0.299969	25608192
+sim-051	sim_full_noisy	GeneRax_DTL	success	D	1	0	0	5	0.09212379204109311	0.069814	11616256
+sim-051	sim_full_noisy	aioi_DTLX	success	D	1	0	0	5	0.11933312518522143	0.11605	6012928
+sim-051	sim_full_noisy	aioi_DTL	success	D	1	0	0	5	0.046509750187397	0.043223	5275648
+sim-051	sim_full_noisy	aioi_DL	success	D	1	0	0	5	0.044496458023786545	0.039325	5357568
+sim-051	sim_full_noisy	GeneRax_DL	success	D	1	0	0	5	0.10252937534824014	0.074434	11632640
+sim-051	sim_full_noisy	aioi_DLX	success	D	1	0	0	5	0.09765704208984971	0.09170400000000001	5783552
+sim-051	sim_full_noisy	DTLX_neutral	success	D	1	0	0	5			
+sim-051	sim_full_noisy	DTLX_synteny	success	D	1	0	0	5	0.20787041680887341	0.194052	25673728
+sim-052	sim_full_noisy	aioi_DL	success		5	3	6	7	0.04710170812904835	0.044143999999999996	5619712
+sim-052	sim_full_noisy	GeneRax_DTL	success		6	4	5	6	0.09392312495037913	0.078517	11698176
+sim-052	sim_full_noisy	GeneRax_DL	success		5	3	6	7	0.09231599979102612	0.08066000000000001	11714560
+sim-052	sim_full_noisy	aioi_DLX	success		5	3	6	7	0.0923912082798779	0.085112	6619136
+sim-052	sim_full_noisy	aioi_DTLX	success		4	3	7	7	0.11535883275792003	0.109905	6930432
+sim-052	sim_full_noisy	aioi_DTL	success		6	4	5	6	0.049989666789770126	0.045474	5603328
+sim-052	sim_full_noisy	DTLX_neutral	success		4	3	7	7			
+sim-052	sim_full_noisy	DTLX_synteny	success		4	3	7	7	0.20388324838131666	0.18954900000000002	26247168
+sim-053	sim_full_noisy	GeneRax_DTL	success	other	4	2	0	4	0.11569891683757305	0.086736	11780096
+sim-053	sim_full_noisy	GeneRax_DL	success	other	4	0	0	6	0.11015975009649992	0.08624299999999999	11747328
+sim-053	sim_full_noisy	aioi_DTLX	success	other	4	2	0	4	0.13130945898592472	0.12675699999999998	6389760
+sim-053	sim_full_noisy	aioi_DLX	success	other	4	0	0	6	0.09946504095569253	0.093027	6635520
+sim-053	sim_full_noisy	aioi_DTL	success	other	4	2	0	4	0.05936816614121199	0.051753999999999994	5570560
+sim-053	sim_full_noisy	aioi_DL	success	other	4	0	0	6	0.06925108283758163	0.058418	5832704
+sim-053	sim_full_noisy	DTLX_neutral	success	other	4	2	0	4			
+sim-053	sim_full_noisy	DTLX_synteny	success	other	4	2	0	4	0.21956541715189815	0.20613799999999996	25542656
+sim-054	sim_full_noisy	aioi_DLX	success	D	6	0	0	22	0.18840379128232598	0.180507	7766016
+sim-054	sim_full_noisy	aioi_DL	success	D	6	0	0	22	0.07947062468156219	0.07232699999999999	6406144
+sim-054	sim_full_noisy	aioi_DTL	success	D	6	0	0	22	0.08326762495562434	0.07976699999999999	6569984
+sim-054	sim_full_noisy	aioi_DTLX	success	D	6	0	0	22	0.21782699972391129	0.21392999999999998	7847936
+sim-054	sim_full_noisy	GeneRax_DL	success	D	6	0	0	22	0.12912770779803395	0.113814	11894784
+sim-054	sim_full_noisy	GeneRax_DTL	success	D	6	0	0	22	0.12328283302485943	0.110539	11862016
+sim-054	sim_full_noisy	DTLX_neutral	success	D	6	0	0	22			
+sim-054	sim_full_noisy	DTLX_synteny	success	D	6	0	0	22	0.3064159997738898	0.29479999999999995	26279936
+sim-055	sim_full_noisy	aioi_DTLX	success	D	23	3	0	10	0.1912125418893993	0.178838	7995392
+sim-055	sim_full_noisy	aioi_DLX	success	D	14	7	9	6	0.2090073749423027	0.20283199999999998	7815168
+sim-055	sim_full_noisy	GeneRax_DL	success	D	23	8	0	5	0.11934295808896422	0.10827899999999999	11976704
+sim-055	sim_full_noisy	aioi_DL	success	D	18	7	5	6	0.08501762477681041	0.081357	7176192
+sim-055	sim_full_noisy	GeneRax_DTL	success	D	23	0	0	13	0.1334291249513626	0.121818	11960320
+sim-055	sim_full_noisy	aioi_DTL	success	D	23	0	0	13	0.08974775020033121	0.08452899999999999	7061504
+sim-055	sim_full_noisy	DTLX_neutral	success	D	23	3	0	10			
+sim-055	sim_full_noisy	DTLX_synteny	success	D	23	3	0	10	0.28036437556147575	0.257988	25772032
+sim-056	sim_full_noisy	GeneRax_DL	success	D	1	0	3	6	0.1374005419202149	0.09447499999999999	11730944
+sim-056	sim_full_noisy	aioi_DTL	success	D	1	0	3	6	0.07187887514010072	0.06559999999999999	5472256
+sim-056	sim_full_noisy	aioi_DL	success	D	1	0	3	6	0.05388549994677305	0.050129	5505024
+sim-056	sim_full_noisy	aioi_DTLX	success	D	1	0	3	6	0.14798229187726974	0.144333	6356992
+sim-056	sim_full_noisy	aioi_DLX	success	D	1	0	3	6	0.12766916630789638	0.12411900000000001	6307840
+sim-056	sim_full_noisy	GeneRax_DTL	success	D	1	0	3	6	0.10547520825639367	0.093709	11747328
+sim-056	sim_full_noisy	DTLX_neutral	success	D	1	0	3	6			
+sim-056	sim_full_noisy	DTLX_synteny	success	D	1	0	3	6	0.2322433339431882	0.220758	25903104
+sim-057	sim_full_noisy	aioi_DTLX	success	D	1	0	3	24	0.3201882094144821	0.31507	7667712
+sim-057	sim_full_noisy	GeneRax_DTL	success	D	1	0	3	24	0.14571800036355853	0.13610699999999998	11927552
+sim-057	sim_full_noisy	aioi_DTL	success	D	1	0	3	24	0.13161924993619323	0.12507	6701056
+sim-057	sim_full_noisy	aioi_DL	success	D	1	16	3	8	0.09002508409321308	0.085665	6668288
+sim-057	sim_full_noisy	GeneRax_DL	success	D	1	16	3	8	0.13856320781633258	0.12806599999999999	11894784
+sim-057	sim_full_noisy	aioi_DLX	success	D	1	16	3	8	0.2336536250077188	0.227638	7716864
+sim-057	sim_full_noisy	DTLX_neutral	success	D	1	0	3	24			
+sim-057	sim_full_noisy	DTLX_synteny	success	D	1	0	3	24	0.4070160845294595	0.39344	25624576
+sim-058	sim_full_noisy	aioi_DTLX	success	other	1	0	0	9	0.12699729204177856	0.120454	6340608
+sim-058	sim_full_noisy	GeneRax_DL	success	other	1	0	0	9	0.09695462509989738	0.08374699999999999	11681792
+sim-058	sim_full_noisy	aioi_DL	success	other	1	0	0	9	0.044126959051936865	0.041137999999999994	5554176
+sim-058	sim_full_noisy	GeneRax_DTL	success	other	1	0	0	9	0.08392216730862856	0.07373299999999999	11714560
+sim-058	sim_full_noisy	aioi_DTL	success	other	1	0	0	9	0.04926433274522424	0.044492	5472256
+sim-058	sim_full_noisy	aioi_DLX	success	other	1	0	0	9	0.09728250000625849	0.09351799999999999	6045696
+sim-058	sim_full_noisy	DTLX_neutral	success	other	1	0	0	9			
+sim-058	sim_full_noisy	DTLX_synteny	success	other	1	0	0	9	0.21603475091978908	0.200981	26230784
+sim-059	sim_full_noisy	GeneRax_DTL	success	other	3	0	0	12	0.12273795809596777	0.11041299999999998	11796480
+sim-059	sim_full_noisy	aioi_DL	success	other	3	0	0	12	0.07230200013145804	0.06876499999999999	5980160
+sim-059	sim_full_noisy	aioi_DTLX	success	other	3	0	0	12	0.20166125008836389	0.19383299999999998	7192576
+sim-059	sim_full_noisy	aioi_DTL	success	other	3	0	0	12	0.07272075023502111	0.069904	6012928
+sim-059	sim_full_noisy	aioi_DLX	success	other	3	0	0	12	0.16252687480300665	0.15861	6881280
+sim-059	sim_full_noisy	GeneRax_DL	success	other	3	0	0	12	0.11741562513634562	0.10539799999999999	11747328
+sim-059	sim_full_noisy	DTLX_neutral	success	other	3	0	0	12			
+sim-059	sim_full_noisy	DTLX_synteny	success	other	3	0	0	12	0.2985148332081735	0.278296	26443776
+sim-060	sim_masked_conserved	aioi_DTL	success	D	0	0	0	3	0.03432858316227794	0.032001999999999996	5128192
+sim-060	sim_masked_conserved	GeneRax_DTL	success	D	0	0	0	3	0.09039650019258261	0.077318	11550720
+sim-060	sim_masked_conserved	aioi_DLX	success	D	0	0	0	3	0.06853520777076483	0.064385	5537792
+sim-060	sim_masked_conserved	aioi_DL	success	D	0	0	0	3	0.03190774982795119	0.028312	5111808
+sim-060	sim_masked_conserved	aioi_DTLX	success	D	0	0	0	3	0.08381091663613915	0.079563	5570560
+sim-060	sim_masked_conserved	GeneRax_DL	success	D	0	0	0	3	0.07392745791003108	0.06300499999999999	11468800
+sim-060	sim_masked_conserved	DTLX_neutral	success	D	0	0	0	3			
+sim-060	sim_masked_conserved	DTLX_synteny	success	D	0	0	0	3	0.17842762544751167	0.161327	26492928
+sim-061	sim_masked_conserved	aioi_DL	success	D	0	0	1	2	0.03201116621494293	0.029838	5062656
+sim-061	sim_masked_conserved	aioi_DLX	success	D	0	0	1	2	0.07131825014948845	0.06838699999999999	5488640
+sim-061	sim_masked_conserved	aioi_DTL	success	D	0	0	1	2	0.03579558292403817	0.032993	5046272
+sim-061	sim_masked_conserved	GeneRax_DTL	success	D	0	0	1	2	0.07799870893359184	0.064119	11550720
+sim-061	sim_masked_conserved	GeneRax_DL	success	D	0	0	1	2	0.0782422092743218	0.066746	11550720
+sim-061	sim_masked_conserved	aioi_DTLX	success	D	0	0	1	2	0.08979458315297961	0.086609	5488640
+sim-061	sim_masked_conserved	DTLX_neutral	success	D	0	0	1	2			
+sim-061	sim_masked_conserved	DTLX_synteny	success	D	0	0	1	2	0.17139070853590965	0.16139799999999999	25165824
+sim-062	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	3	0.07011391688138247	0.058413	11567104
+sim-062	sim_masked_conserved	aioi_DTL	success	other	0	0	0	3	0.030798375140875578	0.028033999999999996	5128192
+sim-062	sim_masked_conserved	aioi_DLX	success	other	0	0	0	3	0.06169387511909008	0.058925	5537792
+sim-062	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	3	0.07872395915910602	0.075524	5505024
+sim-062	sim_masked_conserved	aioi_DL	success	other	0	0	0	3	0.027790625113993883	0.025450999999999998	5062656
+sim-062	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	3	0.07835074979811907	0.065467	11517952
+sim-062	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	3			
+sim-062	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	3	0.159446501173079	0.15059499999999998	25657344
+sim-063	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	3	0.08064845902845263	0.07734300000000001	5619712
+sim-063	sim_masked_conserved	aioi_DLX	success	other	0	0	0	3	0.062113624997437	0.059177999999999994	5505024
+sim-063	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	3	0.07906150026246905	0.06698699999999999	11583488
+sim-063	sim_masked_conserved	aioi_DTL	success	other	0	0	0	3	0.031739083118736744	0.028998	5062656
+sim-063	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	3	0.08599120797589421	0.070267	11550720
+sim-063	sim_masked_conserved	aioi_DL	success	other	0	0	0	3	0.027870917227119207	0.025684	4980736
+sim-063	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	3			
+sim-063	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	3	0.16046920930966735	0.151721	25591808
+sim-064	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.021178499795496464	0.018887	4784128
+sim-064	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.02759416727349162	0.024218	4997120
+sim-064	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.01796895917505026	0.014558	4866048
+sim-064	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.07173862494528294	0.059979000000000005	11386880
+sim-064	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.05047350004315376	0.045801999999999995	5111808
+sim-064	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.06658008322119713	0.056326999999999995	11354112
+sim-064	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-064	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.13651299942284822	0.12370999999999999	25559040
+sim-065	sim_masked_conserved	GeneRax_DTL	success	other	0	0	2	1	0.0762846670113504	0.064911	11583488
+sim-065	sim_masked_conserved	aioi_DL	success	other	2	0	0	1	0.034308540634810925	0.030806	5324800
+sim-065	sim_masked_conserved	GeneRax_DL	success	other	2	0	0	1	0.07532424991950393	0.062057	11534336
+sim-065	sim_masked_conserved	aioi_DLX	success	other	0	0	2	1	0.0671823751181364	0.064455	5619712
+sim-065	sim_masked_conserved	aioi_DTL	success	other	0	0	2	1	0.024781667161732912	0.022151	5144576
+sim-065	sim_masked_conserved	aioi_DTLX	success	other	0	0	2	1	0.07330562500283122	0.065716	5652480
+sim-065	sim_masked_conserved	DTLX_neutral	success	other	0	0	2	1			
+sim-065	sim_masked_conserved	DTLX_synteny	success	other	0	0	2	1	0.15664275037124753	0.142761	24969216
+sim-066	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.07048179116100073	0.058976	11304960
+sim-066	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.016488959081470966	0.013049999999999999	4816896
+sim-066	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.029804666992276907	0.026962999999999997	4997120
+sim-066	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.0512794591486454	0.048131	5193728
+sim-066	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.021060833241790533	0.018506	4800512
+sim-066	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.06750424997881055	0.055994	11288576
+sim-066	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-066	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.1366082918830216	0.126075	25755648
+sim-067	sim_masked_conserved	aioi_DTLX	success	D	0	0	0	6	0.08988312538713217	0.08560799999999999	6193152
+sim-067	sim_masked_conserved	aioi_DLX	success	D	0	0	0	6	0.09631320927292109	0.093019	6160384
+sim-067	sim_masked_conserved	GeneRax_DTL	success	D	0	0	0	6	0.07830104185268283	0.067483	11681792
+sim-067	sim_masked_conserved	GeneRax_DL	success	D	0	0	0	6	0.10046158405020833	0.07862	11681792
+sim-067	sim_masked_conserved	aioi_DL	success	D	0	0	0	6	0.04632941633462906	0.041971999999999995	5373952
+sim-067	sim_masked_conserved	aioi_DTL	success	D	0	0	0	6	0.049342500045895576	0.043702	5341184
+sim-067	sim_masked_conserved	DTLX_neutral	success	D	0	0	0	6			
+sim-067	sim_masked_conserved	DTLX_synteny	success	D	0	0	0	6	0.17290700040757656	0.162483	25067520
+sim-068	sim_masked_conserved	aioi_DTL	success	D	0	0	4	2	0.043222791980952024	0.040243	5390336
+sim-068	sim_masked_conserved	aioi_DTLX	success	D	0	0	4	2	0.10351195884868503	0.09431899999999999	6160384
+sim-068	sim_masked_conserved	GeneRax_DTL	success	D	0	0	4	2	0.10038408311083913	0.07370399999999999	11747328
+sim-068	sim_masked_conserved	aioi_DL	success	D	0	0	4	2	0.03941449988633394	0.036499	5373952
+sim-068	sim_masked_conserved	GeneRax_DL	success	D	0	0	4	2	0.07703320821747184	0.06768199999999999	11714560
+sim-068	sim_masked_conserved	aioi_DLX	success	D	0	0	4	2	0.08002879098057747	0.077227	6029312
+sim-068	sim_masked_conserved	DTLX_neutral	success	D	0	0	4	2			
+sim-068	sim_masked_conserved	DTLX_synteny	success	D	0	0	4	2	0.18429170921444893	0.16923899999999997	26083328
+sim-069	sim_masked_conserved	aioi_DL	success	other	2	0	0	1	0.04749862523749471	0.041022	5292032
+sim-069	sim_masked_conserved	aioi_DLX	success	other	0	0	2	1	0.07773541705682874	0.07362199999999999	5619712
+sim-069	sim_masked_conserved	GeneRax_DL	success	other	0	0	2	1	0.07306837476789951	0.06184	11534336
+sim-069	sim_masked_conserved	GeneRax_DTL	success	other	0	0	2	1	0.07132216589525342	0.061389	11583488
+sim-069	sim_masked_conserved	aioi_DTLX	success	other	0	0	2	1	0.07584420824423432	0.073067	5603328
+sim-069	sim_masked_conserved	aioi_DTL	success	other	0	0	2	1	0.029141041915863752	0.026896	5029888
+sim-069	sim_masked_conserved	DTLX_neutral	success	other	0	0	2	1			
+sim-069	sim_masked_conserved	DTLX_synteny	success	other	0	0	2	1	0.16960129141807556	0.15556399999999998	26689536
+sim-070	sim_masked_conserved	aioi_DL	success		0	2	0	4	0.01597329182550311	0.012537999999999999	4964352
+sim-070	sim_masked_conserved	GeneRax_DTL	success		0	0	0	6	0.0735080842860043	0.057511	11354112
+sim-070	sim_masked_conserved	aioi_DLX	success		0	0	0	6	0.023985625244677067	0.020865	5013504
+sim-070	sim_masked_conserved	aioi_DTLX	success		0	0	0	6	0.04160258313640952	0.038728	4997120
+sim-070	sim_masked_conserved	aioi_DTL	success		0	0	0	6	0.01825145771726966	0.015635	4800512
+sim-070	sim_masked_conserved	GeneRax_DL	success		0	2	0	4	0.06737366737797856	0.056383	11337728
+sim-070	sim_masked_conserved	DTLX_neutral	success		0	0	0	6			
+sim-070	sim_masked_conserved	DTLX_synteny	success		0	0	0	6	0.12368812505155802	0.11418699999999998	25477120
+sim-071	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.02952041570097208	0.027160999999999998	5111808
+sim-071	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.02058054180815816	0.018317	4751360
+sim-071	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.06528270803391933	0.054183999999999996	11370496
+sim-071	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.049744625110179186	0.047099	5095424
+sim-071	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.0636200406588614	0.05315	11354112
+sim-071	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.015863915905356407	0.013455	4833280
+sim-071	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-071	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.12779462337493896	0.12013599999999999	25542656
+sim-072	sim_masked_conserved	aioi_DLX	success	other	1	2	2	1	0.10157254058867693	0.099005	6307840
+sim-072	sim_masked_conserved	aioi_DTL	success	other	0	0	3	3	0.04513495787978172	0.042737	5423104
+sim-072	sim_masked_conserved	aioi_DL	success	other	2	3	1	0	0.06874766619876027	0.065965	5685248
+sim-072	sim_masked_conserved	aioi_DTLX	success	other	0	0	3	3	0.0919234580360353	0.08782	6176768
+sim-072	sim_masked_conserved	GeneRax_DTL	success	other	0	0	3	3	0.08410758292302489	0.074223	11714560
+sim-072	sim_masked_conserved	GeneRax_DL	success	other	2	3	1	0	0.07772816624492407	0.067367	11681792
+sim-072	sim_masked_conserved	DTLX_neutral	success	other	0	0	3	3			
+sim-072	sim_masked_conserved	DTLX_synteny	success	other	0	0	3	3	0.1685383738949895	0.16013899999999998	25264128
+sim-073	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.06529200030490756	0.053850999999999996	11288576
+sim-073	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.01585358288139105	0.013638	4816896
+sim-073	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.02052954211831093	0.018829	4734976
+sim-073	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.030693000182509422	0.028381999999999998	5079040
+sim-073	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.06418674997985363	0.054667999999999994	11354112
+sim-073	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.055712209083139896	0.052275999999999996	5111808
+sim-073	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-073	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.1311032511293888	0.12283799999999999	25264128
+sim-074	sim_masked_conserved	aioi_DTLX	success	other	0	0	1	0	0.045828540809452534	0.043537	5095424
+sim-074	sim_masked_conserved	GeneRax_DL	success	other	0	0	1	0	0.06703966669738293	0.056767	11370496
+sim-074	sim_masked_conserved	aioi_DL	success	other	0	0	1	0	0.014039166737347841	0.011595999999999999	4800512
+sim-074	sim_masked_conserved	aioi_DTL	success	other	0	0	1	0	0.01924025034531951	0.017098	4800512
+sim-074	sim_masked_conserved	aioi_DLX	success	other	0	0	1	0	0.025875791907310486	0.023288	5046272
+sim-074	sim_masked_conserved	GeneRax_DTL	success	other	0	0	1	0	0.06627850001677871	0.056498999999999994	11468800
+sim-074	sim_masked_conserved	DTLX_neutral	success	other	0	0	1	0			
+sim-074	sim_masked_conserved	DTLX_synteny	success	other	0	0	1	0	0.12332220748066902	0.115927	25313280
+sim-075	sim_masked_conserved	GeneRax_DL	success		8	0	1	1	0.07326870784163475	0.062414	11485184
+sim-075	sim_masked_conserved	aioi_DL	success		8	0	1	1	0.04260716727003455	0.040107	5341184
+sim-075	sim_masked_conserved	GeneRax_DTL	success		0	0	9	1	0.07605720916762948	0.063508	11517952
+sim-075	sim_masked_conserved	aioi_DTL	success		0	0	9	1	0.04517858335748315	0.042115999999999994	5160960
+sim-075	sim_masked_conserved	aioi_DLX	success		6	0	3	1	0.07390466565266252	0.071354	5881856
+sim-075	sim_masked_conserved	aioi_DTLX	success		0	0	9	1	0.08016079105436802	0.077752	5652480
+sim-075	sim_masked_conserved	DTLX_neutral	success		0	0	9	1			
+sim-075	sim_masked_conserved	DTLX_synteny	success		0	0	9	1	0.16008562501519918	0.152372	25067520
+sim-076	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	3	0.08072741609066725	0.078276	5652480
+sim-076	sim_masked_conserved	aioi_DL	success	other	0	0	0	3	0.028557625133544207	0.026069	5111808
+sim-076	sim_masked_conserved	aioi_DTL	success	other	0	0	0	3	0.031627540942281485	0.028977	5095424
+sim-076	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	3	0.06825712509453297	0.057756999999999996	11583488
+sim-076	sim_masked_conserved	aioi_DLX	success	other	0	0	0	3	0.06287858402356505	0.060086999999999995	5619712
+sim-076	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	3	0.08124125003814697	0.064169	11616256
+sim-076	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	3			
+sim-076	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	3	0.16323779104277492	0.15455999999999998	25952256
+sim-077	sim_masked_conserved	GeneRax_DL	success	D	0	0	5	1	0.08019633311778307	0.068859	11714560
+sim-077	sim_masked_conserved	aioi_DTL	success	D	0	0	5	1	0.06365641625598073	0.061238	5390336
+sim-077	sim_masked_conserved	aioi_DTLX	success	D	0	0	5	1	0.12044725008308887	0.11671799999999999	6373376
+sim-077	sim_masked_conserved	aioi_DLX	success	D	0	0	5	1	0.10608287481591105	0.10118799999999999	6389760
+sim-077	sim_masked_conserved	aioi_DL	success	D	0	0	5	1	0.04922112496569753	0.04674	5488640
+sim-077	sim_masked_conserved	GeneRax_DTL	success	D	0	0	5	1	0.07921295892447233	0.067048	11763712
+sim-077	sim_masked_conserved	DTLX_neutral	success	D	0	0	5	1			
+sim-077	sim_masked_conserved	DTLX_synteny	success	D	0	0	5	1	0.20164324948564172	0.192189	25313280
+sim-078	sim_masked_conserved	aioi_DL	success	other	0	0	2	1	0.04671899974346161	0.04382	5079040
+sim-078	sim_masked_conserved	aioi_DLX	success	other	0	0	2	1	0.10366312507539988	0.10031999999999999	5537792
+sim-078	sim_masked_conserved	GeneRax_DL	success	other	0	0	2	1	0.07008104119449854	0.060370999999999994	11567104
+sim-078	sim_masked_conserved	aioi_DTL	success	other	0	0	2	1	0.05207016598433256	0.048979999999999996	5160960
+sim-078	sim_masked_conserved	aioi_DTLX	success	other	0	0	2	1	0.12818120792508125	0.12480699999999999	5586944
+sim-078	sim_masked_conserved	GeneRax_DTL	success	other	0	0	2	1	0.0695726671256125	0.05649499999999999	11583488
+sim-078	sim_masked_conserved	DTLX_neutral	success	other	0	0	2	1			
+sim-078	sim_masked_conserved	DTLX_synteny	success	other	0	0	2	1	0.204994167201221	0.196413	25935872
+sim-079	sim_masked_conserved	GeneRax_DL	success	other	0	5	0	1	0.08340733265504241	0.069155	11681792
+sim-079	sim_masked_conserved	aioi_DL	success	other	0	3	0	3	0.05191304115578532	0.049831	5586944
+sim-079	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	6	0.11076045781373978	0.107408	5996544
+sim-079	sim_masked_conserved	aioi_DLX	success	other	0	0	0	6	0.13560779113322496	0.130764	6422528
+sim-079	sim_masked_conserved	aioi_DTL	success	other	0	0	0	6	0.04126799991354346	0.038081	5373952
+sim-079	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	6	0.0750242923386395	0.064376	11714560
+sim-079	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	6			
+sim-079	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	6	0.18998270761221647	0.18140099999999998	25690112
+sim-080	sim_masked_conserved	GeneRax_DL	success	D	0	0	0	3	0.06910054106265306	0.058567999999999995	11501568
+sim-080	sim_masked_conserved	aioi_DLX	success	D	0	0	0	3	0.05593295814469457	0.051317999999999996	5505024
+sim-080	sim_masked_conserved	GeneRax_DTL	success	D	0	0	0	3	0.06871016696095467	0.057781	11468800
+sim-080	sim_masked_conserved	aioi_DL	success	D	0	0	0	3	0.02411849983036518	0.021537	4964352
+sim-080	sim_masked_conserved	aioi_DTL	success	D	0	0	0	3	0.029323542024940252	0.02637	5111808
+sim-080	sim_masked_conserved	aioi_DTLX	success	D	0	0	0	3	0.07330720825120807	0.070534	5554176
+sim-080	sim_masked_conserved	DTLX_neutral	success	D	0	0	0	3			
+sim-080	sim_masked_conserved	DTLX_synteny	success	D	0	0	0	3	0.15087162423878908	0.14340399999999998	25395200
+sim-081	sim_masked_conserved	aioi_DLX	success	other	0	0	1	5	0.10179550014436245	0.098934	6406144
+sim-081	sim_masked_conserved	aioi_DL	success	other	0	0	1	5	0.055342457722872496	0.051435999999999996	5390336
+sim-081	sim_masked_conserved	aioi_DTL	success	other	0	0	1	5	0.06273187510669231	0.05980699999999999	5390336
+sim-081	sim_masked_conserved	aioi_DTLX	success	other	0	0	1	5	0.13277987483888865	0.127189	6438912
+sim-081	sim_masked_conserved	GeneRax_DTL	success	other	0	0	1	5	0.08113675005733967	0.069699	11681792
+sim-081	sim_masked_conserved	GeneRax_DL	success	other	0	0	1	5	0.079176832921803	0.06828799999999999	11665408
+sim-081	sim_masked_conserved	DTLX_neutral	success	other	0	0	1	5			
+sim-081	sim_masked_conserved	DTLX_synteny	success	other	0	0	1	5	0.21197629207745194	0.200881	25624576
+sim-082	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.0652076662518084	0.054863999999999996	11337728
+sim-082	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.05292291706427932	0.049918000000000004	5079040
+sim-082	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.021392791997641325	0.018371	4800512
+sim-082	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.0296032908372581	0.026607	5046272
+sim-082	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.015637708827853203	0.013297999999999999	4734976
+sim-082	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.06972008291631937	0.057083	11419648
+sim-082	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-082	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.13213137537240982	0.121675	25493504
+sim-083	sim_masked_conserved	aioi_DLX	success	other	0	4	0	2	0.12368595786392689	0.119015	6356992
+sim-083	sim_masked_conserved	aioi_DTL	success	other	0	0	0	6	0.04626887524500489	0.043383	5341184
+sim-083	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	6	0.08043129183351994	0.06963	11698176
+sim-083	sim_masked_conserved	GeneRax_DL	success	other	0	3	0	3	0.08032458275556564	0.07070699999999999	11632640
+sim-083	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	6	0.12112320819869637	0.11792599999999999	6225920
+sim-083	sim_masked_conserved	aioi_DL	success	other	0	3	0	3	0.04549604095518589	0.04246	5505024
+sim-083	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	6			
+sim-083	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	6	0.2026451244018972	0.191475	26001408
+sim-084	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	3	0.08428500033915043	0.079853	5586944
+sim-084	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	3	0.07512174965813756	0.061693	11583488
+sim-084	sim_masked_conserved	aioi_DL	success	other	0	0	0	3	0.028957375325262547	0.026837	5160960
+sim-084	sim_masked_conserved	aioi_DLX	success	other	0	0	0	3	0.0641572498716414	0.061072	5488640
+sim-084	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	3	0.07098441710695624	0.060797000000000004	11485184
+sim-084	sim_masked_conserved	aioi_DTL	success	other	0	0	0	3	0.031938458792865276	0.029612999999999997	5079040
+sim-084	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	3			
+sim-084	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	3	0.1631579166278243	0.15275899999999998	25870336
+sim-085	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.07016208441928029	0.05892	11321344
+sim-085	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.016575791873037815	0.013973	4734976
+sim-085	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.03150758286938071	0.028832999999999998	5128192
+sim-085	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.018063916824758053	0.01542	4964352
+sim-085	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.0465126670897007	0.04421699999999999	5292032
+sim-085	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.07934800023213029	0.060199	11304960
+sim-085	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-085	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.12779175164178014	0.118613	25690112
+sim-086	sim_masked_conserved	aioi_DTLX	success	other	0	0	1	0	0.04309858288615942	0.040782	4964352
+sim-086	sim_masked_conserved	GeneRax_DTL	success	other	0	0	1	0	0.06881566718220711	0.054813999999999995	11354112
+sim-086	sim_masked_conserved	GeneRax_DL	success	other	0	0	1	0	0.07078466610983014	0.05681499999999999	11288576
+sim-086	sim_masked_conserved	aioi_DL	success	other	0	0	1	0	0.016576416790485382	0.014304999999999998	4882432
+sim-086	sim_masked_conserved	aioi_DTL	success	other	0	0	1	0	0.01956175034865737	0.017016999999999997	4816896
+sim-086	sim_masked_conserved	aioi_DLX	success	other	0	0	1	0	0.031227333936840296	0.028534	5079040
+sim-086	sim_masked_conserved	DTLX_neutral	success	other	0	0	1	0			
+sim-086	sim_masked_conserved	DTLX_synteny	success	other	0	0	1	0	0.12333208182826638	0.11509799999999998	26230784
+sim-087	sim_masked_conserved	aioi_DLX	success		0	0	4	2	0.03124637482687831	0.02842	5095424
+sim-087	sim_masked_conserved	aioi_DL	success		0	0	4	2	0.016654249746352434	0.014124999999999999	4866048
+sim-087	sim_masked_conserved	GeneRax_DTL	success		0	0	4	2	0.06479179207235575	0.054037	11354112
+sim-087	sim_masked_conserved	GeneRax_DL	success		0	0	4	2	0.06416945811361074	0.053651000000000004	11337728
+sim-087	sim_masked_conserved	aioi_DTLX	success		0	0	4	2	0.05483945785090327	0.052264	5160960
+sim-087	sim_masked_conserved	aioi_DTL	success		0	0	4	2	0.02204041602090001	0.019567	4931584
+sim-087	sim_masked_conserved	DTLX_neutral	success		0	0	4	2			
+sim-087	sim_masked_conserved	DTLX_synteny	success		0	0	4	2	0.13158687390387058	0.124026	25804800
+sim-088	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.019162832759320736	0.016862	4866048
+sim-088	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.026007541920989752	0.023549	5095424
+sim-088	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.04657437512651086	0.044285	5177344
+sim-088	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.013285499997437	0.011248999999999999	4898816
+sim-088	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.0649191252887249	0.053121999999999996	11321344
+sim-088	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.06643995922058821	0.055908	11403264
+sim-088	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-088	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.12597445864230394	0.119154	25640960
+sim-089	sim_masked_conserved	aioi_DTL	success	other	0	0	0	1	0.019455375149846077	0.016811	4882432
+sim-089	sim_masked_conserved	GeneRax_DL	success	other	0	0	0	1	0.06350925005972385	0.052351999999999996	11304960
+sim-089	sim_masked_conserved	aioi_DTLX	success	other	0	0	0	1	0.04817075002938509	0.04473799999999999	5062656
+sim-089	sim_masked_conserved	aioi_DLX	success	other	0	0	0	1	0.02645020792260766	0.024283	4997120
+sim-089	sim_masked_conserved	aioi_DL	success	other	0	0	0	1	0.014683959074318409	0.012036	4800512
+sim-089	sim_masked_conserved	GeneRax_DTL	success	other	0	0	0	1	0.06366383424028754	0.05395	11354112
+sim-089	sim_masked_conserved	DTLX_neutral	success	other	0	0	0	1			
+sim-089	sim_masked_conserved	DTLX_synteny	success	other	0	0	0	1	0.12616437580436468	0.11776699999999998	25559040
+sim-090	sim_masked_noisy	aioi_DL	success	other	0	0	0	6	0.04838000005111098	0.046057	5341184
+sim-090	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	6	0.0810712082311511	0.07031	11698176
+sim-090	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	6	0.11091241566464305	0.10868699999999999	6176768
+sim-090	sim_masked_noisy	aioi_DTL	success	other	0	0	0	6	0.05670879129320383	0.052276	5390336
+sim-090	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	6	0.08122829208150506	0.069397	11681792
+sim-090	sim_masked_noisy	aioi_DLX	success	other	0	0	0	6	0.10414095828309655	0.100851	5963776
+sim-090	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	6			
+sim-090	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	6	0.1882732082158327	0.180842	25690112
+sim-091	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	6	0.08995933318510652	0.08713199999999999	6160384
+sim-091	sim_masked_noisy	aioi_DTL	success	other	0	0	0	6	0.04251391580328345	0.03964	5423104
+sim-091	sim_masked_noisy	aioi_DLX	success	other	0	0	0	6	0.07773775001987815	0.075058	6160384
+sim-091	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	6	0.07977304188534617	0.06814899999999999	11681792
+sim-091	sim_masked_noisy	aioi_DL	success	other	0	0	0	6	0.037544000428169966	0.035073	5406720
+sim-091	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	6	0.08401862485334277	0.072073	11763712
+sim-091	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	6			
+sim-091	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	6	0.16870983457192779	0.160663	25313280
+sim-092	sim_masked_noisy	aioi_DLX	success	other	0	0	1	5	0.07793354196473956	0.07356599999999999	6078464
+sim-092	sim_masked_noisy	aioi_DTL	success	other	0	0	1	5	0.04107274999842048	0.038456	5357568
+sim-092	sim_masked_noisy	aioi_DTLX	success	other	0	0	1	5	0.08590825041756034	0.08322199999999999	6242304
+sim-092	sim_masked_noisy	GeneRax_DTL	success	other	0	0	1	5	0.0879303328692913	0.074042	11698176
+sim-092	sim_masked_noisy	aioi_DL	success	other	0	0	1	5	0.036436333786696196	0.034165999999999995	5275648
+sim-092	sim_masked_noisy	GeneRax_DL	success	other	0	0	1	5	0.08378520794212818	0.072604	11665408
+sim-092	sim_masked_noisy	DTLX_neutral	success	other	0	0	1	5			
+sim-092	sim_masked_noisy	DTLX_synteny	success	other	0	0	1	5	0.1642013741657138	0.15595499999999998	25378816
+sim-093	sim_masked_noisy	aioi_DLX	success	other	0	0	0	3	0.05708537483587861	0.05441	5406720
+sim-093	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	3	0.07592616695910692	0.07299699999999999	5488640
+sim-093	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	3	0.07216274971142411	0.059026999999999996	11616256
+sim-093	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	3	0.0831524170935154	0.065467	11599872
+sim-093	sim_masked_noisy	aioi_DL	success	other	0	0	0	3	0.026709083933383226	0.024056	5079040
+sim-093	sim_masked_noisy	aioi_DTL	success	other	0	0	0	3	0.03002079203724861	0.027294	5046272
+sim-093	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	3			
+sim-093	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	3	0.15209370804950595	0.144135	25837568
+sim-094	sim_masked_noisy	GeneRax_DTL	success	D	0	0	1	2	0.0725677921436727	0.062773	11583488
+sim-094	sim_masked_noisy	GeneRax_DL	success	D	0	0	1	2	0.07010587491095066	0.060434	11485184
+sim-094	sim_masked_noisy	aioi_DTLX	success	D	0	0	1	2	0.07363137509673834	0.071141	5505024
+sim-094	sim_masked_noisy	aioi_DLX	success	D	0	0	1	2	0.058527749963104725	0.054817	5406720
+sim-094	sim_masked_noisy	aioi_DL	success	D	0	0	1	2	0.02481349976733327	0.022881000000000002	5046272
+sim-094	sim_masked_noisy	aioi_DTL	success	D	0	0	1	2	0.02846170822158456	0.026563	5160960
+sim-094	sim_masked_noisy	DTLX_neutral	success	D	0	0	1	2			
+sim-094	sim_masked_noisy	DTLX_synteny	success	D	0	0	1	2	0.15462658274918795	0.146793	26017792
+sim-095	sim_masked_noisy	aioi_DTLX	success	D	0	0	0	6	0.09250104101374745	0.089578	6307840
+sim-095	sim_masked_noisy	GeneRax_DTL	success	D	0	0	0	6	0.07617625035345554	0.065894	11649024
+sim-095	sim_masked_noisy	GeneRax_DL	success	D	0	1	0	5	0.08391320938244462	0.06617	11632640
+sim-095	sim_masked_noisy	aioi_DTL	success	D	0	0	0	6	0.04914274998009205	0.046345	5390336
+sim-095	sim_masked_noisy	aioi_DLX	success	D	0	0	0	6	0.08008374972268939	0.077141	6438912
+sim-095	sim_masked_noisy	aioi_DL	success	D	0	1	0	5	0.048641125205904245	0.04455099999999999	5390336
+sim-095	sim_masked_noisy	DTLX_neutral	success	D	0	0	0	6			
+sim-095	sim_masked_noisy	DTLX_synteny	success	D	0	0	0	6	0.17507479107007384	0.166633	25853952
+sim-096	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	6	0.078338666819036	0.06902	11714560
+sim-096	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	6	0.08486108295619488	0.068363	11681792
+sim-096	sim_masked_noisy	aioi_DL	success	other	0	0	0	6	0.04927758267149329	0.047314999999999996	5357568
+sim-096	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	6	0.1191583750769496	0.11641699999999999	6537216
+sim-096	sim_masked_noisy	aioi_DTL	success	other	0	0	0	6	0.05941187497228384	0.056229999999999995	5570560
+sim-096	sim_masked_noisy	aioi_DLX	success	other	0	0	0	6	0.0946034169755876	0.091984	6406144
+sim-096	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	6			
+sim-096	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	6	0.20344420848414302	0.193961	26083328
+sim-097	sim_masked_noisy	aioi_DLX	success	other	0	0	1	2	0.09763412503525615	0.09454499999999999	5619712
+sim-097	sim_masked_noisy	aioi_DTLX	success	other	0	0	1	2	0.06475737504661083	0.062174999999999994	5783552
+sim-097	sim_masked_noisy	GeneRax_DTL	success	other	0	0	1	2	0.06832841597497463	0.057956999999999995	11550720
+sim-097	sim_masked_noisy	aioi_DL	success	other	0	0	1	2	0.0437219999730587	0.041113	5160960
+sim-097	sim_masked_noisy	aioi_DTL	success	other	0	0	1	2	0.03232804127037525	0.029754	5144576
+sim-097	sim_masked_noisy	GeneRax_DL	success	other	0	2	1	0	0.07474108319729567	0.063803	11534336
+sim-097	sim_masked_noisy	DTLX_neutral	success	other	0	0	1	2			
+sim-097	sim_masked_noisy	DTLX_synteny	success	other	0	0	1	2	0.1464121239259839	0.137513	25640960
+sim-098	sim_masked_noisy	aioi_DTL	success	other	0	0	0	3	0.03445066697895527	0.032226	5128192
+sim-098	sim_masked_noisy	aioi_DLX	success	other	0	0	0	3	0.06262137508019805	0.060077	5472256
+sim-098	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	3	0.07715958310291171	0.06552999999999999	11583488
+sim-098	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	3	0.08762362506240606	0.083518	5799936
+sim-098	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	3	0.08300595777109265	0.069133	11599872
+sim-098	sim_masked_noisy	aioi_DL	success	other	0	0	0	3	0.028476334176957607	0.026180000000000002	5128192
+sim-098	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	3			
+sim-098	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	3	0.16452658316120505	0.154945	25411584
+sim-099	sim_masked_noisy	aioi_DTLX	success	other	0	0	1	2	0.08131845761090517	0.077676	5455872
+sim-099	sim_masked_noisy	aioi_DL	success	other	0	0	1	2	0.03496695822104812	0.030174	5128192
+sim-099	sim_masked_noisy	GeneRax_DL	success	other	0	0	1	2	0.08678695792332292	0.07466300000000001	11534336
+sim-099	sim_masked_noisy	aioi_DTL	success	other	0	0	1	2	0.03453358309343457	0.0317	5144576
+sim-099	sim_masked_noisy	GeneRax_DTL	success	other	0	0	1	2	0.09181658318266273	0.076498	11485184
+sim-099	sim_masked_noisy	aioi_DLX	success	other	0	2	1	0	0.06994958268478513	0.065077	5816320
+sim-099	sim_masked_noisy	DTLX_neutral	success	other	0	0	1	2			
+sim-099	sim_masked_noisy	DTLX_synteny	success	other	0	0	1	2	0.16418516589328647	0.15355000000000002	25313280
+sim-100	sim_masked_noisy	aioi_DTLX	success	D	0	0	0	3	0.08807483315467834	0.08365399999999999	5455872
+sim-100	sim_masked_noisy	aioi_DTL	success	D	0	0	0	3	0.03560704179108143	0.032964999999999994	5095424
+sim-100	sim_masked_noisy	aioi_DLX	success	D	0	0	0	3	0.0719604161567986	0.06741699999999999	5406720
+sim-100	sim_masked_noisy	aioi_DL	success	D	0	0	0	3	0.034772916696965694	0.030473	5111808
+sim-100	sim_masked_noisy	GeneRax_DTL	success	D	0	0	0	3	0.08452679077163339	0.070724	11534336
+sim-100	sim_masked_noisy	GeneRax_DL	success	D	0	0	0	3	0.10159145761281252	0.080136	11501568
+sim-100	sim_masked_noisy	DTLX_neutral	success	D	0	0	0	3			
+sim-100	sim_masked_noisy	DTLX_synteny	success	D	0	0	0	3	0.17412895802408457	0.15964899999999999	25657344
+sim-101	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	6	0.09053566725924611	0.087337	6340608
+sim-101	sim_masked_noisy	aioi_DLX	success	other	0	0	0	6	0.12243591621518135	0.11562499999999999	6520832
+sim-101	sim_masked_noisy	aioi_DTL	success	other	0	0	0	6	0.04687537485733628	0.042449	5373952
+sim-101	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	6	0.10690895793959498	0.084813	11730944
+sim-101	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	6	0.08613700000569224	0.072805	11632640
+sim-101	sim_masked_noisy	aioi_DL	success	other	0	0	0	6	0.05375562468543649	0.05096	5472256
+sim-101	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	6			
+sim-101	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	6	0.17905837576836348	0.16522499999999998	25886720
+sim-102	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	3	0.09739162493497133	0.07811499999999999	11468800
+sim-102	sim_masked_noisy	aioi_DTL	success	other	0	0	0	3	0.04896829184144735	0.042827	5226496
+sim-102	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	3	0.07756304228678346	0.06369999999999999	11436032
+sim-102	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	3	0.10088587459176779	0.09788599999999999	5488640
+sim-102	sim_masked_noisy	aioi_DL	success	other	0	0	0	3	0.032623624894768	0.029885999999999996	5226496
+sim-102	sim_masked_noisy	aioi_DLX	success	other	0	0	0	3	0.05280187493190169	0.049791	5570560
+sim-102	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	3			
+sim-102	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	3	0.19422191567718983	0.17974099999999998	25657344
+sim-103	sim_masked_noisy	aioi_DLX	success	other	0	0	0	3	0.0582481250166893	0.056040999999999994	5439488
+sim-103	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	3	0.06774791702628136	0.056851	11517952
+sim-103	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	3	0.07100308267399669	0.062401	11517952
+sim-103	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	3	0.07709279097616673	0.07281699999999999	5472256
+sim-103	sim_masked_noisy	aioi_DTL	success	other	0	0	0	3	0.032575291115790606	0.026879	5079040
+sim-103	sim_masked_noisy	aioi_DL	success	other	0	0	0	3	0.026086334139108658	0.023475	5046272
+sim-103	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	3			
+sim-103	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	3	0.16879299888387322	0.15330099999999997	25608192
+sim-104	sim_masked_noisy	aioi_DTLX	success	other	0	0	1	0	0.043832124676555395	0.041067	5193728
+sim-104	sim_masked_noisy	GeneRax_DL	success	other	0	0	1	0	0.07047279179096222	0.05918899999999999	11304960
+sim-104	sim_masked_noisy	aioi_DLX	success	other	0	0	1	0	0.0267237089574337	0.024118999999999998	5128192
+sim-104	sim_masked_noisy	GeneRax_DTL	success	other	0	0	1	0	0.07917370926588774	0.061523999999999995	11337728
+sim-104	sim_masked_noisy	aioi_DTL	success	other	0	0	1	0	0.01969345798715949	0.017144	4866048
+sim-104	sim_masked_noisy	aioi_DL	success	other	0	0	1	0	0.018331124912947416	0.015993	5046272
+sim-104	sim_masked_noisy	DTLX_neutral	success	other	0	0	1	0			
+sim-104	sim_masked_noisy	DTLX_synteny	success	other	0	0	1	0	0.12588879046961665	0.11775899999999999	25821184
+sim-105	sim_masked_noisy	aioi_DL	success	other	0	0	1	0	0.015310707967728376	0.013101	4947968
+sim-105	sim_masked_noisy	GeneRax_DTL	success	other	0	0	1	0	0.08056195871904492	0.062300999999999995	11321344
+sim-105	sim_masked_noisy	aioi_DTLX	success	other	0	0	1	0	0.04090529214590788	0.03817999999999999	5079040
+sim-105	sim_masked_noisy	GeneRax_DL	success	other	0	0	1	0	0.079734125174582	0.064981	11272192
+sim-105	sim_masked_noisy	aioi_DTL	success	other	0	0	1	0	0.01813212502747774	0.015028	4800512
+sim-105	sim_masked_noisy	aioi_DLX	success	other	0	0	1	0	0.024835374671965837	0.02105	5177344
+sim-105	sim_masked_noisy	DTLX_neutral	success	other	0	0	1	0			
+sim-105	sim_masked_noisy	DTLX_synteny	success	other	0	0	1	0	0.1205219179391861	0.11313999999999999	25378816
+sim-106	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	3	0.09133170917630196	0.08832099999999998	5537792
+sim-106	sim_masked_noisy	aioi_DL	success	other	0	2	0	1	0.03771166689693928	0.034922	5341184
+sim-106	sim_masked_noisy	aioi_DTL	success	other	0	0	0	3	0.04053974989801645	0.037468999999999995	5144576
+sim-106	sim_masked_noisy	GeneRax_DL	success	other	0	2	0	1	0.07756637502461672	0.066472	11550720
+sim-106	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	3	0.08718133391812444	0.076236	11583488
+sim-106	sim_masked_noisy	aioi_DLX	success	other	0	0	0	3	0.09420395828783512	0.09114799999999999	5914624
+sim-106	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	3			
+sim-106	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	3	0.17740754270926118	0.164717	26050560
+sim-107	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	3	0.08681775024160743	0.083586	5701632
+sim-107	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	3	0.07948270905762911	0.068104	11583488
+sim-107	sim_masked_noisy	aioi_DTL	success	other	0	0	0	3	0.034429125022143126	0.031777	5210112
+sim-107	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	3	0.0812493753619492	0.069696	11583488
+sim-107	sim_masked_noisy	aioi_DLX	success	other	0	0	0	3	0.06585783278569579	0.063308	5652480
+sim-107	sim_masked_noisy	aioi_DL	success	other	0	0	0	3	0.031442207749933004	0.027732	5079040
+sim-107	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	3			
+sim-107	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	3	0.17302533332258463	0.16180799999999998	25100288
+sim-108	sim_masked_noisy	aioi_DLX	success		2	2	1	1	0.03486262494698167	0.032586	5226496
+sim-108	sim_masked_noisy	aioi_DTL	success		0	0	3	3	0.028870667330920696	0.026237	4898816
+sim-108	sim_masked_noisy	GeneRax_DTL	success		0	0	3	3	0.08066058298572898	0.068471	11321344
+sim-108	sim_masked_noisy	aioi_DL	success		2	2	1	1	0.01862075040116906	0.015118	4947968
+sim-108	sim_masked_noisy	aioi_DTLX	success		0	0	3	3	0.051274457946419716	0.048888999999999995	5292032
+sim-108	sim_masked_noisy	GeneRax_DL	success		2	2	1	1	0.07331045903265476	0.062237	11337728
+sim-108	sim_masked_noisy	DTLX_neutral	success		0	0	3	3			
+sim-108	sim_masked_noisy	DTLX_synteny	success		0	0	3	3	0.13201358309015632	0.12248999999999999	25739264
+sim-109	sim_masked_noisy	aioi_DTL	success		0	0	13	2	0.04762541688978672	0.044834	5357568
+sim-109	sim_masked_noisy	GeneRax_DL	success		0	0	13	2	0.09325579181313515	0.081265	11665408
+sim-109	sim_masked_noisy	aioi_DL	success		0	0	13	2	0.04020741721615195	0.037318	5455872
+sim-109	sim_masked_noisy	aioi_DTLX	success		0	0	13	2	0.08779004216194153	0.084612	6225920
+sim-109	sim_masked_noisy	GeneRax_DTL	success		0	0	13	2	0.09036037512123585	0.078233	11665408
+sim-109	sim_masked_noisy	aioi_DLX	success		0	0	13	2	0.09103274997323751	0.08784999999999998	6307840
+sim-109	sim_masked_noisy	DTLX_neutral	success		0	0	13	2			
+sim-109	sim_masked_noisy	DTLX_synteny	success		0	0	13	2	0.17692141700536013	0.164927	26329088
+sim-110	sim_masked_noisy	aioi_DTLX	success	other	0	0	2	1	0.07449283404275775	0.070141	5701632
+sim-110	sim_masked_noisy	GeneRax_DTL	success	other	0	0	2	1	0.07758175022900105	0.06555	11534336
+sim-110	sim_masked_noisy	GeneRax_DL	success	other	2	0	0	1	0.08428179193288088	0.071452	11534336
+sim-110	sim_masked_noisy	aioi_DTL	success	other	0	0	2	1	0.03808362502604723	0.035316	5210112
+sim-110	sim_masked_noisy	aioi_DL	success	other	2	0	0	1	0.03906000033020973	0.036048	5341184
+sim-110	sim_masked_noisy	aioi_DLX	success	other	1	1	1	0	0.06674262508749962	0.06392099999999999	5718016
+sim-110	sim_masked_noisy	DTLX_neutral	success	other	0	0	2	1			
+sim-110	sim_masked_noisy	DTLX_synteny	success	other	0	0	2	1	0.1585178761743009	0.145044	25952256
+sim-111	sim_masked_noisy	aioi_DTL	success		0	0	0	6	0.028275709133595228	0.026012999999999998	4915200
+sim-111	sim_masked_noisy	aioi_DTLX	success		0	0	0	6	0.05122079188004136	0.047359	5242880
+sim-111	sim_masked_noisy	GeneRax_DL	success		0	4	0	2	0.07757720816880465	0.064497	11337728
+sim-111	sim_masked_noisy	GeneRax_DTL	success		0	0	0	6	0.08022029092535377	0.066587	11354112
+sim-111	sim_masked_noisy	aioi_DLX	success		0	4	0	2	0.03772291727364063	0.035079	5210112
+sim-111	sim_masked_noisy	aioi_DL	success		0	4	0	2	0.02159916702657938	0.01852	4964352
+sim-111	sim_masked_noisy	DTLX_neutral	success		0	0	0	6			
+sim-111	sim_masked_noisy	DTLX_synteny	success		0	0	0	6	0.13985629053786397	0.127859	25935872
+sim-112	sim_masked_noisy	aioi_DLX	success	D	0	0	0	6	0.15091116586700082	0.145272	6602752
+sim-112	sim_masked_noisy	GeneRax_DTL	success	D	0	0	0	6	0.08844954101368785	0.077417	11681792
+sim-112	sim_masked_noisy	GeneRax_DL	success	D	0	3	0	3	0.08736525010317564	0.078127	11714560
+sim-112	sim_masked_noisy	aioi_DTLX	success	D	0	0	0	6	0.1581952921114862	0.153711	6324224
+sim-112	sim_masked_noisy	aioi_DL	success	D	0	3	0	3	0.06343454169109464	0.060288999999999995	5619712
+sim-112	sim_masked_noisy	aioi_DTL	success	D	0	0	0	6	0.06314929202198982	0.06024399999999999	5423104
+sim-112	sim_masked_noisy	DTLX_neutral	success	D	0	0	0	6			
+sim-112	sim_masked_noisy	DTLX_synteny	success	D	0	0	0	6	0.24767866684123874	0.23535199999999998	26001408
+sim-113	sim_masked_noisy	aioi_DTL	success	D	0	0	0	6	0.0553654576651752	0.05289	5390336
+sim-113	sim_masked_noisy	GeneRax_DTL	success	D	0	0	0	6	0.08727854210883379	0.07481499999999999	11763712
+sim-113	sim_masked_noisy	aioi_DTLX	success	D	0	0	0	6	0.09678900009021163	0.091153	6242304
+sim-113	sim_masked_noisy	GeneRax_DL	success	D	0	3	0	3	0.08856462500989437	0.073782	11665408
+sim-113	sim_masked_noisy	aioi_DLX	success	D	0	3	0	3	0.11384466616436839	0.110964	6324224
+sim-113	sim_masked_noisy	aioi_DL	success	D	0	3	0	3	0.03794758394360542	0.035017	5406720
+sim-113	sim_masked_noisy	DTLX_neutral	success	D	0	0	0	6			
+sim-113	sim_masked_noisy	DTLX_synteny	success	D	0	0	0	6	0.18399341590702534	0.171981	25575424
+sim-114	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	1	0.08325345814228058	0.062805	11337728
+sim-114	sim_masked_noisy	aioi_DLX	success	other	0	0	0	1	0.024131166748702526	0.021119	5029888
+sim-114	sim_masked_noisy	aioi_DTL	success	other	0	0	0	1	0.019493957981467247	0.016683999999999997	4734976
+sim-114	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	1	0.043557750061154366	0.04074	5160960
+sim-114	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	1	0.06953766662627459	0.05742	11337728
+sim-114	sim_masked_noisy	aioi_DL	success	other	0	0	0	1	0.013525667134672403	0.010733999999999999	4816896
+sim-114	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	1			
+sim-114	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	1	0.131674500182271	0.120596	26017792
+sim-115	sim_masked_noisy	aioi_DLX	success	other	0	0	0	6	0.08818404236808419	0.085271	6193152
+sim-115	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	6	0.09931516693904996	0.096623	6307840
+sim-115	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	6	0.0865721246227622	0.074756	11616256
+sim-115	sim_masked_noisy	aioi_DL	success	other	0	0	0	6	0.04278654186055064	0.040113	5439488
+sim-115	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	6	0.08331895805895329	0.071889	11681792
+sim-115	sim_masked_noisy	aioi_DTL	success	other	0	0	0	6	0.04696754226461053	0.044986	5390336
+sim-115	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	6			
+sim-115	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	6	0.18463629251345992	0.17507	26099712
+sim-116	sim_masked_noisy	aioi_DLX	success	D	0	0	0	3	0.06055791676044464	0.058203	5406720
+sim-116	sim_masked_noisy	aioi_DTLX	success	D	0	0	0	3	0.0772093334235251	0.073965	5636096
+sim-116	sim_masked_noisy	GeneRax_DTL	success	D	0	0	0	3	0.07602237490937114	0.06643199999999999	11501568
+sim-116	sim_masked_noisy	GeneRax_DL	success	D	0	0	0	3	0.07100749993696809	0.059968999999999995	11468800
+sim-116	sim_masked_noisy	aioi_DL	success	D	0	0	0	3	0.028800041880458593	0.025494999999999997	5079040
+sim-116	sim_masked_noisy	aioi_DTL	success	D	0	0	0	3	0.031764416955411434	0.028734	5079040
+sim-116	sim_masked_noisy	DTLX_neutral	success	D	0	0	0	3			
+sim-116	sim_masked_noisy	DTLX_synteny	success	D	0	0	0	3	0.16328520700335503	0.15309299999999998	25935872
+sim-117	sim_masked_noisy	aioi_DTL	success		0	0	4	2	0.02140699978917837	0.0189	4784128
+sim-117	sim_masked_noisy	GeneRax_DL	success		0	0	4	2	0.06817224994301796	0.055795	11304960
+sim-117	sim_masked_noisy	aioi_DLX	success		0	0	4	2	0.031037207692861557	0.027617999999999997	5144576
+sim-117	sim_masked_noisy	GeneRax_DTL	success		0	0	4	2	0.07435112493112683	0.065056	11304960
+sim-117	sim_masked_noisy	aioi_DL	success		0	0	4	2	0.016124750021845102	0.013182999999999999	4931584
+sim-117	sim_masked_noisy	aioi_DTLX	success		0	0	4	2	0.055009833071380854	0.052117	5062656
+sim-117	sim_masked_noisy	DTLX_neutral	success		0	0	4	2			
+sim-117	sim_masked_noisy	DTLX_synteny	success		0	0	4	2	0.13521974999457598	0.12623	25313280
+sim-118	sim_masked_noisy	GeneRax_DL	success	D	0	0	0	1	0.06387704098597169	0.05215499999999999	11321344
+sim-118	sim_masked_noisy	GeneRax_DTL	success	D	0	0	0	1	0.07918512495234609	0.068583	11370496
+sim-118	sim_masked_noisy	aioi_DTL	success	D	0	0	0	1	0.01975783286616206	0.016863	4915200
+sim-118	sim_masked_noisy	aioi_DL	success	D	0	0	0	1	0.016389042139053345	0.014229	4800512
+sim-118	sim_masked_noisy	aioi_DTLX	success	D	0	0	0	1	0.040020457934588194	0.037108999999999996	5226496
+sim-118	sim_masked_noisy	aioi_DLX	success	D	0	0	0	1	0.03409833274781704	0.031433	5079040
+sim-118	sim_masked_noisy	DTLX_neutral	success	D	0	0	0	1			
+sim-118	sim_masked_noisy	DTLX_synteny	success	D	0	0	0	1	0.12323308270424604	0.114437	25378816
+sim-119	sim_masked_noisy	aioi_DL	success	other	0	0	0	1	0.01648895815014839	0.014273	4833280
+sim-119	sim_masked_noisy	aioi_DTL	success	other	0	0	0	1	0.021348457783460617	0.01912	4866048
+sim-119	sim_masked_noisy	GeneRax_DTL	success	other	0	0	0	1	0.07594458293169737	0.06461399999999999	11337728
+sim-119	sim_masked_noisy	aioi_DLX	success	other	0	0	0	1	0.036640916019678116	0.031103	5128192
+sim-119	sim_masked_noisy	aioi_DTLX	success	other	0	0	0	1	0.06058237515389919	0.054334	5193728
+sim-119	sim_masked_noisy	GeneRax_DL	success	other	0	0	0	1	0.1002579159103334	0.08116299999999999	11304960
+sim-119	sim_masked_noisy	DTLX_neutral	success	other	0	0	0	1			
+sim-119	sim_masked_noisy	DTLX_synteny	success	other	0	0	0	1	0.14808191685006022	0.133787	25444352
+pillar03683-full	yeast_full	aioi_DLX	success	other	1	0	0	0	2.77577175013721	2.727594	16023552
+pillar03683-full	yeast_full	aioi_DL	success	other	1	0	0	0	1.4669279162772	1.395534	14139392
+pillar03683-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	4.020909124985337	3.8898449999999998	15335424
+pillar03683-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	1.366652166005224	1.329863	13795328
+pillar03683-full	yeast_full	aioi_DTL	success	other	0	0	1	0	1.7641261657699943	1.68366	12730368
+pillar03683-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	1.3087599580176175	1.3060170000000002	13631488
+pillar03683-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar03683-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	4.427257165778428	4.256263	45613056
+pillar03683-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	1.7402965840883553	1.700446	10944512
+pillar03683-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.9336885004304349	0.9152779999999999	10911744
+pillar03683-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	2.0095714167691767	1.930875	12566528
+pillar03683-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.4336871663108468	0.42619399999999996	12992512
+pillar03683-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	1.1494789998978376	1.12484	11747328
+pillar03683-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.4872976252809167	0.44447400000000004	13090816
+pillar03683-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar03683-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	2.379287958610803	2.2768699999999997	45596672
+pillar11356-full	yeast_full	aioi_DLX	success	other	0	0	1	0	0.4861223748885095	0.47928699999999996	6914048
+pillar11356-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.20349204214289784	0.195374	11829248
+pillar11356-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.18869658280164003	0.178307	6225920
+pillar11356-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	0.45111470809206367	0.432455	6832128
+pillar11356-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.23343250015750527	0.207885	11927552
+pillar11356-full	yeast_full	aioi_DL	success	other	0	0	1	0	0.30384825030341744	0.286671	6209536
+pillar11356-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar11356-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	0.8017544583417475	0.7621739999999999	44662784
+pillar11356-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.26310974964872	0.258832	6553600
+pillar11356-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.13744279136881232	0.126882	11730944
+pillar11356-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.15736291697248816	0.149251	5865472
+pillar11356-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.25560245802626014	0.247218	6324224
+pillar11356-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.11939045786857605	0.106684	11747328
+pillar11356-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.1417512921616435	0.13078399999999998	5881856
+pillar11356-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar11356-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.5732194595038891	0.553751	43810816
+pillar11362-full	yeast_full	aioi_DL	success	other	1	0	0	0	1.1064857500605285	1.086309	10371072
+pillar11362-full	yeast_full	aioi_DLX	success	other	1	0	0	0	2.114257416687906	2.022182	11501568
+pillar11362-full	yeast_full	aioi_DTL	success	other	0	0	1	0	1.057215207722038	1.047059	10420224
+pillar11362-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	2.648160541895777	2.5197789999999998	11583488
+pillar11362-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.8176282909698784	0.791014	13156352
+pillar11362-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.8234375831671059	0.798824	13139968
+pillar11362-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar11362-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	3.0378661258146167	2.8650219999999997	45088768
+pillar11362-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.7292149169370532	0.718012	8847360
+pillar11362-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	1.3321339157409966	1.253079	9682944
+pillar11362-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.7704647500067949	0.755226	9535488
+pillar11362-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	1.2637286251410842	1.242018	10158080
+pillar11362-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.3626778325997293	0.319112	12697600
+pillar11362-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.3108985829167068	0.301413	12632064
+pillar11362-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar11362-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	1.590113625396043	1.553358	44892160
+pillar03457-full	yeast_full	aioi_DTL	success	other	0	0	1	0	1.401750166900456	1.32958	10092544
+pillar03457-full	yeast_full	aioi_DLX	success	other	1	0	0	0	3.352595000062138	3.2161250000000003	10469376
+pillar03457-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.7544290418736637	0.756759	12763136
+pillar03457-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.7576847500167787	0.745754	12795904
+pillar03457-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	3.02528562489897	2.922433	10190848
+pillar03457-full	yeast_full	aioi_DL	success	other	1	0	0	0	2.4641705830581486	2.392481	9584640
+pillar03457-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar03457-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	3.3668836667202413	3.252807	44335104
+pillar03457-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.8816880830563605	0.814985	7815168
+pillar03457-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	2.5851562502793968	2.470159	9027584
+pillar03457-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.29756220895797014	0.28411	12435456
+pillar03457-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.3081877501681447	0.29465199999999997	12288000
+pillar03457-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	1.888486749958247	1.83219	9601024
+pillar03457-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	1.5169405839405954	1.460546	8896512
+pillar03457-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar03457-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	2.2105777496472	2.14425	44351488
+pillar09652-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.2331033330410719	0.2182	11878400
+pillar09652-full	yeast_full	aioi_DLX	success	other	1	0	0	0	0.37034020805731416	0.36405099999999996	7110656
+pillar09652-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.22669683396816254	0.20995799999999998	11862016
+pillar09652-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.2243787501938641	0.202288	6193152
+pillar09652-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.20099791698157787	0.195519	6160384
+pillar09652-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	0.477466625161469	0.464717	6733824
+pillar09652-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar09652-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	0.9164868737570941	0.827888	45334528
+pillar09652-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.1397086251527071	0.112028	11665408
+pillar09652-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.21941337501630187	0.21311899999999998	6258688
+pillar09652-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.15162091702222824	0.122758	11681792
+pillar09652-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.1391032082028687	0.132204	5783552
+pillar09652-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.1526085422374308	0.13951799999999998	5685248
+pillar09652-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.2441988750360906	0.22956	6275072
+pillar09652-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar09652-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.5978104579262435	0.561653	45039616
+pillar11850-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.677999125327915	0.6522169999999999	8388608
+pillar11850-full	yeast_full	aioi_DLX	success	other	1	0	0	0	1.1984098330140114	1.169516	9371648
+pillar11850-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	1.576134624890983	1.5285859999999998	8929280
+pillar11850-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.501286834012717	0.49344999999999994	12468224
+pillar11850-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.5614844998344779	0.504485	12517376
+pillar11850-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.6816452499479055	0.645786	8536064
+pillar11850-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar11850-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	1.9271886250935495	1.8464919999999996	44941312
+pillar11850-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.44011220801621675	0.430898	7766016
+pillar11850-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.7291976669803262	0.6975439999999999	8454144
+pillar11850-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.7423320827074349	0.716766	8142848
+pillar11850-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.2345203752629459	0.21345999999999998	12353536
+pillar11850-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.22690033307299018	0.212844	12255232
+pillar11850-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.4310189578682184	0.415331	7798784
+pillar11850-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar11850-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	1.087399915792048	1.023452	45498368
+pillar11852-full	yeast_full	aioi_DL	success	other	2	2	1	1	0.282620791811496	0.274937	6471680
+pillar11852-full	yeast_full	GeneRax_DTL	success	other	1	2	2	1	0.23474479233846068	0.221433	11599872
+pillar11852-full	yeast_full	aioi_DTL	success	other	2	2	1	1	0.2102888748049736	0.19836	6537216
+pillar11852-full	yeast_full	aioi_DTLX	success	other	2	2	1	1	0.5034662499092519	0.477503	7684096
+pillar11852-full	yeast_full	aioi_DLX	success	other	2	2	1	1	0.5735672498121858	0.56211	7634944
+pillar11852-full	yeast_full	GeneRax_DL	success	other	1	2	2	1	0.3019499578513205	0.26832	11599872
+pillar11852-full	yeast_full	DTLX_neutral	success	other	2	2	1	1			
+pillar11852-full	yeast_full	DTLX_synteny	success	other	2	2	1	1	0.8907260419800878	0.820646	45383680
+pillar11852-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.06822654185816646	0.062002	5324800
+pillar11852-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.19278737483546138	0.11773699999999998	11485184
+pillar11852-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.06941795814782381	0.06516999999999999	5308416
+pillar11852-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.16247850004583597	0.153545	5881856
+pillar11852-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.14152437495067716	0.134629	6012928
+pillar11852-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.11468887468799949	0.09640499999999999	11436032
+pillar11852-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar11852-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.5313790426589549	0.481484	45268992
+pillar11853-full	yeast_full	GeneRax_DTL	success	other	1	0	2	3	0.3689167504198849	0.35167499999999996	11862016
+pillar11853-full	yeast_full	aioi_DTL	success	other	1	0	2	3	0.17988854087889194	0.16219	6438912
+pillar11853-full	yeast_full	aioi_DLX	success	other	1	0	2	3	0.3628597501665354	0.34185899999999997	7061504
+pillar11853-full	yeast_full	GeneRax_DL	success	other	1	0	2	3	0.29193799989297986	0.267382	11780096
+pillar11853-full	yeast_full	aioi_DL	success	other	1	0	2	3	0.15268816705793142	0.147269	6488064
+pillar11853-full	yeast_full	aioi_DTLX	success	other	1	0	2	3	0.38082908326759934	0.36959499999999995	7536640
+pillar11853-full	yeast_full	DTLX_neutral	success	other	1	0	2	3			
+pillar11853-full	yeast_full	DTLX_synteny	success	other	1	0	2	3	0.8039898751303554	0.7183269999999999	45400064
+pillar11853-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.12299216678366065	0.10647499999999999	11649024
+pillar11853-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.0932486248202622	0.090156	5554176
+pillar11853-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.20199375040829182	0.19163799999999998	6144000
+pillar11853-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.13600320788100362	0.113784	11616256
+pillar11853-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.08908770885318518	0.085857	5472256
+pillar11853-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.21753887506201863	0.210976	6062080
+pillar11853-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar11853-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.5838950420729816	0.5286109999999999	44875776
+pillar11967-full	yeast_full	aioi_DTLX	success	other	2	0	0	1	1.4505240842700005	1.41085	10223616
+pillar11967-full	yeast_full	aioi_DTL	success	other	0	0	2	1	0.6632517497055233	0.656179	8716288
+pillar11967-full	yeast_full	aioi_DLX	success	other	2	0	0	1	0.9594876249320805	0.950205	9912320
+pillar11967-full	yeast_full	GeneRax_DL	success	other	2	0	0	1	0.6224244157783687	0.6257710000000001	12566528
+pillar11967-full	yeast_full	aioi_DL	success	other	2	0	0	1	0.548844083212316	0.543506	8224768
+pillar11967-full	yeast_full	GeneRax_DTL	success	other	0	0	2	1	0.6254179999232292	0.6319429999999999	12664832
+pillar11967-full	yeast_full	DTLX_neutral	success	other	2	0	0	1			
+pillar11967-full	yeast_full	DTLX_synteny	success	other	2	0	0	1	1.8343454590067267	1.7574049999999999	44859392
+pillar11967-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.6069446252658963	0.58467	8224768
+pillar11967-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.3556900001130998	0.347522	7487488
+pillar11967-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.5050495001487434	0.498771	8175616
+pillar11967-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.1710111671127379	0.162412	12091392
+pillar11967-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.27530100010335445	0.270606	7684096
+pillar11967-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.1665207501500845	0.159125	12156928
+pillar11967-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar11967-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.9511526660062373	0.906115	44908544
+pillar03550-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.3924010000191629	0.384297	12386304
+pillar03550-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	1.4071904169395566	1.393932	9060352
+pillar03550-full	yeast_full	aioi_DLX	success	other	1	0	0	0	1.0611260831356049	1.053148	9256960
+pillar03550-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.5338107086718082	0.527346	7700480
+pillar03550-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.3654341660439968	0.365871	12369920
+pillar03550-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.6253582499921322	0.618691	7929856
+pillar03550-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar03550-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	1.7785886684432626	1.731698	45350912
+pillar03550-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.18259170930832624	0.168118	12042240
+pillar03550-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.5858791251666844	0.580306	8273920
+pillar03550-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.5172475408762693	0.5093699999999999	8273920
+pillar03550-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.2744622495956719	0.27194799999999997	7667712
+pillar03550-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.17180454079061747	0.16274299999999997	12058624
+pillar03550-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.3532634167931974	0.34779999999999994	6995968
+pillar03550-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar03550-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.9272242500446737	0.899618	44957696
+pillar05498-full	yeast_full	GeneRax_DL	success	other	0	0	0	1	0.17955254204571247	0.169221	11763712
+pillar05498-full	yeast_full	aioi_DLX	success	other	0	0	0	1	0.30158741725608706	0.29672499999999996	6651904
+pillar05498-full	yeast_full	aioi_DTL	success	other	0	0	0	1	0.1390058328397572	0.136475	6062080
+pillar05498-full	yeast_full	aioi_DTLX	success	other	0	0	0	1	0.316020583268255	0.31317	6619136
+pillar05498-full	yeast_full	aioi_DL	success	other	0	0	0	1	0.1301886672154069	0.12665099999999999	6029312
+pillar05498-full	yeast_full	GeneRax_DTL	success	other	0	0	0	1	0.17959033278748393	0.169549	11812864
+pillar05498-full	yeast_full	DTLX_neutral	success	other	0	0	0	1			
+pillar05498-full	yeast_full	DTLX_synteny	success	other	0	0	0	1	0.6211116658523679	0.610283	44285952
+pillar05498-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.11625920794904232	0.105499	11649024
+pillar05498-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.9494899166747928	0.93636	6455296
+pillar05498-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.46297745825722814	0.45780999999999994	5881856
+pillar05498-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.9681555000133812	0.95756	6291456
+pillar05498-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.4580761669203639	0.45100699999999994	5865472
+pillar05498-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.11715533304959536	0.10611599999999999	11714560
+pillar05498-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar05498-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	1.2684153760783374	1.2505389999999998	44777472
+pillar03093-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.4508240418508649	0.453104	12386304
+pillar03093-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.4553019171580672	0.45615399999999995	12435456
+pillar03093-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	1.4488938748836517	1.43361	9158656
+pillar03093-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.6329818749800324	0.626879	7733248
+pillar03093-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.5698708328418434	0.565599	8224768
+pillar03093-full	yeast_full	aioi_DLX	success	other	1	0	0	0	1.0464910832233727	1.039741	9289728
+pillar03093-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar03093-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	1.786890166811645	1.756546	44957696
+pillar03093-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.19126220792531967	0.18421099999999999	12173312
+pillar03093-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.20283441618084908	0.187077	12124160
+pillar03093-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.8133759996853769	0.807248	8372224
+pillar03093-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.5324716251343489	0.526662	7274496
+pillar03093-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.4087795838713646	0.399301	7684096
+pillar03093-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.6817417498677969	0.676446	7487488
+pillar03093-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar03093-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	1.128786207176745	1.111843	44007424
+pillar02739-full	yeast_full	aioi_DL	success	other	1	0	0	0	1.1406760001555085	1.134109	13008896
+pillar02739-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.9574349578469992	0.968396	13303808
+pillar02739-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.9389266669750214	0.96007	13352960
+pillar02739-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	2.811247166711837	2.787212	12943360
+pillar02739-full	yeast_full	aioi_DTL	success	other	0	0	1	0	1.6100587090477347	1.5948849999999999	11206656
+pillar02739-full	yeast_full	aioi_DLX	success	other	1	0	0	0	2.528157957829535	2.4984409999999997	11976704
+pillar02739-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar02739-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	3.1033768760971725	3.0717609999999995	44957696
+pillar02739-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.8044104580767453	0.797585	11567104
+pillar02739-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.36518424982205033	0.363733	12828672
+pillar02739-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.38439262472093105	0.37972999999999996	12746752
+pillar02739-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	1.689853624906391	1.679333	11894784
+pillar02739-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	1.0212090411223471	1.010266	11304960
+pillar02739-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	1.4825297081843019	1.46765	11419648
+pillar02739-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar02739-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	1.995934416539967	1.969881	44318720
+pillar02753-full	yeast_full	aioi_DLX	success	D	2	0	2	2	0.6155687496066093	0.609684	7651328
+pillar02753-full	yeast_full	aioi_DL	success	D	2	0	2	2	0.28832508297637105	0.28210999999999997	6750208
+pillar02753-full	yeast_full	GeneRax_DL	success	D	2	0	2	2	0.31613795831799507	0.30832999999999994	11780096
+pillar02753-full	yeast_full	aioi_DTL	success	D	2	0	2	2	0.30101341707631946	0.297214	6684672
+pillar02753-full	yeast_full	GeneRax_DTL	success	D	2	0	2	2	0.32138041593134403	0.316556	11796480
+pillar02753-full	yeast_full	aioi_DTLX	success	D	2	0	2	2	0.6801767502911389	0.668301	7634944
+pillar02753-full	yeast_full	DTLX_neutral	success	D	2	0	2	2			
+pillar02753-full	yeast_full	DTLX_synteny	success	D	2	0	2	2	1.0060179173015058	0.975255	44957696
+pillar02753-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.18818029202520847	0.18481699999999998	6029312
+pillar02753-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.08541770884767175	0.08353899999999999	5521408
+pillar02753-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.12045862479135394	0.10422999999999999	11550720
+pillar02753-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.0894393753260374	0.086623	5472256
+pillar02753-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.10830020811408758	0.099738	11616256
+pillar02753-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.20534787513315678	0.20239100000000002	5963776
+pillar02753-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar02753-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.5192074170336127	0.495481	44367872
+pillar02822-full	yeast_full	aioi_DL	success	other	1	0	0	0	1.2512778327800333	1.239713	11272192
+pillar02822-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.8410488329827785	0.8553109999999999	13123584
+pillar02822-full	yeast_full	aioi_DTL	success	other	0	0	1	0	1.4488679580390453	1.43422	11403264
+pillar02822-full	yeast_full	aioi_DLX	success	other	0	0	1	0	2.5197853329591453	2.4930779999999997	12468224
+pillar02822-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	3.36924104206264	3.2982400000000003	12107776
+pillar02822-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.8483242089860141	0.865473	13090816
+pillar02822-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar02822-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	3.698886500671506	3.6083590000000005	45318144
+pillar02822-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.6516146250069141	0.64498	9240576
+pillar02822-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.3105313749983907	0.30618199999999995	12713984
+pillar02822-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.8394408752210438	0.827178	9060352
+pillar02822-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	1.1998857082799077	1.18482	10272768
+pillar02822-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	1.3857402498833835	1.371447	9797632
+pillar02822-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.33203037502244115	0.326206	12681216
+pillar02822-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar02822-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	1.6874617501161993	1.6627990000000001	44580864
+pillar02849-full	yeast_full	aioi_DTL	success	other	0	0	1	0	2.611845958046615	2.58939	13549568
+pillar02849-full	yeast_full	aioi_DLX	success	other	1	0	0	0	3.5146360830403864	3.4495970000000002	15089664
+pillar02849-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	1.217600708361715	1.22066	13533184
+pillar02849-full	yeast_full	aioi_DL	success	other	1	0	0	0	1.8988325418904424	1.872134	13631488
+pillar02849-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	1.2010679156519473	1.2105689999999998	13615104
+pillar02849-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	5.7835283749736845	5.703036	14090240
+pillar02849-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar02849-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	6.127315208781511	6.025457	44531712
+pillar02849-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	1.0942819998599589	1.0733519999999999	11517952
+pillar02849-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	1.7146404581144452	1.680253	12206080
+pillar02849-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.39603712502866983	0.39055199999999995	12910592
+pillar02849-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	1.0206072917208076	0.9995089999999999	10141696
+pillar02849-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.42281183367595077	0.41654099999999994	12926976
+pillar02849-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	1.8034955831244588	1.781347	12058624
+pillar02849-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar02849-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	2.1499097081832588	2.101788	45154304
+pillar03969-full	yeast_full	aioi_DLX	success	other	1	0	0	0	0.7612768337130547	0.7387569999999999	7667712
+pillar03969-full	yeast_full	aioi_DTL	success	other	1	0	0	0	0.42821424966678023	0.422432	6848512
+pillar03969-full	yeast_full	aioi_DTLX	success	other	1	0	0	0	1.0523059167899191	1.021541	7634944
+pillar03969-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.3110723327845335	0.306924	12107776
+pillar03969-full	yeast_full	GeneRax_DTL	success	other	1	0	0	0	0.30468883318826556	0.298502	12173312
+pillar03969-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.3818419589661062	0.37126499999999996	6979584
+pillar03969-full	yeast_full	DTLX_neutral	success	other	1	0	0	0			
+pillar03969-full	yeast_full	DTLX_synteny	success	other	1	0	0	0	1.4045487088151276	1.349434	45694976
+pillar03969-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.4196946248412132	0.411174	6930432
+pillar03969-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.27527054166421294	0.26919	6307840
+pillar03969-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.44597125006839633	0.43710299999999996	7012352
+pillar03969-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.15692641725763679	0.14623599999999998	11894784
+pillar03969-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.15522766718640924	0.14652099999999998	11894784
+pillar03969-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.24738099984824657	0.24305699999999997	6438912
+pillar03969-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar03969-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.7920154579915106	0.762621	45137920
+pillar01838-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.22950358409434557	0.22106199999999998	11894784
+pillar01838-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.20972424978390336	0.20341099999999998	6307840
+pillar01838-full	yeast_full	aioi_DLX	success	other	1	0	0	0	0.40006887493655086	0.393669	7094272
+pillar01838-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.23964795796200633	0.22562	11862016
+pillar01838-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	0.49554720940068364	0.48819799999999997	6995968
+pillar01838-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.22592233400791883	0.22295299999999998	6324224
+pillar01838-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar01838-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	0.8159505012445152	0.7960579999999999	44728320
+pillar01838-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.15026399958878756	0.138907	11780096
+pillar01838-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.1737549160607159	0.16922900000000002	5636096
+pillar01838-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.28029783396050334	0.27643599999999996	6438912
+pillar01838-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.1437078327871859	0.123398	11730944
+pillar01838-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.29722008435055614	0.29283	6504448
+pillar01838-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.17041604220867157	0.16680899999999999	5963776
+pillar01838-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar01838-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.6336572095751762	0.6081989999999999	44908544
+pillar00839-full	yeast_full	GeneRax_DL	success	other	1	0	1	1	0.20798900024965405	0.201149	11780096
+pillar00839-full	yeast_full	aioi_DL	success	other	1	0	1	1	0.15175358392298222	0.14097	6291456
+pillar00839-full	yeast_full	aioi_DTLX	success	other	1	0	1	1	0.36342658335343003	0.34664	7405568
+pillar00839-full	yeast_full	GeneRax_DTL	success	other	1	0	1	1	0.22428379207849503	0.216465	11812864
+pillar00839-full	yeast_full	aioi_DTL	success	other	1	0	1	1	0.14646004186943173	0.143806	6406144
+pillar00839-full	yeast_full	aioi_DLX	success	other	1	0	1	1	0.3022994170896709	0.298662	7176192
+pillar00839-full	yeast_full	DTLX_neutral	success	other	1	0	1	1			
+pillar00839-full	yeast_full	DTLX_synteny	success	other	1	0	1	1	0.7146709994412959	0.6763429999999999	45105152
+pillar00839-masked	yeast_masked	GeneRax_DL	success	other	0	0	1	0	0.17265066597610712	0.15478799999999998	11730944
+pillar00839-masked	yeast_masked	aioi_DL	success	other	0	0	1	0	0.11711141699925065	0.109346	5947392
+pillar00839-masked	yeast_masked	aioi_DTLX	success	other	0	0	1	0	0.25281116692349315	0.248553	6946816
+pillar00839-masked	yeast_masked	GeneRax_DTL	success	other	0	0	1	0	0.15329591697081923	0.143052	11730944
+pillar00839-masked	yeast_masked	aioi_DTL	success	other	0	0	1	0	0.11528904177248478	0.11338	6160384
+pillar00839-masked	yeast_masked	aioi_DLX	success	other	0	0	1	0	0.23886375036090612	0.233958	6848512
+pillar00839-masked	yeast_masked	DTLX_neutral	success	other	0	0	1	0			
+pillar00839-masked	yeast_masked	DTLX_synteny	success	other	0	0	1	0	0.6163142495788634	0.579223	44728320
+pillar02630-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	4.0072143748402596	3.95332	11042816
+pillar02630-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	1.0363355418667197	1.055076	13238272
+pillar02630-full	yeast_full	aioi_DLX	success	other	1	0	0	0	5.181831915862858	5.112904	12189696
+pillar02630-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.9524741671048105	0.968809	13090816
+pillar02630-full	yeast_full	aioi_DTL	success	other	0	0	1	0	1.8262473340146244	1.820889	11894784
+pillar02630-full	yeast_full	aioi_DL	success	other	1	0	0	0	2.7902372498065233	2.7812430000000004	11812864
+pillar02630-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar02630-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	4.347635834012181	4.271861	45252608
+pillar02630-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	3.17334504192695	3.1438260000000002	11157504
+pillar02630-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.3856218750588596	0.383248	12648448
+pillar02630-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	2.96100683324039	2.9100919999999997	10780672
+pillar02630-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.3790925000794232	0.373519	12681216
+pillar02630-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	1.8586478750221431	1.8446609999999999	10371072
+pillar02630-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	1.6418221672065556	1.6343210000000001	10534912
+pillar02630-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar02630-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	3.4749612086452544	3.4376230000000003	44515328
+pillar12489-full	yeast_full	GeneRax_DTL	success	other	0	0	0	6	0.42170749977231026	0.42090700000000003	12009472
+pillar12489-full	yeast_full	aioi_DTLX	success	other	0	0	0	6	1.0013055419549346	0.9894419999999999	8093696
+pillar12489-full	yeast_full	aioi_DLX	success	other	0	0	0	6	1.3221023329533637	1.306097	8241152
+pillar12489-full	yeast_full	aioi_DL	success	other	0	0	0	6	0.6547905001789331	0.645651	7421952
+pillar12489-full	yeast_full	aioi_DTL	success	other	0	0	0	6	0.4395701251924038	0.43552799999999997	7077888
+pillar12489-full	yeast_full	GeneRax_DL	success	other	0	0	0	6	0.4103000829927623	0.398907	11927552
+pillar12489-full	yeast_full	DTLX_neutral	success	other	0	0	0	6			
+pillar12489-full	yeast_full	DTLX_synteny	success	other	0	0	0	6	1.3325324170291424	1.312301	44613632
+pillar12489-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	1	0.2359089171513915	0.21997999999999998	11878400
+pillar12489-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	1	0.8007748750969768	0.7832319999999999	7651328
+pillar12489-masked	yeast_masked	aioi_DLX	success	other	0	0	0	1	0.612077958881855	0.604244	7290880
+pillar12489-masked	yeast_masked	aioi_DL	success	other	0	0	0	1	0.25605258299037814	0.252484	6176768
+pillar12489-masked	yeast_masked	aioi_DTL	success	other	0	0	0	1	0.38139574974775314	0.37706799999999996	6340608
+pillar12489-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	1	0.21600600006058812	0.21034399999999998	11845632
+pillar12489-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	1			
+pillar12489-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	1	1.1384399156086147	1.1069399999999998	44564480
+pillar09106-full	yeast_full	GeneRax_DL	success	other	1	0	1	1	0.25549354078248143	0.23921199999999998	11829248
+pillar09106-full	yeast_full	aioi_DTL	success	other	1	0	1	1	0.1966599589213729	0.18878099999999998	6471680
+pillar09106-full	yeast_full	aioi_DTLX	success	other	1	0	1	1	0.4595196251757443	0.452542	7553024
+pillar09106-full	yeast_full	aioi_DL	success	other	1	0	1	1	0.30018100002780557	0.295	6438912
+pillar09106-full	yeast_full	aioi_DLX	success	other	1	0	1	1	0.7306906250305474	0.722191	7487488
+pillar09106-full	yeast_full	GeneRax_DTL	success	other	0	0	2	1	0.23513050004839897	0.22966499999999998	11878400
+pillar09106-full	yeast_full	DTLX_neutral	success	other	1	0	1	1			
+pillar09106-full	yeast_full	DTLX_synteny	success	other	1	0	1	1	0.8292634170502424	0.801036	44908544
+pillar09106-masked	yeast_masked	GeneRax_DL	success	other	0	0	1	0	0.1959531670436263	0.178997	11780096
+pillar09106-masked	yeast_masked	aioi_DTL	success	other	0	0	1	0	0.30125129222869873	0.29546599999999995	6307840
+pillar09106-masked	yeast_masked	aioi_DTLX	success	other	0	0	1	0	0.6771305417641997	0.6686009999999999	7634944
+pillar09106-masked	yeast_masked	aioi_DL	success	other	0	0	1	0	0.2758314171805978	0.272147	6094848
+pillar09106-masked	yeast_masked	aioi_DLX	success	other	0	0	1	0	0.5951766669750214	0.58815	7258112
+pillar09106-masked	yeast_masked	GeneRax_DTL	success	other	0	0	1	0	0.181490708142519	0.17525799999999997	11812864
+pillar09106-masked	yeast_masked	DTLX_neutral	success	other	0	0	1	0			
+pillar09106-masked	yeast_masked	DTLX_synteny	success	other	0	0	1	0	1.0053782085888088	0.9894329999999999	45072384
+pillar10056-full	yeast_full	aioi_DL	success	other	1	0	0	0	0.20500412490218878	0.201726	6193152
+pillar10056-full	yeast_full	GeneRax_DL	success	other	1	0	0	0	0.2064594579860568	0.19665	11796480
+pillar10056-full	yeast_full	aioi_DLX	success	other	1	0	0	0	0.37428324995562434	0.367577	6848512
+pillar10056-full	yeast_full	GeneRax_DTL	success	other	0	0	1	0	0.2146587078459561	0.20491499999999999	11845632
+pillar10056-full	yeast_full	aioi_DTL	success	other	0	0	1	0	0.2228406248614192	0.218565	6258688
+pillar10056-full	yeast_full	aioi_DTLX	success	other	0	0	1	0	0.49985224986448884	0.493396	6733824
+pillar10056-full	yeast_full	DTLX_neutral	success	other	0	0	1	0			
+pillar10056-full	yeast_full	DTLX_synteny	success	other	0	0	1	0	0.8367437082342803	0.814821	44449792
+pillar10056-masked	yeast_masked	aioi_DL	success	other	0	0	0	0	0.12982024997472763	0.127554	5865472
+pillar10056-masked	yeast_masked	GeneRax_DL	success	other	0	0	0	0	0.10477562481537461	0.09379399999999999	11632640
+pillar10056-masked	yeast_masked	aioi_DLX	success	other	0	0	0	0	0.22094383276998997	0.218667	6291456
+pillar10056-masked	yeast_masked	GeneRax_DTL	success	other	0	0	0	0	0.10235825041308999	0.09222	11632640
+pillar10056-masked	yeast_masked	aioi_DTL	success	other	0	0	0	0	0.13369775004684925	0.12982499999999997	5685248
+pillar10056-masked	yeast_masked	aioi_DTLX	success	other	0	0	0	0	0.22483429173007607	0.22214299999999998	6406144
+pillar10056-masked	yeast_masked	DTLX_neutral	success	other	0	0	0	0			
+pillar10056-masked	yeast_masked	DTLX_synteny	success	other	0	0	0	0	0.5365482908673584	0.526537	44417024
