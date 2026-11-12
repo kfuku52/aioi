@@ -1,0 +1,36 @@
+{
+  "candidate_binary_sha256": "5130f0f4bfbb896330319d0114ed60c0d49f29348a664eb4a698bb472cc1be4d",
+  "tests": {
+    "reference": {
+      "result": "100% tests passed out of 89",
+      "sha256": "cffdcacee97f243d17ad85570212860b3fcf627e7fb60d30e036893dcd499563"
+    },
+    "sanitizers": {
+      "result": "100% tests passed out of 74",
+      "sha256": "d47ce5b945f0d02600f8a2941dc35e61181f6f68211f7e5b65a4d7359bbf00b2"
+    },
+    "reference_final_gtr": {
+      "result": "100% tests passed out of 1",
+      "sha256": "5d4cc705796acf006bb1919765a30e9cf651b5a6b2268d218a36d80d97b6de8d"
+    },
+    "sanitizers_final_gtr": {
+      "result": "100% tests passed out of 1",
+      "sha256": "97f20accc060124ca5af44ea79368d99f8ea95bb684bc7a34081409d64df7621"
+    }
+  },
+  "inventory": {
+    "cli-mismatch.json": "25d7378599e566621d26829c0a40b40d6ce9aef899c41ffe214b51c3df417587",
+    "decimal-verification.json": "504574159b5735591bad3d9810bd48c7e304ef0d872f525eec8ea89a5b294c9f",
+    "probe-baseline.jsonl.gz": "ba67c157a633057a12b5c006df2f2f90290a43f6e51fe9302a4a9f89c5ac9d5f",
+    "probe-candidate.jsonl.gz": "ee64a8785a7560b32a049e2a77a9d8bde4849ac5af6533a7b55d3a3104f07c66",
+    "standing-baseline-audit.json": "32203fa59f947e2af50937b1a9878e8f43faecfe3c925f117e17d7407de8c08c",
+    "standing-baseline-protocol.json.gz": "24f8545d45ed14894a985ea0b7025435868a99e045a4151943c1cc8a9946f7b1",
+    "standing-baseline-results.json.gz": "7d5b79cd2aeb92787701323587e1d80254a13cedfa0283193f04615abe8cf864",
+    "standing-baseline-summary.json.gz": "6bb37bb21e9445e3fdc35a3c343e76aa144bb9bae324827ff2630384411bb051",
+    "standing-candidate-audit.json": "652911a74400502b8fc95dc67359da94576d1cba9622ec3d515ff02255f4838b",
+    "standing-candidate-protocol.json.gz": "85d2591a4f06e2094533939026dc9d32076fe76558cac4fd7d064f43e16d759e",
+    "standing-candidate-results.json.gz": "9c7c5683b5e6b918998701a1499ea77aa0712c9a3d9379705ab389644d433553",
+    "standing-candidate-summary.json.gz": "1a550cb48fe974b54a1c86e4bcd8e84c5c8d0d3c56b945cea7c2c832925566f1",
+    "standing-paired.json": "1f493e9c64a6ca651a5416220963018564142ae9f069c79b43a0b359e801d850"
+  }
+}

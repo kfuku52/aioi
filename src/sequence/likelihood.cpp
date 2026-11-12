@@ -236,6 +236,47 @@ double logadd(double a,double b) {
     if(b==-std::numeric_limits<double>::infinity()) return a;
     const double m=std::max(a,b); return m+std::log(std::exp(a-m)+std::exp(b-m));
 }
+
+constexpr double short_transition_distance=1e-8;
+
+std::vector<double> short_time_transition(const std::vector<double>& q, std::size_t n,
+                                          double length, double rate) {
+    // e^(Qt) = e^(-rate*t) sum_k [t(Q + rate I)]^k/k!.
+    // The summands are nonnegative, including indirect paths between states.
+    auto jump=q;
+    for(std::size_t i=0;i<n;++i) jump[i*n+i]+=rate;
+    for(auto& entry:jump) entry*=length;
+    std::vector<double> result(n*n,0),next(n*n);
+    for(std::size_t i=0;i<n;++i) result[i*n+i]=std::exp(-rate*length);
+    auto term=result;
+    auto multiply=[&](const std::vector<double>& left,std::vector<double>& product,std::size_t order) {
+        for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j) {
+            double entry=0;
+            for(std::size_t k=0;k<n;++k) entry+=left[i*n+k]*jump[k*n+j];
+            product[i*n+j]=entry/static_cast<double>(order);
+        }
+    };
+    std::vector<double> bound(n*n);
+    for(std::size_t order=1;order<=n+16;++order) {
+        multiply(term,next,order);
+        bool unchanged=true;
+        for(std::size_t i=0;i<result.size();++i) {
+            const auto sum=result[i]+next[i];
+            unchanged&=sum==result[i];
+            result[i]=sum;
+        }
+        if(unchanged) {
+            // If S*jump/(k+1) <= S/2 entrywise, every future term
+            // contracts against the same envelope, even for tiny entries.
+            multiply(result,bound,order+1);
+            bool contracting=true;
+            for(std::size_t i=0;i<result.size();++i) contracting&=bound[i]<=.5*result[i];
+            if(contracting) return result;
+        }
+        term.swap(next);
+    }
+    throw Error(ExitCode::numerical,"Short-time substitution series did not converge");
+}
 }
 std::vector<NodeId> postorder(const Tree& tree) {
     std::vector<NodeId> order;
@@ -332,6 +373,11 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
 }
 std::vector<double> Substitution::transition(double length) const {
     if(!(length>=0&&std::isfinite(length))) invalid("Substitution branch length must be nonnegative and finite");
+    if(length>0&&length<=short_transition_distance) {
+        double rate=0;
+        for(std::size_t i=0;i<states;++i) rate=std::max(rate,-q[i*states+i]);
+        if(rate*length<=1e-6) return short_time_transition(q,states,length,rate);
+    }
     std::vector<double> result(states*states,0);
     if(length==0) {for(std::size_t i=0;i<states;++i) result[i*states+i]=1;return result;}
     std::array<double,4> small_decay;std::vector<double> large_decay;
@@ -1098,15 +1144,16 @@ double EdgeLikelihood::evaluate(double length) const {
         double mixture=-std::numeric_limits<double>::infinity(),total=0;
         for(std::size_t cat=0;cat<categories;++cat) {
             if(s.weights[cat]==0) continue;const auto offset=(site*categories+cat)*n;double probability=0;
-            if(s.rates[cat]!=0) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
+            const double distance=length*s.rates[cat];
+            if(distance>short_transition_distance) for(unsigned k=0;k<n;++k) probability+=coefficients[offset+k]*decay[cat*n+k];
             // Cancellation at very short edges can obscure a genuinely zero
             // probability. Recompute as a sum of positive transition products.
-            if(length*s.rates[cat]==0) {
+            if(distance==0) {
                 // The transition is exactly identity at zero distance.
                 probability=0;
                 for(std::size_t i=0;i<s.states;++i) probability+=outside[offset+i]*inside[offset+i];
-            } else if(probability<1e-9) {
-                if(fallback[cat].empty()) fallback[cat]=s.transition(length*s.rates[cat]);probability=0;
+            } else if(distance<=short_transition_distance||probability<1e-9) {
+                if(fallback[cat].empty()) fallback[cat]=s.transition(distance);probability=0;
                 for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) probability+=outside[offset+i]*fallback[cat][i*n+j]*inside[offset+j];
             }
             probabilities[cat]=probability;
@@ -1138,13 +1185,14 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
         double total=0,d1=0,d2=0;
         for(std::size_t cat=0;cat<cats;++cat) {
             if(s.weights[cat]==0) continue;const auto offset=(site*cats+cat)*n;double p=0,a=0,b=0;
-            if(s.rates[cat]!=0) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
+            const double distance=length*s.rates[cat];
+            if(distance>short_transition_distance) for(unsigned k=0;k<n;++k) {const double v=coefficients[offset+k]*decay[cat*n+k],lambda=s.eigenvalues[k]*s.rates[cat];p+=v;a+=v*lambda;b+=v*lambda*lambda;}
             if(s.rates[cat]==0) {
                 p=a=b=0;
                 for(std::size_t i=0;i<s.states;++i) p+=outside[offset+i]*inside[offset+i];
-            } else if(p<1e-9||length*s.rates[cat]==0) {
+            } else if(distance<=short_transition_distance||p<1e-9) {
                 if(matrix[cat].empty()) {
-                    matrix[cat]=s.transition(length*s.rates[cat]);first[cat].assign((n*n),0);second[cat].assign((n*n),0);
+                    matrix[cat]=s.transition(distance);first[cat].assign((n*n),0);second[cat].assign((n*n),0);
                     for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) first[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*matrix[cat][k*n+j];
                     for(unsigned i=0;i<n;++i) for(unsigned j=0;j<n;++j) for(unsigned k=0;k<n;++k) second[cat][i*n+j]+=s.rates[cat]*s.q[i*n+k]*first[cat][k*n+j];
                 }

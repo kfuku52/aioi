@@ -1,3 +1,15 @@
+## Stable very-short-branch substitution likelihood (0.1.30-dev)
+
+The transition matrix and branch-profile objective use nonnegative
+uniformization for positive effective distances up to 1e−8 with at most
+1e−6 expected uniformization steps. The CLI now returns the finite analytic
+JC mismatch likelihood at branch lengths 1e−20 and 1e−200. Reference CTest
+passed 89/89 and ASan/UBSan CTest passed 74/74. The final GTR regression
+passed in both builds. The standing five-method comparison completed all
+560 slots for each binary. All trees and RF values matched, as did aioi
+objectives, event outputs, and search traces in all 336 native slots.
+[Numerical scope and evidence](accuracy_sprint_20261112.md#8-極短い正の枝に対する置換確率).
+
 ## Local fixed-tree rate refit trial (0.1.30-dev)
 
 One additional local topology and rate refit improved the objective for

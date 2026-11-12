@@ -1,3 +1,26 @@
+## 極短枝の数値修正後（2026-11-12）
+
+Apple M2 Maxの1 CPU、1入力あたり60秒上限、aioi総評価上限50万で、
+凍結した112入力・20家族を比較した。候補・基準はそれぞれ560/560件成功。
+partial・failed・timeout・missingは各0。候補の560件と基準のaioi 336件は
+新規に実行した。基準側のGeneRax 224件は、同日に候補側で得た結果を
+実行キーと全出力の照合後に再利用した。候補と基準の全560件で樹のバイト列と
+RFは一致し、aioi 336件では目的値・イベント・探索軌跡も一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | RSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .2060 | 11.2787 |
+| GeneRax DTL | .0981 | .2178 | 11.3276 |
+| aioi DL | .1336 | .3200 | 6.6791 |
+| aioi DTL | .1046 | .3339 | 6.7146 |
+| aioi DTLX | .0866 | 1.0062 | 8.2248 |
+
+表は候補実行での家族均等平均。候補/基準の対応CPU時間中央値比は順にaioi DL
+1.000、DTL 1.000、DTLX 1.016。実行ブロックは候補、基準の順だった。
+[対応比較](validation/short-branch-20261112/standing-paired.json) ·
+[候補監査](validation/short-branch-20261112/standing-candidate-audit.json) ·
+[基準監査](validation/short-branch-20261112/standing-baseline-audit.json)
+
 ## DTLの局所再推定を調べる独立パネル（2026-11-12）
 
 常設比較とは別に、合成240家族で通常aioi DTL、近傍1樹形の再推定付きDTL、

@@ -1,0 +1,78 @@
+{
+  "baseline_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "candidate_sha256": "5130f0f4bfbb896330319d0114ed60c0d49f29348a664eb4a698bb472cc1be4d",
+  "cases": [
+    {
+      "t": 0.0,
+      "expected": null,
+      "baseline": {
+        "exit": 4,
+        "score": null
+      },
+      "candidate": {
+        "exit": 4,
+        "score": null
+      }
+    },
+    {
+      "t": 1e-200,
+      "expected": -462.3087780680372,
+      "baseline": {
+        "exit": 4,
+        "score": null
+      },
+      "candidate": {
+        "exit": 0,
+        "score": -462.3087780680372
+      }
+    },
+    {
+      "t": 1e-20,
+      "expected": -47.84346132910897,
+      "baseline": {
+        "exit": 4,
+        "score": null
+      },
+      "candidate": {
+        "exit": 0,
+        "score": -47.84346132910897
+      }
+    },
+    {
+      "t": 1e-12,
+      "expected": -29.422780585157938,
+      "baseline": {
+        "exit": 0,
+        "score": -29.422747196283577
+      },
+      "candidate": {
+        "exit": 0,
+        "score": -29.422780585157938
+      }
+    },
+    {
+      "t": 1e-08,
+      "expected": -20.212440226513753,
+      "baseline": {
+        "exit": 0,
+        "score": -20.21244023702679
+      },
+      "candidate": {
+        "exit": 0,
+        "score": -20.212440226513756
+      }
+    },
+    {
+      "t": 0.01,
+      "expected": -6.410233359095431,
+      "baseline": {
+        "exit": 0,
+        "score": -6.410233359095413
+      },
+      "candidate": {
+        "exit": 0,
+        "score": -6.410233359095413
+      }
+    }
+  ]
+}

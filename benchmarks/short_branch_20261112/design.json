@@ -1,0 +1,9 @@
+{
+  "candidate": "Stabilize transition probabilities for extremely short positive substitution distances. Retain exact P(0)=I and the existing spectral path outside the short-time range.",
+  "baseline": "a12a5eb; production source 56ccc41, aioi executable e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "mechanism": "When exp(eigenvalue*t) rounds to one, reconstructing off-diagonal transition probabilities by cancellation loses the first-order O(t) probability. This may affect fixed-tree scores, both independent and BEAGLE pruning, and the edge-profile near-zero fallback.",
+  "first_gate": "Use exact JC mismatch likelihood (two tips with one A and one C) at fixed t per pendant edge of 0, 1e-200, 1e-20, 1e-12, 1e-8, and .01. Proceed only if the production CLI loses feasibility for a representable positive probability or its log likelihood differs from the closed form by more than 1e-6.",
+  "scope": "Use a nonnegative short-time matrix exponential for 0<t<=1e-8 with max exit rate times t<=1e-6. A positive series avoids cancellation and accounts for indirect state changes, even when an individual direct Q entry is very small. Hold the substitution model and likelihood objective fixed.",
+  "tests": "Compare transition matrices, rooted pruning and edge profiles against independent high-precision Decimal uniformization or JC closed form at short and ordinary times, including JC, HKY, extreme GTR, LG and WAG with representative ASRV. Require accurate representable short-time probabilities, exact identity at zero, finite positive likelihood where expected, and unchanged bitwise ordinary-distance matrices. Run native numerical/reference/sanitizer checks and standing fair_compare.py with the actual candidate binary before adoption.",
+  "limits": "A numerical correctness change is not evidence of a biological RF or reconciliation improvement. Record any changed standing outcomes, resource costs and input scope."
+}

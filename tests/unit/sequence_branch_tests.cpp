@@ -38,8 +38,11 @@ int main() {try {
         aioi::SubstitutionParameters parameters;if(std::string(name)!="JC") parameters.frequencies={.17,.23,.29,.31};
         parameters.exchangeabilities={.4,1.2,.6,1.7,.8,1};parameters.kappa=3.1;
         auto sub=aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::dna),aioi::Datatype::dna,parameters);
-        for(double length:{0.,-0.,1e-200,1e-12,.001,.05,.7,10.}) for(double rate:sub.rates)
-            expect(bits(sub.transition(length*rate),legacy_transition(sub,length*rate)),"Transition shared exponent changed scalar bits");
+        for(double length:{0.,-0.,1e-12,.001,.05,.7,10.}) for(double rate:sub.rates) {
+            const double distance=length*rate;
+            if(distance==0||distance>1e-8)
+                expect(bits(sub.transition(distance),legacy_transition(sub,distance)),"Ordinary transition changed scalar bits");
+        }
         for(double bad:{-1.,std::numeric_limits<double>::infinity(),std::numeric_limits<double>::quiet_NaN()}) {
             bool caught=false;try {sub.transition(bad);}catch(const aioi::Error&) {caught=true;}expect(caught,"Invalid transition length accepted");
         }
@@ -80,6 +83,42 @@ int main() {try {
             }
         }
     }
+    const auto jc=aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna);
+    const auto mismatch=aioi::parse_fasta(">a\nA\n>b\nC\n","dna");
+    auto tiny=aioi::parse_newick("(a:0,b:0);",false);
+    aioi::SequenceLikelihood sequence(mismatch,jc);
+    for(const double distance:{1e-200,1e-20,1e-12,1e-8}) {
+        const double probability=-std::expm1(-4*distance/3)/4;
+        expect(std::abs(jc.transition(distance)[1]/probability-1)<2e-14,"JC tiny transition lost relative accuracy");
+        const auto children=tiny.nodes[tiny.root].children;
+        for(auto child:children) tiny.nodes[child].length=distance;
+        const double exact=std::log(-std::expm1(-8*distance/3)/16);
+        expect(std::abs(sequence.evaluate(tiny)-exact)<1e-11,"Tiny positive branches lost the mismatch likelihood");
+        expect(std::abs(aioi::reference_sequence_log_likelihood(tiny,aioi::compress_patterns(mismatch),jc)-exact)<1e-11,
+               "Independent pruning lost the tiny mismatch probability");
+        const auto edge=sequence.edge_likelihood(tiny,children.front());
+        expect(std::abs(edge.evaluate(distance)-exact)<1e-11,"Edge profile lost the tiny mismatch probability");
+        if(distance>=1e-20) {
+            const auto derivatives=edge.derivatives(distance);
+            const double mismatch_probability=-std::expm1(-8*distance/3);
+            const double decay=std::exp(-8*distance/3);
+            const double gradient=(4./3)*decay/mismatch_probability;
+            const double curvature=-(16./9)*decay/(mismatch_probability*mismatch_probability);
+            expect(std::abs(derivatives[0]-exact)<1e-11,"Edge derivative disagreed at a tiny distance");
+            expect(std::abs(derivatives[1]/gradient-1)<2e-13,"Tiny edge gradient lost relative accuracy");
+            expect(std::abs(derivatives[2]/curvature-1)<2e-13,"Tiny edge curvature lost relative accuracy");
+        }
+    }
+    aioi::SubstitutionParameters rare;
+    rare.frequencies={.17,.23,.29,.31};
+    rare.exchangeabilities={1e-250,1,.25,1,.15,.5};
+    const auto gtr=aioi::make_substitution(aioi::parse_model("GTR",aioi::Datatype::dna),aioi::Datatype::dna,rare);
+    constexpr double short_distance=1e-20;
+    double two_step=0;
+    for(std::size_t k=0;k<4;++k) two_step+=gtr.q[k]*gtr.q[k*4+1];
+    const double expected=two_step*short_distance*short_distance/2;
+    expect(std::abs(gtr.transition(short_distance)[1]/expected-1)<2e-13,
+           "Short-time GTR transition lost the dominant two-step path");
     all.finish();std::uint64_t exclusive=0;for(const auto& p:session.phases()) exclusive+=p.exclusive_ns;
     expect(exclusive==session.phases()[static_cast<std::size_t>(aioi::TimingPhase::run)].inclusive_ns,"Branch timing exclusive partition failed");
     std::cout<<"Sequence branch checks="<<checks<<"; saved preparation rows="<<saved_rows<<"; frozen transition bits, independent pruning, budgets, public mutation/model/release and private frontier verified\n";
