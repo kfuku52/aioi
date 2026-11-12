@@ -1004,6 +1004,28 @@ isoformのIDだけを使い、タンパク質配列は翻訳結果の照合ま�
 [検証コード](../benchmarks/locuskit_synteny_20261112/recover_genomic_proteins.py) ·
 [全102座位](validation/synteny-sprint-20261113/genomic-protein-recovery.json.gz)
 
+Claudeのレビューでは、同一アセンブリでの翻訳経路の検証と、空欄を
+回復できるかの検証を分けた。GRCz12tuで同じ座位に完全なCDSが見つかっても、
+GRCz11の元個体に同じ配列があったかは判定できない。別アセンブリを調べる前に、
+GRCz11の曖昧塩基と注釈上の不完全性を切り分ける。
+[レビュー](validation/synteny-sprint-20261113/opus-genomic-protein-recovery.md) ·
+[検証記録](validation/synteny-sprint-20261113/opus-genomic-protein-recovery-verification.json) ·
+[GRCz12原著](https://pmc.ncbi.nlm.nih.gov/articles/PMC12667973/)
+
+## 33. Danioの空欄で参照ゲノムの未確定区間を数える
+
+**事前条件。** §32で取得した実空欄41座位を対象とする。同じGFFと座標を
+使ってUCSCから再取得し、§32に保存した各区間のSHA-256との一致を必須にする。
+CDSと重なる連続10塩基以上のNを数え、CDSの位相・長さ・確定コドンでの内部終止も
+記録する。入力を照合できなかった件は分母41に残し、未確認とする。1 CPU、取得最大
+2並列、1要求20秒、1回だけ再試行、全体180秒。§32で一致した既知60件は翻訳の
+陽性対照として保存済み。今回の分類は既知配列とNを挿入した人工例で検査する。
+
+41座位中21以上でNの連続区間がCDSにかかり、CDSの位相・40アミノ酸相当の長さ・
+確定コドンに別の問題がないときだけ、新アセンブリで同じ座位を調べる計画に進む。
+その場合も、焦点CDSに依存しない両側アンカーの一意で相互な対応を要件とする。
+回復があっても別アセンブリでの観測として記録する。
+
 ## 再開時の作業
 
 TSV読込はLOCUSKITで採用済み。2種4コピー規則は独立120家族で件数基準未達。
