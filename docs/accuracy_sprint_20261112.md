@@ -233,6 +233,23 @@ ASan/UBSan 2/2が成功。常設5手法では560/560件成功し、全樹・RF�
 [24条件の照合](validation/dated-rare-detection-20261112/dated-cross-check.json) ·
 [検証とファイル照合](validation/dated-rare-detection-20261112/verification.json)
 
+## 10. 1葉の遺伝子樹での根支持
+
+基準版の既定の根支持は、遺伝子樹が1葉のとき時間付き・時間なしの
+`evaluate` と `infer` の4条件すべてでクラッシュした。ASanで根の子への
+アクセスを特定した。根候補の列挙は既に1件を返すので、その候補を
+葉のラベルで照合し、重み1・エントロピー0を返すようにした。
+
+**採用。** 2種の種樹に1葉の遺伝子樹を与え、既定の根支持を有効にした4条件が
+すべて成功した。候補の根Newickは返却樹と一致し、根支持を無効にした対照と
+配列・調停・joint尤度が一致した。検出確率1e−18の時間付き1種ケースでも、
+条件付き対数尤度0と根重み1を同時に確認した。Reference CTest 89/89、
+ASan/UBSanのCLI回帰1/1が成功。常設5手法では全560件が成功し、樹・RF・
+探索軌跡・調停状態が前の実行物と一致した。
+[事前計画](../benchmarks/singleton_root_support_20261112/design.json) ·
+[CLIの対応比較](validation/singleton-root-support-20261112/singleton-cli.json) ·
+[検証とファイル照合](validation/singleton-root-support-20261112/verification.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -249,6 +266,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-short-branch-20261112.Vwh81VdF` に保存した。
 時間付きDTLの非空観測確率の修正は採用済み。実行物、ログと比較の原本は
 `/private/tmp/aioi-dated-rare-20261112.dpRhPSaY` にある。
-別件として、1葉遺伝子樹の既定の根支持出力がクラッシュすることをASanで確認した。
-同フォルダの `singleton-asan.log` に記録した。
+1葉の根支持の修正は採用済み。実行物と検証原本は
+`/private/tmp/aioi-singleton-root-20261112.tvf7eTH4` にある。未完了の実行はない。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

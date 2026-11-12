@@ -1,3 +1,23 @@
+## 1葉の根支持修正後（2026-11-12）
+
+常設112入力・20家族の560件すべてが成功。partial・failed・timeout・missingは各0。
+aioi 336件は新規実行、GeneRax 224件は同日の実行キーと出力照合で再利用。
+全560件の樹とRF、aioi 336件の目的値・探索軌跡・調停状態が基準と一致した。
+今回の診断を直接検証する1葉ケースは別に実行した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | RSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .2060 | 11.2787 |
+| GeneRax DTL | .0981 | .2178 | 11.3276 |
+| aioi DL | .1336 | .2981 | 6.5839 |
+| aioi DTL | .1046 | .3073 | 6.6208 |
+| aioi DTLX | .0866 | .9261 | 7.9642 |
+
+表は家族均等平均。常設比較では両腕で根支持を無効にした。
+[対応比較](validation/singleton-root-support-20261112/standing-paired.json) ·
+[監査](validation/singleton-root-support-20261112/standing-audit.json) ·
+[1葉のCLI比較](validation/singleton-root-support-20261112/singleton-cli.json)
+
 ## 時間付きDTLの非空観測確率修正後（2026-11-12）
 
 同じ常設112入力・20家族で560/560件成功。partial・failed・timeout・missingは各0。

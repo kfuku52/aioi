@@ -38,7 +38,9 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
             std::vector<std::string> labels;for(auto child:t.nodes[id].children) {auto more=self(self,child);labels.insert(labels.end(),more.begin(),more.end());}
             std::sort(labels.begin(),labels.end());return labels;
         };
-        return std::min(tips(tips,t.nodes[t.root].children[0]),tips(tips,t.nodes[t.root].children[1]));
+        const auto& root=t.nodes[t.root];
+        if(root.leaf()) return std::vector<std::string>{root.label};
+        return std::min(tips(tips,root.children[0]),tips(tips,root.children[1]));
     };
     const auto chosen=partition(tree);double total=0;for(double ll:likelihoods) total+=std::exp(ll-peak);
     double entropy=0,chosen_weight=0;std::ostringstream items;items<<std::setprecision(17);

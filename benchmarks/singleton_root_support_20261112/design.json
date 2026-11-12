@@ -1,0 +1,7 @@
+{
+  "candidate": "Return the sole root with conditional weight one for a singleton gene tree.",
+  "baseline": "d719e0d; defect independently reproduced on 53c6380 under ASan/UBSan and Release before editing",
+  "mechanism": "RootCandidates correctly yields the original tree once for a leaf root. The conditional support diagnostic then reads children[0] and children[1] to identify that returned root even though a leaf has no children.",
+  "control": "Repeat evaluate with fixed parameters and infer with default ML for dated and undated DL. Run root-support off on both binaries as a score control. Include a multi-species tree with a singleton gene and retain the existing multi-tip support contract.",
+  "acceptance": "Require successful exit, a single root matching the output tree, weight one, entropy zero, and the same fixed-parameter reconciliation as root-support off. Require unaffected multi-tip support and exact native scientific outputs in the standing five-method comparison. Run reference and affected ASan/UBSan checks."
+}

@@ -207,7 +207,8 @@ Normalized weights use equal root weights, with entropy and returned-root weight
 They do not integrate parameter or topology uncertainty and are not bootstrap
 support. These full diagnostic evaluations occur after final score verification,
 are counted separately in the root-support object and are included in end-to-end
-runtime. `--root-support off` disables their cost explicitly.
+runtime. For a one-tip gene tree, the sole root has weight one and entropy zero.
+`--root-support off` disables their cost explicitly.
 
 The optional AIOI_BUILD_BENCHMARKS target aioi_dtlx_profile evaluates a fixed-tree
 T/eta grid while locally optimizing D and L with three simplex starts and Brent

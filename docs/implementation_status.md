@@ -1,3 +1,13 @@
+## Singleton conditional root support (0.1.30-dev)
+
+Conditional root support reports the sole root of a one-tip gene tree with
+weight one and entropy zero. Four CLI combinations of dated/undated and
+evaluate/infer now succeed with default root support. Turning support off
+produces identical fitted scores. Reference CTest passed 89/89, and the
+affected CLI check passed under ASan/UBSan. The standing comparison returned
+the same scientific and search outputs across all 560 successful slots.
+[Matched CLI cases and verification](accuracy_sprint_20261112.md#10-1葉の遺伝子樹での根支持).
+
 ## Dated ascertainment with rare detection (0.1.30-dev)
 
 For a preliminary dated nonempty probability below 1e−6, integrate the

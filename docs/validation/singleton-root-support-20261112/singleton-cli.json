@@ -1,0 +1,314 @@
+[
+  {
+    "mode": "undated",
+    "command": "evaluate",
+    "support": "default",
+    "baseline": {
+      "exit": -11,
+      "stderr": "",
+      "scores": null,
+      "tree": null,
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -1.0986122886681098,
+        "log_ascertainment_correction": 0,
+        "log_parameter_prior": 0,
+        "objective_value": -6.643789733147672,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": {
+        "kind": "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights",
+        "parameter_uncertainty_integrated": false,
+        "is_bootstrap_support": false,
+        "diagnostic_evaluations": 1,
+        "returned_root_weight": 1,
+        "entropy": 0,
+        "normalized_entropy": 0,
+        "roots": [
+          {
+            "gene_tree_newick": "'a';",
+            "log_reconciliation": -1.0986122886681098,
+            "weight": 1,
+            "returned_root": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "mode": "undated",
+    "command": "evaluate",
+    "support": "off",
+    "baseline": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -1.0986122886681098,
+        "log_ascertainment_correction": 0,
+        "log_parameter_prior": 0,
+        "objective_value": -6.643789733147672,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -1.0986122886681098,
+        "log_ascertainment_correction": 0,
+        "log_parameter_prior": 0,
+        "objective_value": -6.643789733147672,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    }
+  },
+  {
+    "mode": "undated",
+    "command": "infer",
+    "support": "default",
+    "baseline": {
+      "exit": -11,
+      "stderr": "",
+      "scores": null,
+      "tree": null,
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -0.6942311915062049,
+        "log_ascertainment_correction": 3.404550367335525,
+        "log_parameter_prior": 0,
+        "objective_value": -6.239408635985767,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": {
+        "kind": "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights",
+        "parameter_uncertainty_integrated": false,
+        "is_bootstrap_support": false,
+        "diagnostic_evaluations": 1,
+        "returned_root_weight": 1,
+        "entropy": 0,
+        "normalized_entropy": 0,
+        "roots": [
+          {
+            "gene_tree_newick": "'a';",
+            "log_reconciliation": -0.6942311915062049,
+            "weight": 1,
+            "returned_root": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "mode": "undated",
+    "command": "infer",
+    "support": "off",
+    "baseline": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -0.6942311915062049,
+        "log_ascertainment_correction": 3.404550367335525,
+        "log_parameter_prior": 0,
+        "objective_value": -6.239408635985767,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -0.6942311915062049,
+        "log_ascertainment_correction": 3.404550367335525,
+        "log_parameter_prior": 0,
+        "objective_value": -6.239408635985767,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    }
+  },
+  {
+    "mode": "dated",
+    "command": "evaluate",
+    "support": "default",
+    "baseline": {
+      "exit": -11,
+      "stderr": "",
+      "scores": null,
+      "tree": null,
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -1.09861228866812,
+        "log_ascertainment_correction": 0,
+        "log_parameter_prior": 0,
+        "objective_value": -6.643789733147682,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": {
+        "kind": "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights",
+        "parameter_uncertainty_integrated": false,
+        "is_bootstrap_support": false,
+        "diagnostic_evaluations": 1,
+        "returned_root_weight": 1,
+        "entropy": 0,
+        "normalized_entropy": 0,
+        "roots": [
+          {
+            "gene_tree_newick": "'a';",
+            "log_reconciliation": -1.09861228866812,
+            "weight": 1,
+            "returned_root": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "mode": "dated",
+    "command": "evaluate",
+    "support": "off",
+    "baseline": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -1.09861228866812,
+        "log_ascertainment_correction": 0,
+        "log_parameter_prior": 0,
+        "objective_value": -6.643789733147682,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -1.09861228866812,
+        "log_ascertainment_correction": 0,
+        "log_parameter_prior": 0,
+        "objective_value": -6.643789733147682,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    }
+  },
+  {
+    "mode": "dated",
+    "command": "infer",
+    "support": "default",
+    "baseline": {
+      "exit": -11,
+      "stderr": "",
+      "scores": null,
+      "tree": null,
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -0.6931471805599614,
+        "log_ascertainment_correction": 3.3044852597377394,
+        "log_parameter_prior": 0,
+        "objective_value": -6.238324625039524,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": {
+        "kind": "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_equal_root_weights",
+        "parameter_uncertainty_integrated": false,
+        "is_bootstrap_support": false,
+        "diagnostic_evaluations": 1,
+        "returned_root_weight": 1,
+        "entropy": 0,
+        "normalized_entropy": 0,
+        "roots": [
+          {
+            "gene_tree_newick": "'a';",
+            "log_reconciliation": -0.6931471805599614,
+            "weight": 1,
+            "returned_root": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "mode": "dated",
+    "command": "infer",
+    "support": "off",
+    "baseline": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -0.6931471805599614,
+        "log_ascertainment_correction": 3.3044852597377394,
+        "log_parameter_prior": 0,
+        "objective_value": -6.238324625039524,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    },
+    "candidate": {
+      "exit": 0,
+      "stderr": "",
+      "scores": {
+        "feasible": true,
+        "log_sequence": -5.545177444479562,
+        "log_reconciliation": -0.6931471805599614,
+        "log_ascertainment_correction": 3.3044852597377394,
+        "log_parameter_prior": 0,
+        "objective_value": -6.238324625039524,
+        "objective_kind": "joint_tree_ml"
+      },
+      "tree": "'a';",
+      "root_support": null
+    }
+  }
+]

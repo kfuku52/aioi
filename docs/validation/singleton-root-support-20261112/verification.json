@@ -1,0 +1,22 @@
+{
+  "candidate_binary_sha256": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542",
+  "baseline": "d719e0d",
+  "tests": {
+    "reference-recheck.log": {
+      "result": "100% tests passed out of 89",
+      "sha256": "e9df57f2073f2f611e6769994ad7e5740695352bfc040c1615444ae9a4c58577"
+    },
+    "sanitize-final.log": {
+      "result": "100% tests passed out of 1",
+      "sha256": "caeee89f7d32aa5c290524d7f797da3726dffec355d11dd10b15d507ed84f70f"
+    }
+  },
+  "inventory": {
+    "singleton-cli.json": "7efa2202ca2d2158bc48b8c5b80ac9cd150dbccd30a9c70ff5fd43ad21531c07",
+    "standing-audit.json": "cfffacf3fb2e2c04cd694d93c2e181d4d5ca34420181bd3fbef75e14c417c0f8",
+    "standing-paired.json": "1ad7700a8efe006cdb9b52e63a77961031517a849b57ae974eed81cd9e66b26b",
+    "standing-protocol.json.gz": "3d014bbb8d86b3305a88c424db6e9bbeb4fa2ec1e7d77173a62a352837974874",
+    "standing-results.json.gz": "73f3d70b678e356b99aff286b27fac4554586d76f3049de1dd7948c50e28559e",
+    "standing-summary.json.gz": "cbe718e87086f40f23c1d5a012a56d71094152ceccf98b8efd0b92c9eadef7b9"
+  }
+}
