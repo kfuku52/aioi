@@ -1,3 +1,11 @@
+## DTL zero-transfer initialization trial (0.1.30-dev)
+
+Ten yeast cases confirmed an exact feasible T=0 state with higher joint
+likelihood than ordinary DTL returned. A two-stage development prototype
+recovered all ten cases and raised WGD copy-pair F1 from 83.58% to 86.11%.
+Its median paired CPU ratio was 1.622, above the registered 1.25 gate.
+No native changes were adopted. [Design and evidence](accuracy_sprint_20261112.md).
+
 ## Real-yeast LOCUSKIT follow-up (0.1.30-dev)
 
 The existing native binary completed the six-method comparison on 158 YGOB

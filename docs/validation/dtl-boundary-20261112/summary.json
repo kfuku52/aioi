@@ -1,0 +1,146 @@
+{
+  "families": 158,
+  "common_success": 158,
+  "verified_misses": [
+    {
+      "family": "pillar02841",
+      "DL": -1450.0197958007013,
+      "DTL_at_zero": -1450.0197958007013,
+      "archived_DTL": -1450.4714789404886
+    },
+    {
+      "family": "pillar02931",
+      "DL": -2353.0348712687123,
+      "DTL_at_zero": -2353.0348712687123,
+      "archived_DTL": -2353.0478930916647
+    },
+    {
+      "family": "pillar03128",
+      "DL": -3479.612298680478,
+      "DTL_at_zero": -3479.612298680478,
+      "archived_DTL": -3481.4012769961523
+    },
+    {
+      "family": "pillar03140",
+      "DL": -1247.7005406231472,
+      "DTL_at_zero": -1247.7005406231472,
+      "archived_DTL": -1248.429223997133
+    },
+    {
+      "family": "pillar03385",
+      "DL": -7501.867682866176,
+      "DTL_at_zero": -7501.867682866176,
+      "archived_DTL": -7502.085548898121
+    },
+    {
+      "family": "pillar04617",
+      "DL": -4964.01636779256,
+      "DTL_at_zero": -4964.01636779256,
+      "archived_DTL": -4964.295400533921
+    },
+    {
+      "family": "pillar05478",
+      "DL": -3116.8111967953696,
+      "DTL_at_zero": -3116.8111967953696,
+      "archived_DTL": -3118.155191942634
+    },
+    {
+      "family": "pillar10452",
+      "DL": -1733.1568963554182,
+      "DTL_at_zero": -1733.1568963554182,
+      "archived_DTL": -1733.8993482697585
+    },
+    {
+      "family": "pillar11291",
+      "DL": -2423.9583738944716,
+      "DTL_at_zero": -2423.9583738944716,
+      "archived_DTL": -2424.588131481935
+    },
+    {
+      "family": "pillar11400",
+      "DL": -1991.8394813367684,
+      "DTL_at_zero": -1991.8394813367684,
+      "archived_DTL": -1993.7473108955944
+    }
+  ],
+  "objective_improved": [
+    "pillar02841",
+    "pillar02931",
+    "pillar03128",
+    "pillar03140",
+    "pillar03385",
+    "pillar04617",
+    "pillar05478",
+    "pillar10452",
+    "pillar11291",
+    "pillar11400"
+  ],
+  "objective_worse": [
+    "pillar01806",
+    "pillar02972",
+    "pillar03095",
+    "pillar08959",
+    "pillar09017",
+    "pillar09579",
+    "pillar09708",
+    "pillar09936",
+    "pillar10057",
+    "pillar10241",
+    "pillar10453",
+    "pillar11438"
+  ],
+  "verified_misses_improved": [
+    "pillar02841",
+    "pillar02931",
+    "pillar03128",
+    "pillar03140",
+    "pillar03385",
+    "pillar04617",
+    "pillar05478",
+    "pillar10452",
+    "pillar11291",
+    "pillar11400"
+  ],
+  "baseline": {
+    "status": {
+      "success": 158
+    },
+    "counts": [
+      28,
+      0,
+      11,
+      199
+    ],
+    "f1": 0.835820895522388,
+    "wall_seconds": 0.4931383547373116,
+    "cpu_seconds": 0.474959,
+    "peak_rss_bytes": 8208384.0,
+    "evaluations": 26246.5
+  },
+  "boundary": {
+    "status": {
+      "success": 158
+    },
+    "counts": [
+      31,
+      2,
+      8,
+      197
+    ],
+    "f1": 0.8611111111111112,
+    "wall_seconds": 0.8093399368226528,
+    "cpu_seconds": 0.7750035,
+    "peak_rss_bytes": 8282112.0,
+    "evaluations": 52428.5
+  },
+  "paired_median_wall_seconds_ratio": 1.6215207266387557,
+  "paired_median_cpu_seconds_ratio": 1.621915176907673,
+  "advance": false,
+  "provenance": {
+    "design_sha256": "fd4eb1b076760046a1a6314476a6ee542c16d5d8c546fac5a6a9bac468a2c52b",
+    "script_sha256": "e46e2d45889ae4e760e0b6d10296290e445649a4f457a3d55260d46357831a7b",
+    "binary_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+    "input_archive_sha256": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b"
+  },
+  "rows_gzip_sha256": "fe855ffab56c3c55414f275f28ba88f6c108191d1b556f3dc4cb284f52b7709d"
+}

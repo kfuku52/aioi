@@ -56,7 +56,7 @@ def make_command(method, binaries, family, inputs, output, fixed):
     return args
 
 
-def execute(args, path):
+def execute(args, path, *, wall_limit=SECONDS):
     env = {**os.environ, **dict.fromkeys(["OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS",
                                           "MKL_NUM_THREADS"], "1"), "LC_ALL": "C"}
     stopped = threading.Event()
@@ -67,7 +67,7 @@ def execute(args, path):
 
         def guard():
             while not stopped.wait(.25):
-                if time.monotonic() - start >= SECONDS:
+                if time.monotonic() - start >= wall_limit:
                     reason = "timeout"
                 else:
                     raw = subprocess.run(["ps", "-o", "rss=", "-p", str(child.pid)], capture_output=True, text=True).stdout.strip()
