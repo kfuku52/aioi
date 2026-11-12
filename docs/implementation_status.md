@@ -156,6 +156,15 @@ recovered all ten cases and raised WGD copy-pair F1 from 83.58% to 86.11%.
 Its median paired CPU ratio was 1.622, above the registered 1.25 gate.
 No native changes were adopted. [Design and evidence](accuracy_sprint_20261112.md).
 
+## Teleost copy-assignment diagnosis
+
+The six ordinary searches completed all 720 fits on 120 teleost families.
+Every method retained all 105 neighborhood-supported unrooted quartets in the
+65 informative families. WGD copy assignment differs across reconciliation
+models even though their unrooted agreement with the atlas is similar. The
+atlas is an external comparison reference for this selected cohort.
+[Design, outcomes and figure](synteny_sprint_20261113.md#14-魚類の通常探索で失われる近傍支持)
+
 ## Real-yeast LOCUSKIT follow-up (0.1.30-dev)
 
 The existing native binary completed the six-method comparison on 158 YGOB
