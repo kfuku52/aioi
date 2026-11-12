@@ -1,0 +1,10 @@
+{
+  "candidate": "Within a single DTLX root-eta profile, reuse the identical objective at eta=0 or 1 after the coarse scan has already scored that endpoint. Preserve the logical callback debit, strict-best tie ordering and partial-budget behavior. Apply only to the profile scope.",
+  "baseline": "25f8bf6 worktree with 13b5ca0 native code; executable c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542",
+  "reason": "The coarse scan visits both eta endpoints before bounded Brent. The first two Brent callbacks ask for those same endpoints again with the same tree, substitution score, D/T/L backend and regularizer. The ordinary DTLX wall median on held-out plants is roughly twice DTL.",
+  "inputs": "The sealed 134-family held-out plant input archive. Select six families per cohort across the range of leaves × sites, using zero-based ranks floor(j*(n-1)/5) for j=0..5 after sorting by size then family ID. Freeze this rule independently of event outcomes.",
+  "input_sha256": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e",
+  "first_gate": "Profile the first, middle and last size rank per cohort before editing source. Require evidence that root-eta profiles are called and that at most two saved reconciliation calls per profile could remove at least 1% of physical reconciliation calls at the median.",
+  "paired_execution": "Use usual DTLX normal-search CLI and the existing plant resource envelope. Profile one run per arm and measure three uninstrumented pairs per family, alternating orders serially.",
+  "acceptance": "All scientific outputs, trees, logical evaluation accounting and traces identical. Require at least 2% median paired CPU saving, no family median CPU regression above 10%, and exactly two fewer physical reconciliation calls per complete finite profile or an explained smaller count for the profiles terminated before Brent. If the speed gate passes, verify native reference and sanitizer coverage and the standing five-method benchmark before adopting."
+}

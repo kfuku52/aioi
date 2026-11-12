@@ -13,6 +13,11 @@ the 13 discordant controls. For nine controls the unrooted topology was shared,
 and the root and eta changes were both required in the tested states.
 [Design, audit and figures](accuracy_sprint_20261112.md#12-独立した植物の垂直継承対照).
 
+The root eta endpoint reuse trial ended before a native edit. Across six
+plant controls, the entire root eta profile took at most 0.155% of wall
+time, below the registered 2% improvement gate.
+[Profile data](accuracy_sprint_20261112.md#14-根ごとのη探索で端点評価を再利用する案).
+
 ## Singleton conditional root support (0.1.30-dev)
 
 Conditional root support reports the sole root of a one-tip gene tree with

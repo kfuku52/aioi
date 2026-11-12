@@ -336,6 +336,18 @@ DTLで転移がありDTLXで消えた13家族は、すべてDTLのD/T/L率のま
 [集計と転移リスト](validation/natural-hgt-heldout-crossed-20261112/summary.json) ·
 [全1,072件](validation/natural-hgt-heldout-crossed-20261112/rows.jsonl.gz)
 
+## 14. 根ごとのη探索で端点評価を再利用する案
+
+根とD/T/L率を固定したη探索では、粗い走査とBrentの開始時にη=0と1を重複して
+採点していた。草本と *Cuscuta* からサイズ順の事前規則で選んだ6家族を通常探索で
+計測した。6件すべて成功。重複評価の解消で減る調停評価回数の上限は中央値1.27%。
+η探索全体のwall占有率は中央値0.045%、最大0.155%で、全評価を除いても
+事前の2%改善基準に達しない。製品実装に進まず見送った。
+大きな項目は配列尤度評価、配列側の準備、枝プロファイル用の外側メッセージ。
+[事前計画](../benchmarks/root_eta_endpoint_20261112/design.json) ·
+[6家族の計測](validation/root-eta-endpoint-20261112/summary.json) ·
+[全タイミング](validation/root-eta-endpoint-20261112/rows.jsonl.gz)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -359,4 +371,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 入力・主要出力のアーカイブは復元とSHA-256を照合済み。
 独立対照の交差評価1,072件も完了。原本は
 `/private/tmp/aioi-natural-heldout-crossed-20261112.hkjvsCUG` に保存した。
+根ごとのη端点評価を再利用する案は見送り。計測原本は
+`/private/tmp/aioi-root-eta-endpoint-20261112.4ldNVfng` にある。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。
