@@ -153,10 +153,27 @@ Claude Codeの保存済みsessionに新結果の解釈を依頼した。応答�
 [診断コード](../benchmarks/locuskit_synteny_20261112/compare_focal_inversions.py) ·
 [家族別記録](validation/synteny-sprint-20261113/focal-inversions.json.gz)
 
+## 6. 注釈で繰り返す座位識別子の検査を再利用する
+
+**事前条件。** §1のプロファイルで `identifier` に累積0.055秒かかった。
+LOCUSKIT `d30fc17` を基準に、`read_loci` の1ファイル内で繰り返す
+species・assembly・contigの識別子検査だけを再利用する。gene ID、
+重複座位、assemblyの整合性、座標は従来どおり検査する。
+§1と同じ12家族・DIAMOND・CPU割当で、ウォームアップと計時の全出力の
+SHA-256一致、家族内CPU中央値3%以上短縮、wallとpeak RSSの悪化が
+各5%以内、標準チェック合格を採用条件とする。
+
+**見送り。** 1,024種類まで保持するファイル内LRUで比較した。全96出力が
+保管済みの表と一致。対応中央値はCPU 2.978%短縮、wall 3.123%短縮、
+peak RSS 10.876%減。事前のCPU 3%基準をわずかに下回ったため試作を
+撤回した。棄却により候補の標準チェックは実施していない。
+[対応実測](validation/synteny-sprint-20261113/locus-id-cache.json.gz)
+
 ## 再開時の作業
 
 TSV読込はLOCUSKITで採用済み。2種4コピー規則は独立120家族で件数基準未達。
 焦点だけの反転を許す規則は酵母で適用例0件のため見送り。
+LOCUSKITの座位識別子キャッシュはCPU基準未達で撤回。
 17:28 JSTに保存済みClaude sessionでの読み取り専用レビューが完了した。
 §4の候補は見送り。同じレビューは起動しない。
 酵母v3/v4の既知158家族を独立データとして再利用しない。
