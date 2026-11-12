@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "at": "2026-11-12T16:02:58.124500+00:00",
+  "requested_model": "claude-opus-5-5",
+  "verified_assistant_models": [
+    "claude-opus-5-5"
+  ],
+  "requested_effort": "xhigh",
+  "effort_evidence": "Exact recorded --effort xhigh invocation; no hidden reasoning is published.",
+  "session_id": "25c91574-7b09-471e-9683-b168d5f04771",
+  "read_only_tool_calls": {},
+  "native_source_unchanged": true,
+  "result_subtype": "success",
+  "num_turns": 1,
+  "duration_ms": 43874,
+  "review_sha256": "292e8309b75e389688719a2afbc82357ba32cd4e9e4860d62bbfc9f96d5c99e0",
+  "events_sha256": "015ac0e8da4eb21247b6f1b20dd1db15b1ca2e765d15e6ef078d486b2418fdd8",
+  "scope": "Claude interpretation and proposals only; Codex implementation and scientific adoption remain separate."
+}
