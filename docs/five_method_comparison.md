@@ -14,9 +14,15 @@ aioiの各手法の対応CPU中央値比は1.000だった。
 | aioi DTLX | .0866 | .9469 | 8.2271 |
 
 表は家族均等平均。アミノ酸の高速化は、別のLG+G4とWAGの計時で確認した。
+
+![常設5手法の家族単位RF・実行時間・ピークRSS](validation/standing-boxplots-20261112/standing-five-methods.png)
+
+図の各箱は20家族の平均値を観測単位とする。描画範囲は1.5 IQRのひげから求め、
+実行時間は線形軸。表の集計には全家族を使った。
 [対応比較](validation/aa-outside-tip-20261112/standing-paired.json) ·
 [監査](validation/aa-outside-tip-20261112/standing-audit.json) ·
-[アミノ酸の対応比較](accuracy_sprint_20261112.md#15-アミノ酸の枝尤度で一意に観測された姉妹葉を使う)
+[アミノ酸の対応比較](accuracy_sprint_20261112.md#15-アミノ酸の枝尤度で一意に観測された姉妹葉を使う) ·
+[図のPDF](validation/standing-boxplots-20261112/standing-five-methods.pdf)
 
 ## 1葉の根支持修正後（2026-11-12）
 
