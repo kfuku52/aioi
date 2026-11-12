@@ -57,7 +57,8 @@ def copy_links(context, mapping, rename, outgroups, *, require_block=False,
 
 
 def copy_links_from_rows(rows, mapping, rename, outgroups, *, require_block=False,
-                         allow_single_copy_queries=False, require_complete=False):
+                         allow_single_copy_queries=False, require_complete=False,
+                         unique_positive_anchors=False):
     species = defaultdict(list)
     for gene, taxon in sorted(mapping.items()):
         if gene not in outgroups:
@@ -68,6 +69,7 @@ def copy_links_from_rows(rows, mapping, rename, outgroups, *, require_block=Fals
     orientation = {}
     observed = set()
     incomplete = set()
+    anchor_loci = defaultdict(lambda: defaultdict(set))
     for row in rows:
         gene = rename[row["focal_id"]]
         if row["record_type"] == "focal":
@@ -84,6 +86,8 @@ def copy_links_from_rows(rows, mapping, rename, outgroups, *, require_block=Fals
                 continue
             side = 1 if int(row["offset"]) > 0 else -1
             groups[gene][int(side > 0)].add(row["group_id"])
+            if unique_positive_anchors:
+                anchor_loci[gene][row["group_id"]].add(neighbor)
             if require_block:
                 focal, strand = orientation.get(gene), row["strand"]
                 relative = None
@@ -107,9 +111,17 @@ def copy_links_from_rows(rows, mapping, rename, outgroups, *, require_block=Fals
     if allow_single_copy_queries:
         return reference_predictions(groups, usable, mapping, observed - set(outgroups)), len(usable)
 
+    # A repeated group stays visible when checking the opposite copy.
+    positive_groups = groups
+    if unique_positive_anchors:
+        positive_groups = {
+            gene: tuple({group for group in side if len(anchor_loci[gene][group]) == 1} for side in sides)
+            for gene, sides in groups.items()
+        }
+
     def supports(a, b, a_other, b_other):
         other = set.union(*groups[a_other], *groups[b_other])
-        return all((x & y) - other for x, y in zip(groups[a], groups[b], strict=True))
+        return all((x & y) - other for x, y in zip(positive_groups[a], positive_groups[b], strict=True))
 
     votes = defaultdict(set)
     for (a, a_other), (b, b_other) in combinations(usable, 2):
