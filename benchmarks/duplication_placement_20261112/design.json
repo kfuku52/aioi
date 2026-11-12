@@ -1,0 +1,9 @@
+{
+  "question": "Do alternative ancestral species placements split the evidence for the same gene duplication, so exact-placement decoding misses externally supported WGD copy pairs?",
+  "source": "380f24f, same production native source as 56ccc418",
+  "executable_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "development": "All 158 YGOB follow-up families, with each archived DTLX unrooted tree, rates and eta kept fixed. Run the existing conditional root-mixture sampled decoder with 2048 support draws, 128 history proposals, seed 0. Each case uses one CPU, wall 180s, RSS 6 GiB.",
+  "identity": "Compare the same pair of unordered descendant clades, first with species branch in the D signature, then summing exact counts for the same split over species branches. At most one binary D event in a legal sampled history can separate that exact pair of descendant clades. Therefore the sums are counts of mutually exclusive D placements, not probabilities pooled across different D splits or families.",
+  "gate": "Among independently labeled different-copy pairs missed by the existing sampled decoder, require at least two separate families with a supporting D split whose pooled count exceeds half the draws although its most frequent individual placement does not. Report newly majority-supported same-copy labels and all failures. Otherwise close the hypothesis for this cohort without a native candidate.",
+  "if_gate_passes": "Register a distinct trial that holds the legal candidate histories, posterior draws and T/X loss terms constant, changing only the D loss to use the split projection. Evaluate both gene split and exact branch accuracy on new independent simulated families; do not change the default ML pipeline on the real-data diagnostic."
+}

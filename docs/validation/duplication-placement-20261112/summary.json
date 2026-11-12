@@ -1,0 +1,190 @@
+{
+  "status_counts": {
+    "success": 158
+  },
+  "pairs": 238,
+  "missed_D": 9,
+  "majority_after_pooling_missed_D": [],
+  "majority_after_pooling_same_copy": [],
+  "advance": false,
+  "archive_sha256": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b",
+  "design_sha256": "758071d803b01e758b5862a7d3852904473edc51fc193d1911c3180ff2babff2",
+  "binary_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "script_sha256": "093eaf0b5265b72c36ae43e5302815fcd947241a871a8c1cc29446f521264478",
+  "misses": [
+    {
+      "family": "pillar01806",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0.2004585505347165,
+        "transfer": 0.07306236920310025,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g004",
+        "g009"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar01886",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0,
+        "transfer": 0.1268424500160873,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g005",
+        "g010"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar02972",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0.06694432808955363,
+        "transfer": 0.07556725197644,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g005",
+        "g009"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 6,
+      "best_split_count": 6,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar03674",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0.26666706297621207,
+        "transfer": 0,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g003",
+        "g010"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar09017",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0,
+        "transfer": 0.128791762197079,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g006",
+        "g009"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar09579",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0,
+        "transfer": 0.0649416166059952,
+        "loss": 0
+      },
+      "eta": 1,
+      "pair": [
+        "g003",
+        "g010"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar10061",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0,
+        "transfer": 0.1268424500160873,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g005",
+        "g010"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar10516",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0,
+        "transfer": 0.08783938446647267,
+        "loss": 0
+      },
+      "eta": 0,
+      "pair": [
+        "g002",
+        "g008"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    },
+    {
+      "family": "pillar11438",
+      "rates": {
+        "semantics": "undated_dimensionless_propensities",
+        "duplication": 0.187489301641857,
+        "transfer": 0,
+        "loss": 0
+      },
+      "eta": 0.3333271797243571,
+      "pair": [
+        "g003",
+        "g010"
+      ],
+      "different_copy": true,
+      "selected_D": false,
+      "best_placement_count": 0,
+      "best_split_count": 0,
+      "only_split_majority": false
+    }
+  ],
+  "misses_with_zero_D": 5,
+  "median_wall_seconds": 0.03766287467442453,
+  "rows_gzip_sha256": "b0f938790b50a79b1181fe0a976a22a8527991ff17ff39ad4e558936489d4c09"
+}

@@ -54,6 +54,23 @@ partial、failed、timeout、missingは各0。全144ペアで尤度、根付き�
 [全対応実行](validation/branch-endpoint-20261112/rows.jsonl.gz) ·
 [試作差分](validation/branch-endpoint-20261112/prototype.patch)
 
+## 3. 重複の支持が種枝に分散するか
+
+同じ遺伝子分割を支持する重複でも、候補の祖先種枝が違うと既存の
+イベント識別子は別になる。固定したDTLXの樹形と適合済みパラメータで、
+種枝を足し合わせたときに、見逃したWGDの別コピーペアに過半の支持が
+戻るか調べた。既存の条件付きデコーダを使用し、各家族2,048 draw、候補128。
+
+158/158実行成功。39別コピー中30回収、199同じコピー中偽陽性0。
+見逃し9件は、種枝をまとめても同じ重複分割への支持が最大6/2,048 draw
+（0.293%）で、8件では0 drawだった。種枝の集約で過半へ移ったペアは
+正例・対照とも0。見逃しのうち5件は推定重複率が厳密に0だった。
+この条件での見逃しを、種枝への支持の分散だけでは説明できない。
+事前基準に従い復号器の試作は行わなかった。
+[事前計画](../benchmarks/duplication_placement_20261112/design.json) ·
+[集計](validation/duplication-placement-20261112/summary.json) ·
+[家族別記録](validation/duplication-placement-20261112/rows.jsonl.gz)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -61,3 +78,4 @@ partial、failed、timeout、missingは各0。全144ペアで尤度、根付き�
 DTL初期化の開発検証は `22ce696` で完了した。
 端点候補は終了済み。凍結基準・実行物は
 `/private/tmp/aioi-branch-endpoint-20261112.3EazZwC6` に保存した。
+重複の種枝集約診断も終了済み。次は樹形と適合率の影響を個別に切り分ける。

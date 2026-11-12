@@ -1,3 +1,11 @@
+## Duplication placement support diagnostic (0.1.30-dev)
+
+All 158 conditional DTLX decodes succeeded. Across nine missed WGD copy
+pairs, no individual duplication split exceeded 6/2,048 draws after pooling
+its species placements. Five misses had an exactly zero fitted duplication
+rate. The result did not justify a projected-loss decoder trial.
+[Design and evidence](accuracy_sprint_20261112.md#3-重複の支持が種枝に分散するか).
+
 ## Branch-bound objective reuse trial (0.1.30-dev)
 
 On 12 real yeast families, all 144 before/after pairs retained identical
