@@ -1,0 +1,55 @@
+{
+  "baseline_status": {
+    "success": 158
+  },
+  "extra_status": {
+    "success": 158
+  },
+  "common": 158,
+  "baseline": {
+    "counts": [
+      28,
+      0,
+      11,
+      199
+    ],
+    "f1": 0.835820895522388
+  },
+  "proposal": {
+    "counts": [
+      28,
+      0,
+      11,
+      199
+    ],
+    "f1": 0.835820895522388
+  },
+  "improved": [
+    "pillar03128",
+    "pillar03140",
+    "pillar05478",
+    "pillar11400"
+  ],
+  "improved_known_misses": [
+    "pillar03128",
+    "pillar03140",
+    "pillar05478",
+    "pillar11400"
+  ],
+  "median_ratio_wall_seconds": 1.0609002367184501,
+  "median_ratio_cpu_seconds": 1.05288352682275,
+  "median_ratio_peak_rss_bytes": 1.0,
+  "median_ratio_evaluations": 1.0279701914027282,
+  "advance": true,
+  "hashes": {
+    "design": "0ae3fa4ef4db18c38cb687409f72cb955b599b43726586608a3fb6fee7a52cd3",
+    "source": "1f25bffc1c196ff5d427791610c65562090d095192478af036472c865169c785",
+    "script": "64f55b0999a4ee4f1e8c1f34a80c89c291c899c86e808bf28e5091614b040063",
+    "aioi": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+    "helper": "b0e0d34e8ba50a2c4226bc26a98400eb0387993bca730b9afe5392325ad95b74",
+    "archive": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b",
+    "prior": "e4091a603066a831acb912de8eaa2387c2b56b1d7e42bf8ba312624f38375f5c"
+  },
+  "max_evaluations": 99941,
+  "rows_gzip_sha256": "94f944ced089ce20cc7ee9fe9189fd973b5aeedd9a7ff5b82aed5a3246822dbf"
+}
