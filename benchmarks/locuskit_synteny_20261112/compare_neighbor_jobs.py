@@ -1,4 +1,4 @@
-"""Paired runtime comparison of one and four concurrent LOCUSKIT families."""
+"""Paired runtime comparison of serial and concurrent LOCUSKIT families."""
 
 import argparse
 from collections import defaultdict
@@ -103,8 +103,9 @@ def run_panel(path, panel, args, root, env):
     root.mkdir()
     default = measure(*inputs, args.locuskit, env, None, root / "default")
     rounds = []
+    parallel = args.parallel_jobs
     for index in range(6):
-        order = (1, 4) if index % 2 == 0 else (4, 1)
+        order = (1, parallel) if index % 2 == 0 else (parallel, 1)
         rows = {jobs: measure(*inputs, args.locuskit, env, jobs, root / f"{index}-{jobs}")
                 for jobs in order}
         rounds.append(rows)
@@ -113,7 +114,8 @@ def run_panel(path, panel, args, root, env):
                             for jobs in order}, flush=True)
     valid = all(row["status"] == "success" and not row["mismatched"] and not row["missing"]
                 for row in [default, *(row for group in rounds for row in group.values())])
-    ratios = {metric: statistics.median(rows[4][metric] / rows[1][metric] for rows in rounds[1:])
+    ratios = {metric: statistics.median(rows[parallel][metric] / rows[1][metric]
+                                        for rows in rounds[1:])
               for metric in ("wall", "cpu", "rss")} if valid else {}
     return {"ratios": ratios, "default": default, "rounds": rounds, "valid": valid}
 
@@ -122,7 +124,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("locuskit", "diamond", "yeast", "fish", "fish-audit", "output"):
         parser.add_argument("--" + arg, type=Path, required=True)
+    parser.add_argument("--parallel-jobs", type=int, default=4)
     args = parser.parse_args()
+    if args.parallel_jobs < 2:
+        parser.error("--parallel-jobs must be at least two")
     if sha(args.diamond) != "36b7b88ddcc8c1318a77283b4e95e2dad4ff9fe1d6966b3c9f8b29512eb1aff4":
         raise ValueError("Wrong DIAMOND build")
     env = os.environ | {"PATH": f"{args.diamond.resolve().parent}{os.pathsep}{os.environ['PATH']}"}
