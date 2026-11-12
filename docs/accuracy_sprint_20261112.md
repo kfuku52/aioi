@@ -155,6 +155,30 @@ F1は83.58%で同じ。対応CPU比1.053、wall比1.061、peak RSS比1.000。
 [開発結果](validation/dtl-local-refit-20261112/summary.json) ·
 [家族別記録](validation/dtl-local-refit-20261112/rows.jsonl.gz)
 
+独立確認はDTL生成120家族、DL生成120家族。同じ初期樹から、通常DTL、
+追加再推定付きDTL、GeneRax DTLを比較する。方向付き転移F1と根付きRFを
+主指標とし、重複再現率、無転移家族での偽陽性、実行資源を併記する。
+[独立確認の事前計画](../benchmarks/dtl_boundary_20261112/refit_confirmation_design.json)
+
+240家族×3条件の全720枠が成功し、partial・failed・timeout・missingは各0。
+追加の率再推定が採用された家族は0/240で、全精度指標が通常DTLと一致した。
+対応CPU比は1.239。新しい家族で効果が再現しなかったため試作は採用しない。
+表の重複は観測された両子の遺伝子集合で照合する。転移は両子が観測される
+T2を、方向付き種枝と受容側の遺伝子集合で照合した。
+
+| 方法 | 方向付きT2 F1 ↑ | 重複再現率 ↑ | 平均根付きRF ↓ | wall中央値（秒）↓ |
+|---|---:|---:|---:|---:|
+| aioi DTL | 27.20% | 70.00% | .12420 | .098 |
+| aioi DTL＋近傍1樹形の再推定 | 27.20% | 70.00% | .12420 | .133 |
+| GeneRax DTL | 25.05% | 64.73% | .13655 | .158 |
+
+独立確認の初回はPython環境にBioPythonがなく、入力を生成する前に終了した。
+既存の依存環境で再実行し、240個の入力seed、全入力・出力樹のハッシュと、
+両aioi腕の返却尤度・イベント・樹の一致を確認した。
+[独立確認の集計](validation/dtl-local-refit-confirmation-20261112/summary.json) ·
+[入力と真値](validation/dtl-local-refit-confirmation-20261112/manifest.json.gz) ·
+[全家族結果](validation/dtl-local-refit-confirmation-20261112/rows.jsonl.gz)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -166,5 +190,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 通常DTLの近傍候補の診断も終了済み。酵母の結果に合わせたD率の下限や
 追加候補数の再調整は行わない。条件付きイベント推定の根尤度再利用も終了し、
 試作は取り下げた。計測用実行物は `/private/tmp/aioi-event-scan-20261112.VFSG27bx`。
-近傍1樹形の再推定の開発検証は終了。独立検証の結果が出るまで本体は変更しない。
+近傍1樹形の再推定の開発検証は `663c93f`。独立確認も終了し、見送り。
+この作業用の未完了ジョブはない。次は別の仮説を事前登録してから進める。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

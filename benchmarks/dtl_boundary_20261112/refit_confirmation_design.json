@@ -1,0 +1,11 @@
+{
+  "development": "663c93f; one local fixed-tree rate refit passed its empirical objective and resource gate. The protocol is unchanged except for using JC DNA and fresh independently generated families.",
+  "cohorts": [
+    {"name": "DTL", "families": 120, "first_seed": 521126411, "D": 0.25, "T": 0.12, "L": 0.35},
+    {"name": "DL", "families": 120, "first_seed": 623126411, "D": 0.25, "T": 0, "L": 0.35}
+  ],
+  "generation": "Existing donor-total forward simulator with six-species tree from dcs_confirmation.py, one RNG seed per family (first plus 10000 times index), complete observation, accept 6–12 leaves and at least four represented species and at least one species with multiple copies. No selection on realized D or T. Each family has 150 JC sites and one JC-corrected NJ initial tree. No fit data are reused.",
+  "comparison": "Ordinary aioi DTL, the same ordinary search with one local rate refit, and fresh GeneRax DTL. All get the same inputs and one CPU, 180s and 6 GiB. The combined native budget is 500000 counted evaluations. Refit retains ordinary state unless joint improves by >1e-7. Confirm against the ordinary baseline; report GeneRax as an external reference.",
+  "primary": "Family-stratified bootstrap, 10000 draws with seed 784126411. Use pooled exact directional T2 F1 (donor, recipient and observed recipient genes) and mean normalized rooted RF. Positive effect is a larger F1 or a smaller RF. Use two-sided 97.5% intervals for the two primary effects, controlling multiplicity. D recall uses the two observed descendant clades; DL-control T2 FPR is fraction of families with any predicted T2.",
+  "adoption_gate": "At least one primary improvement must have a 97.5% lower bound above zero. The other primary point estimate and D recall may not worsen by more than one percentage point; DL-control FPR may not increase by more than two points. Median paired CPU ratio <=1.25 and no extra incomplete cases. Keep all failures and report each law. Native integration, if warranted, is separately checked with standing five-method and required tests."
+}

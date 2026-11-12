@@ -50,6 +50,8 @@ def assess(binary, helper, case, output):
     proposal_dir.mkdir()
     command = [str(helper), *(str(inputs / file) for file in ("species.nwk", "mapping.tsv", "alignment.fasta")),
                str(ordinary / "aioi.gene_tree.nwk")]
+    if (case["datatype"], case["model"]) != ("aa", "WAG"):
+        command.extend((case["datatype"], case["model"]))
     proposal_timing = execute(command, proposal_dir, wall_limit=180 - base["wall_seconds"])
     row["proposal"] = {"argv": command, **proposal_timing}
     if status(proposal_timing) != "success":

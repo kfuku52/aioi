@@ -1,3 +1,12 @@
+## Local fixed-tree rate refit trial (0.1.30-dev)
+
+One additional local topology and rate refit improved the objective for
+four of ten verified yeast counterexamples. The independent 240-family
+comparison completed across both aioi arms and GeneRax DTL. The added
+refit changed zero final outputs and increased median paired CPU cost
+by 23.9%. No production change was adopted.
+[Design and results](accuracy_sprint_20261112.md).
+
 ## Conditional event root-scoring reuse trial (0.1.30-dev)
 
 All 72 paired event outputs matched byte for byte after eliminating a

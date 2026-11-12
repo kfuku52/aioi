@@ -1,0 +1,274 @@
+{
+  "statuses": {
+    "baseline": {
+      "success": 240
+    },
+    "refit": {
+      "success": 240
+    },
+    "GeneRax": {
+      "success": 240
+    }
+  },
+  "common_all": 240,
+  "common_native": 240,
+  "all_methods": {
+    "all": {
+      "baseline": {
+        "T": [
+          51,
+          159,
+          114
+        ],
+        "D": [
+          385,
+          550
+        ],
+        "f1": 0.272,
+        "d_recall": 0.7,
+        "rf": 0.12420469576719577,
+        "family_t_positive": 126,
+        "median_wall": 0.09834312531165779,
+        "median_cpu": 0.08150749999999998,
+        "median_rss": 5906432.0
+      },
+      "refit": {
+        "T": [
+          51,
+          159,
+          114
+        ],
+        "D": [
+          385,
+          550
+        ],
+        "f1": 0.272,
+        "d_recall": 0.7,
+        "rf": 0.12420469576719577,
+        "family_t_positive": 126,
+        "median_wall": 0.133369478629902,
+        "median_cpu": 0.1018905,
+        "median_rss": 5906432.0
+      },
+      "GeneRax": {
+        "T": [
+          57,
+          233,
+          108
+        ],
+        "D": [
+          356,
+          550
+        ],
+        "f1": 0.25054945054945055,
+        "d_recall": 0.6472727272727272,
+        "rf": 0.13654927248677245,
+        "family_t_positive": 155,
+        "median_wall": 0.15758191724307835,
+        "median_cpu": 0.1144435,
+        "median_rss": 11829248.0
+      }
+    },
+    "DTL": {
+      "baseline": {
+        "T": [
+          51,
+          118,
+          114
+        ],
+        "D": [
+          179,
+          267
+        ],
+        "f1": 0.30538922155688625,
+        "d_recall": 0.6704119850187266,
+        "rf": 0.17759589947089946,
+        "family_t_positive": 93,
+        "median_wall": 0.11593599990010262,
+        "median_cpu": 0.08821999999999999,
+        "median_rss": 5988352.0
+      },
+      "refit": {
+        "T": [
+          51,
+          118,
+          114
+        ],
+        "D": [
+          179,
+          267
+        ],
+        "f1": 0.30538922155688625,
+        "d_recall": 0.6704119850187266,
+        "rf": 0.17759589947089946,
+        "family_t_positive": 93,
+        "median_wall": 0.157064437167719,
+        "median_cpu": 0.11250750000000001,
+        "median_rss": 5988352.0
+      },
+      "GeneRax": {
+        "T": [
+          57,
+          155,
+          108
+        ],
+        "D": [
+          165,
+          267
+        ],
+        "f1": 0.30238726790450926,
+        "d_recall": 0.6179775280898876,
+        "rf": 0.1956679894179894,
+        "family_t_positive": 104,
+        "median_wall": 0.17266527097672224,
+        "median_cpu": 0.1199885,
+        "median_rss": 11837440.0
+      }
+    },
+    "DL": {
+      "baseline": {
+        "T": [
+          0,
+          41,
+          0
+        ],
+        "D": [
+          206,
+          283
+        ],
+        "f1": 0.0,
+        "d_recall": 0.7279151943462897,
+        "rf": 0.07081349206349205,
+        "family_t_positive": 33,
+        "median_wall": 0.08479327103123069,
+        "median_cpu": 0.075003,
+        "median_rss": 5775360.0
+      },
+      "refit": {
+        "T": [
+          0,
+          41,
+          0
+        ],
+        "D": [
+          206,
+          283
+        ],
+        "f1": 0.0,
+        "d_recall": 0.7279151943462897,
+        "rf": 0.07081349206349205,
+        "family_t_positive": 33,
+        "median_wall": 0.11437187506817281,
+        "median_cpu": 0.093334,
+        "median_rss": 5775360.0
+      },
+      "GeneRax": {
+        "T": [
+          0,
+          78,
+          0
+        ],
+        "D": [
+          191,
+          283
+        ],
+        "f1": 0.0,
+        "d_recall": 0.6749116607773852,
+        "rf": 0.07743055555555554,
+        "family_t_positive": 51,
+        "median_wall": 0.1401374377310276,
+        "median_cpu": 0.1083865,
+        "median_rss": 11829248.0
+      }
+    }
+  },
+  "native": {
+    "baseline": {
+      "T": [
+        51,
+        159,
+        114
+      ],
+      "D": [
+        385,
+        550
+      ],
+      "f1": 0.272,
+      "d_recall": 0.7,
+      "rf": 0.12420469576719577,
+      "family_t_positive": 126,
+      "median_wall": 0.09834312531165779,
+      "median_cpu": 0.08150749999999998,
+      "median_rss": 5906432.0
+    },
+    "refit": {
+      "T": [
+        51,
+        159,
+        114
+      ],
+      "D": [
+        385,
+        550
+      ],
+      "f1": 0.272,
+      "d_recall": 0.7,
+      "rf": 0.12420469576719577,
+      "family_t_positive": 126,
+      "median_wall": 0.133369478629902,
+      "median_cpu": 0.1018905,
+      "median_rss": 5906432.0
+    }
+  },
+  "effects": {
+    "T_f1": {
+      "point": 0.0,
+      "ci97_5": [
+        0.0,
+        0.0
+      ]
+    },
+    "D_recall": {
+      "point": 0.0,
+      "ci97_5": [
+        0.0,
+        0.0
+      ]
+    },
+    "rooted_rf_improvement": {
+      "point": -0.0,
+      "ci97_5": [
+        -0.0,
+        0.0
+      ]
+    }
+  },
+  "DL_family_fpr": {
+    "baseline": 0.275,
+    "refit": 0.275
+  },
+  "median_paired_cpu_ratio": 1.2386689318065631,
+  "changed": [],
+  "advance": false,
+  "hashes": {
+    "aioi": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+    "generax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "helper": "7f31698dd49e36ecb64fceb8477ce7102ed92d2bff6b39940ce016a9127f3fea",
+    "inputs": "33599985cf362c9c71d0149fa097ffe4cfd7b9f7b65bfa0faebcf58455b05710",
+    "design": "2742eccc73c11bd0e07fb6f7d966613a98a157284e0251398380f691043ecf9b",
+    "script": "4b7aa371f75b881bc074d561d91fb48a307c3112fa3a17aa8a224152979e7377",
+    "local_refit": "f2afec92c9e4ebf45627ad41d3b1c0d377a2909d3cba7854683eec3df60bffaa",
+    "local_proposal": "97b7e3d8800d952d8e2366fb1f7b813b0ffca53ea99624cb459dc0e7e8ca40d2"
+  },
+  "platform": {
+    "machine": "arm64",
+    "system": "Darwin",
+    "release": "27.0.0"
+  },
+  "preflight": "First interpreter lacked Bio; no inputs were created. Reran using the prior real-tx venv and the existing AsymmeTree package path.",
+  "max_native_evaluations": 67373,
+  "compressed_sha256": {
+    "manifest.json.gz": "d2dd5f92146fc27eebee7b6c953892ee028f37cf90ae913bad1207a378ac3005",
+    "rows.jsonl.gz": "ba4c0937a1d63d48f08ca3100a2ab75bf18629cb4fc1fb69fce2c8c7147dc64e"
+  }
+}

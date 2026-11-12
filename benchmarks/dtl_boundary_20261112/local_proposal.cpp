@@ -17,16 +17,16 @@ struct Proposal {
 int main(int argc, char** argv) {
     try {
         using namespace aioi;
-        if (argc != 5) throw std::runtime_error("species mapping alignment source_tree");
+        if (argc != 5 && argc != 7) throw std::runtime_error("species mapping alignment source_tree [datatype model]");
         const auto species = parse_newick(read_text(argv[1]), true);
         const auto mapping = parse_mapping(read_text(argv[2]));
-        const auto alignment = parse_fasta(read_text(argv[3]), "aa");
+        const auto alignment = parse_fasta(read_text(argv[3]), argc == 7 ? argv[5] : "aa");
         const auto source = parse_newick(read_text(argv[4]), false);
         std::map<std::string, std::size_t> observed;
         for (const auto& [gene, tip] : mapping) ++observed[tip];
         const auto quality = validate_quality({}, species.leaf_labels(), observed);
         UndatedDtl dl(species, quality, mapping, {.1, 0., .1});
-        SequenceLikelihood sequence(alignment, make_substitution(parse_model("WAG", alignment.datatype),
+        SequenceLikelihood sequence(alignment, make_substitution(parse_model(argc == 7 ? argv[6] : "WAG", alignment.datatype),
                                                                   alignment.datatype));
         std::vector<Proposal> proposals;
         auto add = [&](const CandidateTreeView& view) {
