@@ -1,3 +1,11 @@
+## Crossed tree/rate/eta diagnostic (0.1.30-dev)
+
+The 158 yeast families yielded 1,149 valid evaluations and 115 infeasible
+fixed states across eight DTLX arms. Substituting DL rates while retaining the
+DTLX tree and eta restored four labeled copy pairs and added five false
+positives. The overall WGD pair F1 did not improve on those matched families.
+[Matched denominators and all outcomes](accuracy_sprint_20261112.md#4-重複の見逃しを樹形率ηに切り分ける).
+
 ## Duplication placement support diagnostic (0.1.30-dev)
 
 All 158 conditional DTLX decodes succeeded. Across nine missed WGD copy

@@ -1,0 +1,328 @@
+{
+  "arms": {
+    "DTLX/DTLX/fitted": {
+      "status": {
+        "success": 158
+      },
+      "common": 158,
+      "baseline": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "f1": 0.8695652173913043
+      },
+      "counterfactual": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "f1": 0.8695652173913043
+      },
+      "missed_pairs_new_majority": []
+    },
+    "DTLX/DTLX/zero": {
+      "status": {
+        "success": 125,
+        "infeasible": 33
+      },
+      "common": 125,
+      "baseline": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 8,
+        "f1": 0.8518518518518519
+      },
+      "counterfactual": {
+        "tp": 23,
+        "fp": 0,
+        "fn": 8,
+        "f1": 0.8518518518518519
+      },
+      "missed_pairs_new_majority": []
+    },
+    "DTLX/DL/fitted": {
+      "status": {
+        "success": 143,
+        "infeasible": 15
+      },
+      "common": 143,
+      "baseline": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 7,
+        "f1": 0.8955223880597015
+      },
+      "counterfactual": {
+        "tp": 34,
+        "fp": 5,
+        "fn": 3,
+        "f1": 0.8947368421052632
+      },
+      "missed_pairs_new_majority": [
+        [
+          "pillar02972",
+          [
+            "g005",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09017",
+          [
+            "g006",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09579",
+          [
+            "g003",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar10516",
+          [
+            "g002",
+            "g008"
+          ],
+          true
+        ]
+      ]
+    },
+    "DTLX/DL/zero": {
+      "status": {
+        "success": 113,
+        "infeasible": 45
+      },
+      "common": 113,
+      "baseline": {
+        "tp": 25,
+        "fp": 0,
+        "fn": 6,
+        "f1": 0.8928571428571429
+      },
+      "counterfactual": {
+        "tp": 29,
+        "fp": 7,
+        "fn": 2,
+        "f1": 0.8656716417910447
+      },
+      "missed_pairs_new_majority": [
+        [
+          "pillar02972",
+          [
+            "g005",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09017",
+          [
+            "g006",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09579",
+          [
+            "g003",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar10516",
+          [
+            "g002",
+            "g008"
+          ],
+          true
+        ]
+      ]
+    },
+    "DL/DTLX/fitted": {
+      "status": {
+        "success": 148,
+        "infeasible": 10
+      },
+      "common": 148,
+      "baseline": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "f1": 0.8695652173913043
+      },
+      "counterfactual": {
+        "tp": 29,
+        "fp": 1,
+        "fn": 10,
+        "f1": 0.8405797101449275
+      },
+      "missed_pairs_new_majority": []
+    },
+    "DL/DTLX/zero": {
+      "status": {
+        "success": 155,
+        "infeasible": 3
+      },
+      "common": 155,
+      "baseline": {
+        "tp": 28,
+        "fp": 0,
+        "fn": 9,
+        "f1": 0.8615384615384616
+      },
+      "counterfactual": {
+        "tp": 27,
+        "fp": 1,
+        "fn": 10,
+        "f1": 0.8307692307692308
+      },
+      "missed_pairs_new_majority": []
+    },
+    "DL/DL/fitted": {
+      "status": {
+        "success": 149,
+        "infeasible": 9
+      },
+      "common": 149,
+      "baseline": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "f1": 0.8695652173913043
+      },
+      "counterfactual": {
+        "tp": 35,
+        "fp": 5,
+        "fn": 4,
+        "f1": 0.8860759493670886
+      },
+      "missed_pairs_new_majority": [
+        [
+          "pillar01886",
+          [
+            "g005",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar02972",
+          [
+            "g005",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09017",
+          [
+            "g006",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar10061",
+          [
+            "g005",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar10516",
+          [
+            "g002",
+            "g008"
+          ],
+          true
+        ]
+      ]
+    },
+    "DL/DL/zero": {
+      "status": {
+        "success": 158
+      },
+      "common": 158,
+      "baseline": {
+        "tp": 30,
+        "fp": 0,
+        "fn": 9,
+        "f1": 0.8695652173913043
+      },
+      "counterfactual": {
+        "tp": 35,
+        "fp": 6,
+        "fn": 4,
+        "f1": 0.875
+      },
+      "missed_pairs_new_majority": [
+        [
+          "pillar01886",
+          [
+            "g005",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar02972",
+          [
+            "g005",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09017",
+          [
+            "g006",
+            "g009"
+          ],
+          true
+        ],
+        [
+          "pillar09579",
+          [
+            "g003",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar10061",
+          [
+            "g005",
+            "g010"
+          ],
+          true
+        ],
+        [
+          "pillar10516",
+          [
+            "g002",
+            "g008"
+          ],
+          true
+        ]
+      ]
+    }
+  },
+  "design_sha256": "3b00c490758f8ed3782f75b9b81a316604e4aa527c2bab6786be3e570ffc1538",
+  "script_sha256": "db9765d9043f215017a4ce85e18cd5bb8c074a902b6b8dc4145a629630c962c5",
+  "archive_sha256": "3d84daafe8d9d361b151f6557b075f84cb5270cf79ab9899b54bf6613e11285b",
+  "binary_sha256": "e9719012b9e278902db02f9c40bae4125be1430872d6d781b23792979bc17507",
+  "all_arm_status": {
+    "success": 1149,
+    "infeasible": 115
+  },
+  "all_arm_common": 110,
+  "rows_gzip_sha256": "c8648b219e5d4289f4e18dc4f7f898143a7a2ba8d32c3715c4497ea3202cbefd"
+}
