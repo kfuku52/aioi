@@ -1,0 +1,255 @@
+{
+  "families": 6,
+  "exact_scientific_replays": 12,
+  "median_cpu_ratio": 1.9947810516897762,
+  "median_share_of_increase_in_three_sequence_phases": 0.5997423853927977,
+  "dtl_rows_sha256": "79d332153e4c588bff73445e8c10c89e28f2307e93c6fecb13aa13ecddcbb78c",
+  "rows": [
+    {
+      "family": "grass-heldout-034",
+      "cpu_ratio": 1.6795464557429227,
+      "profiled_run_elapsed_increase_s": 0.18421162599999996,
+      "exclusive_increase_s": {
+        "sequence_evaluate": 0.018424333,
+        "native_prepare": 0.014315473000000002,
+        "edge_outside": 0.024650698
+      },
+      "share_of_elapsed_increase": 0.3115465904415827,
+      "dtlx_initialization": {
+        "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+        "boundary_evaluations": 46467,
+        "boundary_evaluation_cap": 374978,
+        "boundary_sequence_seed": {
+          "enabled": true,
+          "sequence_seed_evaluations": 5830,
+          "joint_probe_evaluations": 0,
+          "optional_joint_start_skipped_for_budget_estimate": false,
+          "probe_returns_primary_topology": false,
+          "allocation": "fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot",
+          "alternate_joint_evaluations": 0,
+          "distinct_unrooted_topology": false,
+          "improved_joint_objective": false,
+          "input_seed_objective": -1454.0452856010822,
+          "returned_objective": -1454.0452856010822,
+          "shared_evaluation_cap": 374978,
+          "joint_round_cap_per_start": 100,
+          "sequence_round_cap": 3
+        },
+        "boundary_stop_reason": "no-improving-tested-move",
+        "boundary_objective": -1454.0452856010822,
+        "positive_start_eta": 0.2,
+        "positive_start_evaluations": 14941,
+        "positive_start_improved": true,
+        "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+        "shared_evaluation_cap": 499971,
+        "accuracy_guaranteed": false
+      },
+      "final_eta": 0
+    },
+    {
+      "family": "grass-heldout-020",
+      "cpu_ratio": 2.4022269967701124,
+      "profiled_run_elapsed_increase_s": 1.2068080829999999,
+      "exclusive_increase_s": {
+        "sequence_evaluate": 0.23045714600000003,
+        "native_prepare": 0.098483309,
+        "edge_outside": 0.185540538
+      },
+      "share_of_elapsed_increase": 0.4263155014018912,
+      "dtlx_initialization": {
+        "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+        "boundary_evaluations": 85305,
+        "boundary_evaluation_cap": 374978,
+        "boundary_sequence_seed": {
+          "enabled": true,
+          "sequence_seed_evaluations": 7995,
+          "joint_probe_evaluations": 2475,
+          "optional_joint_start_skipped_for_budget_estimate": false,
+          "probe_returns_primary_topology": false,
+          "allocation": "fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot",
+          "alternate_joint_evaluations": 40147,
+          "distinct_unrooted_topology": true,
+          "improved_joint_objective": true,
+          "input_seed_objective": -2170.4136054121755,
+          "returned_objective": -2170.4136053876055,
+          "shared_evaluation_cap": 374978,
+          "joint_round_cap_per_start": 100,
+          "sequence_round_cap": 3
+        },
+        "boundary_stop_reason": "no-improving-tested-move",
+        "boundary_objective": -2170.4136053876055,
+        "positive_start_eta": 0.2,
+        "positive_start_evaluations": 53809,
+        "positive_start_improved": true,
+        "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+        "shared_evaluation_cap": 499971,
+        "accuracy_guaranteed": false
+      },
+      "final_eta": 0
+    },
+    {
+      "family": "grass-heldout-012",
+      "cpu_ratio": 1.713813753918696,
+      "profiled_run_elapsed_increase_s": 0.5615353740000001,
+      "exclusive_increase_s": {
+        "sequence_evaluate": 0.08105421200000001,
+        "native_prepare": 0.046590508,
+        "edge_outside": 0.09139728800000001
+      },
+      "share_of_elapsed_increase": 0.3900769535491454,
+      "dtlx_initialization": {
+        "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+        "boundary_evaluations": 63612,
+        "boundary_evaluation_cap": 374978,
+        "boundary_sequence_seed": {
+          "enabled": true,
+          "sequence_seed_evaluations": 7669,
+          "joint_probe_evaluations": 0,
+          "optional_joint_start_skipped_for_budget_estimate": false,
+          "probe_returns_primary_topology": false,
+          "allocation": "fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot",
+          "alternate_joint_evaluations": 0,
+          "distinct_unrooted_topology": false,
+          "improved_joint_objective": false,
+          "input_seed_objective": -7295.953207142396,
+          "returned_objective": -7295.953207142396,
+          "shared_evaluation_cap": 374978,
+          "joint_round_cap_per_start": 100,
+          "sequence_round_cap": 3
+        },
+        "boundary_stop_reason": "no-improving-tested-move",
+        "boundary_objective": -7295.953207142396,
+        "positive_start_eta": 0.2,
+        "positive_start_evaluations": 28167,
+        "positive_start_improved": true,
+        "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+        "shared_evaluation_cap": 499971,
+        "accuracy_guaranteed": false
+      },
+      "final_eta": 0
+    },
+    {
+      "family": "dodder-heldout-089",
+      "cpu_ratio": 2.11102905889822,
+      "profiled_run_elapsed_increase_s": 2.6513550009999998,
+      "exclusive_increase_s": {
+        "sequence_evaluate": 0.7041266580000001,
+        "native_prepare": 0.792123792,
+        "edge_outside": 0.5536957590000001
+      },
+      "share_of_elapsed_increase": 0.7731692693837042,
+      "dtlx_initialization": {
+        "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+        "boundary_evaluations": 60844,
+        "boundary_evaluation_cap": 374978,
+        "boundary_sequence_seed": {
+          "enabled": true,
+          "sequence_seed_evaluations": 10000,
+          "joint_probe_evaluations": 2609,
+          "optional_joint_start_skipped_for_budget_estimate": false,
+          "probe_returns_primary_topology": false,
+          "allocation": "fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot",
+          "alternate_joint_evaluations": 25581,
+          "distinct_unrooted_topology": true,
+          "improved_joint_objective": false,
+          "input_seed_objective": -2236.2595007880977,
+          "returned_objective": -2236.2595007880977,
+          "shared_evaluation_cap": 374978,
+          "joint_round_cap_per_start": 100,
+          "sequence_round_cap": 3
+        },
+        "boundary_stop_reason": "no-improving-tested-move",
+        "boundary_objective": -2236.2595007880977,
+        "positive_start_eta": 0.2,
+        "positive_start_evaluations": 25369,
+        "positive_start_improved": false,
+        "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+        "shared_evaluation_cap": 499971,
+        "accuracy_guaranteed": false
+      },
+      "final_eta": 0
+    },
+    {
+      "family": "dodder-heldout-015",
+      "cpu_ratio": 2.124006387197529,
+      "profiled_run_elapsed_increase_s": 1.859043625,
+      "exclusive_increase_s": {
+        "sequence_evaluate": 0.6578508110000001,
+        "native_prepare": 0.45302671800000005,
+        "edge_outside": 0.38677544500000005
+      },
+      "share_of_elapsed_increase": 0.8056039965172954,
+      "dtlx_initialization": {
+        "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+        "boundary_evaluations": 21583,
+        "boundary_evaluation_cap": 374978,
+        "boundary_sequence_seed": {
+          "enabled": true,
+          "sequence_seed_evaluations": 5573,
+          "joint_probe_evaluations": 0,
+          "optional_joint_start_skipped_for_budget_estimate": false,
+          "probe_returns_primary_topology": false,
+          "allocation": "fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot",
+          "alternate_joint_evaluations": 0,
+          "distinct_unrooted_topology": false,
+          "improved_joint_objective": false,
+          "input_seed_objective": -3545.8655518261176,
+          "returned_objective": -3545.8655518261176,
+          "shared_evaluation_cap": 374978,
+          "joint_round_cap_per_start": 100,
+          "sequence_round_cap": 3
+        },
+        "boundary_stop_reason": "no-improving-tested-move",
+        "boundary_objective": -3545.8655518261176,
+        "positive_start_eta": 0.2,
+        "positive_start_evaluations": 15758,
+        "positive_start_improved": false,
+        "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+        "shared_evaluation_cap": 499971,
+        "accuracy_guaranteed": false
+      },
+      "final_eta": 0
+    },
+    {
+      "family": "dodder-heldout-068",
+      "cpu_ratio": 1.8785330444813324,
+      "profiled_run_elapsed_increase_s": 6.898917583,
+      "exclusive_increase_s": {
+        "sequence_evaluate": 2.6711681280000006,
+        "native_prepare": 1.5789584100000003,
+        "edge_outside": 1.5846420820000002
+      },
+      "share_of_elapsed_increase": 0.8457513153045593,
+      "dtlx_initialization": {
+        "policy": "adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX",
+        "boundary_evaluations": 29885,
+        "boundary_evaluation_cap": 374978,
+        "boundary_sequence_seed": {
+          "enabled": true,
+          "sequence_seed_evaluations": 3625,
+          "joint_probe_evaluations": 0,
+          "optional_joint_start_skipped_for_budget_estimate": false,
+          "probe_returns_primary_topology": false,
+          "allocation": "fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot",
+          "alternate_joint_evaluations": 0,
+          "distinct_unrooted_topology": false,
+          "improved_joint_objective": false,
+          "input_seed_objective": -8969.220661228064,
+          "returned_objective": -8969.220661228064,
+          "shared_evaluation_cap": 374978,
+          "joint_round_cap_per_start": 100,
+          "sequence_round_cap": 3
+        },
+        "boundary_stop_reason": "no-improving-tested-move",
+        "boundary_objective": -8969.220661228064,
+        "positive_start_eta": 0.2,
+        "positive_start_evaluations": 18003,
+        "positive_start_improved": true,
+        "positive_start_skip_policy": "skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost",
+        "shared_evaluation_cap": 499971,
+        "accuracy_guaranteed": false
+      },
+      "final_eta": 0
+    }
+  ]
+}

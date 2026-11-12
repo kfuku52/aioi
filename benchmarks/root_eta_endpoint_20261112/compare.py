@@ -68,6 +68,7 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--baseline", type=Path, required=True)
+    parser.add_argument("--model", choices=("DTL", "DTLX"), default="DTLX")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(exist_ok=False)
@@ -79,7 +80,7 @@ def main():
     with (output / "rows.jsonl").open("w", buffering=1) as log:
         for case in cases:
             name = case["family"]
-            record = fit(baseline, "DTLX", case, output / "inputs" / name,
+            record = fit(baseline, args.model, case, output / "inputs" / name,
                          output / name / "0" / "baseline", profile=True)
             row = {"family": name, "rep": 0, "baseline": record}
             log.write(json.dumps(row, allow_nan=False) + "\n")

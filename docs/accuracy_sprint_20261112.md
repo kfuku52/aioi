@@ -344,8 +344,13 @@ DTLで転移がありDTLXで消えた13家族は、すべてDTLのD/T/L率のま
 η探索全体のwall占有率は中央値0.045%、最大0.155%で、全評価を除いても
 事前の2%改善基準に達しない。製品実装に進まず見送った。
 大きな項目は配列尤度評価、配列側の準備、枝プロファイル用の外側メッセージ。
+同じ6家族でDTLも計測した。12件の科学出力は独立対照の通常探索と一致した。
+DTLX/DTLのCPU比中央値は2.00。上記3項目のexclusive時間増分は、全実行時間の
+増分の中央値60.0%だった。正のηからの追加開始は6家族すべてで実行され、
+4家族でjoint尤度を改善した。最終ηは全6家族で0だった。
 [事前計画](../benchmarks/root_eta_endpoint_20261112/design.json) ·
 [6家族の計測](validation/root-eta-endpoint-20261112/summary.json) ·
+[DTL/DTLXの時間内訳](validation/root-eta-endpoint-20261112/dtl-dtlx-profile-comparison.json) ·
 [全タイミング](validation/root-eta-endpoint-20261112/rows.jsonl.gz)
 
 ## 作業の再開
