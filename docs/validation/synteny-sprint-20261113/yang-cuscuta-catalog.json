@@ -1,0 +1,29 @@
+{
+  "article_doi": "10.1038/s41477-019-0458-0",
+  "coding_event_ids": 108,
+  "coding_records": 197,
+  "donor_labels": {
+    "Apiales": 6,
+    "Brassicales": 3,
+    "Caryophyllales": 42,
+    "Fabales": 32,
+    "Malpighiales": 59,
+    "Malvales": 22,
+    "Malvales or Oxalidales": 5,
+    "Malvales or Sapindales": 2,
+    "Myrtales": 9,
+    "Rosales": 5,
+    "Sapindales": 1,
+    "missing": 11
+  },
+  "events_with_single_contig_interval": 100,
+  "orthofinder_groups": 91,
+  "recipient_annotation_classes": {
+    "annotated maker gene": 180,
+    "not an annotated maker gene": 17
+  },
+  "scope": "The workbook annotates candidates. A contig interval alone is not a validated junction, and the donor column is not independent validation of direction.",
+  "sheet": "TableS2",
+  "single_contig_interval_records": 180,
+  "workbook_sha256": "5c65c5b556694f2a63c9ea1a13d0253acca7e21b77144b0220864d3eebcda665"
+}
