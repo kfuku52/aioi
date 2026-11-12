@@ -1,0 +1,8818 @@
+{
+  "diamond_sha256": "36b7b88ddcc8c1318a77283b4e95e2dad4ff9fe1d6966b3c9f8b29512eb1aff4",
+  "paired_observations": [
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39101
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39101
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39101
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39101
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39102
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39102
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39102
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39102
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39103
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39103
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39103
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39103
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39104
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39104
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39104
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39104
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39105
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39105
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39105
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39105
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39106
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39106
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39106
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39106
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39107
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39107
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39107
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39107
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39108
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39108
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39108
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39108
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39109
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39109
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39109
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39109
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39110
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39110
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39110
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39110
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39111
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39111
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39111
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39111
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39112
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39112
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 0,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39112
+    },
+    {
+      "baseline_links": 4,
+      "candidate_links": 4,
+      "different_focal_sequences": true,
+      "identical_observations": true,
+      "opposite_truth": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39112
+    }
+  ],
+  "rows": [
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "de86d1f86957301cf583a291c40d00124bf33e313da566d95320bfc499bca3a5"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.11758666718378663,
+      "withheld_focal_sequence_sha256": "a4df4fdfd905790b3d6e5a66f2d8fcfad4429d7b5cb2d1515f0c163a29276c14"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "de86d1f86957301cf583a291c40d00124bf33e313da566d95320bfc499bca3a5"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09800925012677908,
+      "withheld_focal_sequence_sha256": "f65e040380debf2cb2e4ea553224823fc48261fdb3b14a3c1a96ffd7a3a343c6"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "3578684aabb7a91f8333c0a26e042fd73cd88407dfa404fc035c0bc9d861f03a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.0986912907101214,
+      "withheld_focal_sequence_sha256": "a4df4fdfd905790b3d6e5a66f2d8fcfad4429d7b5cb2d1515f0c163a29276c14"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "3578684aabb7a91f8333c0a26e042fd73cd88407dfa404fc035c0bc9d861f03a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0982858338393271,
+      "withheld_focal_sequence_sha256": "f65e040380debf2cb2e4ea553224823fc48261fdb3b14a3c1a96ffd7a3a343c6"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "0ff1943f4e2a0eb17b18fb33ababbcb9e8aebb6a50aaa0e40f3c9ef4f1072ff9"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09854570776224136,
+      "withheld_focal_sequence_sha256": "a4df4fdfd905790b3d6e5a66f2d8fcfad4429d7b5cb2d1515f0c163a29276c14"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "0ff1943f4e2a0eb17b18fb33ababbcb9e8aebb6a50aaa0e40f3c9ef4f1072ff9"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.10009304108098149,
+      "withheld_focal_sequence_sha256": "f65e040380debf2cb2e4ea553224823fc48261fdb3b14a3c1a96ffd7a3a343c6"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "6f5c96d839ece1b66cbcf8499b6af52a724435730bc4a185d5c973eadf6bb10c"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10113583272323012,
+      "withheld_focal_sequence_sha256": "a4df4fdfd905790b3d6e5a66f2d8fcfad4429d7b5cb2d1515f0c163a29276c14"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39101,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "6f5c96d839ece1b66cbcf8499b6af52a724435730bc4a185d5c973eadf6bb10c"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.10044812504202127,
+      "withheld_focal_sequence_sha256": "f65e040380debf2cb2e4ea553224823fc48261fdb3b14a3c1a96ffd7a3a343c6"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "34dbe02903d51c9e8bec10a110a32e5dbaf68b9c79db9551c0e79ade30e42420"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10102462489157915,
+      "withheld_focal_sequence_sha256": "83c87e7f21339b4ae9bfd8140ae49f407bc1b54689c64a012674c126e075d9b4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "34dbe02903d51c9e8bec10a110a32e5dbaf68b9c79db9551c0e79ade30e42420"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09881237475201488,
+      "withheld_focal_sequence_sha256": "8264add929af2ca718afe722bd6411f6c356bbef5652f4a60f07417d1bcb6ae5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "eb49e1e5616571d5566a036cde1d870177ab8a6cd67b28ee04ed16526562b075"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.1002544998191297,
+      "withheld_focal_sequence_sha256": "83c87e7f21339b4ae9bfd8140ae49f407bc1b54689c64a012674c126e075d9b4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "eb49e1e5616571d5566a036cde1d870177ab8a6cd67b28ee04ed16526562b075"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09743954194709659,
+      "withheld_focal_sequence_sha256": "8264add929af2ca718afe722bd6411f6c356bbef5652f4a60f07417d1bcb6ae5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "569c9b7be07692c12f33f847f1a211c742a050fba399bba7692f66e96b2a4ae7"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.0992519580759108,
+      "withheld_focal_sequence_sha256": "83c87e7f21339b4ae9bfd8140ae49f407bc1b54689c64a012674c126e075d9b4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "569c9b7be07692c12f33f847f1a211c742a050fba399bba7692f66e96b2a4ae7"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09310308285057545,
+      "withheld_focal_sequence_sha256": "8264add929af2ca718afe722bd6411f6c356bbef5652f4a60f07417d1bcb6ae5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "4455a5fb8dea66ef41afb211122512c2af0da8276c98e46e786db77261ee736f"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09379645762965083,
+      "withheld_focal_sequence_sha256": "83c87e7f21339b4ae9bfd8140ae49f407bc1b54689c64a012674c126e075d9b4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39102,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "4455a5fb8dea66ef41afb211122512c2af0da8276c98e46e786db77261ee736f"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0935295419767499,
+      "withheld_focal_sequence_sha256": "8264add929af2ca718afe722bd6411f6c356bbef5652f4a60f07417d1bcb6ae5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "6ced8a4182f9a7942237b0a575fcdc09c2cff723cea3176627ffc51a3a4b196f"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09583466686308384,
+      "withheld_focal_sequence_sha256": "b424938fc9eb24ba281a5d833fb28d0d1939311abf05618f4075b90efeb83667"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "6ced8a4182f9a7942237b0a575fcdc09c2cff723cea3176627ffc51a3a4b196f"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09581445902585983,
+      "withheld_focal_sequence_sha256": "53d5c694b2efb111e260cf2348d69dcec85ed89dbc406de883997af4b395aed5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "e41d2d41ed9ba96d716d58ae7253362bfbcb51fadbab8956556d12b57283da3a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09610612504184246,
+      "withheld_focal_sequence_sha256": "b424938fc9eb24ba281a5d833fb28d0d1939311abf05618f4075b90efeb83667"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "e41d2d41ed9ba96d716d58ae7253362bfbcb51fadbab8956556d12b57283da3a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.10388595843687654,
+      "withheld_focal_sequence_sha256": "53d5c694b2efb111e260cf2348d69dcec85ed89dbc406de883997af4b395aed5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "7f817e9efb3eec2a803070d1e0f77c5addb637cbc14aebf9e1555717fe7d22c2"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10056116571649909,
+      "withheld_focal_sequence_sha256": "b424938fc9eb24ba281a5d833fb28d0d1939311abf05618f4075b90efeb83667"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "7f817e9efb3eec2a803070d1e0f77c5addb637cbc14aebf9e1555717fe7d22c2"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09577499981969595,
+      "withheld_focal_sequence_sha256": "53d5c694b2efb111e260cf2348d69dcec85ed89dbc406de883997af4b395aed5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "8efddf1d9381a4db0c055a01dbaafa92415c6f598d49f17c25f3fe0571894d5b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09826266672462225,
+      "withheld_focal_sequence_sha256": "b424938fc9eb24ba281a5d833fb28d0d1939311abf05618f4075b90efeb83667"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39103,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "8efddf1d9381a4db0c055a01dbaafa92415c6f598d49f17c25f3fe0571894d5b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09384900005534291,
+      "withheld_focal_sequence_sha256": "53d5c694b2efb111e260cf2348d69dcec85ed89dbc406de883997af4b395aed5"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "fc6cb0cfdb78ffc1d2bfa8bbbec22e12dc54160363c164a58e1562490dff33de"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09183391695842147,
+      "withheld_focal_sequence_sha256": "ae3523565576d79046cdf21799464a89e1671318bfe95708f5012e89d5e8d1d7"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "fc6cb0cfdb78ffc1d2bfa8bbbec22e12dc54160363c164a58e1562490dff33de"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0937570002861321,
+      "withheld_focal_sequence_sha256": "4e789b62bca79d254938ffa774dd60241e4300d57afa516d86970ba6dc562d9e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "e2cb270bdf5b1d6bec74f9afece23d970f340bae410ca88336fa4608caab42ae"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09256195835769176,
+      "withheld_focal_sequence_sha256": "ae3523565576d79046cdf21799464a89e1671318bfe95708f5012e89d5e8d1d7"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "e2cb270bdf5b1d6bec74f9afece23d970f340bae410ca88336fa4608caab42ae"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09255883330479264,
+      "withheld_focal_sequence_sha256": "4e789b62bca79d254938ffa774dd60241e4300d57afa516d86970ba6dc562d9e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "ffaaef38f38af76435fbc5c08d1924a3530c3946870919eeb7d8849b912a5f28"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09618816711008549,
+      "withheld_focal_sequence_sha256": "ae3523565576d79046cdf21799464a89e1671318bfe95708f5012e89d5e8d1d7"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "ffaaef38f38af76435fbc5c08d1924a3530c3946870919eeb7d8849b912a5f28"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09810800012201071,
+      "withheld_focal_sequence_sha256": "4e789b62bca79d254938ffa774dd60241e4300d57afa516d86970ba6dc562d9e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "0d0a8756283108696a58e24e937567c31b81e54e95f050410c11a765faf12be0"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09892954211682081,
+      "withheld_focal_sequence_sha256": "ae3523565576d79046cdf21799464a89e1671318bfe95708f5012e89d5e8d1d7"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39104,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "0d0a8756283108696a58e24e937567c31b81e54e95f050410c11a765faf12be0"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.100016666110605,
+      "withheld_focal_sequence_sha256": "4e789b62bca79d254938ffa774dd60241e4300d57afa516d86970ba6dc562d9e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "d66b8b781f0311960b654c9cda9a9d53d1cada4cc4ced68f06ba1fd7a67846f9"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10501566715538502,
+      "withheld_focal_sequence_sha256": "11bc11f9afc56da10caae293445a6becb3d9185c94119eb10102067c25dad547"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "d66b8b781f0311960b654c9cda9a9d53d1cada4cc4ced68f06ba1fd7a67846f9"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.10360245779156685,
+      "withheld_focal_sequence_sha256": "32806693a85817edb5ed2b47cdc61ac71343f30438b54786345abce30820ad75"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "6deeaadc15ee4cd7c9970d65232d48ace783a889eca2ce585da475b5db779c4b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10595837468281388,
+      "withheld_focal_sequence_sha256": "11bc11f9afc56da10caae293445a6becb3d9185c94119eb10102067c25dad547"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "6deeaadc15ee4cd7c9970d65232d48ace783a889eca2ce585da475b5db779c4b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.11072695767506957,
+      "withheld_focal_sequence_sha256": "32806693a85817edb5ed2b47cdc61ac71343f30438b54786345abce30820ad75"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "8f6426b1a36f3889a31058764015b704207bb369df6cc4f0ae0961cf5fcfd79d"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10628579230979085,
+      "withheld_focal_sequence_sha256": "11bc11f9afc56da10caae293445a6becb3d9185c94119eb10102067c25dad547"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "8f6426b1a36f3889a31058764015b704207bb369df6cc4f0ae0961cf5fcfd79d"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.103065749630332,
+      "withheld_focal_sequence_sha256": "32806693a85817edb5ed2b47cdc61ac71343f30438b54786345abce30820ad75"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "d0f621b3786f030d9c19c020a59a56c48ecdbdaadac024ca32a3748c030935ef"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.1099867089651525,
+      "withheld_focal_sequence_sha256": "11bc11f9afc56da10caae293445a6becb3d9185c94119eb10102067c25dad547"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39105,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "d0f621b3786f030d9c19c020a59a56c48ecdbdaadac024ca32a3748c030935ef"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.1115486673079431,
+      "withheld_focal_sequence_sha256": "32806693a85817edb5ed2b47cdc61ac71343f30438b54786345abce30820ad75"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "e664100b0523f79b0ff26f6c5938fff03c66b5e9bda9562b99539523bd8162a0"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.11981145897880197,
+      "withheld_focal_sequence_sha256": "ce306237e8e53b2146e2553b7d9f2490ce60052ce9193b77ce64f444b6ad5c73"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "e664100b0523f79b0ff26f6c5938fff03c66b5e9bda9562b99539523bd8162a0"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0997142088599503,
+      "withheld_focal_sequence_sha256": "c58f1767a578f72230e04aac69c4aebf9e6e918b847cbe37f49a8b93aeb5a4a4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "af3b8bc3d48f55cdabcb11c6c980e10cd8db131e1593f4147393a98c0e97da1d"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.0934688332490623,
+      "withheld_focal_sequence_sha256": "ce306237e8e53b2146e2553b7d9f2490ce60052ce9193b77ce64f444b6ad5c73"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "af3b8bc3d48f55cdabcb11c6c980e10cd8db131e1593f4147393a98c0e97da1d"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09399495925754309,
+      "withheld_focal_sequence_sha256": "c58f1767a578f72230e04aac69c4aebf9e6e918b847cbe37f49a8b93aeb5a4a4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "46ba8bab8281b57b827a0cc8a4fe830a17078fd8ca64e5b28e524f84731d3f62"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09834358422085643,
+      "withheld_focal_sequence_sha256": "ce306237e8e53b2146e2553b7d9f2490ce60052ce9193b77ce64f444b6ad5c73"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "46ba8bab8281b57b827a0cc8a4fe830a17078fd8ca64e5b28e524f84731d3f62"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09561849990859628,
+      "withheld_focal_sequence_sha256": "c58f1767a578f72230e04aac69c4aebf9e6e918b847cbe37f49a8b93aeb5a4a4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "fb2a7753535966c56bbde213bb223bd2ee5d6993a467cc9f8fb50f6e8a0f452b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09784133359789848,
+      "withheld_focal_sequence_sha256": "ce306237e8e53b2146e2553b7d9f2490ce60052ce9193b77ce64f444b6ad5c73"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39106,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "fb2a7753535966c56bbde213bb223bd2ee5d6993a467cc9f8fb50f6e8a0f452b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.10507249971851707,
+      "withheld_focal_sequence_sha256": "c58f1767a578f72230e04aac69c4aebf9e6e918b847cbe37f49a8b93aeb5a4a4"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "110220b28affc9d25bace5a390310b3e71f9230bf1f1648c12a8501575b544f5"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10485895769670606,
+      "withheld_focal_sequence_sha256": "453e99f057ad558abdf08352517d7bdd51078d56161fefe2626d2545d0f97908"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "110220b28affc9d25bace5a390310b3e71f9230bf1f1648c12a8501575b544f5"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09700816683471203,
+      "withheld_focal_sequence_sha256": "8428b8f1c77ec653fa797614f4196eeaa8ae40ad3396364600df8b7f189e1df8"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "528703210cb6e57b0fb2f2648558e910431f432a9e59b063dee4c141921ea542"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09692712500691414,
+      "withheld_focal_sequence_sha256": "453e99f057ad558abdf08352517d7bdd51078d56161fefe2626d2545d0f97908"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "528703210cb6e57b0fb2f2648558e910431f432a9e59b063dee4c141921ea542"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.10377291729673743,
+      "withheld_focal_sequence_sha256": "8428b8f1c77ec653fa797614f4196eeaa8ae40ad3396364600df8b7f189e1df8"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "7d9d920208414ed9e2b9729d0f335ee50a3516b91d9d348e543955fac7533cfc"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09836504189297557,
+      "withheld_focal_sequence_sha256": "453e99f057ad558abdf08352517d7bdd51078d56161fefe2626d2545d0f97908"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "7d9d920208414ed9e2b9729d0f335ee50a3516b91d9d348e543955fac7533cfc"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0966148329898715,
+      "withheld_focal_sequence_sha256": "8428b8f1c77ec653fa797614f4196eeaa8ae40ad3396364600df8b7f189e1df8"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "b01d29df9634cb3e4c15c8451ff824af8684b20383fc2d4976b8e41891b4655f"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09286616696044803,
+      "withheld_focal_sequence_sha256": "453e99f057ad558abdf08352517d7bdd51078d56161fefe2626d2545d0f97908"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39107,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "b01d29df9634cb3e4c15c8451ff824af8684b20383fc2d4976b8e41891b4655f"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09177104197442532,
+      "withheld_focal_sequence_sha256": "8428b8f1c77ec653fa797614f4196eeaa8ae40ad3396364600df8b7f189e1df8"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "c8a7ea858862b5c776a2e09a9c7fdc0d09360d9d6e1891d4fc2d8381b5c59496"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09199208300560713,
+      "withheld_focal_sequence_sha256": "a45566f00263739aa46177daa9911ae695ab16598b68370d8c285ebdc3b35e6f"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "c8a7ea858862b5c776a2e09a9c7fdc0d09360d9d6e1891d4fc2d8381b5c59496"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09672183310613036,
+      "withheld_focal_sequence_sha256": "88eca5fe48e11fe47ce93d15529a3b8bf7a87be33713ce8753bf3a63954ff613"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "64f3a3adaa9ce96de5e8ca2323f3112a698d6dbe798c561168c185bf3ed81366"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10443454189226031,
+      "withheld_focal_sequence_sha256": "a45566f00263739aa46177daa9911ae695ab16598b68370d8c285ebdc3b35e6f"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "64f3a3adaa9ce96de5e8ca2323f3112a698d6dbe798c561168c185bf3ed81366"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.1000740840099752,
+      "withheld_focal_sequence_sha256": "88eca5fe48e11fe47ce93d15529a3b8bf7a87be33713ce8753bf3a63954ff613"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "dec87500c22255efe66effc80adeb51d05b555a8bef8fce1664b24f0a69a2461"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09939429117366672,
+      "withheld_focal_sequence_sha256": "a45566f00263739aa46177daa9911ae695ab16598b68370d8c285ebdc3b35e6f"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "dec87500c22255efe66effc80adeb51d05b555a8bef8fce1664b24f0a69a2461"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0962500418536365,
+      "withheld_focal_sequence_sha256": "88eca5fe48e11fe47ce93d15529a3b8bf7a87be33713ce8753bf3a63954ff613"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "4023677524f67c9b7c8741e8076380bbb5e4fb2502636a6461a530f9135debd8"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09303104225546122,
+      "withheld_focal_sequence_sha256": "a45566f00263739aa46177daa9911ae695ab16598b68370d8c285ebdc3b35e6f"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39108,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "4023677524f67c9b7c8741e8076380bbb5e4fb2502636a6461a530f9135debd8"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09390879236161709,
+      "withheld_focal_sequence_sha256": "88eca5fe48e11fe47ce93d15529a3b8bf7a87be33713ce8753bf3a63954ff613"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "5b3c145a959fcb070e49a2f805fc5f3948959d10a263d7b10afce23b6e1e988d"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09335316577926278,
+      "withheld_focal_sequence_sha256": "181fa2953dd6158ae1501d51a8c83b61c4076049521f8acb97336c40588c23e9"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "5b3c145a959fcb070e49a2f805fc5f3948959d10a263d7b10afce23b6e1e988d"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09146241704002023,
+      "withheld_focal_sequence_sha256": "fd008deff94405da9f53e7e25051d4f6248e243d8b4477c27cdda69a3438d504"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "a6979e27bffde8cf5613df535a45ade37b40a4d3e90df78fd9e1510f982afbda"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09179574996232986,
+      "withheld_focal_sequence_sha256": "181fa2953dd6158ae1501d51a8c83b61c4076049521f8acb97336c40588c23e9"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "a6979e27bffde8cf5613df535a45ade37b40a4d3e90df78fd9e1510f982afbda"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09686737507581711,
+      "withheld_focal_sequence_sha256": "fd008deff94405da9f53e7e25051d4f6248e243d8b4477c27cdda69a3438d504"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "a9e723fff4c025162b51d6c5a83e9f85471a2b383074c7460985023456ae9c7b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.10083099966868758,
+      "withheld_focal_sequence_sha256": "181fa2953dd6158ae1501d51a8c83b61c4076049521f8acb97336c40588c23e9"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "a9e723fff4c025162b51d6c5a83e9f85471a2b383074c7460985023456ae9c7b"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09802708262577653,
+      "withheld_focal_sequence_sha256": "fd008deff94405da9f53e7e25051d4f6248e243d8b4477c27cdda69a3438d504"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "89e174bcb9b12ac724214a6cfc08bb25b6c086f20512b74210cc8cf0080fd127"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09877200005576015,
+      "withheld_focal_sequence_sha256": "181fa2953dd6158ae1501d51a8c83b61c4076049521f8acb97336c40588c23e9"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39109,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "89e174bcb9b12ac724214a6cfc08bb25b6c086f20512b74210cc8cf0080fd127"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09786170814186335,
+      "withheld_focal_sequence_sha256": "fd008deff94405da9f53e7e25051d4f6248e243d8b4477c27cdda69a3438d504"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "0158b2a60872250ee3b47aa4a2a7f20b417f04e2dbba8a284ac3bced33c7d5bf"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09208620805293322,
+      "withheld_focal_sequence_sha256": "d5a4180799172a42a3e52565ea79930f4d38b779163434ba961fb0857c7eb9ca"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "0158b2a60872250ee3b47aa4a2a7f20b417f04e2dbba8a284ac3bced33c7d5bf"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09224070888012648,
+      "withheld_focal_sequence_sha256": "1d733094f091bbf99623ee9c62a661c691e11061214c1c0b1945be3324a15fe3"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "662be61df55d0b8cc087eef3021dac4e3ddca9d648a38c9c0e1a02b8356f9866"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.0931721250526607,
+      "withheld_focal_sequence_sha256": "d5a4180799172a42a3e52565ea79930f4d38b779163434ba961fb0857c7eb9ca"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "662be61df55d0b8cc087eef3021dac4e3ddca9d648a38c9c0e1a02b8356f9866"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09975149994716048,
+      "withheld_focal_sequence_sha256": "1d733094f091bbf99623ee9c62a661c691e11061214c1c0b1945be3324a15fe3"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "95969629e34b7c510fdff63b7bbfccb4b30fc1e3757b0c111589cef7e9c689e9"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09907012525945902,
+      "withheld_focal_sequence_sha256": "d5a4180799172a42a3e52565ea79930f4d38b779163434ba961fb0857c7eb9ca"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "95969629e34b7c510fdff63b7bbfccb4b30fc1e3757b0c111589cef7e9c689e9"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09823074983432889,
+      "withheld_focal_sequence_sha256": "1d733094f091bbf99623ee9c62a661c691e11061214c1c0b1945be3324a15fe3"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "13f32b581116cb466fba26e4a34a0fa1ec0d1f1f0f53defbfec32d7cf9fa9484"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09806145774200559,
+      "withheld_focal_sequence_sha256": "d5a4180799172a42a3e52565ea79930f4d38b779163434ba961fb0857c7eb9ca"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39110,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "13f32b581116cb466fba26e4a34a0fa1ec0d1f1f0f53defbfec32d7cf9fa9484"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09758658288046718,
+      "withheld_focal_sequence_sha256": "1d733094f091bbf99623ee9c62a661c691e11061214c1c0b1945be3324a15fe3"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "03efa078fdb5c67f9de7f4a9028de471d518ce6c171b0f83d79d91e6cb443031"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09588620811700821,
+      "withheld_focal_sequence_sha256": "7ea7bdfda31be8e42cbf388ed9185ce35103a7b61485e88eb6918f5a3323776e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "03efa078fdb5c67f9de7f4a9028de471d518ce6c171b0f83d79d91e6cb443031"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09887816710397601,
+      "withheld_focal_sequence_sha256": "a725c7540ecdd3dcc00f6fa74705623e057165d1c576d84476e5d18c69800001"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "94462269fe58c49e1a297e9bce5801879a8bc2dd82365a26e98587162937aae6"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09702145820483565,
+      "withheld_focal_sequence_sha256": "7ea7bdfda31be8e42cbf388ed9185ce35103a7b61485e88eb6918f5a3323776e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "94462269fe58c49e1a297e9bce5801879a8bc2dd82365a26e98587162937aae6"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09323820797726512,
+      "withheld_focal_sequence_sha256": "a725c7540ecdd3dcc00f6fa74705623e057165d1c576d84476e5d18c69800001"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "2c9bcd3e328147d4b68f96ade401d6768b967345d0abbb57c9bc7c4cad699c5a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09207037510350347,
+      "withheld_focal_sequence_sha256": "7ea7bdfda31be8e42cbf388ed9185ce35103a7b61485e88eb6918f5a3323776e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "2c9bcd3e328147d4b68f96ade401d6768b967345d0abbb57c9bc7c4cad699c5a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09147520782426,
+      "withheld_focal_sequence_sha256": "a725c7540ecdd3dcc00f6fa74705623e057165d1c576d84476e5d18c69800001"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "4e847a492e4beade15f8b4736a82cfe413c887aa41ca1565b9926129148e393a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09328745864331722,
+      "withheld_focal_sequence_sha256": "7ea7bdfda31be8e42cbf388ed9185ce35103a7b61485e88eb6918f5a3323776e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39111,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "4e847a492e4beade15f8b4736a82cfe413c887aa41ca1565b9926129148e393a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09479437535628676,
+      "withheld_focal_sequence_sha256": "a725c7540ecdd3dcc00f6fa74705623e057165d1c576d84476e5d18c69800001"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "741edd1015b03d24d97873fcf38b970693ac2388d4ce548e307744e97c3eecf5"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09806954208761454,
+      "withheld_focal_sequence_sha256": "1fd65e89089da0e94b3825ec3af2e36a3b8fc102cc0da2214afbd44eba232c40"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": false,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "4a4c1c96da11849a095dbe1255d42696c0517a71e0812fe88151511292cea331",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "5647b141118cc26ee5717b1abadb09a711032cf94426441c0b0301044b9fa34d",
+        "neighbors.faa": "741edd1015b03d24d97873fcf38b970693ac2388d4ce548e307744e97c3eecf5"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0991768748499453,
+      "withheld_focal_sequence_sha256": "94d8e2d12a3b29db98b996ac42423897180539ac6cb77b794e5481f8e73ab57e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "b7f1512a087dd667b37d52524d5433363b6525b4f3ab3bebb797fce5a075ddf4"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09726624982431531,
+      "withheld_focal_sequence_sha256": "1fd65e89089da0e94b3825ec3af2e36a3b8fc102cc0da2214afbd44eba232c40"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": false,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "03883059ebcf7ff903662efe772ebd40663c7cde2a93405ddcded598b5c54d2a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "9c67b46c0e6ee47bcaab8bfd87687d9bd6f3dac97bd032fa889a0c8606cef28d",
+        "neighbors.faa": "b7f1512a087dd667b37d52524d5433363b6525b4f3ab3bebb797fce5a075ddf4"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09770624991506338,
+      "withheld_focal_sequence_sha256": "94d8e2d12a3b29db98b996ac42423897180539ac6cb77b794e5481f8e73ab57e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "77d45b281a6a82a4c108fddb1135c96915202793cfb8c670814aa1faf5ec9c54"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09873908292502165,
+      "withheld_focal_sequence_sha256": "1fd65e89089da0e94b3825ec3af2e36a3b8fc102cc0da2214afbd44eba232c40"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": false,
+      "repeated": true,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "2d4605865931f9ab9e44363c15acf4991d668f62f3d9f443d71ea201a49b807a",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "c92bdeed29ec390ddafffef0cf003b1a18147e006382f7f6a45237681d407a69",
+        "neighbors.faa": "77d45b281a6a82a4c108fddb1135c96915202793cfb8c670814aa1faf5ec9c54"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.09998608333989978,
+      "withheld_focal_sequence_sha256": "94d8e2d12a3b29db98b996ac42423897180539ac6cb77b794e5481f8e73ab57e"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          false
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": false,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "f617e122cf4d7380224f0549d0768309947fdfaa57831389bee5597a7a83147a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          false
+        ],
+        [
+          "a0",
+          "b1",
+          true
+        ],
+        [
+          "a1",
+          "b0",
+          true
+        ],
+        [
+          "a1",
+          "b1",
+          false
+        ]
+      ],
+      "wall_s": 0.09284666692838073,
+      "withheld_focal_sequence_sha256": "1fd65e89089da0e94b3825ec3af2e36a3b8fc102cc0da2214afbd44eba232c40"
+    },
+    {
+      "baseline": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "candidate": [
+        [
+          "a0",
+          "b0",
+          false,
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          true,
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          false,
+          true
+        ]
+      ],
+      "events": [
+        "focal_duplication_before_speciation",
+        "B_focal_copy_exchange",
+        "B0_left_anchor_tandem_duplication"
+      ],
+      "exchanged": true,
+      "redundant": true,
+      "repeated": true,
+      "seed": 39112,
+      "sha256": {
+        "context.tsv": "2ce18dbd6e0631b5eb8760275e39ef56546ab587bc339d87a20db290ccbc1d7e",
+        "focals.tsv": "9f6af8cc06d9743465c2767e844727ecac5e4b964c4665798e77283fae41e51d",
+        "loci.tsv": "3ebdb758492783ff8084d594100edad151c25c3c265b1b7eaf8de076f88bea21",
+        "neighbors.faa": "f617e122cf4d7380224f0549d0768309947fdfaa57831389bee5597a7a83147a"
+      },
+      "status": "success",
+      "true_links": [
+        [
+          "a0",
+          "b0",
+          true
+        ],
+        [
+          "a0",
+          "b1",
+          false
+        ],
+        [
+          "a1",
+          "b0",
+          false
+        ],
+        [
+          "a1",
+          "b1",
+          true
+        ]
+      ],
+      "wall_s": 0.0985495001077652,
+      "withheld_focal_sequence_sha256": "94d8e2d12a3b29db98b996ac42423897180539ac6cb77b794e5481f8e73ab57e"
+    }
+  ],
+  "statuses": {
+    "success": 96
+  }
+}
