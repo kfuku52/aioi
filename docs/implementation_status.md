@@ -1,3 +1,11 @@
+## Conditional event root-scoring reuse trial (0.1.30-dev)
+
+All 72 paired event outputs matched byte for byte after eliminating a
+duplicate root scoring pass. Profiled reconciliation calls fell from 1,338
+to 704, with 1.00% median CPU savings on the synthetic cases. The registered
+5% CPU gate was unmet and the native prototype was reverted.
+[Measurements and evidence](accuracy_sprint_20261112.md).
+
 ## DTL final-state neighborhood diagnostic (0.1.30-dev)
 
 Across 158 archived yeast families, the actual NNI/SPR generators produced

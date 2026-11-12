@@ -1,0 +1,9 @@
+{
+  "candidate": "For conditional event inference, remove the second reconciliation scoring pass over the same roots, rates and eta. Preserve root traversal, sampling, objective, wire fields and logical work accounting.",
+  "baseline": "a9d6294, production source matching 56ccc41",
+  "mechanism": "event_decision_json first scores each root to compute the root-marginal objective. In conditional mode it then scores the same roots again with no fitting between passes. Baseline must be measured before any edit.",
+  "timing": "One process/CPU, three counterbalanced uninstrumented pairs after one instrumented warmup per executable and case. Compare within case. Primary synthetic panel uses 16/32/64 genes on the constructed eight-species tree, DTL and DTLX, with input-only construction. Additional real panel uses the first 12 sealed YGOB families ranked by descending number of leaves then ascending family ID, with fitted DTLX G/rates/eta.",
+  "scientific_gate": "Require identical event-decision JSON bytes, including final conditional root weights, objective, selected history and support counts for all pairs. The public logical evaluation fields must remain identical. Additional reference checks cover marginal mode.",
+  "speed_gate": "Fewer reconciliation-evaluate calls in every successful conditional case, at least 5% median paired CPU decrease on the synthetic panel, no more than 5% median paired CPU increase on the real panel, and no completion regression. Require native/reference/sanitizer and standing five-method regression before integrating.",
+  "limits": "180 s and 6 GiB per command, one CPU and no simultaneous measurement on this host. Fixed G decoding only, no improvement claim for default ML or inference accuracy."
+}

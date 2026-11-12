@@ -1,0 +1,39 @@
+diff --git a/src/reconciliation/event_decision.cpp b/src/reconciliation/event_decision.cpp
+index bf3b1c0..52e57ce 100644
+--- a/src/reconciliation/event_decision.cpp
++++ b/src/reconciliation/event_decision.cpp
+@@ -147,2 +147,22 @@ std::string event_decision_json(const Tree& s,const QualityResult& quality,const
+- auto score=[&](const UndatedDtl& k,double x){RootInsideReuse reuse(&k,g);std::vector<double> ll;double peak=neg;for(const auto& r:roots){auto v=k.evaluate(r,x).log_likelihood;ll.push_back(v);peak=std::max(peak,v);++evaluations;}double total=0;for(auto v:ll)total+=std::exp(v-peak);return std::isfinite(peak)?peak+std::log(total)-penalty*x:neg;};
+- const auto initial_parameters=parameters;const auto initial_eta=eta;const double initial_score=score(*backend,eta);double objective=initial_score;
++ std::vector<double> logweights;
++ auto score=[&](const UndatedDtl& k,double x,std::vector<double>* retain=nullptr){
++  RootInsideReuse reuse(&k,g);
++  std::vector<double> ll;
++  ll.reserve(roots.size());
++  double peak=neg;
++  for(const auto& root:roots){
++   const auto v=k.evaluate(root,x).log_likelihood;
++   ll.push_back(v);
++   peak=std::max(peak,v);
++   ++evaluations;
++  }
++  double total=0;
++  for(auto v:ll)total+=std::exp(v-peak);
++  if(retain)*retain=std::move(ll);
++  return std::isfinite(peak)?peak+std::log(total)-penalty*x:neg;
++ };
++ const auto initial_parameters=parameters;const auto initial_eta=eta;
++ // Conditional decoding holds the fitted state fixed, so its objective
++ // and sampling weights use the same root likelihoods.
++ const double initial_score=score(*backend,eta,options.mode=="conditional"?&logweights:nullptr);
++ double objective=initial_score;
+@@ -161 +181,5 @@ std::string event_decision_json(const Tree& s,const QualityResult& quality,const
+- std::vector<double> logweights;double peak=neg;for(const auto& r:roots){auto ll=backend->evaluate(r,eta).log_likelihood;logweights.push_back(ll);peak=std::max(peak,ll);}
++ if(logweights.empty()){
++  logweights.reserve(roots.size());
++  for(const auto& root:roots)logweights.push_back(backend->evaluate(root,eta).log_likelihood);
++ }
++ const auto peak=*std::max_element(logweights.begin(),logweights.end());
+@@ -163 +187 @@ std::string event_decision_json(const Tree& s,const QualityResult& quality,const
+- evaluations+=roots.size(); // The final root-weight pass also evaluates each likelihood.
++ evaluations+=roots.size(); // Charge the logical root-weight pass, including reused scores.
