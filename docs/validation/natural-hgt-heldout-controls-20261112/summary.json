@@ -1,0 +1,668 @@
+[
+  {
+    "cohort": "grass",
+    "families": 34,
+    "methods": {
+      "GeneRax_DL": {
+        "statuses": {
+          "success": 34
+        },
+        "false_positives": 0,
+        "completed": 34,
+        "scheduled": 34,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.10281792425901262
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 0.14058502111583948,
+          "cpu_seconds": 0.13031949999999998,
+          "peak_rss_bytes": 12042240.0
+        }
+      },
+      "GeneRax_DTL": {
+        "statuses": {
+          "success": 34
+        },
+        "false_positives": 2,
+        "completed": 34,
+        "scheduled": 34,
+        "completed_fpr": 0.058823529411764705,
+        "completed_fpr_exact_95_percent_interval": [
+          0.007204917439049715,
+          0.19677320933557557
+        ],
+        "scheduled_fpr_range": [
+          0.058823529411764705,
+          0.058823529411764705
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 0.14221904170699418,
+          "cpu_seconds": 0.13197399999999998,
+          "peak_rss_bytes": 12042240.0
+        }
+      },
+      "aioi_DL": {
+        "statuses": {
+          "success": 34
+        },
+        "false_positives": 0,
+        "completed": 34,
+        "scheduled": 34,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.10281792425901262
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 0.4260237501002848,
+          "cpu_seconds": 0.4218085,
+          "peak_rss_bytes": 6479872.0
+        }
+      },
+      "aioi_DLX": {
+        "statuses": {
+          "success": 34
+        },
+        "false_positives": 0,
+        "completed": 34,
+        "scheduled": 34,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.10281792425901262
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 0.7680896664969623,
+          "cpu_seconds": 0.7153725,
+          "peak_rss_bytes": 7299072.0
+        }
+      },
+      "aioi_DTL": {
+        "statuses": {
+          "success": 34
+        },
+        "false_positives": 1,
+        "completed": 34,
+        "scheduled": 34,
+        "completed_fpr": 0.029411764705882353,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0007443642346902609,
+          0.15326766956031762
+        ],
+        "scheduled_fpr_range": [
+          0.029411764705882353,
+          0.029411764705882353
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 0.4469373954925686,
+          "cpu_seconds": 0.4315895,
+          "peak_rss_bytes": 6479872.0
+        }
+      },
+      "aioi_DTLX": {
+        "statuses": {
+          "success": 34
+        },
+        "false_positives": 0,
+        "completed": 34,
+        "scheduled": 34,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.10281792425901262
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 0.7642125205602497,
+          "cpu_seconds": 0.7382225,
+          "peak_rss_bytes": 7380992.0
+        }
+      }
+    },
+    "paired_counts": {
+      "complete": 34,
+      "changed_unrooted:DTL=0:DTLX=0": 6,
+      "same_rooted:DTL=0:DTLX=0": 27,
+      "changed_root_only:DTL=1:DTLX=0": 1,
+      "DTL_only": 1
+    },
+    "fpr_reduction_completed": 0.029411764705882353,
+    "fpr_reduction_conservative_95_percent_interval": [
+      -0.1205534125602441,
+      0.17348874852686783
+    ],
+    "fpr_reduction_scheduled_worst_best": [
+      0.029411764705882353,
+      0.029411764705882353
+    ],
+    "mcnemar_exact_two_sided_p": 1.0,
+    "discordances": [
+      {
+        "family": "grass-heldout-029",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.3333631054375707,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Asem"
+            ],
+            "genes": [
+              "g0002"
+            ],
+            "recipient": [
+              "Osat"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      }
+    ]
+  },
+  {
+    "cohort": "dodder",
+    "families": 100,
+    "methods": {
+      "GeneRax_DL": {
+        "statuses": {
+          "success": 100
+        },
+        "false_positives": 0,
+        "completed": 100,
+        "scheduled": 100,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.03621669264517641
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 2.220422958722338,
+          "cpu_seconds": 2.25418,
+          "peak_rss_bytes": 14630912.0
+        }
+      },
+      "GeneRax_DTL": {
+        "statuses": {
+          "success": 100
+        },
+        "false_positives": 16,
+        "completed": 100,
+        "scheduled": 100,
+        "completed_fpr": 0.16,
+        "completed_fpr_exact_95_percent_interval": [
+          0.09431028997394625,
+          0.24678759741086242
+        ],
+        "scheduled_fpr_range": [
+          0.16,
+          0.16
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 2.1974156459327787,
+          "cpu_seconds": 2.238756,
+          "peak_rss_bytes": 14671872.0
+        }
+      },
+      "aioi_DL": {
+        "statuses": {
+          "success": 100
+        },
+        "false_positives": 0,
+        "completed": 100,
+        "scheduled": 100,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.03621669264517641
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 3.403216229053214,
+          "cpu_seconds": 3.3438805,
+          "peak_rss_bytes": 18448384.0
+        }
+      },
+      "aioi_DLX": {
+        "statuses": {
+          "success": 100
+        },
+        "false_positives": 0,
+        "completed": 100,
+        "scheduled": 100,
+        "completed_fpr": 0.0,
+        "completed_fpr_exact_95_percent_interval": [
+          0.0,
+          0.03621669264517641
+        ],
+        "scheduled_fpr_range": [
+          0.0,
+          0.0
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 6.761390292085707,
+          "cpu_seconds": 6.6792514999999995,
+          "peak_rss_bytes": 19210240.0
+        }
+      },
+      "aioi_DTL": {
+        "statuses": {
+          "success": 100
+        },
+        "false_positives": 16,
+        "completed": 100,
+        "scheduled": 100,
+        "completed_fpr": 0.16,
+        "completed_fpr_exact_95_percent_interval": [
+          0.09431028997394625,
+          0.24678759741086242
+        ],
+        "scheduled_fpr_range": [
+          0.16,
+          0.16
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 3.2923081039916724,
+          "cpu_seconds": 3.2120745,
+          "peak_rss_bytes": 18546688.0
+        }
+      },
+      "aioi_DTLX": {
+        "statuses": {
+          "success": 100
+        },
+        "false_positives": 4,
+        "completed": 100,
+        "scheduled": 100,
+        "completed_fpr": 0.04,
+        "completed_fpr_exact_95_percent_interval": [
+          0.011004493986188206,
+          0.09925715671265992
+        ],
+        "scheduled_fpr_range": [
+          0.04,
+          0.04
+        ],
+        "completed_resource_medians": {
+          "wall_seconds": 6.419976020930335,
+          "cpu_seconds": 6.384782,
+          "peak_rss_bytes": 19718144.0
+        }
+      }
+    },
+    "paired_counts": {
+      "complete": 100,
+      "same_rooted:DTL=0:DTLX=0": 73,
+      "changed_unrooted:DTL=1:DTLX=0": 4,
+      "DTL_only": 12,
+      "same_rooted:DTL=1:DTLX=1": 4,
+      "changed_unrooted:DTL=0:DTLX=0": 11,
+      "changed_root_only:DTL=1:DTLX=0": 8
+    },
+    "fpr_reduction_completed": 0.12,
+    "fpr_reduction_conservative_95_percent_interval": [
+      0.014725054863676326,
+      0.2122584801707067
+    ],
+    "fpr_reduction_scheduled_worst_best": [
+      0.12,
+      0.12
+    ],
+    "mcnemar_exact_two_sided_p": 0.00048828125,
+    "discordances": [
+      {
+        "family": "dodder-heldout-002",
+        "relation": "changed_unrooted",
+        "dtlx_eta": 0.33332623061201294,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Slyc"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-005",
+        "relation": "changed_unrooted",
+        "dtlx_eta": 0.3333256012682599,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Ccam",
+              "Inil",
+              "Sind",
+              "Slyc"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          },
+          {
+            "donor": [
+              "Ccam",
+              "Inil"
+            ],
+            "genes": [
+              "g0002"
+            ],
+            "recipient": [
+              "Dcar"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-029",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.3333158937553026,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Sind"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-037",
+        "relation": "changed_unrooted",
+        "dtlx_eta": 1,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Atha"
+            ],
+            "genes": [
+              "g0005"
+            ],
+            "recipient": [
+              "Slyc"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-046",
+        "relation": "changed_root_only",
+        "dtlx_eta": 1,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Ccam",
+              "Inil"
+            ],
+            "genes": [
+              "g0004"
+            ],
+            "recipient": [
+              "Sind"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-049",
+        "relation": "changed_root_only",
+        "dtlx_eta": 1,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Ccam",
+              "Inil"
+            ],
+            "genes": [
+              "g0004"
+            ],
+            "recipient": [
+              "Sind"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-065",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.33331589398388944,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Sind"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-075",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.33331589398388944,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Sind"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-079",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.3333408099718062,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Ccam",
+              "Inil",
+              "Slyc"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-080",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.33334081005737115,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Ccam",
+              "Inil",
+              "Slyc"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-087",
+        "relation": "changed_root_only",
+        "dtlx_eta": 0.33334078693444896,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Ccam",
+              "Inil",
+              "Slyc"
+            ],
+            "genes": [
+              "g0000"
+            ],
+            "recipient": [
+              "Atha"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      },
+      {
+        "family": "dodder-heldout-090",
+        "relation": "changed_unrooted",
+        "dtlx_eta": 1,
+        "dtlx_rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0,
+          "transfer": 0,
+          "loss": 0
+        },
+        "dtl_transfers": [
+          {
+            "donor": [
+              "Atha"
+            ],
+            "genes": [
+              "g0001",
+              "g0003"
+            ],
+            "recipient": [
+              "Ccam",
+              "Inil"
+            ]
+          }
+        ],
+        "dtlx_transfers": []
+      }
+    ]
+  }
+]

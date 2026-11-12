@@ -1,3 +1,14 @@
+## Held-out plant vertical-inheritance comparison (0.1.30-dev)
+
+All 804 normal searches succeeded across 34 grass and 100 Cuscuta controls.
+In the Cuscuta panel, 16 aioi DTL and 4 aioi DTLX families had predicted
+transfer. The corresponding GeneRax DTL count was 16. All 12 discordant
+aioi pairs were DTL-only. The paired reduction was 12 percentage points
+with a conservative 95% interval of 1.47–21.23 points. The analysis used
+the existing models and held-out controls. The five directional positive
+blocks remain in the earlier comparison.
+[Design, audit and figures](accuracy_sprint_20261112.md#12-独立した植物の垂直継承対照).
+
 ## Singleton conditional root support (0.1.30-dev)
 
 Conditional root support reports the sole root of a one-tip gene tree with

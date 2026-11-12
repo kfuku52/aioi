@@ -287,9 +287,37 @@ DTLXで偽陽性が消えた2家族は、DTLと無根樹が同じで、根だけ
 草本は34家族で候補が尽き、*Cuscuta* は各家族が別のCerda orthogroupに属する
 100家族を登録した。選定ではシンテニー、座標、配列長、orthogroupを使用した。
 同じ初期樹からGeneRax DL/DTL、aioi DL/DLX/DTL/DTLXを通常探索で比較する。
-予定は804件。方向付き正例の独立追加はこの対照試験の対象外。
+804件すべて成功し、partial・failed・timeout・missingは各0件。
+先行の方向付き正例5ブロックは別の比較に記録した。
+
+| 手法 | 草本の偽陽性 ↓ | *Cuscuta* の偽陽性 ↓ | 草本wall中央値（秒）↓ | *Cuscuta* wall中央値（秒）↓ |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 0/34 | 0/100 | 0.141 | 2.220 |
+| GeneRax DTL | 2/34 | 16/100 | 0.142 | 2.197 |
+| aioi DL | 0/34 | 0/100 | 0.426 | 3.403 |
+| aioi DLX | 0/34 | 0/100 | 0.768 | 6.761 |
+| aioi DTL | 1/34 | 16/100 | 0.447 | 3.292 |
+| aioi DTLX | 0/34 | 4/100 | 0.764 | 6.420 |
+
+*Cuscuta* でaioi DTLXの偽陽性は12ポイント減った。DTLのみが転移を返した
+家族は12、DTLXのみは0。対応差の保守的95%区間は+1.47～+21.23ポイント、
+正確McNemar検定の両側pは0.000488。草本は対応差+2.94ポイントで、95%区間は
+−12.06～+17.35ポイント。DLとDLXの転移数0はモデルの定義による。
+
+*Cuscuta* で転移が消えた12家族のうち8家族は無根樹が同じで根が変わり、
+4家族は無根樹も変わった。草本の1家族は根のみ変わった。全13家族でηは正。
+新しい対照で偽陽性低下を確認した。方向付き再現率の独立確認には正例が必要。
+
+![独立した植物対照での偽陽性率と通常探索時間](validation/natural-hgt-heldout-controls-20261112/heldout-control-results.png)
+
+偽陽性率の点と区間は家族単位の二項95%区間。wallは線形軸で1.5 IQRのひげを
+使って描画範囲を決め、集計は全観測を使用した。
 [事前計画](../benchmarks/natural_hgt_heldout_controls_20261112/design.json) ·
-[選定の照合値](validation/natural-hgt-heldout-controls-20261112/selection-seal.json)
+[集計と対応差](validation/natural-hgt-heldout-controls-20261112/summary.json) ·
+[入力とラベル](validation/natural-hgt-heldout-controls-20261112/inputs.zip) ·
+[全実行と履歴](validation/natural-hgt-heldout-controls-20261112/run-evidence.zip) ·
+[実行監査](validation/natural-hgt-heldout-controls-20261112/execution-audit.json) ·
+[図のPDF](validation/natural-hgt-heldout-controls-20261112/heldout-control-results.pdf)
 
 ## 作業の再開
 
@@ -309,8 +337,7 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-dated-rare-20261112.dpRhPSaY` にある。
 1葉の根支持の修正は採用済み。実行物と検証原本は
 `/private/tmp/aioi-singleton-root-20261112.tvf7eTH4` にある。
-植物の交差評価は完了。独立の垂直継承対照134家族は入力準備と通常探索を
-`/private/tmp/aioi-natural-heldout-20261112.PwRrkREv/run.sh` で順に実行中。
-再開時は同じ作業先の `prepared-ok.txt`、`grass-run.log`、`dodder-run.log`、
-`verification-complete.txt` と実行中の処理を照合する。
+植物の交差評価と独立垂直継承対照134家族の通常探索804件は完了した。
+実行原本は `/private/tmp/aioi-natural-heldout-20261112.PwRrkREv` にあり、
+入力・主要出力のアーカイブは復元とSHA-256を照合済み。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

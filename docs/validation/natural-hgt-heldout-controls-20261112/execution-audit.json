@@ -1,0 +1,70 @@
+{
+  "cohorts": {
+    "grass": {
+      "families": 34,
+      "rows": 204,
+      "statuses": {
+        "success": 204
+      },
+      "max_aioi_total_evaluations": 235332,
+      "max_wall_seconds": 2.0719314171001315,
+      "max_peak_rss_bytes": 12517376,
+      "execution": {
+        "input_manifest_sha256": "fb2395038024262332a9fd203d0ceee2210e667fcc49d50ca75d568ea2253063",
+        "history_decoder_sha256": "13168b5a32ecb7f95e252ba63777bce4fc97583cb869c2c32bf4b04d4044e721",
+        "binaries": {
+          "aioi": {
+            "path": "/private/tmp/aioi-singleton-root-20261112.tvf7eTH4/candidate/aioi",
+            "sha256": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542"
+          },
+          "GeneRax": {
+            "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+            "sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+          }
+        },
+        "wall_limit_seconds": 180,
+        "memory_watchdog_bytes": 6442450944,
+        "machine": "arm64"
+      }
+    },
+    "dodder": {
+      "families": 100,
+      "rows": 600,
+      "statuses": {
+        "success": 600
+      },
+      "max_aioi_total_evaluations": 139461,
+      "max_wall_seconds": 20.090762000065297,
+      "max_peak_rss_bytes": 40140800,
+      "execution": {
+        "input_manifest_sha256": "cbfaad4d97661aa7ad038066869342e24eac9513477734ada58007ba37db752c",
+        "history_decoder_sha256": "13168b5a32ecb7f95e252ba63777bce4fc97583cb869c2c32bf4b04d4044e721",
+        "binaries": {
+          "aioi": {
+            "path": "/private/tmp/aioi-singleton-root-20261112.tvf7eTH4/candidate/aioi",
+            "sha256": "c1ed95d529b54a28df0c3aaafb62bb62ed27f04923d87f3412d04dd22ac92542"
+          },
+          "GeneRax": {
+            "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+            "sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+          }
+        },
+        "wall_limit_seconds": 180,
+        "memory_watchdog_bytes": 6442450944,
+        "machine": "arm64"
+      }
+    }
+  },
+  "archives": [
+    {
+      "filename": "inputs.zip",
+      "sha256": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e",
+      "members": 675
+    },
+    {
+      "filename": "run-evidence.zip",
+      "sha256": "7f570ce91ec26f88f0deeb77b4f25ea44e583596dca0ec627085378a780603fc",
+      "members": 2952
+    }
+  ]
+}
