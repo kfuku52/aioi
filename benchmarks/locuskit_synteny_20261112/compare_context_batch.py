@@ -31,7 +31,7 @@ def measure(arm, families, root, cohort, diamond, sources, archived):
               "--evalue_cutoff", "0.01"]
     before = resource.getrusage(resource.RUSAGE_CHILDREN)
     start = time.perf_counter()
-    if arm == "batch":
+    if arm in {"batch", "baseline-batch"}:
         rss = run(["neighbors-batch", "--manifest_tsv", str(manifest), *common],
                   sources[arm], diamond.parent)
     else:
@@ -57,6 +57,8 @@ def main():
     parser.add_argument("candidate", type=Path)
     parser.add_argument("diamond", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--baseline-batch", action="store_true",
+                        help="Compare the same batch command in both source trees")
     args = parser.parse_args()
     focals = sorted(args.cohort.glob("inputs/*/physical-focals.tsv"))
     if len(focals) != 158:
@@ -64,7 +66,8 @@ def main():
     selected = [focals[i * (len(focals) - 1) // 11] for i in range(12)]
     archived = {row["family"]: row["context"]["context_sha256"] for row in map(
         json.loads, (args.cohort / "results.jsonl").read_text().splitlines())}
-    sources = {"individual": args.baseline, "batch": args.candidate}
+    baseline_arm = "baseline-batch" if args.baseline_batch else "individual"
+    sources = {baseline_arm: args.baseline, "batch": args.candidate}
     with tempfile.TemporaryDirectory(prefix="locuskit-batch-ab-") as directory:
         tmp = Path(directory)
         rounds = []
@@ -73,7 +76,7 @@ def main():
             rounds.append({arm: measure(arm, selected, tmp / f"{i}-{arm}", args.cohort,
                                         args.diamond, sources, archived) for arm in arms})
         full = measure("batch", focals, tmp / "full", args.cohort, args.diamond, sources, archived)
-    ratios = {key: statistics.median(r["batch"][key] / r["individual"][key] for r in rounds[1:])
+    ratios = {key: statistics.median(r["batch"][key] / r[baseline_arm][key] for r in rounds[1:])
               for key in ("wall", "cpu", "rss")}
     args.output.write_text(json.dumps({"ratios": ratios, "rounds": rounds, "full": full}) + "\n")
     print(json.dumps({"ratios": ratios, "full_families": len(full["hashes"]),
