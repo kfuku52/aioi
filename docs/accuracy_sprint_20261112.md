@@ -444,6 +444,34 @@ DTLのみが回収した正解T2 14件のうち、DTLXの返却樹とD/T/L率を
 [転移ごとの復活条件](validation/dtlx-transfer-specificity-crossed-20261112/summary.json) ·
 [全1,920件](validation/dtlx-transfer-specificity-crossed-20261112/rows.jsonl.gz)
 
+## 19. η=1での別の条件付き転移リストを検証する
+
+推定ηが厳密に1のとき、同じ樹・D/T/L率でη=0が有限なら、その状態の転移リストも
+採点した。既存の開発パネルで方向付きT2 F1はDTL生成29.19%→30.86%、DTLX生成
+19.29%→21.56%。真陽性は各5、6件増え、偽陽性も各10、17件増えた。
+代替状態の目的値差の中央値はそれぞれ−3.61、−4.15 nat。
+植物対照ではη=1の19家族すべてでη=0の状態が不可能で、転移リストは変わらなかった。
+
+**見送り。** 新しいDL・DTL・DTLX各120家族の通常探索2,160件はすべて成功。
+η=1の41家族を固定状態で再評価し、38家族でη=0の転移リストを採点できた。
+3家族ではη=0が不可能で、元のリストを保持した。既定のDTLXとの対応比較は
+次のとおり。区間は家族単位の95%ブートストラップ区間。
+
+| 生成則 | 指標 | 通常DTLX | 代替リスト | 差（ポイント）と95%区間 |
+|---|---|---:|---:|---:|
+| DL | T2偽陽性家族 ↓ | 23/120 | 24/120 | +0.83［0.00, +2.50］ |
+| DTL | 方向付きT2 F1 ↑ | 32.63% | 34.38% | +1.76［−0.69, +4.72］ |
+| DTLX | 方向付きT2 F1 ↑ | 19.34% | 22.86% | +3.52［+0.21, +7.31］ |
+
+DTL・DTLX生成で真陽性は各6、9件増え、偽陽性も各12、14件増えた。
+DLの偽陽性家族が1件増え、事前の偽陽性基準に届かなかった。
+代替リストの目的値は中央値でDTL −2.60、DTLX −3.00、DL −8.09 nat。
+[開発の事前計画](../benchmarks/dtlx_transfer_specificity_20261112/endpoint-screen-design.json) ·
+[開発集計](validation/dtlx-eta-endpoint-screen-20261112/summary.json) ·
+[独立確認の事前計画](../benchmarks/dtlx_transfer_specificity_20261112/endpoint-confirmation-design.json) ·
+[独立確認の対応集計](validation/dtlx-eta-endpoint-confirmation-20261112/endpoint-summary.json) ·
+[全6手法](validation/dtlx-eta-endpoint-confirmation-20261112/six-method-summary.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -477,4 +505,6 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-transfer-specificity-20261112.IBokrRTw` に保存した。
 正例コホートの交差評価1,920件も完了。原本は
 `/private/tmp/aioi-transfer-specificity-crossed-20261112.f59niTjA` に保存した。
+η=1の代替転移リストは独立確認を完了し、偽陽性基準未達で見送り。
+原本は `/private/tmp/aioi-eta-endpoint-confirmation-20261112.oqYQIlds` に保存した。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。

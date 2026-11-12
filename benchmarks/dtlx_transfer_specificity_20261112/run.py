@@ -148,18 +148,26 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--aioi", type=Path, required=True)
     parser.add_argument("--generax", type=Path, required=True)
+    parser.add_argument("--endpoint-confirmation", action="store_true")
     args = parser.parse_args()
     output = args.output.resolve()
     output.mkdir(exist_ok=False)
     binaries = {"aioi": args.aioi.resolve(), "GeneRax": args.generax.resolve()}
-    design_path = HERE / "design.json"
+    design_path = HERE / ("endpoint-confirmation-design.json" if args.endpoint_confirmation else "design.json")
     design = json.loads(design_path.read_text())
     cases = [generate(cohort, i, output) for cohort in design["cohorts"] for i in range(cohort["families"])]
-    previous = HERE.parents[1] / "docs/validation/dtl-local-refit-confirmation-20261112/manifest.json.gz"
-    old = {case["family"]: case for case in json.loads(gzip.decompress(previous.read_bytes()))}
-    present = {case["family"]: case for case in json.loads(json.dumps(cases)) if case["cohort"] in ("DL", "DTL")}
-    if old != present:
-        raise ValueError("Regenerated original families disagree with the sealed manifest")
+    validation = HERE.parents[1] / "docs/validation"
+    if args.endpoint_confirmation:
+        previous = validation / "dtlx-transfer-specificity-20261112/manifest.json.gz"
+        old = json.loads(gzip.decompress(previous.read_bytes()))
+        if {case["seed"] for case in old} & {case["seed"] for case in cases}:
+            raise ValueError("Confirmation seed overlaps the development data")
+    else:
+        previous = validation / "dtl-local-refit-confirmation-20261112/manifest.json.gz"
+        old = {case["family"]: case for case in json.loads(gzip.decompress(previous.read_bytes()))}
+        present = {case["family"]: case for case in json.loads(json.dumps(cases)) if case["cohort"] in ("DL", "DTL")}
+        if old != present:
+            raise ValueError("Regenerated original families disagree with the sealed manifest")
     manifest = output / "manifest.json"
     manifest.write_text(json.dumps(cases, allow_nan=False) + "\n")
     rows = []

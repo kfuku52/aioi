@@ -1,0 +1,207 @@
+{
+  "advance": true,
+  "cohorts": {
+    "DTL": {
+      "families": 120,
+      "choices": {
+        "interior": 106,
+        "zero_used": 14
+      },
+      "objective_changes": [
+        {
+          "family": "DTL-011",
+          "delta_log_likelihood": -0.7296563441906301
+        },
+        {
+          "family": "DTL-031",
+          "delta_log_likelihood": -6.239088465354143
+        },
+        {
+          "family": "DTL-034",
+          "delta_log_likelihood": -4.1201466801101105
+        },
+        {
+          "family": "DTL-037",
+          "delta_log_likelihood": -0.6639634232413982
+        },
+        {
+          "family": "DTL-040",
+          "delta_log_likelihood": -8.792798290017345
+        },
+        {
+          "family": "DTL-054",
+          "delta_log_likelihood": -3.9135426320461875
+        },
+        {
+          "family": "DTL-055",
+          "delta_log_likelihood": -5.520248450076679
+        },
+        {
+          "family": "DTL-061",
+          "delta_log_likelihood": -2.823634409360011
+        },
+        {
+          "family": "DTL-066",
+          "delta_log_likelihood": -0.38733869328325454
+        },
+        {
+          "family": "DTL-082",
+          "delta_log_likelihood": -7.60481052727971
+        },
+        {
+          "family": "DTL-090",
+          "delta_log_likelihood": -0.7229867055016257
+        },
+        {
+          "family": "DTL-091",
+          "delta_log_likelihood": -3.3023343733824504
+        },
+        {
+          "family": "DTL-105",
+          "delta_log_likelihood": -5.568086935427232
+        },
+        {
+          "family": "DTL-111",
+          "delta_log_likelihood": -0.3171924734874665
+        }
+      ],
+      "baseline_T2": {
+        "tp": 47,
+        "fp": 110,
+        "fn": 118,
+        "precision": 0.29936305732484075,
+        "recall": 0.28484848484848485,
+        "f1": 0.2919254658385093
+      },
+      "alternate_T2": {
+        "tp": 52,
+        "fp": 120,
+        "fn": 113,
+        "precision": 0.3023255813953488,
+        "recall": 0.3151515151515151,
+        "f1": 0.3086053412462908
+      }
+    },
+    "DTLX": {
+      "families": 120,
+      "choices": {
+        "interior": 101,
+        "zero_used": 19
+      },
+      "objective_changes": [
+        {
+          "family": "DTLX-022",
+          "delta_log_likelihood": -2.9379470268742125
+        },
+        {
+          "family": "DTLX-026",
+          "delta_log_likelihood": -2.867864538773347
+        },
+        {
+          "family": "DTLX-028",
+          "delta_log_likelihood": -0.7236239580644224
+        },
+        {
+          "family": "DTLX-029",
+          "delta_log_likelihood": -7.661239388963963
+        },
+        {
+          "family": "DTLX-031",
+          "delta_log_likelihood": -0.7236239580644224
+        },
+        {
+          "family": "DTLX-032",
+          "delta_log_likelihood": -8.792798290017345
+        },
+        {
+          "family": "DTLX-033",
+          "delta_log_likelihood": -1.5711495417127708
+        },
+        {
+          "family": "DTLX-047",
+          "delta_log_likelihood": -5.846752709556085
+        },
+        {
+          "family": "DTLX-049",
+          "delta_log_likelihood": -3.9074748385257863
+        },
+        {
+          "family": "DTLX-066",
+          "delta_log_likelihood": -5.993709127541479
+        },
+        {
+          "family": "DTLX-072",
+          "delta_log_likelihood": -11.24289827835878
+        },
+        {
+          "family": "DTLX-073",
+          "delta_log_likelihood": -2.021972055542392
+        },
+        {
+          "family": "DTLX-088",
+          "delta_log_likelihood": -4.149370617647605
+        },
+        {
+          "family": "DTLX-091",
+          "delta_log_likelihood": -25.179834536834278
+        },
+        {
+          "family": "DTLX-100",
+          "delta_log_likelihood": -5.034739698463227
+        },
+        {
+          "family": "DTLX-103",
+          "delta_log_likelihood": -7.591521591468791
+        },
+        {
+          "family": "DTLX-104",
+          "delta_log_likelihood": -3.2911042928265033
+        },
+        {
+          "family": "DTLX-106",
+          "delta_log_likelihood": -0.45554515728758815
+        },
+        {
+          "family": "DTLX-118",
+          "delta_log_likelihood": -4.30836943763893
+        }
+      ],
+      "baseline_T2": {
+        "tp": 30,
+        "fp": 117,
+        "fn": 134,
+        "precision": 0.20408163265306123,
+        "recall": 0.18292682926829268,
+        "f1": 0.19292604501607716
+      },
+      "alternate_T2": {
+        "tp": 36,
+        "fp": 134,
+        "fn": 128,
+        "precision": 0.21176470588235294,
+        "recall": 0.21951219512195122,
+        "f1": 0.2155688622754491
+      }
+    },
+    "grass": {
+      "families": 34,
+      "choices": {
+        "zero_infeasible": 6,
+        "interior": 28
+      },
+      "objective_changes": [],
+      "baseline_transfer_positive": 0,
+      "alternate_transfer_positive": 0
+    },
+    "dodder": {
+      "families": 100,
+      "choices": {
+        "interior": 87,
+        "zero_infeasible": 13
+      },
+      "objective_changes": [],
+      "baseline_transfer_positive": 4,
+      "alternate_transfer_positive": 4
+    }
+  }
+}

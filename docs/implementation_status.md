@@ -16,6 +16,14 @@ rates recovered none. The crossed analysis reproduced all 480 original
 directional T2 lists.
 [Crossed states and diagnoses](accuracy_sprint_20261112.md#18-正解t2の見逃しをη樹dtl率に切り分ける).
 
+A separate endpoint-only transfer report passed its development screen and
+failed the prespecified false-positive gate on 360 newly generated families.
+It raised DTLX-generated T2 F1 by 3.52 points, with a paired interval of
+0.21–7.31 points, and increased the transfer-free cohort from 23 to 24
+false-positive families. The zero-eta replay was feasible for 38 of 41
+endpoint fits. The alternate report was not adopted.
+[Prospective comparison](accuracy_sprint_20261112.md#19-η1での別の条件付き転移リストを検証する).
+
 ## Exact amino-acid sibling-tip outside messages (0.1.30-dev)
 
 The portable native likelihood uses the corresponding transition column

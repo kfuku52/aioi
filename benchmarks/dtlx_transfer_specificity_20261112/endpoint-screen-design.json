@@ -1,0 +1,7 @@
+{
+  "purpose": "Quickly screen a deterministic boundary-only alternative transfer readout after the fixed-state study isolated eta-driven losses.",
+  "data": "Use the already sealed DTL and DTLX generated 120-family cohorts and the existing independent plant vertical panels (34 grass and 100 Cuscuta). Both crossed archives retain the same fixed trees and fitted D/T/L rates as ordinary DTLX.",
+  "alternative": "Only when the fitted DTLX eta is exactly one and the zero-eta state at the same tree and rates is feasible, take the zero-eta representative transfer list. Keep the ordinary list for all other families. Do not alter the ML fit, tree, rates or objective. Do not search or tune an eta cutoff.",
+  "screen": "Advance to a prospective study only if the alternative increases the number of correct T2 calls in at least one simulated transfer cohort, with nondecreasing T2 F1 in both, and no additional transfer-positive families in either plant vertical cohort. Also report objective costs, false positives and the number of fixed zero-eta states that are infeasible at eta-one fits.",
+  "limits": "An outcome-informed diagnostic screen using existing crossed states. An alternative representative at a different eta is a different conditional report and would need independent validation before considering a user-facing decoder."
+}

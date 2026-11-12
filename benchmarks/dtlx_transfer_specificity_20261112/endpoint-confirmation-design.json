@@ -1,0 +1,12 @@
+{
+  "purpose": "Prospectively check the same eta-one alternate transfer list on independent truth, with a transfer-free negative cohort that has feasible alternate states.",
+  "cohorts": [
+    {"name": "DL", "families": 120, "first_seed": 821126411, "D": 0.25, "T": 0, "L": 0.35},
+    {"name": "DTL", "families": 120, "first_seed": 921126411, "D": 0.25, "T": 0.12, "L": 0.35},
+    {"name": "DTLX", "families": 120, "first_seed": 1021126411, "D": 0.25, "T": 0.12, "L": 0.35, "eta": 0.2}
+  ],
+  "inputs": "Same prespecified generator, admission criteria, JC sites and NJ initialization as design.json with wholly new seeds. The same six programs receive the same inputs and normal search budgets.",
+  "alternative": "Apply the unchanged endpoint-screen rule: when fitted eta is exactly one, evaluate eta zero at the same DTLX tree and rates and use its transfer list if feasible. Any infeasible alternate retains the original transfer list. Preserve and disclose the alternate fixed-state objective cost.",
+  "acceptance": "For DTLX-alternate minus ordinary DTLX, require nondecreasing directional T2 F1 point estimates in both positive cohorts and a 95% paired bootstrap lower bound above zero in at least one. Require no increase in DL family T2 false positives, with the upper paired 95% bound no larger than two percentage points. Use 10000 family bootstrap draws per cohort with seed 221126411. Preserve all missing and infeasible outcomes.",
+  "scope": "This checks a conditional alternate transfer report, not a modification to ML or the default emitted history. The development plant controls had no feasible eta-zero alternate at eta-one estimates, so those data provide no direct specificity evidence for switching histories."
+}

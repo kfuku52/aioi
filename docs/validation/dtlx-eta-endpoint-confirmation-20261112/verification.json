@@ -1,0 +1,21 @@
+{
+  "families": 360,
+  "nonoverlapping_seeds": true,
+  "input_hash_checks": 1800,
+  "normal_searches": 2160,
+  "normal_statuses": {
+    "success": 2160
+  },
+  "alternate_attempts": 41,
+  "alternate_statuses": {
+    "success": 38,
+    "infeasible": 3
+  },
+  "inventory": {
+    "endpoint-rows.jsonl.gz": "b18e992128450e2512ec1fd7d2433f4cd7ec0e4e619ee08cd291086bfd0236f9",
+    "endpoint-summary.json": "667a58942e7b07d99f426a2a396e96cff5bd48378ebece909c868290077d5198",
+    "six-method-manifest.json.gz": "5a8f8a59d873905b2def9e12ea8e595574e57304e903cc73074e1d956f4974c9",
+    "six-method-rows.jsonl.gz": "91f16673dbdb4da177d2bdd52470c89dfe1d211ee47821a54ae0ed44302e8c58",
+    "six-method-summary.json": "9013c0a5d79aae0c585d73f401a18765b366840322aee55f6c39945662f0f96c"
+  }
+}

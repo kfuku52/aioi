@@ -1,0 +1,98 @@
+{
+  "advance": false,
+  "source_hashes": {
+    "aioi": "e4770ec8cc89ee37afdb255373089c0adb70c5534a8f77cb5c09e74fc19f25f5",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+    "manifest": "1c63d8028158523a93f55f3667ec1a0a74372fa543ec77cb7d2d5cf66af15413",
+    "design": "88dab7b61e116305ad60e119b6ed0be2b293fa437fb70ecbfbb937879dc553dc",
+    "script": "1530d267bd1cdb6e290f9cce7de6bafa112be8d7bef01792b16204c1c04bc39b"
+  },
+  "cohorts": {
+    "DL": {
+      "families": 120,
+      "paired_families": 120,
+      "statuses": {
+        "success": 120
+      },
+      "choices": {
+        "not_endpoint": 116,
+        "zero_used": 4
+      },
+      "median_objective_change_nats": -8.093454813113453,
+      "paired_alternate_minus_baseline_95_percent_interval": [
+        0.0,
+        0.025000000000000022
+      ],
+      "baseline_T2_FPR": 0.19166666666666668,
+      "alternate_T2_FPR": 0.2,
+      "baseline_false_positive_families": 23,
+      "alternate_false_positive_families": 24
+    },
+    "DTL": {
+      "families": 120,
+      "paired_families": 120,
+      "statuses": {
+        "success": 120
+      },
+      "choices": {
+        "not_endpoint": 102,
+        "zero_used": 17,
+        "zero_infeasible": 1
+      },
+      "median_objective_change_nats": -2.5966037066980334,
+      "paired_alternate_minus_baseline_95_percent_interval": [
+        -0.006879615331627706,
+        0.04716770474793148
+      ],
+      "baseline_T2": {
+        "tp": 54,
+        "fp": 100,
+        "fn": 123,
+        "precision": 0.35064935064935066,
+        "recall": 0.3050847457627119,
+        "f1": 0.32628398791540786
+      },
+      "alternate_T2": {
+        "tp": 60,
+        "fp": 112,
+        "fn": 117,
+        "precision": 0.3488372093023256,
+        "recall": 0.3389830508474576,
+        "f1": 0.3438395415472779
+      }
+    },
+    "DTLX": {
+      "families": 120,
+      "paired_families": 120,
+      "statuses": {
+        "success": 120
+      },
+      "choices": {
+        "zero_used": 17,
+        "not_endpoint": 101,
+        "zero_infeasible": 2
+      },
+      "median_objective_change_nats": -3.000778830450713,
+      "paired_alternate_minus_baseline_95_percent_interval": [
+        0.0021433526395509494,
+        0.07309961190567098
+      ],
+      "baseline_T2": {
+        "tp": 35,
+        "fp": 148,
+        "fn": 144,
+        "precision": 0.1912568306010929,
+        "recall": 0.19553072625698323,
+        "f1": 0.19337016574585636
+      },
+      "alternate_T2": {
+        "tp": 44,
+        "fp": 162,
+        "fn": 135,
+        "precision": 0.21359223300970873,
+        "recall": 0.24581005586592178,
+        "f1": 0.22857142857142856
+      }
+    }
+  }
+}
