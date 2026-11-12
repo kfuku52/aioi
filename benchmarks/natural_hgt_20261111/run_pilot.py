@@ -144,6 +144,7 @@ def main():
     p.add_argument("--aioi", required=True, type=Path)
     p.add_argument("--generax", required=True, type=Path)
     p.add_argument("--history-decoder", required=True, type=Path)
+    p.add_argument("--search-only", action="store_true")
     args = p.parse_args()
     inputs, output = args.inputs.resolve(), args.output.resolve()
     binaries = {"aioi": args.aioi.resolve(), "GeneRax": args.generax.resolve()}
@@ -165,7 +166,8 @@ def main():
             directory = inputs / name
             if {filename: sha(directory / filename) for filename in family["inputs"]} != family["inputs"]:
                 raise ValueError(f"Sealed input differs for {name}")
-            jobs = [(method, fixed) for method in METHODS for fixed in (True, False)]
+            modes = (False,) if args.search_only else (True, False)
+            jobs = [(method, fixed) for method in METHODS for fixed in modes]
             rng.shuffle(jobs)
             for method, fixed in jobs:
                 mode = "fixed" if fixed else "search"

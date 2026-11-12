@@ -281,6 +281,16 @@ DTLXで偽陽性が消えた2家族は、DTLと無根樹が同じで、根だけ
 [集計](validation/natural-hgt-crossed-20261112/summary.json) ·
 [全424件](validation/natural-hgt-crossed-20261112/rows.jsonl.gz)
 
+## 12. 独立した植物の垂直継承対照
+
+先行比較の各24家族と近傍座位を除外し、対照間にも同じ間隔を適用した。
+草本は34家族で候補が尽き、*Cuscuta* は各家族が別のCerda orthogroupに属する
+100家族を登録した。選定ではシンテニー、座標、配列長、orthogroupを使用した。
+同じ初期樹からGeneRax DL/DTL、aioi DL/DLX/DTL/DTLXを通常探索で比較する。
+予定は804件。方向付き正例の独立追加はこの対照試験の対象外。
+[事前計画](../benchmarks/natural_hgt_heldout_controls_20261112/design.json) ·
+[選定の照合値](validation/natural-hgt-heldout-controls-20261112/selection-seal.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -299,7 +309,8 @@ DTL初期化の開発検証は `22ce696` で完了した。
 `/private/tmp/aioi-dated-rare-20261112.dpRhPSaY` にある。
 1葉の根支持の修正は採用済み。実行物と検証原本は
 `/private/tmp/aioi-singleton-root-20261112.tvf7eTH4` にある。
-植物の交差評価は完了。既存の2家族で見つけた効果を確認するには、同じ分割を
-持つ家族を後から選ばず、独立した垂直継承対照と方向付き正例を固定する。
-未完了の実行はない。
+植物の交差評価は完了。独立の垂直継承対照134家族は入力準備と通常探索を
+`/private/tmp/aioi-natural-heldout-20261112.PwRrkREv/run.sh` で順に実行中。
+再開時は同じ作業先の `prepared-ok.txt`、`grass-run.log`、`dodder-run.log`、
+`verification-complete.txt` と実行中の処理を照合する。
 検証の区切りはローカルコミットに保存し、コミットごとの通知は送らない。
