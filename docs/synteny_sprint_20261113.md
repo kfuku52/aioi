@@ -278,6 +278,39 @@ gzipの整合性とSHA-256を記録した。座位が一意でタンパク質が
 [照合コード](../benchmarks/locuskit_synteny_20261112/audit_fish_inputs.py) ·
 [件数・入力ハッシュ](validation/synteny-sprint-20261113/fish-input-audit.json)
 
+## 11. 魚類の参照一致ベンチマーク用パネル
+
+**事前条件。** 比較アトラスで同じ `ancGene_TGD` 番号のA/Bがあり、
+祖先染色体が同じ番号で相補的なa/b、各コピーが2種以上・全体で対象の
+硬骨魚3種以上、種とコピーの組につき1遺伝子を候補とする。NHXから
+同じファミリーに所属する一意なスポッテッドガー遺伝子を取得する。
+NHXの樹形と枝長は推定・採点に使わない。生物学的な参照はWGDコピーへの
+割当ての一致に限る。同じ系統とアセンブリを使うマクロシンテニー由来の参照で、
+独立な遺伝子樹真値にはならない。
+
+5種ともEnsembl release 95のGFF3の `gene` 座標とタンパク質を使う。
+配列は標準20アミノ酸からなる40残基以上の最長アイソフォーム、同長は
+タンパク質IDの辞書順。曖昧座位は除き、配列と一意な座位を確認した家族を
+`sha256("fish-synteny-20261113:" + TGD番号)` 順に走査する。既出の焦点
+遺伝子を含む家族を除き120家族まで採る。候補数と除外理由を記録し、
+入力側と参照A/Bラベルを別ファイルにする。この段階で精度結果を閲覧しない。
+
+**パネルを固定。** 条件を満たすA/B候補1,661家族のうち、NHXで一意な
+外群を確認したのは208。焦点遺伝子の重複を避けて120家族、927遺伝子を
+選んだ。次の入力生成も事前に固定する。LOCUSKIT `dd0d6fe` の
+`neighbors-batch`、release 95の各ゲノム、前後4座位、DIAMOND E値0.01、
+1 CPU、全体180秒で120家族の近傍表を抽出する。全焦点を同じmappingに
+照合し、分類結果やA/Bラベルで再選定しない。各出力のハッシュを残す。
+
+**近傍抽出を完了。** 全120家族が成功し、927焦点が全て `observed` だった。
+mapping、座位、前後のオフセット、群情報の形式をLOCUSKITで検証した。
+macOS arm64・1スレッドでwall 28.88秒、CPU 28.40秒、peak RSS 85.64 MiB。
+この時点では正解ラベルへの一致や推定精度を測っていない。
+[パネル生成](../benchmarks/locuskit_synteny_20261112/prepare_fish_panel.py) ·
+[全入力のハッシュ](validation/synteny-sprint-20261113/fish-panel-audit.json.gz) ·
+[文脈表の監査コード](../benchmarks/locuskit_synteny_20261112/audit_fish_contexts.py) ·
+[全文脈表のハッシュ](validation/synteny-sprint-20261113/fish-context-audit.json.gz)
+
 ## 再開時の作業
 
 TSV読込はLOCUSKITで採用済み。2種4コピー規則は独立120家族で件数基準未達。
@@ -293,6 +326,8 @@ LOCUSKITの座位識別子キャッシュはCPU基準未達で撤回。
 同じ近傍を使った一致率は独立正解と扱わない。樹探索の採否判断には、使用した
 近傍の由来と参照ラベルの独立性を記録する。アトラスの配布MD5を照合し、
 外部タンパク質とID接続を確認した。ローカル入力は `/private/tmp/aioi-fish-atlas.Uh1PDJ`。
+魚類120家族の近傍を固定した。ローカルパネルは `/private/tmp/aioi-fish-panel.KSfdjm/panel`。
+次はこのパネルを使う推定法を一つ事前登録する。
 [魚類アトラス原著](https://pmc.ncbi.nlm.nih.gov/articles/PMC9528989/) ·
 [配布元](https://zenodo.org/records/5776772)
 次の候補の対照と基準は結果閲覧前にここに追記する。
