@@ -1,0 +1,8 @@
+{
+  "purpose": "Separate tree, D/T/L rates and eta as reasons for low duplication support, using counterfactual states for diagnosis.",
+  "basis": "8b89de9, 158 archived YGOB families and their ordinary DL and DTLX fits",
+  "inputs": "Use exactly the same WAG alignments, mapping and species trees. In every family, cross the fitted DL or DTLX unrooted gene tree, fitted DL or DTLX D/T/L rates, and eta zero or fitted DTLX eta. All eight arms use the same DTLX conditional sampler and sampled legal-history decoder. Original fitted DTLX eta can equal zero, in which case the two arms should give identical results.",
+  "scoring": "Retain 2048 draws, candidate pool 128, seed 0, and report micro D F1, FP and FN on all 238 directly labeled WGD pairs, plus the nine baseline misses. Record the paired count of baseline missed pairs with pooled exact D split support over half the draws. Low probabilities and unreachable splits may both be reported; a finite Monte Carlo zero alone is not a structural zero.",
+  "constraints": "One CPU per call, no more than four families at once, 180s and 6 GiB per command. Report all statuses. Borrowing a fitted state from another model is a counterfactual, not new independent accuracy or a new default.",
+  "readout": "Changes within rows isolating tree, rates or eta motivate one new candidate only if replicated across families, retaining all harmful changes. Do not pick an improved arm for deployment based on this cohort."
+}

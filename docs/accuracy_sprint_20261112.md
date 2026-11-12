@@ -71,6 +71,13 @@ partial、failed、timeout、missingは各0。全144ペアで尤度、根付き�
 [集計](validation/duplication-placement-20261112/summary.json) ·
 [家族別記録](validation/duplication-placement-20261112/rows.jsonl.gz)
 
+## 4. 重複の見逃しを樹形・率・ηに切り分ける
+
+同じ158家族に対し、DLとDTLXで推定済みの遺伝子樹、D/T/L率、ηの3因子を
+固定状態で交差させる。全8条件で同じDTLX復号器を使い、ラベルを使わず
+得た状態を採点する。これは原因の診断で、通常探索の候補選択には使わない。
+[事前計画](../benchmarks/duplication_placement_20261112/crossed_design.json)
+
 ## 作業の再開
 
 作業先は `/opt/benchmark/user/worktrees/snapshot/aioi`。
@@ -78,4 +85,6 @@ partial、failed、timeout、missingは各0。全144ペアで尤度、根付き�
 DTL初期化の開発検証は `22ce696` で完了した。
 端点候補は終了済み。凍結基準・実行物は
 `/private/tmp/aioi-branch-endpoint-20261112.3EazZwC6` に保存した。
-重複の種枝集約診断も終了済み。次は樹形と適合率の影響を個別に切り分ける。
+重複の種枝集約診断は `8b89de9` で終了。3因子の交差比較を
+`/private/tmp/aioi-duplication-crossed-20261112.t9R7dWuk/run` で実行中。
+再開時にはまず `summary.json` と実行状態を確認する。
