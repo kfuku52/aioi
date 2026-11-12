@@ -1,3 +1,11 @@
+## DTL final-state neighborhood diagnostic (0.1.30-dev)
+
+Across 158 archived yeast families, the actual NNI/SPR generators produced
+11,646 scored proposals. Every one of the ten verified T=0 objective
+counterexamples was already represented by its unrooted DL topology in the
+ordinary shortlist at the returned DTL state. The extra T=0 shortlist
+contributed zero such topologies. [Design and evidence](accuracy_sprint_20261112.md).
+
 ## Crossed tree/rate/eta diagnostic (0.1.30-dev)
 
 The 158 yeast families yielded 1,149 valid evaluations and 115 infeasible

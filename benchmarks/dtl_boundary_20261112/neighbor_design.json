@@ -1,0 +1,8 @@
+{
+  "question": "Can a small additional T=0 topology shortlist expose the missed DL topologies while reusing the same topology scan?",
+  "source": "74d565a; no product source changes from the paired DTL initialization baseline",
+  "inputs": "All 158 sealed real yeast families. Compare the ordinary final rooted DTL tree's actual NNI and radius-5 SPR proposals against the archived final DL topology. Primary diagnostic is the 10 exact T=0 counterexamples registered in design.json. The other cases are descriptive controls.",
+  "arms": "Keep inherited substitution lengths, WAG and the source root for initial proposal ranking. Reproduce the normal shortlist union using joint 24, sequence 4, reconciliation 4 and 4 evenly spaced proposals in the original order. In a separate ranking, retain four proposals by the sequence-plus-reconciliation score with D=.1, T=0, L=.1. The independent fixed rates are the shared starting D/L values already used in this cohort. No use of biological labels or of the target DL state in the ranking.",
+  "diagnostics": "A target match is defined by the unrooted split set, so root-refinement access can be distinguished from target rooted identity. Record whether a target proposal has positive likelihood at the original fitted DTL rates. This is a final-state neighborhood diagnostic, not a replay of earlier search rounds or a test of end-to-end accuracy.",
+  "advance_if": "At least two of the 10 missed target topologies must be outside the ordinary union but present in the added four-candidate shortlist. Otherwise do not add the screen. A screen alone cannot recover a candidate whose fitted-rate score is infeasible; record these cases separately before considering a rate/topology coupled search."
+}
