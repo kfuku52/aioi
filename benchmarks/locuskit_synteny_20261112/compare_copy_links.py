@@ -13,13 +13,26 @@ def pair(a, b):
     return tuple(sorted((a, b)))
 
 
-def copy_links(context, mapping, rename, outgroups):
+def has_block(left, right):
+    """Check for two distinct, uniquely mapped flanking groups."""
+    same_side = set()
+    for group in left.keys() & right.keys():
+        if len(left[group]) == len(right[group]) == 1:
+            (a,), (b,) = left[group], right[group]
+            if a == b and a[1] in {"+", "-"}:
+                same_side.add(a[0])
+    return same_side == {-1, 1}
+
+
+def copy_links(context, mapping, rename, outgroups, *, require_block=False):
     species = defaultdict(list)
     for gene, taxon in sorted(mapping.items()):
         if gene not in outgroups:
             species[taxon].append(gene)
     groups = {g: (set(), set()) for g in mapping}
     neighbors = defaultdict(set)
+    positions = defaultdict(lambda: defaultdict(list))
+    orientation = {}
     observed = set()
     with context.open(newline="") as stream:
         for row in csv.DictReader(stream, delimiter="\t"):
@@ -27,11 +40,19 @@ def copy_links(context, mapping, rename, outgroups):
             if row["record_type"] == "focal":
                 if row["status"] == "observed":
                     observed.add(gene)
+                    orientation[gene] = row["strand"]
             else:
                 neighbor = row["neighbor_id"]
                 neighbors[gene].add(neighbor)
                 if row["group_id"] and neighbor not in rename:
-                    groups[gene][int(int(row["offset"]) > 0)].add(row["group_id"])
+                    side = 1 if int(row["offset"]) > 0 else -1
+                    groups[gene][int(side > 0)].add(row["group_id"])
+                    if require_block:
+                        focal, strand = orientation.get(gene), row["strand"]
+                        relative = None
+                        if focal in {"+", "-"} and strand in {"+", "-"}:
+                            relative = "+" if focal == strand else "-"
+                        positions[gene][row["group_id"]].append((side, relative))
     physical = {new: old for old, new in rename.items()}
     usable = []
     for genes in species.values():
@@ -57,10 +78,15 @@ def copy_links(context, mapping, rename, outgroups):
             votes[pair(a_other, b_other)].add(not straight)
             votes[pair(a, b_other)].add(straight)
             votes[pair(a_other, b)].add(straight)
-    return {p: next(iter(v)) for p, v in votes.items() if len(v) == 1}, len(usable)
+    predictions = {p: next(iter(v)) for p, v in votes.items() if len(v) == 1}
+    if require_block:
+        with_block = {mapping[a] for a, b in usable if has_block(positions[a], positions[b])}
+        predictions = {p: d for p, d in predictions.items()
+                       if not d or any(mapping[g] in with_block for g in p)}
+    return predictions, len(usable)
 
 
-def audit(cohort, synthetic):
+def audit(cohort, synthetic, *, require_block=False):
     cases = json.loads((cohort / "manifest.json").read_text())["cases"]
     records = {}
     for line in (cohort / "results.jsonl").read_text().splitlines():
@@ -89,7 +115,8 @@ def audit(cohort, synthetic):
             hashlib.sha256(context.read_bytes()).hexdigest() != record["context_sha256"]
         ):
             raise ValueError(f"Unverified context {family}")
-        predicted, usable = copy_links(context, mapping, rename, set(case.get("outgroups", ())))
+        predicted, usable = copy_links(context, mapping, rename, set(case.get("outgroups", ())),
+                                       require_block=require_block)
         anchor = record["anchor"]
         baseline = {pair(*anchor[:2]): anchor[2] == "D"} if anchor else {}
         rows.append({"family": family, "usable_species": usable, "labels": len(labels),
@@ -117,8 +144,10 @@ def main():
     parser.add_argument("synthetic", type=Path)
     parser.add_argument("yeast", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--require-block", action="store_true")
     args = parser.parse_args()
-    result = {"synthetic": audit(args.synthetic, True), "yeast": audit(args.yeast, False)}
+    result = {"synthetic": audit(args.synthetic, True, require_block=args.require_block),
+              "yeast": audit(args.yeast, False, require_block=args.require_block)}
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({cohort: r["totals"] for cohort, r in result.items()}, indent=2))
 
