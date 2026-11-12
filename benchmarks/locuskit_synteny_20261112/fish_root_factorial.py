@@ -61,7 +61,7 @@ def pair_types(document, history, tracks):
             continue
         left, right = [descendants[str(child)] for child in children]
         for a, b in product(left, right):
-            if a in tracks and b in tracks and tracks[a] != tracks[b]:
+            if tracks is None or (a in tracks and b in tracks and tracks[a] != tracks[b]):
                 key = tuple(sorted((a, b)))
                 if key in pairs:
                     raise ValueError("An observed copy pair was assigned twice")
@@ -69,7 +69,8 @@ def pair_types(document, history, tracks):
     return pairs
 
 
-def run_arm(args, work, inputs, mapping, reference, parameters, newick, arm, decoder):
+def run_arm(args, work, inputs, mapping, reference, parameters, newick, arm, decoder,
+            *, model="DTLX", refit=False):
     root, transfer, discordance = arm
     dest = work / "-".join(arm)
     dest.mkdir()
@@ -77,15 +78,20 @@ def run_arm(args, work, inputs, mapping, reference, parameters, newick, arm, dec
     if transfer == "zero":
         rates["transfer"] = 0
     eta = parameters["eta"] if discordance == "fit" else 0
+    if refit:
+        for key in ("duplication", "loss"):
+            rates[key] = max(rates[key], .1)
     (dest / "gene.nwk").write_text(newick)
     (dest / "rates.json").write_text(json.dumps(rates) + "\n")
     command = [str(args.aioi), "evaluate", "--species-tree", str(inputs / "species.nwk"),
                "--gene-tree", str(dest / "gene.nwk"), "--alignment", str(inputs / "alignment.fasta"),
                "--mapping", str(inputs / "mapping.tsv"), "--datatype", "aa", "--model", "WAG",
-               "--parameter-mode", "fixed", "--reconciliation", "DTLX", "--dtl-parameters",
+               "--parameter-mode", "ml" if refit else "fixed", "--reconciliation", model, "--dtl-parameters",
                str(dest / "rates.json"), "--x-rate", f"fixed:{eta}", "--x-penalty", "0",
                "--threads", "1", "--seed", "0", "--root-support", "off", "--traceback-mode",
                "viterbi_derivation", "--event-inference", "off"]
+    if refit:
+        command += ["--rate-optimizer", "legacy"]
     row = {"arm": arm, "rates": rates, "eta": eta, **execute(command, dest)}
     payload = (dest / "stdout.log").read_bytes()
     row["stdout_sha256"] = sha(payload)
@@ -105,10 +111,22 @@ def run_arm(args, work, inputs, mapping, reference, parameters, newick, arm, dec
         tracks = {gene: track for track, key in enumerate(("A", "B")) for gene in reference[key]}
         labels = {tuple(sorted((a, b))) for a, b in product(reference["A"], reference["B"])}
         kinds = pair_types(document, history, tracks)
+        fitting = {}
+        if refit:
+            search = result["search"]
+            evaluations = (search["evaluations"] + search["final_verification_evaluations"]
+                           + (result.get("parameter_diagnostics") or {}).get("diagnostic_evaluations", 0))
+            estimated = result["model"]["dtl_parameters"]
+            if evaluations > 5000 or result["model"]["eta"] != eta or (model == "DLX" and estimated["transfer"] != 0):
+                raise ValueError("Refit violated the frozen X, transfer or evaluation budget")
+            all_pairs = pair_types(document, history, None)
+            fitting = {"model": model, "total_evaluations": evaluations, "estimated_rates": estimated,
+                       "all_pair_events": [[*p, kind] for p, kind in sorted(all_pairs.items())]}
         return row | {"status": "success", "scores": {key: result["scores"][key] for key in SCORES},
                       **score(native_splits(dest / "stdout.log"), tracks), "transfers": transfer_list(history),
                       "representative_history_sha256": sha(json.dumps(document, sort_keys=True).encode()),
-                      "different_copy_pairs": [[*p, kinds.get(p, "unassigned")] for p in sorted(labels)]}
+                      "different_copy_pairs": [[*p, kinds.get(p, "unassigned")] for p in sorted(labels)],
+                      **fitting}
     except (ValueError, KeyError, OSError) as error:
         return row | {"status": "invalid_output", "error": str(error)}
 
