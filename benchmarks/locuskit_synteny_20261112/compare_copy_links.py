@@ -50,6 +50,14 @@ def reference_predictions(groups, usable, mapping, candidates):
 
 def copy_links(context, mapping, rename, outgroups, *, require_block=False,
                allow_single_copy_queries=False):
+    with context.open(newline="") as stream:
+        rows = csv.DictReader(stream, delimiter="\t")
+        return copy_links_from_rows(rows, mapping, rename, outgroups, require_block=require_block,
+                                    allow_single_copy_queries=allow_single_copy_queries)
+
+
+def copy_links_from_rows(rows, mapping, rename, outgroups, *, require_block=False,
+                         allow_single_copy_queries=False, require_complete=False):
     species = defaultdict(list)
     for gene, taxon in sorted(mapping.items()):
         if gene not in outgroups:
@@ -59,25 +67,31 @@ def copy_links(context, mapping, rename, outgroups, *, require_block=False,
     positions = defaultdict(lambda: defaultdict(list))
     orientation = {}
     observed = set()
-    with context.open(newline="") as stream:
-        for row in csv.DictReader(stream, delimiter="\t"):
-            gene = rename[row["focal_id"]]
-            if row["record_type"] == "focal":
-                if row["status"] == "observed":
-                    observed.add(gene)
-                    orientation[gene] = row["strand"]
-            else:
-                neighbor = row["neighbor_id"]
-                neighbors[gene].add(neighbor)
-                if row["group_id"] and neighbor not in rename:
-                    side = 1 if int(row["offset"]) > 0 else -1
-                    groups[gene][int(side > 0)].add(row["group_id"])
-                    if require_block:
-                        focal, strand = orientation.get(gene), row["strand"]
-                        relative = None
-                        if focal in {"+", "-"} and strand in {"+", "-"}:
-                            relative = "+" if focal == strand else "-"
-                        positions[gene][row["group_id"]].append((side, relative))
+    incomplete = set()
+    for row in rows:
+        gene = rename[row["focal_id"]]
+        if row["record_type"] == "focal":
+            if row["status"] == "observed":
+                observed.add(gene)
+                orientation[gene] = row["strand"]
+        else:
+            neighbor = row["neighbor_id"]
+            neighbors[gene].add(neighbor)
+            if neighbor in rename:
+                continue
+            if not row["group_id"]:
+                incomplete.add(gene)
+                continue
+            side = 1 if int(row["offset"]) > 0 else -1
+            groups[gene][int(side > 0)].add(row["group_id"])
+            if require_block:
+                focal, strand = orientation.get(gene), row["strand"]
+                relative = None
+                if focal in {"+", "-"} and strand in {"+", "-"}:
+                    relative = "+" if focal == strand else "-"
+                positions[gene][row["group_id"]].append((side, relative))
+    if require_complete:
+        observed.difference_update(incomplete)
     physical = {new: old for old, new in rename.items()}
     usable = []
     for genes in species.values():
