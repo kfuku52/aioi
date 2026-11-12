@@ -1,0 +1,110 @@
+{
+  "FID": {
+    "exact_matches_to_vcf": 861,
+    "unique": 866
+  },
+  "IID": {
+    "exact_matches_to_vcf": 861,
+    "unique": 1047
+  },
+  "archive_bytes": 30773357,
+  "archive_md5": "4a1efe5f848159dbbe4f62d3405b0c95",
+  "archive_members": [
+    "SVcalls/SV.1087Samples.ContractionSequences.fasta.gz",
+    "SVcalls/SV.1087Samples.DeletionSequences.fasta.gz",
+    "SVcalls/SV.1087Samples.DuplicationSequences.fasta.gz",
+    "SVcalls/SV.1087Samples.InsertionSequences.fasta.gz",
+    "SVcalls/SV.1087Samples.InversionSequences.fasta.gz",
+    "SVcalls/SV.1087Samples.vcf.gz",
+    "SVcalls/full1086.CNVs.MAC1.plink.bed",
+    "SVcalls/full1086.CNVs.MAC1.plink.bim",
+    "SVcalls/full1086.CNVs.MAC1.plink.fam"
+  ],
+  "archive_sha256": "799b2259f22b7273114d7417949528d8e87c426a75ed5704deb209349c778488",
+  "plink_bim_rows": 40368,
+  "plink_fam_rows": 1086,
+  "vcf": {
+    "chromosomes": [
+      "chromosome1",
+      "chromosome10",
+      "chromosome11",
+      "chromosome12",
+      "chromosome13",
+      "chromosome14",
+      "chromosome15",
+      "chromosome16",
+      "chromosome2",
+      "chromosome3",
+      "chromosome4",
+      "chromosome5",
+      "chromosome6",
+      "chromosome7",
+      "chromosome8",
+      "chromosome9"
+    ],
+    "fields": {
+      "FORMAT": [
+        "GT"
+      ],
+      "INFO": [
+        "AVG_END",
+        "AVG_LEN",
+        "AVG_START",
+        "BREAKPOINT1",
+        "BREAKPOINT2",
+        "END",
+        "ENDVARIANCE",
+        "IDLIST",
+        "IDLIST_EXT",
+        "IMPRECISE",
+        "PRECISE",
+        "STARTVARIANCE",
+        "SUPP",
+        "SUPP_EXT",
+        "SUPP_VEC",
+        "SUPP_VEC_EXT",
+        "SVLEN",
+        "SVMETHOD",
+        "SVTYPE",
+        "qCHR",
+        "qEND",
+        "qSTART"
+      ]
+    },
+    "records": 6588,
+    "samples": 1087,
+    "types": {
+      "CONTR": {
+        "query_interval": 189,
+        "records": 189,
+        "reference_end": 189
+      },
+      "DEL": {
+        "query_interval": 1602,
+        "records": 1602,
+        "reference_end": 1602
+      },
+      "DUP": {
+        "query_interval": 1018,
+        "records": 1018,
+        "reference_end": 1018
+      },
+      "INS": {
+        "query_interval": 3154,
+        "records": 3154,
+        "reference_end": 3154
+      },
+      "INV": {
+        "query_interval": 231,
+        "records": 231,
+        "reference_end": 231
+      },
+      "TRA": {
+        "query_interval": 0,
+        "records": 394,
+        "reference_end": 0
+      }
+    }
+  },
+  "zenodo": 15698884
+}
