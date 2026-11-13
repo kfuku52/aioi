@@ -1,0 +1,46 @@
+{
+  "host": "Darwin arm64",
+  "binary_sha256": {
+    "before": "2c8d03e2a42badf2ebc704c75c1207e5c556e41f3a0294483a8e66394e383318",
+    "after": "7370c88ec40a170ccebb211e839411b86ac6f8a08cfcc2ad3e8a20b816e280a9"
+  },
+  "independent_inputs_sha256": {
+    "alignment.fasta": "e527a73b8d18c75dbcd0734f4eea67f142765f315d2a84dd93eea1e15ef86c81",
+    "gene.nwk": "2af8e415c47d2886a64c7554dc5697059635726b8580fbad76833045e48288d5",
+    "mapping.tsv": "ad7c73f7ef5aa7f9ac92f771ef6a8ede0d92dd661854ff6fa0a97ee104cbd91e",
+    "species.nwk": "1f8d9191370d713752c3103f2ffa6ccf344f7fe157bb8209ccce87d16e1e6fca"
+  },
+  "expected_conditions": 100,
+  "independent": {
+    "before": {
+      "outcomes": {
+        "0": 98,
+        "4": 2
+      },
+      "max_abs_log_error": 3.948139237763826e-08,
+      "median_observed": {
+        "wall": 0.004548208322376013,
+        "cpu": 0.0030445,
+        "peak_rss": 2932736.0
+      }
+    },
+    "after": {
+      "outcomes": {
+        "0": 100
+      },
+      "max_abs_log_error": 3.948139237763826e-08,
+      "median_observed": {
+        "wall": 0.004576020874083042,
+        "cpu": 0.0030475,
+        "peak_rss": 3014656.0
+      }
+    }
+  },
+  "maximum_recovery_error": 2.2737367544323206e-13,
+  "development_exit_codes": {
+    "before": 4,
+    "after": 0
+  },
+  "original_bundle_hashes_verified": 21,
+  "release_reference_passed": 102
+}

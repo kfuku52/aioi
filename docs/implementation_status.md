@@ -1,3 +1,13 @@
+## Fixed GTR near the largest representable exchangeabilities (2026-11-14)
+
+Halve the common scale before constructing Q when the largest rate exceeds
+half the binary64 maximum. The independent matrix-exponential/pruning
+comparison completed 100/100 fixed conditions, up from 98/100. Both recovered
+log likelihoods agreed within 2.28e-13 nat. Two ordinary searches were exact.
+Release/reference passed 102/102 and targeted ASan/UBSan passed 3/3. The
+standing comparison passed 560/560 with all native science and digests exact.
+[Design and evidence](gtr_large_exchangeabilities_20261114.md).
+
 ## Gene-to-species mapping input (2026-11-14)
 
 Build the mapping directly from TSV cell views on valid input. The independent

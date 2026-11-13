@@ -105,6 +105,17 @@ void sequence_tests() {
     const auto rescaled=aioi::make_substitution(gtr,aioi::Datatype::dna,tiny);
     expect(rescaled.q==expected.q,"GTR common subnormal scale preserves Q");
     expect(rescaled.transition(.3)==expected.transition(.3),"GTR common subnormal scale preserves transition");
+    ordinary.frequencies={1e-11,.2,.3,.50000000008};
+    ordinary.exchangeabilities.assign(6,1.);
+    const auto ordinary_scale=aioi::make_substitution(gtr,aioi::Datatype::dna,ordinary);
+    ordinary.exchangeabilities.assign(6,std::ldexp(1.,1023));
+    const auto large_scale=aioi::make_substitution(gtr,aioi::Datatype::dna,ordinary);
+    expect(large_scale.q==ordinary_scale.q,"GTR common power-of-two high scale preserves Q");
+    ordinary.exchangeabilities.assign(6,std::numeric_limits<double>::max());
+    const auto max_scale=aioi::make_substitution(gtr,aioi::Datatype::dna,ordinary);
+    const auto ordinary_transition=ordinary_scale.transition(.3),max_transition=max_scale.transition(.3);
+    for(std::size_t i=0;i<max_transition.size();++i)
+        close(max_transition[i],ordinary_transition[i],1e-14,"GTR largest common scale preserves transition");
 }
 void dtl_tests() {
     const auto one=aioi::parse_newick("S;",true);std::map<std::string,std::string> mapping;for(char c='a';c<='f';++c) mapping[std::string(1,c)]="S";

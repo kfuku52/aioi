@@ -410,6 +410,10 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
             // A common scale cancels in unit-mean normalization. Lift tiny
             // rates before multiplying by frequencies to retain their ratios.
             exchangeability_shift=-std::ilogb(largest);
+        } else if(largest>std::numeric_limits<double>::max()/2) {
+            // Frequencies may sum slightly above one within input tolerance.
+            // Leave headroom for the row sums before normalization.
+            exchangeability_shift=-1;
         }
     }
     s.q.assign(16,0);std::size_t pair=0;
@@ -421,7 +425,7 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
             if(exchangeability_shift) r=std::scalbn(r,exchangeability_shift);
         }
         else if(model.base!="JC") unsupported("Undefined DNA substitution model: "+model.base);
-        ++pair;if(!(r>0&&std::isfinite(r))) invalid("Exchangeabilities must be finite and positive");
+        ++pair;
         s.q[i*4+j]=r*s.frequencies[j];s.q[j*4+i]=r*s.frequencies[i];
     }
     }

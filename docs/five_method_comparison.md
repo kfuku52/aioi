@@ -1,3 +1,24 @@
+## 大きな固定GTR交換可能性の数値修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全件の樹とRF、および
+aioi 336件の尤度・調停・探索軌跡・入力ハッシュが前版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1826 | 11.26 |
+| GeneRax DTL | .0981 | .1897 | 11.30 |
+| aioi DL | .1336 | .2663 | 6.61 |
+| aioi DTL | .1046 | .2752 | 6.63 |
+| aioi DTLX | .0866 | .8651 | 8.02 |
+
+表は家族均等平均。極端な固定GTR値での精度は別の独立固定樹比較で測定した。
+[比較図](validation/gtr-huge-scale-20261114/standing-five-methods.png) ·
+[監査](validation/gtr-huge-scale-20261114/standing-audit.json) ·
+[家族別の計測値](validation/gtr-huge-scale-20261114/standing-observations.json.gz) ·
+[固定GTRの独立照合](gtr_large_exchangeabilities_20261114.md)
+
 ## 遺伝子–種マッピング読み込みの省メモリ化後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
