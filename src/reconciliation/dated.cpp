@@ -280,10 +280,30 @@ std::vector<double> substitution_branch_weights(const Tree& s) {
     long double sum=0;std::size_t count=0;std::vector<double> w(s.nodes.size(),1);
     for(NodeId id=0;id<s.nodes.size();++id) if(id!=s.root) {
         if(!s.nodes[id].length) invalid("Scaled undated model requires every non-root species substitution length");
-        sum+=*s.nodes[id].length;++count;
+        const double length=*s.nodes[id].length;
+        if (!(length>=0&&std::isfinite(length))) invalid("Scaled undated model requires finite nonnegative species substitution lengths");
+        sum+=length;++count;
     }
     if(count==0) return w; // Single species uses unit root exposure.
-    const double mean=static_cast<double>(sum/static_cast<long double>(count));if(!(mean>0&&std::isfinite(mean))) invalid("Scaled undated model requires a positive finite mean species substitution length");
+    double mean=static_cast<double>(sum/static_cast<long double>(count));
+    if (!std::isnormal(mean)) {
+        // A finite set of lengths can have an overflowing sum or a mean
+        // rounded in the subnormal range. Compute the mean on a unit scale.
+        double longest=0;
+        for (NodeId id=0;id<s.nodes.size();++id)
+            if (id!=s.root) longest=std::max(longest,*s.nodes[id].length);
+        if (!(longest>0)) invalid("Scaled undated model requires a positive finite mean species substitution length");
+        long double scaled_sum=0;
+        for (NodeId id=0;id<s.nodes.size();++id)
+            if (id!=s.root) scaled_sum+=*s.nodes[id].length/longest;
+        const double scaled_mean=static_cast<double>(scaled_sum/static_cast<long double>(count));
+        mean=longest*scaled_mean;
+        if (!std::isnormal(mean)) {
+            for (NodeId id=0;id<s.nodes.size();++id)
+                if (id!=s.root) w[id]=(*s.nodes[id].length/longest)/scaled_mean;
+            return w;
+        }
+    }
     for(NodeId id=0;id<s.nodes.size();++id) if(id!=s.root) w[id]=*s.nodes[id].length/mean;
     return w; // Synthetic ancestral root branch always has weight 1.
 }

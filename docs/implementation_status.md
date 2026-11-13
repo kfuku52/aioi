@@ -1,3 +1,15 @@
+## Extreme scales in undated branch exposures (2026-11-14)
+
+Normalize on a unit scale when the non-root substitution-length mean
+overflows or reaches the subnormal range. The rational reference matched
+all 450 scaled inputs from 150 independent trees and all three controls.
+Before the fix, 223 extreme inputs disagreed. All 150 ordinary-scale results
+matched the baseline exactly. Fixed DTL returned the same scores and gene
+tree across the three scales. Both ordinary searches matched. Release/reference
+passed 102/102 and targeted ASan/UBSan passed 2/2. All 560 fresh standing runs
+passed and scientific outputs and input hashes matched on all 336 native runs.
+[Validation and reproduction](scaled_exposure_normalization_20261114.md).
+
 ## Dated species tree path validation (2026-11-14)
 
 Check the full spread of descendant path lengths at each node and use the

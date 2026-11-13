@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <limits>
 #include <memory>
 #include <numeric>
 #include <stdexcept>
@@ -158,6 +159,22 @@ void scaled_undated() {
     const auto g=aioi::parse_newick("((a,c),(b,d));",false);close(old.evaluate(g,.4).log_likelihood,weighted.evaluate(g,.4).log_likelihood,0,"All w=1 returns exact existing model");
     auto other=s;for(auto& node:other.nodes) if(node.length) *node.length*=31;const auto w2=aioi::substitution_branch_weights(other);expect(w==w2,"Substitution-scale invariance");
     auto zero=s;zero.nodes[zero.nodes[zero.root].children[0]].length=0;const auto wz=aioi::substitution_branch_weights(zero);expect(std::find(wz.begin(),wz.end(),0)!=wz.end(),"Zero exposure preserved");
+    for (const char* newick : {"(A:5e-324,B:0);", "(A:1.5e-323,B:0);"}) {
+        const auto extreme=aioi::parse_newick(newick,true);
+        expect(aioi::substitution_branch_weights(extreme)==std::vector<double>{1,2,0},
+               "Subnormal substitution lengths preserve their exposure ratio");
+    }
+    const auto huge=aioi::parse_newick("(A:1e308,B:1e308);",true);
+    expect(aioi::substitution_branch_weights(huge)==std::vector<double>{1,1,1},
+           "Large equal lengths still recover unit exposures");
+    for (const double bad_length : {-0.5,std::numeric_limits<double>::infinity()}) {
+        auto invalid_tree=aioi::parse_newick("(A:1,B:1);",true);
+        invalid_tree.nodes[1].length=bad_length;
+        bool rejected=false;
+        try { aioi::substitution_branch_weights(invalid_tree); }
+        catch (const aioi::Error& error) { rejected=error.code()==aioi::ExitCode::input; }
+        expect(rejected,"Invalid native branch lengths cannot enter scaled normalization");
+    }
     auto missing=s;missing.nodes[missing.nodes[missing.root].children[0]].length.reset();bool rejected=false;try{aioi::substitution_branch_weights(missing);}catch(const aioi::Error&){rejected=true;}expect(rejected,"Missing substitution branch rejected");
 }
 }

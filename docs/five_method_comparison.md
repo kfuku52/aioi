@@ -1,3 +1,25 @@
+## 枝長に比例する調停重みの正規化を修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1752 | 11.25 |
+| GeneRax DTL | .0981 | .1806 | 11.30 |
+| aioi DL | .1336 | .2657 | 6.61 |
+| aioi DTL | .1046 | .2729 | 6.64 |
+| aioi DTLX | .0866 | .8615 | 8.16 |
+
+表は家族均等平均。この比較では枝の重みを既定の一定値にした。
+枝長で重み付けする実験設定は別の独立パネルで照合した。
+[比較図](validation/scaled-exposure-normalization-20261114/standing-five-methods.png) ·
+[監査](validation/scaled-exposure-normalization-20261114/standing-audit.json) ·
+[家族別の計測値](validation/scaled-exposure-normalization-20261114/standing-observations.json.gz) ·
+[枝長尺度の検証](scaled_exposure_normalization_20261114.md)
+
 ## 時間単位の種樹の経路検証を修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

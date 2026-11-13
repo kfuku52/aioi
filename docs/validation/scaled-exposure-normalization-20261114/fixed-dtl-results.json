@@ -1,0 +1,412 @@
+{
+  "normal": {
+    "before": {
+      "exit": 0,
+      "wall_seconds": 0.010091250000000003,
+      "cpu_seconds": 0.005807,
+      "peak_rss_bytes": 3211264,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -20.79733517478533,
+        "log_reconciliation": -6.873759393007485,
+        "log_ascertainment_correction": 0.08175853555383507,
+        "log_parameter_prior": 0,
+        "objective_value": -27.671094567792817,
+        "objective_kind": "joint_tree_ml"
+      },
+      "species_branch_weights": [
+        1,
+        0.16,
+        0.64,
+        1.28,
+        1.92
+      ],
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTL",
+        "dtl_mode": "undated",
+        "discordance_model": "none",
+        "eta": null,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "substitutions",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.025,
+          "transfer": 0.02,
+          "loss": 0.09
+        }
+      },
+      "reconciliation_state_sha256": null,
+      "gene_tree.nwk": "31a6d5d9de5bbfa3bfd429100651d9a8c88dac93ce32162658953475f44bf198"
+    },
+    "after": {
+      "exit": 0,
+      "wall_seconds": 0.0064227920000000036,
+      "cpu_seconds": 0.004338,
+      "peak_rss_bytes": 3145728,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -20.79733517478533,
+        "log_reconciliation": -6.873759393007485,
+        "log_ascertainment_correction": 0.08175853555383507,
+        "log_parameter_prior": 0,
+        "objective_value": -27.671094567792817,
+        "objective_kind": "joint_tree_ml"
+      },
+      "species_branch_weights": [
+        1,
+        0.16,
+        0.64,
+        1.28,
+        1.92
+      ],
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTL",
+        "dtl_mode": "undated",
+        "discordance_model": "none",
+        "eta": null,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "substitutions",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.025,
+          "transfer": 0.02,
+          "loss": 0.09
+        }
+      },
+      "reconciliation_state_sha256": null,
+      "gene_tree.nwk": "31a6d5d9de5bbfa3bfd429100651d9a8c88dac93ce32162658953475f44bf198"
+    }
+  },
+  "tiny": {
+    "before": {
+      "exit": 0,
+      "wall_seconds": 0.007234334000000002,
+      "cpu_seconds": 0.005244,
+      "peak_rss_bytes": 3162112,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -20.79733517478533,
+        "log_reconciliation": -6.842285240279951,
+        "log_ascertainment_correction": 0.0842194321019463,
+        "log_parameter_prior": 0,
+        "objective_value": -27.63962041506528,
+        "objective_kind": "joint_tree_ml"
+      },
+      "species_branch_weights": [
+        1,
+        0.16666666666666666,
+        0.6666666666666666,
+        1.3333333333333333,
+        2
+      ],
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTL",
+        "dtl_mode": "undated",
+        "discordance_model": "none",
+        "eta": null,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "substitutions",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.025,
+          "transfer": 0.02,
+          "loss": 0.09
+        }
+      },
+      "reconciliation_state_sha256": null,
+      "gene_tree.nwk": "31a6d5d9de5bbfa3bfd429100651d9a8c88dac93ce32162658953475f44bf198"
+    },
+    "after": {
+      "exit": 0,
+      "wall_seconds": 0.006133583000000005,
+      "cpu_seconds": 0.0043809999999999995,
+      "peak_rss_bytes": 3145728,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -20.79733517478533,
+        "log_reconciliation": -6.873759393007485,
+        "log_ascertainment_correction": 0.08175853555383507,
+        "log_parameter_prior": 0,
+        "objective_value": -27.671094567792817,
+        "objective_kind": "joint_tree_ml"
+      },
+      "species_branch_weights": [
+        1,
+        0.16,
+        0.64,
+        1.28,
+        1.9200000000000004
+      ],
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTL",
+        "dtl_mode": "undated",
+        "discordance_model": "none",
+        "eta": null,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "substitutions",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.025,
+          "transfer": 0.02,
+          "loss": 0.09
+        }
+      },
+      "reconciliation_state_sha256": null,
+      "gene_tree.nwk": "31a6d5d9de5bbfa3bfd429100651d9a8c88dac93ce32162658953475f44bf198"
+    }
+  },
+  "huge": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.0034999169999999982,
+      "cpu_seconds": 0.002306,
+      "peak_rss_bytes": 2293760,
+      "error": "aioi: Scaled undated model requires a positive finite mean species substitution length"
+    },
+    "after": {
+      "exit": 0,
+      "wall_seconds": 0.005567625,
+      "cpu_seconds": 0.003992,
+      "peak_rss_bytes": 3211264,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -20.79733517478533,
+        "log_reconciliation": -6.873759393007485,
+        "log_ascertainment_correction": 0.08175853555383507,
+        "log_parameter_prior": 0,
+        "objective_value": -27.671094567792817,
+        "objective_kind": "joint_tree_ml"
+      },
+      "species_branch_weights": [
+        1,
+        0.16000000000000003,
+        0.6400000000000001,
+        1.2800000000000002,
+        1.9200000000000004
+      ],
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTL",
+        "dtl_mode": "undated",
+        "discordance_model": "none",
+        "eta": null,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "substitutions",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.025,
+          "transfer": 0.02,
+          "loss": 0.09
+        }
+      },
+      "reconciliation_state_sha256": null,
+      "gene_tree.nwk": "31a6d5d9de5bbfa3bfd429100651d9a8c88dac93ce32162658953475f44bf198"
+    }
+  },
+  "missing": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.00387216600000001,
+      "cpu_seconds": 0.0025389999999999996,
+      "peak_rss_bytes": 2293760,
+      "error": "aioi: Scaled undated model requires every non-root species substitution length"
+    },
+    "after": {
+      "exit": 2,
+      "wall_seconds": 0.00425570900000001,
+      "cpu_seconds": 0.00302,
+      "peak_rss_bytes": 2277376,
+      "error": "aioi: Scaled undated model requires every non-root species substitution length"
+    }
+  },
+  "zero": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.005924916000000002,
+      "cpu_seconds": 0.004291,
+      "peak_rss_bytes": 2277376,
+      "error": "aioi: Scaled undated model requires a positive finite mean species substitution length"
+    },
+    "after": {
+      "exit": 2,
+      "wall_seconds": 0.0034012090000000023,
+      "cpu_seconds": 0.002203,
+      "peak_rss_bytes": 2277376,
+      "error": "aioi: Scaled undated model requires a positive finite mean species substitution length"
+    }
+  }
+}

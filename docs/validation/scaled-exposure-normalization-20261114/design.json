@@ -1,0 +1,7 @@
+{
+  "baseline": "7b8dd7c",
+  "repro": "The valid trees (A:5e-324,B:0) and (A:1e308,B:1e308) are rejected because the former arithmetic mean rounds to zero and the latter sum overflows on macOS arm64. Unit-scale controls return weights 2/0 and 1/1 respectively.",
+  "candidate": "Preserve existing arithmetic for normal finite means. If the mean is subnormal, rounded to zero, or nonfinite, normalize lengths by the maximum before computing the mean and relative weights. Keep the root at unit weight and retain existing missing/all-zero input rejection.",
+  "held_out": "Seed 73428001, 150 generated binary Newick shapes of 3-20 species, matched integer exposure patterns times powers of two in normal, very small and very large ranges, and single-tree/missing/all-zero controls. Reference uses exact rational input doubles. Compare fixed DTL CLI with a tiny and huge weighted tree and a matched ordinary scale using the same mapping, alignment, gene tree and rates, with constants/zero/missing as controls.",
+  "gate": "Valid cases match normalized weights within 2e-15 relative tolerance. Every normal-scale output matches the baseline bitwise. Invalid cases still exit 2. Fixed DTL reports match likelihoods, effective rates, gene tree and history across matched scales within 2e-12; independent ordinary search replay and 560 fresh standing runs match baseline science. Release/reference and targeted ASan/UBSan required. Record actual wall/CPU/RSS under matched controls; do not claim a performance gain."
+}

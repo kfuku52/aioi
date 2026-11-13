@@ -1,0 +1,4 @@
+ERROR 2 Scaled undated model requires a positive finite mean species substitution length
+ERROR 2 Scaled undated model requires a positive finite mean species substitution length
+OK 1 2 0
+OK 1 1 1

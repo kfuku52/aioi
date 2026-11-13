@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "7b8dd7c",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/dated-ultrametric-range/final-standing",
+  "actual_binary_sha256": "909cc5e19614be138df32d4922b1f36a1d6cfb5934b151e8d63a85dc5650a29f",
+  "protocol_sha256": "2db5f7d8d7bf7d12c3cf49681fbc903d5306f165bccaf1dfce37fc9abf328056",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}
