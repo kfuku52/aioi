@@ -9,6 +9,9 @@ and rejects input byte changes even when parsing would give the same text.
 Release CTest with independent references passed 102/102. The macOS
 ASan/UBSan history restoration, transaction fault and model tests passed
 3/3 with leak detection disabled. All 21 original specification hashes matched.
+The standing five-method comparison completed 560/560 fresh runs. All 336
+native rows retained scores, trees, reconciliation states, search traces
+and input digests. [Comparison](five_method_comparison.md).
 
 ## Candidate and history diagnostic delivery (0.1.33-dev, 2026-11-13)
 

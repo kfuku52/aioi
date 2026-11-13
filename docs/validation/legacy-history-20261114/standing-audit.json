@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "09a30088e20b89c5ea366101fed642ca95562404",
+  "baseline_artifact": "/private/tmp/aioi-delivery-0.1.33.oJdGMDuI/release/five-standing",
+  "actual_binary_sha256": "abea2a5422795fe59d28d270cb6363a7f622bd6d1dac1ec53d6f48bda30c055d",
+  "protocol_sha256": "3cedcaf19c897070ca1c36e6a5be475f5e23232f7dfe05a078ecd9835ca5304f",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

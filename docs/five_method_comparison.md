@@ -1,3 +1,24 @@
+## 旧形式の調停履歴復元の修正後（2026-11-14）
+
+修正後の実行物とGeneRax 2.1.3で20独立家族・112入力を再計測した。
+各手法112件、計560件が成功し、partial・failed・timeout・missing・再利用は各0。
+1 CPU・wall上限60秒、aioiは50万評価上限。樹とRFは全560件、
+aioiの尤度・推定モデル・調停状態・探索軌跡・入力ハッシュは336件すべてで
+0.1.33-devの公開時と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .3080 | 11.29 |
+| GeneRax DTL | .0981 | .3207 | 11.34 |
+| aioi DL | .1336 | .3336 | 6.81 |
+| aioi DTL | .1046 | .3404 | 6.83 |
+| aioi DTLX | .0866 | 1.0314 | 8.55 |
+
+表は家族均等平均。検証テストと一部並行して計測した。
+[比較図](validation/legacy-history-20261114/standing-five-methods.png) ·
+[監査](validation/legacy-history-20261114/standing-audit.json) ·
+[家族別の計測値](validation/legacy-history-20261114/standing-observations.json.gz)
+
 ## 0.1.33-devの公開前比較（2026-11-13）
 
 公開ビルドとGeneRax 2.1.3で、常設の20独立家族・112入力を全件再実行した。
