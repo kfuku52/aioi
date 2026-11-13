@@ -1,3 +1,13 @@
+## Short-branch uniformization setup (2026-11-14)
+
+The first term uses a scalar identity product. The matrix comparison
+matched all 593,600 entries. Paired CPU ratios were .775 for LG, .779 for
+WAG and .859 for GTR at short lengths. Four ordinary-search pairs matched
+exactly. Reference-enabled Release passed 102/102, targeted ASan/UBSan
+passed 3/3, and the standing comparison completed all 560 fresh runs with
+exact native science and input hashes in all 336 native slots.
+[Measurements](short_transition_20261114.md).
+
 ## Fixed GTR with tiny exchangeabilities (2026-11-14)
 
 Lift the common scale before constructing Q when all six rates are near the

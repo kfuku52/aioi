@@ -1,0 +1,7 @@
+{
+  "baseline":"6c8adfe",
+  "candidate":"Compute the initial uniformization term directly from the diagonal matrix. The former dense product multiplies each jump entry by the diagonal exponential and adds only zeros otherwise. Leave subsequent nonnegative terms, convergence checks, regular transitions and rounding policy intact.",
+  "baseline_measurement":"On Apple Silicon Release, 40000 LG short transition calls at roughly 1e-10 took 0.521 s; 200000 GTR calls took .054 s.",
+  "screen":"One warmup and five alternating pairs for LG, WAG and GTR short positive branches, and unchanged regular LG control. Compare all matrix bits across five models, seven short/regular scales and fixed unequal DNA frequencies. Require >=15% CPU saving on LG or WAG, no >5% GTR/control CPU regression and no material RSS regression. All scientific outputs bit-exact.",
+  "confirmation":"Native/ref and relevant ASan, ordinary archived AA and DNA pairs, and standing fair 560. No claim about an overall acceleration based on this probe."
+}

@@ -267,7 +267,12 @@ std::vector<double> short_time_transition(const std::vector<double>& q, std::siz
     };
     std::vector<double> bound(n*n);
     for(std::size_t order=1;order<=n+16;++order) {
-        multiply(term,next,order);
+        if(order==1) {
+            // The initial term is a scalar times the identity.
+            const double diagonal=term.front();
+            std::transform(jump.begin(),jump.end(),next.begin(),
+                           [diagonal](double entry) {return diagonal*entry+0.0;});
+        } else multiply(term,next,order);
         bool unchanged=true;
         for(std::size_t i=0;i<result.size();++i) {
             const auto sum=result[i]+next[i];

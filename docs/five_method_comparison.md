@@ -1,3 +1,22 @@
+## 極短枝の遷移行列計算の高速化後（2026-11-14）
+
+20独立家族・112入力で5手法を再実行し、全560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前の実行物と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1813 | 11.26 |
+| GeneRax DTL | .0981 | .1851 | 11.30 |
+| aioi DL | .1336 | .2638 | 6.66 |
+| aioi DTL | .1046 | .2746 | 6.68 |
+| aioi DTLX | .0866 | .8565 | 8.30 |
+
+表は家族均等平均。極短枝の遷移行列は別の対応測定で計測した。
+[比較図](validation/short-transition-20261114/standing-five-methods.png) ·
+[監査](validation/short-transition-20261114/standing-audit.json) ·
+[家族別の計測値](validation/short-transition-20261114/standing-observations.json.gz)
+
 ## GTRの極小交換可能性の数値修正後（2026-11-14）
 
 20独立家族・112入力で5手法を再実行し、全560件が成功した。
