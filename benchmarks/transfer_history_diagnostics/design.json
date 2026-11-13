@@ -1,0 +1,14 @@
+{
+  "baseline": "aioi 0.1.32-dev, bc11d54bfa374b285f81f804ee8c9fe742f566bc",
+  "cohorts": "All 48 development and all 240 confirmation families from the prior joint candidate diagnostic. Preserve the two confirmation cohorts of 120 each. Freeze the prior family inventory, seeds and alignment hashes. No family selection by event outcome.",
+  "tree": "Generating rooted observed G and its branch lengths for all conditions, with the original species tree, mapping, uniform origin and at-least-one ascertainment. T2 is an exact latent daughter split, receiving daughter, donor species branch and recipient species branch. Treat X as the existing X1 channel.",
+  "conditions": {
+    "fitted": "Refit D/T/L/eta on the generating rooted observed G using the native evaluate ML command, LG, and the ordinary .1/.1/.1 rate start. Root and topology fixed.",
+    "true_eta": "Keep fitted D/T/L and use generating eta (0 or .2).",
+    "true_transfer": "Keep fitted D/L/eta and use the generating T propensity (.06 or 0). Record inadmissible mixed parameters and zero-probability cases.",
+    "generating": "Use generating D=.25, L=.35, T and eta. Diagnostic oracle, never a prediction input."
+  },
+  "scores": "Compute exact fixed-root history masses and maximum representative derivation weights partitioned by the target latent split: D, S, each T orientation and species-edge pair, and absent. Report true directed T2, wrong donor/recipient branches in the same orientation, reversed orientation, and absent. Verify total and maximum log scores against native and event masses against the independent indicator oracle. Track whether an exact T2 appears in the representative history and whether the exact directed placement ranks first among individual placements. Keep summed posterior mass and maximum derivation weight distinct.",
+  "readout": "Track all scheduled statuses and denominators. Report directional T2 TP/FP/FN, negative-family T2 FPR, D and X recall, counts of fitted T=0 and eta=1, and how many missed events remain when the generating parameters are used. Among missed fitted events, report zero mass, dominant competing event class, and cases where the true placement has the largest mass among directed T placements. Record fixed-tree CPU, wall, RSS and per-family paired uncertainty. No accuracy threshold or replacement decoder is fitted in this diagnosis.",
+  "budget": "Each native process 1 CPU, 6 GiB, 180 seconds. Native evaluate's own budget and <=500000 measured evaluations. At most eight local families at once; node-local scratch. No product change is part of this diagnostic."
+}

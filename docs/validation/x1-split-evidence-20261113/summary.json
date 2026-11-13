@@ -1,0 +1,1474 @@
+{
+  "development": {
+    "registration": {
+      "phase": "development",
+      "design_sha256": "7b10562682e04d9a6854c70e692d1624f80adb0998fae6a4c69edc823e8ba6cf",
+      "aioi_sha256": "c0456c5a2c47c821ddf625042f4b03b508f5f1c3c35b981f5af327f7a50e2912",
+      "iqtree_sha256": "c362421865ba7926e3026e78000c49924fad97434429dd1f332a035c683b0f0a",
+      "source": {
+        "study.py": "f3dc76e71bbd4197e4ddbfa50314e1ad3ddd0fb30d6acc81b2acaf6071aada83",
+        "decoder.py": "f4a76ef276884834e1051add52d73520dc15f0faede861ed1cf779a2105a94b6"
+      },
+      "families": [
+        "gamma-002",
+        "gamma-003",
+        "gamma-006",
+        "gamma-007",
+        "gamma-010",
+        "gamma-011",
+        "gamma-014",
+        "gamma-015",
+        "gamma-062",
+        "gamma-063",
+        "gamma-066",
+        "gamma-067",
+        "gamma-070",
+        "gamma-071",
+        "gamma-074",
+        "gamma-075",
+        "free-002",
+        "free-003",
+        "free-006",
+        "free-007",
+        "free-010",
+        "free-011",
+        "free-014",
+        "free-015",
+        "free-062",
+        "free-063",
+        "free-066",
+        "free-067",
+        "free-070",
+        "free-071",
+        "free-074",
+        "free-075",
+        "free_invariant-002",
+        "free_invariant-003",
+        "free_invariant-006",
+        "free_invariant-007",
+        "free_invariant-010",
+        "free_invariant-011",
+        "free_invariant-014",
+        "free_invariant-015",
+        "free_invariant-062",
+        "free_invariant-063",
+        "free_invariant-066",
+        "free_invariant-067",
+        "free_invariant-070",
+        "free_invariant-071",
+        "free_invariant-074",
+        "free_invariant-075"
+      ]
+    },
+    "overall": {
+      "families": 48,
+      "family_status": {
+        "success": 48
+      },
+      "arms": {
+        "fitted": {
+          "native": {
+            "status": {
+              "success": 48
+            },
+            "counts": {
+              "T": [
+                7,
+                31,
+                14
+              ],
+              "T_recipient_signature": [
+                7,
+                31,
+                14
+              ],
+              "D_counts": [
+                75,
+                19,
+                37
+              ],
+              "X_counts": [
+                9,
+                17,
+                9
+              ]
+            },
+            "T_f1": 0.23728813559322035,
+            "D_recall": 0.6696428571428571,
+            "X_recall": 0.5,
+            "T_FPR_counts": [
+              5,
+              24
+            ]
+          },
+          "candidate": {
+            "status": {
+              "success": 48
+            },
+            "counts": {
+              "T": [
+                7,
+                32,
+                14
+              ],
+              "T_recipient_signature": [
+                7,
+                32,
+                14
+              ],
+              "D_counts": [
+                81,
+                12,
+                31
+              ],
+              "X_counts": [
+                7,
+                11,
+                11
+              ]
+            },
+            "T_f1": 0.23333333333333334,
+            "D_recall": 0.7232142857142857,
+            "X_recall": 0.3888888888888889,
+            "T_FPR_counts": [
+              5,
+              24
+            ]
+          },
+          "paired_delta_95": {
+            "T_f1": [
+              -0.01452923224374494,
+              0.0
+            ],
+            "D_recall": [
+              0.0,
+              0.11864406779661019
+            ],
+            "X_recall": [
+              -0.26666666666666666,
+              0.0
+            ]
+          },
+          "event_signature_disagreements_with_equal_python_control_score": {
+            "T2": 1,
+            "D": 4,
+            "X": 4
+          },
+          "tied_control_count": 5,
+          "changed_families": 6,
+          "same_fitted_parameters": 48,
+          "python_baseline_T2_counts": [
+            7,
+            31,
+            14
+          ],
+          "true_T2_event_changes": {
+            "recovered": 0,
+            "lost": 0
+          },
+          "eta_zero_exact_control_matches": 29,
+          "native_max_evaluations": 1309,
+          "resources": {
+            "native_medians": {
+              "wall_seconds": 0.030736312735825777,
+              "cpu_seconds": 0.023438999999999998,
+              "peak_rss_bytes": 6078464.0
+            },
+            "python_candidate_decoder_median_seconds": 0.0009189166594296694
+          }
+        },
+        "generating": {
+          "native": {
+            "status": {
+              "success": 48
+            },
+            "counts": {
+              "T": [
+                7,
+                14,
+                14
+              ],
+              "T_recipient_signature": [
+                7,
+                14,
+                14
+              ],
+              "D_counts": [
+                92,
+                10,
+                20
+              ],
+              "X_counts": [
+                9,
+                2,
+                9
+              ]
+            },
+            "T_f1": 0.3333333333333333,
+            "D_recall": 0.8214285714285714,
+            "X_recall": 0.5,
+            "T_FPR_counts": [
+              0,
+              24
+            ]
+          },
+          "candidate": {
+            "status": {
+              "success": 48
+            },
+            "counts": {
+              "T": [
+                7,
+                15,
+                14
+              ],
+              "T_recipient_signature": [
+                7,
+                15,
+                14
+              ],
+              "D_counts": [
+                90,
+                12,
+                22
+              ],
+              "X_counts": [
+                6,
+                2,
+                12
+              ]
+            },
+            "T_f1": 0.32558139534883723,
+            "D_recall": 0.8035714285714286,
+            "X_recall": 0.3333333333333333,
+            "T_FPR_counts": [
+              0,
+              24
+            ]
+          },
+          "paired_delta_95": {
+            "T_f1": [
+              -0.02554524020041257,
+              0.0
+            ],
+            "D_recall": [
+              -0.04672897196261683,
+              0.0
+            ],
+            "X_recall": [
+              -0.37514880952380947,
+              0.0
+            ]
+          },
+          "event_signature_disagreements_with_equal_python_control_score": {},
+          "tied_control_count": 0,
+          "changed_families": 3,
+          "same_fitted_parameters": 48,
+          "python_baseline_T2_counts": [
+            7,
+            14,
+            14
+          ],
+          "true_T2_event_changes": {
+            "recovered": 0,
+            "lost": 0
+          },
+          "eta_zero_exact_control_matches": 24,
+          "native_max_evaluations": 2,
+          "resources": {
+            "native_medians": {
+              "wall_seconds": 0.012236791662871838,
+              "cpu_seconds": 0.0055555,
+              "peak_rss_bytes": 5529600.0
+            },
+            "python_candidate_decoder_median_seconds": 0.0014862711541354656
+          }
+        }
+      }
+    },
+    "screen": {
+      "pass": false,
+      "T_f1_delta": -0.003954802259887008,
+      "D_recall_delta": 0.0535714285714286,
+      "X_recall_delta": -0.1111111111111111,
+      "FP_delta": 0,
+      "completion_preserved": true
+    }
+  },
+  "confirmation": {
+    "registration": {
+      "phase": "confirmation",
+      "design_sha256": "7b10562682e04d9a6854c70e692d1624f80adb0998fae6a4c69edc823e8ba6cf",
+      "aioi_sha256": "c0456c5a2c47c821ddf625042f4b03b508f5f1c3c35b981f5af327f7a50e2912",
+      "iqtree_sha256": "c362421865ba7926e3026e78000c49924fad97434429dd1f332a035c683b0f0a",
+      "source": {
+        "study.py": "f3dc76e71bbd4197e4ddbfa50314e1ad3ddd0fb30d6acc81b2acaf6071aada83",
+        "decoder.py": "f4a76ef276884834e1051add52d73520dc15f0faede861ed1cf779a2105a94b6"
+      },
+      "families": [
+        "x1-homogeneous-000",
+        "x1-homogeneous-001",
+        "x1-homogeneous-002",
+        "x1-homogeneous-003",
+        "x1-homogeneous-004",
+        "x1-homogeneous-005",
+        "x1-homogeneous-006",
+        "x1-homogeneous-007",
+        "x1-homogeneous-008",
+        "x1-homogeneous-009",
+        "x1-homogeneous-010",
+        "x1-homogeneous-011",
+        "x1-homogeneous-012",
+        "x1-homogeneous-013",
+        "x1-homogeneous-014",
+        "x1-homogeneous-015",
+        "x1-homogeneous-016",
+        "x1-homogeneous-017",
+        "x1-homogeneous-018",
+        "x1-homogeneous-019",
+        "x1-homogeneous-020",
+        "x1-homogeneous-021",
+        "x1-homogeneous-022",
+        "x1-homogeneous-023",
+        "x1-homogeneous-024",
+        "x1-homogeneous-025",
+        "x1-homogeneous-026",
+        "x1-homogeneous-027",
+        "x1-homogeneous-028",
+        "x1-homogeneous-029",
+        "x1-homogeneous-030",
+        "x1-homogeneous-031",
+        "x1-homogeneous-032",
+        "x1-homogeneous-033",
+        "x1-homogeneous-034",
+        "x1-homogeneous-035",
+        "x1-homogeneous-036",
+        "x1-homogeneous-037",
+        "x1-homogeneous-038",
+        "x1-homogeneous-039",
+        "x1-homogeneous-040",
+        "x1-homogeneous-041",
+        "x1-homogeneous-042",
+        "x1-homogeneous-043",
+        "x1-homogeneous-044",
+        "x1-homogeneous-045",
+        "x1-homogeneous-046",
+        "x1-homogeneous-047",
+        "x1-homogeneous-048",
+        "x1-homogeneous-049",
+        "x1-homogeneous-050",
+        "x1-homogeneous-051",
+        "x1-homogeneous-052",
+        "x1-homogeneous-053",
+        "x1-homogeneous-054",
+        "x1-homogeneous-055",
+        "x1-homogeneous-056",
+        "x1-homogeneous-057",
+        "x1-homogeneous-058",
+        "x1-homogeneous-059",
+        "x1-homogeneous-060",
+        "x1-homogeneous-061",
+        "x1-homogeneous-062",
+        "x1-homogeneous-063",
+        "x1-homogeneous-064",
+        "x1-homogeneous-065",
+        "x1-homogeneous-066",
+        "x1-homogeneous-067",
+        "x1-homogeneous-068",
+        "x1-homogeneous-069",
+        "x1-homogeneous-070",
+        "x1-homogeneous-071",
+        "x1-homogeneous-072",
+        "x1-homogeneous-073",
+        "x1-homogeneous-074",
+        "x1-homogeneous-075",
+        "x1-homogeneous-076",
+        "x1-homogeneous-077",
+        "x1-homogeneous-078",
+        "x1-homogeneous-079",
+        "x1-homogeneous-080",
+        "x1-homogeneous-081",
+        "x1-homogeneous-082",
+        "x1-homogeneous-083",
+        "x1-homogeneous-084",
+        "x1-homogeneous-085",
+        "x1-homogeneous-086",
+        "x1-homogeneous-087",
+        "x1-homogeneous-088",
+        "x1-homogeneous-089",
+        "x1-homogeneous-090",
+        "x1-homogeneous-091",
+        "x1-homogeneous-092",
+        "x1-homogeneous-093",
+        "x1-homogeneous-094",
+        "x1-homogeneous-095",
+        "x1-homogeneous-096",
+        "x1-homogeneous-097",
+        "x1-homogeneous-098",
+        "x1-homogeneous-099",
+        "x1-homogeneous-100",
+        "x1-homogeneous-101",
+        "x1-homogeneous-102",
+        "x1-homogeneous-103",
+        "x1-homogeneous-104",
+        "x1-homogeneous-105",
+        "x1-homogeneous-106",
+        "x1-homogeneous-107",
+        "x1-homogeneous-108",
+        "x1-homogeneous-109",
+        "x1-homogeneous-110",
+        "x1-homogeneous-111",
+        "x1-homogeneous-112",
+        "x1-homogeneous-113",
+        "x1-homogeneous-114",
+        "x1-homogeneous-115",
+        "x1-homogeneous-116",
+        "x1-homogeneous-117",
+        "x1-homogeneous-118",
+        "x1-homogeneous-119",
+        "x1-profile-000",
+        "x1-profile-001",
+        "x1-profile-002",
+        "x1-profile-003",
+        "x1-profile-004",
+        "x1-profile-005",
+        "x1-profile-006",
+        "x1-profile-007",
+        "x1-profile-008",
+        "x1-profile-009",
+        "x1-profile-010",
+        "x1-profile-011",
+        "x1-profile-012",
+        "x1-profile-013",
+        "x1-profile-014",
+        "x1-profile-015",
+        "x1-profile-016",
+        "x1-profile-017",
+        "x1-profile-018",
+        "x1-profile-019",
+        "x1-profile-020",
+        "x1-profile-021",
+        "x1-profile-022",
+        "x1-profile-023",
+        "x1-profile-024",
+        "x1-profile-025",
+        "x1-profile-026",
+        "x1-profile-027",
+        "x1-profile-028",
+        "x1-profile-029",
+        "x1-profile-030",
+        "x1-profile-031",
+        "x1-profile-032",
+        "x1-profile-033",
+        "x1-profile-034",
+        "x1-profile-035",
+        "x1-profile-036",
+        "x1-profile-037",
+        "x1-profile-038",
+        "x1-profile-039",
+        "x1-profile-040",
+        "x1-profile-041",
+        "x1-profile-042",
+        "x1-profile-043",
+        "x1-profile-044",
+        "x1-profile-045",
+        "x1-profile-046",
+        "x1-profile-047",
+        "x1-profile-048",
+        "x1-profile-049",
+        "x1-profile-050",
+        "x1-profile-051",
+        "x1-profile-052",
+        "x1-profile-053",
+        "x1-profile-054",
+        "x1-profile-055",
+        "x1-profile-056",
+        "x1-profile-057",
+        "x1-profile-058",
+        "x1-profile-059",
+        "x1-profile-060",
+        "x1-profile-061",
+        "x1-profile-062",
+        "x1-profile-063",
+        "x1-profile-064",
+        "x1-profile-065",
+        "x1-profile-066",
+        "x1-profile-067",
+        "x1-profile-068",
+        "x1-profile-069",
+        "x1-profile-070",
+        "x1-profile-071",
+        "x1-profile-072",
+        "x1-profile-073",
+        "x1-profile-074",
+        "x1-profile-075",
+        "x1-profile-076",
+        "x1-profile-077",
+        "x1-profile-078",
+        "x1-profile-079",
+        "x1-profile-080",
+        "x1-profile-081",
+        "x1-profile-082",
+        "x1-profile-083",
+        "x1-profile-084",
+        "x1-profile-085",
+        "x1-profile-086",
+        "x1-profile-087",
+        "x1-profile-088",
+        "x1-profile-089",
+        "x1-profile-090",
+        "x1-profile-091",
+        "x1-profile-092",
+        "x1-profile-093",
+        "x1-profile-094",
+        "x1-profile-095",
+        "x1-profile-096",
+        "x1-profile-097",
+        "x1-profile-098",
+        "x1-profile-099",
+        "x1-profile-100",
+        "x1-profile-101",
+        "x1-profile-102",
+        "x1-profile-103",
+        "x1-profile-104",
+        "x1-profile-105",
+        "x1-profile-106",
+        "x1-profile-107",
+        "x1-profile-108",
+        "x1-profile-109",
+        "x1-profile-110",
+        "x1-profile-111",
+        "x1-profile-112",
+        "x1-profile-113",
+        "x1-profile-114",
+        "x1-profile-115",
+        "x1-profile-116",
+        "x1-profile-117",
+        "x1-profile-118",
+        "x1-profile-119"
+      ]
+    },
+    "overall": {
+      "families": 240,
+      "family_status": {
+        "success": 240
+      },
+      "arms": {
+        "fitted": {
+          "native": {
+            "status": {
+              "success": 240
+            },
+            "counts": {
+              "T": [
+                34,
+                162,
+                60
+              ],
+              "T_recipient_signature": [
+                37,
+                159,
+                57
+              ],
+              "D_counts": [
+                381,
+                121,
+                215
+              ],
+              "X_counts": [
+                238,
+                98,
+                120
+              ]
+            },
+            "T_f1": 0.23448275862068965,
+            "D_recall": 0.639261744966443,
+            "X_recall": 0.664804469273743,
+            "T_FPR_counts": [
+              31,
+              120
+            ]
+          },
+          "candidate": {
+            "status": {
+              "success": 240
+            },
+            "counts": {
+              "T": [
+                26,
+                173,
+                68
+              ],
+              "T_recipient_signature": [
+                30,
+                169,
+                64
+              ],
+              "D_counts": [
+                370,
+                131,
+                226
+              ],
+              "X_counts": [
+                206,
+                63,
+                152
+              ]
+            },
+            "T_f1": 0.17747440273037543,
+            "D_recall": 0.6208053691275168,
+            "X_recall": 0.5754189944134078,
+            "T_FPR_counts": [
+              31,
+              120
+            ]
+          },
+          "paired_delta_95": {
+            "T_f1": [
+              -0.10378164612729875,
+              -0.015106875745593882
+            ],
+            "D_recall": [
+              -0.0411404135299147,
+              0.0034308269589014683
+            ],
+            "X_recall": [
+              -0.12207829960736942,
+              -0.05929867035318313
+            ]
+          },
+          "event_signature_disagreements_with_equal_python_control_score": {
+            "D": 7,
+            "T2": 10,
+            "X": 12
+          },
+          "tied_control_count": 14,
+          "changed_families": 56,
+          "same_fitted_parameters": 240,
+          "python_baseline_T2_counts": [
+            31,
+            165,
+            63
+          ],
+          "true_T2_event_changes": {
+            "recovered": 1,
+            "lost": 9
+          },
+          "eta_zero_exact_control_matches": 86,
+          "native_max_evaluations": 1497,
+          "resources": {
+            "native_medians": {
+              "wall_seconds": 0.032056166557595134,
+              "cpu_seconds": 0.0253315,
+              "peak_rss_bytes": 6176768.0
+            },
+            "python_candidate_decoder_median_seconds": 0.0021139378659427166
+          }
+        },
+        "generating": {
+          "native": {
+            "status": {
+              "success": 240
+            },
+            "counts": {
+              "T": [
+                30,
+                54,
+                64
+              ],
+              "T_recipient_signature": [
+                32,
+                52,
+                62
+              ],
+              "D_counts": [
+                453,
+                109,
+                143
+              ],
+              "X_counts": [
+                269,
+                72,
+                89
+              ]
+            },
+            "T_f1": 0.33707865168539325,
+            "D_recall": 0.7600671140939598,
+            "X_recall": 0.7513966480446927,
+            "T_FPR_counts": [
+              0,
+              120
+            ]
+          },
+          "candidate": {
+            "status": {
+              "success": 240
+            },
+            "counts": {
+              "T": [
+                28,
+                59,
+                66
+              ],
+              "T_recipient_signature": [
+                31,
+                56,
+                63
+              ],
+              "D_counts": [
+                431,
+                131,
+                165
+              ],
+              "X_counts": [
+                242,
+                50,
+                116
+              ]
+            },
+            "T_f1": 0.30939226519337015,
+            "D_recall": 0.7231543624161074,
+            "X_recall": 0.6759776536312849,
+            "T_FPR_counts": [
+              0,
+              120
+            ]
+          },
+          "paired_delta_95": {
+            "T_f1": [
+              -0.09953012312317688,
+              0.04740409057097415
+            ],
+            "D_recall": [
+              -0.06462733694876548,
+              -0.011532125205930832
+            ],
+            "X_recall": [
+              -0.10374767446102219,
+              -0.04913161814248734
+            ]
+          },
+          "event_signature_disagreements_with_equal_python_control_score": {
+            "D": 13,
+            "X": 14,
+            "T2": 3
+          },
+          "tied_control_count": 14,
+          "changed_families": 43,
+          "same_fitted_parameters": 240,
+          "python_baseline_T2_counts": [
+            29,
+            55,
+            65
+          ],
+          "true_T2_event_changes": {
+            "recovered": 4,
+            "lost": 6
+          },
+          "eta_zero_exact_control_matches": 60,
+          "native_max_evaluations": 2,
+          "resources": {
+            "native_medians": {
+              "wall_seconds": 0.013580770464614034,
+              "cpu_seconds": 0.0060279999999999995,
+              "peak_rss_bytes": 5636096.0
+            },
+            "python_candidate_decoder_median_seconds": 0.002250958001241088
+          }
+        }
+      }
+    },
+    "by_cohort": {
+      "homogeneous": {
+        "families": 120,
+        "family_status": {
+          "success": 120
+        },
+        "arms": {
+          "fitted": {
+            "native": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  17,
+                  84,
+                  32
+                ],
+                "T_recipient_signature": [
+                  18,
+                  83,
+                  31
+                ],
+                "D_counts": [
+                  204,
+                  48,
+                  98
+                ],
+                "X_counts": [
+                  122,
+                  44,
+                  58
+                ]
+              },
+              "T_f1": 0.22666666666666666,
+              "D_recall": 0.6754966887417219,
+              "X_recall": 0.6777777777777778,
+              "T_FPR_counts": [
+                17,
+                60
+              ]
+            },
+            "candidate": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  13,
+                  88,
+                  36
+                ],
+                "T_recipient_signature": [
+                  14,
+                  87,
+                  35
+                ],
+                "D_counts": [
+                  202,
+                  49,
+                  100
+                ],
+                "X_counts": [
+                  111,
+                  27,
+                  69
+                ]
+              },
+              "T_f1": 0.17333333333333334,
+              "D_recall": 0.6688741721854304,
+              "X_recall": 0.6166666666666667,
+              "T_FPR_counts": [
+                17,
+                60
+              ]
+            },
+            "paired_delta_95": {
+              "T_f1": [
+                -0.12025193303986247,
+                -0.0009231064436527292
+              ],
+              "D_recall": [
+                -0.03115508177570094,
+                0.014134275618374548
+              ],
+              "X_recall": [
+                -0.10256410256410253,
+                -0.023668639053254448
+              ]
+            },
+            "event_signature_disagreements_with_equal_python_control_score": {
+              "D": 3,
+              "T2": 5,
+              "X": 5
+            },
+            "tied_control_count": 7,
+            "changed_families": 25,
+            "same_fitted_parameters": 120,
+            "python_baseline_T2_counts": [
+              15,
+              86,
+              34
+            ],
+            "true_T2_event_changes": {
+              "recovered": 0,
+              "lost": 4
+            },
+            "eta_zero_exact_control_matches": 39,
+            "native_max_evaluations": 1412,
+            "resources": {
+              "native_medians": {
+                "wall_seconds": 0.03190550045110285,
+                "cpu_seconds": 0.024701,
+                "peak_rss_bytes": 6176768.0
+              },
+              "python_candidate_decoder_median_seconds": 0.002122999867424369
+            }
+          },
+          "generating": {
+            "native": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  15,
+                  27,
+                  34
+                ],
+                "T_recipient_signature": [
+                  16,
+                  26,
+                  33
+                ],
+                "D_counts": [
+                  243,
+                  44,
+                  59
+                ],
+                "X_counts": [
+                  135,
+                  33,
+                  45
+                ]
+              },
+              "T_f1": 0.32967032967032966,
+              "D_recall": 0.804635761589404,
+              "X_recall": 0.75,
+              "T_FPR_counts": [
+                0,
+                60
+              ]
+            },
+            "candidate": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  16,
+                  28,
+                  33
+                ],
+                "T_recipient_signature": [
+                  16,
+                  28,
+                  33
+                ],
+                "D_counts": [
+                  234,
+                  51,
+                  68
+                ],
+                "X_counts": [
+                  128,
+                  22,
+                  52
+                ]
+              },
+              "T_f1": 0.34408602150537637,
+              "D_recall": 0.7748344370860927,
+              "X_recall": 0.7111111111111111,
+              "T_FPR_counts": [
+                0,
+                60
+              ]
+            },
+            "paired_delta_95": {
+              "T_f1": [
+                -0.08755755603878548,
+                0.13541600246251417
+              ],
+              "D_recall": [
+                -0.0565421146279729,
+                -0.009201750436201908
+              ],
+              "X_recall": [
+                -0.06779661016949146,
+                -0.014177009456264905
+              ]
+            },
+            "event_signature_disagreements_with_equal_python_control_score": {
+              "D": 4,
+              "X": 5,
+              "T2": 2
+            },
+            "tied_control_count": 5,
+            "changed_families": 15,
+            "same_fitted_parameters": 120,
+            "python_baseline_T2_counts": [
+              14,
+              28,
+              35
+            ],
+            "true_T2_event_changes": {
+              "recovered": 3,
+              "lost": 2
+            },
+            "eta_zero_exact_control_matches": 30,
+            "native_max_evaluations": 2,
+            "resources": {
+              "native_medians": {
+                "wall_seconds": 0.0135601453948766,
+                "cpu_seconds": 0.005956,
+                "peak_rss_bytes": 5627904.0
+              },
+              "python_candidate_decoder_median_seconds": 0.002241687383502722
+            }
+          }
+        }
+      },
+      "profile": {
+        "families": 120,
+        "family_status": {
+          "success": 120
+        },
+        "arms": {
+          "fitted": {
+            "native": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  17,
+                  78,
+                  28
+                ],
+                "T_recipient_signature": [
+                  19,
+                  76,
+                  26
+                ],
+                "D_counts": [
+                  177,
+                  73,
+                  117
+                ],
+                "X_counts": [
+                  116,
+                  54,
+                  62
+                ]
+              },
+              "T_f1": 0.24285714285714285,
+              "D_recall": 0.6020408163265306,
+              "X_recall": 0.651685393258427,
+              "T_FPR_counts": [
+                14,
+                60
+              ]
+            },
+            "candidate": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  13,
+                  85,
+                  32
+                ],
+                "T_recipient_signature": [
+                  16,
+                  82,
+                  29
+                ],
+                "D_counts": [
+                  168,
+                  82,
+                  126
+                ],
+                "X_counts": [
+                  95,
+                  36,
+                  83
+                ]
+              },
+              "T_f1": 0.18181818181818182,
+              "D_recall": 0.5714285714285714,
+              "X_recall": 0.5337078651685393,
+              "T_FPR_counts": [
+                14,
+                60
+              ]
+            },
+            "paired_delta_95": {
+              "T_f1": [
+                -0.13410006452426784,
+                0.0
+              ],
+              "D_recall": [
+                -0.06909319611206403,
+                0.0074349442379182396
+              ],
+              "X_recall": [
+                -0.16970454545454544,
+                -0.07058823529411773
+              ]
+            },
+            "event_signature_disagreements_with_equal_python_control_score": {
+              "T2": 5,
+              "X": 7,
+              "D": 4
+            },
+            "tied_control_count": 7,
+            "changed_families": 31,
+            "same_fitted_parameters": 120,
+            "python_baseline_T2_counts": [
+              16,
+              79,
+              29
+            ],
+            "true_T2_event_changes": {
+              "recovered": 1,
+              "lost": 5
+            },
+            "eta_zero_exact_control_matches": 47,
+            "native_max_evaluations": 1497,
+            "resources": {
+              "native_medians": {
+                "wall_seconds": 0.03226716653443873,
+                "cpu_seconds": 0.0260185,
+                "peak_rss_bytes": 6184960.0
+              },
+              "python_candidate_decoder_median_seconds": 0.001905146287754178
+            }
+          },
+          "generating": {
+            "native": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  15,
+                  27,
+                  30
+                ],
+                "T_recipient_signature": [
+                  16,
+                  26,
+                  29
+                ],
+                "D_counts": [
+                  210,
+                  65,
+                  84
+                ],
+                "X_counts": [
+                  134,
+                  39,
+                  44
+                ]
+              },
+              "T_f1": 0.3448275862068966,
+              "D_recall": 0.7142857142857143,
+              "X_recall": 0.7528089887640449,
+              "T_FPR_counts": [
+                0,
+                60
+              ]
+            },
+            "candidate": {
+              "status": {
+                "success": 120
+              },
+              "counts": {
+                "T": [
+                  12,
+                  31,
+                  33
+                ],
+                "T_recipient_signature": [
+                  15,
+                  28,
+                  30
+                ],
+                "D_counts": [
+                  197,
+                  80,
+                  97
+                ],
+                "X_counts": [
+                  114,
+                  28,
+                  64
+                ]
+              },
+              "T_f1": 0.2727272727272727,
+              "D_recall": 0.6700680272108843,
+              "X_recall": 0.6404494382022472,
+              "T_FPR_counts": [
+                0,
+                60
+              ]
+            },
+            "paired_delta_95": {
+              "T_f1": [
+                -0.1736621744825264,
+                0.016425296987032184
+              ],
+              "D_recall": [
+                -0.09364548494983271,
+                0.003401360544217691
+              ],
+              "X_recall": [
+                -0.1590937358661239,
+                -0.06703910614525144
+              ]
+            },
+            "event_signature_disagreements_with_equal_python_control_score": {
+              "D": 9,
+              "X": 9,
+              "T2": 1
+            },
+            "tied_control_count": 9,
+            "changed_families": 28,
+            "same_fitted_parameters": 120,
+            "python_baseline_T2_counts": [
+              15,
+              27,
+              30
+            ],
+            "true_T2_event_changes": {
+              "recovered": 1,
+              "lost": 4
+            },
+            "eta_zero_exact_control_matches": 30,
+            "native_max_evaluations": 2,
+            "resources": {
+              "native_medians": {
+                "wall_seconds": 0.013594457879662514,
+                "cpu_seconds": 0.0060985,
+                "peak_rss_bytes": 5660672.0
+              },
+              "python_candidate_decoder_median_seconds": 0.002307312097400427
+            }
+          }
+        }
+      }
+    },
+    "high_eta": {
+      "families": 120,
+      "family_status": {
+        "success": 120
+      },
+      "arms": {
+        "fitted": {
+          "native": {
+            "status": {
+              "success": 120
+            },
+            "counts": {
+              "T": [
+                18,
+                86,
+                27
+              ],
+              "T_recipient_signature": [
+                20,
+                84,
+                25
+              ],
+              "D_counts": [
+                168,
+                69,
+                118
+              ],
+              "X_counts": [
+                210,
+                55,
+                91
+              ]
+            },
+            "T_f1": 0.24161073825503357,
+            "D_recall": 0.5874125874125874,
+            "X_recall": 0.6976744186046512,
+            "T_FPR_counts": [
+              20,
+              60
+            ]
+          },
+          "candidate": {
+            "status": {
+              "success": 120
+            },
+            "counts": {
+              "T": [
+                9,
+                97,
+                36
+              ],
+              "T_recipient_signature": [
+                12,
+                94,
+                33
+              ],
+              "D_counts": [
+                150,
+                87,
+                136
+              ],
+              "X_counts": [
+                179,
+                33,
+                122
+              ]
+            },
+            "T_f1": 0.11920529801324503,
+            "D_recall": 0.5244755244755245,
+            "X_recall": 0.5946843853820598,
+            "T_FPR_counts": [
+              20,
+              60
+            ]
+          },
+          "paired_delta_95": {
+            "T_f1": [
+              -0.20628240446189136,
+              -0.04827899449827114
+            ],
+            "D_recall": [
+              -0.10368552282998289,
+              -0.02583025830258301
+            ],
+            "X_recall": [
+              -0.1428571428571428,
+              -0.06666112956810638
+            ]
+          },
+          "event_signature_disagreements_with_equal_python_control_score": {
+            "T2": 7,
+            "X": 10,
+            "D": 5
+          },
+          "tied_control_count": 10,
+          "changed_families": 42,
+          "same_fitted_parameters": 120,
+          "python_baseline_T2_counts": [
+            15,
+            89,
+            30
+          ],
+          "true_T2_event_changes": {
+            "recovered": 0,
+            "lost": 9
+          },
+          "eta_zero_exact_control_matches": 13,
+          "native_max_evaluations": 1249,
+          "resources": {
+            "native_medians": {
+              "wall_seconds": 0.032199020963162184,
+              "cpu_seconds": 0.026057499999999997,
+              "peak_rss_bytes": 6193152.0
+            },
+            "python_candidate_decoder_median_seconds": 0.0024826666340231895
+          }
+        },
+        "generating": {
+          "native": {
+            "status": {
+              "success": 120
+            },
+            "counts": {
+              "T": [
+                12,
+                23,
+                33
+              ],
+              "T_recipient_signature": [
+                13,
+                22,
+                32
+              ],
+              "D_counts": [
+                200,
+                72,
+                86
+              ],
+              "X_counts": [
+                243,
+                59,
+                58
+              ]
+            },
+            "T_f1": 0.3,
+            "D_recall": 0.6993006993006993,
+            "X_recall": 0.8073089700996677,
+            "T_FPR_counts": [
+              0,
+              60
+            ]
+          },
+          "candidate": {
+            "status": {
+              "success": 120
+            },
+            "counts": {
+              "T": [
+                9,
+                27,
+                36
+              ],
+              "T_recipient_signature": [
+                11,
+                25,
+                34
+              ],
+              "D_counts": [
+                177,
+                95,
+                109
+              ],
+              "X_counts": [
+                217,
+                41,
+                84
+              ]
+            },
+            "T_f1": 0.2222222222222222,
+            "D_recall": 0.6188811188811189,
+            "X_recall": 0.7209302325581395,
+            "T_FPR_counts": [
+              0,
+              60
+            ]
+          },
+          "paired_delta_95": {
+            "T_f1": [
+              -0.23077743902439024,
+              0.08393211527035044
+            ],
+            "D_recall": [
+              -0.13378445581131004,
+              -0.027342750106655305
+            ],
+            "X_recall": [
+              -0.11949685534591203,
+              -0.054661007649001926
+            ]
+          },
+          "event_signature_disagreements_with_equal_python_control_score": {
+            "D": 13,
+            "X": 14,
+            "T2": 3
+          },
+          "tied_control_count": 14,
+          "changed_families": 38,
+          "same_fitted_parameters": 120,
+          "python_baseline_T2_counts": [
+            11,
+            24,
+            34
+          ],
+          "true_T2_event_changes": {
+            "recovered": 3,
+            "lost": 6
+          },
+          "eta_zero_exact_control_matches": 0,
+          "native_max_evaluations": 2,
+          "resources": {
+            "native_medians": {
+              "wall_seconds": 0.013329978799447417,
+              "cpu_seconds": 0.0060750000000000005,
+              "peak_rss_bytes": 5636096.0
+            },
+            "python_candidate_decoder_median_seconds": 0.00264224992133677
+          }
+        }
+      }
+    }
+  }
+}

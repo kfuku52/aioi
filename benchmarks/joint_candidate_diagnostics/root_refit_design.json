@@ -1,0 +1,10 @@
+{
+  "purpose": "Diagnose whether root choice and boundary rate estimates explain missed directed transfers when the generating unrooted topology is already available.",
+  "families": "All 48 registered development families. Existing baseline rates and inputs are taken from the matched-initial-tree run. The generating rooted G is used for both arms.",
+  "arms": {
+    "fixed": "Evaluate the true rooted G at the ordinary fit's D/T/L/eta and the generating branch lengths.",
+    "refit": "On the same rooted G and fixed branch lengths, refit D/T/L/eta from the ordinary command's initial .1/.1/.1 and native eta start."
+  },
+  "controls": "Both arms use LG and DTLX, 1 CPU, 6 GiB, 180 s and the native evaluate budget with a post-run check of at most 500000 total evaluations per process. No additional search, priors or truth-driven parameter choices.",
+  "readout": "Retain all statuses, verify identical rooted trees and sequence scores, compare recovered directed T2, negative-family false positives, D and X counts and the number of fitted T=0 boundaries. The true root is an oracle used to diagnose error and never used as a prospective input or for adoption."
+}

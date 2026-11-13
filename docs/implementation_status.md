@@ -1,3 +1,48 @@
+## Candidate and history diagnostic delivery (0.1.33-dev, 2026-11-13)
+
+The release packages the shared candidate comparison, fixed-root transfer
+history audit and X1 decoding experiment. The software version fields advance
+to 0.1.33-dev. The three study reports identify their 0.1.32-dev baseline.
+The delivery entrypoint passed 81/81 native Release tests, 102/102 tests with
+references enabled, the installed version contract and 81/81 macOS ASan/UBSan
+tests. LeakSanitizer was disabled on macOS. All 21 original specification
+hashes matched. The standing five-method benchmark completed 560 fresh runs.
+The scientific output matched the previous release build, with the version
+field accounted for in the search trace.
+[Delivery record](validation/aioi-0.1.33-delivery-20261113/delivery.json).
+
+## X1 evidence rule for representative decoding (2026-11-13)
+
+The benchmark prototype required a twofold local DTL weight gain before
+allowing X1 to replace an observed daughter split. All 576 family-parameter
+pairs completed in the 48 development and 240 independent families.
+The independent control matched native representative weights within
+2e-9 nat. Four native history and reference tests passed. The candidate
+missed the development gate and lowered directional T2 F1 and X recall
+in the independent fitted-parameter comparison.
+[Design, results and figures](x1_split_evidence_20261113.md).
+
+## Fixed-root transfer history diagnostic (2026-11-13)
+
+The 0.1.32-dev delivery binary completed all fitted and generating parameter
+conditions for 240 independent families on the generating rooted G.
+The fitted representative recovered 30/100 directed T2 events. Of the 70
+misses, 39 had exactly zero conditional mass. The most likely competing
+derivation omitted the target latent daughter split in 43 misses.
+The development scorer matched native summed and maximum log weights.
+[Protocol, ablations and figures](transfer_history_diagnostics_20261113.md).
+
+## Joint candidate diagnostic (2026-11-13)
+
+The delivered 0.1.32-dev binary and IQ-TREE 2.4.0 completed the candidate
+diagnostic on 48 development families, 240 independent AA simulations and two
+natural protein transfer families. Both experimental ranking rules missed the
+development gate. The true unrooted topology was present in all confirmation
+pools. Its best reconciliation recovered 135/240 roots and 24/100 directed T2
+events. The added code is benchmark tooling. The five-method delivery record
+below applies to the binary used in this study.
+[Protocol, outcomes and figures](joint_candidate_diagnostics_20261113.md).
+
 ## FreeRate and native likelihood delivery (0.1.32-dev, 2026-11-13)
 
 The delivery entrypoint passed 81/81 native Release tests, 102/102 tests with
