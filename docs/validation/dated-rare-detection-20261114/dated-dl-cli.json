@@ -1,0 +1,74 @@
+{
+  "singleton": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.05302149999999999,
+      "cpu_seconds": 0.003297,
+      "peak_rss_bytes": 2424832,
+      "scores": null,
+      "error": "aioi: At-least-one ascertainment has zero probability"
+    },
+    "after": {
+      "exit": 0,
+      "wall_seconds": 0.026508458,
+      "cpu_seconds": 0.008143999999999998,
+      "peak_rss_bytes": 3031040,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -11.090354888959125,
+        "log_reconciliation": 0,
+        "log_ascertainment_correction": 744.4400719213812,
+        "log_parameter_prior": 0,
+        "objective_value": -11.090354888959125,
+        "objective_kind": "joint_tree_ml"
+      },
+      "error": null
+    },
+    "expected_log_likelihood": 0.0
+  },
+  "independent": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.01007545800000001,
+      "cpu_seconds": 0.003417,
+      "peak_rss_bytes": 2457600,
+      "scores": null,
+      "error": "aioi: At-least-one ascertainment has zero probability"
+    },
+    "after": {
+      "exit": 0,
+      "wall_seconds": 0.03796158299999999,
+      "cpu_seconds": 0.008636999999999999,
+      "peak_rss_bytes": 3178496,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -11.090354888959125,
+        "log_reconciliation": -2.302585092994036,
+        "log_ascertainment_correction": 742.7436226319575,
+        "log_parameter_prior": 0,
+        "objective_value": -13.39293998195316,
+        "objective_kind": "joint_tree_ml"
+      },
+      "error": null
+    },
+    "expected_log_likelihood": -2.3025850929940455
+  },
+  "zero": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.013233374999999992,
+      "cpu_seconds": 0.004082,
+      "peak_rss_bytes": 2277376,
+      "scores": null,
+      "error": "aioi: Observed sequence has rho=0 in species A"
+    },
+    "after": {
+      "exit": 2,
+      "wall_seconds": 0.019842874999999982,
+      "cpu_seconds": 0.004154,
+      "peak_rss_bytes": 2293760,
+      "scores": null,
+      "error": "aioi: Observed sequence has rho=0 in species A"
+    }
+  }
+}

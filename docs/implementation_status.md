@@ -1,3 +1,14 @@
+## Dated ascertainment at subnormal detection (2026-11-14)
+
+Scale the nonempty-observation calculation before weighting by branch time
+for zero-rate dated reconciliation with subnormal detection. Keep its log
+probability for conditioning. All 120 independent cases matched the analytic
+likelihood, compared with 60/120 before the fix. The 20 controls and two
+ordinary search replays matched. Release/reference passed 102/102 and
+targeted ASan/UBSan passed 2/2. All 560 fresh standing runs passed, with
+matching science and input digests for all 336 native runs.
+[Validation and reproduction](dated_rare_detection_20261114.md).
+
 ## Dated log likelihood below double probability range (2026-11-14)
 
 Compute the uniform-origin log integral on a binary scale when the ordinary

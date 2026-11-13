@@ -47,7 +47,7 @@ std::vector<double> rk4(const std::vector<double>& y,double h,
 }
 struct DatedDtl::Impl {
     Tree species;TimeMetadata time;QualityResult quality;std::map<std::string,std::string> mapping;
-    DtlParameters original,rates;std::string origin;bool condition;double max_step,z=1;
+    DtlParameters original,rates;std::string origin;bool condition;double max_step,z=1,log_z=0;
     std::size_t n,samples=0,crown_sample=0;std::vector<double> age,rho,e,e_ext;
     std::map<std::string,std::size_t> leaf_index;
     std::vector<NodeId> order;
@@ -94,8 +94,18 @@ struct DatedDtl::Impl {
         e=extinction(false);e_ext=extinction(true);
         z=1-origin_value(e);
         if(!(z>=-1e-12&&z<=1+1e-12)) throw Error(ExitCode::numerical,"Dated ascertainment probability outside [0,1]");
-        if(z<1e-6) z=rare_nonempty_origin();
-        z=std::clamp(z,0.,1.);if(condition&&!(z>0)) invalid("At-least-one ascertainment has zero probability");
+        const double detection_scale=*std::max_element(rho.begin(),rho.end());
+        if(origin=="uniform"&&hazard==0&&detection_scale>0&&
+           detection_scale<std::numeric_limits<double>::min()) {
+            const double scaled_probability=scaled_zero_rate_nonempty(detection_scale);
+            z=scaled_probability*detection_scale;
+            log_z=std::log(scaled_probability)+std::log(detection_scale);
+        } else {
+            if(z<1e-6) z=rare_nonempty_origin();
+            z=std::clamp(z,0.,1.);
+            log_z=z>0?std::log(z):neg_inf;
+        }
+        if(condition&&!std::isfinite(log_z)) invalid("At-least-one ascertainment has zero probability");
     }
     double at(const std::vector<double>& f,std::size_t k,NodeId id) const {return f[2*n*k+id];}
     double interpolate(const std::vector<double>& f,const Epoch& ep,std::size_t j,NodeId id,double x) const {
@@ -106,6 +116,25 @@ struct DatedDtl::Impl {
     }
     void store(std::vector<double>& out,std::size_t k,const std::vector<double>& v,const std::vector<double>& d) const {
         for(NodeId id=0;id<n;++id) {out[2*n*k+id]=v[id];out[2*n*k+n+id]=d[id];}
+    }
+    double scaled_zero_rate_nonempty(double scale) const {
+        // With zero event rates the nonempty probability is constant on each
+        // branch. Accumulate descendant detection before weighting by time.
+        std::vector<double> nonempty(n);
+        for(auto id:order) {
+            const auto& children=species.nodes[id].children;
+            if(children.empty()) nonempty[id]=rho[id]/scale;
+            else {
+                const double left=nonempty[children[0]],right=nonempty[children[1]];
+                nonempty[id]=left+(1-left*scale)*right;
+            }
+        }
+        long double sum=0,volume=0;
+        for(const auto& ep:epochs) for(auto id:ep.active) {
+            sum+=static_cast<long double>(ep.duration)*nonempty[id];
+            volume+=ep.duration;
+        }
+        return static_cast<double>(sum/volume);
     }
     double rare_nonempty_origin() const {
         // Integrate the complementary ODE directly when 1-E loses digits.
@@ -325,7 +354,7 @@ ReconciliationScore DatedDtl::evaluate(const Tree& tree,double eta) const {
             release_children(r);
         }
     }
-    score.log_unconditional=log_probability(f[tree.root]);score.log_ascertainment_correction=impl_->condition?-std::log(impl_->z):0;score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;return score;
+    score.log_unconditional=log_probability(f[tree.root]);score.log_ascertainment_correction=impl_->condition?-impl_->log_z:0;score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;return score;
 }
 std::unique_ptr<ReconciliationBackend> DatedDtl::clone_parameters(DtlParameters p) const {const auto& i=*impl_;return std::make_unique<DatedDtl>(i.species,i.time,i.quality,i.mapping,p,i.origin,i.condition,i.max_step);}
 double DatedDtl::ascertainment_probability() const {return impl_->z;}

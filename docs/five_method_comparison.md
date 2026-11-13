@@ -1,3 +1,25 @@
+## 時間付き調停の極小検出率を修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .3523 | 11.28 |
+| GeneRax DTL | .0981 | .3795 | 11.33 |
+| aioi DL | .1336 | .3554 | 6.74 |
+| aioi DTL | .1046 | .3593 | 6.76 |
+| aioi DTLX | .0866 | 1.0643 | 8.24 |
+
+表は家族均等平均。実行時間はこの再測定の値で、直前の測定から全手法で増加した。
+極小検出率の修正は時間付きモデルのため、独立した解析解で照合した。
+[比較図](validation/dated-rare-detection-20261114/standing-five-methods.png) ·
+[監査](validation/dated-rare-detection-20261114/standing-audit.json) ·
+[家族別の計測値](validation/dated-rare-detection-20261114/standing-observations.json.gz) ·
+[極小検出率の検証](dated_rare_detection_20261114.md)
+
 ## 時間付き調停の極小起源確率を修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

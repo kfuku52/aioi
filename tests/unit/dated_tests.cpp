@@ -82,6 +82,10 @@ void analytic() {
 void rare_ascertainment() {
     const auto s=aioi::parse_newick("S;",true),g=aioi::parse_newick("a;",false);
     const auto t=times(s);
+    const double minimum=std::numeric_limits<double>::denorm_min();
+    const aioi::DatedDtl single(s,t,quality(s,minimum),{{"a","S"}},{0,0,0},"uniform",true);
+    close(single.ascertainment_probability(),minimum,0,"Smallest positive uniform observation probability");
+    close(single.evaluate(g).log_likelihood,0,2e-12,"Smallest positive detection conditions a singleton");
     for(const auto origin:{"crown","uniform"}) for(const auto rho:{1e-8,1e-18,1e-200}) {
         for(const auto rates:std::vector<aioi::DtlParameters>{{0,0,0},{.7,0,.2},{.3,0,.3},{.2,0,.7}}) {
             const auto nonempty=[&](double x) {

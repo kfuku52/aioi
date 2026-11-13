@@ -1,0 +1,7 @@
+{
+  "baseline":"c77f1a5",
+  "repro":"Singleton, dated DL, all rates zero, detection = minimum positive double, stem 1. Uniform origin exits 2 though conditional likelihood is 1. Crown origin succeeds.",
+  "change":"For zero internal event rates and all positive detection bounded below the smallest normal double, compute nonempty probabilities on a scale set by maximum tip detection. The nonempty state is constant on each species branch. Use the same uniform branch-time prior and retain its log probability for conditioning even when rounding the public probability to a double.",
+  "independent":"Seed 298792, 2–8 contemporaneous species, heterogeneous detection in integer units of minimum positive double (including zero), zero rates, positive representable stem, both origins, observed singleton lineages. Test 120 cases against analytic nonempty and singleton branch-time probabilities, plus 20 ordinary controls with identical baseline outputs. One CLI singleton and one independent heterogeneous control.",
+  "gate":"All finite analytic log scores within 2e-12 nat; ordinary controls exact; distinguish genuine zero detection. No default change. On pass run Release/reference, ASan/UBSan, ordinary replay, actual binary 560 standing and audit; keep wall CPU RSS and statuses."
+}
