@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "df1b6cf",
+  "bottleneck": "FASTA parser copies complete input to an istringstream, creates a trimmed string to detect blank lines, and relooks up the active sequence for every wrapped line. At 3000 by 2400 amino acids, three parses and checksum took .356 seconds internally and 101.0 MiB process peak in baseline probe.",
+  "candidate": "Iterate input lines as string_view, preserve optional trailing CR and the blank-line rule, keep a pointer to the current stable map value. Leave residue conversion, IDs, ordering, validation and API unchanged.",
+  "gate": "Identical parse data and failure text on deterministic edge corpus, CTest, ordinary output and standing five methods. At least 10% CPU savings or 5% RSS reduction on both larger fixtures, no >5% median CPU regression on small warm measured condition. Record wall/CPU/RSS and all statuses.",
+  "workloads": "Development generated 50x600 AA, 1000x2400 DNA, 3000x2400 AA, wrapped CRLF with descriptions. 1 warmup and 5 alternating process pairs. Independent exactness using existing untouched parser fixtures and archived natural CYP81Q and 560 standing method slots. Any correctness mismatch blocks adoption."
+}

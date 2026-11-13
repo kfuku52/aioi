@@ -1,3 +1,13 @@
+## FASTA line scanning without an input copy (2026-11-14)
+
+FASTA parsing traverses views of input lines and retains the current sequence
+value. All 241 corpus results and both paired ordinary-search results matched
+the previous build. The isolated paired process CPU ratios were .695 for
+small AA, .909 for large DNA and .694 for large AA. Reference-enabled Release
+tests passed 102/102, targeted ASan/UBSan passed 6/6, and the standing comparison
+passed 560/560 with exact native scientific outputs in all 336 slots.
+[Measurements and replay](fasta_lines_20261114.md).
+
 ## Exact Gamma quantile termination (2026-11-14)
 
 Log-space bisection stops when its rounded midpoint cannot change the selected

@@ -155,22 +155,25 @@ std::string datatype_name(Datatype datatype) {
     unsupported("Unknown datatype");
 }
 Alignment parse_fasta(std::string_view text, std::string_view datatype) {
-    std::istringstream stream{std::string(text)};
-    std::string line, current;
     std::map<std::string, std::string> sequences;
-    while (std::getline(stream, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (trim(line).empty()) continue;
+    std::string* current=nullptr;
+    while (!text.empty()) {
+        const auto newline=text.find('\n');
+        auto line=text.substr(0,newline);
+        text.remove_prefix(newline==std::string_view::npos?text.size():newline+1);
+        if (!line.empty() && line.back() == '\r') line.remove_suffix(1);
+        if (line.find_first_not_of(" \t\r")==std::string_view::npos) continue;
         if (line[0] == '>') {
-            const auto header = trim(std::string_view(line).substr(1));
-            current = header.substr(0, header.find_first_of(" \t"));
-            if (current.empty()) invalid("FASTA has an empty ID");
-            if (!sequences.emplace(current, "").second) invalid("Duplicate FASTA ID: " + current);
+            const auto header = trim(line.substr(1));
+            const auto id = header.substr(0, header.find_first_of(" \t"));
+            if (id.empty()) invalid("FASTA has an empty ID");
+            const auto [entry,added]=sequences.try_emplace(id);
+            if (!added) invalid("Duplicate FASTA ID: " + id);
+            current=&entry->second;
         } else {
-            if (current.empty()) invalid("FASTA sequence appears before its header");
-            auto& sequence = sequences.at(current);
+            if (!current) invalid("FASTA sequence appears before its header");
             for (char c : line) if (!std::isspace(static_cast<unsigned char>(c)))
-                sequence += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+                *current += static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
         }
     }
     if (sequences.empty()) invalid("Empty FASTA input");

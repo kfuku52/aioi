@@ -1,3 +1,22 @@
+## FASTA読み込みの効率化後（2026-11-14）
+
+同じ20独立家族・112入力を再実行し、560件がすべて成功した。
+partial・failed・timeout・missing・再利用は各0。樹・RFは全件、
+aioiの尤度・調停・探索軌跡・入力ハッシュは336件すべてで直前と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1788 | 11.26 |
+| GeneRax DTL | .0981 | .1842 | 11.30 |
+| aioi DL | .1336 | .2673 | 6.69 |
+| aioi DTL | .1046 | .2763 | 6.72 |
+| aioi DTLX | .0866 | .8633 | 8.30 |
+
+表は家族均等平均。読み込み単体の効果は別の対応計測で検証した。
+[比較図](validation/fasta-lines-20261114/standing-five-methods.png) ·
+[監査](validation/fasta-lines-20261114/standing-audit.json) ·
+[家族別の計測値](validation/fasta-lines-20261114/standing-observations.json.gz)
+
 ## ガンマ分位点計算の高速化後（2026-11-14）
 
 20独立家族・112入力を同じ常設条件で再実行し、5手法の計560件が成功した。
