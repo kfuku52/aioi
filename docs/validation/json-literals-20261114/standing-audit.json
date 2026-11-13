@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "cd9f017",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/gtr-huge-screen/standing",
+  "actual_binary_sha256": "ae00d9064826bb92424999cd4e1052fe2f406c7b90aaf9249e32ec641b652c7c",
+  "protocol_sha256": "8ec5838a7ba4fbddedcd9ab96134c2595dd83bbad525407c23f2fa0c6c07315a",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

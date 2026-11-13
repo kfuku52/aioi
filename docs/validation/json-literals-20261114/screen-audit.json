@@ -1,0 +1,39 @@
+{
+  "matched": 310,
+  "rejected": 250,
+  "profile": {
+    "command": "sample PID 2 1",
+    "reader_self_samples": 280,
+    "literal_pair_copy_self_samples": 35
+  },
+  "profile_sha256": "dfddb8c03203d1e0a1e024b94df7d78458f03462a9a09a27397e4d5a4d62130c",
+  "timing_attempts": [
+    "The first measurement script could not write the report because the system Python lacks hashlib.file_digest.",
+    "Replaced the hashing call and reran the same frozen workloads and protocol."
+  ],
+  "large_documents_exact": {
+    "small": {
+      "bytes": 5353,
+      "sha256": "1aa1615b18af4fcac01b8ee4adcda612fbdddf1a5af10547666420afb17b8c62"
+    },
+    "development": {
+      "bytes": 1129515,
+      "sha256": "37e928358fc550730de3b0314f187b49eee687ef13820f11207891f022d9fb97"
+    },
+    "independent-float": {
+      "bytes": 1564785,
+      "sha256": "142075f112d120fc2e32f55c79e528bb1ab5b22510359c84462ef518dbf07009"
+    },
+    "independent-status": {
+      "bytes": 3711353,
+      "sha256": "ae1a632abe68a3ca3423900e1ef1cf7d39a52292deb851c65dc769e59fb5d789"
+    }
+  },
+  "build": {
+    "host": "Darwin arm64",
+    "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+    "aioi_before_sha256": "7370c88ec40a170ccebb211e839411b86ac6f8a08cfcc2ad3e8a20b816e280a9",
+    "aioi_after_sha256": "ae00d9064826bb92424999cd4e1052fe2f406c7b90aaf9249e32ec641b652c7c"
+  },
+  "verified_original_bundle_files": 21
+}

@@ -1,0 +1,8 @@
+{
+  "baseline": "cd9f017",
+  "observation": "A native sample on a mixed JSON parse workload showed Reader::read as the highest compute frame and repeated std::pair<string,Json> array copies plus malloc/free. Reader constructs a heap vector of three pairs on every primitive token other than a string, including numbers.",
+  "candidate": "Check literal strings in place and dispatch by the current character, preserving position advances, parser acceptance, numeric parsing and error diagnostics for malformed or partial literals. Do not alter array/object construction.",
+  "development": "24,000 records with mixed numbers, booleans and nulls, 14 parses per process; also small 120-record control.",
+  "independent": "Seeded 12,000 float- and object-heavy records and 42,000 status-like records with strings, booleans, missing values and diverse nested objects, and 310 valid/invalid literal, Unicode, number and nesting fixtures. Exact document bytes or exact exit and message. Validate history and event-decision CLI contracts, including the real CYP81Q replay.",
+  "gate": "At least 10% lower paired median CPU on both large independent cohorts, no greater than 5% median CPU or RSS regression on any workload. Use 1 warmup and 7 alternating measured pairs. Release/ref, targeted ASan/UBSan and standing 560 with exact science, verified inventories and fresh actual binary."
+}

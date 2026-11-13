@@ -1,3 +1,13 @@
+## JSON literal parsing (2026-11-14)
+
+Read true, false and null directly from the input instead of allocating a
+temporary vector for each unquoted primitive. Independent numeric and status
+documents used 22.4% and 17.6% less CPU in the parser probe. All 310 corpus
+outcomes, four full serialized documents and two ordinary searches matched.
+Release/reference passed 102/102 and ASan/UBSan passed 4/4. All 560 fresh standing
+runs succeeded with exact science and digests in all 336 native runs.
+[Measurements and reproduction](json_literal_parsing_20261114.md).
+
 ## Fixed GTR near the largest representable exchangeabilities (2026-11-14)
 
 Halve the common scale before constructing Q when the largest rate exceeds

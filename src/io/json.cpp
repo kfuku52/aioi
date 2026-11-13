@@ -25,7 +25,9 @@ struct Reader{const std::string& text;std::size_t pos=0;
  Json read(unsigned depth=0){if(depth>128)throw Error(ExitCode::resource,"JSON exceeds depth ceiling");ws();if(pos==text.size())invalid("Empty JSON");char c=text[pos];
   if(c=='"')return Json(str());
   if(c=='{'||c=='['){++pos;bool obj=c=='{';Json::Object o;Json::Array a;ws();if(pos<text.size()&&text[pos]==(obj?'}':']')){++pos;return obj?Json(o):Json(a);}while(true){ws();std::string key;if(obj){key=str();ws();if(get()!=':')invalid("Missing JSON colon");}auto v=read(depth+1);if(obj){if(!o.emplace(key,std::move(v)).second)invalid("Duplicate JSON key: "+key);}else a.push_back(std::move(v));ws();c=get();if(c==(obj?'}':']'))break;if(c!=',')invalid("Invalid JSON delimiter");}return obj?Json(o):Json(a);}
-  for(auto [literal,v]:std::vector<std::pair<std::string,Json>>{{"true",Json(true)},{"false",Json(false)},{"null",Json()}})if(text.compare(pos,literal.size(),literal)==0){pos+=literal.size();return v;}
+  if(c=='t'&&text.compare(pos,4,"true")==0){pos+=4;return Json(true);}
+  if(c=='f'&&text.compare(pos,5,"false")==0){pos+=5;return Json(false);}
+  if(c=='n'&&text.compare(pos,4,"null")==0){pos+=4;return Json();}
   auto start=pos;if(text[pos]=='-')++pos;if(pos==text.size())invalid("Invalid JSON number");if(text[pos]=='0')++pos;else{if(text[pos]<'1'||text[pos]>'9')invalid("Invalid JSON token");while(pos<text.size()&&text[pos]>='0'&&text[pos]<='9')++pos;}
   auto digits=[&](){auto begin=pos;while(pos<text.size()&&text[pos]>='0'&&text[pos]<='9')++pos;if(begin==pos)invalid("Invalid JSON number digits");};
   if(pos<text.size()&&text[pos]=='.'){++pos;digits();}if(pos<text.size()&&(text[pos]=='e'||text[pos]=='E')){++pos;if(pos<text.size()&&(text[pos]=='+'||text[pos]=='-'))++pos;digits();}
