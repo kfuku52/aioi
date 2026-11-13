@@ -1,0 +1,48 @@
+{
+  "before": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.620228875,
+      "exclusive_seconds": 0.000371123,
+      "max_seconds": 0.620228875,
+      "unwound_calls": 0
+    },
+    "root_diagnostics": {
+      "calls": 1,
+      "inclusive_seconds": 0.610060292,
+      "exclusive_seconds": 0.26754400300000003,
+      "max_seconds": 0.610060292,
+      "unwound_calls": 0
+    },
+    "root_generation": {
+      "calls": 2046,
+      "inclusive_seconds": 0.000559494,
+      "exclusive_seconds": 0.000559494,
+      "max_seconds": 0.000107625,
+      "unwound_calls": 0
+    }
+  },
+  "after": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.401739084,
+      "exclusive_seconds": 0.000371251,
+      "max_seconds": 0.401739084,
+      "unwound_calls": 0
+    },
+    "root_diagnostics": {
+      "calls": 1,
+      "inclusive_seconds": 0.39177154200000003,
+      "exclusive_seconds": 0.055918008000000005,
+      "max_seconds": 0.39177154200000003,
+      "unwound_calls": 0
+    },
+    "root_generation": {
+      "calls": 2046,
+      "inclusive_seconds": 0.00047582300000000006,
+      "exclusive_seconds": 0.00047582300000000006,
+      "max_seconds": 0.000105042,
+      "unwound_calls": 0
+    }
+  }
+}

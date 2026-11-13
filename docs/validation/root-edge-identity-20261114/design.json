@@ -1,0 +1,6 @@
+{
+  "baseline": "7a77290",
+  "observation": "A 512-tip fixed DL case spent .610 of .621 seconds in conditional root diagnostics, while root generation took under .001 seconds. In output generation each candidate recursively constructs and sorts both sets of descendant labels to identify one root edge.",
+  "candidate": "Identify the returned root using the unordered endpoint node IDs of its unrooted edge. RootCandidates preserves these IDs across reorientation and CLI trees have unique tip names. Handle singleton explicitly. Keep order, scoring, normalization and JSON intact.",
+  "gate": "All conditional-root JSON exactly equal on 24/256 balanced and 512 skewed tips, ordinary DNA/AA, MAD on/off, and singleton. In six serial AB/BA pairs excluding warmup, require >=10% median CPU savings on 512 and no >5% regression on 256. Report actual wall CPU RSS and root phase in a separate profile. Release/ref, targeted ASan/UBSan and standing five methods must pass before adopting."
+}

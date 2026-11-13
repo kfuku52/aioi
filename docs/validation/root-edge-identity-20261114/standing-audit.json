@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "7a77290",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/short-transition/standing",
+  "actual_binary_sha256": "ce239b04a8856d34541b1be184c2f393103eb67345be8cbc5287983d364bee51",
+  "protocol_sha256": "0ee5c7ea74eb32eceb3d30769e8f5e70d7ab0e851f1e40551bf574d84345ef99",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

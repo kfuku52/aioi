@@ -41,21 +41,18 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
         peak=std::max(peak,logits.back());
     }
     if(!std::isfinite(peak)) return "null";
-    auto partition=[](const Tree& t) {
-        auto tips=[&](auto&& self,NodeId id)->std::vector<std::string> {
-            if(t.nodes[id].leaf()) return {t.nodes[id].label};
-            std::vector<std::string> labels;for(auto child:t.nodes[id].children) {auto more=self(self,child);labels.insert(labels.end(),more.begin(),more.end());}
-            std::sort(labels.begin(),labels.end());return labels;
-        };
-        const auto& root=t.nodes[t.root];
-        if(root.leaf()) return std::vector<std::string>{root.label};
-        return std::min(tips(tips,root.children[0]),tips(tips,root.children[1]));
-    };
-    const auto chosen=partition(tree);double total=0;for(double ll:logits) total+=std::exp(ll-peak);
+    // RootCandidates preserves the endpoints of each unrooted edge. The
+    // input validator guarantees unique tip labels, so each edge is one split.
+    const auto& chosen=tree.nodes[tree.root].children;
+    double total=0;for(double ll:logits) total+=std::exp(ll-peak);
     double entropy=0,chosen_weight=0;std::ostringstream items;items<<std::setprecision(17);
     RootCandidates emitted(tree);std::size_t i=0;
     while(emitted.next()) {
-        const double weight=std::exp(logits[i]-peak)/total;const bool returned=partition(emitted.tree())==chosen;
+        const auto& candidate=emitted.tree();
+        const auto& ends=candidate.nodes[candidate.root].children;
+        const bool returned=ends==chosen ||
+            (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]);
+        const double weight=std::exp(logits[i]-peak)/total;
         if(weight>0) entropy-=weight*std::log(weight);if(returned) chosen_weight+=weight;
         if(i) items<<",";
         items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(emitted.tree(),false))<<",\"log_reconciliation\":"<<number(likelihoods[i]);

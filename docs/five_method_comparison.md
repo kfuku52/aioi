@@ -1,3 +1,23 @@
+## 条件付き根支持の高速化後（2026-11-14）
+
+20独立家族・112入力で5手法を再実行し、全560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前の実行物と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1816 | 11.26 |
+| GeneRax DTL | .0981 | .1879 | 11.31 |
+| aioi DL | .1336 | .2691 | 6.62 |
+| aioi DTL | .1046 | .2786 | 6.63 |
+| aioi DTLX | .0866 | .8765 | 8.21 |
+
+表は家族均等平均。常設条件では根支持を無効にしているため、
+高速化の効果は根支持を含む別の固定DL計測で測定した。
+[比較図](validation/root-edge-identity-20261114/standing-five-methods.png) ·
+[監査](validation/root-edge-identity-20261114/standing-audit.json) ·
+[家族別の計測値](validation/root-edge-identity-20261114/standing-observations.json.gz)
+
 ## 極短枝の遷移行列計算の高速化後（2026-11-14）
 
 20独立家族・112入力で5手法を再実行し、全560件が成功した。

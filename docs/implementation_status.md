@@ -1,3 +1,14 @@
+## Conditional root support edge identity (2026-11-14)
+
+Mark the returned root from the unrooted edge's endpoint IDs. The fixed-DL
+command with root support used 30.4% and 39.7% less CPU at 256 and 512 tips.
+The complete root distributions and all scientific fields matched in 18
+paired benchmark runs, the singleton and MAD checks, and two ordinary
+inferences. Release/reference passed 102/102, targeted ASan/UBSan passed
+4/4, and 560 fresh standing runs completed with the same scientific fields
+and digests in all 336 native runs.
+[Measurements](conditional_root_edge_identity_20261114.md).
+
 ## Short-branch uniformization setup (2026-11-14)
 
 The first term uses a scalar identity product. The matrix comparison
