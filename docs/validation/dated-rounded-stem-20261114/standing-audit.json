@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "e93105a",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/scaled-exposure-normalization/final-standing",
+  "actual_binary_sha256": "4801a53401054fa7398f158a49f87a72c0dd0f0fa0df89c107f03e5546a821df",
+  "protocol_sha256": "9bea8be3b35b43212a7db730c6143384a7e4ea4279ac466beef9c1e2e1c5d5b4",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

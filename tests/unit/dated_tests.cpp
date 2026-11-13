@@ -177,5 +177,18 @@ void scaled_undated() {
     }
     auto missing=s;missing.nodes[missing.nodes[missing.root].children[0]].length.reset();bool rejected=false;try{aioi::substitution_branch_weights(missing);}catch(const aioi::Error&){rejected=true;}expect(rejected,"Missing substitution branch rejected");
 }
+void rounded_stem() {
+    const auto s=aioi::parse_newick("(A:1,B:1);",true),g=aioi::parse_newick("(a,b);",false);
+    const auto t=times(s,1e-18);
+    const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"}};
+    for (const std::string origin : {"uniform","crown"}) {
+        const aioi::DatedDtl model(s,t,quality(s),mapping,{0,0,0},origin,true);
+        const double expected=origin=="crown"?0:std::log(t.stem/(2+t.stem));
+        close(model.evaluate(g).log_likelihood,expected,1e-13,"Positive root stem below crown resolution");
+        const auto branches=model.contemporaneous_branches();
+        expect(branches.size()==2&&branches.back()==std::vector<aioi::NodeId>{s.root},
+               "The short root stem has its own positive-duration epoch");
+    }
 }
-int main() {try {analytic();rare_ascertainment();dated_x_and_time();scaled_undated();std::cout<<checks<<" dated/scaled checks passed\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}
+}
+int main() {try {analytic();rare_ascertainment();dated_x_and_time();scaled_undated();rounded_stem();std::cout<<checks<<" dated/scaled checks passed\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}

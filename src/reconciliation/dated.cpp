@@ -51,7 +51,7 @@ struct DatedDtl::Impl {
     std::size_t n,samples=0,crown_sample=0;std::vector<double> age,rho,e,e_ext;
     std::map<std::string,std::size_t> leaf_index;
     std::vector<NodeId> order;
-    struct Epoch {double low,high,h;std::size_t offset,steps;std::vector<NodeId> active;};
+    struct Epoch {double low,high,duration,h;std::size_t offset,steps;std::vector<NodeId> active;};
     std::vector<Epoch> epochs;
     Impl(const Tree& s,const TimeMetadata& tm,const QualityResult& q,const std::map<std::string,std::string>& m,
         DtlParameters p,std::string o,bool c,double step):species(s),time(tm),quality(q),mapping(m),original(p),origin(std::move(o)),condition(c),max_step(step),n(s.nodes.size()),order(postorder(s)) {
@@ -67,21 +67,29 @@ struct DatedDtl::Impl {
             else if(species.nodes[id].children.size()!=2) unsupported("Dated solver requires binary species tree");
             for(auto ch:species.nodes[id].children) if(age[ch]>age[id]) invalid("Parent species age is younger than child");
         }
-        const double horizon=age[s.root]+tm.stem/tm.scale;
+        const double crown=age[s.root],stem=tm.stem/tm.scale;
+        const double horizon=crown+stem;
         if(!(tm.stem>=0&&std::isfinite(horizon)&&horizon>0)) invalid("Dated process requires a positive finite horizon");
         auto times=age;times.push_back(horizon);std::sort(times.begin(),times.end());times.erase(std::unique(times.begin(),times.end()),times.end());
         const double limit=std::min(step,hazard>0?.025/hazard:step);
-        for(std::size_t j=1;j<times.size();++j) {
-            Epoch ep{times[j-1],times[j],0,samples,0,{}};
-            const double count=std::ceil((ep.high-ep.low)/limit);
+        auto append_epoch=[&](Epoch ep) {
+            const double count=std::ceil(ep.duration/limit);
             if(count>200000||samples+count+1>1000000) throw Error(ExitCode::resource,"Dated time grid exceeds one million samples; use appropriate time/rate units");
-            ep.steps=static_cast<std::size_t>(count);ep.h=(ep.high-ep.low)/static_cast<double>(ep.steps);
-            for(NodeId id=0;id<n;++id) {const double top=id==s.root?horizon:age[*s.nodes[id].parent];if(age[id]<=ep.low&&top>ep.low) ep.active.push_back(id);}
-            if(ep.low==age[s.root]) crown_sample=samples;
+            ep.steps=static_cast<std::size_t>(count);ep.h=ep.duration/static_cast<double>(ep.steps);
+            if(ep.low==crown) crown_sample=samples;
             samples+=ep.steps+1;epochs.push_back(std::move(ep));
+        };
+        for(std::size_t j=1;j<times.size();++j) {
+            Epoch ep{times[j-1],times[j],times[j]-times[j-1],0,samples,0,{}};
+            for(NodeId id=0;id<n;++id) {const double top=id==s.root?horizon:age[*s.nodes[id].parent];if(age[id]<=ep.low&&top>ep.low) ep.active.push_back(id);}
+            append_epoch(std::move(ep));
         }
-        // Keep the older-side endpoint even with a zero stem.
-        if(tm.stem==0) {crown_sample=samples++;epochs.push_back({horizon,horizon,0,crown_sample,0,{s.root}});}
+        if(horizon==crown) {
+            // The older-side crown state is needed even if the stem is zero.
+            // A positive stem may be shorter than one ulp of the crown age.
+            if(stem>0) append_epoch({crown,crown,stem,0,samples,0,{s.root}});
+            else {crown_sample=samples++;epochs.push_back({crown,crown,0,0,crown_sample,0,{s.root}});}
+        }
         if(samples>std::numeric_limits<std::size_t>::max()/(2*n)) throw Error(ExitCode::resource,"Dated storage size overflow");
         e=extinction(false);e_ext=extinction(true);
         z=1-origin_value(e);
@@ -132,7 +140,7 @@ struct DatedDtl::Impl {
                 }
                 return d;
             };
-            volume+=static_cast<long double>(ep.high-ep.low)*ep.active.size();
+            volume+=static_cast<long double>(ep.duration)*ep.active.size();
             auto previous_slope=rhs(0,current);
             for(std::size_t j=0;j<ep.steps;++j) {
                 auto next=rk4(current,ep.h,rhs);
@@ -216,7 +224,7 @@ struct DatedDtl::Impl {
         if(origin=="crown") return at(f,crown_sample,species.root);
         long double sum=0,volume=0;
         for(const auto& ep:epochs) for(auto id:ep.active) {
-            volume+=ep.high-ep.low;
+            volume+=ep.duration;
             for(std::size_t j=0;j<ep.steps;++j) {
                 const auto k=ep.offset+j;
                 sum+=ep.h*(at(f,k,id)+at(f,k+1,id))/2+ep.h*ep.h*(f[2*n*k+n+id]-f[2*n*(k+1)+n+id])/12;
@@ -273,7 +281,14 @@ std::string DatedDtl::numerical_diagnostics() const {
     const auto& p=*impl_;std::ostringstream out;out<<std::setprecision(17)<<"{\"method\":\"RK4_cubic_Hermite_branch_time_integral\",\"time_samples\":"<<p.samples<<",\"stored_species_time_states\":"<<p.n*p.samples<<",\"active_species_time_states\":";
     std::size_t active=0;for(const auto& ep:p.epochs) active+=ep.active.size()*(ep.steps+1);
     out<<active<<",\"max_step_internal\":"<<p.max_step<<",\"hazard_step_ceiling\":0.025,\"event_count_truncation\":false,\"finite_process_condition\":\"finite_horizon_finite_nonnegative_rates\",\"rates_internal\":{\"duplication\":"<<p.rates.duplication<<",\"transfer\":"<<p.rates.transfer<<",\"loss\":"<<p.rates.loss<<"},\"epochs\":[";
-    for(std::size_t j=0;j<p.epochs.size();++j) {const auto& ep=p.epochs[j];if(j) out<<",";out<<"{\"low_internal\":"<<ep.low<<",\"high_internal\":"<<ep.high<<",\"steps\":"<<ep.steps<<",\"branches\":[";for(std::size_t k=0;k<ep.active.size();++k) {if(k) out<<",";out<<ep.active[k];}out<<"]}";}
+    for(std::size_t j=0;j<p.epochs.size();++j) {
+        const auto& ep=p.epochs[j];if(j) out<<",";
+        out<<"{\"low_internal\":"<<ep.low<<",\"high_internal\":"<<ep.high;
+        if(ep.low==ep.high&&ep.steps) out<<",\"duration_internal\":"<<ep.duration;
+        out<<",\"steps\":"<<ep.steps<<",\"branches\":[";
+        for(std::size_t k=0;k<ep.active.size();++k) {if(k) out<<",";out<<ep.active[k];}
+        out<<"]}";
+    }
     return out.str()+"]}";
 }
 std::vector<double> substitution_branch_weights(const Tree& s) {

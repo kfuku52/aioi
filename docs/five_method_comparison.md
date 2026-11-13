@@ -1,3 +1,25 @@
+## 時間付きDTLの極小根幹を修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1842 | 11.26 |
+| GeneRax DTL | .0981 | .1867 | 11.31 |
+| aioi DL | .1336 | .2696 | 6.63 |
+| aioi DTL | .1046 | .2781 | 6.65 |
+| aioi DTLX | .0866 | .8758 | 8.22 |
+
+表は家族均等平均。この比較では非時間モデルの回帰を確認した。
+極小根幹の時間付きDTLは独立した解析解で照合した。
+[比較図](validation/dated-rounded-stem-20261114/standing-five-methods.png) ·
+[監査](validation/dated-rounded-stem-20261114/standing-audit.json) ·
+[家族別の計測値](validation/dated-rounded-stem-20261114/standing-observations.json.gz) ·
+[極小根幹の検証](dated_rounded_stem_20261114.md)
+
 ## 枝長に比例する調停重みの正規化を修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

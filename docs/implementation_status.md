@@ -1,3 +1,15 @@
+## Dated root stem below crown resolution (2026-11-14)
+
+Keep an explicit integration interval when adding a positive stem to the
+crown rounds to the crown itself. The solver retains the older-side crown
+state and integrates the stem for the uniform branch-time origin. The
+zero-rate analytic reference matched 144/144 cases and 24 control outputs
+matched the baseline. Both ordinary search replays matched. Release/reference
+passed 102/102 and targeted ASan/UBSan passed 2/2. All 560 fresh standing runs
+passed with identical scientific results and input digests for the 336 native
+runs.
+[Validation and reproduction](dated_rounded_stem_20261114.md).
+
 ## Extreme scales in undated branch exposures (2026-11-14)
 
 Normalize on a unit scale when the non-root substitution-length mean
