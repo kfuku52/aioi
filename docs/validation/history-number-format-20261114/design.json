@@ -1,0 +1,7 @@
+{
+  "baseline": "579ceb6",
+  "failure": "The public representative-history document writer formats doubles using the global C++ numeric locale. A decimal-comma locale produces invalid JSON such as branch_length:0,25.",
+  "change": "Use the existing locale-independent Json::dump double path in the representative-history writer only. Preserve explicit nonfinite errors, all raw classic JSON bytes, and downstream canonical outputs.",
+  "validation": "Development decimal comma reproduction. Independent 96 native tree/history inputs with actual traceback across undated DL, DLX, DTL and DTLX, generated with fixed seeds, varied tree lengths, rates, detection and eta. Serialize the same history under classic and decimal-comma/grouping locale, independently parse and compare bytes, numerical fields, H/R and X blocks. Confirm both paths reject nonfinite scores. Record paired process wall/CPU/RSS for identical serialization workloads, without setting a speed gate for this correctness change. Ordinary CLI pairs, Release/reference, targeted ASan/UBSan and fresh standing 560 with exact audited science and inventories.",
+  "gate": "Every classic byte matches baseline. Every candidate localized document equals classic and parses independently with matching scientific values. Preserve explicit exit and nonfinite message. Standing and native reference must pass."
+}

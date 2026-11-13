@@ -9,8 +9,16 @@
 #include <set>
 #include <algorithm>
 #include <iomanip>
+#include <locale>
 namespace {
 void require(bool b,const char* m){if(!b)throw std::runtime_error(m);}
+struct DecimalComma : std::numpunct<char> {
+    char do_decimal_point() const override {return ',';}
+};
+struct RestoreLocale {
+    std::locale previous;
+    ~RestoreLocale() {std::locale::global(previous);}
+};
 std::map<unsigned,std::vector<std::string>> cache;
 std::vector<std::string> trees(unsigned mask){if(cache.contains(mask))return cache[mask];std::vector<std::string> out;if((mask&(mask-1))==0){unsigned i=0;while((1U<<i)!=mask)++i;out.push_back("g"+std::to_string(i));}else{auto first=mask&(~mask+1);for(unsigned left=(mask-1)&mask;left;left=(left-1)&mask){auto right=mask^left;if(!right||!(left&first))continue;for(auto a:trees(left))for(auto b:trees(right))out.push_back("("+a+","+b+")");}}return cache[mask]=out;}
 }
@@ -55,6 +63,14 @@ std::size_t cases=0,blocks=0,transfers=0;double max_error=0;
   quality.species["A"].detection=1e-14;try{aioi::UndatedDtl unsafe(species,quality,map,{.9,0,0});throw std::runtime_error("accepted unresolved ascertainment precision");}catch(const aioi::Error& e){require(e.code()==aioi::ExitCode::numerical,"wrong precision exit");}}
  // Emit one native wire fixture for independent exact development reference.
  auto s=aioi::parse_newick("(A,B);",true),g=aioi::parse_newick("((g0,g1),g2);",false);aioi::QualityResult q;q.species["A"].detection=.3;q.species["B"].detection=.7;std::map<std::string,std::string> m{{"g0","A"},{"g1","B"},{"g2","A"}};aioi::DtlParameters p{.1,.2,.3};auto r=aioi::traceback_history(s,q,m,p,"uniform",true,g,.67);
+ {
+  const auto expected=aioi::history_document_json(s,g,r,p,"uniform",true,.67,"DTLX");
+  const RestoreLocale locale{std::locale::global(std::locale(std::locale::classic(),new DecimalComma))};
+  const auto localized=aioi::history_document_json(s,g,r,p,"uniform",true,.67,"DTLX");
+  require(localized==expected,"History document depends on the numeric locale");
+  require(aioi::parse_json(localized).at("kind").string()=="reconciliation_document",
+          "Localized history document is invalid JSON");
+ }
  auto bad=r;bad.events.pop_back();try{aioi::replay_history(s,q,m,p,"uniform",true,g,.67,bad);throw std::runtime_error("accepted missing event");}catch(const aioi::Error&){}
  // Malformed public wire payloads must reject before indexed access.
  for(unsigned mutation=0;mutation<4;++mutation){auto malformed=r;if(mutation==0)malformed.origin=aioi::absent_node;else if(mutation==1)malformed.events[0].gene=aioi::absent_node;else if(mutation==2){aioi::HistoryBlock b;b.source=aioi::absent_node;malformed.blocks.push_back(b);}else malformed.events[0].kind=static_cast<aioi::HistoryKind>(999);

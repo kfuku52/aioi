@@ -1,13 +1,15 @@
 #include "aioi/history.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/error.hpp"
+#include "aioi/json.hpp"
 #include <algorithm>
-#include <iomanip>
-#include <sstream>
 #include <cmath>
 namespace aioi {
 namespace {
-std::string number(double x){if(!std::isfinite(x))throw Error(ExitCode::numerical,"Nonfinite document number");std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
+std::string number(double x) {
+    if (!std::isfinite(x)) throw Error(ExitCode::numerical,"Nonfinite document number");
+    return Json(x).dump();
+}
 std::string tree(const Tree& t,const std::vector<std::string>& ids,const std::string& name,const std::string& unit){auto order=detail::derivation_postorder(t);std::sort(order.begin(),order.end(),[&](auto a,auto b){return ids[a]<ids[b];});std::string out="{\"id\":"+json_string(name)+",\"root\":"+json_string(ids[t.root])+",\"branch_length_unit\":"+json_string(unit)+",\"nodes\":[";for(auto id:order){if(out.back()!= '[')out+=",";out+="{\"id\":"+json_string(ids[id])+",\"label\":"+json_string(t.nodes[id].label)+",\"branch_length\":"+(t.nodes[id].length?number(*t.nodes[id].length):"null")+",\"children\":[";auto c=t.nodes[id].children;std::sort(c.begin(),c.end(),[&](auto a,auto b){return ids[a]<ids[b];});for(auto child:c){if(out.back()!='[')out+=",";out+=json_string(ids[child]);}out+="]}";}return out+"]}";}
 }
 std::string history_document_json(const Tree& s,const Tree& g,const History& r,DtlParameters p,const std::string& origin,bool cond,double eta,const std::string& model){

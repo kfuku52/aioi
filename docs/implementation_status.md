@@ -1,3 +1,15 @@
+## Numeric locale in representative history JSON (2026-11-14)
+
+Use the existing JSON double formatter for representative history documents.
+All 96 independent DL/DLX/DTL/DTLX documents matched the classic baseline
+bytes under both tested locales. The prior decimal-comma locale broke parsing
+for all 96. The panel exercised duplication, transfer and X1 output. Explicit
+nonfinite rejection remained identical. Both ordinary search replays matched.
+Release/reference passed 102/102, targeted ASan/UBSan passed 3/3, and the
+560 fresh standing runs passed with matching science and digests for all
+336 native runs.
+[Validation and reproduction](history_number_format_20261114.md).
+
 ## Dated root stem below crown resolution (2026-11-14)
 
 Keep an explicit integration interval when adding a positive stem to the

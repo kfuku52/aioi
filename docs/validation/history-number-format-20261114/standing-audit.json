@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "579ceb6",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/dated-rounded-stem/standing",
+  "actual_binary_sha256": "20b17b997d67b903dfefa39bf43b85b02ab620556455081fa5fc7843432db66d",
+  "protocol_sha256": "f2caf69f5d1d4d535a6c724836cb44c9964551b45662d0ae1264af8d6bce789e",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}
