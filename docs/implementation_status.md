@@ -1,3 +1,14 @@
+## Numeric locale in input validation JSON (2026-11-14)
+
+Serialize validation reports and time metadata with the classic C++ locale.
+With a decimal-comma and thousands-separator locale, all 120 independent
+reports now parse and match their classic baseline bytes. All 120 baseline
+reports failed to parse in that locale. Dated validation CLI bytes and both
+ordinary searches matched. Release/reference passed 102/102, targeted
+ASan/UBSan passed 2/2, and all 560 fresh standing runs passed, with exact
+science and input hashes for all 336 native runs.
+[Validation and reproduction](validation_numeric_locale_20261114.md).
+
 ## Dated ascertainment at subnormal detection (2026-11-14)
 
 Scale the nonempty-observation calculation before weighting by branch time

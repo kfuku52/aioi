@@ -1,5 +1,6 @@
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
+#include "aioi/json.hpp"
 #include <bit>
 #include <chrono>
 #include <cmath>
@@ -7,10 +8,20 @@
 #include <fstream>
 #include <functional>
 #include <iostream>
+#include <locale>
 #include <stdexcept>
 #include <tuple>
 
 namespace {
+struct DecimalComma : std::numpunct<char> {
+    char do_decimal_point() const override { return ','; }
+    char do_thousands_sep() const override { return '.'; }
+    std::string do_grouping() const override { return "\3"; }
+};
+struct RestoreLocale {
+    std::locale previous;
+    ~RestoreLocale() { std::locale::global(previous); }
+};
 int passed = 0, failed = 0;
 void require(bool condition, const std::string& message = "contract mismatch") {
     if (!condition) throw std::runtime_error(message);
@@ -160,6 +171,20 @@ int main() {
     test("unknown mapping species",[] { Fixture f; f.write("mapping.tsv","gene\tspecies\na\tA\nb\tC\n"); reject(ExitCode::input,[&]{aioi::validate_inputs(f.options);}); });
     test("numeric species lengths do not imply time",[] { Fixture f; const auto r=aioi::validate_inputs(f.options); require(r.dtl_mode=="undated" && !r.crown_height); });
     test("time auto and stem default",[] { Fixture f; f.options.species_units="time"; const auto r=aioi::validate_inputs(f.options); require(r.dtl_mode=="dated"); near(*r.stem_length,1); });
+    test("validation numbers are independent of the numeric locale",[] {
+        Fixture f;
+        f.write("species.nwk","(A:.25,B:.25)ROOT;");
+        f.options.species_units="time";
+        f.options.default_detection=.75;
+        auto report=aioi::validate_inputs(f.options);
+        report.alignment.sites=1234;
+        const auto expected=aioi::validation_json(report);
+        const RestoreLocale locale{std::locale::global(std::locale(std::locale::classic(),new DecimalComma))};
+        const auto localized=aioi::validation_json(report);
+        require(localized==expected);
+        const auto json=aioi::parse_json(localized);
+        require(json.at("sites").number()==1234&&json.at("crown_height").number()==.25);
+    });
     test("crown and default stem use the maximum path in either child order",[] {
         Fixture f;
         f.options.species_units="time";

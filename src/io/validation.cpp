@@ -5,6 +5,7 @@
 #include <cmath>
 #include <iomanip>
 #include <functional>
+#include <locale>
 #include <set>
 #include <sstream>
 
@@ -132,12 +133,15 @@ std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
     std::vector<std::vector<std::string>> clades(tree.nodes.size());
     std::function<void(NodeId)> labels=[&](NodeId id) {if(tree.nodes[id].leaf()) clades[id]={tree.nodes[id].label};else for(auto c:tree.nodes[id].children) {labels(c);clades[id].insert(clades[id].end(),clades[c].begin(),clades[c].end());}std::sort(clades[id].begin(),clades[id].end());};labels(tree.root);
     auto branch_id=[&](NodeId id) {std::string key="species:[";for(std::size_t j=0;j<clades[id].size();++j) {if(j) key+=",";key+=json_string(clades[id][j]);}return key+"]";};
-    std::ostringstream out;out<<std::setprecision(17)<<"{\"source\":"<<json_string(t.source)<<",\"unit_label\":"<<json_string(t.unit_label)<<",\"original_units_per_internal_unit\":"<<t.scale<<",\"stem_original\":"<<t.stem<<",\"stem_internal\":"<<t.stem/t.scale<<",\"node_ages\":[";
+    std::ostringstream out;
+    out.imbue(std::locale::classic());
+    out<<std::setprecision(17)<<"{\"source\":"<<json_string(t.source)<<",\"unit_label\":"<<json_string(t.unit_label)<<",\"original_units_per_internal_unit\":"<<t.scale<<",\"stem_original\":"<<t.stem<<",\"stem_internal\":"<<t.stem/t.scale<<",\"node_ages\":[";
     for(NodeId i=0;i<t.ages.size();++i) {if(i) out<<",";out<<"{\"node_index\":"<<i<<",\"branch_id\":"<<json_string(branch_id(i))<<",\"input_label\":"<<json_string(tree.nodes[i].label)<<",\"age_original\":"<<t.ages[i]<<",\"age_internal\":"<<t.ages[i]/t.scale<<"}";}
     out<<"],\"epochs_original\":[";for(std::size_t i=0;i<t.epochs.size();++i) {if(i) out<<",";out<<t.epochs[i];}return out.str()+"]}";
 }
 std::string validation_json(const ValidationReport& report) {
     std::ostringstream out;
+    out.imbue(std::locale::classic());
     out << std::setprecision(17);
     out << "{\n  \"software_name\": \"aioi\",\n  \"software_version\": \"0.1.33-dev\",\n  \"schema_version\": \"0.1.0\",\n  \"model_id\": " << json_string("validation:" + report.model.text + ":" + report.reconciliation + ":" + report.dtl_mode);
     out << ",\n  \"report_kind\": \"validation\",\n  \"status\": \"valid\",\n  \"validation_scope\": \"input_and_model_syntax\",\n  \"analysis_supported\": false,\n";

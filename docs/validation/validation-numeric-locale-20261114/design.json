@@ -1,0 +1,7 @@
+{
+  "baseline":"ac7718d",
+  "repro":"Public validation_json/time_metadata_json use streams that inherit decimal comma and thousands grouping. The development fixture emits crown_height 0,25 and sites 1.234 instead of the intended scalar values.",
+  "change":"Bind the two serialization streams to the standard C++ classic locale. Preserve existing precision, order and raw output bytes under the classic locale.",
+  "independent":"Seed 160540621; serialize 120 native validation reports combining 2–9 tips, power-of-two ages, fractional stems, decimal detection and counts >=1000. Compare independent JSON parsing, counts, time and detection values and byte-identical output under both locales. Verify normal CLI with both dated validation and ordinary inference.",
+  "gate":"Candidate localized bytes equal classic baseline in each case. All classic output bytes remain identical. Measure paired wall, CPU and RSS. Release/reference, ASan/UBSan input and dated contract, ordinary replay and fresh 560 standing with exact science and inventory."
+}

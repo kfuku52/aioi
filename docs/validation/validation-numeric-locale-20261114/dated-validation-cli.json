@@ -1,0 +1,31 @@
+{
+  "software_name": "aioi",
+  "software_version": "0.1.33-dev",
+  "schema_version": "0.1.0",
+  "model_id": "validation:JC:DTLX:dated",
+  "report_kind": "validation",
+  "status": "valid",
+  "validation_scope": "input_and_model_syntax",
+  "analysis_supported": false,
+  "datatype": "dna",
+  "model": "JC",
+  "resolved_frequency_mode": "",
+  "species_count": 2,
+  "sequence_count": 2,
+  "alignment_columns": 8,
+  "sites": 8,
+  "gene_tree_rooting": "rooted",
+  "species_units": "time",
+  "dtl_mode": "dated",
+  "crown_height": 1,
+  "time_metadata": {"source":"ultrametric-time-branches","unit_label":"relative-time","original_units_per_internal_unit":1,"stem_original":0.25,"stem_internal":0.25,"node_ages":[{"node_index":0,"branch_id":"species:[\"A\",\"B\"]","input_label":"","age_original":1,"age_internal":1},{"node_index":1,"branch_id":"species:[\"A\"]","input_label":"A","age_original":0,"age_internal":0},{"node_index":2,"branch_id":"species:[\"B\"]","input_label":"B","age_original":0,"age_internal":0}],"epochs_original":[0,1,1.25]},
+  "stem_length": 0.25,
+  "observation_mode": "explicit-default",
+  "species_quality": [
+    {"species": "A", "detection_prob": 0.75, "selected_from": "default-detection", "source": "unknown", "supplied": {}},
+    {"species": "B", "detection_prob": 0.75, "selected_from": "default-detection", "source": "unknown", "supplied": {}}
+  ],
+  "warnings": [
+    "M0 validates input and model syntax only; likelihood, reconciliation and inference are not implemented"
+  ]
+}

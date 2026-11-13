@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "ac7718d",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/dated-rare-detection/standing",
+  "actual_binary_sha256": "01d5429ca3944a4b4d2d6c18f8f313b6c241742675007ba849e9ee3881386f7c",
+  "protocol_sha256": "6dadf3628341aff23fb5edf881561559a584d9a855d64a5cd0b1567e105a5ce6",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

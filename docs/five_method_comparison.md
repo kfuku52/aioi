@@ -1,3 +1,24 @@
+## 入力検証JSONの数値書式を固定後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが基準版と一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .3725 | 11.29 |
+| GeneRax DTL | .0981 | .3744 | 11.34 |
+| aioi DL | .1336 | .3594 | 6.72 |
+| aioi DTL | .1046 | .3713 | 6.72 |
+| aioi DTLX | .0866 | 1.1165 | 8.35 |
+
+表は家族均等平均。数値ロケールの修正は別の独立120件で確認した。
+[比較図](validation/validation-numeric-locale-20261114/standing-five-methods.png) ·
+[監査](validation/validation-numeric-locale-20261114/standing-audit.json) ·
+[家族別の計測値](validation/validation-numeric-locale-20261114/standing-observations.json.gz) ·
+[入力検証JSONの検証](validation_numeric_locale_20261114.md)
+
 ## 時間付き調停の極小検出率を修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
