@@ -1,0 +1,16 @@
+{
+  "shapes": 501,
+  "categories": [
+    1,
+    4,
+    8,
+    32,
+    128,
+    1024
+  ],
+  "category_doubles": 599697,
+  "sha256": {
+    "before": "957340df181574be14f1aa05719ee170554247bc7b427ffc439349f472ae955f",
+    "after": "957340df181574be14f1aa05719ee170554247bc7b427ffc439349f472ae955f"
+  }
+}

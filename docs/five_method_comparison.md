@@ -1,3 +1,22 @@
+## ガンマ分位点計算の高速化後（2026-11-14）
+
+20独立家族・112入力を同じ常設条件で再実行し、5手法の計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹・RFは全件、
+aioiの尤度・調停状態・探索軌跡は336件すべてで前の実行物と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1816 | 11.27 |
+| GeneRax DTL | .0981 | .1869 | 11.31 |
+| aioi DL | .1336 | .2672 | 6.70 |
+| aioi DTL | .1046 | .2759 | 6.73 |
+| aioi DTLX | .0866 | .8668 | 8.21 |
+
+表は家族均等平均。常設比較のJC入力にはガンマ分位点計算がない。
+[比較図](validation/gamma-quantile-20261114/standing-five-methods.png) ·
+[監査](validation/gamma-quantile-20261114/standing-audit.json) ·
+[家族別の計測値](validation/gamma-quantile-20261114/standing-observations.json.gz)
+
 ## SHA-256の省メモリ化後（2026-11-14）
 
 新しい実行物で20独立家族・112入力を同じ常設条件で再計測した。

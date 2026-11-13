@@ -1,3 +1,14 @@
+## Exact Gamma quantile termination (2026-11-14)
+
+Log-space bisection stops when its rounded midpoint cannot change the selected
+bound. The before/after category rates matched bit for bit across 599,697
+values, and all four ordinary Gamma inference pairs returned identical
+scientific outputs and search traces. The LG model-construction CPU ratios
+were 0.616 for G4, 0.591 for G32 and 0.618 for G1024. Reference-enabled
+Release CTest passed 102/102, and targeted ASan/UBSan passed 3/3 on macOS.
+The standing comparison succeeded in all 560 fresh runs and preserved the
+native science in all 336 rows. [Measurements](gamma_quantile_20261114.md).
+
 ## Family-specific amino-acid frequencies screen (2026-11-14)
 
 All 48 fixed-tree development conditions produced finite held-out scores.

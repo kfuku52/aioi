@@ -191,7 +191,15 @@ double gamma_quantile(double a,double p) {
     // Quantiles for small shape can be far below 1e-100. Linear bisection
     // cannot resolve them reliably; bracket in log x instead.
     double lo=std::log(std::numeric_limits<double>::denorm_min()),hi=std::log(upper);
-    for(int k=0;k<100;++k) {const double mid=(lo+hi)/2;if(gamma_cdf(a,std::exp(mid))<p) lo=mid;else hi=mid;}
+    for(int k=0;k<100;++k) {
+        const double mid=(lo+hi)/2;
+        const bool below=gamma_cdf(a,std::exp(mid))<p;
+        // Once the rounded midpoint leaves its selected bound unchanged,
+        // all remaining iterations would evaluate that same point.
+        auto& bound=below?lo:hi;
+        if(mid==bound) break;
+        bound=mid;
+    }
     return std::exp((lo+hi)/2);
 }
 void eigensystem(Substitution& s) {

@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "710493b",
+  "candidate": "End log-Gamma-quantile bisection when its midpoint equals either representable endpoint. Return the same final midpoint and exponential as the existing 100-iteration loop. Do not change CDF, bracket, iterations cap, model, tolerance or scoring.",
+  "baseline": "Isolated LG model construction in freshly built Release library at 10000 G4 and 2000 G32 constructions. Prior observations 0.401 and 0.950 seconds. Every quantile currently evaluates the CDF 100 times even after the floating-point bracket reaches adjacent values.",
+  "screen": "Same C++ compiler and build flags, six alternating pairs per G4, G32 and G1024, first pair warmup. Record model checksum, actual CPU/wall/RSS. Compare complete category-rate bit patterns for 501 shapes across .01-100, plus the existing extreme-shape reference tests.",
+  "gate": "All category bits and full scientific outputs exact. At least 20% median CPU savings for both G4 and G32 setup, no material RSS increase. Run ordinary inference checks on pre-frozen G4/G4+I AA and DNA cases, then native/reference CTest, ASan/UBSan and standing five-method suite with actual binary."
+}
