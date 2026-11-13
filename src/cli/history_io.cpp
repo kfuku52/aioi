@@ -9,12 +9,37 @@
 #include <fstream>
 #include <iostream>
 #include <set>
-#include <functional>
 #include <unistd.h>
 namespace aioi {
 namespace {
 std::string saved_tree_newick(const Tree& tree) {
- std::function<std::string(NodeId)> visit=[&](NodeId id){const auto& node=tree.nodes[id];std::string out;if(!node.leaf()){std::vector<std::string> children;for(auto c:node.children)children.push_back(visit(c));out="(";for(auto child:children){if(out.size()>1)out+=",";out+=child;}out+=")";}if(!node.label.empty()){out+="'";for(char c:node.label){out+=c;if(c=='\'')out+="'";}out+="'";}if(node.length)out+=":"+Json(*node.length).dump();return out;};return visit(tree.root)+";";
+ std::string out;
+ auto visit=[&](auto&& self,NodeId id)->void {
+  const auto& node=tree.nodes[id];
+  if(!node.leaf()) {
+   out+='(';
+   for(std::size_t i=0;i<node.children.size();++i) {
+    if(i) out+=',';
+    self(self,node.children[i]);
+   }
+   out+=')';
+  }
+  if(!node.label.empty()) {
+   out+='\'';
+   for(char c:node.label) {
+    out+=c;
+    if(c=='\'') out+='\'';
+   }
+   out+='\'';
+  }
+  if(node.length) {
+   out+=':';
+   out+=Json(*node.length).dump();
+  }
+ };
+ visit(visit,tree.root);
+ out+=';';
+ return out;
 }
 }
 Json fixed_history_state(const Tree& s,const Tree& g,const QualityResult& q,const std::map<std::string,std::string>& mapping,DtlParameters p,const std::string& origin,bool cond,double eta,const std::string& model,double score,const std::string& units){

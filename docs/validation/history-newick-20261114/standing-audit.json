@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "0b45a08",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/edge-asrv-overflow/standing",
+  "actual_binary_sha256": "0e7f8cd75fa7139eca9ac14945fe9015b71aed8324caf29e30341539a53705d2",
+  "protocol_sha256": "6dfeb5d28ce6f677cb5788fd82ec5b5671fd825d7a0b250cdd28fae9d6d13c4d",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

@@ -1,0 +1,8 @@
+{
+  "baseline": "0b45a08",
+  "observed": "Native sample during 8192-tip fixed_history_state shows saved_tree_newick, recursive string copying and numeric stream work. The serializer currently builds per-node child strings and copies them again before appending to parent.",
+  "candidate": "Append saved Newick into one string in the original child order. Keep labels, numeric serialization, optional lengths, root length and the state digest contract.",
+  "development": "Use a 64-tip balanced tree and 1024 tips for measurement.",
+  "holdout": "Use seeded 4096- and 8192-tip trees with variable lengths, quoted labels, internal labels, and absent lengths. Require exact Newick, state and digest bytes. Seven serial AB/BA timed pairs after one warmup; measure wall CPU RSS for fixed state construction. Require >=12 percent paired CPU reduction on both holdouts, no >5 percent CPU or RSS regression. Verify large fixed DL whole command with existing separate tree set, two ordinary replays, full Release/reference and targeted ASan. Complete fresh standing 560 and compare exact science before commit.",
+  "note": "No whole-command timing claim from serializer-only timing."
+}

@@ -1,3 +1,24 @@
+## 履歴保存用Newickの高速化後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1808 | 11.26 |
+| GeneRax DTL | .0981 | .1855 | 11.31 |
+| aioi DL | .1336 | .2657 | 6.57 |
+| aioi DTL | .1046 | .2756 | 6.61 |
+| aioi DTLX | .0866 | .8621 | 8.34 |
+
+表は家族均等平均。大規模樹の履歴保存は別の対応計測で評価した。
+[比較図](validation/history-newick-20261114/standing-five-methods.png) ·
+[監査](validation/history-newick-20261114/standing-audit.json) ·
+[家族別の計測値](validation/history-newick-20261114/standing-observations.json.gz) ·
+[履歴保存の計測](history_newick_serialization_20261114.md)
+
 ## FreeRate枝尤度の数値修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

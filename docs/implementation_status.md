@@ -1,3 +1,13 @@
+## Newick serialization for history state (2026-11-14)
+
+Append saved Newick to one string in the original child order. State construction
+used 28.8% and 27.1% less CPU on two independent 4096- and 8192-tip trees.
+The corresponding fixed-DL command controls used 5.2% and 4.6% less CPU.
+Saved state bytes and digests matched. Two ordinary searches matched as well.
+Release/reference passed 102/102 and targeted ASan/UBSan passed 4/4. All
+560 fresh standing runs passed with exact scientific outputs in all 336 native runs.
+[Measurements and reproduction](history_newick_serialization_20261114.md).
+
 ## FreeRate edge exponent overflow (2026-11-14)
 
 Combine branch length and category rate first when eigenvalue times length
