@@ -1,0 +1,7 @@
+{
+  "baseline": "e460452",
+  "development_evidence": "A two-second native sample of Release aioi_dated_tests shows repeated allocation and free beneath DatedDtl::Impl::inside's ODE derivative. The three interpolation vectors have lifetime of one derivative call, though only the current epoch's active entries are read after overwriting.",
+  "candidate": "Reuse the three interpolation vectors across derivative calls within each inside calculation. Retain derivative-vector return, numerical formulas and operation order.",
+  "independent": "Use a separate seeded fixed-DTL/DTLX native evaluation panel of 12, 24 and 48 species, balanced and random species shapes, 1 and 1.5 genes/species, mixed detection, and varied positive transfer/duplication/loss and eta. Repeat serially five times, alternating process order, holding grid and thread count constant. Compare reported likelihood, ascertainment, biological/observed extinction digest and exact numerical grid. Run paired ordinary CLI searches including representative history and event outputs.",
+  "gate": "Require exact numerical outputs for all cases. Median process CPU at most 0.92 of baseline at both 24 and 48 species, at most 1.03 at 12 species, and no peak RSS regression above 5 percent. Do not interpret timing while another candidate or large test is active. If adopted run Release/reference, targeted ASan/UBSan, and fresh 560 standing with actual binary and exact matched inventory."
+}

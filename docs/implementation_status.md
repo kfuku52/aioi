@@ -1,3 +1,14 @@
+## Dated inside interpolation workspace (2026-11-14)
+
+Reuse the interpolation buffers across derivative calls within each dated
+inside calculation. All 12 independent fixed-tree DTL/DTLX cases matched
+likelihoods, extinction checksums, ascertainment, and grid diagnostics exactly.
+CPU decreased by 38.0% at 24 species and 29.1% at 48 species, with peak RSS
+within 0.2%. Both dated CLI and both ordinary search pairs matched. Release and
+reference passed 102/102, targeted ASan/UBSan passed 2/2, and all 560 standing runs
+passed with identical scientific outputs and input hashes in 336 native runs.
+[Validation and reproduction](dated_inside_workspace_20261114.md).
+
 ## Numeric locale in representative history JSON (2026-11-14)
 
 Use the existing JSON double formatter for representative history documents.

@@ -186,6 +186,7 @@ struct DatedDtl::Impl {
     }
     std::vector<double> inside(const std::string* sp,const Inside* u,const Inside* v) const {
         std::vector<double> out(2*n*samples),current(n,0);
+        std::vector<double> ev(n),uv(n),vv(n);
         for(const auto& ep:epochs) {
             // Child endpoints are on the younger side. Postorder folds chains
             // of simultaneous binary speciations without positive-duration edges.
@@ -198,7 +199,7 @@ struct DatedDtl::Impl {
                 }
             }
             auto rhs=[&](std::size_t j,double x,const std::vector<double>& y) {
-                std::vector<double> d(n,0),ev(n),uv(n),vv(n);double se=0,sy=0,su=0,sv=0;
+                std::vector<double> d(n,0);double se=0,sy=0,su=0,sv=0;
                 for(auto id:ep.active) {
                     ev[id]=ep.steps?interpolate(e,ep,j,id,x):at(e,ep.offset,id);se+=ev[id];sy+=y[id];
                     if(u) {uv[id]=ep.steps?interpolate(u->values,ep,j,id,x):at(u->values,ep.offset,id);vv[id]=ep.steps?interpolate(v->values,ep,j,id,x):at(v->values,ep.offset,id);su+=uv[id];sv+=vv[id];}
