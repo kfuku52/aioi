@@ -83,6 +83,20 @@ void sequence_tests() {
             }
         }
     }
+    aioi::SubstitutionParameters wide_rates;
+    wide_rates.free_rate_rates={1e-308,1.1};
+    wide_rates.free_rate_weights={.1,1.};
+    const auto free_rate=aioi::make_substitution(aioi::parse_model("JC+R2",aioi::Datatype::dna),
+                                                 aioi::Datatype::dna,wide_rates);
+    auto long_tree=tree;
+    const auto long_edge=tree.nodes[tree.root].children.front();
+    aioi::SequenceLikelihood free_backend(a,free_rate);
+    const auto profile=free_backend.edge_likelihood(tree,long_edge);
+    long_tree.nodes[long_edge].length=1.4e308;
+    const auto long_score=free_backend.evaluate(long_tree);
+    close(profile.evaluate(1.4e308),long_score,1e-10,"FreeRate edge avoids intermediate overflow");
+    close(profile.derivatives(1.4e308)[0],long_score,1e-10,"FreeRate derivative score avoids intermediate overflow");
+
     const auto jc=aioi::make_substitution(aioi::parse_model("JC+G4",aioi::Datatype::dna),aioi::Datatype::dna);
     const double decay=std::exp(-4*.3/3);const auto p=jc.transition(.3);close(p[0],.25+.75*decay,1e-14,"JC diagonal");close(p[1],.25-.25*decay,1e-14,"JC off diagonal");
     double previous=0;for(unsigned i=1;i<=4;++i) {const double x=i==4?0:-std::log(1-i/4.0);const double cdf=i==4?1:1-(x+1)*std::exp(-x);close(jc.rates[i-1],4*(cdf-previous),1e-12,"Gamma bin conditional mean");previous=cdf;}

@@ -1347,12 +1347,22 @@ void EdgeLikelihood::prepare_mixture() {
         }
     }
 }
+namespace {
+double edge_decay(double eigenvalue,double length,double rate) {
+    const double exponent_per_rate=eigenvalue*length;
+    // A small category rate can keep the effective distance finite even
+    // when the unscaled product overflows.
+    if(rate<1 && std::isinf(exponent_per_rate))
+        return std::exp(eigenvalue*(length*rate));
+    return std::exp(exponent_per_rate*rate);
+}
+}
 double EdgeLikelihood::evaluate(double length) const {
     MemoryBudget::poll();
     TimingScope timing(TimingPhase::edge_evaluate);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
     const auto& s=substitution;const auto n=s.states;const auto categories=s.rates.size();std::vector<double> decay(categories*n);
-    for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
+    for(std::size_t cat=0;cat<categories;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);
     std::vector<std::vector<double>> fallback(categories);double result=0;
     const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*categories;
     if(categories==1 && n==4 && cached && length*s.rates[0]>short_transition_distance && s.weights[0]>0) {
@@ -1406,7 +1416,7 @@ std::array<double,3> EdgeLikelihood::derivatives(double length) const {
     TimingScope timing(TimingPhase::edge_derivatives);
     if(!(length>=0&&std::isfinite(length))) invalid("Edge length must be finite and nonnegative");
     const auto& s=substitution;const auto n=s.states;const auto cats=s.rates.size();std::vector<double> decay(cats*n);
-    for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=std::exp(s.eigenvalues[k]*length*s.rates[cat]);
+    for(std::size_t cat=0;cat<cats;++cat) for(unsigned k=0;k<n;++k) decay[cat*n+k]=edge_decay(s.eigenvalues[k],length,s.rates[cat]);
     std::vector<std::vector<double>> matrix(cats),first(cats),second(cats);std::array<double,3> result{};
     const bool cached=mixture_centers.size()==pattern_weights.size()&&category_scales.size()==pattern_weights.size()*cats;
     for(std::size_t site=0;site<pattern_weights.size();++site) {

@@ -1,0 +1,62 @@
+{
+  "independent": {
+    "edge": {
+      "count": 90,
+      "threshold": 2e-08,
+      "before": {
+        "max_error": 0.4528340525674679,
+        "outside_tolerance": 78
+      },
+      "after": {
+        "max_error": 1.4210854715202004e-13,
+        "outside_tolerance": 0
+      }
+    },
+    "derivative_score": {
+      "count": 90,
+      "threshold": 2e-08,
+      "before": {
+        "max_error": 0.4528340525674679,
+        "outside_tolerance": 78
+      },
+      "after": {
+        "max_error": 1.4210854715202004e-13,
+        "outside_tolerance": 0
+      }
+    },
+    "full": {
+      "count": 90,
+      "threshold": 2e-08,
+      "before": {
+        "max_error": 1.4210854715202004e-13,
+        "outside_tolerance": 0
+      },
+      "after": {
+        "max_error": 1.4210854715202004e-13,
+        "outside_tolerance": 0
+      }
+    },
+    "relative_derivative": {
+      "count": 60,
+      "threshold": 2e-07,
+      "before": {
+        "max_error": 0.369191418680977,
+        "outside_tolerance": 48
+      },
+      "after": {
+        "max_error": 7.098476251243824e-10,
+        "outside_tolerance": 0
+      }
+    }
+  },
+  "host": "Darwin arm64",
+  "executable_sha256": {
+    "before": "ae00d9064826bb92424999cd4e1052fe2f406c7b90aaf9249e32ec641b652c7c",
+    "after": "da8f5869dca5519200d417b79d056646ff5c8b93ba1bc2657d9285aca904ae80"
+  },
+  "probe_sha256": {
+    "before": "921e566161b5db81edf2d64bb0723f4ce1605fa29757e859c1b771f1ed430429",
+    "after": "bcd3b916202b683f5f3b77de618f6529f36268be142b10f508de9e142b2f702e"
+  },
+  "original_bundle_hashes_verified": 21
+}

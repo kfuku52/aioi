@@ -1,3 +1,14 @@
+## FreeRate edge exponent overflow (2026-11-14)
+
+Combine branch length and category rate first when eigenvalue times length
+overflows and the rate is below one. The fixed edge score and derivative score
+matched independent pruning on all 90 extreme cases, with maximum error
+1.42e-13 nat. Relative slopes passed all 60 finite-difference comparisons.
+All four ordinary pairs matched. Release/reference passed 102/102,
+ASan/UBSan passed 3/3, and all 560 standing runs succeeded with all native
+scientific fields and digests exact.
+[Design and evidence](free_rate_edge_overflow_20261114.md).
+
 ## JSON literal parsing (2026-11-14)
 
 Read true, false and null directly from the input instead of allocating a
