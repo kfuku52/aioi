@@ -5,8 +5,6 @@
 #include <bit>
 #include <cstdint>
 #include <fstream>
-#include <iomanip>
-#include <sstream>
 namespace aioi {
 namespace {
 using State=std::array<std::uint32_t,8>;
@@ -52,7 +50,13 @@ std::string finish(State& h,std::string_view tail,std::uint64_t bytes) {
     for(std::size_t i=0;i<8;++i) padding[size-1-i]=static_cast<char>((bits>>(i*8))&0xff);
     compress(h,padding.data());
     if(size==2*block_size) compress(h,padding.data()+block_size);
-    std::ostringstream out;out<<std::hex<<std::setfill('0');for(auto x:h) out<<std::setw(8)<<x;return out.str();
+    constexpr char hex[]="0123456789abcdef";
+    std::string out(8*h.size(),'0');
+    std::size_t index=0;
+    for(auto word:h)
+        for(int shift=28;shift>=0;shift-=4)
+            out[index++]=hex[(word>>shift)&0xf];
+    return out;
 }
 }
 

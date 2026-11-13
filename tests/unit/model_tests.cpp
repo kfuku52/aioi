@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iostream>
+#include <locale>
 #include <map>
 #include <memory>
 #include <numeric>
@@ -162,6 +163,18 @@ void search_tests() {
     expect(aioi::sha256("")=="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855","SHA256 empty");
     expect(aioi::sha256("abc")=="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA256 abc");
     expect(aioi::sha256("abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")=="248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1","SHA256 multiblock");
+    struct GroupedDigits : std::numpunct<char> {
+        char do_thousands_sep() const override {return ':';}
+        std::string do_grouping() const override {return "\3";}
+    };
+    struct RestoreLocale {
+        std::locale previous;
+        ~RestoreLocale() {std::locale::global(previous);}
+    };
+    {
+        const RestoreLocale locale{std::locale::global(std::locale(std::locale::classic(),new GroupedDigits))};
+        expect(aioi::sha256("abc")=="ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad","SHA256 ignores digit grouping");
+    }
     const auto a=aioi::parse_fasta(">a\nAAAAAAAAAACCCCCCCCCC\n>b\nAAAAAAAAAACCCCCCCCCT\n>c\nTTTTTTTTTTGGGGGGGGGG\n>d\nTTTTTTTTTTGGGGGGGGGA\n","dna");
     const auto model=aioi::make_substitution(aioi::parse_model("JC",aioi::Datatype::dna),aioi::Datatype::dna);aioi::SequenceLikelihood sequence(a,model);
     const auto initial=aioi::parse_newick("((a:0.1,c:0.1):0.1,(b:0.1,d:0.1):0.1);",false);

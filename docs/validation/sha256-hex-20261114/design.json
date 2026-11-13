@@ -1,0 +1,7 @@
+{
+  "baseline":"9eed604",
+  "reproduction":"C++ std::locale::global with a digit grouping facet makes sha256(abc) return a digest with separators. A SHA-256 digest is always 64 lowercase hex digits. Streams also allocate and call locale facets for every digest.",
+  "candidate":"Render the eight 32-bit words directly into a 64-character string, in big-endian nibble order. Preserve digest padding, block compression, file reads, API and default-locale digests.",
+  "independent":"Use seeded byte strings at block and stream boundaries, random lengths and binary payloads. Compare in-memory and streaming hashes in classic and grouping locales against Python hashlib; baseline classic must pass and new grouping must pass. Add a deterministic C++ locale regression. Time small digest inputs (15-80 bytes) and held-out variable inputs (25-220 bytes), plus a 4 MiB long-string control. Use seven AB/BA pairs after one warmup and record wall CPU RSS.",
+  "gate":"Exact standard digest for every case and both functions regardless of locale. Paired median CPU at least 10% lower on both short and mixed inputs; no >5% CPU regression on long control. Report RSS. Release/reference, targeted ASan/UBSan, ordinary paired replay and 560 fresh standing with same scientific results and digests."
+}

@@ -1,3 +1,24 @@
+## SHA-256の16進出力修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1863 | 11.26 |
+| GeneRax DTL | .0981 | .1916 | 11.31 |
+| aioi DL | .1336 | .2720 | 6.59 |
+| aioi DTL | .1046 | .2783 | 6.61 |
+| aioi DTLX | .0866 | .8769 | 8.25 |
+
+表は家族均等平均。短いSHA-256入力は別の対応計測で評価した。
+[比較図](validation/sha256-hex-20261114/standing-five-methods.png) ·
+[監査](validation/sha256-hex-20261114/standing-audit.json) ·
+[家族別の計測値](validation/sha256-hex-20261114/standing-observations.json.gz) ·
+[SHA-256の照合と計測](sha256_hex_20261114.md)
+
 ## クレードID生成の省メモリ化後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

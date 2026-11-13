@@ -1,3 +1,13 @@
+## SHA-256 hexadecimal output (2026-11-14)
+
+Write the canonical 64 lowercase hex digits directly from the digest words.
+Both memory and file hashing matched Python SHA-256 on all 127 independent
+inputs with classic and grouped locales. Short and mixed hash inputs used
+48.1% and 35.0% less CPU. Ordinary search pairs were exact. Release/reference
+passed 102/102, targeted ASan/UBSan passed 3/3, and all 560 fresh standing runs
+passed with exact scientific outputs and input digests in 336 native runs.
+[Measurements and reproduction](sha256_hex_20261114.md).
+
 ## Clade ID memory use (2026-11-14)
 
 Merge sorted leaf label views and release child lists after the parent uses

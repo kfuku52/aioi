@@ -1,0 +1,11 @@
+{
+  "original_files": 21,
+  "release_reference": 102,
+  "asan_ubsan": 3,
+  "binary_sha256": {
+    "before": "faf7da86082175b9f9d27a18f38fb356fa106e2683287f66826e56f066bc3545",
+    "after": "184d33cf1c328a5cbcc04b7471d50b2aeb989953a29faed431cec1320c5073aa"
+  },
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "host": "Darwin arm64"
+}

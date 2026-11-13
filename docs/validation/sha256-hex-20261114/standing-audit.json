@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "9eed604",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/clade-id-memory/standing",
+  "actual_binary_sha256": "184d33cf1c328a5cbcc04b7471d50b2aeb989953a29faed431cec1320c5073aa",
+  "protocol_sha256": "ab3df3e1a911e58b2837837db6548f9002792a38f34fc5498fbf60da9c04eed7",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}
