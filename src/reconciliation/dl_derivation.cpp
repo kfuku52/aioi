@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cmath>
 #include <iomanip>
+#include <iterator>
 #include <new>
 #include <set>
 #include <sstream>
@@ -36,15 +37,26 @@ std::vector<NodeId> derivation_postorder(const Tree& tree) {
     return result;
 }
 std::vector<std::string> derivation_node_ids(const Tree& tree,const std::string& space) {
-    std::vector<std::vector<std::string>> leaves(tree.nodes.size());
-    std::vector<std::string> ids(tree.nodes.size());std::map<std::string,std::string> signatures;
+    std::vector<std::vector<std::string_view>> leaves(tree.nodes.size());
+    std::vector<std::string> ids(tree.nodes.size());
+    // Each ID stays in its original slot until all collision checks finish.
+    std::set<std::string_view> signatures;
     for(auto id:derivation_postorder(tree)) {
-        if(tree.nodes[id].leaf()) leaves[id]={tree.nodes[id].label};
-        else for(auto child:tree.nodes[id].children) leaves[id].insert(leaves[id].end(),leaves[child].begin(),leaves[child].end());
-        std::sort(leaves[id].begin(),leaves[id].end());std::string key="[";
-        for(std::size_t j=0;j<leaves[id].size();++j) {if(j) key+=",";key+=json_string(leaves[id][j]);}key+="]";
+        const auto& node=tree.nodes[id];
+        auto& labels=leaves[id];
+        if(node.leaf()) labels.push_back(node.label);
+        else {
+            // Validated binary children are already sorted. Moving out the
+            // lists also releases them after their only parent consumes them.
+            auto left=std::move(leaves[node.children[0]]);
+            auto right=std::move(leaves[node.children[1]]);
+            labels.reserve(left.size()+right.size());
+            std::merge(left.begin(),left.end(),right.begin(),right.end(),std::back_inserter(labels));
+        }
+        std::string key="[";
+        for(std::size_t j=0;j<labels.size();++j) {if(j) key+=",";key+=json_string(labels[j]);}key+="]";
         ids[id]=space+":"+sha256(key);
-        if(!signatures.emplace(ids[id],key).second) throw Error(ExitCode::numerical,"Clade ID collision or duplicate clade");
+        if(!signatures.insert(ids[id]).second) throw Error(ExitCode::numerical,"Clade ID collision or duplicate clade");
     }
     return ids;
 }

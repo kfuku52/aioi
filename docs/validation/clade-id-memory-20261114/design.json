@@ -1,0 +1,7 @@
+{
+  "baseline": "a38a8e0",
+  "observation": "Native sample on 8192-tip derivation_node_ids shows repeated label sorting, copies and allocation alongside SHA-256. The implementation keeps all child label lists and complete JSON signatures even though a clade has one parent and the collision test uses only the digest.",
+  "candidate": "Merge already sorted child label views, release the lists once consumed by their only parent, and store only a view of each completed stable ID for collision detection. Preserve raw label ordering, JSON bytes used as hash input, namespace, collision checking, and validation.",
+  "verification": "Synthetic development 64/1024 and independent seeded 4096/8192 plus 440-tip ladder. Independent hashlib over sorted raw labels and JSON with identical escape rules, and exact baseline and candidate ID inventories. Include quotes, backslash and Unicode; record whole ordinary replays and full history and event contracts. Fixed baseline and compiler, one warmup and seven serial AB/BA pairs. Measure actual process wall/CPU/RSS.",
+  "gate": "Both independent large sizes at least 20% lower paired median peak RSS and no >5% CPU regression, exact IDs throughout. Full Release/reference, targeted ASan/UBSan, both ordinary searches including CYP81Q, then fresh standing 560 with exact science and verified inventories."
+}

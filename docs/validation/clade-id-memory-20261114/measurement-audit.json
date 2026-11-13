@@ -1,0 +1,8 @@
+{
+  "baseline_sha256": "0e7f8cd75fa7139eca9ac14945fe9015b71aed8324caf29e30341539a53705d2",
+  "candidate_sha256": "faf7da86082175b9f9d27a18f38fb356fa106e2683287f66826e56f066bc3545",
+  "profile_sha256": "17ae679395b3fcbcc049e2b12bca5ad66bfe64e808a35d206ab0b85306ad28ba",
+  "originals_verified": 21,
+  "host": "Darwin arm64",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+}

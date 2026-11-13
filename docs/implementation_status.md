@@ -1,3 +1,13 @@
+## Clade ID memory use (2026-11-14)
+
+Merge sorted leaf label views and release child lists after the parent uses
+them. Use completed ID views to check collisions. Independent 4096- and
+8192-tip trees used 48.3% and 59.4% less peak RSS in the ID probe. All 27,627
+IDs matched the baseline and Python SHA-256. Both ordinary searches matched.
+Release/reference passed 102/102, targeted ASan/UBSan passed 5/5, and all
+560 standing runs succeeded with exact science and digests in 336 native runs.
+[Measurements and reproduction](clade_id_memory_20261114.md).
+
 ## Newick serialization for history state (2026-11-14)
 
 Append saved Newick to one string in the original child order. State construction

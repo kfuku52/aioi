@@ -1,3 +1,24 @@
+## クレードID生成の省メモリ化後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1808 | 11.26 |
+| GeneRax DTL | .0981 | .1871 | 11.30 |
+| aioi DL | .1336 | .2689 | 6.59 |
+| aioi DTL | .1046 | .2776 | 6.59 |
+| aioi DTLX | .0866 | .8731 | 8.04 |
+
+表は家族均等平均。クレードID生成の資源消費は別途、同一入力で対応計測した。
+[比較図](validation/clade-id-memory-20261114/standing-five-methods.png) ·
+[監査](validation/clade-id-memory-20261114/standing-audit.json) ·
+[家族別の計測値](validation/clade-id-memory-20261114/standing-observations.json.gz) ·
+[クレードIDの計測](clade_id_memory_20261114.md)
+
 ## 履歴保存用Newickの高速化後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
