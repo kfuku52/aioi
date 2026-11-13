@@ -1,0 +1,9 @@
+{
+  "cohort": "Use the sealed 120-family MAD cohort and two separate warmup families from the previous study. Verify hashes of the input database, old results, commands, and execution artifacts.",
+  "baseline": "speed-v1/release/aioi, SHA-256 b0d51d3ce68b23a7d901ffb929cc3c87c85baf752b456cdd1c354d2a5eaf5922; profile this source with extra opt-in scopes before editing evaluation logic.",
+  "profile": "Four SHA-selected family IDs per rate stratum, ON and OFF on the same instrumented source. Record explicit boundary probes, Brent, its boundary callbacks, Newton, MAD within trials, and accepted-branch verification separately. Attribute inclusive times only after subtracting nested scopes. The instrumented sample explains work and is separate from production wall timing.",
+  "candidate": "Reuse exact boundary scores within a branch coordinate when Brent repeats them, preserving logical evaluation accounting, interruption checks, optimizer input values, and full accepted-branch verification.",
+  "admission": "The profile must confirm redundant endpoint work. Pilot first. Require exact scored results, native run science, and search traces on all matched families and repeats. Preserve the shared evaluation ceiling and partial behavior. Adopt only if the paired 95% family bootstrap interval for new/previous MAD ON wall is below 1.",
+  "measurement": "Previous aioi ON, updated aioi OFF/ON, GeneRax OFF/ON, three rotated serial repeats on all 120 families; no reuse of measured wall times. Use the original one-worker, 180 s and 6 GiB ceilings and 500000 native logical evaluations. Keep all outcomes, CPU and peak RSS. Use existing truth scoring and matched bootstrap, with the two sequence strata fixed.",
+  "methods": ["aioi_off", "aioi_on", "generax_off", "generax_on", "before_on"]
+}

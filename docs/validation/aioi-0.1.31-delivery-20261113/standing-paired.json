@@ -1,0 +1,35 @@
+{
+  "statuses": {
+    "success": 560
+  },
+  "new_aioi": 336,
+  "reused_generax": 224,
+  "changes": [],
+  "median_candidate_to_baseline_ratios": {
+    "GeneRax_DL": {
+      "wall_seconds": 1.0,
+      "cpu_seconds": 1.0,
+      "process_peak_rss_bytes": 1.0
+    },
+    "GeneRax_DTL": {
+      "wall_seconds": 1.0,
+      "cpu_seconds": 1.0,
+      "process_peak_rss_bytes": 1.0
+    },
+    "aioi_DL": {
+      "wall_seconds": 0.9648560089324218,
+      "cpu_seconds": 1.0,
+      "process_peak_rss_bytes": 1.0
+    },
+    "aioi_DTL": {
+      "wall_seconds": 0.9702020303691474,
+      "cpu_seconds": 1.0,
+      "process_peak_rss_bytes": 0.9941324248055612
+    },
+    "aioi_DTLX": {
+      "wall_seconds": 0.9756680261426456,
+      "cpu_seconds": 0.9683118741058654,
+      "process_peak_rss_bytes": 1.0026882497470733
+    }
+  }
+}

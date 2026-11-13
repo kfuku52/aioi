@@ -1,0 +1,245 @@
+{
+  "cases": [
+    {
+      "exit_code": 0,
+      "family": "primary-009",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "2f3e9d6a9a930646b88c05f991e52fff9cc3986547a9261e7537621f878c1917"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-010",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "fefd5f53285489956cbd8042b4e5150313dd251f46e8e7bab91803b4953fbf93"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-011",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "6eae1c191f1902c2d7ae71af91cc24e7cea6a21e06184c7ee6fa3dd313ec8ab1"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-012",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "7a1fc160efea161bb2b60361dbb759a3e29eace3e5994617a71ae19fe040b6dd"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-013",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "305f28c28adbe3da28d692da43691fab19752f5d80775fc9156a2773b060a074"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-014",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "dcbbe14788fb5213438344e3245972ef5395507f10c4b59f276cf72fc48d31c4"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-015",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "ee144b2900c36208d003b9541b252a0717e3648cbd9fd9d5e29393d0e1703857"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-016",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "0aa8314e681ff199b3e15e96b769da729c0a1f9be66098deb1b8a075c04cbbb1"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-017",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "df2c0e132811b8a1c03a0c4ebf9e0a1e7d35fd9a18fda6c7f948ec1afa9be765"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-018",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "cad5fce61f881182bc03629b3cb0cce0b9516bf19c12606cd42fc46623822bbc"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-019",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "9b7c36b46770535c1268021e6e462953fa6d62799d1e1b8c17b8c181cea0a25b"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-020",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "ecc194e4bc5734b32df2ba78d98bb1416306c56ac4b15eac45eb73c160318ad6"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-021",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "08da22d29005d80b42f0086da5b7677250075b40ea9ce9eb9faf1b45983b0f4b"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-022",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "5bee890dd2a50165e98f66c4d868e228b82bcc166d24d3cfedb22ad2db0a3564"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-023",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "4c452639f4859be5c0e5da589e7fc60ef6aa8432d6438e7b6ae4bd8aa517c474"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-024",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "27c18f5b68bb9716c92ceec7ebc1b370904aa9d28df539dea64139429e87bfbd"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-025",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "558d2edaaead3e91a6da917a13e29240b41ba1225062d3ffca51fce9d674ce2c"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-026",
+      "method": "newton",
+      "phase": "primary",
+      "trace_sha256": "fef1ef29fdc83cc66460b0df9b13b9947a19bedcd3930efc333698e45d5c4a64"
+    },
+    {
+      "exit_code": 6,
+      "family": "fallback-117",
+      "method": "newton",
+      "phase": "fallback",
+      "trace_sha256": "acb7d26d663dbd9bc2bd191e35c635395648011ff7939597830969099373ba53"
+    },
+    {
+      "exit_code": 6,
+      "family": "fallback-118",
+      "method": "newton",
+      "phase": "fallback",
+      "trace_sha256": "56ac5dcc1575201752888c55c8b3d8c620d95ee83c4792b3e52b146989a05bfc"
+    },
+    {
+      "exit_code": 6,
+      "family": "fallback-119",
+      "method": "newton",
+      "phase": "fallback",
+      "trace_sha256": "a3be76ae95b845e46798840fce668d2275bff0217ec90bd63a9c361bee28205d"
+    },
+    {
+      "exit_code": 6,
+      "family": "fallback-120",
+      "method": "newton",
+      "phase": "fallback",
+      "trace_sha256": "528a6515f9be01ab0a7f6cfcc08411d5cbb21524633a00e7f1d159008b5a7169"
+    },
+    {
+      "exit_code": 6,
+      "family": "fallback-121",
+      "method": "newton",
+      "phase": "fallback",
+      "trace_sha256": "e9ab86c32fb9a2e5c2b586a59168a000bc4a37ab59208eafdc1263dadba6bcbd"
+    },
+    {
+      "exit_code": 6,
+      "family": "fallback-122",
+      "method": "newton",
+      "phase": "fallback",
+      "trace_sha256": "b928fa31682d5fec34272134699ceb484c7773d0335297f128256cbbd34a1ee2"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-009",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "815402d1c572eb89ae0632285360105655e4edf60ffd5def9912cbb58062c45a"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-010",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "f56e238774343de415b71fa7f1725ee125382df0b7193d974f4c61210402b095"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-011",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "75e4c5988d6f716127db1f8b0ce32384ac1cc2296f84dc330cb014ba3f74b8b1"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-012",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "6243f98354c5f2dfc6fd3a3173c3eae06745b60089d02195970e6faaa13862ca"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-013",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "8ac4700834880e0372925e7876d9401e9e325e16f0a25b0bbb086b3550ffbe9f"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-014",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "3e474f1f0c6555f176d98dfd4a6207981ad9056e0759e2cd4dd83c61d4c166d2"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-015",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "bbc1204e5bb5693d8a97e3752172625e5c0e13c8932508e0dddb176c13bc57b6"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-016",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "0c0a2cb64ddb3c4906218d5f6e65650c7a6a5b5bd32cc15bfc68dfbac807980d"
+    },
+    {
+      "exit_code": 0,
+      "family": "primary-017",
+      "method": "brent",
+      "phase": "primary",
+      "trace_sha256": "e671d83a23d7c1ee63767101cedcd687e2bd4cb00534e65fbc134c4dd83fecfb"
+    }
+  ],
+  "engine": {
+    "available": true,
+    "executable_sha256": "76fd421ad0991c4cf7412f26110e92776689c2140a5ac41422312b1ea6f024f3",
+    "libraries": {
+      "$HISTORICAL_CACHE/mad-rooting-20261110/newton-independent-v1/default-release/lib/libhmsbeagle-cpu.41.so": "158b6fc3399f3b9aec8acbb8adc42a2f1fd679d0ba8b99219def9103a3e3a2b2",
+      "$HISTORICAL_CACHE/mad-rooting-20261110/newton-independent-v1/default-release/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+    },
+    "path": "$HISTORICAL_CACHE/mad-rooting-20261110/newton-independent-v1/default-release/aioi"
+  },
+  "matches": 33
+}

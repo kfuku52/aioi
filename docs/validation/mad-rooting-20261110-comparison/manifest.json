@@ -1,0 +1,93 @@
+{
+  "cohort_sha256": "898702e31b6126c28a700d63762a5df99717893cc4125b9e3a2712e57e7dfc7d",
+  "cpu": "Apple M2 Max",
+  "engines": {
+    "aioi": {
+      "available": true,
+      "executable_sha256": "d53e1d122cc5f52c5df3c4d3f2ae26b0593b57d9b2db31b138b547a3df7c98c9",
+      "libraries": {
+        "$HISTORICAL_CACHE/mad-rooting-20261110/release-final/lib/libhmsbeagle-cpu.41.so": "04d78cbd2049d18a1246039d7074c8f2127bca0ac4aad7ad920d6db3933e6ce7",
+        "$HISTORICAL_CACHE/mad-rooting-20261110/release-final/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      },
+      "path": "$HISTORICAL_CACHE/mad-rooting-20261110/release-final/aioi"
+    },
+    "generax": {
+      "available": true,
+      "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+      "libraries": {},
+      "path": "$HISTORICAL_CHECKOUT/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax"
+    }
+  },
+  "numpy": "2.5.4",
+  "plan": {
+    "conditions": [
+      "aioi_off",
+      "aioi_on",
+      "generax_off",
+      "generax_on"
+    ],
+    "families": 120,
+    "limits": {
+      "aioi_total_evaluations": 500000,
+      "rss_postcheck_bytes": 6442450944,
+      "threads": 1,
+      "wall_seconds": 180
+    },
+    "metrics": "Primary: correct returned-G root bipartition; directed T2 pooled micro F1 using both observed gene child clades and donor/recipient species clades, preserving multiplicity; wall seconds from process start through emitted reconciliation. Repetition zero for accuracy, median of 3 for each family's time, repeats audited for science consistency. Keep failed/partial/timeout/missing counts. Valid partial output contributes to accuracy and is separately labelled. No output means incorrect root and no predicted T2 in the intention-to-run table; also provide common-valid sensitivity. No post-hoc family exclusion.",
+    "repetitions": 3,
+    "search": "Same sequence-only JC-NJ start with a seeded arbitrary root, JC, fitted branch lengths and family-specific ML rates, initial D/T/L=.1, nominal SPR radius 5. aioi root-search all. GeneRax unrooted-gene-tree scores all root edges and emits an inferred root. GeneRax marginalizes root candidates in its search; aioi searches a joint score at one root. Enable native representative history output on both. The only command difference within an engine is --mad-rooting.",
+    "seed": 2026111000,
+    "simulation": {
+      "description": "Independent forward donor-total DTL, complete detection. Set leaves at age zero and each ancestor at the maximum child age plus its simulated edge length. For rate_variable multiply each edge duration by an independent mean-one lognormal rate. Rescale mean root-tip distance to 0.25 and simulate JC. No admission filter on transfer count, NJ accuracy or engine output. Event histories are undated; the clock is a property of the sequence phylogram.",
+      "genes": [
+        6,
+        16
+      ],
+      "lognormal_rate_sigma": 0.75,
+      "mean_root_tip_substitutions": 0.25,
+      "minimum_covered_species": 4,
+      "rates": {
+        "duplication": 0.15,
+        "loss": 0.2,
+        "transfer": 0.1
+      },
+      "sites": 300,
+      "species_count": 8,
+      "strata": [
+        "clock",
+        "rate_variable"
+      ]
+    },
+    "statistics": {
+      "bootstrap_draws": 4000,
+      "bootstrap_seed": 20261110,
+      "units": "paired resampling of independent families within each rate stratum"
+    },
+    "study": "mad-rooting-v1",
+    "visualization": "Root and T2 F1 boxes represent bootstrap statistics. Wall uses family medians on a linear axis. No points or fliers. Set display range using 1.5 IQR whiskers, retain all data in statistics. Show better direction.",
+    "warmup_families": 2
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "prepared_at": "2026-11-10T03:00:23.757856+00:00",
+  "source_sha256": {
+    "$HISTORICAL_WORKTREE/benchmarks/generax/event_confidence_study.py": "b930db335ed7adfebde4dee9513c48db44e6d59456b7020f086738acb6af8493",
+    "$HISTORICAL_WORKTREE/benchmarks/generax/fair_compare.py": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/inference.py": "df36fea45c311fecc67cfcd52b158419d1d16ed9846d6b15e6768c4b2f6ca805",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/mad-rooting-plan-v1.json": "1aba42c67e4afdf0540d11d9ee8af95dd278610b3eb3d5e5451c6366521b7f33",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/mad_rooting_study.py": "97194b6f938da258e1b740fcdddbb41f867d71a14cd2138531be20cd71817080",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/metrics.py": "13168b5a32ecb7f95e252ba63777bce4fc97583cb869c2c32bf4b04d4044e721",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/msc_native_compare.py": "37dc8456d128262549f9957e840d7b98b5404c74e56f723329121d41067bed57",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/msc_native_precise_cost.py": "e092320daacd814dc97a30645f620baa81bac776258fd876fa0654e96f0d734b",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/root_excluded_events.py": "cfc69b66ba791f5379bcb2ae023dc6118c1ccc52b6edf5c8f62c6f0b43630a0f",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/root_excluded_simulation.py": "5f57d6af0ce8453e42f80333ac2ad0a1f58c38742af931f92c95c7e54a2352f7",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/storage.py": "41babd3dbca85349b7aea387debbdbff679529af006db084e010db2e58020b2a",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943"
+  },
+  "thread_environment": {
+    "LC_ALL": "C",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

@@ -27,6 +27,7 @@ struct AnalysisOptions {
     std::vector<std::string> arguments;
     // Appended to preserve positional initialization of the legacy fields.
     std::optional<std::size_t> memory_limit;
+    bool mad_branch_brent=false;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

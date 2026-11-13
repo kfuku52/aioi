@@ -1,0 +1,125 @@
+{
+  "binary": {
+    "available": true,
+    "executable_sha256": "350b167279578370ce0f4554d62758d936844b4862cdcf9d563a8b5e00e1c279",
+    "libraries": {
+      "$HISTORICAL_CACHE/mad-rooting-20261110/newton-v1/release/lib/libhmsbeagle-cpu.41.so": "d376f2d3d8160a9e3c2d96b1f54e6a39d1c485b00d0eb231ba09945f75724736",
+      "$HISTORICAL_CACHE/mad-rooting-20261110/newton-v1/release/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+    },
+    "path": "$HISTORICAL_CACHE/mad-rooting-20261110/newton-v1/release/aioi"
+  },
+  "cohort_sha256": "9aec694401bbcd7460db4c90b37efce2454e6b6d0d1fd27851aa8f8f8cce7ec3",
+  "cpu": "Apple M2 Max",
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "numpy": "2.5.4",
+  "plan": {
+    "admission": "Promote the exact tested solver only if all 432 primary runs succeed, both pooled point accuracy differences are nonnegative, both lower paired 95% limits exceed -0.03, no size or model marginal loses >0.05 on either accuracy metric, and upper paired 95% wall ratio <1 with no size/model median ratio >1.05. All six large fallback controls must have exactly matching scientific documents and search traces, use Brent, and emit valid full or budget-exhausted output. Any shortfall keeps Brent as default. If promoted, retain explicit Brent selection and verify the rebuilt default against explicit Newton plus standing five-method regression. No pilot or primary parameter tuning.",
+    "fallback": {
+      "families_per_model": 2,
+      "genes": [
+        65,
+        75
+      ],
+      "repetitions": 1,
+      "species": 80
+    },
+    "gate": {
+      "max_pooled_lower_bound_loss": 0.03,
+      "max_pooled_upper_wall_ratio": 1.0,
+      "max_size_or_model_median_wall_ratio": 1.05,
+      "max_size_or_model_point_loss": 0.05
+    },
+    "generation": "Independent seeded, balanced or asymmetric randomized species phylograms; forward donor-total DTL, complete detection; accept only on observed tip bin and coverage of at least half the species. Clock and mean-one lognormal edge-rate variation are equally represented in each primary cell. Simulate JC, GTR with unequal frequencies and transition rates, or WAG from a matrix exponential, with four conditional mean gamma classes for +G4. Equal-state-distance NJ and arbitrary seeded root, derived from sequences alone. No selection on optimizer results, truth event counts or starting tree error.",
+    "inference": "Same sealed Release binary. Default Brent vs explicit --mad-branch-newton, both MAD ON. Constant undated DTL, sequence and DTL ML, all root edges, NNI topology search, 4 branch-refined candidates, sequence seed off. One worker; the two repeats reverse the paired order within each family. Fallback-only families exercise the same inference through one search round with no branch-refined topology proposals; budget-exhausted is a valid fallback-control outcome.",
+    "limits": {
+      "aioi_total_evaluations": 500000,
+      "max_rounds": 100,
+      "rss_postcheck_bytes": 6442450944,
+      "wall_seconds": 180
+    },
+    "pilot": {
+      "families_per_cell": 1,
+      "repetitions": 1
+    },
+    "primary": {
+      "bins": [
+        {
+          "genes": [
+            8,
+            13
+          ],
+          "id": "small",
+          "species": 12
+        },
+        {
+          "genes": [
+            16,
+            23
+          ],
+          "id": "medium",
+          "species": 22
+        },
+        {
+          "genes": [
+            28,
+            39
+          ],
+          "id": "large",
+          "species": 36
+        }
+      ],
+      "families_per_cell": 12,
+      "models": [
+        "JC",
+        "GTR+G4",
+        "WAG+G4"
+      ],
+      "repetitions": 2
+    },
+    "seed": 202611104200,
+    "simulation": {
+      "gamma_shape": 0.6,
+      "lognormal_rate_sigma": 0.75,
+      "mean_root_tip_substitutions": 0.25,
+      "rates": {
+        "duplication": 0.15,
+        "loss": 0.2,
+        "transfer": 0.1
+      },
+      "sites": 300
+    },
+    "statistics": {
+      "bootstrap_draws": 4000,
+      "bootstrap_seed": 2026111042,
+      "units": "paired independent families within size \u00d7 substitution model \u00d7 clock regime"
+    }
+  },
+  "prepared_at": "2026-11-10T04:09:32.432643+00:00",
+  "results": {
+    "fallback": "31b41bca874e5f7da91b07eadf0a8c3c44a0e161562613602921a5054199f34b",
+    "pilot": "40cde280decf809e88b8242ddd50d592c73376ee5c5442573f124dfa0bb8fb3c",
+    "primary": "88727ae18abfc1bb9e6f3f74be8968348199c839539f78745907da89211c608f"
+  },
+  "scipy": "1.18.1",
+  "sources": {
+    "$HISTORICAL_WORKTREE/benchmarks/generax/event_confidence_study.py": "b930db335ed7adfebde4dee9513c48db44e6d59456b7020f086738acb6af8493",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/inference.py": "df36fea45c311fecc67cfcd52b158419d1d16ed9846d6b15e6768c4b2f6ca805",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/mad-newton-independent-v1.json": "64d4c3e60719d67a3f1b1a8cfb00e1cdcbc081790a5cc7341a4f8a1d6086babd",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/mad_newton_independent.py": "6e70ca06019f2a1bdf5d641f3c380f4b346c4941df4436fa2ab97e33c95c8163",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/mad_rooting_study.py": "0d0998e2e7cb1c63fd4e05c9f3fa8dd7424db3e6cb5e73ba63a1df3a84ae4edd",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/metrics.py": "13168b5a32ecb7f95e252ba63777bce4fc97583cb869c2c32bf4b04d4044e721",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/msc_native_compare.py": "37dc8456d128262549f9957e840d7b98b5404c74e56f723329121d41067bed57",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/msc_native_precise_cost.py": "e092320daacd814dc97a30645f620baa81bac776258fd876fa0654e96f0d734b",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/root_excluded_events.py": "cfc69b66ba791f5379bcb2ae023dc6118c1ccc52b6edf5c8f62c6f0b43630a0f",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/root_excluded_simulation.py": "5f57d6af0ce8453e42f80333ac2ad0a1f58c38742af931f92c95c7e54a2352f7",
+    "$HISTORICAL_WORKTREE/benchmarks/reconciliation_direct_20261031/trees.py": "1fcdfbcbce597d007115d08954d08e9286752e2f53f6020eea58a87f5e75ea84",
+    "$HISTORICAL_WORKTREE/include/aioi/detail/empirical_aa.hpp": "84637418b39c81cea18e5aaf09d94ec3f9eafb2bb6f4280bf9d12b154cf1e91a"
+  },
+  "threads": {
+    "LC_ALL": "C",
+    "MKL_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}

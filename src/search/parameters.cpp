@@ -136,7 +136,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
                 }
                 if(value.infeasible) {++infeasible_;out.reconciliation=negative_infinity;out.objective=negative_infinity;}
                 else {
-                    out.reconciliation=value.likelihood;out.ascertainment_correction=value.correction;out.parameter_prior=eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);out.objective=out.sequence+value.likelihood+out.parameter_prior;
+                    out.reconciliation=value.likelihood;out.ascertainment_correction=value.correction;out.parameter_prior=eta_regularization(eta,model_.eta_penalty,model_.eta_precision,model_.eta_center);out.update_objective();
                     if(out.objective>global_score.objective+1e-8) {global=p;global_eta=eta;global_score=out;++updates_;}
                 }
             } catch(const Error& e) {
@@ -246,7 +246,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             if(!consume()) return false;auto candidate=original;
             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
             model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
-            auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
+            auto s=score;s.sequence=model_.sequence.evaluate(tree);s.update_objective();f=s.objective;
             if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
         };
         const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
@@ -261,7 +261,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             auto trial=[&](double x,double& f) {
                 if(!consume()) return false;
                 auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
-                auto s=score;s.sequence=model_.sequence.evaluate(tree);s.objective=s.sequence+s.reconciliation+s.parameter_prior;f=s.objective;
+                auto s=score;s.sequence=model_.sequence.evaluate(tree);s.update_objective();f=s.objective;
                 if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
             };
             const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);

@@ -1,0 +1,9 @@
+{
+  "cohort": "The sealed 120 independent families from the MAD study, same alignments, species trees, starting NJ trees, mappings and truth. Separate two-family pilot. The 120 families are a fixed regression cohort and do not tune optimizer settings.",
+  "baseline": "Default MAD Brent from brent-v1/profile-build/aioi, SHA-256 80527d606b670545be603b75ae32ff17df609cf1148ad4664063099389140e17.",
+  "candidate": "Opt-in analytic first and second derivatives of the normalized log MAD weight. At most eight safeguarded Newton iterations per branch, exact endpoints, the first incumbent Brent interior probe as a basin guard, and the usual full accepted-coordinate verification. Restore the Brent seed when the guard or Newton fails. Fall back when derivatives are unsafe or the tree is outside the bounded workspace.",
+  "admission": "Derivative oracles and separate pilot must pass. On 120 families require all runs successful, no reduction in observed root accuracy or directed micro F1, and lower 95% paired bootstrap limits above -0.03 for both. Record changes in individual roots, directed transfer calls, representative histories, objective values and statuses. Require fewer profiled Brent interior trials and a paired 95% interval below 1 for candidate/baseline MAD ON wall. Keep the tested optimizer explicitly opt-in for reproducibility.",
+  "measurement": "Three fresh rotated serial repeats for previous MAD ON, current aioi OFF, current MAD Newton ON, and GeneRax OFF/ON. Repeat the two MAD ON paths with profiling outside the main timing run to count Brent interior trials. Shared 180 s wall, 6 GiB RSS postcheck and 500000 native evaluation ceiling. Paired family bootstrap with the two sequence strata fixed.",
+  "newton_candidate": true,
+  "methods": ["aioi_off", "aioi_on", "generax_off", "generax_on", "before_on"]
+}

@@ -1,3 +1,21 @@
+## MAD and native likelihood integration (0.1.31-dev, 2026-11-13)
+
+The integrated source retains optional MAD rooting and its safeguarded Newton
+default with Brent fallback, alongside compact tip partials and the subsequent
+likelihood and reconciliation fixes. The Release build with mathematical
+references passed 91/91 tests. The macOS ASan/UBSan build passed 81/81 tests.
+The macOS runtime lacks LeakSanitizer support. Installed CLI version and CPU
+BEAGLE discovery passed, and all 21 original specification hashes matched.
+
+The MAD replay reproduced the root, directed T2 calls, representative H and R,
+and completion status on 123 registered cases. The 117 normal runs succeeded.
+The six budget-limited controls remained partial and used the expected Brent
+fallback. The largest absolute objective difference was 4.55e-12. The standing
+MAD-off comparison passed 560/560 and matched the pre-integration scientific
+output on every case.
+[MAD replay](validation/aioi-0.1.31-delivery-20261113/mad-replay.json) ·
+[Standing comparison](five_method_comparison.md).
+
 ## Directional transfer sensitivity on known histories (0.1.30-dev)
 
 All 2,160 normal searches succeeded across 120 DL, 120 DTL, and 120 DTLX
@@ -231,6 +249,88 @@ reduced peak RSS by 30–42%. The versioned CLI passed the 1,000-tip budget-limi
 comparison, 99 Release checks with references, five Linux ARM64 sanitizer
 checks, and the installed version contract with an empty PATH.
 [Measurements and verification](native_tip_compaction_20261111.md).
+
+<!-- BEGIN MAD PUBLICATION 20261110 -->
+## MAD rootingとNewtonの配布検証（0.1.29-dev、2026-11-10）
+
+公開候補はMADの変更を分離したRelease。独立108家族の既定Newton、明示Brentの9家族、
+自動フォールバックの6家族を再実行し、全123件で根・方向付きT2・H/R・目的関数値が一致した。
+比較コホートは公開用スクリプトからバイト単位で再生成できた。計時は研究時の記録を保存した。
+Release 81/81、参照込み101/101、スカラー81/81、macOS ASan/UBSan 81/81。
+Releaseとスカラーのインストール版バージョン契約が通過。常設5手法は新規560/560件成功。
+[独立比較・図・配布チェック](mad_newton_independent_20261110.md)。
+<!-- END MAD PUBLICATION 20261110 -->
+
+<!-- BEGIN DEFAULT MAD NEWTON 20261110 -->
+## MADのNewtonを既定化（2026-11-10）
+
+定数枝のundated reconciliationで `infer --mad-rooting` はNewtonを既定にする。
+Brentへの自動フォールバックを維持し、`--mad-branch-brent` を追加した。
+独立108家族で8–39遺伝子・JC/GTR+G4/WAG+G4を比較。根73/108と方向付きT2 F1 .435に加え、
+根と転移呼び出しが全家族で一致した。Newtonの対応wallは14.9%短縮し、本番432件全件成功。
+65–75遺伝子の6対照でBrent使用と科学出力・探索ログの一致を確認した。切替後の再実行33/33一致。
+Release 93/94（既存のスキーマSHA不一致1件）、MADのASan/UBSan 2/2、
+[常設5法](five_method_comparison.md)560/560。元仕様21ファイルとmanifest照合済み。
+[設計・可視化・採否・検証記録](mad_newton_independent_20261110.md)。
+<!-- END DEFAULT MAD NEWTON 20261110 -->
+
+<!-- BEGIN MAD NEWTON 20261110 -->
+## MADの解析微分とNewton枝長探索（2026-11-10）
+
+`infer --mad-rooting --mad-branch-newton` を追加した。定数枝のundatedモデルでMADと配列尤度を
+微分し、曲率・境界・Brentの最初の内部点を確認する。全尤度で候補を検証し、必要に応じてBrentに戻る。
+同じ120家族でBrent内部試行の家族中央値26,294.5→273、MAD ONの対応wall16.7%短縮、
+根97/120と方向付きT2 F1 .458が一致した。比較1,800件・計器付き240件すべて成功。
+有限差分80座標と端点切替、MADのASan/UBSan 2/2、Release 93/94（既存のスキーマSHA不一致1件）、
+[常設5法](five_method_comparison.md)560/560。元仕様21ファイルとmanifestは照合済み。
+既定はBrent。[数式・計測・精度比較・図](mad_newton_20261110.md)。
+<!-- END MAD NEWTON 20261110 -->
+
+<!-- BEGIN MAD BRENT SPEED 20261110 -->
+## Brentの両端再利用（2026-11-10）
+
+枝長の境界をBrentが再訪したとき、同じ枝で採点済みの目的関数値を再利用する。
+評価上限と論理試行数、採用候補の全尤度による再検証を維持した。上限途中終了10条件が前版と一致した。
+同じ120家族の本番1,800件が成功し、根97/120・方向付きT2 F1 .458を含め、aioi 1,080件の
+run文書の科学状態と探索ログが一致した。MAD ONの対応wallが4.4%減、ON/OFF比は1.30。
+Release 93/94（既存の `document_contract_reference` のみ失敗）、MADのASan/UBSan 2/2。
+元仕様21ファイルとmanifest照合済み。
+[常設5法](five_method_comparison.md)560/560件成功、樹・目的関数・精度指標が一致した。
+[プロファイルの内訳・比較図・検証記録](mad_brent_speed_20261110.md)。
+<!-- END MAD BRENT SPEED 20261110 -->
+
+<!-- BEGIN MAD ROOTING SPEED 20261110 -->
+## MADの枝長探索を高速化（2026-11-10）
+
+aioiは枝長試行ごとにMADを含む目的関数を評価する。GeneRax 2.1.3は樹初期化時のMAD重みを
+根採点に使い、枝長最適化は配列尤度側で行う。aioiの枝長試行から全枝のマップ構築と不要な
+走査を除き、64 tip以下で樹の走査順とバッファを再利用する。重みの式、Brent探索、予算は同じ。
+
+同じ120家族で1,800/1,800件成功。高速化後のMAD ONは対応wall中央値27.8%減（.234→.170秒）。
+ON/OFF比1.89→1.34、GeneRaxは1.00。根97/120と方向付きT2 F1 .458が一致し、aioiの
+run文書・探索ログ1,080件の科学状態も一致した。partial・failed・timeout・missingは各0件。
+Release 93/94（既存の `document_contract_reference` SHA不一致のみ）、MADのASan/UBSan 2/2。
+元仕様21ファイルとmanifest不変。最終バイナリで[常設5法](five_method_comparison.md)560/560成功。
+[原因・検証記録・図](mad_rooting_speed_20261110.md)。
+<!-- END MAD ROOTING SPEED 20261110 -->
+
+<!-- BEGIN MAD ROOTING 20261110 -->
+## MADによる根の重み付け（2026-11-10）
+
+`infer` と `evaluate` に `--mad-rooting` を追加した。GeneRax 2.1.3の式で
+平均1の枝重みを求め、`infer` の根・樹形・枝長の探索と条件付き根支持に適用する。
+`evaluate` は入力の根を採点する。run JSONの `scores.log_mad_root_weight` に
+目的関数への寄与を記録する。使用条件と計算量は[モデル説明](model.md)に記載した。
+
+全tip対を直接列挙する参照計算と31根で一致した。4遺伝子のCLI検査では、MAD指定により
+根が `d` 側の枝から `(a,b)|(c,d)` に切り替わった。枝長・率・ηの更新、予算停止後の
+履歴復元、根付きと非根付きの入力を検証した。7条件の固定根評価と2条件の根探索で
+run schema、目的関数の加算、根支持の正規化を確認した。ASan/UBSanのMAD検査は2/2通過した。
+
+Release CTestは93/94通過した。`document_contract_reference` は、今回の編集前からあった
+`reconciliation_document.schema.json` と共有契約manifestのSHA不一致で失敗した。
+元仕様21ファイルとmanifestのSHAは照合済み。常設比較は[5手法の共通比較](five_method_comparison.md)を参照。
+<!-- END MAD ROOTING 20261110 -->
 
 <!-- BEGIN BENCHMARK EVIDENCE PUBLICATION 20261029 -->
 ## Comparative benchmark evidence published as 0.1.28-dev (2026-10-29)

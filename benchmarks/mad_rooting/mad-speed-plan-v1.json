@@ -1,0 +1,8 @@
+{
+  "cohort": "Reuse the byte-identical sealed 120-family MAD ON/OFF cohort and its two warmup families. Preserve initial trees, alignments, models, rates, ceilings and scoring definitions.",
+  "candidate": "Reuse topology traversals and scratch storage across branch trials on small trees. Compute the same mean-one weights with the same operation order and unchanged Brent trials, retaining the full rebuild for verification and large trees.",
+  "admission": "All before/after MAD ON repeats must preserve rooted tree, branch lengths, scores, transfer calls and evaluation counts. Require a reduction in paired MAD ON wall time on the full cohort. The 120 families are a regression cohort for equivalent computation, not a new independent accuracy validation.",
+  "profile": "Four families per rate stratum, selected by SHA-256 of the family ID. Instrumented baseline OFF/ON and final ON, outside production timings.",
+  "measurement": "Five conditions: old aioi ON, new aioi OFF/ON, GeneRax OFF/ON. Fresh serial runs on one host, three repetitions and cyclic order for all 120 matched families. Two separate warmup families. Same wall/RSS postcheck and aioi evaluation limits as the original cohort. Bootstrap the paired family medians.",
+  "methods": ["aioi_off", "aioi_on", "generax_off", "generax_on", "before_on"]
+}
