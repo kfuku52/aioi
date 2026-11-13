@@ -1,3 +1,15 @@
+## Dated log likelihood below double probability range (2026-11-14)
+
+Compute the uniform-origin log integral on a binary scale when the ordinary
+probability becomes subnormal or zero. All 144 independent analytic cases
+matched, compared with 80/144 before the fix. All 24 ordinary/zero-stem
+controls and both ordinary searches matched exactly. The smallest positive
+root-stem CLI case now succeeds with the finite analytic log likelihood.
+Release/reference passed 102/102, targeted ASan/UBSan passed 2/2, and all 560
+standing runs passed with exact scientific results and digests in 336 native
+runs.
+[Validation and reproduction](dated_log_origin_20261114.md).
+
 ## Single-term dated joins (2026-11-14)
 
 Use the normalized join directly for dated DTL and DTLX cherries. The 12

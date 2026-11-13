@@ -189,6 +189,10 @@ void rounded_stem() {
         expect(branches.size()==2&&branches.back()==std::vector<aioi::NodeId>{s.root},
                "The short root stem has its own positive-duration epoch");
     }
+    const auto tiny=times(s,std::numeric_limits<double>::denorm_min());
+    const aioi::DatedDtl model(s,tiny,quality(s),mapping,{0,0,0},"uniform",true);
+    const double expected=std::log(tiny.stem)-std::log(2.);
+    close(model.evaluate(g).log_likelihood,expected,2e-12,"Finite log likelihood below the smallest double probability");
 }
 }
 int main() {try {analytic();rare_ascertainment();dated_x_and_time();scaled_undated();rounded_stem();std::cout<<checks<<" dated/scaled checks passed\n";return 0;}catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}

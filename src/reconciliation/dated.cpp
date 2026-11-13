@@ -156,6 +156,42 @@ struct DatedDtl::Impl {
         if(!(volume>0)) invalid("Uniform branch-time origin has zero volume");
         return static_cast<double>(sum/volume);
     }
+    double tiny_uniform_log_origin(const std::vector<double>& f) const {
+        long double sum=0,volume=0;
+        int exponent=0;
+        // Keep each term as a mantissa and a binary exponent until addition.
+        // This also works where long double has the range of double.
+        auto add=[&](double factor,int factor_exponent,double value) {
+            if(value==0) return;
+            int value_exponent=0;
+            const double mantissa=std::frexp(value,&value_exponent);
+            const int term_exponent=factor_exponent+value_exponent;
+            if(sum==0) exponent=term_exponent;
+            if(term_exponent>exponent) {
+                sum=std::ldexp(sum,exponent-term_exponent);
+                exponent=term_exponent;
+            }
+            sum+=std::ldexp(static_cast<long double>(factor)*mantissa,term_exponent-exponent);
+        };
+        for(const auto& ep:epochs) {
+            if(!ep.steps) continue;
+            int step_exponent=0;
+            const double step=std::frexp(ep.h,&step_exponent);
+            for(auto id:ep.active) {
+                volume+=ep.duration;
+                for(std::size_t j=0;j<ep.steps;++j) {
+                    const auto k=ep.offset+j;
+                    const double endpoints=at(f,k,id)+at(f,k+1,id);
+                    const double slopes=f[2*n*k+n+id]-f[2*n*(k+1)+n+id];
+                    if(!std::isfinite(endpoints)||!std::isfinite(slopes)) return neg_inf;
+                    add(step/2,step_exponent,endpoints);
+                    add(step*step/12,2*step_exponent,slopes);
+                }
+            }
+        }
+        if(!(sum>0)) return neg_inf;
+        return static_cast<double>(std::log(sum)-std::log(volume)+exponent*std::log(2.L));
+    }
     std::vector<double> extinction(bool biological) const {
         std::vector<double> out(2*n*samples),current(n,0);
         for(const auto& ep:epochs) {
@@ -248,7 +284,10 @@ Inside DatedDtl::join(const Inside& u,const Inside& v) const {
 }
 double DatedDtl::log_probability(const Inside& f) const {
     if(f.log_scale==neg_inf) return neg_inf;
-    const double prob=impl_->origin_value(f.values);return prob>0?std::log(prob)+f.log_scale:neg_inf;
+    const double prob=impl_->origin_value(f.values);
+    if(impl_->origin=="uniform"&&prob>=0&&prob<std::numeric_limits<double>::min())
+        return impl_->tiny_uniform_log_origin(f.values)+f.log_scale;
+    return prob>0?std::log(prob)+f.log_scale:neg_inf;
 }
 ReconciliationScore DatedDtl::evaluate(const Tree& tree,double eta) const {
     TimingScope timing(TimingPhase::reconciliation_evaluate);

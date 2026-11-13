@@ -1,0 +1,7 @@
+{
+  "baseline": "463c561",
+  "reproduction": "Two contemporaneous tips, one observed gene each, zero rates, uniform origin, crown 1 and root stem 5e-324. A positive probability has finite analytic log P=log(stem)-log(2+stem). Baseline CLI exits 4 with no finite reconciliation likelihood.",
+  "candidate": "For a nonnegative subnormal or zero uniform origin probability of a finite normalized inside grid, evaluate the same Hermite integral on a dynamic binary scale and take its logarithm before converting the tiny probability to a double. Preserve the ordinary origin arithmetic and exact impossible behavior. No change to ascertainment or crown.",
+  "independent": "Fixed-seed 36 matched ultrametric shapes, 2–8 species, heterogeneous shape and stem sampled as integer multiples of minimum subnormal, both ascertainment modes and both origins, zero rates. Use independent analytic full-family probability and 24 ordinary/zero-stem controls with zero and nonzero rates. Compare two CLI trees, ordinary native searches, and finite score within 2e-12 nat.",
+  "gate": "All analytic cases match, controls exact, at least one failure corrected. Existing full Release/reference, ASan/UBSan, fresh standing all 560, exact science and inventory. Record wall, CPU, RSS and all statuses."
+}
