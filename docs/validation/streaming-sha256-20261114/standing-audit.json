@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "d3c037e",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/restore-five",
+  "actual_binary_sha256": "489af3c80e23ee29fefbaa333f1f89eef4eb362c8b1207476cdfe19f8daf9877",
+  "protocol_sha256": "acad1a003541feaf6d7ed7db28af9405b838d97f4d5c54181cf431a415c5e272",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

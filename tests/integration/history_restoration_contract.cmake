@@ -127,6 +127,12 @@ set(input_keys species_tree gene_tree alignment mapping dtl_parameters)
 set(input_names S.nwk G.nwk A.fasta M.tsv rates.json)
 foreach(name IN LISTS input_names)
     file(READ "${work}/${name}" contents)
+    if(name STREQUAL "A.fasta")
+        # A long legal header crosses the file hashing chunk boundary
+        # without changing the aligned residues or the taxon identifier.
+        string(REPEAT "x" 65536 description)
+        string(REPLACE ">a\n" ">a ${description}\n" contents "${contents}")
+    endif()
     file(WRITE "${work}/${name}" "${bom}${contents}")
 endforeach()
 foreach(model IN ITEMS DTL DTLX)

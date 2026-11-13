@@ -1,3 +1,22 @@
+## SHA-256の省メモリ化後（2026-11-14）
+
+新しい実行物で20独立家族・112入力を同じ常設条件で再計測した。
+計560件が成功し、partial・failed・timeout・missing・再利用は各0。
+樹とRFは全件、aioiの尤度・調停・探索軌跡と入力ハッシュは336件すべてで直前と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .2731 | 11.28 |
+| GeneRax DTL | .0981 | .2736 | 11.32 |
+| aioi DL | .1336 | .3036 | 6.74 |
+| aioi DTL | .1046 | .3076 | 6.76 |
+| aioi DTLX | .0866 | .9676 | 8.35 |
+
+表は家族均等平均。テストと一部並行して計測した。
+[比較図](validation/streaming-sha256-20261114/standing-five-methods.png) ·
+[監査](validation/streaming-sha256-20261114/standing-audit.json) ·
+[家族別の計測値](validation/streaming-sha256-20261114/standing-observations.json.gz)
+
 ## 旧形式の調停履歴復元の修正後（2026-11-14）
 
 修正後の実行物とGeneRax 2.1.3で20独立家族・112入力を再計測した。

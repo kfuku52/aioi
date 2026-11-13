@@ -1,3 +1,14 @@
+## Streaming SHA-256 for input provenance (2026-11-14)
+
+Input hashing now uses a fixed 64 KiB buffer. The 144 paired-process
+measurements matched the system SHA-256 utility. At 128 MiB, the median
+hashing process peak RSS fell from 386 MiB to 1.69 MiB and the paired
+CPU ratio was .730. Reference-enabled Release CTest passed 102/102,
+and the targeted ASan/UBSan tests passed 3/3 on macOS with leak detection
+disabled. The final binary completed 560/560 fresh standing five-method
+runs, with identical scores, trees, reconciliations, traces and digests
+in all 336 native rows. [Measurements](streaming_input_hashes_20261114.md).
+
 ## Byte-exact legacy history restoration (2026-11-14 sprint)
 
 Legacy DTL and DTLX records now verify the same raw input bytes as the

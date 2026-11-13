@@ -1,0 +1,51 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "success": 144,
+  "sizes": 18,
+  "large": {
+    "16777216": {
+      "cpu": {
+        "median_before": 0.097248,
+        "median_after": 0.07167499999999999,
+        "median_paired_ratio": 0.737784228350266
+      },
+      "wall": {
+        "median_before": 0.10739095799999987,
+        "median_after": 0.07903679199999991,
+        "median_paired_ratio": 0.7446099589841766
+      },
+      "peak_rss": {
+        "median_before": 52314112,
+        "median_after": 1769472,
+        "median_paired_ratio": 0.03382398997807704
+      }
+    },
+    "134217728": {
+      "cpu": {
+        "median_before": 0.768993,
+        "median_after": 0.559702,
+        "median_paired_ratio": 0.7299153369048674
+      },
+      "wall": {
+        "median_before": 0.8156082910000002,
+        "median_after": 0.6116164590000004,
+        "median_paired_ratio": 0.7540262265431024
+      },
+      "peak_rss": {
+        "median_before": 404733952,
+        "median_after": 1769472,
+        "median_paired_ratio": 0.004371938630935514
+      }
+    }
+  },
+  "negative_controls": {
+    "before-source": {
+      "missing_exit": 1,
+      "directory_exit": 0
+    },
+    "after": {
+      "missing_exit": 1,
+      "directory_exit": 0
+    }
+  }
+}

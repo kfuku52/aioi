@@ -1,0 +1,8 @@
+{
+  "baseline_source": "d3c037e",
+  "mechanism": "Raw provenance hashes keep an entire input string plus the padded message copy. A 128 MiB probe used 404733952 bytes peak RSS.",
+  "candidate": "Keep one common SHA-256 compressor, process contiguous string blocks without copying and file blocks through a bounded 64 KiB input buffer, and pad at most two final blocks.",
+  "screen": "Standard hash vectors plus deterministic binary files of 0,1,55,56,63,64,65,119,120,127,128,129,65535,65536,65537 bytes and 1,16,128 MiB. Compare system SHA-256 and before/after, cover exact chunks, split EOF and invalid input. One warmup and 3 alternating single-process runs per size.",
+  "gate": "Exact hashes across all sizes and existing model/history integration tests. Require at least 80% peak RSS reduction at 128 MiB and CPU ratio <=1.05 at 16 and 128 MiB. Verify full native/reference suite, ASan and 560 standing cases using actual updated binary; preserve exact existing inferred output.",
+  "scope": "Byte hashes only; no change to biological likelihoods or CLI output schema."
+}

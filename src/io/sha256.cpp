@@ -1,14 +1,21 @@
 #include "aioi/sha256.hpp"
 #include "aioi/error.hpp"
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cstdint>
 #include <fstream>
 #include <iomanip>
 #include <sstream>
-#include <vector>
 namespace aioi {
-std::string sha256(std::string_view text) {
+namespace {
+using State=std::array<std::uint32_t,8>;
+constexpr State initial_state={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
+constexpr std::size_t block_size=64;
+constexpr std::size_t file_buffer_size=65536;
+static_assert(file_buffer_size%block_size==0);
+
+void compress(State& h,const char* bytes) {
     constexpr std::array<std::uint32_t,64> k={
         0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
         0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
@@ -18,28 +25,61 @@ std::string sha256(std::string_view text) {
         0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
         0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
         0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2};
-    std::array<std::uint32_t,8> h={0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19};
-    std::vector<std::uint8_t> bytes;bytes.reserve(text.size()+72);for(char c:text) bytes.push_back(static_cast<std::uint8_t>(static_cast<unsigned char>(c)));
-    const auto bits=static_cast<std::uint64_t>(bytes.size())*8;bytes.push_back(0x80);while(bytes.size()%64!=56) bytes.push_back(0);
-    for(int i=7;i>=0;--i) bytes.push_back(static_cast<std::uint8_t>(bits>>(i*8)));
-    for(std::size_t block=0;block<bytes.size();block+=64) {
-        std::array<std::uint32_t,64> w{};
-        for(std::size_t i=0;i<16;++i) for(std::size_t j=0;j<4;++j) w[i]=(w[i]<<8)|bytes[block+4*i+j];
-        for(std::size_t i=16;i<64;++i) {const auto a=w[i-15],b=w[i-2];w[i]=w[i-16]+(std::rotr(a,7)^std::rotr(a,18)^(a>>3))+w[i-7]+(std::rotr(b,17)^std::rotr(b,19)^(b>>10));}
-        auto [a,b,c,d,e,f,g,z]=h;
-        for(std::size_t i=0;i<64;++i) {const auto t1=z+(std::rotr(e,6)^std::rotr(e,11)^std::rotr(e,25))+((e&f)^(~e&g))+k[i]+w[i];const auto t2=(std::rotr(a,2)^std::rotr(a,13)^std::rotr(a,22))+((a&b)^(a&c)^(b&c));z=g;g=f;f=e;e=d+t1;d=c;c=b;b=a;a=t1+t2;}
-        h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=z;
+    std::array<std::uint32_t,64> w{};
+    for(std::size_t i=0;i<16;++i) {
+        for(std::size_t j=0;j<4;++j) w[i]=(w[i]<<8)|static_cast<unsigned char>(bytes[4*i+j]);
     }
+    for(std::size_t i=16;i<64;++i) {
+        const auto a=w[i-15],b=w[i-2];
+        w[i]=w[i-16]+(std::rotr(a,7)^std::rotr(a,18)^(a>>3))
+            +w[i-7]+(std::rotr(b,17)^std::rotr(b,19)^(b>>10));
+    }
+    auto [a,b,c,d,e,f,g,z]=h;
+    for(std::size_t i=0;i<64;++i) {
+        const auto t1=z+(std::rotr(e,6)^std::rotr(e,11)^std::rotr(e,25))+((e&f)^(~e&g))+k[i]+w[i];
+        const auto t2=(std::rotr(a,2)^std::rotr(a,13)^std::rotr(a,22))+((a&b)^(a&c)^(b&c));
+        z=g;g=f;f=e;e=d+t1;d=c;c=b;b=a;a=t1+t2;
+    }
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=z;
+}
+
+std::string finish(State& h,std::string_view tail,std::uint64_t bytes) {
+    std::array<char,2*block_size> padding{};
+    std::copy(tail.begin(),tail.end(),padding.begin());
+    padding[tail.size()]=static_cast<char>(0x80);
+    const std::size_t size=tail.size()<block_size-8?block_size:2*block_size;
+    const auto bits=bytes*8;
+    for(std::size_t i=0;i<8;++i) padding[size-1-i]=static_cast<char>((bits>>(i*8))&0xff);
+    compress(h,padding.data());
+    if(size==2*block_size) compress(h,padding.data()+block_size);
     std::ostringstream out;out<<std::hex<<std::setfill('0');for(auto x:h) out<<std::setw(8)<<x;return out.str();
 }
+}
+
+std::string sha256(std::string_view text) {
+    State h=initial_state;
+    const auto size=text.size();
+    while(text.size()>=block_size) {
+        compress(h,text.data());
+        text.remove_prefix(block_size);
+    }
+    return finish(h,text,static_cast<std::uint64_t>(size));
+}
+
 std::string sha256_file(const std::filesystem::path& path) {
     std::ifstream stream(path, std::ios::binary);
     if(!stream) invalid("Cannot hash input: "+path.string());
-    std::string bytes;
-    std::array<char,65536> chunk;
-    while(stream.read(chunk.data(),static_cast<std::streamsize>(chunk.size())) || stream.gcount()>0)
-        bytes.append(chunk.data(),static_cast<std::size_t>(stream.gcount()));
-    if(stream.bad() || !stream.eof()) invalid("Cannot read input for hashing: "+path.string());
-    return sha256(bytes);
+    State h=initial_state;
+    std::uint64_t bytes=0;
+    std::array<char,file_buffer_size> chunk;
+    while(true) {
+        stream.read(chunk.data(),static_cast<std::streamsize>(chunk.size()));
+        if(stream.bad() || (stream.fail() && !stream.eof())) invalid("Cannot read input for hashing: "+path.string());
+        const auto count=static_cast<std::size_t>(stream.gcount());
+        bytes+=static_cast<std::uint64_t>(count);
+        std::size_t offset=0;
+        for(;count-offset>=block_size;offset+=block_size) compress(h,chunk.data()+offset);
+        if(stream.eof()) return finish(h,{chunk.data()+offset,count-offset},bytes);
+    }
 }
 }
