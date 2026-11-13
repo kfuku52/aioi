@@ -1,7 +1,9 @@
 #include "aioi/sha256.hpp"
+#include "aioi/error.hpp"
 #include <array>
 #include <bit>
 #include <cstdint>
+#include <fstream>
 #include <iomanip>
 #include <sstream>
 #include <vector>
@@ -29,5 +31,15 @@ std::string sha256(std::string_view text) {
         h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=z;
     }
     std::ostringstream out;out<<std::hex<<std::setfill('0');for(auto x:h) out<<std::setw(8)<<x;return out.str();
+}
+std::string sha256_file(const std::filesystem::path& path) {
+    std::ifstream stream(path, std::ios::binary);
+    if(!stream) invalid("Cannot hash input: "+path.string());
+    std::string bytes;
+    std::array<char,65536> chunk;
+    while(stream.read(chunk.data(),static_cast<std::streamsize>(chunk.size())) || stream.gcount()>0)
+        bytes.append(chunk.data(),static_cast<std::size_t>(stream.gcount()));
+    if(stream.bad() || !stream.eof()) invalid("Cannot read input for hashing: "+path.string());
+    return sha256(bytes);
 }
 }

@@ -84,9 +84,7 @@ DtlParameters read_parameters(const std::filesystem::path& path) {
     return {values.at("duplication"),values.at("transfer"),values.at("loss")};
 }
 std::string file_record(const std::filesystem::path& path) {
-    std::ifstream stream(path,std::ios::binary);if(!stream) invalid("Cannot hash input: "+path.string());
-    const std::string bytes((std::istreambuf_iterator<char>(stream)),{});
-    return "{\"path\":"+json_string(std::filesystem::absolute(path).string())+",\"sha256\":"+json_string(sha256(bytes))+"}";
+    return "{\"path\":"+json_string(std::filesystem::absolute(path).string())+",\"sha256\":"+json_string(sha256_file(path))+"}";
 }
 void atomic_write(const std::filesystem::path& path,const std::string& content) {
     auto temporary=path;temporary+=".tmp";

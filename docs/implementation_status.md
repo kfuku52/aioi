@@ -1,3 +1,15 @@
+## Byte-exact legacy history restoration (2026-11-14 sprint)
+
+Legacy DTL and DTLX records now verify the same raw input bytes as the
+writer. The text parser still accepts a leading UTF-8 BOM. On the 0.1.33-dev
+baseline, a valid legacy DTL record with BOM-prefixed inputs failed with
+exit 2. The new contract verifies the recorded digests with CMake, restores
+DTL and DTLX with the same events and latent tree as self-contained records,
+and rejects input byte changes even when parsing would give the same text.
+Release CTest with independent references passed 102/102. The macOS
+ASan/UBSan history restoration, transaction fault and model tests passed
+3/3 with leak detection disabled. All 21 original specification hashes matched.
+
 ## Candidate and history diagnostic delivery (0.1.33-dev, 2026-11-13)
 
 The release packages the shared candidate comparison, fixed-root transfer
