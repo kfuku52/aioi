@@ -2,8 +2,10 @@
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
+#include <array>
 #include <cctype>
 #include <cmath>
+#include <limits>
 #include <set>
 
 namespace aioi {
@@ -121,22 +123,33 @@ std::vector<std::string> Tree::leaf_labels() const {
 }
 Tree parse_newick(std::string_view text, bool species_tree) { return Parser(text).parse(species_tree); }
 double validate_ultrametric(const Tree& tree, double tolerance) {
-    std::vector<double> heights(tree.nodes.size());
-    // Parser allocates parents before children, so reverse order is postorder.
-    for (NodeId i = tree.nodes.size(); i-- > 0;) {
-        const auto& node = tree.nodes[i];
-        if (node.leaf()) continue;
-        std::optional<double> height;
-        for (const auto child : node.children) {
-            if (!tree.nodes[child].length) invalid("Time units require every non-root species branch length");
-            const double h = heights[child] + *tree.nodes[child].length;
-            if (!std::isfinite(h)) invalid("Species tree height overflow");
-            if (height && std::abs(h - *height) > tolerance * std::max({1.0, std::abs(h), std::abs(*height)}))
-                invalid("Time-unit species tree is not ultrametric; provide explicit node ages or correct lengths");
-            height = h;
-        }
-        heights[i] = *height;
+    std::vector<NodeId> order{tree.root};
+    order.reserve(tree.nodes.size());
+    for (std::size_t i = 0; i < order.size(); ++i) {
+        if (order[i] >= tree.nodes.size()) invalid("Invalid species tree node");
+        const auto& children = tree.nodes[order[i]].children;
+        if (children.size() > tree.nodes.size() - order.size())
+            invalid("Invalid species tree topology");
+        order.insert(order.end(),children.begin(),children.end());
     }
-    return heights[tree.root];
+    std::vector<std::array<double,2>> ranges(tree.nodes.size());
+    for (auto i = order.rbegin(); i != order.rend(); ++i) {
+        const auto& node = tree.nodes[*i];
+        if (node.leaf()) continue;
+        double youngest = std::numeric_limits<double>::infinity(), oldest = 0;
+        for (const auto child : node.children) {
+            const auto length = tree.nodes[child].length;
+            if (!length) invalid("Time units require every non-root species branch length");
+            const auto [minimum,maximum] = ranges[child];
+            const auto longest = maximum + *length;
+            if (!std::isfinite(longest)) invalid("Species tree height overflow");
+            youngest = std::min(youngest,minimum + *length);
+            oldest = std::max(oldest,longest);
+        }
+        if (oldest - youngest > tolerance * std::max(1.0,oldest))
+            invalid("Time-unit species tree is not ultrametric; provide explicit node ages or correct lengths");
+        ranges[*i] = {youngest,oldest};
+    }
+    return ranges[tree.root][1];
 }
 }

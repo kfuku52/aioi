@@ -1,3 +1,15 @@
+## Dated species tree path validation (2026-11-14)
+
+Check the full spread of descendant path lengths at each node and use the
+longest path for crown height. This makes the crown, default stem and time
+normalization independent of Newick child order. A Decimal path enumeration
+matched all 480 inputs from 120 independent trees; the previous version had
+126 discrepancies. Explicit node ages and zero crown with an explicit stem
+still work. Both ordinary search controls matched exactly. Release/reference
+passed 102/102, targeted ASan/UBSan passed 2/2, and all 560 fresh standing
+runs passed with exact science and input hashes for the 336 native runs.
+[Validation and reproduction](dated_ultrametric_range_20261114.md).
+
 ## JSON number formatting (2026-11-14)
 
 Format finite doubles with locale-independent general formatting at 17 digits.

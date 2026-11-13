@@ -70,6 +70,15 @@ int main() {
     }
     test("zero and simultaneous branches",[] { near(aioi::validate_ultrametric(aioi::parse_newick("((a:0,b:0):1,c:1);",true)),1); });
     test("nonultrametric time rejected",[] { reject(ExitCode::input,[]{aioi::validate_ultrametric(aioi::parse_newick("(a:1,b:2);",true));}); });
+    test("time tolerance covers all descendant paths",[] {
+        const auto tree=aioi::parse_newick("(((A:0,B:9e-9):0,C:18e-9):0,D:27e-9);",true);
+        reject(ExitCode::input,[&]{aioi::validate_ultrametric(tree);});
+    });
+    test("time validation rejects cyclic native trees",[] {
+        auto tree=aioi::parse_newick("(A:1,B:1);",true);
+        tree.nodes[tree.root].children.front()=tree.root;
+        reject(ExitCode::input,[&]{aioi::validate_ultrametric(tree);});
+    });
     test("time lengths missing",[] { reject(ExitCode::input,[]{aioi::validate_ultrametric(aioi::parse_newick("(a,b);",true));}); });
     test("depth limit",[] {
         std::string tree="x"; for (int i=0;i<520;++i) tree="("+tree+",y"+std::to_string(i)+")";
@@ -151,6 +160,17 @@ int main() {
     test("unknown mapping species",[] { Fixture f; f.write("mapping.tsv","gene\tspecies\na\tA\nb\tC\n"); reject(ExitCode::input,[&]{aioi::validate_inputs(f.options);}); });
     test("numeric species lengths do not imply time",[] { Fixture f; const auto r=aioi::validate_inputs(f.options); require(r.dtl_mode=="undated" && !r.crown_height); });
     test("time auto and stem default",[] { Fixture f; f.options.species_units="time"; const auto r=aioi::validate_inputs(f.options); require(r.dtl_mode=="dated"); near(*r.stem_length,1); });
+    test("crown and default stem use the maximum path in either child order",[] {
+        Fixture f;
+        f.options.species_units="time";
+        for(const char* tree:{"(A:5e-9,B:0)ROOT;","(B:0,A:5e-9)ROOT;"}) {
+            f.write("species.nwk",tree);
+            const auto report=aioi::validate_inputs(f.options);
+            require(report.crown_height==5e-9 && report.stem_length==5e-9 && report.time);
+            require(report.time->scale==5e-9 && report.time->ages[report.species_tree.root]==5e-9);
+            require(report.time->epochs.back()==1e-8);
+        }
+    });
     test("species missing in alignment retained",[] { Fixture f; f.write("species.nwk","((A:1,B:1):1,C:2)ROOT;"); require(aioi::validate_inputs(f.options).quality.species.size()==3); });
     test("dated requires declared time",[] { Fixture f; f.options.dtl_mode="dated"; reject(ExitCode::input,[&]{aioi::validate_inputs(f.options);}); });
     test("coalescent auto undated",[] { Fixture f; f.options.species_units="coalescent"; require(aioi::validate_inputs(f.options).dtl_mode=="undated"); });

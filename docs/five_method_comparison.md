@@ -1,3 +1,24 @@
+## 時間単位の種樹の経路検証を修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1854 | 11.26 |
+| GeneRax DTL | .0981 | .1894 | 11.31 |
+| aioi DL | .1336 | .2700 | 6.60 |
+| aioi DTL | .1046 | .2783 | 6.60 |
+| aioi DTLX | .0866 | .8770 | 8.28 |
+
+表は家族均等平均。この比較は非時間モデルの回帰確認。時間単位の種樹は別途検証した。
+[比較図](validation/dated-ultrametric-range-20261114/standing-five-methods.png) ·
+[監査](validation/dated-ultrametric-range-20261114/standing-audit.json) ·
+[家族別の計測値](validation/dated-ultrametric-range-20261114/standing-observations.json.gz) ·
+[時間単位の種樹の検証](dated_ultrametric_range_20261114.md)
+
 ## JSON数値の書き出し修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

@@ -1,0 +1,7 @@
+{
+  "baseline":"a2dc32f",
+  "repro":"validate_ultrametric reports height zero for (A:5e-9,B:0) and 5e-9 for the same tree in reverse child order. A four-leaf ladder with successive 9e-9 discrepancies passes despite a 27e-9 root-to-tip spread.",
+  "candidate":"Track minimum and maximum descendant path lengths at each node. Apply the existing absolute/relative tolerance formula to the full range at each node and return maximum crown height, matching the existing maximum path used to construct TimeMetadata ages.",
+  "comparison":"Independent seeded panel of 120 trees (60 exact or within tolerance and 60 out of tolerance), spanning 4 to 17 tips and branch length scales 1e-5,1,1e6, with exact Decimal path-range oracle and four child orders per tree. Test small accepted nonzero height, zero height explicit stem, and explicit ages bypass at CLI. Test missing lengths and height overflow using existing contracts.",
+  "gate":"Every outcome and crown height match the oracle within 1e-13 scaled tolerance, same across child permutations. Confirm crown/stem/epoch consistency in CLI, and no regression in dated reference, ordinary cases and all 560 fresh standing cases. Run Release/reference and targeted ASan/UBSan, record wall CPU RSS and scientific inventory."
+}

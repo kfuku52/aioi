@@ -1,0 +1,382 @@
+{
+  "tiny-ab": {
+    "before": {
+      "exit": 2,
+      "stderr": "aioi: Zero-height dated tree requires a positive explicit root stem",
+      "crown": null,
+      "stem": null,
+      "metadata": null
+    },
+    "after": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 5e-09,
+      "stem": 5e-09,
+      "metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 5e-09,
+        "stem_original": 5e-09,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 5e-09,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          5e-09,
+          1e-08
+        ]
+      }
+    }
+  },
+  "tiny-ba": {
+    "before": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 5e-09,
+      "stem": 5e-09,
+      "metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 5e-09,
+        "stem_original": 5e-09,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 5e-09,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          5e-09,
+          1e-08
+        ]
+      }
+    },
+    "after": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 5e-09,
+      "stem": 5e-09,
+      "metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 5e-09,
+        "stem_original": 5e-09,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 5e-09,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          5e-09,
+          1e-08
+        ]
+      }
+    }
+  },
+  "zero-stem": {
+    "before": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 0,
+      "stem": 0.5,
+      "metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 0.5,
+        "stem_original": 0.5,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          0.5
+        ]
+      }
+    },
+    "after": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 0,
+      "stem": 0.5,
+      "metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 0.5,
+        "stem_original": 0.5,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          0.5
+        ]
+      }
+    }
+  },
+  "ages": {
+    "before": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 3,
+      "stem": 3,
+      "metadata": {
+        "source": "explicit-node-ages",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 3,
+        "stem_original": 3,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 3,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          3,
+          6
+        ]
+      }
+    },
+    "after": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 3,
+      "stem": 3,
+      "metadata": {
+        "source": "explicit-node-ages",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 3,
+        "stem_original": 3,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "ROOT",
+            "age_original": 3,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          3,
+          6
+        ]
+      }
+    }
+  },
+  "cumulative": {
+    "before": {
+      "exit": 0,
+      "stderr": "",
+      "crown": 2.7e-08,
+      "stem": 2.7e-08,
+      "metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 2.7e-08,
+        "stem_original": 2.7e-08,
+        "stem_internal": 1,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B\",\"C\",\"D\"]",
+            "input_label": "ROOT",
+            "age_original": 2.7e-08,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\",\"B\",\"C\"]",
+            "input_label": "",
+            "age_original": 1.8e-08,
+            "age_internal": 0.6666666666666666
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"A\",\"B\"]",
+            "input_label": "",
+            "age_original": 9e-09,
+            "age_internal": 0.3333333333333333
+          },
+          {
+            "node_index": 3,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 4,
+            "branch_id": "species:[\"B\"]",
+            "input_label": "B",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 5,
+            "branch_id": "species:[\"C\"]",
+            "input_label": "C",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 6,
+            "branch_id": "species:[\"D\"]",
+            "input_label": "D",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          9e-09,
+          1.8e-08,
+          2.7e-08,
+          5.4e-08
+        ]
+      }
+    },
+    "after": {
+      "exit": 2,
+      "stderr": "aioi: Time-unit species tree is not ultrametric; provide explicit node ages or correct lengths",
+      "crown": null,
+      "stem": null,
+      "metadata": null
+    }
+  }
+}
