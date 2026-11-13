@@ -1,3 +1,24 @@
+## 時間付き調停の単一項を直接使うよう変更後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .2020 | 11.27 |
+| GeneRax DTL | .0981 | .2113 | 11.31 |
+| aioi DL | .1336 | .2780 | 6.67 |
+| aioi DTL | .1046 | .2883 | 6.69 |
+| aioi DTLX | .0866 | .8949 | 8.32 |
+
+表は家族均等平均。時間付きモデルの改善は別の固定樹パネルで計測した。
+[比較図](validation/dated-single-term-20261114/standing-five-methods.png) ·
+[監査](validation/dated-single-term-20261114/standing-audit.json) ·
+[家族別の計測値](validation/dated-single-term-20261114/standing-observations.json.gz) ·
+[時間付き調停の計測](dated_single_term_20261114.md)
+
 ## 時間付き調停の配列を早期に解放した後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

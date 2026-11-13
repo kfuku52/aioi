@@ -263,15 +263,21 @@ ReconciliationScore DatedDtl::evaluate(const Tree& tree,double eta) const {
         const auto& node=tree.nodes[id];if(node.leaf()) {f[id]=leaf(node.label);continue;}
         if(node.children.size()!=2) unsupported("Dated DTLX requires binary gene tree");
         const auto l=node.children[0],r=node.children[1];const bool internal=!tree.nodes[l].leaf()||!tree.nodes[r].leaf();
-        std::vector<std::pair<double,Inside>> terms;terms.emplace_back(internal?1-eta:1,b(f[l],f[r]));
-        if(eta>0) for(unsigned side=0;side<2;++side) {
-            const auto v=node.children[side],c=node.children[1-side];if(tree.nodes[v].leaf()) continue;
-            const auto a=tree.nodes[v].children[0],d=tree.nodes[v].children[1];
-            // Raw inner B is never channel transformed. Denominators describe H.
-            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
-            terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+        if(eta==0||!internal) {
+            // The sole term has weight one and join already normalized it.
+            f[id]=b(f[l],f[r]);
+        } else {
+            std::vector<std::pair<double,Inside>> terms;
+            terms.emplace_back(1-eta,b(f[l],f[r]));
+            for(unsigned side=0;side<2;++side) {
+                const auto v=node.children[side],c=node.children[1-side];if(tree.nodes[v].leaf()) continue;
+                const auto a=tree.nodes[v].children[0],d=tree.nodes[v].children[1];
+                // Raw inner B is never channel transformed. Denominators describe H.
+                terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[d].leaf()))),b(b(f[a],f[c]),f[d]));
+                terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
+            }
+            f[id]=sum_terms(terms,impl_->n);
         }
-        f[id]=sum_terms(terms,impl_->n);
         // Ordinary joins consume the children. X1 also consumes the
         // grandchildren, which stay live until this ancestor is evaluated.
         if(eta==0||id==tree.root) release_children(id);

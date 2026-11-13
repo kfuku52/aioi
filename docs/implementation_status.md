@@ -1,3 +1,13 @@
+## Single-term dated joins (2026-11-14)
+
+Use the normalized join directly for dated DTL and DTLX cherries. The 12
+independent fixed-tree results matched exactly. Dated DTL CPU decreased by
+9.2% at 48 species and 17.8% at 96 species. Both dated CLI and both ordinary
+search controls matched. Release/reference passed 102/102, targeted
+ASan/UBSan passed 2/2, and all 560 standing runs passed with exact native
+scientific outputs and input digests in 336 runs.
+[Validation and reproduction](dated_single_term_20261114.md).
+
 ## Release dated inside buffers after their last use (2026-11-14)
 
 Release child grids after their parent uses them for DTL, or after their last

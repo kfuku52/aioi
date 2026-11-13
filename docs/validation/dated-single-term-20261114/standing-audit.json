@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "93bec88",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/dated-inside-lifetime/standing",
+  "actual_binary_sha256": "d958bd2d8d0f86bbababb11a5ff8ad37b256a114ee28df7dee2d0c06682ab8f4",
+  "protocol_sha256": "b5ab1c189f44589fca898a148d7e8d64163ddbaa1187aeee59d2d2512c9f5571",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

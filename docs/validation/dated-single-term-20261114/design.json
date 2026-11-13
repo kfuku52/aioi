@@ -1,0 +1,7 @@
+{
+  "baseline": "93bec88",
+  "development": "Two seconds of 96-species DTL profiling produced 447 samples at normalize, spanning leaf, raw join and weighted sum. Source shows the single unit-weight term (all DTL nodes and DTLX cherries) is already normalized by join. The second normalization scans the full dated grid, while the weighted sum copies and initializes another full grid.",
+  "candidate": "For eta=0 or a gene cherry, use the normalized raw join directly. Preserve X1 combinations, order of arithmetic for non-singletons, and join counts. Keep negative infinity from infeasible raw joins.",
+  "independent": "New seed 719668140, 24/48/96 species, two dated DTL and two DTLX shapes per size, split into six process groups. Run a warmup and five serial alternating matched pairs, same .0025 maximum grid as previous benchmark. Require exact likelihood, ascertainment, operation counts, extinction arrays and grid digests. Two dated CLI pairs, two ordinary search pairs, existing numerical references and sanitizer.",
+  "gate": "All 12 results exact. Median CPU at most .92 on DTL 48 and 96 species, no more than 5 percent regression in CPU or peak RSS in any group. Full fresh five-method 560-run regression and inventory audit if screen passes."
+}
