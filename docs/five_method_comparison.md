@@ -1,3 +1,118 @@
+## 0.1.32-devの公開前比較（2026-11-13）
+
+公開予定のaioiバイナリとGeneRax 2.1.3で常設DNA JCパネルを全件再実行した。
+20独立家族・112入力に対し、全5手法で560件成功。partial・failed・timeout・
+missingは各0、再利用も0。全手法で初期樹・入力を揃え、各実行1 CPU・60秒上限、
+aioiは50万尤度評価上限とした。実消費時間や評価回数を揃えた比較ではない。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1822 | 11.27 |
+| GeneRax DTL | .0981 | .1880 | 11.32 |
+| aioi DL | .1336 | .2745 | 6.69 |
+| aioi DTL | .1046 | .2822 | 6.72 |
+| aioi DTLX | .0866 | .8861 | 8.20 |
+
+表は家族均等平均。測定中に同じホストでサニタイザー試験も実行した。
+版番号更新前と全560件で樹とRFが一致した。aioi 336件で尤度、推定モデル、
+調停状態、評価回数と版番号を除いた探索軌跡も一致した。
+
+![常設5手法のRF・wall・ピークRSS](validation/aioi-0.1.32-delivery-20261113/standing-five-methods.png)
+
+[実行監査](validation/aioi-0.1.32-delivery-20261113/standing-audit.json) ·
+[版番号更新前との照合](validation/aioi-0.1.32-delivery-20261113/standing-equivalence.json) ·
+[PDF](validation/aioi-0.1.32-delivery-20261113/standing-five-methods.pdf)
+
+## 枝尤度と配列計算の高速化後（2026-11-13）
+
+常設のDNA JCパネルは20家族・112入力。新バイナリでaioi 336件を実行し、
+GeneRax 224件は2026-11-12の実行キーと全出力を照合して再利用した。
+560件すべて成功し、partial・failed・timeout・missingは各0。全件で樹・RFが、
+aioiでは目的値・調停状態・評価回数・探索軌跡も前版と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ | aioiの対応CPU比 ↓ |
+|---|---:|---:|---:|---:|
+| GeneRax DL | .1300 | .2060 | 11.28 | — |
+| GeneRax DTL | .0981 | .2178 | 11.33 | — |
+| aioi DL | .1336 | .2950 | 6.75 | .870 |
+| aioi DTL | .1046 | .3087 | 6.77 | .889 |
+| aioi DTLX | .0866 | .9504 | 8.34 | .889 |
+
+RF・wall・RSSは家族均等平均。CPU比は同一入力の前後比の中央値。
+wallの測定日とホスト負荷は手法間で異なる。
+[通常探索と1,000葉の比較](general_speed.md) ·
+[常設5手法の図](validation/general-speed-20261113/standing-five-methods.png) ·
+[実行監査](validation/general-speed-20261113/standing-audit.json) ·
+[出力の照合](validation/general-speed-20261113/standing-equivalence.json)
+
+## FreeRateの探索高速化後（2026-11-13）
+
+常設のDNA JCパネルで560件すべて成功した。実バイナリでaioiの336件を再実行し、
+GeneRaxの224件は2026-11-12のキーと全出力を照合して再利用した。全件で樹・RFが、
+aioi 336件で目的値・調停状態・評価回数・探索軌跡が前回と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .2060 | 11.28 |
+| GeneRax DTL | .0981 | .2178 | 11.33 |
+| aioi DL | .1336 | .4911 | 6.71 |
+| aioi DTL | .1046 | .5033 | 6.72 |
+| aioi DTLX | .0866 | 1.7146 | 8.34 |
+
+表は家族均等平均。wallの実行日とホスト負荷は手法間で異なる。
+各aioi手法の前版に対する対応CPU中央値比は1.000。
+[独立FreeRate評価](free_rate_speed.md) ·
+[実行監査](validation/free-rate-speed-20261113/standing-audit.json) ·
+[出力同一性](validation/free-rate-speed-20261113/standing-equivalence.json) ·
+[常設5手法の図](validation/free-rate-speed-20261113/standing-five-methods.png)
+
+## FreeRateを追加した版（2026-11-13）
+
+常設のDNA JCパネルは20家族・112入力。実バイナリを指定してaioiの336件を
+再実行し、GeneRaxの224件は2026-11-12の厳密キーと全出力を照合して再利用した。
+560件すべて成功し、partial・failed・timeout・missingは各0。前回と全件の樹・RF、
+aioiの目的値・調停状態・評価回数・探索軌跡が一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | CPU（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|---:|
+| GeneRax DL | .1300 | .2060 | .1754 | 11.28 |
+| GeneRax DTL | .0981 | .2178 | .1842 | 11.33 |
+| aioi DL | .1336 | .5567 | .3056 | 6.75 |
+| aioi DTL | .1046 | .6066 | .3124 | 6.76 |
+| aioi DTLX | .0866 | 2.0389 | 1.0061 | 8.35 |
+
+表は家族均等平均。aioiのwallはFreeRate独立実験と並行したホストの計測で、
+再利用したGeneRaxのwallとの速度差は解釈しない。直前版に対する同一入力での
+aioiのCPU中央値比はDL 1.000、DTL 1.000、DTLX 0.995。
+常設パネルのJCは`+R`を有効にしていない。`+R`自体の精度とコストは
+[独立FreeRate比較](free_rate_benchmark.md)に示す。
+
+![常設5手法のRF・wall・ピークRSS](validation/free-rate-20261113/standing-five-methods.png)
+
+[実行監査](validation/free-rate-20261113/standing-audit.json) ·
+[出力同一性](validation/free-rate-20261113/standing-equivalence.txt) ·
+[PDF](validation/free-rate-20261113/standing-five-methods.pdf)
+
+## 転移の存在と方向を分けたイベント支持（2026-11-13）
+
+新バイナリで常設5手法560件を監査した。aioiは336件を再計測し、
+GeneRaxはキーと全出力を照合した224件を使用。前回と樹・RFは全件一致した。
+独立の低Tシミュレーション480家族では、イベント支持で転移なし群の偽陽性が
+DTL 67/240→51/240、DTLX 47/240→44/240。固定閾値は採用基準未達。
+CYP81QはDTLで存在を支持して方向未確定、DTLXの診断基準で登録方向を回収した。
+[実データと独立シミュレーション、図と資源計測](transfer_event_support_20261113.md)。
+
+## 家族ごとの転移選択を検証（2026-11-13）
+
+同じ初期樹からTあり・なしを通常探索し、家族ごとのjoint尤度差でTありの
+解を選ぶ方式を検証した。独立480家族の転移なし2群では、2 natで偽陽性が
+DTL 84/240→23/240、DTLX 62/240→5/240。まれな転移を含む2群では
+方向付きT2の正解がDTLで7件、DTLXで13件減った。植物の *Cuscuta*
+100対照では偽陽性がDTL 16→3、DTLX 4→1。DTLで自然正例CYP81Qを
+取りこぼした。開発と独立確認の採用基準を満たさず、試作として記録した。
+既定版の常設5手法は厳密キーと出力inventoryを照合した560件すべて成功。
+[全6基準手法と選択2方式、実行時間、図](rare_transfer_gate_20261113.md)。
+
 ## MADと省メモリ・数値修正を統合した版（0.1.31-dev、2026-11-13）
 
 常設のDNA JCパネルは20独立家族・112入力。各入力1 CPU、60秒、aioiは最大

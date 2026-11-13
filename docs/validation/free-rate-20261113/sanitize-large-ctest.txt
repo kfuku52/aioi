@@ -1,0 +1,7 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-sanitize
+    Start 73: large_native_workspace_correctness
+1/1 Test #73: large_native_workspace_correctness ...   Passed   65.55 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =  65.58 sec

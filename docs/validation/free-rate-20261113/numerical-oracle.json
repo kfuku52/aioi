@@ -1,0 +1,123 @@
+{
+  "fixed": [
+    {
+      "model": "JC+R4",
+      "independent_error": 0.0
+    },
+    {
+      "model": "JC+R4+I",
+      "independent_error": 0.0
+    },
+    {
+      "model": "JC+R2",
+      "independent_error": 1.7877823665912729e-09
+    },
+    {
+      "model": "HKY+R4",
+      "independent_error": 2.842170943040401e-14
+    },
+    {
+      "model": "HKY+R4+I",
+      "independent_error": 0.0
+    },
+    {
+      "model": "HKY+R2",
+      "independent_error": 1.8812329471984413e-09
+    },
+    {
+      "model": "GTR+R4",
+      "independent_error": 0.0
+    },
+    {
+      "model": "GTR+R4+I",
+      "independent_error": 0.0
+    },
+    {
+      "model": "GTR+R2",
+      "independent_error": 1.7877823665912729e-09
+    },
+    {
+      "model": "LG+R4",
+      "independent_error": 1.8474111129762605e-13
+    },
+    {
+      "model": "LG+R4+I",
+      "independent_error": 1.0658141036401503e-13
+    },
+    {
+      "model": "LG+R2",
+      "independent_error": 7.459277640009532e-11
+    },
+    {
+      "model": "WAG+R4",
+      "independent_error": 2.1316282072803006e-14
+    },
+    {
+      "model": "WAG+R4+I",
+      "independent_error": 3.552713678800501e-14
+    },
+    {
+      "model": "WAG+R2",
+      "independent_error": 5.489653176482534e-11
+    }
+  ],
+  "invalid_cases": 9,
+  "ml": [
+    {
+      "model": "JC+R4",
+      "fixed_tree_gain": 0.6806535809254939,
+      "fixed_tree_ml": -126.31803130558241,
+      "replay_error": 0.0
+    },
+    {
+      "model": "LG+R4+I",
+      "fixed_tree_gain": 3.8524392792851216,
+      "fixed_tree_ml": -40.680682993160154,
+      "replay_error": 0.0
+    }
+  ],
+  "iqtree": [
+    {
+      "datatype": "dna",
+      "mode": "fixed",
+      "iqtree": -126.9987,
+      "aioi": -126.9986848865079,
+      "aioi_minus_iqtree": 1.5113492096929804e-05
+    },
+    {
+      "datatype": "dna",
+      "mode": "fixed+I",
+      "iqtree": -127.214,
+      "aioi": -127.21397843028382,
+      "aioi_minus_iqtree": 2.1569716182057164e-05
+    },
+    {
+      "datatype": "dna",
+      "mode": "ml",
+      "status": "unsupported_fixed_lengths",
+      "aioi": -126.9914273264687
+    },
+    {
+      "datatype": "aa",
+      "mode": "fixed",
+      "iqtree": -45.4416,
+      "aioi": -45.44162606897315,
+      "aioi_minus_iqtree": -2.6068973149051544e-05
+    },
+    {
+      "datatype": "aa",
+      "mode": "fixed+I",
+      "iqtree": -44.5331,
+      "aioi": -44.533122272445276,
+      "aioi_minus_iqtree": -2.2272445278304076e-05
+    },
+    {
+      "datatype": "aa",
+      "mode": "ml",
+      "status": "unsupported_fixed_lengths",
+      "aioi": -41.20759729357073
+    }
+  ],
+  "aioi_sha256": "21ddabe02d8fe95bd8fefff804abddfed67107ac993e831482e378b59df92aaa",
+  "iqtree_sha256": "c362421865ba7926e3026e78000c49924fad97434429dd1f332a035c683b0f0a"
+}

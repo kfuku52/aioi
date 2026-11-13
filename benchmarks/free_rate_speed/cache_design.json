@@ -1,0 +1,8 @@
+{
+  "baseline_sha256": "21ddabe02d8fe95bd8fefff804abddfed67107ac993e831482e378b59df92aaa",
+  "inputs": "Frozen FreeRate 360-family study input manifest and CYP81Q",
+  "timed_families": "For each generator indices 008,011,012,015,068,071,072,075; CYP81Q separate. Ordinary DTLX search with +R4 and +R4+I.",
+  "pairing": "One process per fit; baseline and candidate run sequentially per family/model pair in alternating deterministic order; up to four families in parallel. Profiled runs excluded from timing.",
+  "limits": "Reuse registered arguments and independent 180s/6GiB guard. One CPU. Both binaries have identical evaluation ceilings, initial trees and inputs.",
+  "acceptance": "Exact sequence, reconciliation and objective, parameter estimates, gene tree, traces, evaluation counts and representative history on completed pairs. Verify status changes and report any timeouts. Use actual CPU, wall, and peak RSS. Prefer a positive median CPU saving and no broad regression."
+}

@@ -11,10 +11,13 @@
 #include <map>
 #include <iomanip>
 #include <limits>
+#include <numeric>
 #include <sstream>
 
 namespace aioi {
 namespace {
+constexpr double free_rate_weight_log_bound=16;
+constexpr double free_rate_ratio_bound=10000;
 constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
 }
@@ -45,6 +48,27 @@ ParameterEstimator::ParameterEstimator(const ValidationReport& r,std::map<std::s
     if(dtl_) for(double x:{p.duplication,p.transfer,p.loss}) if(x>rate_upper) invalid("ML starting rates exceed recorded bounds");
     if(s.kappa<.01||s.kappa>100||s.invariant_fraction>.99) invalid("ML starting DNA parameters exceed recorded optimization bounds");
     if(r.alignment.datatype==Datatype::dna&&r.model.base!="JC") for(unsigned i=0;i<3;++i) if(std::abs(std::log(s.frequencies[i]/s.frequencies[3]))>11.5) invalid("ML starting frequency logratios must be within [-11.5,11.5]");
+    if(r.model.asrv=="free-rate") {
+        initialize_free_rate(r.model,s);
+        const auto anchor=std::max_element(s.free_rate_rates.begin(),s.free_rate_rates.end());
+        const auto index=static_cast<std::size_t>(anchor-s.free_rate_rates.begin());
+        // Keep the same category identities across optimizer reconstruction.
+        // Only an incoming vector without a usable anchor needs reordering.
+        if(s.free_rate_rates.back()==0) {
+            std::swap(s.free_rate_rates[index],s.free_rate_rates.back());
+            std::swap(s.free_rate_weights[index],s.free_rate_weights.back());
+        }
+        const double rate_anchor=s.free_rate_rates.back(),weight_anchor=s.free_rate_weights.back();
+        for(std::size_t i=0;i<s.free_rate_rates.size();++i) {
+            const double rate_ratio=s.free_rate_rates[i]/rate_anchor;
+            const double weight_log_ratio=std::log(s.free_rate_weights[i])-std::log(weight_anchor);
+            if(!(rate_ratio>=0&&rate_ratio<=free_rate_ratio_bound*(1+1e-12))||
+               !(std::abs(weight_log_ratio)<=free_rate_weight_log_bound+1e-12))
+                invalid("FreeRate ML start exceeds the relative rate or weight bounds");
+        }
+        for(double& value:s.free_rate_rates) value/=rate_anchor;
+        for(double& value:s.free_rate_weights) value/=weight_anchor;
+    }
     if(r.model.base=="GTR") {
         const double anchor=s.exchangeabilities.back();for(double& x:s.exchangeabilities) x/=anchor;
         for(double x:s.exchangeabilities) if(x<1e-4||x>1e4) invalid("ML relative exchangeabilities must be within [0.0001,10000]");
@@ -238,6 +262,16 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     if(report_.model.base=="HKY") axes.push_back({"kappa",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.kappa);},[](auto& p,double x) {p.kappa=std::clamp(std::exp(x),.01,100.);}});
     if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) axes.push_back({"exchangeability",std::log(1e-4),std::log(1e4),[i](const auto& p) {return std::log(p.exchangeabilities[i]);},[i](auto& p,double x) {p.exchangeabilities[i]=std::clamp(std::exp(x),1e-4,1e4);}});
     if(report_.model.asrv=="gamma") axes.push_back({"gamma_shape",std::log(.01),std::log(100),[](const auto& p) {return std::log(p.gamma_shape);},[](auto& p,double x) {p.gamma_shape=std::clamp(std::exp(x),.01,100.);}});
+    if(report_.model.asrv=="free-rate") {
+        for(std::size_t i=0;i+1<substitution_.free_rate_rates.size();++i) {
+            axes.push_back({"free_rate_log1p_ratio",0,std::log1p(free_rate_ratio_bound),
+                [i](const auto& p) {return std::log1p(p.free_rate_rates[i]);},
+                [i](auto& p,double x) {p.free_rate_rates[i]=std::clamp(std::expm1(x),0.,free_rate_ratio_bound);}});
+            axes.push_back({"free_rate_weight_logratio",-free_rate_weight_log_bound,free_rate_weight_log_bound,
+                [i](const auto& p) {return std::log(p.free_rate_weights[i]);},
+                [i](auto& p,double x) {p.free_rate_weights[i]=std::exp(x);}});
+        }
+    }
     if(report_.model.invariant) axes.push_back({"invariant_fraction",0,.99,[](const auto& p) {return p.invariant_fraction;},[](auto& p,double x) {p.invariant_fraction=x;}});
     if(axes.size()>1) {
         const auto original=substitution_;auto best_parameters=original;auto best_score=score;
@@ -303,7 +337,38 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
     if(report_.model.base=="GTR") for(unsigned i=0;i<5;++i) boundary("exchangeability_"+std::to_string(i),std::log(substitution_.exchangeabilities[i]),std::log(1e-4),std::log(1e4));
     if(report_.model.asrv=="gamma") boundary("gamma_shape",std::log(substitution_.gamma_shape),std::log(.01),std::log(100));
     if(report_.model.invariant) boundary("invariant_fraction",substitution_.invariant_fraction,0,.99);
-    out<<"],\"diagnostic_evaluations\":"<<profiles_<<",\"slice_kind\":\"other_parameters_and_tree_fixed_not_profile_likelihood_or_confidence_intervals\",\"analytic_rate_optimizer\":"<<(analytic_rates_?"true":"false")<<",\"analytic_gradient_trials\":"<<gradient_trials_<<"}";
+    out<<"],\"diagnostic_evaluations\":"<<profiles_<<",\"slice_kind\":\"other_parameters_and_tree_fixed_not_profile_likelihood_or_confidence_intervals\",\"analytic_rate_optimizer\":"<<(analytic_rates_?"true":"false")<<",\"analytic_gradient_trials\":"<<gradient_trials_;
+    if(report_.model.asrv=="free-rate") {
+        const auto& rates=substitution_.free_rate_rates;
+        const auto& weights=substitution_.free_rate_weights;
+        const double fastest=*std::max_element(rates.begin(),rates.end());
+        const double total_weight=std::accumulate(weights.begin(),weights.end(),0.);
+        auto sorted=rates;
+        std::sort(sorted.begin(),sorted.end());
+        const bool near_zero=sorted.front()<=1e-6*fastest;
+        const bool tied=std::adjacent_find(sorted.begin(),sorted.end(),[&](double a,double b){
+            return b-a<=1e-6*fastest;
+        })!=sorted.end();
+        out<<",\"free_rate\":{\"relative_rate_upper\":"<<free_rate_ratio_bound
+           <<",\"weight_log_ratio_bound\":"<<free_rate_weight_log_bound
+           <<",\"min_variable_weight\":"<<*std::min_element(weights.begin(),weights.end())/total_weight
+           <<",\"near_zero_rate\":"<<(near_zero?"true":"false")
+           <<",\"near_tied_rates\":"<<(tied?"true":"false")
+           <<",\"zero_rate_overlaps_invariant_component\":"<<(report_.model.invariant&&near_zero?"true":"false")
+           <<",\"boundary_axes\":[";
+        bool separator=false;
+        auto mark=[&](const std::string& axis) {
+            if(separator) out<<",";
+            out<<json_string(axis);
+            separator=true;
+        };
+        for(std::size_t i=0;i+1<rates.size();++i) {
+            if(rates[i]<=1e-6||rates[i]>=free_rate_ratio_bound*(1-1e-6)) mark("rate_"+std::to_string(i));
+            if(std::abs(std::log(weights[i]))>=free_rate_weight_log_bound-1e-6) mark("weight_"+std::to_string(i));
+        }
+        out<<"]}";
+    }
+    out<<"}";
     auto result=out.str();
     if(analytic_rates_) {
         const std::string legacy="coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS";

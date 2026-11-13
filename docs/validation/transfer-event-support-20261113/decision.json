@@ -1,0 +1,1005 @@
+{
+  "thresholds": {
+    "DTL": {
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "eligible": true
+    },
+    "DTLX": {
+      "thresholds": [
+        0.3,
+        0.6
+      ],
+      "eligible": false
+    }
+  },
+  "decisions": {
+    "DTL": {
+      "development": true,
+      "complete": true,
+      "false_positive_reduction": true,
+      "directional_recall_and_f1": false,
+      "natural_positive_preservation": false,
+      "adopt": false
+    },
+    "DTLX": {
+      "development": false,
+      "complete": true,
+      "false_positive_reduction": false,
+      "directional_recall_and_f1": true,
+      "natural_positive_preservation": true,
+      "adopt": false
+    }
+  },
+  "statuses": {
+    "development": {
+      "success": 1440
+    },
+    "confirmation": {
+      "success": 4320
+    },
+    "plant": {
+      "success": 1251
+    }
+  },
+  "resources": {
+    "DTL": {
+      "confirmation": {
+        "ordinary": {
+          "wall_seconds": 0.10571508365683258,
+          "cpu_seconds": 0.08396899999999999,
+          "peak_rss_bytes": 5881856.0
+        },
+        "support": {
+          "wall_seconds": 0.13995393738150597,
+          "cpu_seconds": 0.1066185,
+          "peak_rss_bytes": 6733824.0
+        },
+        "family_gate": {
+          "wall_seconds": 0.21576435398310423,
+          "cpu_seconds": 0.16288799999999998,
+          "peak_rss_bytes": 5922816.0
+        }
+      },
+      "plant": {
+        "ordinary": {
+          "wall_seconds": 3.2797058331780136,
+          "cpu_seconds": 2.890232,
+          "peak_rss_bytes": 18219008
+        },
+        "support": {
+          "wall_seconds": 3.600518041756004,
+          "cpu_seconds": 2.891871,
+          "peak_rss_bytes": 18743296
+        },
+        "family_gate": {
+          "wall_seconds": 7.145432792138308,
+          "cpu_seconds": 5.872758,
+          "peak_rss_bytes": 18694144
+        }
+      }
+    },
+    "DTLX": {
+      "confirmation": {
+        "ordinary": {
+          "wall_seconds": 0.26409958326257765,
+          "cpu_seconds": 0.19819699999999998,
+          "peak_rss_bytes": 7094272.0
+        },
+        "support": {
+          "wall_seconds": 0.2976116039790213,
+          "cpu_seconds": 0.23358299999999999,
+          "peak_rss_bytes": 7790592.0
+        },
+        "family_gate": {
+          "wall_seconds": 0.4882687493227422,
+          "cpu_seconds": 0.38068799999999997,
+          "peak_rss_bytes": 7102464.0
+        }
+      },
+      "plant": {
+        "ordinary": {
+          "wall_seconds": 6.473240333143622,
+          "cpu_seconds": 5.703391,
+          "peak_rss_bytes": 19529728
+        },
+        "support": {
+          "wall_seconds": 6.669065332971513,
+          "cpu_seconds": 5.751181,
+          "peak_rss_bytes": 20348928
+        },
+        "family_gate": {
+          "wall_seconds": 13.399978166911751,
+          "cpu_seconds": 11.419643,
+          "peak_rss_bytes": 20250624
+        }
+      }
+    }
+  },
+  "mixed": {
+    "DTL": {
+      "families": 12,
+      "before": [
+        13,
+        16,
+        3
+      ],
+      "after": [
+        11,
+        8,
+        5
+      ]
+    },
+    "DTLX": {
+      "families": 5,
+      "before": [
+        6,
+        7,
+        1
+      ],
+      "after": [
+        4,
+        3,
+        3
+      ]
+    }
+  },
+  "CYP81Q": {
+    "DTL": {
+      "prediction": {
+        "status": "success",
+        "present": 3,
+        "directed": 1,
+        "any_transfer": true,
+        "label": "other_transfer"
+      },
+      "supported_directions": [
+        {
+          "daughters": [
+            [
+              "g0000",
+              "g0001",
+              "g0002",
+              "g0003",
+              "g0004",
+              "g0005",
+              "g0007"
+            ],
+            [
+              "g0006"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.0166015625,
+          "conditional_direction": 0.11764705882352941,
+          "draws": {
+            "absent_draws": 983,
+            "duplication_draws": 0,
+            "speciation_draws": 24,
+            "transfer_draws": 17
+          }
+        },
+        {
+          "daughters": [
+            [
+              "g0000",
+              "g0004",
+              "g0005",
+              "g0006",
+              "g0007"
+            ],
+            [
+              "g0001",
+              "g0002",
+              "g0003"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.0166015625,
+          "conditional_direction": 0.058823529411764705,
+          "draws": {
+            "absent_draws": 989,
+            "duplication_draws": 0,
+            "speciation_draws": 18,
+            "transfer_draws": 17
+          }
+        },
+        {
+          "daughters": [
+            [
+              "g0001",
+              "g0002",
+              "g0003"
+            ],
+            [
+              "g0006"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.62109375,
+          "conditional_direction": 0.360062893081761,
+          "draws": {
+            "absent_draws": 143,
+            "duplication_draws": 0,
+            "speciation_draws": 245,
+            "transfer_draws": 636
+          }
+        }
+      ]
+    },
+    "DTLX": {
+      "prediction": {
+        "status": "success",
+        "present": 2,
+        "directed": 2,
+        "any_transfer": true,
+        "label": "correct_direction"
+      },
+      "supported_directions": [
+        {
+          "daughters": [
+            [
+              "g0000",
+              "g0001",
+              "g0002",
+              "g0003"
+            ],
+            [
+              "g0006"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.0703125,
+          "conditional_direction": 0.2638888888888889,
+          "draws": {
+            "absent_draws": 945,
+            "duplication_draws": 1,
+            "speciation_draws": 6,
+            "transfer_draws": 72
+          }
+        },
+        {
+          "daughters": [
+            [
+              "g0000",
+              "g0006"
+            ],
+            [
+              "g0001",
+              "g0002",
+              "g0003"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.0205078125,
+          "conditional_direction": 0.19047619047619047,
+          "draws": {
+            "absent_draws": 1003,
+            "duplication_draws": 0,
+            "speciation_draws": 0,
+            "transfer_draws": 21
+          }
+        },
+        {
+          "daughters": [
+            [
+              "g0001",
+              "g0002",
+              "g0003"
+            ],
+            [
+              "g0004",
+              "g0005",
+              "g0006",
+              "g0007"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.0029296875,
+          "conditional_direction": 0.3333333333333333,
+          "draws": {
+            "absent_draws": 1018,
+            "duplication_draws": 0,
+            "speciation_draws": 3,
+            "transfer_draws": 3
+          }
+        },
+        {
+          "daughters": [
+            [
+              "g0001",
+              "g0002",
+              "g0003"
+            ],
+            [
+              "g0006"
+            ]
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "existence": 0.5615234375,
+          "conditional_direction": 0.6573913043478261,
+          "draws": {
+            "absent_draws": 391,
+            "duplication_draws": 2,
+            "speciation_draws": 56,
+            "transfer_draws": 575
+          }
+        }
+      ]
+    }
+  },
+  "descriptive_confirmation_curve": {
+    "DTL": {
+      "grid": [
+        {
+          "existence": 0.05,
+          "direction": 0.5,
+          "fpr": 0.2791666666666667,
+          "recall": 0.3626373626373626
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.6,
+          "fpr": 0.2791666666666667,
+          "recall": 0.31868131868131866
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.7,
+          "fpr": 0.2791666666666667,
+          "recall": 0.25274725274725274
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.8,
+          "fpr": 0.2791666666666667,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.9,
+          "fpr": 0.2791666666666667,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.5,
+          "fpr": 0.2791666666666667,
+          "recall": 0.32967032967032966
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.6,
+          "fpr": 0.2791666666666667,
+          "recall": 0.2857142857142857
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.7,
+          "fpr": 0.2791666666666667,
+          "recall": 0.21978021978021978
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.8,
+          "fpr": 0.2791666666666667,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.9,
+          "fpr": 0.2791666666666667,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.5,
+          "fpr": 0.2791666666666667,
+          "recall": 0.32967032967032966
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.6,
+          "fpr": 0.2791666666666667,
+          "recall": 0.2857142857142857
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.7,
+          "fpr": 0.2791666666666667,
+          "recall": 0.21978021978021978
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.8,
+          "fpr": 0.2791666666666667,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.9,
+          "fpr": 0.2791666666666667,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.5,
+          "fpr": 0.275,
+          "recall": 0.31868131868131866
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.6,
+          "fpr": 0.275,
+          "recall": 0.2857142857142857
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.7,
+          "fpr": 0.275,
+          "recall": 0.21978021978021978
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.8,
+          "fpr": 0.275,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.9,
+          "fpr": 0.275,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.5,
+          "fpr": 0.2625,
+          "recall": 0.31868131868131866
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.6,
+          "fpr": 0.2625,
+          "recall": 0.2857142857142857
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.7,
+          "fpr": 0.2625,
+          "recall": 0.21978021978021978
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.8,
+          "fpr": 0.2625,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.9,
+          "fpr": 0.2625,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.5,
+          "fpr": 0.2125,
+          "recall": 0.27472527472527475
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.6,
+          "fpr": 0.2125,
+          "recall": 0.25274725274725274
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.7,
+          "fpr": 0.2125,
+          "recall": 0.1978021978021978
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.8,
+          "fpr": 0.2125,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.9,
+          "fpr": 0.2125,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.5,
+          "fpr": 0.1875,
+          "recall": 0.25274725274725274
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.6,
+          "fpr": 0.1875,
+          "recall": 0.23076923076923078
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.7,
+          "fpr": 0.1875,
+          "recall": 0.18681318681318682
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.8,
+          "fpr": 0.1875,
+          "recall": 0.13186813186813187
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.9,
+          "fpr": 0.1875,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.5,
+          "fpr": 0.1375,
+          "recall": 0.2087912087912088
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.6,
+          "fpr": 0.1375,
+          "recall": 0.1978021978021978
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.7,
+          "fpr": 0.1375,
+          "recall": 0.16483516483516483
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.8,
+          "fpr": 0.1375,
+          "recall": 0.13186813186813187
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.9,
+          "fpr": 0.1375,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.5,
+          "fpr": 0.125,
+          "recall": 0.17582417582417584
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.6,
+          "fpr": 0.125,
+          "recall": 0.17582417582417584
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.7,
+          "fpr": 0.125,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.8,
+          "fpr": 0.125,
+          "recall": 0.13186813186813187
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.9,
+          "fpr": 0.125,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.5,
+          "fpr": 0.09583333333333334,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.6,
+          "fpr": 0.09583333333333334,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.7,
+          "fpr": 0.09583333333333334,
+          "recall": 0.12087912087912088
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.8,
+          "fpr": 0.09583333333333334,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.9,
+          "fpr": 0.09583333333333334,
+          "recall": 0.08791208791208792
+        }
+      ],
+      "ordinary": {
+        "fpr": 0.2791666666666667,
+        "recall": 0.2857142857142857
+      },
+      "best_at_ordinary_recall": {
+        "existence": 0.4,
+        "direction": 0.5,
+        "fpr": 0.2625,
+        "recall": 0.31868131868131866
+      }
+    },
+    "DTLX": {
+      "grid": [
+        {
+          "existence": 0.05,
+          "direction": 0.5,
+          "fpr": 0.20416666666666666,
+          "recall": 0.2967032967032967
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.6,
+          "fpr": 0.20416666666666666,
+          "recall": 0.26373626373626374
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.7,
+          "fpr": 0.20416666666666666,
+          "recall": 0.21978021978021978
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.8,
+          "fpr": 0.20416666666666666,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.05,
+          "direction": 0.9,
+          "fpr": 0.20416666666666666,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.5,
+          "fpr": 0.20416666666666666,
+          "recall": 0.27472527472527475
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.6,
+          "fpr": 0.20416666666666666,
+          "recall": 0.24175824175824176
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.7,
+          "fpr": 0.20416666666666666,
+          "recall": 0.1978021978021978
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.8,
+          "fpr": 0.20416666666666666,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.1,
+          "direction": 0.9,
+          "fpr": 0.20416666666666666,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.5,
+          "fpr": 0.2,
+          "recall": 0.27472527472527475
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.6,
+          "fpr": 0.2,
+          "recall": 0.24175824175824176
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.7,
+          "fpr": 0.2,
+          "recall": 0.1978021978021978
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.8,
+          "fpr": 0.2,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.2,
+          "direction": 0.9,
+          "fpr": 0.2,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.5,
+          "fpr": 0.18333333333333332,
+          "recall": 0.25274725274725274
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.6,
+          "fpr": 0.18333333333333332,
+          "recall": 0.23076923076923078
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.7,
+          "fpr": 0.18333333333333332,
+          "recall": 0.18681318681318682
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.8,
+          "fpr": 0.18333333333333332,
+          "recall": 0.13186813186813187
+        },
+        {
+          "existence": 0.3,
+          "direction": 0.9,
+          "fpr": 0.18333333333333332,
+          "recall": 0.08791208791208792
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.5,
+          "fpr": 0.17083333333333334,
+          "recall": 0.24175824175824176
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.6,
+          "fpr": 0.17083333333333334,
+          "recall": 0.21978021978021978
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.7,
+          "fpr": 0.17083333333333334,
+          "recall": 0.17582417582417584
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.8,
+          "fpr": 0.17083333333333334,
+          "recall": 0.12087912087912088
+        },
+        {
+          "existence": 0.4,
+          "direction": 0.9,
+          "fpr": 0.17083333333333334,
+          "recall": 0.08791208791208792
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.5,
+          "fpr": 0.1375,
+          "recall": 0.18681318681318682
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.6,
+          "fpr": 0.1375,
+          "recall": 0.17582417582417584
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.7,
+          "fpr": 0.1375,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.8,
+          "fpr": 0.1375,
+          "recall": 0.0989010989010989
+        },
+        {
+          "existence": 0.5,
+          "direction": 0.9,
+          "fpr": 0.1375,
+          "recall": 0.06593406593406594
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.5,
+          "fpr": 0.11666666666666667,
+          "recall": 0.16483516483516483
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.6,
+          "fpr": 0.11666666666666667,
+          "recall": 0.15384615384615385
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.7,
+          "fpr": 0.11666666666666667,
+          "recall": 0.13186813186813187
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.8,
+          "fpr": 0.11666666666666667,
+          "recall": 0.08791208791208792
+        },
+        {
+          "existence": 0.6,
+          "direction": 0.9,
+          "fpr": 0.11666666666666667,
+          "recall": 0.06593406593406594
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.5,
+          "fpr": 0.09583333333333334,
+          "recall": 0.14285714285714285
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.6,
+          "fpr": 0.09583333333333334,
+          "recall": 0.13186813186813187
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.7,
+          "fpr": 0.09583333333333334,
+          "recall": 0.12087912087912088
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.8,
+          "fpr": 0.09583333333333334,
+          "recall": 0.08791208791208792
+        },
+        {
+          "existence": 0.7,
+          "direction": 0.9,
+          "fpr": 0.09583333333333334,
+          "recall": 0.06593406593406594
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.5,
+          "fpr": 0.08333333333333333,
+          "recall": 0.12087912087912088
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.6,
+          "fpr": 0.08333333333333333,
+          "recall": 0.12087912087912088
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.7,
+          "fpr": 0.08333333333333333,
+          "recall": 0.10989010989010989
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.8,
+          "fpr": 0.08333333333333333,
+          "recall": 0.08791208791208792
+        },
+        {
+          "existence": 0.8,
+          "direction": 0.9,
+          "fpr": 0.08333333333333333,
+          "recall": 0.06593406593406594
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.5,
+          "fpr": 0.058333333333333334,
+          "recall": 0.07692307692307693
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.6,
+          "fpr": 0.058333333333333334,
+          "recall": 0.07692307692307693
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.7,
+          "fpr": 0.058333333333333334,
+          "recall": 0.06593406593406594
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.8,
+          "fpr": 0.058333333333333334,
+          "recall": 0.054945054945054944
+        },
+        {
+          "existence": 0.9,
+          "direction": 0.9,
+          "fpr": 0.058333333333333334,
+          "recall": 0.04395604395604396
+        }
+      ],
+      "ordinary": {
+        "fpr": 0.19583333333333333,
+        "recall": 0.2087912087912088
+      },
+      "best_at_ordinary_recall": {
+        "existence": 0.4,
+        "direction": 0.5,
+        "fpr": 0.17083333333333334,
+        "recall": 0.24175824175824176
+      }
+    }
+  }
+}

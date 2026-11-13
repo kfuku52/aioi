@@ -90,4 +90,26 @@ int main() {try {
         }
         near(likelihood.evaluate(tree),independent.evaluate(tree));
     }
+    // FreeRate changes weights as well as rates and can have two zero-rate
+    // components. Check both generations through the compact native path.
+    aioi::SubstitutionParameters params;
+    params.free_rate_rates={0,.25,.25,4};
+    params.free_rate_weights={1,2,3,4};
+    const auto free=aioi::parse_model("WAG+R4+I",aioi::Datatype::aa);
+    auto substitution=aioi::make_substitution(free,aioi::Datatype::aa,params);
+    aioi::SequenceLikelihood native(alignment,substitution,true,true);
+    if(native.backend()!="aioi-native-double-shared")
+        throw std::runtime_error("FreeRate fixture requires the shared native path");
+    for(unsigned generation=0;generation<2;++generation) {
+        aioi::SequenceLikelihood full(alignment,substitution,false);
+        const double expected=full.evaluate(original);
+        near(native.evaluate(original),expected);
+        const auto edge=original.nodes[original.root].children.front();
+        near(native.edge_likelihood(original,edge).evaluate(*original.nodes[edge].length),expected);
+        if(generation==0) {
+            params.free_rate_weights={4,3,2,1};
+            substitution=aioi::make_substitution(free,aioi::Datatype::aa,params);
+            native.set_substitution(substitution);
+        }
+    }
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

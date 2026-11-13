@@ -61,11 +61,34 @@ constraints and integration convergence require separate verification in M5.
 
 The input grammar recognizes DNA JC/HKY/GTR, AA LG/WAG/JTT with +F/+FO,
 and CODON GY94/MG94 with specified codon-frequency combinations. Numerical
-likelihoods implement DNA JC/HKY/GTR and AA LG/WAG, with conditional-mean Gamma
-and an invariant component retaining overall weighted rate one. LG/WAG empirical
-frequencies and exchangeabilities stay fixed during ML fitting. JTT, AA +F/+FO,
-codon and FreeRate likelihoods reject explicitly with exit 3.
+likelihoods implement DNA JC/HKY/GTR and AA LG/WAG, with conditional-mean Gamma,
+FreeRate and an optional invariant component. All retain overall weighted rate one.
+LG/WAG empirical frequencies and exchangeabilities stay fixed during ML fitting.
+JTT, AA +F/+FO and codon likelihoods reject explicitly with exit 3.
 Sequence branches have expected-substitution units, separate from species time.
+
+`--model 'GTR+R4'` fits four FreeRate categories; `+R` is shorthand for `+R4`.
+`+R4+I` adds a separate zero-rate invariant component. `+R` and `+G` are mutually
+exclusive. In fixed mode, give one rate and weight per FreeRate category:
+
+```text
+--model 'GTR+R4+I' --parameter-mode fixed \
+  --free-rate-rates 0.2,0.8,1.3,2 --free-rate-weights 0.2,0.3,0.4,0.1 \
+  --invariant-fraction 0.15
+```
+
+Rates may be zero; at least one must be positive, and all weights must be positive.
+The lists can be given on any common scale. The variable mixture is normalized
+before applying `+I`. In ML mode, the lists are optional starting values; the
+default start uses equal weights and conditional means from a shape-1 Gamma.
+ML optimizes rate ratios in `[0,10000]` and log weight ratios in `[-16,16]`, relative
+to one category. The fit uses the existing budget and is a local optimum.
+`model.category_rates` and `model.category_weights` report the effective mixture
+in rate order; with `+I`, omit the first entry of each list when replaying a fit in
+fixed mode and pass the recorded invariant fraction separately. A variable
+category at zero is indistinguishable from the invariant component, and near ties
+can make individual category estimates unstable. ML reports these cases in
+`parameter_diagnostics.free_rate`. The model is opt-in.
 
 References: Morel et al. (2020), DOI 10.1093/molbev/msaa141;
 BEAGLE official repository https://github.com/beagle-dev/beagle-lib;
@@ -269,6 +292,15 @@ D2/T2/X occurrence supports. Parameters and unrooted-topology uncertainty are no
 integrated. A sample probability0 is not a structural zero. The X signature's
 last component is outer H minus the actual target G join: G=((a,b),c),
 H=((a,c),b) gives X({a,b,c},{a,c},{a,b},{c}).
+
+The optional stage also reports `transfer_split_supports` for latent daughter
+splits sampled as T2. Each split has mutually exclusive transfer, duplication,
+speciation and absent draw counts. The last count includes root or X choices
+that remove that split from the sampled history. Divide the transfer count by
+`draws` for existence support. Divide a directed T2 count in `supports` by its
+split's transfer count for conditional support of the donor branch, recipient
+branch and recipient daughter together. T2 represents transfers with two
+observed daughters. These counts refer to visible binary splits.
 
 The default `--event-decoder viterbi` selects among rootwise Viterbi histories.
 `sampled` adds `--event-candidates` independent conditional histories (default128,

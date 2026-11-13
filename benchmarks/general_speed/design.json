@@ -1,0 +1,6 @@
+{
+  "baseline_sha256":"4c67981ca581015cab6c64af12e74a9b2d4b3e200c802ee3ef70161120bcaeb6",
+  "small": "All standing 112 input variants; supplement same-source paired ordinary JC/GTR/LG/WAG Gamma/FreeRate DNA and AA cases across DL/DTL/DTLX, and real CYP81Q +G4. Select synthetic gamma-012, free-002, free-075 and free_invariant-068, each G4/G4+I/R4.",
+  "large": "Frozen native_tip_compaction probe, fixed work, 1000 tips. JC 512 sites, GTR+G4+I 1536, LG+G4+I 768 and WAG+G8+I 1056; use balanced topology and seed 2026111101. One warmup then alternating paired measurements.",
+  "accept": "Require identical scientific outputs and search trace/evaluation count on the same executable configuration. Independent small and large reference tests; actual CPU/wall/peak RSS. Candidate must yield measurable gain in at least one profiled workload class without a broad regression."
+}

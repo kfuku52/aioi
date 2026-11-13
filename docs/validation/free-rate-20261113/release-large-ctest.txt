@@ -1,0 +1,7 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-reference
+    Start 84: large_native_workspace_correctness
+1/1 Test #84: large_native_workspace_correctness ...   Passed    5.38 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   5.44 sec

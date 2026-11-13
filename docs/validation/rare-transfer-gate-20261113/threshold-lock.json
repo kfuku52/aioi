@@ -1,0 +1,6 @@
+{
+  "threshold_nats": 2,
+  "development_pass": false,
+  "design_sha256": "3f6448c0c33349b0220f17b6bf2182324c1ace8c5652c32b94236b0f4c86e696",
+  "development_rows_sha256": "9e390e5681b428f728f9ebf91b238d1316992d826a5626142d390e9877e71713"
+}

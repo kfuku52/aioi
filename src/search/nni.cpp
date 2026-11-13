@@ -162,7 +162,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     if(options.mad_rooting) detail::apply_mad_root_weight(result.score,result.tree);
     result.evaluations=1;
     ProgressSearch progress(result,model.reconciliation?(model.eta_penalty||model.eta_precision||options.mad_rooting?"penalized_joint_tree":"joint_tree_ml"):"sequence_ml");
-    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.31-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
+    auto trace=[&](const std::string& action) {std::ostringstream out;out<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.32-dev\",\"model_id\":\"search-cached-verified\",\"action\":"<<json_string(action)<<",\"evaluation\":"<<result.evaluations<<",\"objective\":";if(std::isfinite(result.score.objective)) out<<result.score.objective;else out<<"null";out<<"}";result.trace.push_back(out.str());progress_mark(action);};
     trace("initial");
     auto evaluate=[&](const Tree& candidate,JointScore& score,const JointScore* same_topology=nullptr,const CandidateTreeView* view=nullptr) {
         if(result.evaluations>=options.max_evaluations) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return false;}
@@ -336,6 +336,8 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
     // useful topology changes. First optimize the supplied positive-rate model,
     // then alternate ML parameter and tree updates under the same likelihood.
     bool parameters_active=!model.fit_parameters;
+    const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
+    constexpr double free_rate_round_tolerance=0.001;
     struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr_move;};
     auto root_weights=[&](const Tree& t) {
         std::optional<detail::MadRootWeights> weights;
@@ -475,12 +477,18 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(!complete) {commit();return result;}
             }
         }
+        bool free_rate_plateau=false;
         if(best.score.objective<=original_score+1e-8) {
             // Finish the current tree's alternating optimization before
             // spending work on broader branch-refined topology proposals.
             const double before=result.score.objective;parameters_active=true;
             if(!fit()||!all_branches(8)) return result;
-            if(result.score.objective>before+1e-7) {progress_mark("round_end");continue;}
+            const double continuous_gain=result.score.objective-before;
+            if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
+                progress_mark("round_end");
+                continue;
+            }
+            free_rate_plateau=fit_free_rate&&continuous_gain>1e-7;
             // Even a flat parameter update can change another tree's score.
             // Never retain proposals scored under the previous Q or DTL rates.
             best={result.tree,result.score,"none",model.eta,{},{}};
@@ -513,7 +521,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 if(!complete) {commit();return result;}
             }
         }
+        const auto accepted_before_commit=result.accepted_moves;
         commit();
+        if(free_rate_plateau&&result.accepted_moves==accepted_before_commit) {
+            result.stop_reason="free-rate-small-continuous-gain";
+            trace("stop");
+            return result;
+        }
         if(!(result.score.objective>original_score+1e-8)) {
             result.stop_reason="no-improving-tested-move";trace("stop");return result;
         }

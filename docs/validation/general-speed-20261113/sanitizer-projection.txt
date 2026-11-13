@@ -1,0 +1,7 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-sanitize
+    Start 13: native_leaf_projection_exact
+1/1 Test #13: native_leaf_projection_exact .....   Passed    1.38 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.38 sec

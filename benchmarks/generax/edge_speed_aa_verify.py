@@ -36,21 +36,35 @@ def fasta(path):
 
 def independent(tree, alignment, model):
     pi = np.array(model["frequencies"])
-    q = np.zeros((20, 20))
+    states = len(pi)
+    q = np.zeros((states, states))
     index = 0
-    for i in range(20):
-        for j in range(i + 1, 20):
-            rate = model["exchangeabilities"][index]
+    for i in range(states):
+        for j in range(i + 1, states):
+            base = model["substitution"].split("+", 1)[0]
+            if base == "JC":
+                rate = 1.0
+            elif base == "HKY":
+                rate = model["kappa"] if (i, j) in ((0, 2), (1, 3)) else 1.0
+            else:
+                rate = model["exchangeabilities"][index]
             index += 1
             q[i, j], q[j, i] = rate*pi[j], rate*pi[i]
     q -= np.diag(q.sum(axis=1))
     q /= -pi@q.diagonal()
     nodes, root = parse(tree)
     sites = len(next(iter(alignment.values())))
-    alphabet = {c: {c} for c in ORDER}
-    alphabet.update(B=set("DN"), Z=set("EQ"), J=set("IL"), X=set(ORDER),
-                    **{"?": set(ORDER), "-": set(ORDER)})
-    tips = {name: np.array([[float(c in alphabet[base]) for c in ORDER] for base in text])
+    order = ORDER if states == 20 else "ACGT"
+    alphabet = {c: {c} for c in order}
+    if states == 20:
+        alphabet.update(B=set("DN"), Z=set("EQ"), J=set("IL"), X=set(order))
+    else:
+        alphabet.update({c: set(v) for c, v in {
+            "U":"T", "R":"AG", "Y":"CT", "S":"CG", "W":"AT", "K":"GT", "M":"AC",
+            "B":"CGT", "D":"AGT", "H":"ACT", "V":"ACG", "N":order, "X":order,
+        }.items()})
+    alphabet.update({"?": set(order), "-": set(order)})
+    tips = {name: np.array([[float(c in alphabet[base]) for c in order] for base in text])
             for name, text in alignment.items()}
     categories = []
     for rate, weight in zip(model["category_rates"], model["category_weights"]):
@@ -60,7 +74,7 @@ def independent(tree, alignment, model):
             node = nodes[i]
             if not node["children"]:
                 return tips[node["label"]], np.zeros(sites)
-            values, scales = np.ones((sites, 20)), np.zeros(sites)
+            values, scales = np.ones((sites, states)), np.zeros(sites)
             for child in node["children"]:
                 partial, scale = visit(child)
                 transition = expm(q*nodes[child]["length"]*rate)

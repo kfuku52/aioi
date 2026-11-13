@@ -1,0 +1,51 @@
+[
+  {
+    "datatype": "aa",
+    "donor_species": [
+      "Sind"
+    ],
+    "family": "dodder-CYP81Q",
+    "inputs": {
+      "alignment.fasta": "8be80ff53e02c885817744d0eb1db47320828deaa330127fc89b982afbd1e1d9",
+      "initial.nwk": "987207e0c013081a60c3d1f514cc46f3023292613c0964b86e9f48f295436585",
+      "mapping.json": "5c4c0552ad1d98e18d4a366f739bf6db08d41ae4b559351a99f6c272625cd223",
+      "mapping.tsv": "87b29b5fc977b28663e037c4eff2102eda40a5b05ec56530a51d0ca1eac1be8f",
+      "species.nwk": "5c62a1dc57098ebce846d92b98aad41408ba5536001cc86db8171964e6d4c647"
+    },
+    "leaves": 8,
+    "model": "LG+G4",
+    "recipient_genes": [
+      "g0001",
+      "g0002",
+      "g0003"
+    ],
+    "recipient_species": [
+      "Caus",
+      "Ccam"
+    ],
+    "sites": 525,
+    "source": "Ono Fig. 4 and Cerda orthogroup OG0019910",
+    "source_gene_names": {
+      "g0000": "NP_568533.2",
+      "g0001": "RAL50776.1",
+      "g0002": "CuCa.doddi.v1a1.Cuca_chr13.g012320.t1",
+      "g0003": "CuCa.doddi.v1a1.Cuca_chr7.g014020.t1",
+      "g0004": "XP_017218714.1",
+      "g0005": "XP_019155057.1",
+      "g0006": "BAE48234.1",
+      "g0007": "XP_004231887.1"
+    },
+    "taxa": [
+      "Atha",
+      "Caus",
+      "Ccam",
+      "Dcar",
+      "Inil",
+      "Sind",
+      "Slyc"
+    ],
+    "cohort": "dodder",
+    "positive": true,
+    "base": "LG"
+  }
+]

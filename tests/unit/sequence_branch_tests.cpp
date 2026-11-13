@@ -34,9 +34,13 @@ std::string shape(unsigned a,unsigned b,bool ladder) {if(b-a==1) return "g"+std:
 int main() {try {
     aioi::TimingSession session(true);aioi::TimingScope all(aioi::TimingPhase::run);
     std::mt19937_64 rng(2026101612);
-    for(const auto* name:{"JC","HKY","GTR+G4+I"}) {
+    for(const auto* name:{"JC","HKY","GTR+G4+I","GTR+R4+I"}) {
         aioi::SubstitutionParameters parameters;if(std::string(name)!="JC") parameters.frequencies={.17,.23,.29,.31};
         parameters.exchangeabilities={.4,1.2,.6,1.7,.8,1};parameters.kappa=3.1;
+        if(std::string(name)=="GTR+R4+I") {
+            parameters.free_rate_rates={0,.5,.5,4};
+            parameters.free_rate_weights={.2,.1,.3,.4};
+        }
         auto sub=aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::dna),aioi::Datatype::dna,parameters);
         for(double length:{0.,-0.,1e-12,.001,.05,.7,10.}) for(double rate:sub.rates) {
             const double distance=length*rate;
@@ -76,6 +80,33 @@ int main() {try {
             expect(std::abs(sequence.evaluate(changed)-aioi::reference_sequence_log_likelihood(changed,patterns,sub))<1e-7,"Released branch workspace was not recreated");
             sequence.prepare_edge_likelihood(changed,edge,profile);
             expect(std::abs(profile.evaluate(*changed.nodes[edge].length)-aioi::reference_sequence_log_likelihood(changed,patterns,sub))<1e-7,"Released native branch workspace was not recreated");
+            if(std::string(name)=="GTR+R4+I") {
+                const double x=.123, h=1e-4;
+                const auto d=profile.derivatives(x);
+                const double a=profile.evaluate(x-h), b=profile.evaluate(x+h);
+                expect(std::abs(d[0]-profile.evaluate(x))<1e-8,"FreeRate profile score differs");
+                expect(std::abs(d[1]-(b-a)/(2*h))<1e-3,"FreeRate branch gradient differs");
+                expect(std::abs(d[2]-(a+b-2*d[0])/(h*h))<1e-2,"FreeRate branch curvature differs");
+                auto without_zero_cache=profile;
+                without_zero_cache.zero_rate_slots.clear();
+                without_zero_cache.zero_rate_probabilities.clear();
+                const auto direct=without_zero_cache.derivatives(x);
+                expect(bits({d[0],d[1],d[2]}, {direct[0],direct[1],direct[2]}),
+                       "Zero-rate edge cache changed derivatives");
+                parameters.free_rate_weights={.4,.3,.1,.2};
+                const auto updated=aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::dna),aioi::Datatype::dna,parameters);
+                sequence.set_substitution(updated);
+                expect(std::abs(sequence.evaluate(changed)-aioi::reference_sequence_log_likelihood(changed,patterns,updated))<1e-7,
+                       "FreeRate mixture update reused stale category state");
+                auto changed_parameters=parameters;
+                changed_parameters.frequencies={.31,.29,.23,.17};
+                const auto changed_q=aioi::make_substitution(aioi::parse_model(name,aioi::Datatype::dna),aioi::Datatype::dna,changed_parameters);
+                sequence.set_substitution(changed_q);
+                aioi::SequenceLikelihood full(alignment,changed_q,false);
+                expect(std::abs(sequence.evaluate(changed)-full.evaluate(changed))<1e-7,
+                       "FreeRate transition cache reused matrices from a previous Q");
+                parameters.free_rate_weights={.2,.1,.3,.4};
+            }
             if(std::string(name)=="JC") {
                 const auto updated=aioi::make_substitution(aioi::parse_model("HKY",aioi::Datatype::dna),aioi::Datatype::dna,parameters);
                 sequence.set_substitution(updated);

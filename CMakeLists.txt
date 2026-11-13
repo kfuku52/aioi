@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.31 LANGUAGES CXX)
+project(aioi VERSION 0.1.32 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -394,6 +394,9 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_aa_cli.py"
         --executable "$<TARGET_FILE:aioi>" --source "${CMAKE_CURRENT_SOURCE_DIR}"
         --output "${CMAKE_CURRENT_BINARY_DIR}/aa-cli-oracle")
+    add_test(NAME free_rate_independent_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_free_rate.py"
+        --aioi "$<TARGET_FILE:aioi>" --output "${CMAKE_CURRENT_BINARY_DIR}/free-rate-reference.json")
     add_test(NAME x1_exact_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_x1_channel.py"
         --max-leaves 6 --output "${CMAKE_CURRENT_BINARY_DIR}/x1_reference_result.json")

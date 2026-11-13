@@ -91,6 +91,57 @@ class Indicator(CountInside):
         return result
 
 
+class SplitIndicator(CountInside):
+    def __init__(self, *args, daughters, event, **kwargs):
+        self.daughters = daughters
+        self.event = event
+        super().__init__(*args, **kwargs)
+
+    def join(self, u, utips, v, vtips):
+        result = super().join(u, utips, v, vtips)
+        if sorted((sorted(utips), sorted(vtips))) != self.daughters:
+            return result
+        ca, cb = (Counter(self.mapping[x] for x in leaves) for leaves in (utips, vtips))
+        factor = math.prod(1 / math.comb(ca[x] + cb[x], ca[x]) for x in ca.keys() | cb.keys())
+        if self.event == 'transfer':
+            extra = self.pt[:, None] * marked(multiply(u, self.mean(v)) + multiply(v, self.mean(u)), 1)
+        elif self.event == 'duplication':
+            extra = 2 * self.pd[:, None] * marked(multiply(u, v), 0)
+        else:
+            extra = np.zeros_like(result)
+            for i, children in enumerate(self.children):
+                if children:
+                    a, b = children
+                    extra[i] = self.ps[i] * (multiply(u[a], v[b]) + multiply(v[a], u[b]))
+        # Adding this contribution doubles the marked event's weight.
+        return result + self.close(factor * extra)
+
+
+def verify_split_counts(post, args, z):
+    directed = Counter()
+    for item in post['supports']:
+        kind, *parts = item['feature']
+        if kind == 'T2' and item['count']:
+            directed[key(sorted(parts[:2]))] += item['count']
+    splits = post['transfer_split_supports']
+    observed = {key(row['daughters']): row['transfer_draws'] for row in splits}
+    if observed != directed or len(observed) != len(splits):
+        raise ValueError('T2 split totals differ from directed counts')
+    draws = post['draws']
+    for row in splits:
+        if sum(row[k] for k in ('transfer_draws', 'duplication_draws', 'speciation_draws', 'absent_draws')) != draws:
+            raise ValueError('Split alternatives do not partition all draws')
+    roots = [shape(root['gene_tree_newick']) for root in post['roots']]
+    for row in sorted(splits, key=lambda r: -r['transfer_draws'])[:4]:
+        for event in ('transfer', 'duplication', 'speciation'):
+            indicator = SplitIndicator(**args, daughters=row['daughters'], event=event)
+            log_likelihoods = [indicator.evaluate(root, post['eta'])['log_likelihood'] for root in roots]
+            exact = math.expm1(np.logaddexp.reduce(log_likelihoods) - z)
+            tolerance = 6 * math.sqrt(max(exact * (1 - exact), 1 / draws) / draws) + 1 / draws
+            if abs(row[event + '_draws'] / draws - exact) > tolerance:
+                raise ValueError(('Split event posterior differs', event, row, exact, tolerance))
+
+
 def verify(binary, output, draws=16384, decoder="viterbi", stability=None):
     checks=[];contracts=[]
     with tempfile.TemporaryDirectory(prefix='aioi-event-decision-') as tmp:
@@ -129,6 +180,7 @@ def verify(binary, output, draws=16384, decoder="viterbi", stability=None):
             if max(abs(weights-np.array([r['weight'] for r in post['roots']])))>1e-9:raise ValueError('Independent root weights differ')
             if abs(z-post['penalty']*post['eta']-post['root_marginal_objective'])>1e-8:raise ValueError('Marginal objective differs')
             if post['root_marginal_objective']<post['initial_root_marginal_objective']-1e-8:raise ValueError('Refit lost incumbent')
+            verify_split_counts(post, args, z)
             # Check all frequent events, all selected events and rare supports of
             # each type, without selecting checks by agreement with the oracle.
             candidates=sorted(post['supports'],key=lambda x:(not x['selected'],-x['probability'],key(x['feature'])))

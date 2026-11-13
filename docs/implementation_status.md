@@ -1,3 +1,73 @@
+## FreeRate and native likelihood delivery (0.1.32-dev, 2026-11-13)
+
+The delivery entrypoint passed 81/81 native Release tests, 102/102 tests with
+development references enabled, and 81/81 ASan/UBSan tests on macOS. The
+installed CLI, JSON, history and trace version contract passed. All 21
+original specification hashes matched. LeakSanitizer was disabled on macOS.
+The published build completed all 560 fresh standing comparison runs.
+Trees, RF and the native scientific state and trace matched the pre-version
+build, accounting for the trace's version field.
+[Delivery receipt](validation/aioi-0.1.32-delivery-20261113/delivery.json) ·
+[Standing comparison](five_method_comparison.md).
+
+## Sequence and branch likelihood efficiency (2026-11-13)
+
+Single-category DNA uses a direct four-state branch likelihood when the
+mixture scale is one and the site probability is above the numerical guard.
+LG and WAG reuse exact transition matrices and reversible frequency factors.
+Native partial buffers skip clearing rows that are completely overwritten.
+Release/reference CTest passed 92/92 and five targeted ASan/UBSan checks passed.
+The standing five-method comparison passed 560/560 with identical scientific
+results, and all 24 large-workload pairs returned identical checksums.
+[Measurements and rejected candidate](general_speed.md).
+
+## FreeRate search efficiency (2026-11-13)
+
+The FreeRate ML search checks the existing branch-refined candidates before
+repeating a round after a continuous improvement of at most 0.001 nat.
+It retains the best evaluated state and reports a specific stop reason when
+the candidate check finds no further improvement. FreeRate also reuses exact
+transition matrices, reversible frequency factors and zero-rate edge probabilities.
+The Release/reference suite passed 92/92. The targeted ASan/UBSan branch and
+1000-tip workspace tests and the independent FreeRate oracle passed. The
+standing five-method audit verified 560/560 with identical scientific output.
+[Paired FreeRate results and scope](free_rate_speed.md).
+
+## FreeRate sequence likelihood (2026-11-13)
+
+`+Rk` and `+Rk+I` support fixed and ML analysis for JC/HKY/GTR and LG/WAG,
+including the existing branch, root and topology search. FreeRate is opt-in.
+The Release CTest suite passed all 92 cases after updating the two former
+unsupported-option expectations and rerunning the affected tests. The
+ASan/UBSan build passed 81/81 and separately passed the FreeRate Python
+oracle. The original specification bundle's 21 hashes matched. Fixed-model
+comparison with IQ-TREE 2.4.0 agreed to the reported precision; the independent
+pruning oracle's largest absolute error was 1.88e-9. The standing 560-case
+comparison passed with unchanged trees, RF, fitted reconciliation and scores.
+[Scope, independent panel and reproducibility](free_rate_benchmark.md).
+
+## Transfer split support (2026-11-13)
+
+The opt-in event sampler reports how often each sampled T2 daughter split
+appears as transfer, duplication, speciation or is absent. Existing directed
+counts give the conditional direction support for that split. Release CTest
+passed 91/91 including the independent split indicator. The targeted
+ASan/UBSan checks passed 2/2. The actual new binary passed the standing
+560-case comparison. The benchmark thresholds failed independent adoption
+criteria. [Results and reproducibility](transfer_event_support_20261113.md).
+
+## Family-wise selection against rare transfers (2026-11-13)
+
+A benchmark prototype compares two ordinary searches for each family, with
+and without transfer. Both fits must finish under their allocated budgets.
+The prespecified development screen found no eligible threshold. A locked
+2-nat diagnostic reduced false positives on 240 transfer-free simulations
+and 100 dodder controls, and lost directional true positives in both
+rare-transfer simulation cohorts. The prototype remains in the benchmark
+workflow. All 9,070 component and baseline fits succeeded. The existing
+binary and full inventories also passed the standing 560-case audit.
+[Design, results and figures](rare_transfer_gate_20261113.md).
+
 ## MAD and native likelihood integration (0.1.31-dev, 2026-11-13)
 
 The integrated source retains optional MAD rooting and its safeguarded Newton

@@ -104,7 +104,7 @@ void run() {
         close(p.frequencies[0],.25,0,"Unused DNA frequencies are not fitted to AA data");
         close(score.sequence,cached.evaluate(tree),1e-8,"AA ML restores selected ASRV parameters");
     }
-    for(const std::string unsupported:{"JTT","LG+F","LG+FO","LG+R4"}) {
+    for(const std::string unsupported:{"JTT","LG+F","LG+FO"}) {
         bool rejected=false;try {aioi::make_substitution(aioi::parse_model(unsupported,aioi::Datatype::aa),aioi::Datatype::aa);}catch(const aioi::Error& e){rejected=e.code()==aioi::ExitCode::unsupported;}
         if(!rejected)throw std::runtime_error("Unsupported AA option silently accepted");
     }

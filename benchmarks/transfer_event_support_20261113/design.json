@@ -1,0 +1,20 @@
+{
+  "base_source": "d184ad5986ca2cc232999820f5ee2ddf0c5a5fd6",
+  "development": "Same 360 DNA families as the previous family gate development. Regenerate and verify against its sealed manifest.",
+  "confirmation": [
+    {"name":"DL","families":120,"first_seed":1181302611,"D":0.25,"T":0,"L":0.35},
+    {"name":"DLX","families":120,"first_seed":1281302611,"D":0.25,"T":0,"L":0.35,"eta":0.2},
+    {"name":"DTL","families":120,"first_seed":1381302611,"D":0.25,"T":0.025,"L":0.35},
+    {"name":"DTLX","families":120,"first_seed":1481302611,"D":0.25,"T":0.025,"L":0.35,"eta":0.2}
+  ],
+  "plant": "134 previously registered plant vertical controls and all five natural positives. No plant input or label used for threshold calibration. CYP81Q is a known diagnostic positive. Its published synteny is displayed as external context only.",
+  "sampler": "1024 draws, seed 0, conditional root/history mixture on the ordinary returned unrooted tree and family ML rates. Record the unordered pair of observed daughter gene sets once per draw. The joint directed event includes both species branches and the recipient daughter. For each split record T2, duplication, speciation and absent draw counts. Absence includes different latent splits or rootings. The original reconciliation remains the primary result.",
+  "rule": "Consider all sampled T2 splits. If existence is at least E, retain the split. If one directed signature is the unique most frequent and its conditional support is at least Q, report that signature. Otherwise report the retained split with unresolved direction. Lower existence goes into a review list. Ties have no direction. No branch, taxon, family or synteny exceptions.",
+  "existence_grid":[0.05,0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9],
+  "direction_grid":[0.5,0.6,0.7,0.8,0.9],
+  "diagnostic_thresholds":[0.3,0.6],
+  "select": "Select separately for DTL and DTLX from development only. Require at least 3 percentage points improvement in transfer-free family T2 FPR, at most 2 points directional recall and F1 loss in each positive cohort, and complete results. Minimize family FPR for any reported T2 (including unresolved), then maximize summed directional recall, then prefer lower thresholds. When no threshold qualifies, freeze the diagnostic pair without adoption eligibility.",
+  "confirm": "Require complete outputs, 3-point or greater improvement and paired family bootstrap upper 95% bound below zero for pooled transfer-free reported T2 FPR. Require no more than 2-point directional recall and F1 loss in either positive cohort, and no decrease in any registered natural directional positive recovered by the ordinary method. Show plant any-transfer baseline separately because the new method calls only T2. Assess the main FPR criterion including unresolved events.",
+  "search": "One CPU per fit, 6 GiB, 180 seconds and 500000 total native likelihood evaluations, including auxiliary sampler likelihood evaluations. Ordinary runs have the full allowance. Support runs reserve 2048 evaluations for sampling within that allowance. Explicitly check that the primary tree, objective, rates and representative D/T/X agree with the ordinary arm, and count a difference as an incomplete support result. Previous 2-nat comparator reproduced with two 90-second 250000-evaluation component fits. Same initial inputs and randomized serial order within family, maximum eight concurrent local families. All real evidence is read from the same frozen public input archives as the previous gate study.",
+  "scoring": "Use exact unordered observed daughter gene partition for presence truth and exact donor branch, recipient branch and recipient daughter for directional T2. Strict joint counts match one per split. Also report unresolved rates, Viterbi T2 scores, known T2 in mixed true/false families, root/RF/D/X invariance, wall/CPU/RSS, failures and simulation/real denominators. Report a descriptive false-positive vs directional recall curve independently of threshold selection, plus locked threshold outcomes. Native sampler CTest/reference/ASan and standing five-method suite use actual new binary."
+}

@@ -1,0 +1,1394 @@
+{
+  "CYP81Q_G4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 12.508817583,
+      "exclusive_seconds": 0.058005535000000004,
+      "max_seconds": 12.508817583,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 457,
+      "inclusive_seconds": 10.239000175000001,
+      "exclusive_seconds": 0.001552442,
+      "max_seconds": 0.05617225000000001,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 5372,
+      "inclusive_seconds": 4.980951162,
+      "exclusive_seconds": 0.071281157,
+      "max_seconds": 0.007968042,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 28494,
+      "inclusive_seconds": 0.441321705,
+      "exclusive_seconds": 0.441321705,
+      "max_seconds": 0.002199333,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 20273,
+      "inclusive_seconds": 0.749805605,
+      "exclusive_seconds": 0.749805605,
+      "max_seconds": 0.0027000410000000002,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 5904,
+      "inclusive_seconds": 6.161549069,
+      "exclusive_seconds": 6.161549069,
+      "max_seconds": 0.008166958,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 8,
+      "inclusive_seconds": 0.06491295700000001,
+      "exclusive_seconds": 0.006168548,
+      "max_seconds": 0.040761250000000006,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 3341,
+      "inclusive_seconds": 0.022275364000000002,
+      "exclusive_seconds": 0.00019703300000000002,
+      "max_seconds": 0.00039450000000000005,
+      "unwound_calls": 0
+    }
+  },
+  "CYP81Q_G4+I": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 12.110302625000001,
+      "exclusive_seconds": 0.055705372,
+      "max_seconds": 12.110302625000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 419,
+      "inclusive_seconds": 9.339826910000001,
+      "exclusive_seconds": 0.00147842,
+      "max_seconds": 0.087104708,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 4788,
+      "inclusive_seconds": 4.534907659,
+      "exclusive_seconds": 0.065200171,
+      "max_seconds": 0.009946667000000001,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 24779,
+      "inclusive_seconds": 0.39245269600000005,
+      "exclusive_seconds": 0.39245269600000005,
+      "max_seconds": 4.55e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 18183,
+      "inclusive_seconds": 0.6477578940000001,
+      "exclusive_seconds": 0.6477578940000001,
+      "max_seconds": 0.0007833330000000001,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 5546,
+      "inclusive_seconds": 6.36187184,
+      "exclusive_seconds": 6.36187184,
+      "max_seconds": 0.008560917000000001,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 7,
+      "inclusive_seconds": 0.062846623,
+      "exclusive_seconds": 0.005998773000000001,
+      "max_seconds": 0.040706958,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 3328,
+      "inclusive_seconds": 0.021711467,
+      "exclusive_seconds": 0.000211883,
+      "max_seconds": 0.000577458,
+      "unwound_calls": 0
+    }
+  },
+  "CYP81Q_R4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 42.919516625,
+      "exclusive_seconds": 0.054638437000000005,
+      "max_seconds": 42.919516625,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 1191,
+      "inclusive_seconds": 24.254894228,
+      "exclusive_seconds": 0.003255243,
+      "max_seconds": 0.15259787500000002,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 13790,
+      "inclusive_seconds": 11.6728207,
+      "exclusive_seconds": 0.184050072,
+      "max_seconds": 0.0075258750000000004,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 67523,
+      "inclusive_seconds": 1.357448063,
+      "exclusive_seconds": 1.357448063,
+      "max_seconds": 0.0048218340000000005,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 53913,
+      "inclusive_seconds": 2.001266255,
+      "exclusive_seconds": 2.001266255,
+      "max_seconds": 0.0077084580000000005,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 22296,
+      "inclusive_seconds": 27.675261940000002,
+      "exclusive_seconds": 27.675261940000002,
+      "max_seconds": 0.019811083,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 29,
+      "inclusive_seconds": 0.055796085,
+      "exclusive_seconds": 0.005861451,
+      "max_seconds": 0.038832000000000005,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 12896,
+      "inclusive_seconds": 0.035362286,
+      "exclusive_seconds": 0.000770549,
+      "max_seconds": 0.00032045900000000004,
+      "unwound_calls": 0
+    }
+  },
+  "free-002_G4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 10.857997625000001,
+      "exclusive_seconds": 0.0028036650000000003,
+      "max_seconds": 10.857997625000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 790,
+      "inclusive_seconds": 8.333181658,
+      "exclusive_seconds": 0.002327964,
+      "max_seconds": 0.07573725,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 10994,
+      "inclusive_seconds": 4.526924421,
+      "exclusive_seconds": 0.054324284,
+      "max_seconds": 0.003481,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 58856,
+      "inclusive_seconds": 0.456188046,
+      "exclusive_seconds": 0.456188046,
+      "max_seconds": 0.00011025000000000001,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 40867,
+      "inclusive_seconds": 0.5597461810000001,
+      "exclusive_seconds": 0.5597461810000001,
+      "max_seconds": 0.0004245,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 14880,
+      "inclusive_seconds": 5.140193566000001,
+      "exclusive_seconds": 5.140193566000001,
+      "max_seconds": 0.00210725,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 15,
+      "inclusive_seconds": 0.061478000000000005,
+      "exclusive_seconds": 0.008042810000000001,
+      "max_seconds": 0.025029208,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 10332,
+      "inclusive_seconds": 0.062744277,
+      "exclusive_seconds": 0.000559435,
+      "max_seconds": 0.000493041,
+      "unwound_calls": 0
+    }
+  },
+  "free-002_G4+I": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 13.857102958,
+      "exclusive_seconds": 0.003073207,
+      "max_seconds": 13.857102958,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 861,
+      "inclusive_seconds": 10.072329917000001,
+      "exclusive_seconds": 0.0024730660000000003,
+      "max_seconds": 0.098536041,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 12252,
+      "inclusive_seconds": 5.317095674,
+      "exclusive_seconds": 0.070709491,
+      "max_seconds": 0.024690166000000003,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 64344,
+      "inclusive_seconds": 0.5046614380000001,
+      "exclusive_seconds": 0.5046614380000001,
+      "max_seconds": 0.000400375,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 45565,
+      "inclusive_seconds": 0.648978609,
+      "exclusive_seconds": 0.648978609,
+      "max_seconds": 0.0006139170000000001,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 17050,
+      "inclusive_seconds": 7.195662976,
+      "exclusive_seconds": 7.195662976,
+      "max_seconds": 0.003388125,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 17,
+      "inclusive_seconds": 0.060166959000000006,
+      "exclusive_seconds": 0.007837581,
+      "max_seconds": 0.0244165,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 11046,
+      "inclusive_seconds": 0.06399726800000001,
+      "exclusive_seconds": 0.0006001790000000001,
+      "max_seconds": 0.000448542,
+      "unwound_calls": 0
+    }
+  },
+  "free-002_R4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 10.744527000000001,
+      "exclusive_seconds": 0.002791539,
+      "max_seconds": 10.744527000000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 575,
+      "inclusive_seconds": 6.335304458,
+      "exclusive_seconds": 0.0015672490000000002,
+      "max_seconds": 0.075606167,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 8352,
+      "inclusive_seconds": 3.438056494,
+      "exclusive_seconds": 0.039549172,
+      "max_seconds": 0.001623834,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 47234,
+      "inclusive_seconds": 0.308310662,
+      "exclusive_seconds": 0.308310662,
+      "max_seconds": 2.6167000000000002e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 30626,
+      "inclusive_seconds": 0.417205747,
+      "exclusive_seconds": 0.417205747,
+      "max_seconds": 0.00033687500000000004,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 14495,
+      "inclusive_seconds": 6.433234714,
+      "exclusive_seconds": 6.433234714,
+      "max_seconds": 0.0029816250000000003,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 7,
+      "inclusive_seconds": 0.058651583,
+      "exclusive_seconds": 0.007651334,
+      "max_seconds": 0.025163584000000003,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 7497,
+      "inclusive_seconds": 0.044809489,
+      "exclusive_seconds": 0.000406272,
+      "max_seconds": 0.00044762500000000005,
+      "unwound_calls": 0
+    }
+  },
+  "free-075_G4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 5.4983010000000005,
+      "exclusive_seconds": 0.002913913,
+      "max_seconds": 5.4983010000000005,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 544,
+      "inclusive_seconds": 4.480922166,
+      "exclusive_seconds": 0.0012913780000000001,
+      "max_seconds": 0.073162667,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 6190,
+      "inclusive_seconds": 2.518021558,
+      "exclusive_seconds": 0.033084166000000005,
+      "max_seconds": 0.022912250000000002,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 30698,
+      "inclusive_seconds": 0.233449448,
+      "exclusive_seconds": 0.233449448,
+      "max_seconds": 0.00033320800000000004,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 24275,
+      "inclusive_seconds": 0.36059708700000004,
+      "exclusive_seconds": 0.36059708700000004,
+      "max_seconds": 0.000372666,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 7274,
+      "inclusive_seconds": 2.2974642700000003,
+      "exclusive_seconds": 2.2974642700000003,
+      "max_seconds": 0.0023697500000000003,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 8,
+      "inclusive_seconds": 0.047746333,
+      "exclusive_seconds": 0.005902884000000001,
+      "max_seconds": 0.021605417000000002,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 3783,
+      "inclusive_seconds": 0.014949314000000002,
+      "exclusive_seconds": 0.00022106800000000002,
+      "max_seconds": 0.000554917,
+      "unwound_calls": 0
+    }
+  },
+  "free-075_G4+I": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 6.067850834000001,
+      "exclusive_seconds": 0.0031233380000000002,
+      "max_seconds": 6.067850834000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 542,
+      "inclusive_seconds": 4.717308153,
+      "exclusive_seconds": 0.001340065,
+      "max_seconds": 0.0503465,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 6204,
+      "inclusive_seconds": 2.577227739,
+      "exclusive_seconds": 0.034429680000000004,
+      "max_seconds": 0.0014405000000000002,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 30980,
+      "inclusive_seconds": 0.243075433,
+      "exclusive_seconds": 0.243075433,
+      "max_seconds": 0.000245916,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 24295,
+      "inclusive_seconds": 0.362739668,
+      "exclusive_seconds": 0.362739668,
+      "max_seconds": 0.000374084,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 7512,
+      "inclusive_seconds": 2.792374793,
+      "exclusive_seconds": 2.792374793,
+      "max_seconds": 0.009602166,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 7,
+      "inclusive_seconds": 0.047519540000000006,
+      "exclusive_seconds": 0.00571709,
+      "max_seconds": 0.021443625,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 3757,
+      "inclusive_seconds": 0.014263867000000001,
+      "exclusive_seconds": 0.000212171,
+      "max_seconds": 0.000279083,
+      "unwound_calls": 0
+    }
+  },
+  "free-075_R4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 9.514081125,
+      "exclusive_seconds": 0.002816335,
+      "max_seconds": 9.514081125,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 668,
+      "inclusive_seconds": 5.512619628,
+      "exclusive_seconds": 0.001616971,
+      "max_seconds": 0.051426041000000006,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 7600,
+      "inclusive_seconds": 3.0141432470000002,
+      "exclusive_seconds": 0.040092915,
+      "max_seconds": 0.001323959,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 40719,
+      "inclusive_seconds": 0.29375985400000004,
+      "exclusive_seconds": 0.29375985400000004,
+      "max_seconds": 0.000211375,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 30366,
+      "inclusive_seconds": 0.47835253000000005,
+      "exclusive_seconds": 0.47835253000000005,
+      "max_seconds": 0.000341125,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 13868,
+      "inclusive_seconds": 5.619717284,
+      "exclusive_seconds": 5.619717284,
+      "max_seconds": 0.001039,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 12,
+      "inclusive_seconds": 0.050510542000000005,
+      "exclusive_seconds": 0.006348828000000001,
+      "max_seconds": 0.021696958000000002,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 5837,
+      "inclusive_seconds": 0.019088650000000002,
+      "exclusive_seconds": 0.000327374,
+      "max_seconds": 0.00018675,
+      "unwound_calls": 0
+    }
+  },
+  "free_invariant-068_G4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.7394090000000001,
+      "exclusive_seconds": 0.0023859980000000003,
+      "max_seconds": 0.7394090000000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 653,
+      "inclusive_seconds": 0.6353453680000001,
+      "exclusive_seconds": 0.0008238150000000001,
+      "max_seconds": 0.006286833,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 6312,
+      "inclusive_seconds": 0.32826837400000003,
+      "exclusive_seconds": 0.027499809,
+      "max_seconds": 0.000159791,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 34844,
+      "inclusive_seconds": 0.136245315,
+      "exclusive_seconds": 0.136245315,
+      "max_seconds": 9.720900000000001e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 25383,
+      "inclusive_seconds": 0.11415338400000001,
+      "exclusive_seconds": 0.11415338400000001,
+      "max_seconds": 0.000142666,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 6516,
+      "inclusive_seconds": 0.077008163,
+      "exclusive_seconds": 0.077008163,
+      "max_seconds": 9.2792e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 14,
+      "inclusive_seconds": 0.052720334,
+      "exclusive_seconds": 0.0061583720000000005,
+      "max_seconds": 0.021282500000000003,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 3636,
+      "inclusive_seconds": 0.009955897,
+      "exclusive_seconds": 0.000195748,
+      "max_seconds": 0.00018108300000000001,
+      "unwound_calls": 0
+    }
+  },
+  "free_invariant-068_G4+I": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 1.05524575,
+      "exclusive_seconds": 0.002785502,
+      "max_seconds": 1.05524575,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 795,
+      "inclusive_seconds": 0.899296736,
+      "exclusive_seconds": 0.001068546,
+      "max_seconds": 0.008740291,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 7812,
+      "inclusive_seconds": 0.463797593,
+      "exclusive_seconds": 0.043925592,
+      "max_seconds": 0.00019354200000000002,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 42693,
+      "inclusive_seconds": 0.19017771900000002,
+      "exclusive_seconds": 0.19017771900000002,
+      "max_seconds": 5.8209000000000005e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 31779,
+      "inclusive_seconds": 0.160123717,
+      "exclusive_seconds": 0.160123717,
+      "max_seconds": 2.5542e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 8814,
+      "inclusive_seconds": 0.13694698500000002,
+      "exclusive_seconds": 0.13694698500000002,
+      "max_seconds": 5.275e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 18,
+      "inclusive_seconds": 0.052943750000000005,
+      "exclusive_seconds": 0.006254223000000001,
+      "max_seconds": 0.021331541000000002,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 4914,
+      "inclusive_seconds": 0.012355443,
+      "exclusive_seconds": 0.00027247100000000004,
+      "max_seconds": 0.00017187500000000002,
+      "unwound_calls": 0
+    }
+  },
+  "free_invariant-068_R4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 2.356236375,
+      "exclusive_seconds": 0.0024138750000000002,
+      "max_seconds": 2.356236375,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 2270,
+      "inclusive_seconds": 1.9614493880000001,
+      "exclusive_seconds": 0.002921234,
+      "max_seconds": 0.005502292000000001,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 22324,
+      "inclusive_seconds": 1.019355365,
+      "exclusive_seconds": 0.107340958,
+      "max_seconds": 0.000306458,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 104383,
+      "inclusive_seconds": 0.384388475,
+      "exclusive_seconds": 0.384388475,
+      "max_seconds": 7.3791e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 90974,
+      "inclusive_seconds": 0.37868538300000004,
+      "exclusive_seconds": 0.37868538300000004,
+      "max_seconds": 0.00013725,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 32068,
+      "inclusive_seconds": 0.43967031,
+      "exclusive_seconds": 0.43967031,
+      "max_seconds": 9.1167e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 66,
+      "inclusive_seconds": 0.052986751000000006,
+      "exclusive_seconds": 0.006794762,
+      "max_seconds": 0.021290375,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 18477,
+      "inclusive_seconds": 0.029597479000000003,
+      "exclusive_seconds": 0.000995975,
+      "max_seconds": 0.00017525,
+      "unwound_calls": 0
+    }
+  },
+  "gamma-012_G4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.727508291,
+      "exclusive_seconds": 0.0023502880000000003,
+      "max_seconds": 0.727508291,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 489,
+      "inclusive_seconds": 0.644268269,
+      "exclusive_seconds": 0.0006621180000000001,
+      "max_seconds": 0.0042258750000000005,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 4870,
+      "inclusive_seconds": 0.34070576900000005,
+      "exclusive_seconds": 0.026731493000000002,
+      "max_seconds": 0.00022762500000000002,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 30239,
+      "inclusive_seconds": 0.135370613,
+      "exclusive_seconds": 0.135370613,
+      "max_seconds": 0.00034008300000000003,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 20378,
+      "inclusive_seconds": 0.10554508800000001,
+      "exclusive_seconds": 0.10554508800000001,
+      "max_seconds": 6.191600000000001e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 4937,
+      "inclusive_seconds": 0.078969467,
+      "exclusive_seconds": 0.078969467,
+      "max_seconds": 9.708400000000001e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 8,
+      "inclusive_seconds": 0.044103666,
+      "exclusive_seconds": 0.005693832,
+      "max_seconds": 0.019140917,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 2304,
+      "inclusive_seconds": 0.0063033030000000006,
+      "exclusive_seconds": 0.000126282,
+      "max_seconds": 0.000117584,
+      "unwound_calls": 0
+    }
+  },
+  "gamma-012_G4+I": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.894382875,
+      "exclusive_seconds": 0.002205583,
+      "max_seconds": 0.894382875,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 550,
+      "inclusive_seconds": 0.788392996,
+      "exclusive_seconds": 0.00075181,
+      "max_seconds": 0.0042081670000000005,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 5414,
+      "inclusive_seconds": 0.424703995,
+      "exclusive_seconds": 0.030276398000000003,
+      "max_seconds": 0.00024504100000000004,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 33234,
+      "inclusive_seconds": 0.158059377,
+      "exclusive_seconds": 0.158059377,
+      "max_seconds": 0.000745167,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 22599,
+      "inclusive_seconds": 0.119821116,
+      "exclusive_seconds": 0.119821116,
+      "max_seconds": 2.1667e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 5797,
+      "inclusive_seconds": 0.11759395900000001,
+      "exclusive_seconds": 0.11759395900000001,
+      "max_seconds": 5.075e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 10,
+      "inclusive_seconds": 0.044603418000000006,
+      "exclusive_seconds": 0.005870316,
+      "max_seconds": 0.019587,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 2565,
+      "inclusive_seconds": 0.006855504,
+      "exclusive_seconds": 0.00013908800000000002,
+      "max_seconds": 0.00012420900000000002,
+      "unwound_calls": 0
+    }
+  },
+  "gamma-012_R4": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.905699333,
+      "exclusive_seconds": 0.0020776690000000003,
+      "max_seconds": 0.905699333,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 590,
+      "inclusive_seconds": 0.7653141250000001,
+      "exclusive_seconds": 0.0008579560000000001,
+      "max_seconds": 0.004216333,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 5812,
+      "inclusive_seconds": 0.397052031,
+      "exclusive_seconds": 0.025259917000000003,
+      "max_seconds": 0.000217833,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 36161,
+      "inclusive_seconds": 0.164042075,
+      "exclusive_seconds": 0.164042075,
+      "max_seconds": 6.1084e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 23918,
+      "inclusive_seconds": 0.13026226200000002,
+      "exclusive_seconds": 0.13026226200000002,
+      "max_seconds": 4.9167000000000005e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 7978,
+      "inclusive_seconds": 0.14425089600000002,
+      "exclusive_seconds": 0.14425089600000002,
+      "max_seconds": 5.9208000000000006e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 9,
+      "inclusive_seconds": 0.046875043000000005,
+      "exclusive_seconds": 0.006221146,
+      "max_seconds": 0.019745750000000003,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 2313,
+      "inclusive_seconds": 0.006911966,
+      "exclusive_seconds": 0.000129204,
+      "max_seconds": 0.000121583,
+      "unwound_calls": 0
+    }
+  },
+  "inside:dtlx-07-eta0-n500_aioi_DL": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 1.3919460000000001,
+      "exclusive_seconds": 0.0010667860000000001,
+      "max_seconds": 1.3919460000000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 344,
+      "inclusive_seconds": 1.017067086,
+      "exclusive_seconds": 0.001081832,
+      "max_seconds": 0.027988417,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 6986,
+      "inclusive_seconds": 0.489550935,
+      "exclusive_seconds": 0.020350675000000002,
+      "max_seconds": 0.0037055,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 40250,
+      "inclusive_seconds": 0.199032335,
+      "exclusive_seconds": 0.199032335,
+      "max_seconds": 0.0034577080000000003,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 21965,
+      "inclusive_seconds": 0.153370803,
+      "exclusive_seconds": 0.153370803,
+      "max_seconds": 0.002242458,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 12606,
+      "inclusive_seconds": 0.41903094300000004,
+      "exclusive_seconds": 0.41903094300000004,
+      "max_seconds": 0.0015896250000000001,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 6,
+      "inclusive_seconds": 0.016633792,
+      "exclusive_seconds": 0.003218527,
+      "max_seconds": 0.008111125,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 8621,
+      "inclusive_seconds": 0.048987294,
+      "exclusive_seconds": 0.00048266000000000004,
+      "max_seconds": 0.002098042,
+      "unwound_calls": 0
+    }
+  },
+  "inside:dtlx-07-eta0-n500_aioi_DTL": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 1.200297042,
+      "exclusive_seconds": 0.0011961670000000002,
+      "max_seconds": 1.200297042,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 245,
+      "inclusive_seconds": 0.7490439520000001,
+      "exclusive_seconds": 0.000801818,
+      "max_seconds": 0.01825225,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 5588,
+      "inclusive_seconds": 0.361929125,
+      "exclusive_seconds": 0.015973117000000002,
+      "max_seconds": 0.001175417,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 31267,
+      "inclusive_seconds": 0.150381279,
+      "exclusive_seconds": 0.150381279,
+      "max_seconds": 0.0018117500000000002,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 16885,
+      "inclusive_seconds": 0.11085112800000001,
+      "exclusive_seconds": 0.11085112800000001,
+      "max_seconds": 0.00020891600000000002,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 9353,
+      "inclusive_seconds": 0.321516617,
+      "exclusive_seconds": 0.321516617,
+      "max_seconds": 0.0030046670000000004,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 4,
+      "inclusive_seconds": 0.106744959,
+      "exclusive_seconds": 0.003317445,
+      "max_seconds": 0.065738083,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 4958,
+      "inclusive_seconds": 0.050672598000000006,
+      "exclusive_seconds": 0.00027854700000000003,
+      "max_seconds": 0.001569,
+      "unwound_calls": 0
+    }
+  },
+  "inside:dtlx-07-eta0-n500_aioi_DTLX": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 4.1904608340000005,
+      "exclusive_seconds": 0.002476293,
+      "max_seconds": 4.1904608340000005,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 564,
+      "inclusive_seconds": 1.719541557,
+      "exclusive_seconds": 0.001674015,
+      "max_seconds": 0.016574291,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 13024,
+      "inclusive_seconds": 0.82931398,
+      "exclusive_seconds": 0.037363903000000004,
+      "max_seconds": 0.0011855000000000001,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 72440,
+      "inclusive_seconds": 0.33807233000000003,
+      "exclusive_seconds": 0.33807233000000003,
+      "max_seconds": 0.0007506250000000001,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 39115,
+      "inclusive_seconds": 0.26276926700000003,
+      "exclusive_seconds": 0.26276926700000003,
+      "max_seconds": 0.003833958,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 21229,
+      "inclusive_seconds": 0.706707725,
+      "exclusive_seconds": 0.706707725,
+      "max_seconds": 0.0041048330000000004,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 9,
+      "inclusive_seconds": 0.980345792,
+      "exclusive_seconds": 0.019151925,
+      "max_seconds": 0.42362654200000005,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 11174,
+      "inclusive_seconds": 0.6960822600000001,
+      "exclusive_seconds": 0.00065209,
+      "max_seconds": 0.005306458,
+      "unwound_calls": 0
+    }
+  },
+  "inside:msc-00-etaNone-n500_aioi_DL": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.047940375,
+      "exclusive_seconds": 0.000820328,
+      "max_seconds": 0.047940375,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 197,
+      "inclusive_seconds": 0.033239203,
+      "exclusive_seconds": 0.000247142,
+      "max_seconds": 0.00048575,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 2079,
+      "inclusive_seconds": 0.008764135000000001,
+      "exclusive_seconds": 0.000935935,
+      "max_seconds": 3.2916e-05,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 27746,
+      "inclusive_seconds": 0.015290977,
+      "exclusive_seconds": 0.015290977,
+      "max_seconds": 2.5500000000000003e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 7443,
+      "inclusive_seconds": 0.0058903770000000005,
+      "exclusive_seconds": 0.0058903770000000005,
+      "max_seconds": 5.3459000000000004e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 1492,
+      "inclusive_seconds": 0.0035065,
+      "exclusive_seconds": 0.0035065,
+      "max_seconds": 1.7833e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 2,
+      "inclusive_seconds": 0.0017095,
+      "exclusive_seconds": 0.000456251,
+      "max_seconds": 0.00140525,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 1417,
+      "inclusive_seconds": 0.003272806,
+      "exclusive_seconds": 7.7277e-05,
+      "max_seconds": 6.516700000000001e-05,
+      "unwound_calls": 0
+    }
+  },
+  "inside:msc-00-etaNone-n500_aioi_DTL": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.051738583000000005,
+      "exclusive_seconds": 0.00064433,
+      "max_seconds": 0.051738583000000005,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 197,
+      "inclusive_seconds": 0.034533501,
+      "exclusive_seconds": 0.00024245200000000002,
+      "max_seconds": 0.0008893330000000001,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 2120,
+      "inclusive_seconds": 0.009804257,
+      "exclusive_seconds": 0.00106645,
+      "max_seconds": 0.0007665840000000001,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 27975,
+      "inclusive_seconds": 0.015583825,
+      "exclusive_seconds": 0.015583825,
+      "max_seconds": 7.225000000000001e-05,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 7415,
+      "inclusive_seconds": 0.0058707310000000006,
+      "exclusive_seconds": 0.0058707310000000006,
+      "max_seconds": 1.5958000000000002e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 1491,
+      "inclusive_seconds": 0.0035043860000000004,
+      "exclusive_seconds": 0.0035043860000000004,
+      "max_seconds": 1.5667e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 2,
+      "inclusive_seconds": 0.005110125,
+      "exclusive_seconds": 0.00076544,
+      "max_seconds": 0.004475458,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 1417,
+      "inclusive_seconds": 0.0032904450000000003,
+      "exclusive_seconds": 7.6413e-05,
+      "max_seconds": 1.3000000000000001e-05,
+      "unwound_calls": 0
+    }
+  },
+  "inside:msc-00-etaNone-n500_aioi_DTLX": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.15075375000000002,
+      "exclusive_seconds": 0.002165876,
+      "max_seconds": 0.15075375000000002,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 458,
+      "inclusive_seconds": 0.078668183,
+      "exclusive_seconds": 0.000546033,
+      "max_seconds": 0.001048041,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 4844,
+      "inclusive_seconds": 0.019973557000000003,
+      "exclusive_seconds": 0.002188282,
+      "max_seconds": 2.3792000000000002e-05,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 66396,
+      "inclusive_seconds": 0.037766901000000005,
+      "exclusive_seconds": 0.037766901000000005,
+      "max_seconds": 0.0009457080000000001,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 17132,
+      "inclusive_seconds": 0.013653956,
+      "exclusive_seconds": 0.013653956,
+      "max_seconds": 3.7583e-05,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 3221,
+      "inclusive_seconds": 0.007706227,
+      "exclusive_seconds": 0.007706227,
+      "max_seconds": 1.8292e-05,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 5,
+      "inclusive_seconds": 0.039702499,
+      "exclusive_seconds": 0.004176002,
+      "max_seconds": 0.019390084000000002,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 3224,
+      "inclusive_seconds": 0.012393528000000001,
+      "exclusive_seconds": 0.00017574300000000001,
+      "max_seconds": 0.000279,
+      "unwound_calls": 0
+    }
+  },
+  "inside:pure-00-eta0.6-n500_aioi_DL": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.110469542,
+      "exclusive_seconds": 0.0013487500000000001,
+      "max_seconds": 0.110469542,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 169,
+      "inclusive_seconds": 0.08568703800000001,
+      "exclusive_seconds": 0.000274265,
+      "max_seconds": 0.0017507080000000001,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 1770,
+      "inclusive_seconds": 0.028572749,
+      "exclusive_seconds": 0.0022141820000000003,
+      "max_seconds": 0.000224958,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 17978,
+      "inclusive_seconds": 0.03168627,
+      "exclusive_seconds": 0.03168627,
+      "max_seconds": 0.00014320900000000002,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 7000,
+      "inclusive_seconds": 0.017879829,
+      "exclusive_seconds": 0.017879829,
+      "max_seconds": 0.000124208,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 1752,
+      "inclusive_seconds": 0.012643098,
+      "exclusive_seconds": 0.012643098,
+      "max_seconds": 0.00020845800000000002,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 2,
+      "inclusive_seconds": 0.0022700000000000003,
+      "exclusive_seconds": 0.0005845350000000001,
+      "max_seconds": 0.001958208,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 1105,
+      "inclusive_seconds": 0.002648366,
+      "exclusive_seconds": 6.1878e-05,
+      "max_seconds": 6.7333e-05,
+      "unwound_calls": 0
+    }
+  },
+  "inside:pure-00-eta0.6-n500_aioi_DTL": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.11534979100000001,
+      "exclusive_seconds": 0.0017240430000000002,
+      "max_seconds": 0.11534979100000001,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 169,
+      "inclusive_seconds": 0.08721371400000001,
+      "exclusive_seconds": 0.0004907980000000001,
+      "max_seconds": 0.001855459,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 1776,
+      "inclusive_seconds": 0.029089296,
+      "exclusive_seconds": 0.0022503460000000003,
+      "max_seconds": 0.000287166,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 18214,
+      "inclusive_seconds": 0.032143875,
+      "exclusive_seconds": 0.032143875,
+      "max_seconds": 0.000131542,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 6935,
+      "inclusive_seconds": 0.018027920000000003,
+      "exclusive_seconds": 0.018027920000000003,
+      "max_seconds": 0.00014837500000000002,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 1755,
+      "inclusive_seconds": 0.012770826,
+      "exclusive_seconds": 0.012770826,
+      "max_seconds": 0.000114875,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 2,
+      "inclusive_seconds": 0.005218,
+      "exclusive_seconds": 0.0007645800000000001,
+      "max_seconds": 0.004556500000000001,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 1105,
+      "inclusive_seconds": 0.003139759,
+      "exclusive_seconds": 6.434600000000001e-05,
+      "max_seconds": 0.00017762500000000002,
+      "unwound_calls": 0
+    }
+  },
+  "inside:pure-00-eta0.6-n500_aioi_DTLX": {
+    "run": {
+      "calls": 1,
+      "inclusive_seconds": 0.29481516700000004,
+      "exclusive_seconds": 0.0024336650000000002,
+      "max_seconds": 0.29481516700000004,
+      "unwound_calls": 0
+    },
+    "branch_optimization": {
+      "calls": 401,
+      "inclusive_seconds": 0.199251175,
+      "exclusive_seconds": 0.0006106800000000001,
+      "max_seconds": 0.0025722500000000003,
+      "unwound_calls": 0
+    },
+    "edge_prepare": {
+      "calls": 4165,
+      "inclusive_seconds": 0.063797988,
+      "exclusive_seconds": 0.004918937,
+      "max_seconds": 0.000550417,
+      "unwound_calls": 0
+    },
+    "edge_evaluate": {
+      "calls": 45063,
+      "inclusive_seconds": 0.07891762000000001,
+      "exclusive_seconds": 0.07891762000000001,
+      "max_seconds": 0.000777125,
+      "unwound_calls": 0
+    },
+    "edge_derivatives": {
+      "calls": 16564,
+      "inclusive_seconds": 0.040338291000000005,
+      "exclusive_seconds": 0.040338291000000005,
+      "max_seconds": 0.00018862500000000002,
+      "unwound_calls": 0
+    },
+    "sequence_evaluate": {
+      "calls": 3761,
+      "inclusive_seconds": 0.028214084,
+      "exclusive_seconds": 0.028214084,
+      "max_seconds": 0.00043229200000000003,
+      "unwound_calls": 0
+    },
+    "dtl_parameter_fit": {
+      "calls": 5,
+      "inclusive_seconds": 0.045673541000000005,
+      "exclusive_seconds": 0.004661857,
+      "max_seconds": 0.023592541,
+      "unwound_calls": 0
+    },
+    "root_scoring": {
+      "calls": 2587,
+      "inclusive_seconds": 0.010979545,
+      "exclusive_seconds": 0.00014258600000000002,
+      "max_seconds": 0.000250292,
+      "unwound_calls": 0
+    }
+  }
+}

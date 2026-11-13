@@ -1,0 +1,46 @@
+{
+  "status": "verified",
+  "phases": {
+    "development": {
+      "families": 360,
+      "fits": {
+        "success": 2880
+      },
+      "gate_outcomes": {
+        "success": 720
+      },
+      "negative_likelihood_delta": {
+        "DTL": 13,
+        "DTLX": 12
+      }
+    },
+    "confirmation": {
+      "families": 480,
+      "fits": {
+        "success": 4800
+      },
+      "gate_outcomes": {
+        "success": 960
+      },
+      "negative_likelihood_delta": {
+        "DTL": 27,
+        "DTLX": 21
+      }
+    },
+    "plant": {
+      "families": 139,
+      "fits": {
+        "success": 1390
+      },
+      "gate_outcomes": {
+        "success": 278
+      },
+      "negative_likelihood_delta": {
+        "DTL": 2,
+        "DTLX": 0
+      }
+    }
+  },
+  "threshold_nats": 2,
+  "development_pass": false
+}

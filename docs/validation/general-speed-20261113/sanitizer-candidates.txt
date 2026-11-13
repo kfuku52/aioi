@@ -1,0 +1,7 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-sanitize
+    Start 22: sequence_candidate_correctness
+1/1 Test #22: sequence_candidate_correctness ...   Passed   75.54 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =  75.54 sec

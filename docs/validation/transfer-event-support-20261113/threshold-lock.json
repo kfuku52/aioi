@@ -1,0 +1,16 @@
+{
+  "DTL": {
+    "thresholds": [
+      0.5,
+      0.5
+    ],
+    "eligible": true
+  },
+  "DTLX": {
+    "thresholds": [
+      0.3,
+      0.6
+    ],
+    "eligible": false
+  }
+}

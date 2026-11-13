@@ -1,0 +1,357 @@
+{
+  "free": {
+    "fixed": {
+      "G4": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 908.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 881.0
+        }
+      },
+      "R4": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1297.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 1270.0
+        }
+      },
+      "G4+I": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 966.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 939.0
+        }
+      },
+      "R4+I": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1396.0,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 1369.0
+        }
+      }
+    },
+    "search": {
+      "G4": {
+        "status_reason": {
+          "success:no-improving-tested-move": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 77143.5,
+          "rounds": 10.0,
+          "parameter_trials_last_estimator": 879.0,
+          "accepted_parameter_steps": 6.0
+        }
+      },
+      "R4": {
+        "status_reason": {
+          "partial:max-evaluations": 27,
+          "success:no-improving-tested-move": 92,
+          "partial:alternate-seed-max-evaluations": 1
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 182880.5,
+          "rounds": 34.0,
+          "parameter_trials_last_estimator": 2330.5,
+          "accepted_parameter_steps": 23.0
+        }
+      },
+      "G4+I": {
+        "status_reason": {
+          "success:no-improving-tested-move": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 82417.0,
+          "rounds": 11.0,
+          "parameter_trials_last_estimator": 954.0,
+          "accepted_parameter_steps": 6.0
+        }
+      },
+      "R4+I": {
+        "status_reason": {
+          "success:no-improving-tested-move": 85,
+          "partial:max-evaluations": 33,
+          "partial:positive-eta-start-max-evaluations": 2
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 251318.0,
+          "rounds": 45.0,
+          "parameter_trials_last_estimator": 2474.0,
+          "accepted_parameter_steps": 33.5
+        }
+      }
+    },
+    "representative_history": {
+      "R4": {
+        "completed_pairs": 92,
+        "G_same_rooted_topology": 91,
+        "H_same_rooted_topology": 92,
+        "same_representative_event_counts": 92,
+        "same_representative_reconciliation": 84
+      },
+      "R4+I": {
+        "completed_pairs": 85,
+        "G_same_rooted_topology": 81,
+        "H_same_rooted_topology": 83,
+        "same_representative_event_counts": 83,
+        "same_representative_reconciliation": 76
+      }
+    }
+  },
+  "free_invariant": {
+    "fixed": {
+      "G4": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 933.0,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 905.0
+        }
+      },
+      "R4": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1244.0,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 1217.5
+        }
+      },
+      "G4+I": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 990.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 963.0
+        }
+      },
+      "R4+I": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1590.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 1563.0
+        }
+      }
+    },
+    "search": {
+      "G4": {
+        "status_reason": {
+          "success:no-improving-tested-move": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 80459.5,
+          "rounds": 12.0,
+          "parameter_trials_last_estimator": 959.5,
+          "accepted_parameter_steps": 6.0
+        }
+      },
+      "R4": {
+        "status_reason": {
+          "partial:max-evaluations": 39,
+          "success:no-improving-tested-move": 81
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 260294.0,
+          "rounds": 54.0,
+          "parameter_trials_last_estimator": 2967.0,
+          "accepted_parameter_steps": 37.5
+        }
+      },
+      "G4+I": {
+        "status_reason": {
+          "success:no-improving-tested-move": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 93464.5,
+          "rounds": 14.0,
+          "parameter_trials_last_estimator": 937.0,
+          "accepted_parameter_steps": 8.0
+        }
+      },
+      "R4+I": {
+        "status_reason": {
+          "partial:max-evaluations": 32,
+          "success:no-improving-tested-move": 85,
+          "partial:positive-eta-start-max-rounds": 1,
+          "partial:alternate-seed-max-evaluations": 1,
+          "partial:positive-eta-start-max-evaluations": 1
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 220511.0,
+          "rounds": 38.0,
+          "parameter_trials_last_estimator": 2646.0,
+          "accepted_parameter_steps": 24.0
+        }
+      }
+    },
+    "representative_history": {
+      "R4": {
+        "completed_pairs": 81,
+        "G_same_rooted_topology": 77,
+        "H_same_rooted_topology": 78,
+        "same_representative_event_counts": 79,
+        "same_representative_reconciliation": 72
+      },
+      "R4+I": {
+        "completed_pairs": 85,
+        "G_same_rooted_topology": 83,
+        "H_same_rooted_topology": 83,
+        "same_representative_event_counts": 84,
+        "same_representative_reconciliation": 79
+      }
+    }
+  },
+  "gamma": {
+    "fixed": {
+      "G4": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 937.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 910.0
+        }
+      },
+      "R4": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1265.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 1238.0
+        }
+      },
+      "G4+I": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1003.5,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 976.0
+        }
+      },
+      "R4+I": {
+        "status_reason": {
+          "success:fixed-tree-evaluation": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 1339.0,
+          "rounds": 0.0,
+          "parameter_trials_last_estimator": 1312.0
+        }
+      }
+    },
+    "search": {
+      "G4": {
+        "status_reason": {
+          "success:no-improving-tested-move": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 74840.0,
+          "rounds": 10.0,
+          "parameter_trials_last_estimator": 936.5,
+          "accepted_parameter_steps": 6.0
+        }
+      },
+      "R4": {
+        "status_reason": {
+          "success:no-improving-tested-move": 90,
+          "partial:max-evaluations": 30
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 142007.5,
+          "rounds": 23.5,
+          "parameter_trials_last_estimator": 1646.5,
+          "accepted_parameter_steps": 17.5
+        }
+      },
+      "G4+I": {
+        "status_reason": {
+          "success:no-improving-tested-move": 120
+        },
+        "outputs": 120,
+        "medians": {
+          "total_evaluations": 76562.0,
+          "rounds": 10.0,
+          "parameter_trials_last_estimator": 954.0,
+          "accepted_parameter_steps": 6.0
+        }
+      },
+      "R4+I": {
+        "status_reason": {
+          "success:no-improving-tested-move": 87,
+          "partial:max-evaluations": 30,
+          "partial:alternate-seed-max-evaluations": 1,
+          "timeout": 2
+        },
+        "outputs": 118,
+        "medians": {
+          "total_evaluations": 163951.0,
+          "rounds": 29.0,
+          "parameter_trials_last_estimator": 1846.0,
+          "accepted_parameter_steps": 24.0
+        }
+      }
+    },
+    "representative_history": {
+      "R4": {
+        "completed_pairs": 90,
+        "G_same_rooted_topology": 89,
+        "H_same_rooted_topology": 90,
+        "same_representative_event_counts": 90,
+        "same_representative_reconciliation": 83
+      },
+      "R4+I": {
+        "completed_pairs": 87,
+        "G_same_rooted_topology": 86,
+        "H_same_rooted_topology": 86,
+        "same_representative_event_counts": 87,
+        "same_representative_reconciliation": 80
+      }
+    }
+  }
+}

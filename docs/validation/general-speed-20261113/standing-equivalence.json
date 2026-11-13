@@ -1,0 +1,25 @@
+{
+  "cases": 560,
+  "scientific_differences": [],
+  "statuses": {
+    "success": 560
+  },
+  "reused": 224,
+  "paired_ratios": {
+    "aioi_DL": {
+      "wall_seconds": 0.7759227639630376,
+      "cpu_seconds": 0.8704153778170571,
+      "process_peak_rss_bytes": 1.0034481941416247
+    },
+    "aioi_DTL": {
+      "wall_seconds": 0.7471973013949014,
+      "cpu_seconds": 0.888888888888889,
+      "process_peak_rss_bytes": 1.0099786628733998
+    },
+    "aioi_DTLX": {
+      "wall_seconds": 0.5994065405216691,
+      "cpu_seconds": 0.8892927479147359,
+      "process_peak_rss_bytes": 1.0027331024633392
+    }
+  }
+}

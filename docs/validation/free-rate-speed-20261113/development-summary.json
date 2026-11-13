@@ -1,0 +1,35 @@
+{
+  "R4": {
+    "status": {
+      "baseline": {
+        "partial": 10,
+        "success": 14
+      },
+      "candidate": {
+        "success": 23,
+        "partial": 1
+      }
+    },
+    "median_ratios": {
+      "wall_seconds": 0.5231893131328728,
+      "cpu_seconds": 0.5451872482410911,
+      "peak_rss_bytes": 0.995491012491114
+    }
+  },
+  "R4+I": {
+    "status": {
+      "baseline": {
+        "partial": 9,
+        "success": 15
+      },
+      "candidate": {
+        "success": 24
+      }
+    },
+    "median_ratios": {
+      "wall_seconds": 0.38217832530056883,
+      "cpu_seconds": 0.3737761386143591,
+      "peak_rss_bytes": 0.9810703420872913
+    }
+  }
+}

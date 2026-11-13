@@ -1,0 +1,7 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-reference
+    Start 69: free_rate_independent_reference
+1/1 Test #69: free_rate_independent_reference ...   Passed    5.23 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   5.25 sec

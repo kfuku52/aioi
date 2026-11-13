@@ -1,0 +1,16 @@
+{
+  "purpose": "Compare Gamma and FreeRate for fixed-tree fit, ordinary tree search and event recovery.",
+  "families_per_generator": 120,
+  "first_seed": 915031301,
+  "seeds": "first_seed + 10000000 * generator_index + family_index * 10000; separate sequence seed offset 571",
+  "generators": [
+    {"name":"gamma","shape":0.7,"invariant":0},
+    {"name":"free","weights":[0.50,0.12,0.26,0.12],"rates":[0.13,0.35,1.4,4.4],"invariant":0},
+    {"name":"free_invariant","weights":[0.50,0.12,0.26,0.12],"rates":[0.13,0.35,1.4,4.4],"invariant":0.28}
+  ],
+  "history": "Independent forward undated DTL, 6 species, 6-12 observed genes, >=4 species and >=1 multicopy species. First 60 families per generator T=0, latter 60 T=.06. D=.25 and L=.35. Simulate X1 at eta=.2 on odd indices. No filtering by truth events.",
+  "sequence": "JC or WAG across balanced deterministic strata, 240 or 600 sites. Independent CTMC pruning simulation on observed G, with per-site categories drawn once. Gamma uses four conditional means. Mixture rates normalize to weighted mean one.",
+  "fits": "For each family compare +G4 with +R4 and +G4+I with +R4+I. Use the shared input tree and fixed branches for evaluate, ordinary aioi DTLX for infer. One CPU, 180 s, 6 GiB, 500000 native total likelihood evaluations; one fit per family at a time, random order, up to eight local families. GeneRax is included in the separate standing suite.",
+  "metrics": "Sequence log likelihood on fixed input tree, rooted/unrooted RF, root accuracy, exact directional T2 and D counts, negative family T2 false positives, X recall, wall/CPU/RSS, completion. Aggregate by generator and datatype. Report paired uncertainty and compare fixed numerical model to independent pruning and IQ-TREE where applicable.",
+  "decision": "Enable the explicit model after correctness and standing regression pass. Treat an accuracy benefit as established only when independent non-Gamma results improve with paired uncertainty and Gamma costs and accuracy are quantified. CYP81Q is a held-out natural diagnostic using the prior archive and the same four model fits with conditional transfer support."
+}

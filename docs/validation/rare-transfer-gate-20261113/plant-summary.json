@@ -1,0 +1,796 @@
+{
+  "audit": {
+    "phase": "plant",
+    "rows": 139,
+    "python": "3.12.15 (main, Oct 14 2026, 00:55:37) [Clang 23.1.3 ]",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "workers": 4,
+    "elapsed_seconds": 1454.6415265831165,
+    "design_sha256": "3f6448c0c33349b0220f17b6bf2182324c1ace8c5652c32b94236b0f4c86e696",
+    "source_sha256": "79d2e9544099589bf44618f9d17dbec624e08a27c26ac20ed855888aa825c7e1",
+    "manifest_sha256": "f3d8d0b0582aae38037d229780c46262a99f89d032218d2732f49485e11d35d1",
+    "rows_sha256": "a3b7db4a7d309c0a0eb572b3abb5a9d1067b923ddaa896a3a618b2425c9cf0a4",
+    "binary_sha256": {
+      "aioi": "52130e4921740f4a03388b06c460b139b7f85d18aff70926e3ab9d80835345f2",
+      "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+    }
+  },
+  "lock": {
+    "threshold_nats": 2,
+    "development_pass": false,
+    "design_sha256": "3f6448c0c33349b0220f17b6bf2182324c1ace8c5652c32b94236b0f4c86e696",
+    "development_rows_sha256": "9e390e5681b428f728f9ebf91b238d1316992d826a5626142d390e9877e71713"
+  },
+  "results": {
+    "grass_positive": {
+      "comparisons": {
+        "DTL": {
+          "complete_pairs": 3,
+          "scheduled": 3,
+          "baseline_statuses": {
+            "success": 3
+          },
+          "gated_statuses": {
+            "success": 3
+          },
+          "component_statuses": {
+            "aioi_DL": {
+              "success": 3
+            },
+            "aioi_DTL": {
+              "success": 3
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 3
+            },
+            "scheduled": 3,
+            "completed": 3,
+            "median_wall_seconds": 3.954262750223279,
+            "median_cpu_seconds": 3.6275250000000003,
+            "median_peak_rss_bytes": 20332544,
+            "labels": {
+              "correct_direction": 3
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 3
+            },
+            "scheduled": 3,
+            "completed": 3,
+            "median_wall_seconds": 7.521389291621745,
+            "median_cpu_seconds": 7.168006,
+            "median_peak_rss_bytes": 21856256,
+            "labels": {
+              "correct_direction": 3
+            }
+          },
+          "admitted": 3,
+          "negative_delta": 0,
+          "paired_95": {
+            "correct_direction": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "DTLX": {
+          "complete_pairs": 3,
+          "scheduled": 3,
+          "baseline_statuses": {
+            "success": 3
+          },
+          "gated_statuses": {
+            "success": 3
+          },
+          "component_statuses": {
+            "aioi_DLX": {
+              "success": 3
+            },
+            "aioi_DTLX": {
+              "success": 3
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 3
+            },
+            "scheduled": 3,
+            "completed": 3,
+            "median_wall_seconds": 9.379060333129019,
+            "median_cpu_seconds": 7.861046,
+            "median_peak_rss_bytes": 22331392,
+            "labels": {
+              "correct_direction": 3
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 3
+            },
+            "scheduled": 3,
+            "completed": 3,
+            "median_wall_seconds": 13.660940332338214,
+            "median_cpu_seconds": 12.960557,
+            "median_peak_rss_bytes": 22609920,
+            "labels": {
+              "correct_direction": 3
+            }
+          },
+          "admitted": 3,
+          "negative_delta": 0,
+          "paired_95": {
+            "correct_direction": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "ordinary": {
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 3
+          },
+          "scheduled": 3,
+          "completed": 3,
+          "median_wall_seconds": 1.5905091250315309,
+          "median_cpu_seconds": 1.53423,
+          "median_peak_rss_bytes": 14516224,
+          "labels": {
+            "no_transfer": 3
+          }
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 3
+          },
+          "scheduled": 3,
+          "completed": 3,
+          "median_wall_seconds": 6.246330792084336,
+          "median_cpu_seconds": 5.600152,
+          "median_peak_rss_bytes": 22151168,
+          "labels": {
+            "no_transfer": 3
+          }
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 3
+          },
+          "scheduled": 3,
+          "completed": 3,
+          "median_wall_seconds": 3.954262750223279,
+          "median_cpu_seconds": 3.6275250000000003,
+          "median_peak_rss_bytes": 20332544,
+          "labels": {
+            "correct_direction": 3
+          }
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 3
+          },
+          "scheduled": 3,
+          "completed": 3,
+          "median_wall_seconds": 9.379060333129019,
+          "median_cpu_seconds": 7.861046,
+          "median_peak_rss_bytes": 22331392,
+          "labels": {
+            "correct_direction": 3
+          }
+        },
+        "aioi_DL": {
+          "statuses": {
+            "success": 3
+          },
+          "scheduled": 3,
+          "completed": 3,
+          "median_wall_seconds": 3.4910590420477092,
+          "median_cpu_seconds": 3.403221,
+          "median_peak_rss_bytes": 21266432,
+          "labels": {
+            "no_transfer": 3
+          }
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 3
+          },
+          "scheduled": 3,
+          "completed": 3,
+          "median_wall_seconds": 1.496957709081471,
+          "median_cpu_seconds": 1.446591,
+          "median_peak_rss_bytes": 14516224,
+          "labels": {
+            "correct_direction": 3
+          }
+        }
+      }
+    },
+    "dodder_positive": {
+      "comparisons": {
+        "DTL": {
+          "complete_pairs": 2,
+          "scheduled": 2,
+          "baseline_statuses": {
+            "success": 2
+          },
+          "gated_statuses": {
+            "success": 2
+          },
+          "component_statuses": {
+            "aioi_DL": {
+              "success": 2
+            },
+            "aioi_DTL": {
+              "success": 2
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 2
+            },
+            "scheduled": 2,
+            "completed": 2,
+            "median_wall_seconds": 8.125220124376938,
+            "median_cpu_seconds": 7.790435499999999,
+            "median_peak_rss_bytes": 24584192.0,
+            "labels": {
+              "no_transfer": 1,
+              "correct_direction": 1
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 2
+            },
+            "scheduled": 2,
+            "completed": 2,
+            "median_wall_seconds": 16.960245917085558,
+            "median_cpu_seconds": 15.564331499999998,
+            "median_peak_rss_bytes": 24641536.0,
+            "labels": {
+              "no_transfer": 2
+            }
+          },
+          "admitted": 0,
+          "negative_delta": 0,
+          "paired_95": {
+            "correct_direction": [
+              -1.0,
+              0.0
+            ]
+          }
+        },
+        "DTLX": {
+          "complete_pairs": 2,
+          "scheduled": 2,
+          "baseline_statuses": {
+            "success": 2
+          },
+          "gated_statuses": {
+            "success": 2
+          },
+          "component_statuses": {
+            "aioi_DLX": {
+              "success": 2
+            },
+            "aioi_DTLX": {
+              "success": 2
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 2
+            },
+            "scheduled": 2,
+            "completed": 2,
+            "median_wall_seconds": 15.304591437568888,
+            "median_cpu_seconds": 13.875460499999999,
+            "median_peak_rss_bytes": 25632768.0,
+            "labels": {
+              "no_transfer": 1,
+              "correct_direction": 1
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 2
+            },
+            "scheduled": 2,
+            "completed": 2,
+            "median_wall_seconds": 29.892928895307705,
+            "median_cpu_seconds": 26.7491505,
+            "median_peak_rss_bytes": 26320896.0,
+            "labels": {
+              "no_transfer": 1,
+              "correct_direction": 1
+            }
+          },
+          "admitted": 1,
+          "negative_delta": 0,
+          "paired_95": {
+            "correct_direction": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "ordinary": {
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 2
+          },
+          "scheduled": 2,
+          "completed": 2,
+          "median_wall_seconds": 3.549782416317612,
+          "median_cpu_seconds": 3.2973674999999996,
+          "median_peak_rss_bytes": 15794176.0,
+          "labels": {
+            "no_transfer": 2
+          }
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 2
+          },
+          "scheduled": 2,
+          "completed": 2,
+          "median_wall_seconds": 15.304591437568888,
+          "median_cpu_seconds": 13.875460499999999,
+          "median_peak_rss_bytes": 25632768.0,
+          "labels": {
+            "no_transfer": 1,
+            "correct_direction": 1
+          }
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 2
+          },
+          "scheduled": 2,
+          "completed": 2,
+          "median_wall_seconds": 3.2927048332057893,
+          "median_cpu_seconds": 3.1694425,
+          "median_peak_rss_bytes": 16211968.0,
+          "labels": {
+            "no_transfer": 1,
+            "other_transfer": 1
+          }
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 2
+          },
+          "scheduled": 2,
+          "completed": 2,
+          "median_wall_seconds": 13.728393625002354,
+          "median_cpu_seconds": 12.845454,
+          "median_peak_rss_bytes": 24371200.0,
+          "labels": {
+            "no_transfer": 2
+          }
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 2
+          },
+          "scheduled": 2,
+          "completed": 2,
+          "median_wall_seconds": 8.125220124376938,
+          "median_cpu_seconds": 7.790435499999999,
+          "median_peak_rss_bytes": 24584192.0,
+          "labels": {
+            "no_transfer": 1,
+            "correct_direction": 1
+          }
+        },
+        "aioi_DL": {
+          "statuses": {
+            "success": 2
+          },
+          "scheduled": 2,
+          "completed": 2,
+          "median_wall_seconds": 9.109368020901456,
+          "median_cpu_seconds": 7.589455500000001,
+          "median_peak_rss_bytes": 23846912.0,
+          "labels": {
+            "no_transfer": 2
+          }
+        }
+      }
+    },
+    "grass_vertical": {
+      "comparisons": {
+        "DTL": {
+          "complete_pairs": 34,
+          "scheduled": 34,
+          "baseline_statuses": {
+            "success": 34
+          },
+          "gated_statuses": {
+            "success": 34
+          },
+          "component_statuses": {
+            "aioi_DL": {
+              "success": 34
+            },
+            "aioi_DTL": {
+              "success": 34
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 34
+            },
+            "scheduled": 34,
+            "completed": 34,
+            "median_wall_seconds": 0.4818055834621191,
+            "median_cpu_seconds": 0.4517565,
+            "median_peak_rss_bytes": 6602752.0,
+            "labels": {
+              "no_transfer": 33,
+              "false_positive": 1
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 34
+            },
+            "scheduled": 34,
+            "completed": 34,
+            "median_wall_seconds": 0.9830785209778696,
+            "median_cpu_seconds": 0.891084,
+            "median_peak_rss_bytes": 6651904.0,
+            "labels": {
+              "no_transfer": 33,
+              "false_positive": 1
+            }
+          },
+          "admitted": 1,
+          "negative_delta": 0,
+          "paired_95": {
+            "false_positive": [
+              0.0,
+              0.0
+            ]
+          }
+        },
+        "DTLX": {
+          "complete_pairs": 34,
+          "scheduled": 34,
+          "baseline_statuses": {
+            "success": 34
+          },
+          "gated_statuses": {
+            "success": 34
+          },
+          "component_statuses": {
+            "aioi_DLX": {
+              "success": 34
+            },
+            "aioi_DTLX": {
+              "success": 34
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 34
+            },
+            "scheduled": 34,
+            "completed": 34,
+            "median_wall_seconds": 0.8873922501225024,
+            "median_cpu_seconds": 0.7733055,
+            "median_peak_rss_bytes": 7438336.0,
+            "labels": {
+              "no_transfer": 34
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 34
+            },
+            "scheduled": 34,
+            "completed": 34,
+            "median_wall_seconds": 1.716847708215937,
+            "median_cpu_seconds": 1.5231729999999999,
+            "median_peak_rss_bytes": 7446528.0,
+            "labels": {
+              "no_transfer": 34
+            }
+          },
+          "admitted": 0,
+          "negative_delta": 0,
+          "paired_95": {
+            "false_positive": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      "ordinary": {
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 34
+          },
+          "scheduled": 34,
+          "completed": 34,
+          "median_wall_seconds": 0.16922445874661207,
+          "median_cpu_seconds": 0.1458465,
+          "median_peak_rss_bytes": 12058624.0,
+          "labels": {
+            "no_transfer": 34
+          }
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 34
+          },
+          "scheduled": 34,
+          "completed": 34,
+          "median_wall_seconds": 0.8869932708330452,
+          "median_cpu_seconds": 0.739223,
+          "median_peak_rss_bytes": 7372800.0,
+          "labels": {
+            "no_transfer": 34
+          }
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 34
+          },
+          "scheduled": 34,
+          "completed": 34,
+          "median_wall_seconds": 0.8873922501225024,
+          "median_cpu_seconds": 0.7733055,
+          "median_peak_rss_bytes": 7438336.0,
+          "labels": {
+            "no_transfer": 34
+          }
+        },
+        "aioi_DL": {
+          "statuses": {
+            "success": 34
+          },
+          "scheduled": 34,
+          "completed": 34,
+          "median_wall_seconds": 0.4939965836238116,
+          "median_cpu_seconds": 0.44443749999999993,
+          "median_peak_rss_bytes": 6545408.0,
+          "labels": {
+            "no_transfer": 34
+          }
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 34
+          },
+          "scheduled": 34,
+          "completed": 34,
+          "median_wall_seconds": 0.4818055834621191,
+          "median_cpu_seconds": 0.4517565,
+          "median_peak_rss_bytes": 6602752.0,
+          "labels": {
+            "no_transfer": 33,
+            "false_positive": 1
+          }
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 34
+          },
+          "scheduled": 34,
+          "completed": 34,
+          "median_wall_seconds": 0.1621789166238159,
+          "median_cpu_seconds": 0.14498250000000001,
+          "median_peak_rss_bytes": 12066816.0,
+          "labels": {
+            "no_transfer": 32,
+            "false_positive": 2
+          }
+        }
+      }
+    },
+    "dodder_vertical": {
+      "comparisons": {
+        "DTL": {
+          "complete_pairs": 100,
+          "scheduled": 100,
+          "baseline_statuses": {
+            "success": 100
+          },
+          "gated_statuses": {
+            "success": 100
+          },
+          "component_statuses": {
+            "aioi_DL": {
+              "success": 100
+            },
+            "aioi_DTL": {
+              "success": 100
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 100
+            },
+            "scheduled": 100,
+            "completed": 100,
+            "median_wall_seconds": 3.402930375188589,
+            "median_cpu_seconds": 3.1151425,
+            "median_peak_rss_bytes": 18538496.0,
+            "labels": {
+              "no_transfer": 84,
+              "false_positive": 16
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 100
+            },
+            "scheduled": 100,
+            "completed": 100,
+            "median_wall_seconds": 7.085130313178524,
+            "median_cpu_seconds": 6.6685085,
+            "median_peak_rss_bytes": 19161088.0,
+            "labels": {
+              "no_transfer": 97,
+              "false_positive": 3
+            }
+          },
+          "admitted": 3,
+          "negative_delta": 2,
+          "paired_95": {
+            "false_positive": [
+              -0.2,
+              -0.07
+            ]
+          }
+        },
+        "DTLX": {
+          "complete_pairs": 100,
+          "scheduled": 100,
+          "baseline_statuses": {
+            "success": 100
+          },
+          "gated_statuses": {
+            "success": 100
+          },
+          "component_statuses": {
+            "aioi_DLX": {
+              "success": 100
+            },
+            "aioi_DTLX": {
+              "success": 100
+            }
+          },
+          "baseline": {
+            "statuses": {
+              "success": 100
+            },
+            "scheduled": 100,
+            "completed": 100,
+            "median_wall_seconds": 6.507952916435897,
+            "median_cpu_seconds": 6.2581235,
+            "median_peak_rss_bytes": 19996672.0,
+            "labels": {
+              "no_transfer": 96,
+              "false_positive": 4
+            }
+          },
+          "gated": {
+            "statuses": {
+              "success": 100
+            },
+            "scheduled": 100,
+            "completed": 100,
+            "median_wall_seconds": 13.231293916935101,
+            "median_cpu_seconds": 12.942638,
+            "median_peak_rss_bytes": 20226048.0,
+            "labels": {
+              "no_transfer": 99,
+              "false_positive": 1
+            }
+          },
+          "admitted": 1,
+          "negative_delta": 0,
+          "paired_95": {
+            "false_positive": [
+              -0.07,
+              0.0
+            ]
+          }
+        }
+      },
+      "ordinary": {
+        "aioi_DL": {
+          "statuses": {
+            "success": 100
+          },
+          "scheduled": 100,
+          "completed": 100,
+          "median_wall_seconds": 3.607922208029777,
+          "median_cpu_seconds": 3.328812,
+          "median_peak_rss_bytes": 18726912.0,
+          "labels": {
+            "no_transfer": 100
+          }
+        },
+        "aioi_DTL": {
+          "statuses": {
+            "success": 100
+          },
+          "scheduled": 100,
+          "completed": 100,
+          "median_wall_seconds": 3.402930375188589,
+          "median_cpu_seconds": 3.1151425,
+          "median_peak_rss_bytes": 18538496.0,
+          "labels": {
+            "no_transfer": 84,
+            "false_positive": 16
+          }
+        },
+        "aioi_DLX": {
+          "statuses": {
+            "success": 100
+          },
+          "scheduled": 100,
+          "completed": 100,
+          "median_wall_seconds": 6.796424333006144,
+          "median_cpu_seconds": 6.49348,
+          "median_peak_rss_bytes": 19898368.0,
+          "labels": {
+            "no_transfer": 100
+          }
+        },
+        "aioi_DTLX": {
+          "statuses": {
+            "success": 100
+          },
+          "scheduled": 100,
+          "completed": 100,
+          "median_wall_seconds": 6.507952916435897,
+          "median_cpu_seconds": 6.2581235,
+          "median_peak_rss_bytes": 19996672.0,
+          "labels": {
+            "no_transfer": 96,
+            "false_positive": 4
+          }
+        },
+        "GeneRax_DL": {
+          "statuses": {
+            "success": 100
+          },
+          "scheduled": 100,
+          "completed": 100,
+          "median_wall_seconds": 2.3775473337154835,
+          "median_cpu_seconds": 2.299558,
+          "median_peak_rss_bytes": 14778368.0,
+          "labels": {
+            "no_transfer": 100
+          }
+        },
+        "GeneRax_DTL": {
+          "statuses": {
+            "success": 100
+          },
+          "scheduled": 100,
+          "completed": 100,
+          "median_wall_seconds": 2.3528542711865157,
+          "median_cpu_seconds": 2.2898465000000003,
+          "median_peak_rss_bytes": 14786560.0,
+          "labels": {
+            "no_transfer": 84,
+            "false_positive": 16
+          }
+        }
+      }
+    }
+  },
+  "plant_gate_pass": false
+}

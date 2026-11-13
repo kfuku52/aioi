@@ -1,0 +1,29 @@
+{
+  "phase": "development",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "binaries": {
+    "aioi": "2e2213872b464e336c4481bce2df09055d07c99ae8baecad40be2cd3385df8f4",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+  },
+  "design_sha256": "87c88ee7122ad0896de3848b5c0b93d19aca4209bd0baea7dceef01d21f44a0b",
+  "source_sha256": "14390f3871540b14a663d555fb7a3b255ae2ab5a316481696a794b6f26a7a1e9",
+  "elapsed_seconds": 41.90169854089618,
+  "manifest_sha256": "10fa96da2971fa234e9ccb935a1369dd4cb3ba3ec2d24b19d8804b257872faaa",
+  "rows_sha256": "6a49bc73f10a94691a34b4893d70531be60e052357f01f51773adb731f8d142d",
+  "rules": {
+    "DTL": {
+      "thresholds": [
+        0.5,
+        0.5
+      ],
+      "eligible": true
+    },
+    "DTLX": {
+      "thresholds": [
+        0.3,
+        0.6
+      ],
+      "eligible": false
+    }
+  }
+}

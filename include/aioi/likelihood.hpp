@@ -11,6 +11,8 @@ struct SubstitutionParameters {
     double kappa = 2;
     double gamma_shape = 1;
     double invariant_fraction = .1;
+    std::vector<double> free_rate_rates{};
+    std::vector<double> free_rate_weights{};
 };
 struct Substitution {
     std::size_t states = 4;
@@ -19,8 +21,10 @@ struct Substitution {
     // Append metadata after the legacy aggregate fields to preserve positional
     // source initializers used by existing C++ callers.
     std::vector<double> empirical_exchangeabilities{}; // AA fixed table, upper triangle
+    bool free_rate=false;
     std::vector<double> transition(double length) const;
 };
+void initialize_free_rate(const Model&, SubstitutionParameters&);
 Substitution make_substitution(const Model&, Datatype, const SubstitutionParameters& = {});
 struct Patterns {
     std::vector<std::string> taxa;
@@ -34,6 +38,10 @@ struct EdgeLikelihood {
     Substitution substitution;
     std::vector<double> pattern_weights,coefficients,log_scales,inside,outside;
     std::vector<double> mixture_centers,category_scales;
+    // Indexed by site within each cached zero-rate category. Like the mixture
+    // scales, these belong to the last call to prepare_mixture().
+    std::vector<std::size_t> zero_rate_slots{};
+    std::vector<double> zero_rate_probabilities{};
     void prepare_mixture();
     double evaluate(double length) const;
     std::array<double,3> derivatives(double length) const;
@@ -68,6 +76,7 @@ public:
     std::size_t site_block_patterns() const;
     std::string backend() const;
 private:
+    bool uses_free_rate() const;
     double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);
     friend SearchResult search_joint(Tree,SearchModel&,SearchOptions);

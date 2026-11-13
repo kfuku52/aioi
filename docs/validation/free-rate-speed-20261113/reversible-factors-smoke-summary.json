@@ -1,0 +1,66 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "binaries": {
+    "baseline": "21ddabe02d8fe95bd8fefff804abddfed67107ac993e831482e378b59df92aaa",
+    "candidate": "028d2a5509d101d98a649a16883559247933fae4a12120757ef5e94ac150e864"
+  },
+  "groups": {
+    "all": {
+      "cases": 12,
+      "exact": 12,
+      "statuses": {
+        "baseline": {
+          "partial": 4,
+          "success": 8
+        },
+        "candidate": {
+          "partial": 4,
+          "success": 8
+        }
+      },
+      "paired_ratios_candidate_to_baseline": {
+        "wall_seconds": 1.0070263259294587,
+        "cpu_seconds": 0.985657639239587,
+        "peak_rss_bytes": 1.008178137651822
+      }
+    },
+    "R4": {
+      "cases": 6,
+      "exact": 6,
+      "statuses": {
+        "baseline": {
+          "partial": 2,
+          "success": 4
+        },
+        "candidate": {
+          "partial": 2,
+          "success": 4
+        }
+      },
+      "paired_ratios_candidate_to_baseline": {
+        "wall_seconds": 0.9981583195116414,
+        "cpu_seconds": 0.9839922706766405,
+        "peak_rss_bytes": 1.0060728744939271
+      }
+    },
+    "R4+I": {
+      "cases": 6,
+      "exact": 6,
+      "statuses": {
+        "baseline": {
+          "partial": 2,
+          "success": 4
+        },
+        "candidate": {
+          "partial": 2,
+          "success": 4
+        }
+      },
+      "paired_ratios_candidate_to_baseline": {
+        "wall_seconds": 1.0070263259294587,
+        "cpu_seconds": 0.985657639239587,
+        "peak_rss_bytes": 1.0088231134458026
+      }
+    }
+  }
+}

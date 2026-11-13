@@ -1,0 +1,7 @@
+Test project /opt/benchmark/user/worktrees/snapshot/aioi/build-sanitize
+    Start 20: sequence_branch_correctness
+1/1 Test #20: sequence_branch_correctness ......   Passed    1.50 sec
+
+100% tests passed out of 1
+
+Total Test time (real) =   1.51 sec

@@ -1,0 +1,14 @@
+{
+  "cases": 560,
+  "status": {
+    "success": 560
+  },
+  "reused": 224,
+  "exact_tree_RF": 560,
+  "exact_aioi_scientific_output_and_trace": 336,
+  "paired_cpu_ratio": {
+    "aioi_DL": 1.0,
+    "aioi_DTL": 1.0,
+    "aioi_DTLX": 1.0
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "before": "4c67981ca581015cab6c64af12e74a9b2d4b3e200c802ee3ef70161120bcaeb6",
+  "after": "539ba57c316570cd741e4f42b2fbb1fb96342f6782b82e81adca3f2f66450cc0",
+  "all": {
+    "pairs": 12,
+    "exact": 12,
+    "status": {
+      "before": {
+        "0": 12
+      },
+      "after": {
+        "0": 12
+      }
+    },
+    "ratios": {
+      "cpu": 0.9914920787384822,
+      "wall": 0.9871055867268232,
+      "rss": 1.0024545533116305
+    }
+  },
+  "cases": {
+    "inside:pure-00-eta0.6-n500_aioi_DL_HKY+G4": {
+      "pairs": 2,
+      "exact": 2,
+      "status": {
+        "before": {
+          "0": 2
+        },
+        "after": {
+          "0": 2
+        }
+      },
+      "ratios": {
+        "cpu": 1.0005479670885387,
+        "wall": 1.0208328853271482,
+        "rss": 0.9824242424242424
+      }
+    },
+    "inside:pure-00-eta0.6-n500_aioi_DL_GTR+G4+I": {
+      "pairs": 2,
+      "exact": 2,
+      "status": {
+        "before": {
+          "0": 2
+        },
+        "after": {
+          "0": 2
+        }
+      },
+      "ratios": {
+        "cpu": 0.9893422479112974,
+        "wall": 0.9818068522918253,
+        "rss": 1.0108784653175809
+      }
+    },
+    "inside:msc-00-etaNone-n500_aioi_DTL_HKY+G4": {
+      "pairs": 2,
+      "exact": 2,
+      "status": {
+        "before": {
+          "0": 2
+        },
+        "after": {
+          "0": 2
+        }
+      },
+      "ratios": {
+        "cpu": 0.9867163822131237,
+        "wall": 0.9681310592692345,
+        "rss": 0.9970458097027373
+      }
+    },
+    "inside:msc-00-etaNone-n500_aioi_DTL_GTR+G4+I": {
+      "pairs": 2,
+      "exact": 2,
+      "status": {
+        "before": {
+          "0": 2
+        },
+        "after": {
+          "0": 2
+        }
+      },
+      "ratios": {
+        "cpu": 0.9921003434771556,
+        "wall": 0.9808677388073077,
+        "rss": 1.0014245014245013
+      }
+    },
+    "inside:pure-00-eta0.6-n500_aioi_DTLX_HKY+G4": {
+      "pairs": 2,
+      "exact": 2,
+      "status": {
+        "before": {
+          "0": 2
+        },
+        "after": {
+          "0": 2
+        }
+      },
+      "ratios": {
+        "cpu": 0.9922006462756132,
+        "wall": 0.9924273712749131,
+        "rss": 0.996939173698844
+      }
+    },
+    "inside:pure-00-eta0.6-n500_aioi_DTLX_GTR+G4+I": {
+      "pairs": 2,
+      "exact": 2,
+      "status": {
+        "before": {
+          "0": 2
+        },
+        "after": {
+          "0": 2
+        }
+      },
+      "ratios": {
+        "cpu": 0.9895993643680991,
+        "wall": 0.9871055867268232,
+        "rss": 1.006864783413127
+      }
+    }
+  }
+}

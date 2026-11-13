@@ -119,10 +119,16 @@ count parameter and spectral-edge likelihood trials, including infeasible rate
 proposals. One final full-score verification and separately counted diagnostic
 slice evaluations are outside the search cap. Budget interruption retains a
 matching best parameter/tree/score state. AA LG/WAG keep empirical frequencies
-and exchangeabilities fixed while fitting applicable Gamma/+I parameters.
-Legacy diagnostic names containing `DNA` are retained for compatibility; with
-AA input their fitted substitution axes are Gamma/+I only. MAP, JTT, AA +F/+FO,
-codon, FreeRate and resume explicitly return 3. Undated representative traceback
+and exchangeabilities fixed while fitting applicable Gamma, FreeRate and +I parameters.
+Legacy diagnostic names containing `DNA` are retained for compatibility. For
+FreeRate, `model.gamma_shape` is null and `model.category_rates` and
+`model.category_weights` include the optional invariant component as their first
+entry. ML diagnostics add `parameter_diagnostics.free_rate` with bounds and
+boundary and identifiability indicators. A FreeRate ML search that stops after
+a continuous gain of at most 0.001 nat and a completed candidate check reports
+`search.stop_reason` as `free-rate-small-continuous-gain`.
+MAP, JTT, AA +F/+FO, codon and resume
+explicitly return 3. Undated representative traceback
 is opt-in and independently re-scored. Prefix
 outputs remain baseline-partial, without a full-contract completed marker.
 

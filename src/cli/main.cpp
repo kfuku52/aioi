@@ -13,7 +13,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.31-dev — native scientific baseline
+    std::cout << R"(aioi 0.1.32-dev — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -54,7 +54,7 @@ Usage:
              [--profile-timing JSON_PATH] [--progress-log JSONL_PATH]
              [--progress-interval 30] [--prefix PATH] [--force]
 
-Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means and +I;
+Numerical baseline: DNA JC/HKY/GTR and AA LG/WAG, +Gk conditional means, +Rk FreeRate and +I;
 CPU double with independent BEAGLE verification, dated and undated DL/DLX/DTL/DTLX with sampling and ascertainment.
 Default ml estimates DNA/ASRV and shared DTL parameters; AA empirical Q stays fixed.
 Fixed mode preserves supplied parameters.
@@ -72,6 +72,7 @@ Every non-root length is required; an all-zero mean is rejected.
 rates.json: {"duplication":0.1,"transfer":0.1,"loss":0.1}.
 Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
 --kappa 2; --gamma-shape 1; --invariant-fraction 0.1. Values are recorded.
+FreeRate options: --free-rate-rates r1,...,rk and --free-rate-weights w1,...,wk.
 infer performs NNI/SPR, bounded continuous branch optimization and root search.
 Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
 Root cache defaults to 128 MiB; 0 disables retained directions. Its accounting
@@ -115,7 +116,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
         const std::string name = argv[i];
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -199,10 +200,13 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 const double upper=name=="--max-evaluations"?std::min(1000000000000.0,static_cast<double>(std::numeric_limits<std::size_t>::max()/4)):100000000.0;
                 const double n=aioi::parse_number(value,name);if(n<1||n>upper||std::floor(n)!=n) aioi::invalid(name+" must be an integer in [1,"+std::to_string(static_cast<std::size_t>(upper))+"]");
                 if(name=="--max-evaluations") analysis->search.max_evaluations=static_cast<std::size_t>(n);else analysis->search.max_rounds=static_cast<std::size_t>(n);
-            } else if(name=="--frequencies"||name=="--exchangeabilities") {
+            } else if(name=="--frequencies"||name=="--exchangeabilities"||name=="--free-rate-rates"||name=="--free-rate-weights") {
                 std::vector<double> values;std::size_t begin=0;
                 while(true) {const auto end=value.find(',',begin);values.push_back(aioi::parse_number(value.substr(begin,end==std::string::npos?end:end-begin),name));if(end==std::string::npos) break;begin=end+1;}
-                if(name=="--frequencies") analysis->substitution.frequencies=values;else analysis->substitution.exchangeabilities=values;
+                if(name=="--frequencies") analysis->substitution.frequencies=std::move(values);
+                else if(name=="--exchangeabilities") analysis->substitution.exchangeabilities=std::move(values);
+                else if(name=="--free-rate-rates") analysis->substitution.free_rate_rates=std::move(values);
+                else analysis->substitution.free_rate_weights=std::move(values);
             } else if(name=="--kappa") analysis->substitution.kappa=aioi::parse_number(value,name);
             else if(name=="--gamma-shape") analysis->substitution.gamma_shape=aioi::parse_number(value,name);
             else if(name=="--invariant-fraction") analysis->substitution.invariant_fraction=aioi::parse_number(value,name);
@@ -228,7 +232,7 @@ int run(int argc, char** argv) {
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.31-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.32-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

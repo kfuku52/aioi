@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "rows": 560,
+    "native_rows_with_run_state_and_trace": 336
+  },
+  "trace_excluded_metadata": [
+    "software_version"
+  ],
+  "scientific_differences": [],
+  "statuses": {
+    "success": 560
+  },
+  "reused": 0
+}

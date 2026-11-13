@@ -1,0 +1,25 @@
+{
+  "source_sha256": {
+    "benchmarks/free_rate/design.json": "f3b6878c8944d4f77c080bc7dc1ed2185897dfbece3ce4e9d0c7e9aedff16451",
+    "benchmarks/free_rate/study.py": "0d6cf36354218162f3f59af49de6244f8f8ffc3322061af711eb8812da2d2312",
+    "benchmarks/free_rate/readout.py": "8e199cc1aebe7a0a2ae19606254af7676f239f307e19c22f55d82167eee218a7",
+    "benchmarks/free_rate/trace_audit.py": "5f32a77041bfca780a99b286dab58838e751dbea7502e7f189debdf8414c2940",
+    "benchmarks/rare_transfer_gate_20261113/run.py": "79d2e9544099589bf44618f9d17dbec624e08a27c26ac20ed855888aa825c7e1",
+    "benchmarks/natural_hgt_20261111/run_pilot.py": "ccd41700bdbe9d694477a32cc6370493e9abe998afe6c585e6680db286b0b00e",
+    "benchmarks/yeast_duplication_20261111/dcs_confirmation.py": "23516b2074c2de1ec9699938c7b9293607e2bd2d2339b67ce4e8d18fdad1a2f5",
+    "benchmarks/generax/dtlx_generate.py": "3658c063103adcffe27a86e35d6512df003cac3fffac8726a17287549d36d819",
+    "benchmarks/generax/event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "benchmarks/generax/event_confidence_study.py": "b930db335ed7adfebde4dee9513c48db44e6d59456b7020f086738acb6af8493",
+    "benchmarks/generax/trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "include/aioi/detail/empirical_aa.hpp": "84637418b39c81cea18e5aaf09d94ec3f9eafb2bb6f4280bf9d12b154cf1e91a",
+    "reference/verify_free_rate.py": "b14b153666f940b3773e940f008fdd5d2d281f26865be721ebc1768e67f1df92"
+  },
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "aioi_sha256": "21ddabe02d8fe95bd8fefff804abddfed67107ac993e831482e378b59df92aaa",
+  "design_families": 360,
+  "simulation_statuses": {
+    "success": 2680,
+    "partial": 198,
+    "timeout": 2
+  }
+}

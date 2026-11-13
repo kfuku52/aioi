@@ -1,0 +1,24 @@
+{
+  "baseline_source": "d184ad5986ca2cc232999820f5ee2ddf0c5a5fd6",
+  "aioi_sha256": "52130e4921740f4a03388b06c460b139b7f85d18aff70926e3ab9d80835345f2",
+  "generax_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+  "plant_pilot_sha256": "cd94fb229d9d964fcfe941a31803b0e0c4f266cd061c44c355e6ae0bf38de64b",
+  "plant_holdout_sha256": "e571a1ddb1823ab7e57e3705684b0564f3fd5cd326faae3ec3e92926cf79042e",
+  "development": "Regenerate and hash-match the existing 120 each DL, DTL and DTLX families in dtlx_transfer_specificity_20261112, using no real-data labels.",
+  "confirmation": [
+    {"name": "DL", "families": 120, "first_seed": 181302611, "D": 0.25, "T": 0, "L": 0.35},
+    {"name": "DLX", "families": 120, "first_seed": 281302611, "D": 0.25, "T": 0, "L": 0.35, "eta": 0.2},
+    {"name": "DTL", "families": 120, "first_seed": 381302611, "D": 0.25, "T": 0.025, "L": 0.35},
+    {"name": "DTLX", "families": 120, "first_seed": 481302611, "D": 0.25, "T": 0.025, "L": 0.35, "eta": 0.2}
+  ],
+  "plant": "All 134 earlier held-out vertical controls and all five natural-HGT pilot positive blocks; no development use. These are independent of the synthetic threshold calibration and are historical real cohorts, with only five positive blocks and non-exhaustive event labels.",
+  "search": "Ordinary normal root/topology search for six baseline methods plus two gated workflows. Same seed, initial tree, mapping, alignment and species tree; baseline cap 180 s, 6 GiB, one CPU and native 500000 evaluations per family. Two gated component fits independently use half the wall and evaluation allowance; sequential execution, sum consumed wall/CPU/evaluations and max RSS. Within a family run components serially, randomize both baseline and gate component order, at most four families in flight. Plant timing descriptive.",
+  "rule": "Compute logL_seq+logL_rec for the T-enabled and matched no-T fits, DTL versus DL and DTLX versus DLX. Select the full T-enabled result iff its finite improvement exceeds the shared threshold, otherwise select the full no-T result. An incomplete component makes the gated result incomplete. Record negative score differences. Treat the increment as an empirically calibrated search score, with no chi-square reference. Use unchanged donor-total normalization and separate family-wise rate estimation.",
+  "thresholds_nats": [0, 1, 2, 4, 8, 16],
+  "development_selection": "Choose the lowest positive threshold with at least three percentage points less DL family T2 FPR in both pairs, at most two points loss of strict directional T2 recall/F1 in each T cohort, two points loss of D recall and root accuracy in each cohort and at most .02 increase in mean normalized rooted RF. Require complete comparisons. If none meets these criteria, freeze the prespecified 2-nat diagnostic with no eligibility for adoption.",
+  "confirmation_acceptance": "Require development pass, complete comparisons, no new failures, pooled DL/DLX family T2 FPR decreases of at least three percentage points and paired bootstrap upper 95% bounds below zero for each pair. Within each simulation cohort retain the development safeguards. Require no decrease in correctly directed natural positives versus the matched baseline and no increase in family any-T FPR in either plant control. Five natural positives are only a guardrail.",
+  "scoring": "Use exact directional T2 event precision/recall/F1 and count matches after erasing only donor/recipient branch order while preserving recipient gene descendants. Record reversed exact branch pairs separately via unoriented-minus-oriented matched counts. D and X score against known simulation truth. Root accuracy follows the registered scorer against observed G. In plants report the prespecified natural direction and any-T family false positives. Missing/partial/failed/timeout/invalid rows are explicit, with complete-pair denominators and scheduled denominators; report paired bootstrap FPR and precision/recall/F1, D recall, root and RF intervals. Confirmatory thresholds are recorded before generating confirmation or running plant inputs.",
+  "bootstrap_seed": 131126411,
+  "bootstrap_draws": 10000,
+  "diagnostic_threshold_nats": 2
+}

@@ -1,0 +1,14 @@
+{
+  "original_binary_sha256": "21ddabe02d8fe95bd8fefff804abddfed67107ac993e831482e378b59df92aaa",
+  "original_record_sha256": {
+    "manifest": "ba8ea11fd3d5b546f3a1e119f1e5f6a8b7d23f4674fcc7aa10112f46a37f48c6",
+    "rows": "ba7b4bf7e7513aee29becc817ed554630fe069d5057ed3210bb5207e529567b7",
+    "summary": "578559e7b3c0bf4a3c8b21fccb9c22f40d2e81f24fabcaa3a668c1e3203290e9"
+  },
+  "candidate_binary_sha256": "4c67981ca581015cab6c64af12e74a9b2d4b3e200c802ee3ef70161120bcaeb6",
+  "existing_run_documents": 718,
+  "no_output": {
+    "timeout": 2
+  },
+  "control_source": "Recorded measurements from the original FreeRate study on the same machine"
+}

@@ -26,18 +26,24 @@ Quantile bisection uses log x to resolve small-shape tails. Baseline supported
 alpha is [0.01,100], default 1. +G means +G4. Conditional means are checked
 analytically at alpha=1 and numerically at supported extreme shapes.
 
+FreeRate (+Rk) fits k variable rates and weights. +R means +R4. The weights
+are normalized to sum to one, and the weighted mean rate is set to one to
+identify the branch length scale. Rates are nonnegative and output in ascending
+order. The ML fit uses an anchor category and bounded relative coordinates;
+zero or tied rates can make fitted categories indistinguishable. See the
+[FreeRate flags and diagnostics](model.md) and [validation](free_rate_benchmark.md).
+
 +I adds a zero-rate category with fixed weight p (default 0.1); variable weights
 are multiplied by 1-p and rates divided by 1-p, retaining overall mean one.
 p is in [0,1) in fixed mode and optimized within [0,.99] in ML. Category
 rates/weights, optimization bounds and boundary flags are output. Full optimized
-parameter profiles/confidence intervals remain pending. FreeRate is rejected
-for likelihood evaluation. ML GTR fixes GT=1 and estimates five relative rates,
+parameter profiles/confidence intervals remain pending. ML GTR fixes GT=1 and estimates five relative rates,
 removing the common scale already absorbed into branch lengths; frequency
 coordinates are logratios to T. See [bounds and semantics](file_formats.md).
 
 AA LG and WAG likelihoods use audited empirical frequencies and exchangeabilities
-in ARNDCQEGHILKMFPSTWYV order, with unit-mean Q and the DNA Gamma/+I conventions.
-ML estimates branches and applicable Gamma/I parameters; empirical Q stays fixed.
+in ARNDCQEGHILKMFPSTWYV order, with unit-mean Q and the DNA Gamma, FreeRate and +I conventions.
+ML estimates branches and applicable rate mixture parameters; empirical Q stays fixed.
 The 20-state native pruning, BEAGLE CPU, cached edge likelihood and derivative
 paths are checked against independent uniformization and scaled pruning.
 Numerical tables come from BSD-2-Clause Pyvolve commit

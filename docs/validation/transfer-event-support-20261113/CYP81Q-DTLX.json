@@ -1,0 +1,7311 @@
+{
+  "draws": 1024,
+  "thresholds": {
+    "existence": 0.3,
+    "direction": 0.6
+  },
+  "transfers": [
+    {
+      "absent_draws": 940,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 2,
+      "speciation_draws": 3,
+      "transfer_draws": 79,
+      "existence_support": 0.0771484375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 46,
+          "conditional_support": 0.5822784810126582
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 14,
+          "conditional_support": 0.17721518987341772
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 5,
+          "conditional_support": 0.06329113924050633
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 5,
+          "conditional_support": 0.06329113924050633
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 3,
+          "conditional_support": 0.0379746835443038
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.02531645569620253
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.02531645569620253
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.012658227848101266
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 0.012658227848101266
+        }
+      ]
+    },
+    {
+      "absent_draws": 456,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 417,
+      "transfer_draws": 150,
+      "existence_support": 0.146484375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 92,
+          "conditional_support": 0.6133333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 23,
+          "conditional_support": 0.15333333333333332
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 11,
+          "conditional_support": 0.07333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 6,
+          "conditional_support": 0.04
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 5,
+          "conditional_support": 0.03333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 3,
+          "conditional_support": 0.02
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 3,
+          "conditional_support": 0.02
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.013333333333333334
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.006666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.006666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.006666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.006666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.006666666666666667
+        }
+      ]
+    },
+    {
+      "absent_draws": 1018,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 6,
+      "existence_support": 0.005859375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 5,
+          "conditional_support": 0.8333333333333334
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "absent_draws": 1008,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 16,
+      "existence_support": 0.015625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 11,
+          "conditional_support": 0.6875
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.125
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.0625
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.0625
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.0625
+        }
+      ]
+    },
+    {
+      "absent_draws": 978,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 1,
+      "transfer_draws": 45,
+      "existence_support": 0.0439453125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 40,
+          "conditional_support": 0.8888888888888888
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 3,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        }
+      ]
+    },
+    {
+      "absent_draws": 839,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 4,
+      "transfer_draws": 181,
+      "existence_support": 0.1767578125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 95,
+          "conditional_support": 0.5248618784530387
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 44,
+          "conditional_support": 0.2430939226519337
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 12,
+          "conditional_support": 0.06629834254143646
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 7,
+          "conditional_support": 0.03867403314917127
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 7,
+          "conditional_support": 0.03867403314917127
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 5,
+          "conditional_support": 0.027624309392265192
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 3,
+          "conditional_support": 0.016574585635359115
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 3,
+          "conditional_support": 0.016574585635359115
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.011049723756906077
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.0055248618784530384
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 0.0055248618784530384
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.0055248618784530384
+        }
+      ]
+    },
+    {
+      "absent_draws": 1009,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 15,
+      "existence_support": 0.0146484375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 7,
+          "conditional_support": 0.4666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 4,
+          "conditional_support": 0.26666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.13333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        }
+      ]
+    },
+    {
+      "absent_draws": 1009,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 15,
+      "existence_support": 0.0146484375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 11,
+          "conditional_support": 0.7333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.13333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        }
+      ]
+    },
+    {
+      "absent_draws": 982,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 1,
+      "transfer_draws": 41,
+      "existence_support": 0.0400390625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 19,
+          "conditional_support": 0.4634146341463415
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 10,
+          "conditional_support": 0.24390243902439024
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.04878048780487805
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.04878048780487805
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.04878048780487805
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.04878048780487805
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.024390243902439025
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.024390243902439025
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.024390243902439025
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.024390243902439025
+        }
+      ]
+    },
+    {
+      "absent_draws": 999,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 1,
+      "transfer_draws": 24,
+      "existence_support": 0.0234375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 15,
+          "conditional_support": 0.625
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 4,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.08333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.041666666666666664
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.041666666666666664
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.041666666666666664
+        }
+      ]
+    },
+    {
+      "absent_draws": 1002,
+      "daughters": [
+        [
+          "g0000"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 22,
+      "existence_support": 0.021484375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 12,
+          "conditional_support": 0.5454545454545454
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 8,
+          "conditional_support": 0.36363636363636365
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.045454545454545456
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.045454545454545456
+        }
+      ]
+    },
+    {
+      "absent_draws": 1019,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 2,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 3,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 945,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 6,
+      "transfer_draws": 72,
+      "existence_support": 0.0703125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 24,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 19,
+          "conditional_support": 0.2638888888888889
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 12,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 7,
+          "conditional_support": 0.09722222222222222
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 3,
+          "conditional_support": 0.041666666666666664
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 2,
+          "conditional_support": 0.027777777777777776
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.027777777777777776
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.013888888888888888
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.013888888888888888
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.013888888888888888
+        }
+      ]
+    },
+    {
+      "absent_draws": 938,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 83,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.6666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 999,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 15,
+      "transfer_draws": 10,
+      "existence_support": 0.009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 3,
+          "conditional_support": 0.3
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.1
+        }
+      ]
+    },
+    {
+      "absent_draws": 954,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0006"
+        ],
+        [
+          "g0005"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 69,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1011,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0006"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 9,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 1016,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 8,
+      "existence_support": 0.0078125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 3,
+          "conditional_support": 0.375
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.125
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.125
+        },
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.125
+        }
+      ]
+    },
+    {
+      "absent_draws": 1016,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0005"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 7,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1010,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 14,
+      "existence_support": 0.013671875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 14,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 977,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 46,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 809,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 146,
+      "transfer_draws": 69,
+      "existence_support": 0.0673828125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 26,
+          "conditional_support": 0.37681159420289856
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 17,
+          "conditional_support": 0.2463768115942029
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 9,
+          "conditional_support": 0.13043478260869565
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 7,
+          "conditional_support": 0.10144927536231885
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 6,
+          "conditional_support": 0.08695652173913043
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.028985507246376812
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.014492753623188406
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.014492753623188406
+        }
+      ]
+    },
+    {
+      "absent_draws": 958,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 1,
+      "transfer_draws": 64,
+      "existence_support": 0.0625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 54,
+          "conditional_support": 0.84375
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 3,
+          "conditional_support": 0.046875
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.03125
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.03125
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.015625
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.015625
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.015625
+        }
+      ]
+    },
+    {
+      "absent_draws": 974,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 34,
+      "transfer_draws": 15,
+      "existence_support": 0.0146484375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 5,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.13333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.13333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.06666666666666667
+        }
+      ]
+    },
+    {
+      "absent_draws": 963,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0005"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 58,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 920,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 2,
+      "speciation_draws": 95,
+      "transfer_draws": 7,
+      "existence_support": 0.0068359375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.2857142857142857
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.2857142857142857
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "absent_draws": 1022,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 2,
+      "existence_support": 0.001953125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1023,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1015,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 4,
+      "transfer_draws": 5,
+      "existence_support": 0.0048828125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 2,
+          "conditional_support": 0.4
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0001",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        }
+      ]
+    },
+    {
+      "absent_draws": 1022,
+      "daughters": [
+        [
+          "g0000",
+          "g0001",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 1,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1023,
+      "daughters": [
+        [
+          "g0000",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1016,
+      "daughters": [
+        [
+          "g0000",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 6,
+      "transfer_draws": 2,
+      "existence_support": 0.001953125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.5
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.5
+        }
+      ]
+    },
+    {
+      "absent_draws": 1021,
+      "daughters": [
+        [
+          "g0000",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 2,
+      "speciation_draws": 0,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1023,
+      "daughters": [
+        [
+          "g0000",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1022,
+      "daughters": [
+        [
+          "g0000",
+          "g0002",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 2,
+      "existence_support": 0.001953125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0002",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.5
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.5
+        }
+      ]
+    },
+    {
+      "absent_draws": 1022,
+      "daughters": [
+        [
+          "g0000",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 1,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1015,
+      "daughters": [
+        [
+          "g0000",
+          "g0004"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 9,
+      "existence_support": 0.0087890625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 4,
+          "conditional_support": 0.4444444444444444
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 4,
+          "conditional_support": 0.4444444444444444
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        }
+      ]
+    },
+    {
+      "absent_draws": 1018,
+      "daughters": [
+        [
+          "g0000",
+          "g0004"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 6,
+      "existence_support": 0.005859375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "absent_draws": 1022,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 2,
+      "existence_support": 0.001953125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1009,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 10,
+      "transfer_draws": 5,
+      "existence_support": 0.0048828125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        }
+      ]
+    },
+    {
+      "absent_draws": 1020,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 4,
+      "existence_support": 0.00390625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.5
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        }
+      ]
+    },
+    {
+      "absent_draws": 1015,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 9,
+      "existence_support": 0.0087890625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 4,
+          "conditional_support": 0.4444444444444444
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.2222222222222222
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        }
+      ]
+    },
+    {
+      "absent_draws": 1022,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 2,
+      "existence_support": 0.001953125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1012,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 5,
+      "transfer_draws": 7,
+      "existence_support": 0.0068359375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.14285714285714285
+        }
+      ]
+    },
+    {
+      "absent_draws": 1001,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 19,
+      "transfer_draws": 4,
+      "existence_support": 0.00390625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        }
+      ]
+    },
+    {
+      "absent_draws": 1023,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0003",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1021,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.6666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 1008,
+      "daughters": [
+        [
+          "g0000",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 4,
+      "transfer_draws": 12,
+      "existence_support": 0.01171875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 4,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 4,
+          "conditional_support": 0.3333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.08333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.08333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.08333333333333333
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.08333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 1008,
+      "daughters": [
+        [
+          "g0000",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 14,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1015,
+      "daughters": [
+        [
+          "g0000",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 9,
+      "existence_support": 0.0087890625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 5,
+          "conditional_support": 0.5555555555555556
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        }
+      ]
+    },
+    {
+      "absent_draws": 1003,
+      "daughters": [
+        [
+          "g0000",
+          "g0006"
+        ],
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 21,
+      "existence_support": 0.0205078125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 8,
+          "conditional_support": 0.38095238095238093
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 4,
+          "conditional_support": 0.19047619047619047
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 4,
+          "conditional_support": 0.19047619047619047
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.09523809523809523
+        },
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.047619047619047616
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.047619047619047616
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.047619047619047616
+        }
+      ]
+    },
+    {
+      "absent_draws": 1023,
+      "daughters": [
+        [
+          "g0000",
+          "g0006"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0000",
+            "g0006"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 859,
+      "daughters": [
+        [
+          "g0001"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 30,
+      "transfer_draws": 135,
+      "existence_support": 0.1318359375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 133,
+          "conditional_support": 0.9851851851851852
+        },
+        {
+          "recipient_genes": [
+            "g0001"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 0.007407407407407408
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.007407407407407408
+        }
+      ]
+    },
+    {
+      "absent_draws": 946,
+      "daughters": [
+        [
+          "g0001"
+        ],
+        [
+          "g0002",
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 75,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.6666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0001"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 251,
+      "daughters": [
+        [
+          "g0001"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 2,
+      "speciation_draws": 275,
+      "transfer_draws": 496,
+      "existence_support": 0.484375,
+      "status": "directed_transfer",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 474,
+          "conditional_support": 0.9556451612903226
+        },
+        {
+          "recipient_genes": [
+            "g0001"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 14,
+          "conditional_support": 0.028225806451612902
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 3,
+          "conditional_support": 0.006048387096774193
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.004032258064516129
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.0020161290322580645
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.0020161290322580645
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.0020161290322580645
+        }
+      ]
+    },
+    {
+      "absent_draws": 859,
+      "daughters": [
+        [
+          "g0001",
+          "g0002"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 9,
+      "speciation_draws": 147,
+      "transfer_draws": 9,
+      "existence_support": 0.0087890625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 2,
+          "conditional_support": 0.2222222222222222
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.2222222222222222
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.1111111111111111
+        }
+      ]
+    },
+    {
+      "absent_draws": 1018,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0006",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 3,
+      "transfer_draws": 3,
+      "existence_support": 0.0029296875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Dcar",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.6666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "absent_draws": 1003,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 16,
+      "transfer_draws": 5,
+      "existence_support": 0.0048828125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        }
+      ]
+    },
+    {
+      "absent_draws": 391,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 2,
+      "speciation_draws": 56,
+      "transfer_draws": 575,
+      "existence_support": 0.5615234375,
+      "status": "directed_transfer",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 378,
+          "conditional_support": 0.6573913043478261
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 96,
+          "conditional_support": 0.16695652173913045
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 47,
+          "conditional_support": 0.0817391304347826
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 16,
+          "conditional_support": 0.02782608695652174
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 11,
+          "conditional_support": 0.019130434782608695
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 8,
+          "conditional_support": 0.01391304347826087
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 4,
+          "conditional_support": 0.006956521739130435
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 4,
+          "conditional_support": 0.006956521739130435
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.0034782608695652175
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.0034782608695652175
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.0034782608695652175
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.0034782608695652175
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.0017391304347826088
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.0017391304347826088
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.0017391304347826088
+        }
+      ]
+    },
+    {
+      "absent_draws": 1009,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 14,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 1021,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0004",
+          "g0006"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 2,
+      "transfer_draws": 1,
+      "existence_support": 0.0009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0004",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 1.0
+        }
+      ]
+    },
+    {
+      "absent_draws": 574,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0005",
+          "g0006",
+          "g0007"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 432,
+      "transfer_draws": 18,
+      "existence_support": 0.017578125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 9,
+          "conditional_support": 0.5
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 4,
+          "conditional_support": 0.2222222222222222
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 3,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0005",
+            "g0006",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        }
+      ]
+    },
+    {
+      "absent_draws": 1005,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0004"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 1,
+      "transfer_draws": 18,
+      "existence_support": 0.017578125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 11,
+          "conditional_support": 0.6111111111111112
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.1111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.05555555555555555
+        }
+      ]
+    },
+    {
+      "absent_draws": 930,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 87,
+      "transfer_draws": 6,
+      "existence_support": 0.005859375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.16666666666666666
+        }
+      ]
+    },
+    {
+      "absent_draws": 528,
+      "daughters": [
+        [
+          "g0001",
+          "g0002",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 486,
+      "transfer_draws": 10,
+      "existence_support": 0.009765625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0002",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 5,
+          "conditional_support": 0.5
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.1
+        }
+      ]
+    },
+    {
+      "absent_draws": 475,
+      "daughters": [
+        [
+          "g0001",
+          "g0003"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "duplication_draws": 25,
+      "speciation_draws": 479,
+      "transfer_draws": 45,
+      "existence_support": 0.0439453125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 14,
+          "conditional_support": 0.3111111111111111
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 9,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 3,
+          "conditional_support": 0.06666666666666667
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Atha"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.044444444444444446
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.044444444444444446
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.044444444444444446
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 2,
+          "conditional_support": 0.044444444444444446
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.022222222222222223
+        }
+      ]
+    },
+    {
+      "absent_draws": 937,
+      "daughters": [
+        [
+          "g0001",
+          "g0003"
+        ],
+        [
+          "g0002",
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 3,
+      "speciation_draws": 16,
+      "transfer_draws": 68,
+      "existence_support": 0.06640625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 52,
+          "conditional_support": 0.7647058823529411
+        },
+        {
+          "recipient_genes": [
+            "g0002",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 11,
+          "conditional_support": 0.16176470588235295
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 3,
+          "conditional_support": 0.04411764705882353
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 1,
+          "conditional_support": 0.014705882352941176
+        },
+        {
+          "recipient_genes": [
+            "g0002",
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.014705882352941176
+        }
+      ]
+    },
+    {
+      "absent_draws": 901,
+      "daughters": [
+        [
+          "g0001",
+          "g0003"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 0,
+      "transfer_draws": 122,
+      "existence_support": 0.119140625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 79,
+          "conditional_support": 0.6475409836065574
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 27,
+          "conditional_support": 0.22131147540983606
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 4,
+          "conditional_support": 0.03278688524590164
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 3,
+          "conditional_support": 0.02459016393442623
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Atha"
+          ],
+          "count": 2,
+          "conditional_support": 0.01639344262295082
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus"
+          ],
+          "count": 2,
+          "conditional_support": 0.01639344262295082
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 2,
+          "conditional_support": 0.01639344262295082
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.00819672131147541
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.00819672131147541
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.00819672131147541
+        }
+      ]
+    },
+    {
+      "absent_draws": 902,
+      "daughters": [
+        [
+          "g0001",
+          "g0003",
+          "g0006"
+        ],
+        [
+          "g0002"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 30,
+      "transfer_draws": 91,
+      "existence_support": 0.0888671875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 77,
+          "conditional_support": 0.8461538461538461
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 7,
+          "conditional_support": 0.07692307692307693
+        },
+        {
+          "recipient_genes": [
+            "g0001",
+            "g0003",
+            "g0006"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 5,
+          "conditional_support": 0.054945054945054944
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.02197802197802198
+        }
+      ]
+    },
+    {
+      "absent_draws": 946,
+      "daughters": [
+        [
+          "g0002"
+        ],
+        [
+          "g0003"
+        ]
+      ],
+      "duplication_draws": 73,
+      "speciation_draws": 0,
+      "transfer_draws": 5,
+      "existence_support": 0.0048828125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.4
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        },
+        {
+          "recipient_genes": [
+            "g0003"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.2
+        }
+      ]
+    },
+    {
+      "absent_draws": 936,
+      "daughters": [
+        [
+          "g0002"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 88,
+      "existence_support": 0.0859375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Ccam"
+          ],
+          "count": 67,
+          "conditional_support": 0.7613636363636364
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 15,
+          "conditional_support": 0.17045454545454544
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 4,
+          "conditional_support": 0.045454545454545456
+        },
+        {
+          "recipient_genes": [
+            "g0002"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.011363636363636364
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.011363636363636364
+        }
+      ]
+    },
+    {
+      "absent_draws": 978,
+      "daughters": [
+        [
+          "g0004"
+        ],
+        [
+          "g0005"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 14,
+      "transfer_draws": 32,
+      "existence_support": 0.03125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 17,
+          "conditional_support": 0.53125
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 7,
+          "conditional_support": 0.21875
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 7,
+          "conditional_support": 0.21875
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.03125
+        }
+      ]
+    },
+    {
+      "absent_draws": 853,
+      "daughters": [
+        [
+          "g0004"
+        ],
+        [
+          "g0005",
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 20,
+      "transfer_draws": 151,
+      "existence_support": 0.1474609375,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 56,
+          "conditional_support": 0.3708609271523179
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 28,
+          "conditional_support": 0.18543046357615894
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 23,
+          "conditional_support": 0.152317880794702
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 11,
+          "conditional_support": 0.0728476821192053
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 10,
+          "conditional_support": 0.06622516556291391
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 9,
+          "conditional_support": 0.059602649006622516
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "count": 5,
+          "conditional_support": 0.033112582781456956
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 4,
+          "conditional_support": 0.026490066225165563
+        },
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Sind",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.013245033112582781
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 2,
+          "conditional_support": 0.013245033112582781
+        },
+        {
+          "recipient_genes": [
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam"
+          ],
+          "count": 1,
+          "conditional_support": 0.006622516556291391
+        }
+      ]
+    },
+    {
+      "absent_draws": 1005,
+      "daughters": [
+        [
+          "g0004"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 0,
+      "transfer_draws": 19,
+      "existence_support": 0.0185546875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 13,
+          "conditional_support": 0.6842105263157895
+        },
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 5,
+          "conditional_support": 0.2631578947368421
+        },
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.05263157894736842
+        }
+      ]
+    },
+    {
+      "absent_draws": 980,
+      "daughters": [
+        [
+          "g0004",
+          "g0005"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 31,
+      "transfer_draws": 13,
+      "existence_support": 0.0126953125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 5,
+          "conditional_support": 0.38461538461538464
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 3,
+          "conditional_support": 0.23076923076923078
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.15384615384615385
+        },
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.15384615384615385
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.07692307692307693
+        }
+      ]
+    },
+    {
+      "absent_draws": 1003,
+      "daughters": [
+        [
+          "g0004",
+          "g0005",
+          "g0007"
+        ],
+        [
+          "g0006"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 17,
+      "transfer_draws": 4,
+      "existence_support": 0.00390625,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0005",
+            "g0007"
+          ],
+          "donor": [
+            "Sind"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        },
+        {
+          "recipient_genes": [
+            "g0006"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Sind"
+          ],
+          "count": 1,
+          "conditional_support": 0.25
+        }
+      ]
+    },
+    {
+      "absent_draws": 1005,
+      "daughters": [
+        [
+          "g0004",
+          "g0007"
+        ],
+        [
+          "g0005"
+        ]
+      ],
+      "duplication_draws": 0,
+      "speciation_draws": 5,
+      "transfer_draws": 14,
+      "existence_support": 0.013671875,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0007"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 5,
+          "conditional_support": 0.35714285714285715
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 5,
+          "conditional_support": 0.35714285714285715
+        },
+        {
+          "recipient_genes": [
+            "g0004",
+            "g0007"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 3,
+          "conditional_support": 0.21428571428571427
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Dcar"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 1,
+          "conditional_support": 0.07142857142857142
+        }
+      ]
+    },
+    {
+      "absent_draws": 206,
+      "daughters": [
+        [
+          "g0005"
+        ],
+        [
+          "g0007"
+        ]
+      ],
+      "duplication_draws": 1,
+      "speciation_draws": 684,
+      "transfer_draws": 133,
+      "existence_support": 0.1298828125,
+      "status": "review",
+      "directions": [
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 63,
+          "conditional_support": 0.47368421052631576
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Inil"
+          ],
+          "count": 58,
+          "conditional_support": 0.43609022556390975
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Slyc"
+          ],
+          "recipient": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "count": 8,
+          "conditional_support": 0.06015037593984962
+        },
+        {
+          "recipient_genes": [
+            "g0005"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil",
+            "Slyc"
+          ],
+          "recipient": [
+            "Dcar"
+          ],
+          "count": 2,
+          "conditional_support": 0.015037593984962405
+        },
+        {
+          "recipient_genes": [
+            "g0007"
+          ],
+          "donor": [
+            "Caus",
+            "Ccam",
+            "Inil"
+          ],
+          "recipient": [
+            "Slyc"
+          ],
+          "count": 2,
+          "conditional_support": 0.015037593984962405
+        }
+      ]
+    }
+  ]
+}
