@@ -1,3 +1,24 @@
+## 遺伝子–種マッピング読み込みの省メモリ化後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが直前の実行物と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1767 | 11.26 |
+| GeneRax DTL | .0981 | .1826 | 11.30 |
+| aioi DL | .1336 | .2676 | 6.60 |
+| aioi DTL | .1046 | .2759 | 6.63 |
+| aioi DTLX | .0866 | .8674 | 8.13 |
+
+表は家族均等平均。大規模マッピングの読み込みは別途、同一入力で対応計測した。
+[比較図](validation/mapping-tsv-20261114/standing-five-methods.png) ·
+[監査](validation/mapping-tsv-20261114/standing-audit.json) ·
+[家族別の計測値](validation/mapping-tsv-20261114/standing-observations.json.gz) ·
+[読み込みの対応計測](mapping_tsv_20261114.md)
+
 ## 条件付き根支持の高速化後（2026-11-14）
 
 20独立家族・112入力で5手法を再実行し、全560件が成功した。

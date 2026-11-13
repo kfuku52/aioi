@@ -118,6 +118,17 @@ int main() {
     test("TSV trailing blank preserved",[] { require(aioi::parse_tsv("a\tb\n1\t\n").rows[0].at("b").empty()); });
     test("TSV column mismatch",[] { reject(ExitCode::input,[]{aioi::parse_tsv("a\tb\n1\n");}); });
     test("mapping duplicated gene",[] { reject(ExitCode::input,[]{aioi::parse_mapping("gene\tspecies\ng\tA\ng\tB\n");}); });
+    test("mapping preserves TSV line structure and error order",[] {
+        const auto mapping = aioi::parse_mapping("gene\tspecies\r\n\r\n a\tA \r\nb\tB");
+        require(mapping.size() == 2 && mapping.at(" a") == "A " && mapping.at("b") == "B");
+        reject(ExitCode::input,[] {
+            try { aioi::parse_mapping("gene\tspecies\r\na\tA\r\na\tB\r\n\r\nb\r\n"); }
+            catch (const aioi::Error& error) {
+                require(std::string_view(error.what()) == "TSV column count mismatch on line 5");
+                throw;
+            }
+        });
+    });
     test("BUSCO S+D includes duplicated",[] { near(quality("species\tbusco_single\tbusco_duplicated\nA\t0.7\t0.2\n").species.at("A").detection,.9); });
     test("direct detection priority",[] { near(quality("species\tdetection_prob\tcompleteness\tbusco_complete\nA\t0.6\t0.8\t0.9\n").species.at("A").detection,.6); });
     test("completeness not double-counted",[] { near(quality("species\tcompleteness\tbusco_complete\tbusco_fragmented\nA\t0.8\t0.7\t0.2\n",{},1).species.at("A").detection,.8); });

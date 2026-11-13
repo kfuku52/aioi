@@ -152,6 +152,31 @@ Table parse_tsv(std::string_view text) {
     return table;
 }
 std::map<std::string, std::string> parse_mapping(std::string_view text) {
+    const auto header_end = text.find('\n');
+    auto header = text.substr(0, header_end);
+    if (!header.empty() && header.back() == '\r') header.remove_suffix(1);
+    if (header == "gene\tspecies") {
+        std::map<std::string, std::string> mapping;
+        auto rows = header_end == std::string_view::npos ? std::string_view{} : text.substr(header_end + 1);
+        while (!rows.empty()) {
+            const auto newline = rows.find('\n');
+            auto line = rows.substr(0, newline);
+            if (!line.empty() && line.back() == '\r') line.remove_suffix(1);
+            if (!line.empty()) {
+                const auto tab = line.find('\t');
+                if (tab == std::string_view::npos || line.find('\t', tab + 1) != std::string_view::npos) break;
+                const auto gene = line.substr(0, tab), species = line.substr(tab + 1);
+                if (missing(gene) || missing(species) || !mapping.try_emplace(std::string(gene), species).second) break;
+            }
+            rows.remove_prefix(newline == std::string_view::npos ? rows.size() : newline + 1);
+        }
+        if (rows.empty()) {
+            if (mapping.empty()) invalid("Empty mapping");
+            return mapping;
+        }
+    }
+    // Report malformed inputs in the original order: TSV structure is
+    // checked across the whole file before mapping-specific IDs.
     const auto table = parse_tsv(text);
     if (table.header != std::vector<std::string>{"gene","species"}) invalid("Mapping header must be gene<TAB>species");
     std::map<std::string,std::string> mapping;

@@ -1,0 +1,58 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "before": "ce239b04a8856d34541b1be184c2f393103eb67345be8cbc5287983d364bee51",
+  "after": "2c8d03e2a42badf2ebc704c75c1207e5c556e41f3a0294483a8e66394e383318",
+  "all": {
+    "pairs": 2,
+    "exact": 2,
+    "status": {
+      "before": {
+        "0": 2
+      },
+      "after": {
+        "0": 2
+      }
+    },
+    "ratios": {
+      "cpu": 0.991474683470839,
+      "wall": 0.9655678285534779,
+      "rss": 0.9858618814573137
+    }
+  },
+  "cases": {
+    "CYP81Q_G4": {
+      "pairs": 1,
+      "exact": 1,
+      "status": {
+        "before": {
+          "0": 1
+        },
+        "after": {
+          "0": 1
+        }
+      },
+      "ratios": {
+        "cpu": 0.9937547179394114,
+        "wall": 0.9592182189499948,
+        "rss": 0.9717237629146275
+      }
+    },
+    "dna-ordinary-control": {
+      "pairs": 1,
+      "exact": 1,
+      "status": {
+        "before": {
+          "0": 1
+        },
+        "after": {
+          "0": 1
+        }
+      },
+      "ratios": {
+        "cpu": 0.9891946490022667,
+        "wall": 0.971917438156961,
+        "rss": 1.0
+      }
+    }
+  }
+}

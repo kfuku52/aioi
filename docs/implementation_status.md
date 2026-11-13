@@ -1,3 +1,13 @@
+## Gene-to-species mapping input (2026-11-14)
+
+Build the mapping directly from TSV cell views on valid input. The independent
+120,000-row reader/parse/checksum probe used 36.6% less CPU and 59.4% less
+peak RSS. All 400 validation outcomes and both ordinary inferences matched.
+Release/reference passed 102/102 and targeted ASan/UBSan passed 2/2.
+All 560 fresh standing runs passed, with exact scientific results and input
+digests in all 336 native runs and checked inventories for all 560 runs.
+[Measurements and reproduction](mapping_tsv_20261114.md).
+
 ## Conditional root support edge identity (2026-11-14)
 
 Mark the returned root from the unrooted edge's endpoint IDs. The fixed-DL

@@ -1,0 +1,7 @@
+{
+  "baseline_commit": "3e86853",
+  "observation": "parse_mapping is called at validation and again by multiple analysis phases. It allocates a generic std::map per row, with keys gene and species repeated in each, then copies each row into the required mapping. The intermediate rows do not escape.",
+  "candidate": "Specialize exact gene<TAB>species input by reading line/cell views and constructing the resulting map directly. Preserve generic malformed-header diagnostics and structural error precedence, all field bytes, ordering, whitespace, CRLF and line numbers.",
+  "study": "Serial alternating AB/BA processes, eight pairs per size, first pair warmup. Controls use 512 short IDs and 30000 long IDs. Independent valid case uses 120000 mixed-width Unicode and ASCII IDs, CRLF and blank lines, different seed. Also compare exact outputs/errors on 400 independent malformed/mixed cases with guaranteed pairwise edge fixtures. Measure wall/CPU/RSS for reader+parser+map digest; separately compare exact CLI science on ordinary DNA and CYP81Q.",
+  "gate": "All parser/map outcomes exact, no greater than 5% median CPU/RSS regression on either control and at least 15% lower median CPU plus 10% lower RSS at 120000 rows. Full Release/reference, targeted ASan/UBSan, ordinary replay, and all fresh standing slots audited before committing."
+}

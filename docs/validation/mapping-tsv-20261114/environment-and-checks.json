@@ -1,0 +1,33 @@
+{
+  "hardware": "Apple M2 Max",
+  "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0.1\nBuildVersion:\t\t26A434",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "input_sha256": {
+    "short512": "48e1579391a82c25d872c4c94b56cbe108a0d8435c56f9c9abe016dfda1bb794",
+    "long30000": "c02615504a92ccd240c9c239c352afdac780bb19b6ce5308513aeab4755c2a1d",
+    "independent120000": "fd3be593e3584ef41b962ed7254ba63189d96fefe49deb1f90334aaceffc373b"
+  },
+  "execution_sha256": {
+    "baseline_aioi": "ce239b04a8856d34541b1be184c2f393103eb67345be8cbc5287983d364bee51",
+    "candidate_aioi": "2c8d03e2a42badf2ebc704c75c1207e5c556e41f3a0294483a8e66394e383318",
+    "baseline_probe": "390afb406edfdbd444fc465dbf8eb66052d96e2cdca1073f51747d8025c3080b",
+    "candidate_probe": "d454309d6a747fac3a24720eed53c889ef97239fcea6775be6fd8eeda7d6565b",
+    "baseline_corpus_output": "47d4da9043c9597c03d94178c3d7bc47b6b70b2ba9d52b003e6781400cda3754",
+    "candidate_corpus_output": "47d4da9043c9597c03d94178c3d7bc47b6b70b2ba9d52b003e6781400cda3754"
+  },
+  "corpus": {
+    "outcomes_exact": 400,
+    "accepted": 27,
+    "rejected": 373
+  },
+  "release_reference": {
+    "passed": 102,
+    "total": 102
+  },
+  "asan_ubsan": {
+    "passed": 2,
+    "total": 2,
+    "selector": "input|preflight|history_restoration"
+  },
+  "original_bundle_hashes_verified": 21
+}

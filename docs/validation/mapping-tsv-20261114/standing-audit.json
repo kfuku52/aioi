@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "3e86853",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/root-edge-identity/standing",
+  "actual_binary_sha256": "2c8d03e2a42badf2ebc704c75c1207e5c556e41f3a0294483a8e66394e383318",
+  "protocol_sha256": "157f4d20518b5c2f24fa1c50d2bcde6b226d61d692da44789546f1d124482477",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}
