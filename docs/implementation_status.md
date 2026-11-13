@@ -1,3 +1,13 @@
+## JSON number formatting (2026-11-14)
+
+Format finite doubles with locale-independent general formatting at 17 digits.
+All 252,400 finite values matched the prior classic bytes and round-tripped
+exactly under both tested locales. Two independent serialization probes used
+80.1% and 53.9% less CPU. Ordinary search pairs matched. Release/reference passed
+102/102, targeted ASan/UBSan passed 4/4, and all 560 fresh standing runs passed
+with exact scientific outputs and input digests in the 336 native runs.
+[Measurements and reproduction](json_number_format_20261114.md).
+
 ## SHA-256 hexadecimal output (2026-11-14)
 
 Write the canonical 64 lowercase hex digits directly from the digest words.

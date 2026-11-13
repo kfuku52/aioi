@@ -1,3 +1,24 @@
+## JSON数値の書き出し修正後（2026-11-14）
+
+20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1758 | 11.26 |
+| GeneRax DTL | .0981 | .1825 | 11.30 |
+| aioi DL | .1336 | .2654 | 6.59 |
+| aioi DTL | .1046 | .2728 | 6.62 |
+| aioi DTLX | .0866 | .8613 | 8.35 |
+
+表は家族均等平均。JSONの書き出しは別の対応計測で評価した。
+[比較図](validation/json-number-format-20261114/standing-five-methods.png) ·
+[監査](validation/json-number-format-20261114/standing-audit.json) ·
+[家族別の計測値](validation/json-number-format-20261114/standing-observations.json.gz) ·
+[JSON数値の照合と計測](json_number_format_20261114.md)
+
 ## SHA-256の16進出力修正後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。

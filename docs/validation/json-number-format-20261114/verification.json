@@ -1,0 +1,12 @@
+{
+  "binary_sha256": {
+    "before": "184d33cf1c328a5cbcc04b7471d50b2aeb989953a29faed431cec1320c5073aa",
+    "after": "97f4412743851aa20ad14d7525521dcbcbb4f9ca730bd8c7838685d3530ff7c1"
+  },
+  "inputs_sha256": {
+    "numeric20000": "25258409325c5b17d9409531dba7215591ccbbd9a3dd1e3509c57c99cb0a47ce",
+    "nested80000": "1e05e6e7961846beb112218485d6d26bfc04bc268b86326cf32a83be430a7262"
+  },
+  "original_files": 21,
+  "host": "Darwin arm64"
+}

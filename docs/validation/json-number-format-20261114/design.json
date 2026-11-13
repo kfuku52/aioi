@@ -1,0 +1,8 @@
+{
+ "baseline":"1c86915",
+ "reproduction":"Under custom C++ locale decimal comma and digit grouping, [1234.125,0.125] dumps as [1.234,125,0,125] and reparses to four numbers instead of two.",
+ "candidate":"Write finite double JSON values with std::to_chars general format at 17 significant digits. Keep nonfinite error and exact canonical byte compatibility with old classic-locale output.",
+ "independent":"All finite binary64 values from a seeded sample of 250000 raw bit patterns, explicit boundaries (negative zero, subnormals, normal minimum, maximum, powers of ten and adjacent values) and independently seeded numeric and nested history-shaped JSON workloads. Check exact old-classic and new-classic/grouped transcripts and round-trip bit equality. Test nonfinite rejection and persisted history, including current and legacy restore.",
+ "performance":"Seven paired alternating trials after warmup, 20000- and 80000-value independent docs with 6 repeated dumps each. Keep parse outside the loop and report process CPU, wall and peak RSS. Require at least 15% CPU improvement on both; compare output digests in every pair.",
+ "gate":"Exact ordinary-locale bytes and grouped-locale semantic fix, performance gate, targeted sanitizer and full Release/ref, two ordinary-search replays and fresh standing 560 with exact native science and input digests."
+}

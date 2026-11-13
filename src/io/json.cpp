@@ -1,10 +1,10 @@
 #include "aioi/json.hpp"
 #include "aioi/input.hpp"
 #include "aioi/error.hpp"
+#include <array>
 #include <charconv>
 #include <cmath>
-#include <iomanip>
-#include <sstream>
+#include <limits>
 namespace aioi {
 const Json::Object& Json::object()const{if(auto p=std::get_if<Object>(&value))return *p;invalid("Expected JSON object");}
 const Json::Array& Json::array()const{if(auto p=std::get_if<Array>(&value))return *p;invalid("Expected JSON array");}
@@ -14,7 +14,16 @@ bool Json::boolean()const{if(auto p=std::get_if<bool>(&value))return *p;invalid(
 bool Json::null()const{return std::holds_alternative<std::nullptr_t>(value);}
 const Json& Json::at(const std::string& key)const{auto found=object().find(key);if(found==object().end())invalid("Missing JSON field: "+key);return found->second;}
 bool Json::contains(const std::string& key)const{return object().contains(key);}
-std::string Json::dump()const{if(null())return "null";if(auto p=std::get_if<bool>(&value))return *p?"true":"false";if(auto p=std::get_if<double>(&value)){if(!std::isfinite(*p))throw Error(ExitCode::numerical,"Cannot serialize a nonfinite JSON number");std::ostringstream s;s<<std::setprecision(17)<<*p;return s.str();}if(auto p=std::get_if<std::string>(&value))return json_string(*p);std::string out;if(auto p=std::get_if<Array>(&value)){out="[";for(const auto& item:*p){if(out.size()>1)out+=",";out+=item.dump();}return out+"]";}out="{";for(const auto& [key,item]:object()){if(out.size()>1)out+=",";out+=json_string(key)+":"+item.dump();}return out+"}";}
+std::string Json::dump()const{if(null())return "null";if(auto p=std::get_if<bool>(&value))return *p?"true":"false";
+ if(auto p=std::get_if<double>(&value)) {
+  if(!std::isfinite(*p))throw Error(ExitCode::numerical,"Cannot serialize a nonfinite JSON number");
+  std::array<char,32> buffer;
+  const auto [end,error]=std::to_chars(buffer.data(),buffer.data()+buffer.size(),*p,
+      std::chars_format::general,std::numeric_limits<double>::max_digits10);
+  if(error!=std::errc{}) throw Error(ExitCode::numerical,"Cannot serialize JSON number");
+  return {buffer.data(),end};
+ }
+ if(auto p=std::get_if<std::string>(&value))return json_string(*p);std::string out;if(auto p=std::get_if<Array>(&value)){out="[";for(const auto& item:*p){if(out.size()>1)out+=",";out+=item.dump();}return out+"]";}out="{";for(const auto& [key,item]:object()){if(out.size()>1)out+=",";out+=json_string(key)+":"+item.dump();}return out+"}";}
 namespace {
 struct Reader{const std::string& text;std::size_t pos=0;
  void ws(){while(pos<text.size()&&(text[pos]==' '||text[pos]=='\n'||text[pos]=='\r'||text[pos]=='\t'))++pos;}
