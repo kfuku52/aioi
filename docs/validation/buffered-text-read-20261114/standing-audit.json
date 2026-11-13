@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "776e184",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/fasta-lines/standing",
+  "actual_binary_sha256": "b4a3e95657eb122db9b2c141cbbbbc087a646a29af1f06f0d7b627ab43e4e6dd",
+  "protocol_sha256": "2bec620b100c0d25ff2f679df05f9219b474367787421439e0f6d7db0e24e9f5",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

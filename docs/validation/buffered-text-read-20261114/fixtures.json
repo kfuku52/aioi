@@ -1,0 +1,22 @@
+{
+  "small.fa": {
+    "bytes": 32250,
+    "sha256": "22dc3052393f4b95a7066b05cfe68196e2ab7dd59de53f4c1b1d90e9c314d127"
+  },
+  "dna.fa": {
+    "bytes": 2485000,
+    "sha256": "43095fce7094ed46b14f6d03e3f7e9ec8197373d035168247537b8eedaa00c76"
+  },
+  "aa.fa": {
+    "bytes": 7515000,
+    "sha256": "b5c80d2dec7732716a20c1fe0bda58ac6501a4f825607c49a25b1f0befc0090d"
+  },
+  "independent-dna.fa": {
+    "bytes": 3174600,
+    "sha256": "590e5698b7e5d4ee403a89a2e09a88c43e3f2bbcdd13e6dc5e1848dff2500289"
+  },
+  "independent-aa.fa": {
+    "bytes": 8533000,
+    "sha256": "33ba467693f288b8050f104fca3c62cb66aea26ad18c58e6d98770f813f37262"
+  }
+}

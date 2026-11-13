@@ -1,0 +1,7 @@
+{
+  "baseline": "776e184",
+  "prior_failure": "The 64 KiB append-only candidate saved ~82% CPU but increased RSS from 7.34 to 8.31 MiB on the 2.48 MB DNA input. The replacement below addresses the allocation growth pattern rather than relaxing the gate.",
+  "candidate": "Use a bounded size hint from regular files to read the initial bytes directly into the output string. Continue chunk reads to EOF for growth, small, sparse, unknown-size and special files; same UTF-8 and BOM semantics. No allocation over a fixed hint ceiling based solely on file metadata.",
+  "frozen_comparison": "Keep the same screen inputs and 20% both-large CPU / <=5% small CPU and large RSS regression gates from text-read/design.json. Use five warm pairs after one warmup, then additional independent 3.2 MiB wrapped and 8.5 MiB cases. Include ordinary and special files, chunk boundaries, missing/invalid UTF-8 and mid-read short/extra bytes if reproducible. All outputs exact.",
+  "final": "Full Release/reference, targeted ASan/UBSan and actual binary standing five-method comparison. No claim of whole-inference speed unless measured on independent representative searches."
+}

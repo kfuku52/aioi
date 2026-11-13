@@ -1,3 +1,14 @@
+## Buffered UTF-8 input reads (2026-11-14)
+
+Input text now uses buffered reads and a capped initial size hint for regular
+files. The no-hint prototype exceeded the prespecified DNA RSS limit and was
+discarded. The accepted version's independent DNA/AA paired CPU ratios were
+.167/.168 and peak RSS ratios were .348/.451 in the read-only probe. Regular,
+invalid, missing and FIFO input checks passed. Both paired ordinary searches
+matched. Reference-enabled Release passed 102/102, targeted ASan/UBSan passed
+6/6, and the standing suite succeeded in all 560 fresh runs with exact native
+science in all 336 slots. [Measurements](buffered_text_read_20261114.md).
+
 ## FASTA line scanning without an input copy (2026-11-14)
 
 FASTA parsing traverses views of input lines and retains the current sequence

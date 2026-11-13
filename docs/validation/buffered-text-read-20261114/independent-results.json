@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "independent-dna": {
+      "cpu": 0.16658380264501957,
+      "wall": 0.1694207372005694,
+      "rss": 0.3482142857142857,
+      "parse_wall": 0.16295817074471827
+    },
+    "independent-aa": {
+      "cpu": 0.16775669734370913,
+      "wall": 0.1704393543557373,
+      "rss": 0.4508833922261484,
+      "parse_wall": 0.16446201749810785
+    }
+  },
+  "rows": [
+    {
+      "case": "independent-dna",
+      "arm": "before",
+      "rep": 0,
+      "repeats": 35,
+      "wall": 0.450277875,
+      "cpu": 0.446907,
+      "rss": 11714560,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.445701
+    },
+    {
+      "case": "independent-dna",
+      "arm": "after",
+      "rep": 0,
+      "repeats": 35,
+      "wall": 0.07698466700000006,
+      "cpu": 0.07473,
+      "rss": 5111808,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.0726786
+    },
+    {
+      "case": "independent-dna",
+      "arm": "after",
+      "rep": 1,
+      "repeats": 35,
+      "wall": 0.07740812500000005,
+      "cpu": 0.07545099999999999,
+      "rss": 5111808,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.0737979
+    },
+    {
+      "case": "independent-dna",
+      "arm": "before",
+      "rep": 1,
+      "repeats": 35,
+      "wall": 0.44932075000000005,
+      "cpu": 0.44639,
+      "rss": 14696448,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.445247
+    },
+    {
+      "case": "independent-dna",
+      "arm": "before",
+      "rep": 2,
+      "repeats": 35,
+      "wall": 0.4578505420000001,
+      "cpu": 0.456133,
+      "rss": 14696448,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.45387
+    },
+    {
+      "case": "independent-dna",
+      "arm": "after",
+      "rep": 2,
+      "repeats": 35,
+      "wall": 0.07640583299999992,
+      "cpu": 0.074774,
+      "rss": 5111808,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.0725927
+    },
+    {
+      "case": "independent-dna",
+      "arm": "after",
+      "rep": 3,
+      "repeats": 35,
+      "wall": 0.0752290830000002,
+      "cpu": 0.073712,
+      "rss": 5111808,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.0717878
+    },
+    {
+      "case": "independent-dna",
+      "arm": "before",
+      "rep": 3,
+      "repeats": 35,
+      "wall": 0.44403704199999994,
+      "cpu": 0.442492,
+      "rss": 11550720,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.440529
+    },
+    {
+      "case": "independent-dna",
+      "arm": "before",
+      "rep": 4,
+      "repeats": 35,
+      "wall": 0.4515432910000001,
+      "cpu": 0.449754,
+      "rss": 11550720,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.447696
+    },
+    {
+      "case": "independent-dna",
+      "arm": "after",
+      "rep": 4,
+      "repeats": 35,
+      "wall": 0.07603095900000012,
+      "cpu": 0.074269,
+      "rss": 5111808,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.0719454
+    },
+    {
+      "case": "independent-dna",
+      "arm": "after",
+      "rep": 5,
+      "repeats": 35,
+      "wall": 0.07957762500000021,
+      "cpu": 0.076571,
+      "rss": 5111808,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.0756284
+    },
+    {
+      "case": "independent-dna",
+      "arm": "before",
+      "rep": 5,
+      "repeats": 35,
+      "wall": 0.45911908300000004,
+      "cpu": 0.454932,
+      "rss": 14680064,
+      "checksum": "100205641971811056",
+      "parse_wall": 0.454716
+    },
+    {
+      "case": "independent-aa",
+      "arm": "after",
+      "rep": 0,
+      "repeats": 15,
+      "wall": 0.09163729200000015,
+      "cpu": 0.08777499999999999,
+      "rss": 10452992,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.0874136
+    },
+    {
+      "case": "independent-aa",
+      "arm": "before",
+      "rep": 0,
+      "repeats": 15,
+      "wall": 0.5226867500000001,
+      "cpu": 0.520575,
+      "rss": 23183360,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.51867
+    },
+    {
+      "case": "independent-aa",
+      "arm": "before",
+      "rep": 1,
+      "repeats": 15,
+      "wall": 0.5143180829999996,
+      "cpu": 0.512218,
+      "rss": 23183360,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.509998
+    },
+    {
+      "case": "independent-aa",
+      "arm": "after",
+      "rep": 1,
+      "repeats": 15,
+      "wall": 0.08766004200000044,
+      "cpu": 0.08592799999999999,
+      "rss": 10452992,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.0838753
+    },
+    {
+      "case": "independent-aa",
+      "arm": "after",
+      "rep": 2,
+      "repeats": 15,
+      "wall": 0.09077966600000043,
+      "cpu": 0.08879999999999999,
+      "rss": 10452992,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.0869024
+    },
+    {
+      "case": "independent-aa",
+      "arm": "before",
+      "rep": 2,
+      "repeats": 15,
+      "wall": 0.5044240000000002,
+      "cpu": 0.502196,
+      "rss": 23183360,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.500201
+    },
+    {
+      "case": "independent-aa",
+      "arm": "before",
+      "rep": 3,
+      "repeats": 15,
+      "wall": 0.5121701669999998,
+      "cpu": 0.510054,
+      "rss": 23183360,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.508466
+    },
+    {
+      "case": "independent-aa",
+      "arm": "after",
+      "rep": 3,
+      "repeats": 15,
+      "wall": 0.0875636670000004,
+      "cpu": 0.085928,
+      "rss": 10469376,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.0840043
+    },
+    {
+      "case": "independent-aa",
+      "arm": "after",
+      "rep": 4,
+      "repeats": 15,
+      "wall": 0.0842050840000006,
+      "cpu": 0.08268299999999999,
+      "rss": 10452992,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.0805347
+    },
+    {
+      "case": "independent-aa",
+      "arm": "before",
+      "rep": 4,
+      "repeats": 15,
+      "wall": 0.5026756249999993,
+      "cpu": 0.5003299999999999,
+      "rss": 26312704,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.498799
+    },
+    {
+      "case": "independent-aa",
+      "arm": "before",
+      "rep": 5,
+      "repeats": 15,
+      "wall": 0.5138203749999999,
+      "cpu": 0.5115299999999999,
+      "rss": 25559040,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.509739
+    },
+    {
+      "case": "independent-aa",
+      "arm": "after",
+      "rep": 5,
+      "repeats": 15,
+      "wall": 0.0855545839999996,
+      "cpu": 0.083588,
+      "rss": 10452992,
+      "checksum": "326249962513571009",
+      "parse_wall": 0.081119
+    }
+  ]
+}

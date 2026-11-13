@@ -1,0 +1,7 @@
+{
+  "baseline": "776e184",
+  "bottleneck": "read_text reads one byte at a time through istreambuf_iterator into a growing string, then validates UTF-8. Baseline ten reads of the wrapped 3000x2400 AA alignment took 0.313 s measured inside the process.",
+  "candidate": "Use bounded 64 KiB reads and append full chunks. Keep BOM removal, byte-level UTF-8 validation, opening errors, no preallocation by filesystem size and no schema changes. Reject true I/O errors before returning text.",
+  "inputs": "Use the three prior frozen FASTA fixtures, 50x600 AA, 1000x2400 DNA, and 3000x2400 AA. One warmup and five alternating process pairs. Edge corpus empty, buffer-boundary, BOM, UTF-8 valid and invalid, NUL, absent input and descriptor-backed FIFO with delayed writes. Existing test coverage and standing 560 for independent behavioral checks.",
+  "gate": "At least 20% paired median CPU reduction for both large inputs, no >5% small median CPU or large RSS regression, exact bytes/errors on regular input cases. Final Release/reference and ASan/UBSan plus 560 standing exact native science and hashes."
+}

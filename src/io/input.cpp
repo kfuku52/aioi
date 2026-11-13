@@ -100,8 +100,21 @@ std::uint64_t codon_mask(std::string_view codon) {
 std::string read_text(const std::filesystem::path& path) {
     std::ifstream stream(path, std::ios::binary);
     if (!stream) invalid("Cannot open input: " + path.string());
-    std::string text{std::istreambuf_iterator<char>(stream), std::istreambuf_iterator<char>()};
-    if (stream.bad()) invalid("Cannot read input: " + path.string());
+    std::string text;
+    // Use the size only to allocate a bounded first read. A stream can end
+    // earlier, grow, or have no meaningful size at all.
+    std::error_code size_error;
+    const auto size=std::filesystem::file_size(path,size_error);
+    constexpr std::size_t max_size_hint=16*1024*1024;
+    if (!size_error && size>0 && size<=max_size_hint) {
+        text.resize(static_cast<std::size_t>(size));
+        stream.read(text.data(),static_cast<std::streamsize>(size));
+        text.resize(static_cast<std::size_t>(stream.gcount()));
+    }
+    std::array<char,65536> buffer;
+    while (stream.read(buffer.data(),static_cast<std::streamsize>(buffer.size())) || stream.gcount()>0)
+        text.append(buffer.data(),static_cast<std::size_t>(stream.gcount()));
+    if (stream.bad() || !stream.eof()) invalid("Cannot read input: " + path.string());
     if (text.starts_with("\xef\xbb\xbf")) text.erase(0,3);
     utf8(text);
     return text;

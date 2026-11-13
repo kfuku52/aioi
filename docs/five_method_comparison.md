@@ -1,3 +1,22 @@
+## UTF-8入力読み込みの高速化後（2026-11-14）
+
+20独立家族・112入力で5手法を再実行し、全560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全件の樹・RFと、
+aioi 336件の尤度・調停・探索軌跡・入力ハッシュが直前と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1798 | 11.27 |
+| GeneRax DTL | .0981 | .1839 | 11.31 |
+| aioi DL | .1336 | .2681 | 6.62 |
+| aioi DTL | .1046 | .2777 | 6.68 |
+| aioi DTLX | .0866 | .8732 | 8.16 |
+
+表は家族均等平均。読み込み単体は別途計測した。
+[比較図](validation/buffered-text-read-20261114/standing-five-methods.png) ·
+[監査](validation/buffered-text-read-20261114/standing-audit.json) ·
+[家族別の計測値](validation/buffered-text-read-20261114/standing-observations.json.gz)
+
 ## FASTA読み込みの効率化後（2026-11-14）
 
 同じ20独立家族・112入力を再実行し、560件がすべて成功した。
