@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "0548d2e",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/dated-rk4-workspace/standing",
+  "actual_binary_sha256": "69e276fa490b89c0fa798eb9361ad4066c192e12732fd0242d401379c50ffbbe",
+  "protocol_sha256": "6bf8bfb1ba995dc3e47704125a59fa2e09b6010822f1be888bb7985e0d6d9f3c",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

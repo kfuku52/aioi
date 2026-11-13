@@ -1,0 +1,5 @@
+{
+  "reason": "Both executables reject the same 96-species DTLX fixture at 0.01 with a materially negative inside. Keep every seed, tree, model and gate. Use grid 0.0025 for all cases, with one baseline feasibility check before opening any revised timings.",
+  "original": "The original aborted attempt, its two matching error logs and all original inputs remain separate. No original timing summaries were produced.",
+  "rule": "Require all revised cases to be feasible for both arms. Retain the original CPU and peak RSS gates without change."
+}

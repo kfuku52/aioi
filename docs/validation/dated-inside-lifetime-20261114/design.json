@@ -1,0 +1,7 @@
+{
+  "baseline": "0548d2e",
+  "development": "The two 64-species dated fixed-tree controls reached 102268928 bytes RSS on arm64 macOS. Every accepted clade holds a full dense time grid until evaluate returns. Source analysis shows the last consumer is its parent when eta is zero and its grandparent when eta is positive (X1 needs grandchildren).",
+  "candidate": "Release completed inside buffers after their last consuming ancestor, after all joins and the weighted sum. Maintain the same postorder, join order, and all arithmetic and operation counts.",
+  "independent": "New seed 912560047. Three sizes 24, 48, 96, four independent shapes per size split equally between eta zero and positive, balanced or random, including both origin modes, 1 or 1.5 genes per species and heterogeneous detection. Evaluate each model in its own process, with warmup and five serial alternating pairs. Fixed likelihoods, extinction arrays, grid, and diagnostics must match bitwise. CLI fixed dated and undated ordinary replay as additional controls.",
+  "gate": "All 12 exact. Require >=20% lower median peak RSS at both 48 and 96 for both eta modes, no >5% memory increase anywhere, and CPU ratio <=1.05 at all sizes/modes. Full Release/reference, targeted ASan/UBSan and all fresh 560 standing runs only if the screen passes."
+}

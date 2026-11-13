@@ -256,6 +256,9 @@ ReconciliationScore DatedDtl::evaluate(const Tree& tree,double eta) const {
     if(tree.unrooted) unsupported("Dated reconciliation requires a rooted binary gene tree");
     ReconciliationScore score;std::vector<Inside> f(tree.nodes.size());
     auto b=[&](const Inside& u,const Inside& v) {++score.bilinear_operations;return join(u,v);};
+    auto release_children=[&](NodeId parent) {
+        for(auto child:tree.nodes[parent].children) f[child]=Inside{};
+    };
     for(auto id:postorder(tree)) {
         const auto& node=tree.nodes[id];if(node.leaf()) {f[id]=leaf(node.label);continue;}
         if(node.children.size()!=2) unsupported("Dated DTLX requires binary gene tree");
@@ -269,6 +272,13 @@ ReconciliationScore DatedDtl::evaluate(const Tree& tree,double eta) const {
             terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!tree.nodes[a].leaf()))),b(b(f[d],f[c]),f[a]));
         }
         f[id]=sum_terms(terms,impl_->n);
+        // Ordinary joins consume the children. X1 also consumes the
+        // grandchildren, which stay live until this ancestor is evaluated.
+        if(eta==0||id==tree.root) release_children(id);
+        if(eta>0) {
+            release_children(l);
+            release_children(r);
+        }
     }
     score.log_unconditional=log_probability(f[tree.root]);score.log_ascertainment_correction=impl_->condition?-std::log(impl_->z):0;score.log_likelihood=score.log_unconditional+score.log_ascertainment_correction;return score;
 }

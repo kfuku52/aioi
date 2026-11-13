@@ -1,3 +1,15 @@
+## Release dated inside buffers after their last use (2026-11-14)
+
+Release child grids after their parent uses them for DTL, or after their last
+X1 use for DTLX. All 12 independent fixed-tree conditions and two dated CLI
+controls matched exactly. At 96 species, peak RSS fell from 597.5 to 31.7 MiB
+for DTL and from 735.5 to 118.8 MiB for DTLX. The panel used a 0.0025 step limit
+after both builds rejected the same 96-species DTLX input at 0.01. Ordinary
+search outputs matched. Release/reference passed 102/102, targeted ASan/UBSan
+passed 2/2, and all 560 fresh standing runs passed with matching scientific
+outputs and input hashes in all 336 native runs.
+[Validation and reproduction](dated_inside_lifetime_20261114.md).
+
 ## Dated inside interpolation workspace (2026-11-14)
 
 Reuse the interpolation buffers across derivative calls within each dated
