@@ -1,0 +1,456 @@
+{
+  "success": 48,
+  "summary": {
+    "WAG": {
+      "families": 24,
+      "mean_delta_nats_per_site": -0.052838076419952716,
+      "ci95": [
+        -0.07018894741483334,
+        -0.035988842635595
+      ]
+    },
+    "family_tilted": {
+      "families": 24,
+      "mean_delta_nats_per_site": 0.23724312902026978,
+      "ci95": [
+        0.17847499817404788,
+        0.3027176783518958
+      ]
+    }
+  },
+  "passed": false,
+  "rows": [
+    {
+      "family": "gamma-002",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -6.709561330989381,
+      "candidate": -6.711363904851342,
+      "delta": -0.0018025738619611431,
+      "status": "success"
+    },
+    {
+      "family": "gamma-002",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -7.201107757844543,
+      "candidate": -6.9535146150740665,
+      "delta": 0.2475931427704765,
+      "status": "success"
+    },
+    {
+      "family": "gamma-003",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -8.320544490984519,
+      "candidate": -8.448142161039327,
+      "delta": -0.12759767005480782,
+      "status": "success"
+    },
+    {
+      "family": "gamma-003",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -8.044055046389467,
+      "candidate": -7.990951285099776,
+      "delta": 0.053103761289690965,
+      "status": "success"
+    },
+    {
+      "family": "gamma-006",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -9.007315206130135,
+      "candidate": -9.028169444792285,
+      "delta": -0.020854238662149527,
+      "status": "success"
+    },
+    {
+      "family": "gamma-006",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -8.622239971630536,
+      "candidate": -7.881021182705147,
+      "delta": 0.7412187889253898,
+      "status": "success"
+    },
+    {
+      "family": "gamma-007",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -6.774975554860712,
+      "candidate": -6.802947749741755,
+      "delta": -0.027972194881043855,
+      "status": "success"
+    },
+    {
+      "family": "gamma-007",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -5.572117125677661,
+      "candidate": -5.459396768309159,
+      "delta": 0.11272035736850139,
+      "status": "success"
+    },
+    {
+      "family": "gamma-010",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -7.9890210319607045,
+      "candidate": -7.9873055820470595,
+      "delta": 0.0017154499136449175,
+      "status": "success"
+    },
+    {
+      "family": "gamma-010",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -8.049410427988557,
+      "candidate": -7.71828953596955,
+      "delta": 0.3311208920190065,
+      "status": "success"
+    },
+    {
+      "family": "gamma-011",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -7.610954202643779,
+      "candidate": -7.668807492540663,
+      "delta": -0.057853289896883986,
+      "status": "success"
+    },
+    {
+      "family": "gamma-011",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -6.773164507171967,
+      "candidate": -6.637099206730757,
+      "delta": 0.13606530044121,
+      "status": "success"
+    },
+    {
+      "family": "gamma-014",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -8.303775563251126,
+      "candidate": -8.33573128837727,
+      "delta": -0.031955725126143975,
+      "status": "success"
+    },
+    {
+      "family": "gamma-014",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -7.889447205045318,
+      "candidate": -7.830131039276494,
+      "delta": 0.05931616576882437,
+      "status": "success"
+    },
+    {
+      "family": "gamma-015",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -7.193965751387352,
+      "candidate": -7.212841192760527,
+      "delta": -0.018875441373174873,
+      "status": "success"
+    },
+    {
+      "family": "gamma-015",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -7.682841173145794,
+      "candidate": -7.2868733748546735,
+      "delta": 0.39596779829112094,
+      "status": "success"
+    },
+    {
+      "family": "gamma-018",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -8.386927313988947,
+      "candidate": -8.471336178678373,
+      "delta": -0.08440886468942566,
+      "status": "success"
+    },
+    {
+      "family": "gamma-018",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -6.602661065148194,
+      "candidate": -6.554947431231174,
+      "delta": 0.047713633917020104,
+      "status": "success"
+    },
+    {
+      "family": "gamma-019",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -10.51006259441654,
+      "candidate": -10.573547500456753,
+      "delta": -0.06348490604021251,
+      "status": "success"
+    },
+    {
+      "family": "gamma-019",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -11.515260785714181,
+      "candidate": -11.335425733655136,
+      "delta": 0.1798350520590457,
+      "status": "success"
+    },
+    {
+      "family": "gamma-022",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -8.680315692152726,
+      "candidate": -8.724095425687379,
+      "delta": -0.043779733534652365,
+      "status": "success"
+    },
+    {
+      "family": "gamma-022",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -9.356774735018586,
+      "candidate": -9.274440299010704,
+      "delta": 0.0823344360078817,
+      "status": "success"
+    },
+    {
+      "family": "gamma-023",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -9.555005067096339,
+      "candidate": -9.572008098463634,
+      "delta": -0.017003031367295307,
+      "status": "success"
+    },
+    {
+      "family": "gamma-023",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -8.325048546958989,
+      "candidate": -8.06585473174858,
+      "delta": 0.2591938152104092,
+      "status": "success"
+    },
+    {
+      "family": "gamma-062",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -10.11113219694434,
+      "candidate": -10.205873905487186,
+      "delta": -0.09474170854284658,
+      "status": "success"
+    },
+    {
+      "family": "gamma-062",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -10.955649105062752,
+      "candidate": -10.618998857084398,
+      "delta": 0.33665024797835486,
+      "status": "success"
+    },
+    {
+      "family": "gamma-063",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -8.292268472389276,
+      "candidate": -8.329076321559787,
+      "delta": -0.036807849170511275,
+      "status": "success"
+    },
+    {
+      "family": "gamma-063",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -8.029656763700503,
+      "candidate": -7.80480292476506,
+      "delta": 0.2248538389354433,
+      "status": "success"
+    },
+    {
+      "family": "gamma-066",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -6.66716528978307,
+      "candidate": -6.772647906428368,
+      "delta": -0.10548261664529779,
+      "status": "success"
+    },
+    {
+      "family": "gamma-066",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -7.427948567802534,
+      "candidate": -7.1606192861368605,
+      "delta": 0.26732928166567316,
+      "status": "success"
+    },
+    {
+      "family": "gamma-067",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -7.273874676182572,
+      "candidate": -7.298411679166322,
+      "delta": -0.024537002983749723,
+      "status": "success"
+    },
+    {
+      "family": "gamma-067",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -6.405298928443649,
+      "candidate": -6.267462943715214,
+      "delta": 0.1378359847284356,
+      "status": "success"
+    },
+    {
+      "family": "gamma-070",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -7.957697374624915,
+      "candidate": -7.945811268120921,
+      "delta": 0.011886106503993688,
+      "status": "success"
+    },
+    {
+      "family": "gamma-070",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -7.937353993404506,
+      "candidate": -7.815806906747162,
+      "delta": 0.12154708665734404,
+      "status": "success"
+    },
+    {
+      "family": "gamma-071",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -9.205521180205558,
+      "candidate": -9.26922236913072,
+      "delta": -0.06370118892516174,
+      "status": "success"
+    },
+    {
+      "family": "gamma-071",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -8.968047820719512,
+      "candidate": -8.819828436253383,
+      "delta": 0.14821938446612926,
+      "status": "success"
+    },
+    {
+      "family": "gamma-074",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -7.431540244780531,
+      "candidate": -7.5764868352603045,
+      "delta": -0.14494659047977354,
+      "status": "success"
+    },
+    {
+      "family": "gamma-074",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -8.104167651536963,
+      "candidate": -7.801342482530828,
+      "delta": 0.30282516900613565,
+      "status": "success"
+    },
+    {
+      "family": "gamma-075",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -8.746892159218811,
+      "candidate": -8.866545979188345,
+      "delta": -0.11965381996953361,
+      "status": "success"
+    },
+    {
+      "family": "gamma-075",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -7.911384268924294,
+      "candidate": -7.786811253668148,
+      "delta": 0.12457301525614639,
+      "status": "success"
+    },
+    {
+      "family": "gamma-078",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -9.582559855845178,
+      "candidate": -9.620306782254664,
+      "delta": -0.03774692640948629,
+      "status": "success"
+    },
+    {
+      "family": "gamma-078",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -10.083953123867209,
+      "candidate": -9.750079966623192,
+      "delta": 0.33387315724401745,
+      "status": "success"
+    },
+    {
+      "family": "gamma-079",
+      "generator": "WAG",
+      "heldout_sites": 120,
+      "baseline": -8.325425710254292,
+      "candidate": -8.319504677401573,
+      "delta": 0.005921032852718611,
+      "status": "success"
+    },
+    {
+      "family": "gamma-079",
+      "generator": "family_tilted",
+      "heldout_sites": 120,
+      "baseline": -8.779854794155915,
+      "candidate": -8.612642988807185,
+      "delta": 0.16721180534872992,
+      "status": "success"
+    },
+    {
+      "family": "gamma-082",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -8.37498382533848,
+      "candidate": -8.468320119904767,
+      "delta": -0.09333629456628678,
+      "status": "success"
+    },
+    {
+      "family": "gamma-082",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -8.519378540518185,
+      "candidate": -8.060727481514029,
+      "delta": 0.4586510590041559,
+      "status": "success"
+    },
+    {
+      "family": "gamma-083",
+      "generator": "WAG",
+      "heldout_sites": 48,
+      "baseline": -9.82172703113953,
+      "candidate": -9.892821787308353,
+      "delta": -0.07109475616882399,
+      "status": "success"
+    },
+    {
+      "family": "gamma-083",
+      "generator": "family_tilted",
+      "heldout_sites": 48,
+      "baseline": -10.414352537663087,
+      "candidate": -9.990270615535755,
+      "delta": 0.424081922127332,
+      "status": "success"
+    }
+  ]
+}

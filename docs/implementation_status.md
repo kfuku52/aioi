@@ -1,3 +1,12 @@
+## Family-specific amino-acid frequencies screen (2026-11-14)
+
+All 48 fixed-tree development conditions produced finite held-out scores.
+Using family-specific frequencies improved the mean by 0.237 nat/site
+under family composition shifts and reduced it by 0.053 nat/site under
+ordinary WAG. The ordinary WAG loss exceeded the registered 0.03 limit.
+The candidate stopped at the development screen.
+[Design, results and replay](aa_family_frequencies_20261114.md).
+
 ## Streaming SHA-256 for input provenance (2026-11-14)
 
 Input hashing now uses a fixed 64 KiB buffer. The 144 paired-process
