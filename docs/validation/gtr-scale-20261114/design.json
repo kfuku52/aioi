@@ -1,0 +1,7 @@
+{
+  "baseline_commit":"637f147",
+  "reproduction":"Equal GTR exchangeabilities 7.5e-320 give Q diagonals -1.000087842586 and change log likelihood by 0.000529 on the example alignment. At 5e-324 the CLI exits 4. Multiplying all exchangeabilities by a common positive factor is mathematically redundant.",
+  "candidate":"When the maximum of six positive finite GTR exchangeabilities is at most 16 times the smallest positive normal double, scale all of them by a common power of two before multiplying by frequencies. Preserve original reported values and all computations for ordinary magnitudes. No change to HKY or to ML optimizer policy.",
+  "gate":"Unit and CLI checks require finite unit-mean Q, same Q and likelihood as an exactly proportional ordinary vector on subnormal positive inputs, plus comparison with independently built normalized Q and matrix-exponential pruning for unequal frequencies and ratios. Invalid nonpositive inputs still rejected. All 102 reference/native checks, targeted ASan/UBSan, standing 560 without scientific changes, and two ordinary paired Gamma/JC replays.",
+  "metrics":"Quantify fixed-state likelihood error and outcomes on frozen numerical conditions. Standing reports wall CPU RSS, all statuses, exact rooted trees and model/score/state/trace."
+}

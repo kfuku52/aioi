@@ -1,3 +1,14 @@
+## Fixed GTR with tiny exchangeabilities (2026-11-14)
+
+Lift the common scale before constructing Q when all six rates are near the
+subnormal range. In the 45-case independent matrix-exponential pruning check,
+the old build failed in six cases and the revised build completed all 45,
+with a maximum log likelihood error of 1.71e-13 nat. The exact power-of-two
+regression, 102 reference-enabled Release tests, three ASan/UBSan tests and
+560 fresh standing runs passed. All 336 native standing outputs retained
+the same scores, trees, reconciliation, traces and input hashes.
+[Design and evidence](gtr_small_exchangeabilities_20261114.md).
+
 ## Buffered UTF-8 input reads (2026-11-14)
 
 Input text now uses buffered reads and a capped initial size hint for regular

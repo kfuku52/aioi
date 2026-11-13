@@ -396,11 +396,25 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
     double sum=0;for(double f:s.frequencies) {if(!(f>0&&std::isfinite(f))) invalid("State frequencies must be finite and positive");sum+=f;}
     if(std::abs(sum-1)>1e-10) invalid("State frequencies must sum to one");
     if(!(p.kappa>0&&std::isfinite(p.kappa))) invalid("Kappa must be finite and positive");
+    int exchangeability_shift=0;
+    if(model.base=="GTR") {
+        for(double r:p.exchangeabilities)
+            if(!(r>0&&std::isfinite(r))) invalid("Exchangeabilities must be finite and positive");
+        const double largest=*std::max_element(p.exchangeabilities.begin(),p.exchangeabilities.end());
+        if(largest<=16*std::numeric_limits<double>::min()) {
+            // A common scale cancels in unit-mean normalization. Lift tiny
+            // rates before multiplying by frequencies to retain their ratios.
+            exchangeability_shift=-std::ilogb(largest);
+        }
+    }
     s.q.assign(16,0);std::size_t pair=0;
     for(std::size_t i=0;i<4;++i) for(std::size_t j=i+1;j<4;++j) {
         double r=1;
         if(model.base=="HKY") r=((i==0&&j==2)||(i==1&&j==3))?p.kappa:1;
-        else if(model.base=="GTR") r=p.exchangeabilities[pair];
+        else if(model.base=="GTR") {
+            r=p.exchangeabilities[pair];
+            if(exchangeability_shift) r=std::scalbn(r,exchangeability_shift);
+        }
         else if(model.base!="JC") unsupported("Undefined DNA substitution model: "+model.base);
         ++pair;if(!(r>0&&std::isfinite(r))) invalid("Exchangeabilities must be finite and positive");
         s.q[i*4+j]=r*s.frequencies[j];s.q[j*4+i]=r*s.frequencies[i];

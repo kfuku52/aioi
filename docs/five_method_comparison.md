@@ -1,3 +1,22 @@
+## GTRの極小交換可能性の数値修正後（2026-11-14）
+
+20独立家族・112入力で5手法を再実行し、全560件が成功した。
+partial・failed・timeout・missing・再利用は各0。樹とRF、aioi 336件の
+尤度・調停・探索軌跡・入力ハッシュが前の実行物と一致した。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1789 | 11.26 |
+| GeneRax DTL | .0981 | .1856 | 11.30 |
+| aioi DL | .1336 | .2676 | 6.61 |
+| aioi DTL | .1046 | .2768 | 6.60 |
+| aioi DTLX | .0866 | .8697 | 8.14 |
+
+表は家族均等平均。極小GTRの数値精度は独立の固定樹比較で測定した。
+[比較図](validation/gtr-scale-20261114/standing-five-methods.png) ·
+[監査](validation/gtr-scale-20261114/standing-audit.json) ·
+[家族別の計測値](validation/gtr-scale-20261114/standing-observations.json.gz)
+
 ## UTF-8入力読み込みの高速化後（2026-11-14）
 
 20独立家族・112入力で5手法を再実行し、全560件が成功した。

@@ -94,6 +94,17 @@ void sequence_tests() {
         double mean=0;for(std::size_t i=0;i<s.rates.size();++i) {expect(s.rates[i]>0,"Extreme gamma rates positive");if(i) expect(s.rates[i]>=s.rates[i-1],"Gamma rates ordered");mean+=s.rates[i]*s.weights[i];}close(mean,1,1e-12,"Extreme gamma mean");
     }
     for(double time:{1e3,1e16}) {const auto p_large=jc.transition(time);for(double probability:p_large) close(probability,.25,1e-12,"Long-branch stationary limit");}
+
+    const auto gtr=aioi::parse_model("GTR",aioi::Datatype::dna);
+    aioi::SubstitutionParameters ordinary;
+    ordinary.frequencies={.125,.125,.25,.5};
+    ordinary.exchangeabilities={1.,2.,3.,4.,5.,6.};
+    const auto expected=aioi::make_substitution(gtr,aioi::Datatype::dna,ordinary);
+    auto tiny=ordinary;
+    for(auto& rate:tiny.exchangeabilities) rate*=std::numeric_limits<double>::denorm_min();
+    const auto rescaled=aioi::make_substitution(gtr,aioi::Datatype::dna,tiny);
+    expect(rescaled.q==expected.q,"GTR common subnormal scale preserves Q");
+    expect(rescaled.transition(.3)==expected.transition(.3),"GTR common subnormal scale preserves transition");
 }
 void dtl_tests() {
     const auto one=aioi::parse_newick("S;",true);std::map<std::string,std::string> mapping;for(char c='a';c<='f';++c) mapping[std::string(1,c)]="S";
