@@ -1,3 +1,24 @@
+## aioi 0.1.34-dev の公開前比較（2026-11-14）
+
+20独立家族の112入力を5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。バージョン表記をそろえた
+照合で、すべての樹とRF、およびaioi 336件の尤度・調停・探索軌跡・入力
+ハッシュが、版番号更新前の `4175855` と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .1832 | 11.27 |
+| GeneRax DTL | .0981 | .1924 | 11.31 |
+| aioi DL | .1336 | .2709 | 6.65 |
+| aioi DTL | .1046 | .2795 | 6.66 |
+| aioi DTLX | .0866 | .8805 | 8.22 |
+
+表は家族均等平均。wallは公開前の実測値で、直前の測定より全手法で短かった。
+[比較図](validation/aioi-0.1.34-delivery-20261114/standing-five-methods.png) ·
+[監査](validation/aioi-0.1.34-delivery-20261114/standing-audit.json) ·
+[家族別の計測値](validation/aioi-0.1.34-delivery-20261114/standing-observations.json.gz)
+
 ## 時間付き種樹のメタデータ出力を省メモリ化した後（2026-11-14）
 
 20独立家族の112入力を5手法で再実行し、各112件、計560件が成功した。

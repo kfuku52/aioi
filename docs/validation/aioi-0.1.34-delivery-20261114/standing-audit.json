@@ -1,0 +1,22 @@
+{
+  "scientific_baseline": "4175855f2b0f98c66ea4a70b3cc5be7cbfebd826",
+  "publication_base": "09a30088e20b89c5ea366101fed642ca95562404",
+  "actual_binary_sha256": "3b5f26a9e82279dde5388591ecf453a606e22e044fabc871634cea744c5b7cf3",
+  "protocol_sha256": "213602e3791ea738e3fefbe8504f6c093b339c3a2be70583d6560ba0939f69d9",
+  "source_manifest_sha256": "870f23b8291aabb0934615f2ed45f06d274b2aa913c209a9f6480c3f6920678c",
+  "statuses": {
+    "success": 560
+  },
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "checksummed_inventories": 560,
+  "native_science_and_input_hashes_exact": 336,
+  "version_field_only_normalized_for_trace_and_document": true,
+  "original_spec_verified_files": 21,
+  "reused": 0
+}

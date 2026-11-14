@@ -1,3 +1,17 @@
+## Numerical corrections and efficiency delivery (0.1.34-dev, 2026-11-14)
+
+This version includes the dated reconciliation memory reductions, input and
+serialization optimizations, and fixes for extreme dated, GTR and FreeRate
+parameters. The delivery entrypoint passed 81/81 native Release tests, 102/102
+reference-enabled tests, the installed version contract and 81/81 macOS
+ASan/UBSan tests. The macOS safety run used leak detection off. All 21 original
+specification hashes matched. All 560 fresh standing runs succeeded, with
+scientific output and input hashes matching in 336 native rows after
+accounting for the version field in documents and traces.
+[Release checks](validation/aioi-0.1.34-delivery-20261114/delivery.json) ·
+[Safety checks](validation/aioi-0.1.34-delivery-20261114/safety.json) ·
+[Standing comparison](five_method_comparison.md)
+
 ## Dated species metadata serialization (2026-11-14)
 
 Merge sorted clades of tip IDs and reuse each escaped label. All 120 independent
