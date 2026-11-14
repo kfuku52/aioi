@@ -5,6 +5,7 @@
 #include <cmath>
 #include <iomanip>
 #include <functional>
+#include <iterator>
 #include <locale>
 #include <set>
 #include <sstream>
@@ -130,13 +131,45 @@ ValidationReport validate_inputs(const ValidationOptions& options) {
     return result;
 }
 std::string time_metadata_json(const TimeMetadata& t,const Tree& tree) {
-    std::vector<std::vector<std::string>> clades(tree.nodes.size());
-    std::function<void(NodeId)> labels=[&](NodeId id) {if(tree.nodes[id].leaf()) clades[id]={tree.nodes[id].label};else for(auto c:tree.nodes[id].children) {labels(c);clades[id].insert(clades[id].end(),clades[c].begin(),clades[c].end());}std::sort(clades[id].begin(),clades[id].end());};labels(tree.root);
-    auto branch_id=[&](NodeId id) {std::string key="species:[";for(std::size_t j=0;j<clades[id].size();++j) {if(j) key+=",";key+=json_string(clades[id][j]);}return key+"]";};
+    std::vector<std::vector<NodeId>> clades(tree.nodes.size());
+    std::vector<std::string> escaped(tree.nodes.size());
+    const auto by_label=[&](NodeId left,NodeId right) {return tree.nodes[left].label<tree.nodes[right].label;};
+    auto collect=[&](auto&& self,NodeId id)->void {
+        const auto& node=tree.nodes[id];
+        auto& clade=clades[id];
+        if(node.leaf()) {
+            clade.push_back(id);
+            escaped[id]=json_string(json_string(node.label));
+            return;
+        }
+        std::size_t count=0;
+        for(auto child:node.children) {self(self,child);count+=clades[child].size();}
+        clade.reserve(count);
+        if(node.children.size()==2) {
+            const auto& left=clades[node.children[0]];
+            const auto& right=clades[node.children[1]];
+            std::merge(left.begin(),left.end(),right.begin(),right.end(),std::back_inserter(clade),by_label);
+        } else {
+            for(auto child:node.children) clade.insert(clade.end(),clades[child].begin(),clades[child].end());
+            std::sort(clade.begin(),clade.end(),by_label);
+        }
+    };
+    collect(collect,tree.root);
     std::ostringstream out;
     out.imbue(std::locale::classic());
     out<<std::setprecision(17)<<"{\"source\":"<<json_string(t.source)<<",\"unit_label\":"<<json_string(t.unit_label)<<",\"original_units_per_internal_unit\":"<<t.scale<<",\"stem_original\":"<<t.stem<<",\"stem_internal\":"<<t.stem/t.scale<<",\"node_ages\":[";
-    for(NodeId i=0;i<t.ages.size();++i) {if(i) out<<",";out<<"{\"node_index\":"<<i<<",\"branch_id\":"<<json_string(branch_id(i))<<",\"input_label\":"<<json_string(tree.nodes[i].label)<<",\"age_original\":"<<t.ages[i]<<",\"age_internal\":"<<t.ages[i]/t.scale<<"}";}
+    for(NodeId i=0;i<t.ages.size();++i) {
+        if(i) out<<',';
+        out<<"{\"node_index\":"<<i<<",\"branch_id\":\"species:[";
+        for(std::size_t j=0;j<clades[i].size();++j) {
+            if(j) out<<',';
+            const auto& label=escaped[clades[i][j]];
+            // The quoted branch ID contains a JSON list. Omit the outer
+            // quotes from each already escaped list element.
+            out.write(label.data()+1,static_cast<std::streamsize>(label.size()-2));
+        }
+        out<<"]\",\"input_label\":"<<json_string(tree.nodes[i].label)<<",\"age_original\":"<<t.ages[i]<<",\"age_internal\":"<<t.ages[i]/t.scale<<'}';
+    }
     out<<"],\"epochs_original\":[";for(std::size_t i=0;i<t.epochs.size();++i) {if(i) out<<",";out<<t.epochs[i];}return out.str()+"]}";
 }
 std::string validation_json(const ValidationReport& report) {

@@ -1,3 +1,14 @@
+## Dated species metadata serialization (2026-11-14)
+
+Merge sorted clades of tip IDs and reuse each escaped label. All 120 independent
+trees matched the baseline bytes and the clade and time fields verified in
+Python. In skewed 480-tip and 1,536-tip native trees, median paired CPU ratios
+were .351 and .388 and peak RSS ratios were .757 and .816. The dated CLI and
+both ordinary searches matched. Release/reference passed 102/102 and targeted
+ASan/UBSan passed 2/2. All 560 fresh standing runs passed, with exact science
+and input hashes for all 336 native runs.
+[Validation and measurements](time_metadata_clades_20261114.md).
+
 ## Dated loss with subnormal detection (2026-11-14)
 
 Carry observed tip detection in the log scale for loss-only models and use

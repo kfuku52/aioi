@@ -1,0 +1,7 @@
+{
+  "baseline": "b7378d7",
+  "development": "1700-tip native ladder with distinct 23-byte labels, metadata JSON 39,515,675 bytes, 193.06 MiB RSS and around .31 CPU seconds once. Current code retains label string copies per clade, sorts them and re-escapes the same labels for each ancestor.",
+  "candidate": "Use sorted leaf NodeIds to represent each clade and cache each tip's double-escaped label for the nested JSON identifier. Merge two sorted children, retain general sort for other arities, and stream the branch ID directly. Keep order by raw labels, exact JSON bytes and public shape.",
+  "independent": "Seed 22804019, 120 generated species trees with 1–64 tips, explicit ages and escaped punctuation, controls, multibyte labels, scientific notation, shuffled node indices, and arity 2–4 in native API. Independently traverse structure and verify exact branch IDs and time fields using Python JSON. Timing six alternating pairs following one warmup per case: balanced 256 and 2048, skewed 480 and 1536 (native API above parser depth); run each batch 160/14/18/2 times respectively, record actual CPU/wall/RSS. Ordinary two search replays and one dated CLI evaluate exact.",
+  "gate": "All correctness bytes match. Median paired CPU and peak RSS ratios <=.85 for skewed 480 and 1536. No >5% CPU or >8% RSS increase for balanced workloads; small RSS noise gets explicitly disclosed. Release/reference, targeted ASan, fresh standing 560 and scientific output/inventory audit on adoption."
+}

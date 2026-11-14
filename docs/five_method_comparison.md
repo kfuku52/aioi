@@ -1,3 +1,24 @@
+## 時間付き種樹のメタデータ出力を省メモリ化した後（2026-11-14）
+
+20独立家族の112入力を5手法で再実行し、各112件、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .4279 | 11.29 |
+| GeneRax DTL | .0981 | .4309 | 11.34 |
+| aioi DL | .1336 | .3644 | 6.70 |
+| aioi DTL | .1046 | .3737 | 6.72 |
+| aioi DTLX | .0866 | 1.1123 | 8.30 |
+
+表は家族均等平均。時間付き種樹の出力処理は別に計測した。
+[比較図](validation/time-metadata-clades-20261114/standing-five-methods.png) ·
+[監査](validation/time-metadata-clades-20261114/standing-audit.json) ·
+[家族別の計測値](validation/time-metadata-clades-20261114/standing-observations.json.gz) ·
+[出力処理の計測](time_metadata_clades_20261114.md)
+
 ## 時間付き調停の損失と極小検出率を修正後（2026-11-14）
 
 20独立家族の112入力を5手法で再実行し、計560件が成功した。

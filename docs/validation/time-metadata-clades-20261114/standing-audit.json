@@ -1,0 +1,19 @@
+{
+  "baseline_commit": "b7378d7",
+  "baseline_artifact": "/tmp/aioi-overnight-20261114.KixkwHd0/dated-subnormal-leaf/standing",
+  "actual_binary_sha256": "b68e8c37f6806bb31101352480d197cb084665a118adfbccf3fd4d24a17daf12",
+  "protocol_sha256": "3eeb20a4e77f4021097685949d9c96fd5494f2391f8e4ea3181ac17495409c55",
+  "statuses": {
+    "success": 560
+  },
+  "native_science_and_input_hashes_exact": 336,
+  "checksummed_inventories": 560,
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "reused": 0
+}

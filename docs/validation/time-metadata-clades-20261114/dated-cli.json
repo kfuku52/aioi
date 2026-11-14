@@ -1,0 +1,452 @@
+{
+  "before": {
+    "exit": 0,
+    "wall": 0.2897461662068963,
+    "cpu": 0.015593,
+    "rss": 4227072,
+    "science": {
+      "time_metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 1,
+        "stem_original": 0.25,
+        "stem_internal": 0.25,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B,1\",\"C\"]",
+            "input_label": "ROOT",
+            "age_original": 1,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\",\"B,1\"]",
+            "input_label": "AB",
+            "age_original": 0.25,
+            "age_internal": 0.25
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 3,
+            "branch_id": "species:[\"B,1\"]",
+            "input_label": "B,1",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 4,
+            "branch_id": "species:[\"C\"]",
+            "input_label": "C",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          0.25,
+          1,
+          1.25
+        ]
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -28.656190817327463,
+        "log_reconciliation": -3.702588477937603,
+        "log_ascertainment_correction": 0.12395633859679316,
+        "log_parameter_prior": 0,
+        "objective_value": -32.358779295265066,
+        "objective_kind": "joint_tree_ml"
+      },
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTLX",
+        "dtl_mode": "dated",
+        "discordance_model": "X1",
+        "eta": 0.35,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "time",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "rates_per_time",
+          "duplication": 0.25,
+          "transfer": 0.125,
+          "loss": 0.375
+        }
+      },
+      "outputs": {
+        "gene_tree_newick": "('c':0.25,('a':0.10000000000000001,'b':0.20000000000000001):0.10000000000000001);",
+        "latent_tree": null,
+        "representative_reconciliation": null,
+        "reconciliation_document": null
+      },
+      "numerical_reconciliation": {
+        "method": "RK4_cubic_Hermite_branch_time_integral",
+        "time_samples": 253,
+        "stored_species_time_states": 1265,
+        "active_species_time_states": 506,
+        "max_step_internal": 0.005,
+        "hazard_step_ceiling": 0.025,
+        "event_count_truncation": false,
+        "finite_process_condition": "finite_horizon_finite_nonnegative_rates",
+        "rates_internal": {
+          "duplication": 0.25,
+          "transfer": 0.125,
+          "loss": 0.375
+        },
+        "epochs": [
+          {
+            "low_internal": 0,
+            "high_internal": 0.25,
+            "steps": 50,
+            "branches": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "low_internal": 0.25,
+            "high_internal": 1,
+            "steps": 150,
+            "branches": [
+              1,
+              4
+            ]
+          },
+          {
+            "low_internal": 1,
+            "high_internal": 1.25,
+            "steps": 50,
+            "branches": [
+              0
+            ]
+          }
+        ]
+      },
+      "event_inference": null,
+      "inputs": {
+        "species_tree": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/species.nwk",
+          "sha256": "265a3e210cabc601f65e631649c737327f73cb33b420483216129258f2f430f0"
+        },
+        "gene_tree": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/gene.nwk",
+          "sha256": "be4571c47324ce9281c106aa8484e06d4667b9f4f13e51c04b2cc1caabd48870"
+        },
+        "alignment": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/alignment.fa",
+          "sha256": "77e76d518d7a17b2aa913aa1d3da67930adf08dd6fad0667b9380fb4cef8cd72"
+        },
+        "mapping": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/mapping.tsv",
+          "sha256": "9cd547830048c578093b545a630c5219cc2eaa4c71678fd8c072e48e944586bc"
+        },
+        "species_quality": null,
+        "dtl_parameters": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/rates.json",
+          "sha256": "41f32062f1d497452915c8eafc17ebedbda32cfe04dce40750fb0ce90bd8359d"
+        }
+      },
+      "search": {
+        "seed": 0,
+        "exhaustive": false,
+        "stop_reason": "fixed-tree-evaluation",
+        "evaluations": 1,
+        "accepted_moves": 0,
+        "branch_updates": 0,
+        "rounds": 0,
+        "root_search_mode": "fixed",
+        "root_scan": "all_edges_when_enabled",
+        "topology_moves": "none",
+        "spr_radius": 0,
+        "candidate_refinements": 8,
+        "root_moves": 0,
+        "spr_moves": 0,
+        "root_candidates": 0,
+        "root_eta_profile_enabled": false,
+        "root_eta_evaluations": 0,
+        "topology_candidates": 0,
+        "stall_rescue_candidates": 0,
+        "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+        "local_msc_selected_extra": 0,
+        "local_msc_selection_rounds": 0,
+        "local_msc_profile_evaluations_charged": 0,
+        "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+        "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+        "parameter_warmup_round_cap": 5,
+        "final_verification_evaluations": 1,
+        "cache": "full_time_function_recomputation_no_inside_cache",
+        "branch_trial_bounds": [
+          0,
+          10
+        ],
+        "initialized_branches": 0
+      }
+    }
+  },
+  "after": {
+    "exit": 0,
+    "wall": 0.3425408750772476,
+    "cpu": 0.017832,
+    "rss": 4325376,
+    "science": {
+      "time_metadata": {
+        "source": "ultrametric-time-branches",
+        "unit_label": "relative-time",
+        "original_units_per_internal_unit": 1,
+        "stem_original": 0.25,
+        "stem_internal": 0.25,
+        "node_ages": [
+          {
+            "node_index": 0,
+            "branch_id": "species:[\"A\",\"B,1\",\"C\"]",
+            "input_label": "ROOT",
+            "age_original": 1,
+            "age_internal": 1
+          },
+          {
+            "node_index": 1,
+            "branch_id": "species:[\"A\",\"B,1\"]",
+            "input_label": "AB",
+            "age_original": 0.25,
+            "age_internal": 0.25
+          },
+          {
+            "node_index": 2,
+            "branch_id": "species:[\"A\"]",
+            "input_label": "A",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 3,
+            "branch_id": "species:[\"B,1\"]",
+            "input_label": "B,1",
+            "age_original": 0,
+            "age_internal": 0
+          },
+          {
+            "node_index": 4,
+            "branch_id": "species:[\"C\"]",
+            "input_label": "C",
+            "age_original": 0,
+            "age_internal": 0
+          }
+        ],
+        "epochs_original": [
+          0,
+          0.25,
+          1,
+          1.25
+        ]
+      },
+      "scores": {
+        "feasible": true,
+        "log_sequence": -28.656190817327463,
+        "log_reconciliation": -3.702588477937603,
+        "log_ascertainment_correction": 0.12395633859679316,
+        "log_parameter_prior": 0,
+        "objective_value": -32.358779295265066,
+        "objective_kind": "joint_tree_ml"
+      },
+      "model": {
+        "datatype": "dna",
+        "substitution": "JC",
+        "parameter_mode": "fixed",
+        "criterion": "ml",
+        "x_penalty": 0,
+        "eta_penalty_formula": "-lambda*eta_unnormalized",
+        "frequencies": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "exchangeabilities": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "kappa": 2,
+        "gamma_shape": 1,
+        "invariant_fraction": 0,
+        "category_rates": [
+          1
+        ],
+        "category_weights": [
+          1
+        ],
+        "reconciliation": "DTLX",
+        "dtl_mode": "dated",
+        "discordance_model": "X1",
+        "eta": 0.35,
+        "observation_mode": "complete-assumption",
+        "ascertainment": "at-least-one",
+        "species_units": "time",
+        "coalescent_lengths_used": false,
+        "origin": {
+          "mode": "uniform",
+          "includes_root_ancestor_branch": true
+        },
+        "dtl_parameters": {
+          "semantics": "rates_per_time",
+          "duplication": 0.25,
+          "transfer": 0.125,
+          "loss": 0.375
+        }
+      },
+      "outputs": {
+        "gene_tree_newick": "('c':0.25,('a':0.10000000000000001,'b':0.20000000000000001):0.10000000000000001);",
+        "latent_tree": null,
+        "representative_reconciliation": null,
+        "reconciliation_document": null
+      },
+      "numerical_reconciliation": {
+        "method": "RK4_cubic_Hermite_branch_time_integral",
+        "time_samples": 253,
+        "stored_species_time_states": 1265,
+        "active_species_time_states": 506,
+        "max_step_internal": 0.005,
+        "hazard_step_ceiling": 0.025,
+        "event_count_truncation": false,
+        "finite_process_condition": "finite_horizon_finite_nonnegative_rates",
+        "rates_internal": {
+          "duplication": 0.25,
+          "transfer": 0.125,
+          "loss": 0.375
+        },
+        "epochs": [
+          {
+            "low_internal": 0,
+            "high_internal": 0.25,
+            "steps": 50,
+            "branches": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "low_internal": 0.25,
+            "high_internal": 1,
+            "steps": 150,
+            "branches": [
+              1,
+              4
+            ]
+          },
+          {
+            "low_internal": 1,
+            "high_internal": 1.25,
+            "steps": 50,
+            "branches": [
+              0
+            ]
+          }
+        ]
+      },
+      "event_inference": null,
+      "inputs": {
+        "species_tree": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/species.nwk",
+          "sha256": "265a3e210cabc601f65e631649c737327f73cb33b420483216129258f2f430f0"
+        },
+        "gene_tree": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/gene.nwk",
+          "sha256": "be4571c47324ce9281c106aa8484e06d4667b9f4f13e51c04b2cc1caabd48870"
+        },
+        "alignment": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/alignment.fa",
+          "sha256": "77e76d518d7a17b2aa913aa1d3da67930adf08dd6fad0667b9380fb4cef8cd72"
+        },
+        "mapping": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/mapping.tsv",
+          "sha256": "9cd547830048c578093b545a630c5219cc2eaa4c71678fd8c072e48e944586bc"
+        },
+        "species_quality": null,
+        "dtl_parameters": {
+          "path": "/tmp/aioi-overnight-20261114.KixkwHd0/time-metadata-clades/dated-cli/rates.json",
+          "sha256": "41f32062f1d497452915c8eafc17ebedbda32cfe04dce40750fb0ce90bd8359d"
+        }
+      },
+      "search": {
+        "seed": 0,
+        "exhaustive": false,
+        "stop_reason": "fixed-tree-evaluation",
+        "evaluations": 1,
+        "accepted_moves": 0,
+        "branch_updates": 0,
+        "rounds": 0,
+        "root_search_mode": "fixed",
+        "root_scan": "all_edges_when_enabled",
+        "topology_moves": "none",
+        "spr_radius": 0,
+        "candidate_refinements": 8,
+        "root_moves": 0,
+        "spr_moves": 0,
+        "root_candidates": 0,
+        "root_eta_profile_enabled": false,
+        "root_eta_evaluations": 0,
+        "topology_candidates": 0,
+        "stall_rescue_candidates": 0,
+        "branch_optimizer": "single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE",
+        "local_msc_selected_extra": 0,
+        "local_msc_selection_rounds": 0,
+        "local_msc_profile_evaluations_charged": 0,
+        "candidate_shortlist": "joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8",
+        "parameter_schedule": "initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml",
+        "parameter_warmup_round_cap": 5,
+        "final_verification_evaluations": 1,
+        "cache": "full_time_function_recomputation_no_inside_cache",
+        "branch_trial_bounds": [
+          0,
+          10
+        ],
+        "initialized_branches": 0
+      }
+    }
+  }
+}
