@@ -1,3 +1,15 @@
+## Dated loss with subnormal detection (2026-11-14)
+
+Carry observed tip detection in the log scale for loss-only models and use
+analytic epoch survival for subnormal ascertainment. The independent confirmation
+matched the analytic scores and rounded probabilities in 120/120 cases, compared
+with 12/120 for the baseline. Both panels' 48 ordinary cases, 140 zero-rate
+controls and two ordinary searches matched. Release/reference passed 102/102
+and targeted ASan/UBSan passed 2/2 after aligning the new unit test tolerance
+with the registered integration tolerance. All 560 fresh standing runs succeeded
+with exact scientific outputs and input hashes on all 336 native runs.
+[Validation and reproduction](dated_subnormal_leaf_20261114.md).
+
 ## Numeric locale in input validation JSON (2026-11-14)
 
 Serialize validation reports and time metadata with the classic C++ locale.

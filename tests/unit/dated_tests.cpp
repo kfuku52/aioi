@@ -86,6 +86,11 @@ void rare_ascertainment() {
     const aioi::DatedDtl single(s,t,quality(s,minimum),{{"a","S"}},{0,0,0},"uniform",true);
     close(single.ascertainment_probability(),minimum,0,"Smallest positive uniform observation probability");
     close(single.evaluate(g).log_likelihood,0,2e-12,"Smallest positive detection conditions a singleton");
+    const aioi::DatedDtl loss_only(s,t,quality(s,minimum),{{"a","S"}},{0,0,1},"uniform",true,.02);
+    const auto lost=loss_only.evaluate(g);
+    const double log_observed=std::log(minimum)+std::log(-std::expm1(-t.stem)/t.stem);
+    close(lost.log_unconditional,log_observed,1e-7,"Loss-only singleton integrates subnormal detection before rescaling");
+    close(lost.log_likelihood,0,1e-7,"Loss-only singleton conditions on the same observation probability");
     for(const auto origin:{"crown","uniform"}) for(const auto rho:{1e-8,1e-18,1e-200}) {
         for(const auto rates:std::vector<aioi::DtlParameters>{{0,0,0},{.7,0,.2},{.3,0,.3},{.2,0,.7}}) {
             const auto nonempty=[&](double x) {

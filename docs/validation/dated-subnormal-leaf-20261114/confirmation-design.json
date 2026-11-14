@@ -1,0 +1,5 @@
+{
+  "seed": 713168209,
+  "candidate": "Source as of the Release build after replacing the scaled complementary loss-only RK4 integration with its closed-form exponential. Initial candidate and rows preserved separately.",
+  "test": "Fresh 120 loss-only rare-detection cases with the original generator and unchanged analytic and rounding criteria, plus 24 new ordinary controls. No source tuning using this confirmation."
+}

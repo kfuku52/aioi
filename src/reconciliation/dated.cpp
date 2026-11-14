@@ -95,9 +95,10 @@ struct DatedDtl::Impl {
         z=1-origin_value(e);
         if(!(z>=-1e-12&&z<=1+1e-12)) throw Error(ExitCode::numerical,"Dated ascertainment probability outside [0,1]");
         const double detection_scale=*std::max_element(rho.begin(),rho.end());
-        if(origin=="uniform"&&hazard==0&&detection_scale>0&&
+        if(rates.duplication==0&&rates.transfer==0&&
+           (rates.loss>0||origin=="uniform")&&detection_scale>0&&
            detection_scale<std::numeric_limits<double>::min()) {
-            const double scaled_probability=scaled_zero_rate_nonempty(detection_scale);
+            const double scaled_probability=scaled_loss_only_nonempty(detection_scale);
             z=scaled_probability*detection_scale;
             log_z=std::log(scaled_probability)+std::log(detection_scale);
         } else {
@@ -117,22 +118,30 @@ struct DatedDtl::Impl {
     void store(std::vector<double>& out,std::size_t k,const std::vector<double>& v,const std::vector<double>& d) const {
         for(NodeId id=0;id<n;++id) {out[2*n*k+id]=v[id];out[2*n*k+n+id]=d[id];}
     }
-    double scaled_zero_rate_nonempty(double scale) const {
-        // With zero event rates the nonempty probability is constant on each
-        // branch. Accumulate descendant detection before weighting by time.
+    double scaled_loss_only_nonempty(double scale) const {
+        // Follow survival within each epoch and combine descendant
+        // observations at speciation on the same detection scale.
         std::vector<double> nonempty(n);
-        for(auto id:order) {
-            const auto& children=species.nodes[id].children;
-            if(children.empty()) nonempty[id]=rho[id]/scale;
-            else {
-                const double left=nonempty[children[0]],right=nonempty[children[1]];
-                nonempty[id]=left+(1-left*scale)*right;
-            }
-        }
         long double sum=0,volume=0;
-        for(const auto& ep:epochs) for(auto id:ep.active) {
-            sum+=static_cast<long double>(ep.duration)*nonempty[id];
-            volume+=ep.duration;
+        for(const auto& ep:epochs) {
+            for(auto id:order) if(age[id]==ep.low) {
+                const auto& children=species.nodes[id].children;
+                if(children.empty()) nonempty[id]=rho[id]/scale;
+                else {
+                    const double left=nonempty[children[0]],right=nonempty[children[1]];
+                    nonempty[id]=left+(1-left*scale)*right;
+                }
+            }
+            if(origin=="crown"&&ep.offset==crown_sample) return nonempty[species.root];
+            const double exposure=ep.duration*rates.loss;
+            const double survival=std::exp(-exposure);
+            const long double integral=static_cast<long double>(ep.duration)*
+                (exposure>0?-std::expm1(-exposure)/exposure:1.);
+            for(auto id:ep.active) {
+                sum+=integral*nonempty[id];
+                volume+=ep.duration;
+                nonempty[id]*=survival;
+            }
         }
         return static_cast<double>(sum/volume);
     }
@@ -249,7 +258,7 @@ struct DatedDtl::Impl {
         }
         return out;
     }
-    std::vector<double> inside(const std::string* sp,const Inside* u,const Inside* v) const {
+    std::vector<double> inside(const std::string* sp,const Inside* u,const Inside* v,bool unit_detection=false) const {
         std::vector<double> out(2*n*samples),current(n,0);
         std::vector<double> ev(n),uv(n),vv(n);
         for(const auto& ep:epochs) {
@@ -257,7 +266,7 @@ struct DatedDtl::Impl {
             // of simultaneous binary speciations without positive-duration edges.
             for(auto id:order) if(age[id]==ep.low) {
                 const auto& c=species.nodes[id].children;
-                if(c.empty()) current[id]=sp&&*sp==species.nodes[id].label?rho[id]:0;
+                if(c.empty()) current[id]=sp&&*sp==species.nodes[id].label?(unit_detection?1:rho[id]):0;
                 else {
                     current[id]=current[c[0]]*at(e,ep.offset,c[1])+at(e,ep.offset,c[0])*current[c[1]];
                     if(u) current[id]+=at(u->values,ep.offset,c[0])*at(v->values,ep.offset,c[1])+at(v->values,ep.offset,c[0])*at(u->values,ep.offset,c[1]);
@@ -303,7 +312,17 @@ struct DatedDtl::Impl {
 DatedDtl::DatedDtl(const Tree& s,const TimeMetadata& t,const QualityResult& q,const std::map<std::string,std::string>& m,DtlParameters p,std::string o,bool c,double step):impl_(std::make_unique<Impl>(s,t,q,m,p,std::move(o),c,step)) {}
 DatedDtl::~DatedDtl()=default;
 Inside DatedDtl::leaf(const std::string& gene) const {
-    const auto& p=*impl_;const auto& sp=p.mapping.at(gene);Inside f;f.counts.assign(p.leaf_index.size(),0);f.counts[p.leaf_index.at(sp)]=1;f.values=p.inside(&sp,nullptr,nullptr);normalize(f,p.n);return f;
+    const auto& p=*impl_;const auto& sp=p.mapping.at(gene);
+    // The leaf recurrence is linear in the observation at its tip. Keep
+    // tiny detection outside the loss-only integration and in the log scale.
+    Inside f;f.counts.assign(p.leaf_index.size(),0);f.counts[p.leaf_index.at(sp)]=1;
+    bool unit_detection=false;
+    if(p.rates.duplication==0&&p.rates.transfer==0&&p.rates.loss>0) {
+        const double detection=p.quality.species.at(sp).detection;
+        unit_detection=detection>0&&detection<std::numeric_limits<double>::min();
+        if(unit_detection) f.log_scale=std::log(detection);
+    }
+    f.values=p.inside(&sp,nullptr,nullptr,unit_detection);normalize(f,p.n);return f;
 }
 Inside DatedDtl::join(const Inside& u,const Inside& v) const {
     const auto& p=*impl_;if(u.values.size()!=2*p.n*p.samples||v.values.size()!=u.values.size()||u.counts.size()!=p.leaf_index.size()||v.counts.size()!=u.counts.size()) invalid("Dated raw join operands have incompatible time or label context");

@@ -1,0 +1,47 @@
+{
+  "singleton": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.019933291000000006,
+      "cpu_seconds": 0.00736,
+      "peak_rss_bytes": 2457600,
+      "scores": null,
+      "error": "aioi: At-least-one ascertainment has zero probability"
+    },
+    "after": {
+      "exit": 0,
+      "wall_seconds": 0.304112625,
+      "cpu_seconds": 0.013048999999999998,
+      "peak_rss_bytes": 3014656,
+      "scores": {
+        "feasible": true,
+        "log_sequence": -11.090354888959125,
+        "log_reconciliation": 1.1368683772161603e-13,
+        "log_ascertainment_correction": 744.8987470667684,
+        "log_parameter_prior": 0,
+        "objective_value": -11.090354888959011,
+        "objective_kind": "joint_tree_ml"
+      },
+      "error": null
+    },
+    "expected_log_likelihood": 0.0
+  },
+  "zero": {
+    "before": {
+      "exit": 2,
+      "wall_seconds": 0.007637791999999977,
+      "cpu_seconds": 0.0032129999999999997,
+      "peak_rss_bytes": 2244608,
+      "scores": null,
+      "error": "aioi: Observed sequence has rho=0 in species A"
+    },
+    "after": {
+      "exit": 2,
+      "wall_seconds": 0.007688083000000012,
+      "cpu_seconds": 0.003895,
+      "peak_rss_bytes": 2260992,
+      "scores": null,
+      "error": "aioi: Observed sequence has rho=0 in species A"
+    }
+  }
+}

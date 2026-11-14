@@ -1,3 +1,24 @@
+## 時間付き調停の損失と極小検出率を修正後（2026-11-14）
+
+20独立家族の112入力を5手法で再実行し、計560件が成功した。
+partial・failed・timeout・missing・再利用は各0。全手法で樹とRFが一致し、
+aioi 336件では尤度・調停・探索軌跡・入力ハッシュも基準版と一致した。
+1スレッド、ML/JC、seed 0、共通wall上限60秒、aioi評価上限50万。
+
+| 手法 | 正規化RF ↓ | wall（秒）↓ | ピークRSS（MiB）↓ |
+|---|---:|---:|---:|
+| GeneRax DL | .1300 | .3980 | 11.29 |
+| GeneRax DTL | .0981 | .3826 | 11.34 |
+| aioi DL | .1336 | .3630 | 6.75 |
+| aioi DTL | .1046 | .3771 | 6.74 |
+| aioi DTLX | .0866 | 1.1506 | 8.23 |
+
+表は家族均等平均。時間付きモデルの精度は別の解析解パネルで評価した。
+[比較図](validation/dated-subnormal-leaf-20261114/standing-five-methods.png) ·
+[監査](validation/dated-subnormal-leaf-20261114/standing-audit.json) ·
+[家族別の計測値](validation/dated-subnormal-leaf-20261114/standing-observations.json.gz) ·
+[解析解の検証](dated_subnormal_leaf_20261114.md)
+
 ## 入力検証JSONの数値書式を固定後（2026-11-14）
 
 20独立家族・112入力を全5手法で再実行し、各112件、計560件が成功した。
