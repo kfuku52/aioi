@@ -4,6 +4,8 @@ The [registered design](design.md) and [report](../../docs/generax_review_trials
 
 ## Reproduction
 
+Use the study snapshot at commit `be4be8a` for the commands below. Its native source matches the measured baseline at `11040f3`, and its trial builders instrument that source before the seed-reuse change.
+
 From the repository root set `BASE` to the original release CMake build with its adjacent verified historical `five-standing` and cache, `SAN` to its ASan/UBSan build, `GR` and `IQ` to the GeneRax and IQ-TREE binaries, `PY` to the benchmark Python, `WORK` to an empty scratch directory, and `OUT` to a new evidence directory. The historical input/cache paths in the standing protocol must resolve and match the recorded hashes. The trial builders use the Apple release archive and its matching main object. Set the existing benchmark Python import paths for AsymmeTree and the environment's single-thread BLAS settings.
 
 ```sh

@@ -1,0 +1,39 @@
+{
+  "publication_base": "11040f3d44022833daa7aa812c499cc0f65880f0",
+  "scientific_baseline": "9bf83990d4f3f3b72fe8177132228f86df9e7241",
+  "version": "0.1.35-dev",
+  "release_sha256": "853d893e44d186c889714382662a8ec6177e156c8f9eb5ce151428f05fcd5f82",
+  "baseline_sha256": "fbbbac063ee305840eb4f7be06c6acb0d4a8e6380a63ef486777fbcdb6e143d5",
+  "verified_inventories": {
+    "previous": 560,
+    "delivery": 560
+  },
+  "statuses": {
+    "success": 560
+  },
+  "methods": {
+    "GeneRax_DL": 112,
+    "GeneRax_DTL": 112,
+    "aioi_DL": 112,
+    "aioi_DTL": 112,
+    "aioi_DTLX": 112
+  },
+  "exact_tree_and_metrics": 560,
+  "exact_native_scientific_reports_and_traces": 336,
+  "compared_report_exclusions": [
+    "arguments",
+    "software_version",
+    "runtime.seconds",
+    "runtime.peak_rss_bytes"
+  ],
+  "trace_exclusion": "software_version",
+  "old_timing_reused": 0,
+  "original_spec_files": 21,
+  "evidence_sha256": {
+    "delivery.json": "672143bb7a04a6de741a3746f175117fab0b571b18326b9f3a35f30411515b29",
+    "safety.json": "8cd0fc2120f8c0d0d3ffe4f86dad04352ebdd644dc023884c6b2e188dc90a749",
+    "standing-protocol.json.gz": "66b8c9e20468f8446905301f41be7a0639b88f1e5bc75f7b11730b703628e78a",
+    "standing-results.json.gz": "acba2d20bf727cc8cad58da2cbe837b99f712773cd6faba01abd69c3bb27cd16",
+    "standing-summary.json.gz": "8f96922560ee32cd691d7bd97ab1204e932fe76ff9b926c5324e2a1a9b017c77"
+  }
+}

@@ -2,6 +2,8 @@
 
 The [registered design](design.md) defines the three changes, factorial workloads, paired timing and confirmation cohort. The [report](../../docs/small_gains_20261119.md) records the decision and links the measured evidence.
 
+Commit `9bf8399` contains the measured source before the 0.1.35-dev version bump. Use that snapshot to reproduce comparisons against the archived 0.1.34-dev trace and history fields.
+
 Use the original Apple arm64 release from commit `11040f3` as `BASE` (CMake build directory). Set `NEW` to the freshly built release executable, `OLD_STANDING` to the verified previous 560-run standing directory, `GR` to GeneRax 2.1.3, `PY` to the same benchmark Python environment, and `WORK` and `OUT` to new directories. The standing input references must resolve. The independent panel uses the November 18 study's archived input hashes, predictions and simulator dependencies. The factorial builder needs the original release archive, library and main object. Exact arm patches start from the recorded baseline. The final confirmation uses the regular CMake executable.
 
 ```sh

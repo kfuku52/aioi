@@ -1,3 +1,8 @@
+## 0.1.35-dev delivery checks (2026-11-19)
+
+The release build passed 81/81 native tests, the installed CLI version contract, and 102/102 reference-enabled tests. The separate macOS ASan/UBSan build passed 81/81 tests with leak detection off. The delivered executable and GeneRax 2.1.3 completed all 560 standing runs. Trees and accuracy metrics matched the measured pre-version-change build on all 560 rows. Native scientific reports and ordered search traces matched on all 336 native rows after accounting for version, invocation paths and measured resources. All 21 frozen specification files verified.
+[Release checks](validation/aioi-0.1.35-delivery-20261119/delivery.json) · [Sanitizer checks](validation/aioi-0.1.35-delivery-20261119/safety.json) · [Standing audit](validation/aioi-0.1.35-delivery-20261119/standing-audit.json) · [Optimization study and figures](small_gains_20261119.md)
+
 ## Exact DTLX sequence-seed and reconciliation reuse (2026-11-19)
 
 The default implementation reuses the constant-rate JC sequence seed across matching auto-eta DTLX stages, shares the two extinction solutions at exactly unit detection on every species tip, and omits recipient means in internal normalized joins at exactly zero transfer. The public join and dense final verifier retain the full calculation. The seed records the evaluations physically executed in addition to its logical budget charge.
