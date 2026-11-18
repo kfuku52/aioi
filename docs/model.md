@@ -120,6 +120,13 @@ contributions, divided by its positive diagonal. The mean-progeny certificate
 is obtained by the same postorder recurrence. The uncached dense LU path remains
 available to native tests and to the fresh final command verification.
 
+At exactly zero transfer, internal normalized joins also omit the recipient
+means multiplied by the zero transfer probability. The transfer derivative
+uses the full recipient operator, including at zero. When every species tip has
+detection probability exactly one, observed and biological extinction have the
+same terminal values and recurrence. The optimized solver copies the converged
+observed solution to the biological one. The dense verification solves both.
+
 For nonzero transfer, recipient means are the total species-node mass minus the
 inclusive descendant-subtree mass and the exclusive ancestor mass, divided by
 the eligible-recipient count. If subtraction would leave less than 1e-10 of the
@@ -205,6 +212,13 @@ returned model identifiers remain DTLX when eta=0. This guarantees retention of
 the achieved boundary objective, not RF/root accuracy, a completed full-budget
 standalone DTL search, or global optimality. Incomplete boundary work is recorded;
 any started positive/X full search that exhausts its cap remains partial.
+
+For auto-eta DTLX with constant-rate JC, the boundary and final stages can
+request the same sequence-only search from the supplied tree. When their
+sequence-search budgets match, the final stage reuses the fitted tree and
+charges the same logical evaluations to its budget. The seed diagnostic
+`sequence_seed_physical_evaluations` counts evaluations actually performed in
+that stage. An explicit memory limit or progress log requires a fresh search.
 
 For auto-DTLX inference, `--root-eta-profile on` (default) evaluates current-tree
 root candidates with fixed D/T/L and locally profiles eta. Exact eta=0/1 and

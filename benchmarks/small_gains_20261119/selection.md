@@ -1,0 +1,3 @@
+# Selection before confirmation
+
+The 20-family factorial and DL/DTL controls are complete. Select ABC for the 120-family and protein checks. Median paired DTLX CPU savings were 7.31% versus baseline (95% family interval 6.51–9.89%). Removing A, B or C cost 4.29%, 0.76% or 2.72% respectively when expressed as savings of ABC against the reduced combination. Each incremental interval excluded zero. B alone was uncertain in DTLX and added little on DL; B added 0.95% on top of C in DTL. All 1,920 development commands returned identical scientific outputs within their matched comparisons. No changes to inference parameters or timing protocol are selected.

@@ -76,6 +76,7 @@ struct UndatedDtl::Impl {
         std::vector<NodeId> left_child,right_child;
         std::vector<std::size_t> recipient_count;
         std::vector<double> branch_weights;
+        bool complete_detection=true;
         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin,std::vector<double> weights={}):
             species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s),order(postorder(s)) {
             branch_weights=std::move(weights);
@@ -107,7 +108,11 @@ struct UndatedDtl::Impl {
                 }
             }
             for(std::size_t i=0;i<s.nodes.size();++i) {
-                if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
+                if(s.nodes[i].leaf()) {
+                    leaf_index[s.nodes[i].label]=leaf_index.size();
+                    rho[i]=quality.species.at(s.nodes[i].label).detection;
+                    if(rho[i]!=1.0) complete_detection=false;
+                }
                 recipient_count[i]=recipients[i].size();
             }
         }
@@ -652,7 +657,10 @@ struct UndatedDtl::Impl {
             }
             return current;
         };
-        e=solve_extinction(false);e_ext=solve_extinction(true);
+        e=solve_extinction(false);
+        // At full tip detection the biological and observed fixed points have
+        // identical boundary terms, iterates and residuals.
+        e_ext=optimized && context->complete_detection ? e : solve_extinction(true);
         if(reuse_inside) {
             leaf_shapes.resize(leaf_index.size());
             for(const auto& [label,index]:leaf_index) leaf_shapes[index]=std::make_shared<Shape>(Shape{next_shape++,json_string(label).size(),{}, {}});
@@ -794,6 +802,9 @@ Inside UndatedDtl::leaf(const std::string& gene) const {
     result.values=p.solve(std::move(source));normalize(result);return result;
 }
 Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
+    return join_impl(u,v,false);
+}
+Inside UndatedDtl::join_impl(const Inside& u,const Inside& v,bool skip_recipient_means) const {
     const auto& p=*impl_;Inside result;result.counts.resize(u.counts.size());double label_scale=0;
     for(std::size_t i=0;i<u.counts.size();++i) {
         result.counts[i]=u.counts[i]+v.counts[i];
@@ -810,9 +821,11 @@ Inside UndatedDtl::join(const Inside& u,const Inside& v) const {
     result.log_scale=u.log_scale+v.log_scale+label_scale;
     std::vector<double> source(p.n,0),um_storage,vm_storage;
     auto& um=p.optimized?p.join_means_left:um_storage;auto& vm=p.optimized?p.join_means_right:vm_storage;
-    p.recipient_pair_means(u.values,v.values,um,vm);
+    // Only normalized internal operands take the zero-transfer shortcut.
+    // The independent reference, public join and transfer derivative keep the full operator.
+    if(!skip_recipient_means) p.recipient_pair_means(u.values,v.values,um,vm);
     for(std::size_t i=0;i<p.n;++i) {
-        const double wu=um[i],wv=vm[i];
+        const double wu=skip_recipient_means?0:um[i],wv=skip_recipient_means?0:vm[i];
         source[i]=2*p.pd[i]*u.values[i]*v.values[i]+p.pt[i]*(u.values[i]*wv+v.values[i]*wu);
         const auto& c=p.species.nodes[i].children;
         if(!c.empty()) source[i]+=p.ps[i]*(u.values[c[0]]*v.values[c[1]]+v.values[c[0]]*u.values[c[1]]);
@@ -972,7 +985,7 @@ ReconciliationScore UndatedDtl::evaluate_optimized(const Tree& tree,double eta,c
         const auto key=std::make_pair(u->token,v->token);
         if(eta>0) {const auto found=impl_->compact_raw.find(key);if(found!=impl_->compact_raw.end()) {impl_->touch_cache(true,key);++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
-        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join(u->inside,v->inside),impl_->next_token++});
+        auto value=std::make_shared<Impl::CachedInside>(Impl::CachedInside{join_impl(u->inside,v->inside,impl_->triangular),impl_->next_token++});
         if(eta>0) {
             const auto bytes=Impl::inside_bytes(value->inside)+sizeof(key)+(impl_->use_lru?128:0);impl_->reserve_cache(bytes,inside_limits);
             if(inside_limits.entries&&bytes<=inside_limits.bytes) {impl_->compact_raw.emplace(key,value);impl_->cache_stats.bytes+=bytes;impl_->remember_cache(true,key,bytes);}
@@ -1066,7 +1079,7 @@ ReconciliationScore UndatedDtl::evaluate_legacy(const Tree& tree,double eta) con
         const auto key=std::make_pair(u.token,v.token);
         if(impl_->optimized&&eta>0) {const auto found=impl_->raw_cache.find(key);if(found!=impl_->raw_cache.end()) {++impl_->cache_stats.raw_join_hits;timing_count(TimingCounter::dtl_raw_hits);return found->second;}}
         ++score.bilinear_operations;++impl_->cache_stats.joins;timing_count(TimingCounter::dtl_joins);
-        Impl::CachedInside value{join(u.inside,v.inside),impl_->next_token++};
+        Impl::CachedInside value{join_impl(u.inside,v.inside,impl_->triangular),impl_->next_token++};
         // At eta=0 there are no virtual joins: the F cache already stores the
         // one raw join per clade. Avoid a redundant map allocation/lookup.
         if(impl_->optimized&&eta>0) {

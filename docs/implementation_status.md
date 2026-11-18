@@ -1,3 +1,25 @@
+## Exact DTLX sequence-seed and reconciliation reuse (2026-11-19)
+
+The default implementation reuses the constant-rate JC sequence seed across matching auto-eta DTLX stages, shares the two extinction solutions at exactly unit detection on every species tip, and omits recipient means in internal normalized joins at exactly zero transfer. The public join and dense final verifier retain the full calculation. The seed records the evaluations physically executed in addition to its logical budget charge.
+
+In the 20-family factorial, all three changes reduced median paired DTLX CPU time by 7.31% (95% interval 6.51–9.89%). On 120 prespecified families from a separate simulation panel, DTLX CPU fell 11.09%, wall fell 11.14%, and peak RSS increased 2.49%. All 480 native method/family pairs matched in likelihood, rates, ordered trace, tree and representative history. All 560 fresh five-method standing runs succeeded. The additional 336 native traceback pairs matched. In the 11 boundary controls only the deliberately tight 300-evaluation case returned partial on both sides. The reference-enabled release passed 92/92 CTests and the ASan/UBSan build passed 76/76 with macOS leak detection off. Both builds also passed all three focused regression tests after the new assertions. Optional benchmark targets were disabled for these builds. All 21 original specification hashes matched.
+[Factorial and independent results](small_gains_20261119.md) · [Standing comparison](five_method_comparison.md) · [Audit](validation/small-gains-20261119/audit.json)
+
+## Four GeneRax comparison trials (2026-11-18)
+
+The retained inference executable is 0.1.34-dev. Root marginalization improved the
+mean refitted DNA candidate nRF by 0.0049 and reached the same zero nRF on eight
+AA families. A joint T/eta grid on 48 rooted AA families yielded no superior
+interior fit. Reusing the constant-JC sequence seed preserved histories and search
+results on 112 inputs. The paired full-command median CPU reduction was 3.65%
+against the registered 5% threshold. Ranked-candidate sequence rescoring occupied
+2.57% and 2.01% of CPU in the large DL and DTL strata. All four trials are closed
+at their registered gates. The study includes the experimental implementations,
+a native/Python quartet oracle, targeted release and ASan/UBSan checks, two
+matched 480-family six-method runs, and 560 fresh standing observations.
+[Results and figures](generax_review_trials_20261118.md) ·
+[Verified evidence](validation/generax-review-trials-20261118/audit.json)
+
 ## Numerical corrections and efficiency delivery (0.1.34-dev, 2026-11-14)
 
 This version includes the dated reconciliation memory reductions, input and

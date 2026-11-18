@@ -1,0 +1,3 @@
+# Supplemental protein control
+
+The October 27 original full bundle regressed on one amino acid family. Before viewing this study's protein results, select that exact archived eight-tip LG+G4+I case as a separate transferability check. Run all three archived native methods (DL, DTL, DTLX), the baseline release and the development-selected release, one warmup and five serial alternating timed rounds. Verify input hashes, trees, traces, scores, fitted parameters and statuses. Report the paired median CPU, wall and peak RSS in all three methods; a single family cannot establish a protein-wide speedup. The JC development and held-out designs are unaffected.

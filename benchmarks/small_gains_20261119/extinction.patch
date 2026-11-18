@@ -1,0 +1,37 @@
+diff --git a/src/reconciliation/undated.cpp b/src/reconciliation/undated.cpp
+index 6b58a6b..18a41e3 100644
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -76,6 +76,7 @@ struct UndatedDtl::Impl {
+         std::vector<NodeId> left_child,right_child;
+         std::vector<std::size_t> recipient_count;
+         std::vector<double> branch_weights;
++        bool complete_detection=true;
+         Context(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& m,const std::string& origin,std::vector<double> weights={}):
+             species(s),mapping(m),rho(s.nodes.size(),0),q(s.nodes.size(),origin=="uniform"?1.0/static_cast<double>(s.nodes.size()):0),recipients(s),order(postorder(s)) {
+             branch_weights=std::move(weights);
+@@ -107,7 +108,11 @@ struct UndatedDtl::Impl {
+                 }
+             }
+             for(std::size_t i=0;i<s.nodes.size();++i) {
+-                if(s.nodes[i].leaf()) {leaf_index[s.nodes[i].label]=leaf_index.size();rho[i]=quality.species.at(s.nodes[i].label).detection;}
++                if(s.nodes[i].leaf()) {
++                    leaf_index[s.nodes[i].label]=leaf_index.size();
++                    rho[i]=quality.species.at(s.nodes[i].label).detection;
++                    if(rho[i]!=1.0) complete_detection=false;
++                }
+                 recipient_count[i]=recipients[i].size();
+             }
+         }
+@@ -652,7 +657,10 @@ struct UndatedDtl::Impl {
+             }
+             return current;
+         };
+-        e=solve_extinction(false);e_ext=solve_extinction(true);
++        e=solve_extinction(false);
++        // At full tip detection the biological and observed fixed points have
++        // identical boundary terms, iterates and residuals.
++        e_ext=optimized && context->complete_detection ? e : solve_extinction(true);
+         if(reuse_inside) {
+             leaf_shapes.resize(leaf_index.size());
+             for(const auto& [label,index]:leaf_index) leaf_shapes[index]=std::make_shared<Shape>(Shape{next_shape++,json_string(label).size(),{}, {}});

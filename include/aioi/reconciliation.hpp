@@ -122,6 +122,7 @@ private:
     ReconciliationScore evaluate_legacy(const Tree&,double) const;
     ReconciliationScore evaluate_optimized(const Tree&,double,const CandidateTreeView*) const;
     ReconciliationScore evaluate_batched(const Tree&,double) const;
+    Inside join_impl(const Inside&,const Inside&,bool skip_recipient_means) const;
     std::vector<Inside> join_batched(const std::vector<std::pair<const Inside*,const Inside*>>&) const;
     explicit UndatedDtl(std::unique_ptr<Impl>);
     std::unique_ptr<Impl> impl_;

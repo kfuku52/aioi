@@ -40,6 +40,12 @@ int main() {try {
     }
     expect(hits>0,"Raw virtual joins were never reused");expect(clears>0,"Cache eviction was not exercised");
     const auto single=aioi::parse_newick("A;",true);
+    for(double detection:{1.0,std::nextafter(1.0,0.0),.8}) {
+        const aioi::DtlParameters no_events{0,0,0};
+        aioi::UndatedDtl model(single,quality(single,detection),{{"a","A"}},no_events,"crown",false);
+        expect(model.extinction().at(0)==1-detection,"Observed extinction must include every missed tip");
+        expect(model.biological_extinction().at(0)==0,"Biological extinction must exclude missed tips");
+    }
     aioi::UndatedDtl cached_factorial(single,quality(single,.7),{{"a","A"}},{.2,0,.3},"crown",false);
     aioi::UndatedDtl full_factorial(single,quality(single,.7),{{"a","A"}},{.2,0,.3},"crown",false,false);
     auto u=cached_factorial.leaf("a"),w=full_factorial.leaf("a");

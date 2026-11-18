@@ -1,0 +1,420 @@
+[
+  {
+    "control": "matched",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11675950000062585,
+          "peak_rss_bytes": 5128192,
+          "cpu_seconds": 0.11125499999999999,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "9196b476133b4a8d56f19aafd5e8cb8740b95685fc0d153479ea380f4e4de530",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.10056891664862633,
+          "peak_rss_bytes": 5324800,
+          "cpu_seconds": 0.09640699999999999,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "9196b476133b4a8d56f19aafd5e8cb8740b95685fc0d153479ea380f4e4de530",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": 0
+      }
+    }
+  },
+  {
+    "control": "different_caps",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.05553445778787136,
+          "peak_rss_bytes": 4816896,
+          "cpu_seconds": 0.053896,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "d580e7111fdb6f2a1357b0fb5a5202fac1f693926190c133c6c7b2f5abebbfd2",
+        "trace": "55b58066db050e2b4ad11433d2e743db256b13cfa10276c6026c8585c4f56951",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 31432,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.05423679202795029,
+          "peak_rss_bytes": 4849664,
+          "cpu_seconds": 0.052573999999999996,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "d580e7111fdb6f2a1357b0fb5a5202fac1f693926190c133c6c7b2f5abebbfd2",
+        "trace": "55b58066db050e2b4ad11433d2e743db256b13cfa10276c6026c8585c4f56951",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 31432,
+        "physical_seed": 4283
+      }
+    }
+  },
+  {
+    "control": "tight",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 6,
+          "wall_seconds": 0.007151000201702118,
+          "peak_rss_bytes": 3948544,
+          "cpu_seconds": 0.005372,
+          "limit_reason": []
+        },
+        "status": "budget_exhausted",
+        "rate_cache_peak_bytes": 0,
+        "science": "9143421de10d7073cfb6f5051f5ac61979fee53d8c0213daaac4662058a8567c",
+        "trace": "fbf3f912755d31f0db38bcd77a362fbe446989f988a5706d8747b349f6b8b9b9",
+        "tree": "dadc20973ce1bc2efa2c660d15e230fc69671dc60309eaea8c5ad8469c2c8056",
+        "evaluations": 300,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 6,
+          "wall_seconds": 0.006630124989897013,
+          "peak_rss_bytes": 3997696,
+          "cpu_seconds": 0.005057,
+          "limit_reason": []
+        },
+        "status": "budget_exhausted",
+        "rate_cache_peak_bytes": 0,
+        "science": "9143421de10d7073cfb6f5051f5ac61979fee53d8c0213daaac4662058a8567c",
+        "trace": "fbf3f912755d31f0db38bcd77a362fbe446989f988a5706d8747b349f6b8b9b9",
+        "tree": "dadc20973ce1bc2efa2c660d15e230fc69671dc60309eaea8c5ad8469c2c8056",
+        "evaluations": 300,
+        "physical_seed": null
+      }
+    }
+  },
+  {
+    "control": "explicit_memory",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11880220798775554,
+          "peak_rss_bytes": 5177344,
+          "cpu_seconds": 0.11477199999999999,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 94500,
+        "science": "1bd6d24130e38b1362f6d3d3ced0599d73a7965b3419029945fedaec26e65818",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11507008317857981,
+          "peak_rss_bytes": 5275648,
+          "cpu_seconds": 0.11302199999999998,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 94020,
+        "science": "1bd6d24130e38b1362f6d3d3ced0599d73a7965b3419029945fedaec26e65818",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": 9889
+      }
+    }
+  },
+  {
+    "control": "progress",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11963566718623042,
+          "peak_rss_bytes": 5586944,
+          "cpu_seconds": 0.11728799999999999,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "9196b476133b4a8d56f19aafd5e8cb8740b95685fc0d153479ea380f4e4de530",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11566679226234555,
+          "peak_rss_bytes": 5685248,
+          "cpu_seconds": 0.11337099999999999,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "9196b476133b4a8d56f19aafd5e8cb8740b95685fc0d153479ea380f4e4de530",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": 9889
+      }
+    }
+  },
+  {
+    "control": "HKY",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11931858398020267,
+          "peak_rss_bytes": 5160960,
+          "cpu_seconds": 0.11709,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "489c89c4b02580095d2d211d52f649e4175ffe0f6a943b683ea6e4dca30d81ff",
+        "trace": "abc5d684342ee6aaec8fa49b87e0a93731afb77962dd6fa4935bb538dc13db3c",
+        "tree": "80f50f843efe7f016d0616107e4d5eafcf20d8bce69fc8f1e5654f0507d55da0",
+        "evaluations": 62426,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11306720925495028,
+          "peak_rss_bytes": 5341184,
+          "cpu_seconds": 0.11090799999999999,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "489c89c4b02580095d2d211d52f649e4175ffe0f6a943b683ea6e4dca30d81ff",
+        "trace": "abc5d684342ee6aaec8fa49b87e0a93731afb77962dd6fa4935bb538dc13db3c",
+        "tree": "80f50f843efe7f016d0616107e4d5eafcf20d8bce69fc8f1e5654f0507d55da0",
+        "evaluations": 62426,
+        "physical_seed": 5993
+      }
+    }
+  },
+  {
+    "control": "JC+G4",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.23806191608309746,
+          "peak_rss_bytes": 5390336,
+          "cpu_seconds": 0.235256,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "46587da5c179ee258492f097a48fec97bea342422027555c7121f875a68f8178",
+        "trace": "31976cc798fe1c398a88756089cbecfaeb051431603f8ff85b1090440263bb44",
+        "tree": "b8755789131902dd96e19578a74ce6ba349d2cde5e2ce28e37fc8ee1c8a7eeb0",
+        "evaluations": 63404,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.23094424977898598,
+          "peak_rss_bytes": 5652480,
+          "cpu_seconds": 0.22830199999999998,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "46587da5c179ee258492f097a48fec97bea342422027555c7121f875a68f8178",
+        "trace": "31976cc798fe1c398a88756089cbecfaeb051431603f8ff85b1090440263bb44",
+        "tree": "b8755789131902dd96e19578a74ce6ba349d2cde5e2ce28e37fc8ee1c8a7eeb0",
+        "evaluations": 63404,
+        "physical_seed": 10000
+      }
+    }
+  },
+  {
+    "control": "partial_detection",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.10694658290594816,
+          "peak_rss_bytes": 5210112,
+          "cpu_seconds": 0.104657,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 104947,
+        "science": "690568c2b97ec85db85bdb39f568a3c8d90a1989408fad0be85042d260a78796",
+        "trace": "cd1d109131196bbb04676b69e0ce443eef8585ed640dd51a337a6b3cd142d2a4",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 58072,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.09442416578531265,
+          "peak_rss_bytes": 5226496,
+          "cpu_seconds": 0.092314,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 104467,
+        "science": "690568c2b97ec85db85bdb39f568a3c8d90a1989408fad0be85042d260a78796",
+        "trace": "cd1d109131196bbb04676b69e0ce443eef8585ed640dd51a337a6b3cd142d2a4",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 58072,
+        "physical_seed": 0
+      }
+    }
+  },
+  {
+    "control": "almost_complete_detection",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.11851337505504489,
+          "peak_rss_bytes": 5210112,
+          "cpu_seconds": 0.116462,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "4bfa33a235ce97708abafc421870a317a1fe1b5731936e074a913ac2b14a5abf",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.10722750006243587,
+          "peak_rss_bytes": 5390336,
+          "cpu_seconds": 0.103711,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "4bfa33a235ce97708abafc421870a317a1fe1b5731936e074a913ac2b14a5abf",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": 0
+      }
+    }
+  },
+  {
+    "control": "conditional_events",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.12113187508657575,
+          "peak_rss_bytes": 6635520,
+          "cpu_seconds": 0.11848,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "b6730931f872d01a76a1a6098e53805fef11400b69ec26abc39df1c50cf03c2d",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.10648291604593396,
+          "peak_rss_bytes": 6668288,
+          "cpu_seconds": 0.103486,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "b6730931f872d01a76a1a6098e53805fef11400b69ec26abc39df1c50cf03c2d",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": 0
+      }
+    }
+  },
+  {
+    "control": "marginal_events",
+    "match": true,
+    "runs": {
+      "base": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.12188220815733075,
+          "peak_rss_bytes": 6602752,
+          "cpu_seconds": 0.11990499999999998,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109814,
+        "science": "96ced12e0358ae9a09ff7af4b1bd02e53b77b401fbfed61552e5f1bd78b47b27",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": null
+      },
+      "retained": {
+        "usage": {
+          "exit_code": 0,
+          "wall_seconds": 0.10554700018838048,
+          "peak_rss_bytes": 6864896,
+          "cpu_seconds": 0.103353,
+          "limit_reason": []
+        },
+        "status": "success",
+        "rate_cache_peak_bytes": 109334,
+        "science": "96ced12e0358ae9a09ff7af4b1bd02e53b77b401fbfed61552e5f1bd78b47b27",
+        "trace": "fd771723b8becd081ac93a50d5b186b1aa2b29518f5a479b7355f2d2a885a346",
+        "tree": "a45957bf932e5c8aa041f21285aa27a31226666f8821277ee934feaad1c2039c",
+        "evaluations": 64825,
+        "physical_seed": 0
+      }
+    }
+  }
+]
