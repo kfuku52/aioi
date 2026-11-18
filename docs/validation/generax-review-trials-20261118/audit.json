@@ -1,0 +1,89 @@
+{
+  "executables": {
+    "aioi": "3b5f26a9e82279dde5388591ecf453a606e22e044fabc871634cea744c5b7cf3",
+    "GeneRax": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7"
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "standing": {
+    "statuses": {
+      "success": 560
+    },
+    "compared": 560,
+    "reused": 0,
+    "matched_tree_and_metrics": 560,
+    "matched_native_traces": 336
+  },
+  "controls": {
+    "default-trace": {
+      "exit": 0,
+      "physical": 0,
+      "logical": 64825
+    },
+    "different-seed-caps": {
+      "exit": 0,
+      "physical": 4283,
+      "logical": 31432
+    },
+    "tight": {
+      "exit": 6,
+      "physical": null,
+      "logical": 300
+    },
+    "progress": {
+      "exit": 0,
+      "physical": 9889,
+      "logical": 64825
+    },
+    "memory": {
+      "exit": 0,
+      "physical": 9889,
+      "logical": 64825
+    },
+    "nonJC": {
+      "exit": 0,
+      "physical": 5993,
+      "logical": 62426
+    }
+  },
+  "parity": {
+    "matching_trees_likelihood_rates_histories_events_and_search": 112,
+    "successful": 112
+  },
+  "prototype_sha256": {
+    "seed": "122cbcd8bca2927235182c17d3d562d97cd7980b93a6cbaa81ec270a454ea1d5",
+    "probe": "5e75b2a0ea670a75554f7c8151269d20e0384b4777d90f8bec5a02b5974219bd",
+    "trace": "3ee14a8803da7e588b803bd8c508add65783cdd39545ddaf64711454016f125e",
+    "stall-identity": "5bd7adfe9b07ffcf76cbad3210bc61a6941a8df4778ecf74fd8c313ef5138a64"
+  },
+  "checksums": {
+    "summary.json": "32b05e2620296c68f7368507a5ed5cc6a1e80b5876576157180a1f41fe52a6bf",
+    "stall-identity.json": "51687e1e5704bf8ea4e9ee0ea8d53782f280ca2c77984a396e0317875362d08b",
+    "independent.png": "2f9a5da0783f3412537ad6ec95724ff84bd3dc67de9e28fb9e054ec3868edf50",
+    "standing-summary.json": "b0f8530fbe78dbf6cdc1924131dd7759a564a5954739b114336ded69454d9186",
+    "cohort.jsonl.gz": "1b02ffa855e22983b431ee5a0961a6b7503282eec2d5707e9629651435601168",
+    "guard-pairs.jsonl.gz": "f9fa6895b383ed280236384159e3cd0e3272b01edbf48bd2aab854ec71b99c2a",
+    "standing-rows.jsonl.gz": "a9b45f74e6811b3cc0e51f138cd780c31ee3543d58b9847886517e227f752833",
+    "replay.json": "78ded03abd54ef73374f4d4eb0eba170d4538af7222afd2229061087c2be8528",
+    "root-scores.jsonl.gz": "30a3feb863847bec2ffbe80a52a667b2f23df4f3c370d70f26c635cae2dcac67",
+    "transfer-grid.jsonl.gz": "8933f01386f866c0385783ec0c4fdc6071c081aa240f0e33d334704cc59218eb",
+    "target-trace.json": "f1dec9812a2e6886ac09883e0c13215aa7ab78f8c67f2b8f281427430fbb0874",
+    "parity.jsonl.gz": "d32037eb118d0fe1c44406d0f12737d269fa7b2a2ea96f026f00b835e865d1a2",
+    "specific-checks.json": "1358351ded1d1df746c7ea7a0fbae39e9526afbd54ff8c57f5947f6ada20dc33",
+    "timing-overlapping-load.jsonl.gz": "9aacd175b025fc8fea1c73755019ac576e731e585ae5721d6dc8454360b1bb58",
+    "resources.png": "3a97b3496d21668003fa40fc6e21e681e13f19ccca6d3dbc74040102fc7fd24d",
+    "timing.jsonl.gz": "98d0675c73c8819783d01b2a11e672e267a5049fd78cbee10fe077bec4d6a946",
+    "predictions.jsonl.gz": "5d7ee5f4096dde77b193e3867d3ab297c70de027f67d2fa1715d8737effc321f",
+    "probe.jsonl.gz": "eb3661afb855867fe8e8c8e092954e75b3973ede4bd08b994a8c72639c3b7fbc",
+    "seed-reuse.png": "069ed9fb87fd965a7861057bc9641dfecc966edf903ca8d7e78874b1967af43d"
+  }
+}

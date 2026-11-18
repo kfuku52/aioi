@@ -1,0 +1,482 @@
+[
+  {
+    "method": "aioi_DL",
+    "family": "dl:dl-00",
+    "dataset": "dl:dl-00-100",
+    "leaves": 6,
+    "scans": 1,
+    "counts": [
+      52,
+      52,
+      52
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "dl:dl-00",
+    "dataset": "dl:dl-00-100",
+    "leaves": 6,
+    "scans": 1,
+    "counts": [
+      52,
+      52,
+      52
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "dl:dl-01",
+    "dataset": "dl:dl-01-100",
+    "leaves": 9,
+    "scans": 3,
+    "counts": [
+      262,
+      262,
+      262
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "dl:dl-01",
+    "dataset": "dl:dl-01-100",
+    "leaves": 9,
+    "scans": 3,
+    "counts": [
+      262,
+      262,
+      262
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "dl:dl-02",
+    "dataset": "dl:dl-02-100",
+    "leaves": 13,
+    "scans": 1,
+    "counts": [
+      304,
+      304,
+      304
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "dl:dl-02",
+    "dataset": "dl:dl-02-100",
+    "leaves": 13,
+    "scans": 1,
+    "counts": [
+      304,
+      304,
+      304
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "dl:dl-03",
+    "dataset": "dl:dl-03-100",
+    "leaves": 9,
+    "scans": 3,
+    "counts": [
+      282,
+      282,
+      282
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "dl:dl-03",
+    "dataset": "dl:dl-03-100",
+    "leaves": 9,
+    "scans": 3,
+    "counts": [
+      282,
+      282,
+      282
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-00",
+    "dataset": "inside:dtlx-00-eta0-n100",
+    "leaves": 6,
+    "scans": 2,
+    "counts": [
+      60,
+      60,
+      60
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-00",
+    "dataset": "inside:dtlx-00-eta0-n100",
+    "leaves": 6,
+    "scans": 2,
+    "counts": [
+      60,
+      60,
+      60
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-01",
+    "dataset": "inside:dtlx-01-eta0-n100",
+    "leaves": 16,
+    "scans": 4,
+    "counts": [
+      1492,
+      1492,
+      1492
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-01",
+    "dataset": "inside:dtlx-01-eta0-n100",
+    "leaves": 16,
+    "scans": 1,
+    "counts": [
+      302,
+      302,
+      302
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-02",
+    "dataset": "inside:dtlx-02-eta0-n100",
+    "leaves": 7,
+    "scans": 1,
+    "counts": [
+      82,
+      82,
+      82
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-02",
+    "dataset": "inside:dtlx-02-eta0-n100",
+    "leaves": 7,
+    "scans": 2,
+    "counts": [
+      156,
+      156,
+      156
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-03",
+    "dataset": "inside:dtlx-03-eta0-n100",
+    "leaves": 20,
+    "scans": 2,
+    "counts": [
+      1088,
+      1088,
+      1088
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-03",
+    "dataset": "inside:dtlx-03-eta0-n100",
+    "leaves": 20,
+    "scans": 1,
+    "counts": [
+      452,
+      452,
+      452
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-04",
+    "dataset": "inside:dtlx-04-eta0-n100",
+    "leaves": 8,
+    "scans": 1,
+    "counts": [
+      120,
+      120,
+      120
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-04",
+    "dataset": "inside:dtlx-04-eta0-n100",
+    "leaves": 8,
+    "scans": 1,
+    "counts": [
+      120,
+      120,
+      120
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-05",
+    "dataset": "inside:dtlx-05-eta0-n100",
+    "leaves": 9,
+    "scans": 1,
+    "counts": [
+      132,
+      132,
+      132
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-05",
+    "dataset": "inside:dtlx-05-eta0-n100",
+    "leaves": 9,
+    "scans": 1,
+    "counts": [
+      132,
+      132,
+      132
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-06",
+    "dataset": "inside:dtlx-06-eta0-n100",
+    "leaves": 9,
+    "scans": 3,
+    "counts": [
+      310,
+      310,
+      309
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-06",
+    "dataset": "inside:dtlx-06-eta0-n100",
+    "leaves": 9,
+    "scans": 5,
+    "counts": [
+      594,
+      594,
+      592
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:dtlx-07",
+    "dataset": "inside:dtlx-07-eta0-n100",
+    "leaves": 20,
+    "scans": 3,
+    "counts": [
+      1140,
+      1140,
+      1140
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:dtlx-07",
+    "dataset": "inside:dtlx-07-eta0-n100",
+    "leaves": 20,
+    "scans": 4,
+    "counts": [
+      2200,
+      2200,
+      2200
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:msc-00",
+    "dataset": "inside:msc-00-etaNone-n100",
+    "leaves": 8,
+    "scans": 3,
+    "counts": [
+      252,
+      252,
+      252
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:msc-00",
+    "dataset": "inside:msc-00-etaNone-n100",
+    "leaves": 8,
+    "scans": 3,
+    "counts": [
+      252,
+      252,
+      252
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:msc-01",
+    "dataset": "inside:msc-01-etaNone-n100",
+    "leaves": 16,
+    "scans": 3,
+    "counts": [
+      584,
+      584,
+      584
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:msc-01",
+    "dataset": "inside:msc-01-etaNone-n100",
+    "leaves": 16,
+    "scans": 3,
+    "counts": [
+      584,
+      584,
+      584
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:msc-02",
+    "dataset": "inside:msc-02-etaNone-n100",
+    "leaves": 8,
+    "scans": 3,
+    "counts": [
+      252,
+      252,
+      252
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:msc-02",
+    "dataset": "inside:msc-02-etaNone-n100",
+    "leaves": 8,
+    "scans": 3,
+    "counts": [
+      252,
+      252,
+      250
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:msc-03",
+    "dataset": "inside:msc-03-etaNone-n100",
+    "leaves": 16,
+    "scans": 2,
+    "counts": [
+      612,
+      612,
+      612
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:msc-03",
+    "dataset": "inside:msc-03-etaNone-n100",
+    "leaves": 16,
+    "scans": 2,
+    "counts": [
+      540,
+      540,
+      540
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:pure-00",
+    "dataset": "inside:pure-00-eta0-n100",
+    "leaves": 8,
+    "scans": 1,
+    "counts": [
+      120,
+      120,
+      120
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:pure-00",
+    "dataset": "inside:pure-00-eta0-n100",
+    "leaves": 8,
+    "scans": 1,
+    "counts": [
+      120,
+      120,
+      120
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:pure-01",
+    "dataset": "inside:pure-01-eta0-n100",
+    "leaves": 16,
+    "scans": 2,
+    "counts": [
+      306,
+      306,
+      306
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:pure-01",
+    "dataset": "inside:pure-01-eta0-n100",
+    "leaves": 16,
+    "scans": 2,
+    "counts": [
+      306,
+      306,
+      306
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:pure-02",
+    "dataset": "inside:pure-02-eta0-n100",
+    "leaves": 8,
+    "scans": 1,
+    "counts": [
+      120,
+      120,
+      120
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:pure-02",
+    "dataset": "inside:pure-02-eta0-n100",
+    "leaves": 8,
+    "scans": 1,
+    "counts": [
+      120,
+      120,
+      120
+    ]
+  },
+  {
+    "method": "aioi_DL",
+    "family": "inside:pure-03",
+    "dataset": "inside:pure-03-eta0-n100",
+    "leaves": 16,
+    "scans": 3,
+    "counts": [
+      584,
+      584,
+      584
+    ]
+  },
+  {
+    "method": "aioi_DTL",
+    "family": "inside:pure-03",
+    "dataset": "inside:pure-03-eta0-n100",
+    "leaves": 16,
+    "scans": 3,
+    "counts": [
+      584,
+      584,
+      584
+    ]
+  }
+]

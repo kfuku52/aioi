@@ -1,0 +1,37 @@
+{
+  "sanitized_root_oracle": {
+    "unique_rooted": 15,
+    "partitions": 3,
+    "roots_each": 5,
+    "max_error": 1.7763568394002505e-15,
+    "conditional_mass": [
+      0.946449588808801,
+      0.026775205595599347,
+      0.026775205595599347
+    ]
+  },
+  "sanitized_seed_normal": {
+    "exit": 0,
+    "logical": 68586,
+    "matching": true
+  },
+  "sanitized_seed_partial": {
+    "exit": 6,
+    "logical": 299,
+    "matching": true
+  },
+  "release": {
+    "root_stream": "Root stream checks=706119, ordered roots=18471, 2000 NNI/SPR/root/reparse sequences; exact legacy layout/lengths/dedup and bounded prefix generation verified\n",
+    "directional_root": "Directional root checks=31952, retained hits=1366972; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified\n",
+    "candidate_selection": "Candidate ordered selection checks=5762; numerical NaN rejection checks=180\n",
+    "history": "Diverse boundary cases=300 max replay error=9.23706e-14\n{\"cases\":16176,\"selected_X1_blocks\":12664,\"transfers\":17228,\"max_replay_error\":2.13163e-14}\n"
+  },
+  "asan_ubsan": {
+    "root_stream": "Root stream checks=706119, ordered roots=18471, 2000 NNI/SPR/root/reparse sequences; exact legacy layout/lengths/dedup and bounded prefix generation verified\n",
+    "directional_root": "Directional root checks=31952, retained hits=1366972; scalar dense replay, repeated mappings, eta boundaries, rates/topology/tips/branches and scope release verified\n",
+    "candidate_selection": "Candidate ordered selection checks=5762; numerical NaN rejection checks=180\n",
+    "history": "Diverse boundary cases=300 max replay error=9.23706e-14\n{\"cases\":16176,\"selected_X1_blocks\":12664,\"transfers\":17228,\"max_replay_error\":2.13163e-14}\n"
+  },
+  "event_count_reference": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.658s\n\nOK\n",
+  "specification_hashes": 21
+}

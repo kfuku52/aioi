@@ -1,0 +1,13 @@
+{
+  "statuses": {
+    "success": 2880
+  },
+  "matched_scientific_records": 2880,
+  "independent_families": 480,
+  "history_root": {
+    "GeneRax_DTL_tree_vs_history_different": 66,
+    "GeneRax_DTL_history_correct": 205,
+    "GeneRax_DL_tree_vs_history_different": 43,
+    "GeneRax_DL_history_correct": 209
+  }
+}
