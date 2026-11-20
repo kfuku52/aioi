@@ -1,0 +1,192 @@
+{
+  "binaries": [
+    {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/nonreversible-roots-20261120/build/aioi",
+      "executable_sha256": "a1266ee11bed96ecf6a6ddc2ec0b81eae9a5008f29cb72a085c897b9e22135d4",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/nonreversible-roots-20261120/build/lib/libhmsbeagle-cpu.41.so": "c3dc1e86d79861398d9019ac9edc9f6b2eff7e7a2a428788944d73f8c26f5b21",
+        "/opt/benchmark/user/.cache/aioi/nonreversible-roots-20261120/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/aioi",
+      "executable_sha256": "1496323ca2354252df1e045bf2d4160170158be1a081dd9493b562f018b4ee47",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/lib/libhmsbeagle-cpu.41.so": "728be82ae46b6aecdb98730cecba3a0c6de43a144295ab2ab30b8d7dd2892264",
+        "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    }
+  ],
+  "rows": [
+    {
+      "tips": 64,
+      "sites": 1000,
+      "costs": {
+        "reconciliation": [
+          {
+            "wall": 0.034509334,
+            "cpu": 0.032472999999999995,
+            "rss": 10256384
+          },
+          {
+            "wall": 0.034438625,
+            "cpu": 0.032395,
+            "rss": 10092544
+          }
+        ],
+        "old_joint": [
+          {
+            "wall": 0.060220375,
+            "cpu": 0.058204,
+            "rss": 10715136
+          },
+          {
+            "wall": 0.060114333,
+            "cpu": 0.057762,
+            "rss": 10616832
+          }
+        ],
+        "auto": [
+          {
+            "wall": 0.053829042,
+            "cpu": 0.051428999999999996,
+            "rss": 10420224
+          },
+          {
+            "wall": 0.054022792,
+            "cpu": 0.051902,
+            "rss": 10502144
+          }
+        ]
+      }
+    },
+    {
+      "tips": 64,
+      "sites": 4000,
+      "costs": {
+        "reconciliation": [
+          {
+            "wall": 0.046676792,
+            "cpu": 0.04432,
+            "rss": 27754496
+          },
+          {
+            "wall": 0.045661417,
+            "cpu": 0.043547999999999996,
+            "rss": 32669696
+          }
+        ],
+        "old_joint": [
+          {
+            "wall": 0.1471785,
+            "cpu": 0.14484,
+            "rss": 28114944
+          },
+          {
+            "wall": 0.143436792,
+            "cpu": 0.141293,
+            "rss": 28065792
+          }
+        ],
+        "auto": [
+          {
+            "wall": 0.124462375,
+            "cpu": 0.12192399999999999,
+            "rss": 28786688
+          },
+          {
+            "wall": 0.12242475,
+            "cpu": 0.119778,
+            "rss": 27885568
+          }
+        ]
+      }
+    },
+    {
+      "tips": 256,
+      "sites": 1000,
+      "costs": {
+        "reconciliation": [
+          {
+            "wall": 0.399542083,
+            "cpu": 0.396067,
+            "rss": 31342592
+          },
+          {
+            "wall": 0.398312333,
+            "cpu": 0.395851,
+            "rss": 35766272
+          }
+        ],
+        "old_joint": [
+          {
+            "wall": 0.516789291,
+            "cpu": 0.513709,
+            "rss": 31703040
+          },
+          {
+            "wall": 0.515759,
+            "cpu": 0.5129239999999999,
+            "rss": 31653888
+          }
+        ],
+        "auto": [
+          {
+            "wall": 0.487824459,
+            "cpu": 0.485381,
+            "rss": 33521664
+          },
+          {
+            "wall": 0.491101917,
+            "cpu": 0.488305,
+            "rss": 33439744
+          }
+        ]
+      }
+    },
+    {
+      "tips": 256,
+      "sites": 4000,
+      "costs": {
+        "reconciliation": [
+          {
+            "wall": 0.432825792,
+            "cpu": 0.42961999999999995,
+            "rss": 87506944
+          },
+          {
+            "wall": 0.432639666,
+            "cpu": 0.42944799999999994,
+            "rss": 87621632
+          }
+        ],
+        "old_joint": [
+          {
+            "wall": 0.910112458,
+            "cpu": 0.9058029999999999,
+            "rss": 87834624
+          },
+          {
+            "wall": 0.895629125,
+            "cpu": 0.892778,
+            "rss": 91488256
+          }
+        ],
+        "auto": [
+          {
+            "wall": 0.805646292,
+            "cpu": 0.8022809999999999,
+            "rss": 89210880
+          },
+          {
+            "wall": 0.79766775,
+            "cpu": 0.7945909999999999,
+            "rss": 88932352
+          }
+        ]
+      }
+    }
+  ]
+}

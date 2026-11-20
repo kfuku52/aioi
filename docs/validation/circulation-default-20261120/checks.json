@@ -1,0 +1,31 @@
+{
+  "adopt_root_reporting": true,
+  "families": 432,
+  "pattern_reuse_equal_families": 432,
+  "timing_families": 48,
+  "standing_identical": 560,
+  "spec_manifest_files": 21,
+  "sanitized_scipy_reference": "pass",
+  "before_pattern_reuse_wall_percent": -23.69771126623653,
+  "receipts": {
+    "comparison.pdf": "e3e117060ce844eb924f91c1ecfc6e81fac01c2a50c82380749281dd9c6d7f9d",
+    "comparison.png": "60330cdb1860d4f4a256a59b6e4736ab17d3b67dd317846c9891ebc81a24ac44",
+    "families.jsonl.gz": "c37dfc3130de2730d23e2cdbf29ab55f2c7c376a71fc2c9b30066ce7c2d7d7dc",
+    "inputs.jsonl.gz": "4c116f3ff858846dacbbe5d754ad7c895ea5305588e34876341a4ac11e19d62f",
+    "kernel.json": "8383eae08491105e14d6ce07e1c0c29e321f6be7de25dc09b0c61d87dc3a0827",
+    "pre-pattern-reuse-families.jsonl.gz": "b5f8b681d60ef792874fc0cfcc1035919a33c4d6a72957bb49987785e74006fa",
+    "pre-pattern-reuse-kernel.json": "38cfa8811ba72cbc9a7a27dd5cb51cdddfeafc23c6e9bb73bb2d11a8a3198461",
+    "pre-pattern-reuse-run.json": "4bb9adca9cc28e2f8f89bd943d683f8a52e9fe8a392ba2d3bedc82b1f524fde8",
+    "pre-pattern-reuse-scale.json": "358fc2aab514f390b1fba96dcf85437cadcf5e588c081b054da57b07f9d676cb",
+    "release.json": "731d98d0becc229f28de04652c608bb6d60797f25470536dcfee9ebf41b56090",
+    "run.json": "4a3c5f5157dee84df1046d04e76c7049ad2e1f9e9de68846dfbadd0c4d94418b",
+    "safety.json": "fb8396b293518b7157b792e63de0802f259ed9b4d09040981d5a0dcfb9b19056",
+    "scale.json": "0dce12b0d03178d2051e52449add5befb4636c458168b494e6eecc80237dfc86",
+    "source-manifest.json.gz": "bb95ae62ef4bbf59d9a66558b43f55259fdfef79dbea6aaf785ca236ea64290c",
+    "standing-protocol.json.gz": "8bbee3f5f56378454ef173d4e584e620713cc606b6c68dcdfc5f3a0e7de80590",
+    "standing-results.json.gz": "d8a4d977d962b9f1693195a6cd2ea866fcffa151e287ec142b39fbeb08bdbe4f",
+    "standing-summary.json.gz": "21b3a8c4f5a5b8bf5dca59fecdccf51fc2b0a789c23f7c90caee0b5143d744f0",
+    "standing-verification.json": "8f5d55fb5e8573a8eb73876ef6e33b964dbcc11fea719cd27e43d6ac6822fb85",
+    "summary.json": "c00f855144be6a3b361ce2e6f5f6349719cd1f27efb055e965d673a8c288e98d"
+  }
+}

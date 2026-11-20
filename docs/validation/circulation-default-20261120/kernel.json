@@ -1,0 +1,397 @@
+{
+  "rows": [
+    {
+      "family": "circ037-ind-undated_forward-S-000",
+      "regime": "S",
+      "generator": "undated_forward",
+      "old": 0.0031930951428571427,
+      "new": 0.0022507262857142858,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-S-001",
+      "regime": "S",
+      "generator": "undated_forward",
+      "old": 0.002064595285714286,
+      "new": 0.001486357142857143,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-undated_forward-S-002",
+      "regime": "S",
+      "generator": "undated_forward",
+      "old": 0.0028339285714285714,
+      "new": 0.002078380857142857,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-S-003",
+      "regime": "S",
+      "generator": "undated_forward",
+      "old": 0.003527857142857143,
+      "new": 0.0025791727142857146,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DL-000",
+      "regime": "DL",
+      "generator": "undated_forward",
+      "old": 0.002500351285714286,
+      "new": 0.0018013749999999998,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-undated_forward-DL-001",
+      "regime": "DL",
+      "generator": "undated_forward",
+      "old": 0.004285625,
+      "new": 0.0031676488571428575,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DL-002",
+      "regime": "DL",
+      "generator": "undated_forward",
+      "old": 0.0028109701428571427,
+      "new": 0.002050886857142857,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DL-003",
+      "regime": "DL",
+      "generator": "undated_forward",
+      "old": 0.003898333285714286,
+      "new": 0.0028707142857142855,
+      "max_error": 4.547473508864641e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTL-000",
+      "regime": "DTL",
+      "generator": "undated_forward",
+      "old": 0.0035042321428571427,
+      "new": 0.0025937142857142856,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTL-001",
+      "regime": "DTL",
+      "generator": "undated_forward",
+      "old": 0.003291833428571429,
+      "new": 0.002353601142857143,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTL-002",
+      "regime": "DTL",
+      "generator": "undated_forward",
+      "old": 0.0027253035714285717,
+      "new": 0.001973869,
+      "max_error": 3.637978807091713e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTL-003",
+      "regime": "DTL",
+      "generator": "undated_forward",
+      "old": 0.0022251964285714284,
+      "new": 0.0015845535714285714,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-X-000",
+      "regime": "X",
+      "generator": "undated_forward",
+      "old": 0.0019463272857142856,
+      "new": 0.0014041725714285715,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-undated_forward-X-001",
+      "regime": "X",
+      "generator": "undated_forward",
+      "old": 0.0030998035714285715,
+      "new": 0.0022194165714285717,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-undated_forward-X-002",
+      "regime": "X",
+      "generator": "undated_forward",
+      "old": 0.002905875,
+      "new": 0.0021124227142857144,
+      "max_error": 3.637978807091713e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-X-003",
+      "regime": "X",
+      "generator": "undated_forward",
+      "old": 0.0029441191428571426,
+      "new": 0.002136154857142857,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DLX-000",
+      "regime": "DLX",
+      "generator": "undated_forward",
+      "old": 0.0025082678571428573,
+      "new": 0.0018669761428571428,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DLX-001",
+      "regime": "DLX",
+      "generator": "undated_forward",
+      "old": 0.004637470285714285,
+      "new": 0.0034682797142857142,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DLX-002",
+      "regime": "DLX",
+      "generator": "undated_forward",
+      "old": 0.0012929642857142857,
+      "new": 0.0009291607142857143,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DLX-003",
+      "regime": "DLX",
+      "generator": "undated_forward",
+      "old": 0.004265386857142857,
+      "new": 0.003129708285714286,
+      "max_error": 3.637978807091713e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTLX-000",
+      "regime": "DTLX",
+      "generator": "undated_forward",
+      "old": 0.003694904714285714,
+      "new": 0.0027295714285714284,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTLX-001",
+      "regime": "DTLX",
+      "generator": "undated_forward",
+      "old": 0.0026753928571428575,
+      "new": 0.0019494762857142857,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTLX-002",
+      "regime": "DTLX",
+      "generator": "undated_forward",
+      "old": 0.0021858511428571427,
+      "new": 0.0015966844285714287,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-undated_forward-DTLX-003",
+      "regime": "DTLX",
+      "generator": "undated_forward",
+      "old": 0.002302285714285714,
+      "new": 0.001672767857142857,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-S-000",
+      "regime": "S",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0028115774285714283,
+      "new": 0.002061363142857143,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-S-001",
+      "regime": "S",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0034559345714285715,
+      "new": 0.0025623689999999997,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-S-002",
+      "regime": "S",
+      "generator": "finite_time_asymmetree",
+      "old": 0.002914898857142857,
+      "new": 0.002091261857142857,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-S-003",
+      "regime": "S",
+      "generator": "finite_time_asymmetree",
+      "old": 0.002743184571428571,
+      "new": 0.001997875,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DL-000",
+      "regime": "DL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.005835988142857143,
+      "new": 0.004393595285714286,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DL-001",
+      "regime": "DL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.004202297714285714,
+      "new": 0.003106107142857143,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DL-002",
+      "regime": "DL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0024652082857142855,
+      "new": 0.0018073631428571428,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DL-003",
+      "regime": "DL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.004383,
+      "new": 0.003288208285714286,
+      "max_error": 3.637978807091713e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTL-000",
+      "regime": "DTL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.004838881000000001,
+      "new": 0.0036205,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTL-001",
+      "regime": "DTL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0046665417142857145,
+      "new": 0.0035295952857142855,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTL-002",
+      "regime": "DTL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0020432917142857144,
+      "new": 0.0014591368571428571,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTL-003",
+      "regime": "DTL",
+      "generator": "finite_time_asymmetree",
+      "old": 0.003803023857142857,
+      "new": 0.0028137917142857143,
+      "max_error": 3.637978807091713e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-X-000",
+      "regime": "X",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0024818095714285717,
+      "new": 0.0018353988571428571,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-X-001",
+      "regime": "X",
+      "generator": "finite_time_asymmetree",
+      "old": 0.003126256,
+      "new": 0.0022648511428571432,
+      "max_error": 9.094947017729282e-13
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-X-002",
+      "regime": "X",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0030997142857142855,
+      "new": 0.0022931428571428573,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-X-003",
+      "regime": "X",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0028304405714285716,
+      "new": 0.002099375,
+      "max_error": 2.7284841053187847e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DLX-000",
+      "regime": "DLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0038846904285714285,
+      "new": 0.0028822142857142857,
+      "max_error": 3.637978807091713e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DLX-001",
+      "regime": "DLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0032907798571428573,
+      "new": 0.002414779714285714,
+      "max_error": 0.0
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DLX-002",
+      "regime": "DLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.004151875,
+      "new": 0.003109857142857143,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DLX-003",
+      "regime": "DLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.004550089285714286,
+      "new": 0.0033477678571428573,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTLX-000",
+      "regime": "DTLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.001717232142857143,
+      "new": 0.0012338094285714286,
+      "max_error": 5.4569682106375694e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTLX-001",
+      "regime": "DTLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.005033244142857143,
+      "new": 0.0037503750000000002,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTLX-002",
+      "regime": "DTLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.006627928571428571,
+      "new": 0.005008291714285714,
+      "max_error": 1.8189894035458565e-12
+    },
+    {
+      "family": "circ037-ind-finite_time_asymmetree-DTLX-003",
+      "regime": "DTLX",
+      "generator": "finite_time_asymmetree",
+      "old": 0.0021856665714285713,
+      "new": 0.001587982142857143,
+      "max_error": 2.7284841053187847e-12
+    }
+  ],
+  "wall_median_ms": [
+    3.099758928571428,
+    2.2350714285714286
+  ],
+  "change_percent": -26.440609061983935,
+  "paired_ci": [
+    -26.75545466125604,
+    -26.137655904660246
+  ]
+}

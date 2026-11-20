@@ -72,6 +72,9 @@ public:
     // Overwrite an owned profile while retaining its vector capacities. The
     // original returning method still produces an independent snapshot.
     void prepare_edge_likelihood(const Tree&,NodeId,EdgeLikelihood&) const;
+    // The global alignment table remains valid for the lifetime of this object,
+    // including after release_workspace() or a substitution parameter update.
+    const Patterns& compressed_patterns() const noexcept;
     std::size_t pattern_count() const;
     std::size_t site_block_patterns() const;
     std::string backend() const;

@@ -93,6 +93,16 @@ def check(binary,work):
             prob=np.exp(logits-logsumexp(logits))
             assert np.allclose(prob,[e['weight'] for e in roots],rtol=1e-10,atol=1e-12)
     standard=json.loads(subprocess.check_output(args+['--root-evidence','joint']))
+    for options in ([],['--mad-rooting']):
+        auto=json.loads(subprocess.check_output(args+options))
+        joint=json.loads(subprocess.check_output(args+options+['--root-evidence','joint']))
+        rec=json.loads(subprocess.check_output(args+options+['--root-evidence','reconciliation']))
+        assert auto['outputs']==rec['outputs'] and auto['scores']==rec['scores']
+        for a,j,r in zip(*[v['root_support']['roots'] for v in (auto,joint,rec)],strict=True):
+            assert a['gene_tree_newick']==j['gene_tree_newick']==r['gene_tree_newick']
+            assert a['weight']==j['weight'] and a['event_sampling_weight']==r['weight']
+    explicit_fixed=json.loads(subprocess.check_output(args+['--support-roots','fixed']))
+    assert 'stationary_circulation' not in explicit_fixed['root_support']['kind']
     quiet=json.loads(subprocess.check_output(args+['--root-evidence','joint','--root-support','off']))
     assert quiet['root_support'] is None
     assert quiet['outputs']==standard['outputs']

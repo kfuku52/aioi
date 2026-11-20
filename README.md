@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.36-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.37-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -114,13 +114,13 @@ Auto-DTLX profiles eta in current-tree root candidates and retains an eta=0
 incumbent obtained with a sequence start inside the shared cap. Optional
 `--x-penalty LAMBDA` adds an explicitly labelled linear eta penalty; default 0
 keeps ML. Positive values require calibration for the intended data and do not
-guarantee better tree accuracy. `--root-support conditional` reports root weights
-at fitted parameters; they are not bootstrap support or integrated posteriors.
-Use `--root-support off` to suppress that diagnostic output. For constant-rate
-DNA, experimental `--root-evidence joint` combines a stationary non-reversible
-sequence likelihood with reconciliation at each candidate root after search.
-`--root-evidence sequence` gives the sequence-only comparison.
-[Model, supported inputs and accuracy](docs/nonreversible_roots_20261120.md)
+guarantee better tree accuracy. With `--root-support conditional` (default),
+constant-rate DNA and constant undated DTLX use reconciliation and a stationary
+non-reversible sequence model to report support for each root edge. The primary
+gene tree comes from the ordinary search. Default event calls use reconciliation
+root weights. `--root-evidence joint` also applies sequence evidence to event calls.
+Use `--root-evidence reconciliation` for the previous weights or `--root-support off`
+to skip the root report. [Eligibility, independent accuracy and runtime](docs/circulation_default_20261120.md)
 
 Optional `--local-msc diagnostic|select` adds local quartet MSC diagnostics or
 candidate selection for **DNA JC DTLX**; default `off` preserves the baseline.

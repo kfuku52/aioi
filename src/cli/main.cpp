@@ -13,7 +13,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.36-dev — native scientific baseline
+    std::cout << R"(aioi 0.1.37-dev — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -48,7 +48,7 @@ Usage:
              [--msc-eta off|proposal|regularized] [--msc-eta-strength 16]
              [--x-penalty NONNEGATIVE]
              [--event-support dx|dtx|off] [--support-roots mixed|fixed]
-             [--root-evidence reconciliation|sequence|joint]
+             [--root-evidence auto|reconciliation|sequence|joint]
              [--support-draws 256] [--support-seed 0]
              [--event-inference off|conditional|marginal]
              [--event-draws 512] [--event-refit-rounds 1] [--event-seed 0]
@@ -64,7 +64,10 @@ Fixed mode preserves supplied parameters.
 The experimental analytic rate optimizer uses the same ML objective; legacy is default.
 DLX/DTLX auto estimates eta; fixed:FRACTION holds it fixed even in ML mode.
 Root eta profiling is enabled for auto-DTLX ML inference. Conditional root
-weights hold fitted parameters fixed and do not integrate their uncertainty.
+reports condition on the fitted tree and rates. For constant-rate DNA in undated
+constant DTLX, auto reports joint midpoint root weights and uses reconciliation
+weights for event calls. Other configurations use reconciliation. Explicit joint
+or sequence applies the chosen evidence to both reporting and event sampling.
 An explicit x-penalty adds -lambda*eta to a labelled penalized objective;
 default lambda=0 preserves ML. It never silently switches DTLX to DTL.
 Dated parameters are rates per original --time-unit; internal rates multiply
@@ -166,8 +169,8 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             }
             else if(name=="--prefix") analysis->prefix=value;
             else if(name=="--root-evidence") {
-                if(value!="reconciliation" && value!="sequence" && value!="joint")
-                    aioi::invalid("--root-evidence must be reconciliation, sequence or joint");
+                if(value!="auto" && value!="reconciliation" && value!="sequence" && value!="joint")
+                    aioi::invalid("--root-evidence must be auto, reconciliation, sequence or joint");
                 analysis->root_evidence=value;
             }
             else if(name=="--event-support") {
@@ -263,7 +266,7 @@ int run(int argc, char** argv) {
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.36-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.37-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

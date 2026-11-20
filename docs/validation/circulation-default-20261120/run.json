@@ -1,0 +1,44 @@
+{
+  "binaries": [
+    {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/nonreversible-roots-20261120/build/aioi",
+      "executable_sha256": "a1266ee11bed96ecf6a6ddc2ec0b81eae9a5008f29cb72a085c897b9e22135d4",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/nonreversible-roots-20261120/build/lib/libhmsbeagle-cpu.41.so": "c3dc1e86d79861398d9019ac9edc9f6b2eff7e7a2a428788944d73f8c26f5b21",
+        "/opt/benchmark/user/.cache/aioi/nonreversible-roots-20261120/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/aioi",
+      "executable_sha256": "1496323ca2354252df1e045bf2d4160170158be1a081dd9493b562f018b4ee47",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/lib/libhmsbeagle-cpu.41.so": "728be82ae46b6aecdb98730cecba3a0c6de43a144295ab2ab30b8d7dd2892264",
+        "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    }
+  ],
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "workers": 6,
+  "statuses": {
+    "success": 432
+  },
+  "sha256": {
+    "design.md": "cb589300dad8e16d5edad3e83c6e5d92adfdac67c05d1c0703f0665e0568e428",
+    "panel.py": "aac89a18a968485159880d65d503d43e74d0190f99eba91b9c61f78854e9cafe",
+    "confirm.py": "2347332590ba2d1787353e3cf9faeb776f1aa0ee7ed3af842a646e977b7cdca3",
+    "inputs.jsonl.gz": "4c116f3ff858846dacbbe5d754ad7c895ea5305588e34876341a4ac11e19d62f",
+    "families.jsonl.gz": "c37dfc3130de2730d23e2cdbf29ab55f2c7c376a71fc2c9b30066ce7c2d7d7dc"
+  }
+}

@@ -6,5 +6,6 @@ namespace aioi::detail {
 // Conditional log sequence likelihood at the midpoint of each unrooted edge,
 // marginalised over a family-local stationary circulation on A-C-G-T-A.
 using EdgeLogLikelihoods = std::map<std::pair<NodeId,NodeId>,double>;
-EdgeLogLikelihoods circulation_roots(const Tree&,const Alignment&,const Substitution&);
+EdgeLogLikelihoods circulation_roots(const Tree&,const Patterns&,const Substitution&,
+                                    double verified_reversible_log_likelihood);
 }

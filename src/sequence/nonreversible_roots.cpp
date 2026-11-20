@@ -10,7 +10,7 @@ namespace {
 using Vector = std::array<double,4>;
 using Matrix = std::array<Vector,4>;
 constexpr double impossible = -std::numeric_limits<double>::infinity();
-constexpr std::array amplitudes{0.,-.4,.4,-.8,.8};
+constexpr std::array circulating_amplitudes{-.4,.4,-.8,.8};
 
 Matrix multiply(const Matrix& a,const Matrix& b) {
     Matrix product{};
@@ -59,7 +59,7 @@ Vector project(const Matrix& p,const Vector& x) {
         for (unsigned j=0;j<4;++j) out[i]+=p[i][j]*x[j];
     return out;
 }
-struct Edge {NodeId a,b;double length;Matrix full{},half{};};
+struct Edge {NodeId a,b;double length;Matrix full{},midpoint_joint{};};
 struct Side {Vector conditional{},across{};double scale=0;};
 
 double log_add(double a,double b) {
@@ -68,20 +68,12 @@ double log_add(double a,double b) {
 }
 }
 
-EdgeLogLikelihoods circulation_roots(const Tree& tree,const Alignment& alignment,const Substitution& model) {
-    if (alignment.datatype!=Datatype::dna || model.states!=4 || model.rates!=std::vector<double>{1.})
+EdgeLogLikelihoods circulation_roots(const Tree& tree,const Patterns& patterns,const Substitution& model,
+                                    double verified_reversible_log_likelihood) {
+    if (model.states!=4 || model.rates.size()!=1 || model.rates.front()!=1.)
         unsupported("Circulation root scoring requires constant-rate DNA");
-    const auto patterns=compress_patterns(alignment);
     const auto& root=tree.nodes.at(tree.root);
-    if (root.leaf()) {
-        double score=0;
-        for (std::size_t p=0;p<patterns.weights.size();++p) {
-            double prob=0;
-            for (unsigned i=0;i<4;++i) if (patterns.masks[p][0]&(1u<<i)) prob+=model.frequencies[i];
-            score+=patterns.weights[p]*std::log(prob);
-        }
-        return {{{tree.root,tree.root},score}};
-    }
+    if (root.leaf()) return {{{tree.root,tree.root},verified_reversible_log_likelihood}};
     if (root.children.size()!=2) unsupported("Circulation scoring requires a fitted binary rooted tree");
     std::vector<Edge> edges;
     // side 2e refers to endpoint a; 2e+1 refers to b.
@@ -113,13 +105,14 @@ EdgeLogLikelihoods circulation_roots(const Tree& tree,const Alignment& alignment
     for (const auto v:order) if (tree.nodes[v].leaf()) {
         auto it=std::lower_bound(patterns.taxa.begin(),patterns.taxa.end(),tree.nodes[v].label);
         if (it==patterns.taxa.end() || *it!=tree.nodes[v].label) invalid("Circulation tree/alignment tip mismatch");
-        tip[v]=it-patterns.taxa.begin();
+        tip[v]=static_cast<std::size_t>(it-patterns.taxa.begin());
     }
     double flux=std::numeric_limits<double>::infinity();
     for (unsigned i=0;i<4;++i) flux=std::min(flux,model.frequencies[i]*model.q[4*i+(i+1)%4]);
-    std::vector<double> marginal(edges.size(),impossible);
+    // Detailed balance makes the zero-amplitude component identical on all edges.
+    std::vector<double> marginal(edges.size(),verified_reversible_log_likelihood);
     std::vector<Side> msg(2*edges.size());
-    for (double amplitude:amplitudes) {
+    for (double amplitude:circulating_amplitudes) {
         Matrix q{};
         for (unsigned i=0;i<4;++i) {
             std::copy_n(model.q.begin()+4*i,4,q[i].begin());
@@ -127,8 +120,15 @@ EdgeLogLikelihoods circulation_roots(const Tree& tree,const Alignment& alignment
             q[i][(i+3)%4]-=amplitude*flux/model.frequencies[i];
         }
         for (auto& edge:edges) {
-            edge.half=transition(q,.5*edge.length);
-            edge.full=multiply(edge.half,edge.half);
+            const auto half=transition(q,.5*edge.length);
+            edge.full=multiply(half,half);
+            // Sum the midpoint ancestral state once per edge and generator.
+            // Every site then uses this same joint distribution of endpoints.
+            for (unsigned i=0;i<4;++i) for (unsigned j=i;j<4;++j) {
+                double prob=0;
+                for (unsigned k=0;k<4;++k) prob+=model.frequencies[k]*half[k][i]*half[k][j];
+                edge.midpoint_joint[i][j]=edge.midpoint_joint[j][i]=prob;
+            }
         }
         std::vector<double> scores(edges.size());
         for (std::size_t p=0;p<patterns.weights.size();++p) {
@@ -154,10 +154,9 @@ EdgeLogLikelihoods circulation_roots(const Tree& tree,const Alignment& alignment
                 for (auto side:incident[v]) if (side!=parent_side[v]) send(v,side);
             for (std::size_t e=0;e<edges.size();++e) {
                 const auto& left=msg[2*e];const auto& right=msg[2*e+1];
-                const auto x=project(edges[e].half,left.conditional);
-                const auto y=project(edges[e].half,right.conditional);
+                const auto joint=project(edges[e].midpoint_joint,right.conditional);
                 double prob=0;
-                for (unsigned i=0;i<4;++i) prob+=model.frequencies[i]*x[i]*y[i];
+                for (unsigned i=0;i<4;++i) prob+=left.conditional[i]*joint[i];
                 scores[e]+=patterns.weights[p]*(std::log(prob)+left.scale+right.scale);
             }
         }
@@ -165,7 +164,7 @@ EdgeLogLikelihoods circulation_roots(const Tree& tree,const Alignment& alignment
     }
     EdgeLogLikelihoods result;
     for (std::size_t e=0;e<edges.size();++e)
-        result.emplace(std::minmax(edges[e].a,edges[e].b),marginal[e]-std::log(amplitudes.size()));
+        result.emplace(std::minmax(edges[e].a,edges[e].b),marginal[e]-std::log(1+circulating_amplitudes.size()));
     return result;
 }
 }

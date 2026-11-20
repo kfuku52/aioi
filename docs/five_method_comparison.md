@@ -1,3 +1,15 @@
+## Default conditional root evidence in 0.1.37-dev (2026-11-20)
+
+The five-method delivery suite ran the final Release binary on the same 112 inputs from 20 families with one CPU, a 60 s ceiling and the 500,000 aioi evaluation cap. All 560 rows were fresh and successful. Failed, missing, partial and timed-out rows totalled zero. All tree hashes, accuracy records and native objectives matched the previous standing run. The root column scores the primary search tree. The separate 432-family experiment evaluates the new conditional root report. Times are family-weighted means. [Standing inventory verification](validation/circulation-default-20261120/standing-verification.json) · [Independent root-report accuracy and timing](circulation_default_20261120.md)
+
+| Method | Completed | Normalized RF ↓ | Correct primary root ↑ | Wall (s) ↓ | Peak RSS (MiB) ↓ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 51.88% | 0.1757 | 11.26 |
+| GeneRax DTL | 112/112 | 0.0981 | 52.50% | 0.1809 | 11.30 |
+| aioi DL | 112/112 | 0.1336 | 51.88% | 0.2599 | 6.73 |
+| aioi DTL | 112/112 | 0.1046 | 52.50% | 0.2734 | 6.77 |
+| aioi DTLX | 112/112 | 0.0866 | 51.88% | 0.8203 | 8.59 |
+
 ## Post-search non-reversible root evidence (2026-11-20)
 
 All five default methods completed 112 inputs from 20 families (560 success, 0 failed/partial/timeout/missing, 0 reused). All 560 tree hashes and accuracy records matched the previous build. The common suite used one CPU, a 60 s wall ceiling and a 500,000 aioi evaluation cap. Values are family-weighted means. Some runs overlapped the experimental panel. Compare the separately counterbalanced trials for the cost of enabling the new option. [Verified inventories and independent scores](validation/nonreversible-roots-20261120/standing-verification.json) · [Standing family means](validation/nonreversible-roots-20261120/standing-summary.json.gz) · [324-family opt-in experiment](nonreversible_roots_20261120.md)
