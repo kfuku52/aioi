@@ -1,0 +1,143 @@
+{
+  "status": "pass",
+  "phase": "release",
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/worktrees/snapshot/aioi",
+        "-B",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "-DCMAKE_BUILD_TYPE=Release",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_ENABLE_SANITIZERS=OFF",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.8553353330062237
+    },
+    {
+      "name": "build",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 70.76789087500947
+    },
+    {
+      "name": "native-tests",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 37.93354095799441
+    },
+    {
+      "name": "install",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--install",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "--prefix",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/install"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.06420962500851601
+    },
+    {
+      "name": "installed-version-contract",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-DAIOI_EXECUTABLE=/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/install/bin/aioi",
+        "-DAIOI_EXPECTED_VERSION=0.1.36-dev",
+        "-P",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/tests/integration/version_contract.cmake"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.6176098339929013
+    },
+    {
+      "name": "reference-configure",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/worktrees/snapshot/aioi",
+        "-B",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=ON",
+        "-DPython3_EXECUTABLE=/opt/benchmark/user/.cache/aioi/manuscript-confirmation-20261119/env/bin/python",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.6388785830058623
+    },
+    {
+      "name": "reference-build",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 2.9639684580033645
+    },
+    {
+      "name": "reference-tests",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 42.72269966699241
+    },
+    {
+      "name": "five-standing",
+      "command": [
+        "/opt/benchmark/user/.cache/aioi/manuscript-confirmation-20261119/env/bin/python",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_compare.py",
+        "--suite",
+        "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/generax/fair_suite.json",
+        "--aioi",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/build/aioi",
+        "--generax",
+        "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+        "--cache",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/five-cache",
+        "--directory",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/release-final/five-standing",
+        "--no-import"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 212.49599562499498
+    }
+  ],
+  "expected_upstream": "cf73382223877cba5db144018f8809b261153a5d",
+  "version": "0.1.36-dev",
+  "source_manifest_sha256": "85055be0a74328ab2b999462c098cbd3ecc07cf06b168aa31a4cdd3316316bc3",
+  "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+  "python": "/opt/benchmark/user/.cache/aioi/manuscript-confirmation-20261119/env/bin/python",
+  "environment": {},
+  "installed_binary_sha256": "f3a7852f52e4383ebb4ff8d71f70ab6b83d659ad19ea1d90c6c8443e67748032",
+  "binary_sha256": "39d6c852a0fedd2e28398b3929e6aebbca3c3fb079352634dc6611bfbc7fd170"
+}

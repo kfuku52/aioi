@@ -10,6 +10,7 @@
 #include <numeric>
 #include <random>
 #include <set>
+#include <span>
 namespace aioi {
 namespace {
 constexpr double neg=-std::numeric_limits<double>::infinity();
@@ -22,6 +23,8 @@ struct Primitive {
  const Tree& s;const QualityResult& quality;const std::map<std::string,std::string>& mapping;
  std::vector<Labels> sp;std::vector<std::vector<NodeId>> rec;
  std::vector<double> ps,pd,pt,e,rho,q;
+ struct LogRates { double speciation, visible_duplication, per_recipient_transfer, extinction, detection; };
+ std::vector<LogRates> log_rates;
  Primitive(const Tree& tree,const QualityResult& qual,const std::map<std::string,std::string>& m,DtlParameters p,const std::string& origin,const UndatedDtl& k):s(tree),quality(qual),mapping(m){
   const auto n=s.nodes.size();if(n>2048)throw Error(ExitCode::resource,"Event decision species ceiling exceeded");
   sp.resize(n);rec.resize(n);ps.resize(n);pd.resize(n);pt.resize(n);rho.resize(n);q.assign(n,origin=="uniform"?1.0/static_cast<double>(n):0);if(origin=="crown")q[s.root]=1;
@@ -30,6 +33,11 @@ struct Primitive {
   for(NodeId i=0;i<n;++i){for(NodeId j=0;j<n;++j)if(!anc(i,j)&&!anc(j,i))rec[i].push_back(j);
    const auto t=rec[i].empty()?0:p.transfer,den=1+p.duplication+t+p.loss;ps[i]=1/den;pd[i]=p.duplication/den;pt[i]=t/den;if(s.nodes[i].leaf())rho[i]=quality.species.at(s.nodes[i].label).detection;}
   e=k.extinction();
+  log_rates.reserve(n);
+  for(NodeId i=0;i<n;++i) {
+   const double per_recipient=rec[i].empty()?0:pt[i]/static_cast<double>(rec[i].size());
+   log_rates.push_back({lp(ps[i]),lp(2*pd[i]),lp(per_recipient),lp(e[i]),lp(rho[i])});
+  }
  }
 };
 using DaughterSplit = std::pair<Labels, Labels>;
@@ -38,7 +46,17 @@ using DrawSplits = std::map<DaughterSplit, SplitEvent>;
 using LossBoundary = std::pair<Labels, NodeId>;
 using DrawLosses = std::map<LossBoundary, unsigned>;
 
-struct Expr {bool join=false;NodeId node=absent_node;std::size_t a=0,b=0;Inside value;Labels genes;};
+struct Resolution {
+ std::size_t expression;
+ double log_weight;
+ HistoryBlock block{};
+};
+struct Expr {
+ bool join=false; NodeId node=absent_node; std::size_t a=0,b=0;
+ Inside value; Labels genes;
+ std::vector<Resolution> resolutions;
+ double log_label_weight=0;
+};
 struct Sampler {
  const Tree& g;const UndatedDtl& k;const Primitive& p;double eta;
  std::vector<Expr> expr;std::map<NodeId,std::size_t> fs;std::map<std::pair<std::size_t,std::size_t>,std::size_t> bs;
@@ -46,66 +64,88 @@ struct Sampler {
  DrawSplits* split_events=nullptr;
  DrawLosses* loss_events=nullptr;
  SupportedEvents alongside_losses=SupportedEvents::off;
+ struct Choice {unsigned kind;NodeId a,b;bool flip;};
+ std::vector<Choice> choices;
+ std::vector<double> weights_scratch;
  History* materialized=nullptr;std::vector<Labels> materialized_genes;
- Sampler(const Tree& tree,const UndatedDtl& kernel,const Primitive& primitive,double x,std::mt19937_64& random):g(tree),k(kernel),p(primitive),eta(x),rng(random){auto id=F(g.root);const auto a=k.log_probability(expr[id].value),b=k.evaluate(g,eta).log_unconditional;if(std::abs(a-b)>1e-8||!std::isfinite(a))throw Error(ExitCode::numerical,"Posterior expression sum differs from native likelihood");}
+ Sampler(const Tree& tree,const UndatedDtl& kernel,const Primitive& primitive,double x,std::mt19937_64& random):g(tree),k(kernel),p(primitive),eta(x),rng(random){auto id=F(g.root);const auto a=k.log_probability(expr[id].value),b=k.evaluate(g,eta).log_unconditional;if(std::abs(a-b)>1e-8||!std::isfinite(a))throw Error(ExitCode::numerical,"Posterior expression sum differs from native likelihood");
+  // All expressions for this root now exist. Reuse their storage for the
+  // log weights needed by every draw; the scaled values are no longer used.
+  for(auto& entry:expr){
+   for(double& v:entry.value.values) v=lp(v)+entry.value.log_scale;
+   std::vector<unsigned>().swap(entry.value.counts);
+  }
+  bs.clear();
+ }
  void account(){if(expr.size()>8000000/p.s.nodes.size())throw Error(ExitCode::resource,"Event decision expression ceiling exceeded");}
  std::size_t B(std::size_t a,std::size_t b){auto key=std::make_pair(a,b);if(auto it=bs.find(key);it!=bs.end())return it->second;
-  account();Expr e;e.join=true;e.a=a;e.b=b;e.value=k.join(expr[a].value,expr[b].value);e.genes=unite(expr[a].genes,expr[b].genes);const auto id=expr.size();expr.push_back(std::move(e));bs[key]=id;return id;}
+  account();Expr e;e.join=true;e.a=a;e.b=b;e.value=k.join(expr[a].value,expr[b].value);
+  const auto& left=expr[a].value.counts;
+  const auto& right=expr[b].value.counts;
+  for(std::size_t j=0;j<left.size();++j)
+   e.log_label_weight+=std::lgamma(left[j]+1.)+std::lgamma(right[j]+1.)-std::lgamma(left[j]+right[j]+1.);
+  e.genes=unite(expr[a].genes,expr[b].genes);const auto id=expr.size();expr.push_back(std::move(e));bs[key]=id;return id;}
  std::size_t F(NodeId n){if(auto it=fs.find(n);it!=fs.end())return it->second;
   Expr v;v.node=n;if(g.nodes[n].leaf()){v.genes={g.nodes[n].label};v.value=k.leaf(g.nodes[n].label);}
   else {const auto& c=g.nodes[n].children;auto a=F(c[0]),b=F(c[1]);const auto base=B(a,b);v.genes=expr[base].genes;
-   std::vector<std::pair<double,std::size_t>> terms{{(!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1,base}};
+   auto& terms=v.resolutions;
+   terms.push_back({base,lp((!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1)});
    if(eta>0)for(unsigned side=0;side<2;++side){const auto ab=c[side],other=c[1-side];if(g.nodes[ab].leaf())continue;const auto& ac=g.nodes[ab].children;
-    for(unsigned r=0;r<2;++r){auto first=F(ac[r]),last=F(ac[1-r]),third=F(other);auto inner=B(first,third),outer=B(inner,last);terms.emplace_back(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf()))),outer);}}
+    for(unsigned r=0;r<2;++r){auto first=F(ac[r]),last=F(ac[1-r]),third=F(other);auto inner=B(first,third),outer=B(inner,last);terms.push_back({outer,lp(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf())))),
+       {absent_node,absent_node,n,ab,{ac[0],ac[1],other},r+1}});}}
    v.value.counts=expr[base].value.counts;v.value.values.assign(p.s.nodes.size(),0);v.value.log_scale=neg;
-   for(auto [w,id]:terms)if(w>0)v.value.log_scale=std::max(v.value.log_scale,lp(w)+expr[id].value.log_scale);
-   if(std::isfinite(v.value.log_scale))for(auto [w,id]:terms)if(w>0){const double scale=std::exp(lp(w)+expr[id].value.log_scale-v.value.log_scale);for(std::size_t i=0;i<v.value.values.size();++i)v.value.values[i]+=scale*expr[id].value.values[i];}
+   for(const auto& [id,logw,block]:terms)if(std::isfinite(logw))v.value.log_scale=std::max(v.value.log_scale,logw+expr[id].value.log_scale);
+   if(std::isfinite(v.value.log_scale))for(const auto& [id,logw,block]:terms)if(std::isfinite(logw)){const double scale=std::exp(logw+expr[id].value.log_scale-v.value.log_scale);for(std::size_t i=0;i<v.value.values.size();++i)v.value.values[i]+=scale*expr[id].value.values[i];}
   }account();const auto id=expr.size();expr.push_back(std::move(v));fs[n]=id;return id;
  }
- double value(std::size_t e,NodeId i)const{return lp(expr[e].value.values[i])+expr[e].value.log_scale;}
- std::size_t choose(const std::vector<double>& logweights){double peak=*std::max_element(logweights.begin(),logweights.end());if(!std::isfinite(peak))throw Error(ExitCode::numerical,"Empty event posterior choice");
+ double value(std::size_t e,NodeId i)const{return expr[e].value.values[i];}
+ std::size_t choose(std::span<const double> logweights){double peak=*std::max_element(logweights.begin(),logweights.end());if(!std::isfinite(peak))throw Error(ExitCode::numerical,"Empty event posterior choice");
   double total=0;for(auto x:logweights)total+=std::exp(x-peak);double u=std::generate_canonical<double,53>(rng)*total;
   for(std::size_t j=0;j<logweights.size();++j){u-=std::exp(logweights[j]-peak);if(u<=0&&std::isfinite(logweights[j]))return j;}for(std::size_t j=logweights.size();j-->0;)if(std::isfinite(logweights[j]))return j;throw Error(ExitCode::numerical,"Invalid event posterior draw");}
  NodeId sample(std::size_t id,NodeId state,std::set<std::string>& events,NodeId gene=absent_node,std::size_t depth=0){
   if(loss_events && depth>=512) throw Error(ExitCode::resource,"Loss-support sampling recursion limit reached");
   if(++steps>100000)throw Error(ExitCode::resource,"Event posterior path ceiling exceeded; no draws discarded");
   const auto collect=loss_events ? alongside_losses : SupportedEvents::dtx;
-  const Expr current=expr[id]; // F/B insertion may grow expr during descent.
-  if(!current.join&&!g.nodes[current.node].leaf()){
-   const auto c=g.nodes[current.node].children;const auto base=B(F(c[0]),F(c[1]));std::vector<double> weights,factors;std::vector<std::size_t> choices;std::vector<HistoryBlock> blocks;
-   auto add=[&](double w,std::size_t e,HistoryBlock block=HistoryBlock{}){weights.push_back(lp(w)+value(e,state));factors.push_back(w);choices.push_back(e);blocks.push_back(block);};
-   add((!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1,base);
-   if(eta>0)for(unsigned side=0;side<2;++side){auto ab=c[side],other=c[1-side];if(g.nodes[ab].leaf())continue;auto ac=g.nodes[ab].children;
-    for(unsigned r=0;r<2;++r){auto first=F(ac[r]),last=F(ac[1-r]),third=F(other);auto inner=B(first,third),outer=B(inner,last);
-     add(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf()))),outer,{absent_node,absent_node,current.node,ab,{ac[0],ac[1],other},r+1});}}
-   auto pick=choose(weights);
+  const Expr& current=expr[id];
+  if(!current.resolutions.empty()){
+   std::array<double,5> resolution_weights;
+   for(std::size_t i=0;i<current.resolutions.size();++i){
+    const auto& r=current.resolutions[i];
+    resolution_weights[i]=r.log_weight+value(r.expression,state);
+   }
+   const auto pick=choose(std::span(resolution_weights).first(current.resolutions.size()));
+   const auto& selected=current.resolutions[pick];
    if(pick!=0 && collect!=SupportedEvents::off) {
-    const auto& block=blocks[pick];
-    events.insert(feature("X",{labels(current.genes),labels(expr[expr[choices[pick]].a].genes),
+    const auto& block=selected.block;
+    events.insert(feature("X",{labels(current.genes),labels(expr[expr[selected.expression].a].genes),
                               labels(expr[fs.at(block.target_consumed)].genes),labels(expr[fs.at(block.boundary[2])].genes)}));
    }
-   if(materialized)materialized->log_unconditional+=lp(factors[pick]);
-   auto result=sample(choices[pick],state,events,gene,depth+1);
+   if(materialized)materialized->log_unconditional+=selected.log_weight;
+   auto result=sample(selected.expression,state,events,gene,depth+1);
    if(materialized&&pick!=0){
-    auto block=blocks[pick];block.source=result;
-    for(auto child:materialized->latent_tree.nodes[result].children)if(materialized_genes[child]==expr[expr[choices[pick]].a].genes)block.consumed=child;
+    auto block=selected.block;block.source=result;
+    for(auto child:materialized->latent_tree.nodes[result].children)if(materialized_genes[child]==expr[expr[selected.expression].a].genes)block.consumed=child;
     if(block.consumed==absent_node)throw Error(ExitCode::numerical,"Sampled X consumed clade missing");
     materialized->blocks.push_back(block);
    }return result;
   }
-  struct Choice {unsigned kind;NodeId a,b;bool flip;};std::vector<double> weights;std::vector<Choice> choices;
+  // Copy the chosen transition before descent so both buffers can serve the next state.
+  auto& weights=weights_scratch;
+  weights.clear();
+  choices.clear();
   auto add=[&](double logw,unsigned kind,NodeId a=0,NodeId b=0,bool flip=false){weights.push_back(logw);choices.push_back({kind,a,b,flip});};
   // Skip analytically integrated self loops. Renormalizing first-exit weights
   // gives the same visible-projection distribution, including hidden T1 cycles.
-  for(auto j:p.rec[state])add(lp(p.pt[state]/static_cast<double>(p.rec[state].size()))+lp(p.e[state])+value(id,j),0,j);
-  const auto& sc=p.s.nodes[state].children;if(!sc.empty())for(unsigned r=0;r<2;++r)add(lp(p.ps[state])+lp(p.e[sc[1-r]])+value(id,sc[r]),0,sc[r]);
-  if(!current.join){const auto& gene_label=g.nodes[current.node].label;if(p.s.nodes[state].leaf()&&p.s.nodes[state].label==p.mapping.at(gene_label))add(lp(p.ps[state])+lp(p.rho[state]),1);}
-  double label=0;
+  const auto& rates=p.log_rates[state];
+  for(auto j:p.rec[state])add(rates.per_recipient_transfer+rates.extinction+value(id,j),0,j);
+  const auto& sc=p.s.nodes[state].children;if(!sc.empty())for(unsigned r=0;r<2;++r)add(rates.speciation+p.log_rates[sc[1-r]].extinction+value(id,sc[r]),0,sc[r]);
+  if(!current.join){const auto& gene_label=g.nodes[current.node].label;if(p.s.nodes[state].leaf()&&p.s.nodes[state].label==p.mapping.at(gene_label))add(rates.speciation+rates.detection,1);}
+  const double label=current.log_label_weight;
   if(current.join){
-   const auto a=current.a,b=current.b;for(std::size_t j=0;j<expr[a].value.counts.size();++j)label+=std::lgamma(expr[a].value.counts[j]+1.)+std::lgamma(expr[b].value.counts[j]+1.)-std::lgamma(expr[a].value.counts[j]+expr[b].value.counts[j]+1.);
-   add(label+lp(2*p.pd[state])+value(a,state)+value(b,state),2,state,state);
-   for(auto j:p.rec[state])for(bool flip:{false,true})add(label+lp(p.pt[state]/static_cast<double>(p.rec[state].size()))+value(flip?b:a,state)+value(flip?a:b,j),3,state,j,flip);
-   if(!sc.empty())for(bool flip:{false,true})add(label+lp(p.ps[state])+value(a,sc[flip?1:0])+value(b,sc[flip?0:1]),4,sc[flip?1:0],sc[flip?0:1]);
+   const auto a=current.a,b=current.b;
+   add(label+rates.visible_duplication+value(a,state)+value(b,state),2,state,state);
+   for(auto j:p.rec[state])for(bool flip:{false,true})add(label+rates.per_recipient_transfer+value(flip?b:a,state)+value(flip?a:b,j),3,state,j,flip);
+   if(!sc.empty())for(bool flip:{false,true})add(label+rates.speciation+value(a,sc[flip?1:0])+value(b,sc[flip?0:1]),4,sc[flip?1:0],sc[flip?0:1]);
   }
   const auto c=choices[choose(weights)];
   if(materialized&&gene==absent_node){gene=materialized->latent_tree.nodes.size();materialized->latent_tree.nodes.push_back(Node{});materialized_genes.push_back(current.genes);}
@@ -136,7 +176,7 @@ struct Sampler {
   if(materialized){materialized->latent_tree.nodes[gene].children={left,right};materialized->latent_tree.nodes[left].parent=gene;materialized->latent_tree.nodes[right].parent=gene;materialized->events[position].genes={left,right};materialized->events[position].states={c.a,c.b};}
   return gene;
  }
- void draw(std::set<std::string>& events,History* history=nullptr,DrawSplits* splits=nullptr){steps=0;split_events=splits;materialized=history;materialized_genes.clear();auto id=F(g.root);std::vector<double> weights;for(NodeId i=0;i<p.q.size();++i)weights.push_back(lp(p.q[i])+value(id,i));auto origin=choose(weights);
+ void draw(std::set<std::string>& events,History* history=nullptr,DrawSplits* splits=nullptr){steps=0;split_events=splits;materialized=history;materialized_genes.clear();auto id=fs.at(g.root);std::vector<double> weights;for(NodeId i=0;i<p.q.size();++i)weights.push_back(lp(p.q[i])+value(id,i));auto origin=choose(weights);
   if(history){history->origin=origin;history->mapping=p.mapping;for(const auto& [name,item]:p.quality.species)history->detection[name]=item.detection;history->log_unconditional=lp(p.q[origin]);}
   auto root=sample(id,origin,events);
   if(history){history->latent_tree.root=root;
@@ -170,7 +210,7 @@ struct SupportVotes {
 void sample_calls(const Tree& gene, const UndatedDtl& backend, const Primitive& primitive,
                    double eta, std::mt19937_64& rng, std::size_t draws, SupportVotes& votes) {
     Sampler sampler(gene, backend, primitive, eta, rng);
-    const auto root = sampler.F(gene.root);
+    const auto root = sampler.fs.at(gene.root);
     std::vector<double> origins;
     for (NodeId i=0; i<primitive.q.size(); ++i)
         origins.push_back(lp(primitive.q[i]) + sampler.value(root,i));

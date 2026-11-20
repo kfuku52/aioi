@@ -1,3 +1,4 @@
+cmake_minimum_required(VERSION 3.20)
 set(work "${CMAKE_CURRENT_BINARY_DIR}/event-decision-contract")
 file(MAKE_DIRECTORY "${work}")
 file(WRITE "${work}/s" "((A:1,B:1):1,C:2):1;\n")

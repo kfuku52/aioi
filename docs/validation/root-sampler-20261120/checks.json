@@ -1,0 +1,37 @@
+{
+  "fresh_standing": 560,
+  "identical_trees_and_metrics": 560,
+  "native_objectives_matched": 336,
+  "simulation_replay_pairs": 600,
+  "timing_pairs": 336,
+  "spec_files": 21,
+  "wall_reduction_ci_pct": {
+    "256": [
+      32.902536008267944,
+      34.797593538551155
+    ],
+    "1024": [
+      52.497834847527876,
+      54.87971513477632
+    ],
+    "search": [
+      0.3310902491769238,
+      0.915710570115497
+    ]
+  },
+  "sha256": {
+    "audit-rows.json.gz": "00be6caf2e99e5a80d164fd9c570d1b71ca8fe7dc020e2d3d1c22abb2a4b509c",
+    "audit.json": "23274b1b30e21fdc888911d11175f4e4cb0986ad1e4a311f457c13814e2d2d4b",
+    "controls.json": "0fa5bdbc8cafe3e52f1bb5155a63a222507dcf26aa8ec1a4f77a3fce6328b04d",
+    "profile.json": "ad7dec1ce53ed952a189f87828520f6b1db1ffa9a020bdf0b493c1ac343e67fe",
+    "release.json": "c199ba53d9cb81a740e3072614d76500ffcf550d5a8d55837ff39eea42dbd62c",
+    "safety.json": "13ceb739bbb08a0df46f8b1817f8ef08c8eb00c50e979ff2e3941b79206470a1",
+    "source-manifest.json.gz": "b6522c4ff5fcdcaced9901921b055a0a98e91ddd8f3f82e126184425aa18e199",
+    "standing-protocol.json.gz": "0c260a0e71746be1bf843c242fec2264d46ecb77259e8ced37d7b046db764dca",
+    "standing-results.json.gz": "238fb0cc003fff661d54c9a79d0a5c6869880ed145846bbeb0202502585491a5",
+    "standing-summary.json.gz": "315c9240036a59977b873c7b876a935c33f65f63a1f374d2dddf88efdea5384e",
+    "standing-verification.json": "9631e17c1bc17a0684d43b7a2432c5a647306676ea5b8a67f81bc3cb95204edd",
+    "timing-rows.json.gz": "afbf869ca01ac53e52b6680b1864cea0b243f37e0dd8542885368b3c00393b94",
+    "timing.json": "5b9db09754d6ea1022bea867b3b33534c03abdedd30888c0c64e04edd0e8df0b"
+  }
+}

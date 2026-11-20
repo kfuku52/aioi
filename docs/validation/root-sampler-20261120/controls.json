@@ -1,0 +1,45 @@
+{
+  "high_draw": {
+    "draws": 65536,
+    "options": [],
+    "equal": true
+  },
+  "fixed_mad": {
+    "draws": 1024,
+    "options": [
+      "--support-roots",
+      "fixed",
+      "--mad-rooting",
+      "--event-support",
+      "dtx"
+    ],
+    "equal": true
+  },
+  "mixed_mad": {
+    "draws": 1024,
+    "options": [
+      "--mad-rooting",
+      "--event-support",
+      "dtx",
+      "--support-seed",
+      "17"
+    ],
+    "equal": true
+  },
+  "sampled_history": {
+    "draws": 256,
+    "options": [
+      "--event-inference",
+      "conditional",
+      "--event-decoder",
+      "sampled",
+      "--event-draws",
+      "32",
+      "--event-candidates",
+      "8",
+      "--traceback-mode",
+      "viterbi_derivation"
+    ],
+    "equal": true
+  }
+}

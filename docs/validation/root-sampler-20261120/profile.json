@@ -1,0 +1,16 @@
+{
+  "profiler": "macOS /usr/bin/sample, 3 seconds, 2 ms sampling interval",
+  "family": "eventroots-ind-finite_time_asymmetree-DTLX-000",
+  "draws": 65536,
+  "main_thread_samples": 1203,
+  "observable_support_inclusive": 1203,
+  "top_of_stack": {
+    "log": 207,
+    "exp": 134,
+    "lgamma_r": 43,
+    "_xzm_free_main": 103,
+    "_xzm_xzone_malloc_tiny": 95
+  },
+  "baseline_binary_sha256": "aead707ad93bad613f2fd88b52474b18cbce75ee7ba6ccb0a926abcd316024bf",
+  "profile_sha256": "e753a820a30902ff1a7c2f44a5b1cb70ff996392b3d6aa01d352feacdc18c73a"
+}

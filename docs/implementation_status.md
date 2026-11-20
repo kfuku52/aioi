@@ -1,3 +1,7 @@
+## Root sampling efficiency in 0.1.36-dev (2026-11-20)
+
+Preparing resolution weights once per root reduced paired fitted-state wall time by 33.8% at 256 histories and 53.6% at 1,024 histories. The observed ordinary-search wall reduction was 0.6% on 48 pairs. All 600 fitted families reproduced the previous event calls, vote counts, tree, scores and representative history. All 560 fresh standing fits matched the earlier tree hashes and metrics. Native, reference-enabled and sanitizer suites passed 81/81, 102/102 and 81/81 respectively. [Timing, memory and uncertainty](../benchmarks/root_sampler_20261120/README.md) · [Release verification](validation/root-sampler-20261120/checks.json)
+
 ## Mixed-root support for individual duplications and local discordance (2026-11-20)
 
 The constant-rate undated DTLX reporter now tallies duplication (D) and local discordance (X) on the same 256 conditional histories used for losses. The default adds individual calls to `outputs.observable_event_support`. Passing `--event-support dtx` includes directed transfers with sampled descendants on both sides (T2). The reported tree and representative reconciliation are the ordinary search outputs. A user with an externally supplied root can select `--support-roots fixed` when evaluating that tree.

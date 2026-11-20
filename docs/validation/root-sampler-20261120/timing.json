@@ -1,0 +1,49 @@
+{
+  "rows": 144,
+  "matched_pairs": 336,
+  "binaries": {
+    "before": "aead707ad93bad613f2fd88b52474b18cbce75ee7ba6ccb0a926abcd316024bf",
+    "after": "39d6c852a0fedd2e28398b3929e6aebbca3c3fb079352634dc6611bfbc7fd170"
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "paired_rows_sha256": "afbf869ca01ac53e52b6680b1864cea0b243f37e0dd8542885368b3c00393b94",
+  "source_sha256": "3ba7438f2736b55caab13625f6d8d6d08eabe4e21bc67b9b0f5fbb9c0dbc3957",
+  "by_mode": {
+    "256": {
+      "before": {
+        "wall_s": 3.581085294,
+        "cpu_s": 3.296391,
+        "median_peak_mib": 6.796875
+      },
+      "after": {
+        "wall_s": 2.370239331,
+        "cpu_s": 2.094616,
+        "median_peak_mib": 6.8671875
+      }
+    },
+    "1024": {
+      "before": {
+        "wall_s": 9.207877672,
+        "cpu_s": 8.8584,
+        "median_peak_mib": 6.8046875
+      },
+      "after": {
+        "wall_s": 4.269593712,
+        "cpu_s": 3.972088,
+        "median_peak_mib": 6.8828125
+      }
+    },
+    "search": {
+      "before": {
+        "wall_s": 71.083145836,
+        "cpu_s": 70.874298,
+        "median_peak_mib": 13.609375
+      },
+      "after": {
+        "wall_s": 70.63718687,
+        "cpu_s": 70.460292,
+        "median_peak_mib": 13.5859375
+      }
+    }
+  }
+}

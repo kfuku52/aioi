@@ -1,0 +1,60 @@
+{
+  "status": "pass",
+  "phase": "safety",
+  "commands": [
+    {
+      "name": "configure",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "-S",
+        "/opt/benchmark/user/worktrees/snapshot/aioi",
+        "-B",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/safety-final/build",
+        "-DCMAKE_BUILD_TYPE=Debug",
+        "-DAIOI_ENABLE_REFERENCE_TESTS=OFF",
+        "-DAIOI_ENABLE_SANITIZERS=ON",
+        "-DBUILD_TESTING=ON",
+        "-DAIOI_BUILD_BENCHMARKS=ON",
+        "-DAIOI_BEAGLE_SOURCE_DIR=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+        "-DCMAKE_CXX_FLAGS_DEBUG=-g -O1"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 0.854708999991999
+    },
+    {
+      "name": "build",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/cmake",
+        "--build",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/safety-final/build",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 118.52483962500992
+    },
+    {
+      "name": "native-tests",
+      "command": [
+        "/opt/benchmark/user/repos/aioi/.tools/cmake-3.31.8-macos-universal/CMake.app/Contents/bin/ctest",
+        "--test-dir",
+        "/opt/benchmark/user/.cache/aioi/root-sampler-036/safety-final/build",
+        "--output-on-failure",
+        "--parallel",
+        "2"
+      ],
+      "exit_code": 0,
+      "wall_seconds": 272.7271767909988
+    }
+  ],
+  "expected_upstream": "cf73382223877cba5db144018f8809b261153a5d",
+  "version": "0.1.36-dev",
+  "source_manifest_sha256": "85055be0a74328ab2b999462c098cbd3ecc07cf06b168aa31a4cdd3316316bc3",
+  "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+  "python": "/opt/benchmark/user/.cache/aioi/manuscript-confirmation-20261119/env/bin/python",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0:detect_container_overflow=1:halt_on_error=1",
+    "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+  },
+  "binary_sha256": "3d87d688979f45692d7a1438c0e4ab1c0a7f210c8cb06021981b02223cc2eede"
+}

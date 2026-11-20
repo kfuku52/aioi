@@ -1,0 +1,11 @@
+{
+  "rows": 600,
+  "matched_pairs": 600,
+  "binaries": {
+    "before": "aead707ad93bad613f2fd88b52474b18cbce75ee7ba6ccb0a926abcd316024bf",
+    "after": "39d6c852a0fedd2e28398b3929e6aebbca3c3fb079352634dc6611bfbc7fd170"
+  },
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "paired_rows_sha256": "00be6caf2e99e5a80d164fd9c570d1b71ca8fe7dc020e2d3d1c22abb2a4b509c",
+  "source_sha256": "3ba7438f2736b55caab13625f6d8d6d08eabe4e21bc67b9b0f5fbb9c0dbc3957"
+}
