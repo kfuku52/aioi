@@ -1,3 +1,17 @@
+## Faster native root profiles (2026-11-20)
+
+Native DNA UNREST reuses the forward likelihood calculation for the gradient
+at the same rate vector. Three-cycle skips internal scaling when a lower bound
+on every positive assignment certifies sufficient numerical range. On 660
+matched families, the paired median wall reductions were 14.4% and 12.0%,
+respectively. The paired UNREST/three-cycle wall ratio was 4.81 for the fixed
+root report and 1.027 for complete ML inference on 120 matched families.
+The winning sequence and joint splits agreed for all families,
+all UNREST scores and fitted rates were identical, and the maximum three-cycle
+score difference was 5.46e−12 nat. Both the release (82 native, 105 with
+references) and ASan/UBSan (82) suites passed. [Paired timing, memory and
+normal-search study](native_root_speed_20261120.md).
+
 ## Native UNREST, NQ.PFAM and 61-state codon models (2026-11-20)
 
 The public CLI now supports per-root stationary UNREST on DNA, fixed NQ.PFAM

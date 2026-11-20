@@ -1,0 +1,22 @@
+{
+  "binaries": {
+    "before": "fbfd041485d73dfd3de3925e6ef989a48d2dd475958dedcf0f8afadf7549c973"
+  },
+  "inputs": [
+    "24d2311dfc224d8343406ef8b885dd7e0b52b07e654f84d93fdbbefec88436c6",
+    "51e90bc1a3c0eaac6532443ebc2a7874758633ecfaa8936e4e1f88161cce39f6"
+  ],
+  "gtr": "4d3504dbc0cc13e3ce79e727d8ff756ac681f7bee3a836d8ce5a55020ba479ae",
+  "reference": "40faaa7ef5ee3ad795959de64954a2f98a098245332792d2c2a968642a96f61a",
+  "design": "bfa538f8c4f32ae9c5fdb2100b70cf3d4ed0c98ffc49645338c4e41a3ba34367",
+  "driver": "b0bdbad1fa4a2f7e100902b7b9d193a6b8b6d2d4557d217918d4628656cbb222",
+  "threads": 1,
+  "workers": 4,
+  "repetitions": 1,
+  "inventory": {
+    "success": 1320
+  },
+  "results": "c2d8a3d7584279f897bc13ab9ae214836631a9c4e630531e2fba45b5ba65158f",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "cpu": "Apple M2 Max"
+}

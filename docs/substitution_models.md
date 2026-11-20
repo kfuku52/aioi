@@ -83,7 +83,9 @@ solve πQ=0 with sum(π)=1, and rescale the stationary mean rate to one.
 Each candidate midpoint starts independently from equal rates. The projected
 BFGS search uses one scaled pruning pass and its reverse derivative, plus
 matrix-exponential derivatives for the edges. Each root reports the relative
-rates, number of evaluations and maximum absolute projected gradient.
+rates, number of forward likelihood evaluations and maximum absolute projected gradient.
+Repeated gradient requests at identical rates reuse the cached calculation.
+[Paired timings for UNREST and three-cycle](native_root_speed_20261120.md).
 Normalized profile weights condition on this tree and do not integrate parameter
 uncertainty. [Yang (1994)](https://pubmed.ncbi.nlm.nih.gov/8064867/).
 

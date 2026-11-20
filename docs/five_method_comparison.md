@@ -1,3 +1,16 @@
+## Native root-profile efficiency (2026-11-20)
+
+All 560 standing runs were fresh (112 common inputs, 20 families, one thread,
+60 s wall ceilings and a 500,000-evaluation aioi search cap). All succeeded.
+Normalized unrooted RF was 0.1300/0.0981 for GeneRax DL/DTL and
+0.1336/0.1046/0.0866 for aioi DL/DTL/DTLX. The prior binary and this release
+agreed on every tree hash, objective and accuracy metric and on all 336 aioi
+evaluation counts. Zero partial, failed, timed-out or missing. The targeted
+four-arm root-report benchmark measured 660 shared families and 7,920 timed
+processes. [Targeted wall and memory results](native_root_speed_20261120.md) ·
+[Verified inventories](validation/native-root-speed-20261120/standing-verification.json) ·
+[Standing summary](validation/native-root-speed-20261120/standing-summary.json.gz).
+
 ## Native directional root models and codon likelihoods (2026-11-20)
 
 The 112-input standing suite was executed with the new release binary

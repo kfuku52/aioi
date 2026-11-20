@@ -148,7 +148,7 @@ public:
         for(double t:lengths) result.edges.push_back(transition(model.q,t));
         return result;
     }
-    double evaluate(const Transitions& model,Transitions* sensitivity=nullptr) {
+    double evaluate(const Transitions& model) {
         for(auto id:order) {
             auto& node=nodes[id];
             if(!node.tip) {
@@ -159,14 +159,15 @@ public:
                     for(size_t h=0;h<N;++h) row[h]=a.message[i][h]*b.message[j][h];
                     double maximum=*std::max_element(row.begin(),row.end());
                     int shift=0;
+                    node.factors[k]=1;
                     if(maximum>0 && maximum<1e-100) {
                         std::frexp(maximum,&shift);
                         // Finite even for a subnormal maximum.
                         shift=std::max(shift,-900);
+                        node.factors[k]=std::ldexp(1.,-shift);
                         for(auto& v:row) v=std::ldexp(v,-shift);
                     }
                     node.shifts[k]=a.shifts[i]+b.shifts[j]+shift;
-                    node.factors[k]=std::ldexp(1.,-shift);
                 }
             }
             if(id!=root) {
@@ -175,20 +176,27 @@ public:
                     for(size_t i=0;i<N;++i) node.message[k][i]=std::inner_product(
                         matrix[i].begin(),matrix[i].end(),node.inside[k].begin(),0.);
             }
-            if(sensitivity) std::fill(node.adjoint.begin(),node.adjoint.end(),Row<N>{});
         }
-        if(sensitivity) {sensitivity->pi={};sensitivity->edges.assign(lengths.size(),{});}
         auto& top=nodes[root];double ll=0;
         for(size_t k=0;k<weights.size();++k) {
             double prob=std::inner_product(model.pi.begin(),model.pi.end(),top.inside[k].begin(),0.);
             if(!(prob>0)) return -std::numeric_limits<double>::infinity();
             ll+=weights[k]*(std::log(prob)+top.shifts[k]*std::log(2.));
-            if(sensitivity) for(size_t h=0;h<N;++h) {
-                sensitivity->pi[h]+=weights[k]*top.inside[k][h]/prob;
+        }
+        return ll;
+    }
+    // The forward partials belong to the last evaluate() on this rooted tree.
+    void differentiate(const Transitions& model,Transitions& sensitivity) {
+        for(auto& node:nodes) std::fill(node.adjoint.begin(),node.adjoint.end(),Row<N>{});
+        sensitivity.pi={};sensitivity.edges.assign(lengths.size(),{});
+        auto& top=nodes[root];
+        for(size_t k=0;k<weights.size();++k) {
+            const double prob=std::inner_product(model.pi.begin(),model.pi.end(),top.inside[k].begin(),0.);
+            for(size_t h=0;h<N;++h) {
+                sensitivity.pi[h]+=weights[k]*top.inside[k][h]/prob;
                 top.adjoint[k][h]=weights[k]*model.pi[h]/prob;
             }
         }
-        if(!sensitivity) return ll;
         for(auto it=order.rbegin();it!=order.rend();++it) {
             auto id=*it;auto& node=nodes[id];
             // Incoming adjoint is for the message to the parent. First pull it
@@ -196,7 +204,7 @@ public:
             if(id!=root) for(size_t k=0;k<node.inside.size();++k) {
                 Row<N> down{};
                 for(size_t i=0;i<N;++i) for(size_t j=0;j<N;++j) {
-                    sensitivity->edges[node.length][i][j]+=node.adjoint[k][i]*node.inside[k][j];
+                    sensitivity.edges[node.length][i][j]+=node.adjoint[k][i]*node.inside[k][j];
                     down[j]+=node.adjoint[k][i]*model.edges[node.length][i][j];
                 }
                 node.adjoint[k]=down;
@@ -211,7 +219,6 @@ public:
                 }
             }
         }
-        return ll;
     }
     const std::vector<double>& distances() const {return lengths;}
 private:
@@ -249,17 +256,32 @@ Matrix<4> pullback(const Matrix<4>& q,double length,const Matrix<4>& sensitivity
 }
 double profile(RootPruning<4>& pruning,DirectionalFit& fit) {
     std::vector<double> start(11),lower(11,-9.21),upper(11,9.21);
+    std::vector<double> last_rates;
+    Generator<4> generator;
+    RootPruning<4>::Transitions transitions, sensitivity;
+    double last_ll=0;
     auto value=[&](const auto& x,double& ll) {
-        ++fit.evaluations;
-        ll=pruning.evaluate(pruning.transitions(unrest_generator(x)));
+        if(x!=last_rates) {
+            generator=unrest_generator(x);
+            transitions=pruning.transitions(generator);
+            last_ll=pruning.evaluate(transitions);
+            last_rates=x;
+            ++fit.evaluations;
+        }
+        ll=last_ll;
         return true;
     };
+    std::vector<double> last_gradient_rates,last_gradient;
+    double last_gradient_ll=0;
     auto gradient=[&](const auto& x,double& ll,std::vector<double>& grad) {
-        ++fit.evaluations;
-        auto generator=unrest_generator(x);
-        RootPruning<4>::Transitions sensitivity;
-        ll=pruning.evaluate(pruning.transitions(generator),&sensitivity);
+        if(x==last_gradient_rates) {
+            ll=last_gradient_ll;
+            grad=last_gradient;
+            return true;
+        }
+        value(x,ll);
         if(!std::isfinite(ll)) return false;
+        pruning.differentiate(transitions,sensitivity);
         Matrix<4> dq{};
         for(size_t k=0;k<sensitivity.edges.size();++k) {
             auto edge=pullback(generator.q,pruning.distances()[k],sensitivity.edges[k]);
@@ -277,6 +299,9 @@ double profile(RootPruning<4>& pruning,DirectionalFit& fit) {
                 for(size_t j=0;j<4;++j) grad[k]+=dq[i][j]*(plus.q[i][j]-minus.q[i][j])/(2*h);
             }
         }
+        last_gradient_rates=x;
+        last_gradient_ll=ll;
+        last_gradient=grad;
         return true;
     };
     double initial;value(start,initial);

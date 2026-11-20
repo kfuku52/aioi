@@ -1,0 +1,50 @@
+{
+  "baseline_commit": "38a3bca",
+  "delivery": {
+    "release": {
+      "binary": "23447d894f7514095a1615fd7d33796e4c33a5b207110f3965b407ae4b058346",
+      "manifest": "0fa86edf9112c0f4e9ccf9ce4961ce6787018cdec2a4410e20364e98f88418f9",
+      "native-tests": 82,
+      "reference-tests": 105
+    },
+    "safety": {
+      "binary": "fcaf90b0fb737cf28a2b8bee9d98d96136a347f1f14467429371cb58878b88d6",
+      "manifest": "0fa86edf9112c0f4e9ccf9ce4961ce6787018cdec2a4410e20364e98f88418f9",
+      "native-tests": 82
+    }
+  },
+  "standing": {
+    "status": {
+      "matched": 560,
+      "total": 560
+    },
+    "tree_sha256": {
+      "matched": 560,
+      "total": 560
+    },
+    "objective": {
+      "matched": 560,
+      "total": 560
+    },
+    "metrics": {
+      "matched": 560,
+      "total": 560
+    },
+    "eta": {
+      "matched": 560,
+      "total": 560
+    },
+    "estimated_parameters": {
+      "matched": 336,
+      "total": 336
+    },
+    "counted_evaluations": {
+      "matched": 336,
+      "total": 336
+    },
+    "stop_reason": {
+      "matched": 336,
+      "total": 336
+    }
+  }
+}

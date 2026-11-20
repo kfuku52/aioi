@@ -10,6 +10,8 @@ CLI integration. They do not estimate accuracy on a protein or codon cohort.
 
 ![Correct joint roots and measured wall time](validation/native-models-20261120/root-models.png)
 
+[Native UNREST versus native three-cycle wall time after optimization](native_root_speed_20261120.md).
+
 ## Selecting the model
 
 Add these flags to the ordinary single-family input command for a compatible

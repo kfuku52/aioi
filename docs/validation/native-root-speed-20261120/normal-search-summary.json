@@ -1,0 +1,41 @@
+{
+  "binary": "23447d894f7514095a1615fd7d33796e4c33a5b207110f3965b407ae4b058346",
+  "results": "0daac676fefcbd1b7de8d7672d3a1b96d1c9f193ad60e827646640f633a9d8e8",
+  "panel": "3d7151647846adcbbb04338fd2b5cb64d3bcee5690733a79b6231ceeee5de5ee",
+  "driver": "cb3e49390a1a93f45b03d90ecda4d2c0b9b89305bd10f37092c20394682ad5ba",
+  "design": "029d0b5666bd63e8b923340f5b2b9f42c652dad5b94c489d6dc4ce763e97ef24",
+  "statuses": {
+    "success": 480
+  },
+  "statuses_by_model": {
+    "circulation": {
+      "success": 240
+    },
+    "unrest": {
+      "success": 240
+    }
+  },
+  "all_wall_medians": {
+    "circulation": 2.1556405935043585,
+    "unrest": 2.233417760249722
+  },
+  "matched_families": 120,
+  "primary_identical": 120,
+  "median": {
+    "circulation": {
+      "wall": 2.1556405935043585,
+      "cpu": 2.1149999999999998,
+      "rss": 14422016.0
+    },
+    "unrest": {
+      "wall": 2.233417760249722,
+      "cpu": 2.1774999999999998,
+      "rss": 15306752.0
+    }
+  },
+  "median_paired_wall_ratio": 1.0272647492630436,
+  "ci95": [
+    1.0225190506380104,
+    1.0313116153487594
+  ]
+}

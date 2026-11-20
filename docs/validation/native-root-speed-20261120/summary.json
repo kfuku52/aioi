@@ -1,0 +1,123 @@
+{
+  "inventory": {
+    "success": 7920
+  },
+  "families": 660,
+  "repetitions": 3,
+  "arms": {
+    "before_circulation": {
+      "wall": {
+        "q1": 0.014915625004505273,
+        "median": 0.016680833497957792,
+        "q3": 0.020165469002677128
+      },
+      "cpu": {
+        "q1": 0.012428749999999999,
+        "median": 0.013822999999999998,
+        "q3": 0.01653575
+      },
+      "rss": {
+        "q1": 5177344.0,
+        "median": 5357568.0,
+        "q3": 5701632.0
+      }
+    },
+    "after_circulation": {
+      "wall": {
+        "q1": 0.013452427501761122,
+        "median": 0.014734395503182895,
+        "q3": 0.017445499510358786
+      },
+      "cpu": {
+        "q1": 0.0108055,
+        "median": 0.011927499999999999,
+        "q3": 0.014147
+      },
+      "rss": {
+        "q1": 5226496.0,
+        "median": 5439488.0,
+        "q3": 5718016.0
+      }
+    },
+    "before_unrest": {
+      "wall": {
+        "q1": 0.06874644799609086,
+        "median": 0.08212774949788582,
+        "q3": 0.10958344800747
+      },
+      "cpu": {
+        "q1": 0.06584075,
+        "median": 0.07861499999999999,
+        "q3": 0.10596375
+      },
+      "rss": {
+        "q1": 6242304.0,
+        "median": 6701056.0,
+        "q3": 7274496.0
+      }
+    },
+    "after_unrest": {
+      "wall": {
+        "q1": 0.05866131301081623,
+        "median": 0.06984002099488862,
+        "q3": 0.09369866649649339
+      },
+      "cpu": {
+        "q1": 0.055715499999999994,
+        "median": 0.06656799999999999,
+        "q3": 0.09061825
+      },
+      "rss": {
+        "q1": 6320128.0,
+        "median": 6815744.0,
+        "q3": 7340032.0
+      }
+    }
+  },
+  "equivalence": {
+    "circulation": {
+      "edges": 20362,
+      "same_rank": 660,
+      "max_ll_delta": 5.4569682106375694e-12,
+      "max_weight_delta": 5.42565992134314e-13,
+      "exact_score_vector_families": 365,
+      "exact_primary_families": 660
+    },
+    "unrest": {
+      "edges": 20362,
+      "same_rank": 660,
+      "max_ll_delta": 0.0,
+      "max_weight_delta": 0.0,
+      "exact_score_vector_families": 660,
+      "exact_primary_families": 660,
+      "before_reported_evaluations": 1399680,
+      "after_reported_evaluations": 968132
+    }
+  },
+  "paired_wall_ratios": {
+    "after_over_before_circulation": {
+      "median": 0.8803546449995954,
+      "ci95": [
+        0.8744843627307175,
+        0.8872107473460928
+      ],
+      "faster_families": 593
+    },
+    "after_over_before_unrest": {
+      "median": 0.8555164279962539,
+      "ci95": [
+        0.8542382432819364,
+        0.8570660377416688
+      ],
+      "faster_families": 653
+    },
+    "unrest_over_three_cycle_after": {
+      "median": 4.808103765491287,
+      "ci95": [
+        4.738568773701296,
+        4.876540885203619
+      ],
+      "faster_families": 0
+    }
+  }
+}

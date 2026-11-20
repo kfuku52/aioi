@@ -1,0 +1,29 @@
+{
+  "family": "unrest-ind-undated_forward-S-000",
+  "taxa": 14,
+  "harness": "Repeated calls to directional_roots or final_circulation_roots on one compressed alignment; constant unit GTR. macOS sample, top-of-stack counts.",
+  "arms": {
+    "unrest": {
+      "duration_seconds": 3,
+      "sampling_interval_ms": 1,
+      "leaf_samples_top": {
+        "aioi::detail::(anonymous namespace)::RootPruning<4ul>::evaluate(aioi::detail::(anonymous namespace)::RootPruning<4ul>::Transitions const&, aioi::detail::(anonymous namespace)::RootPruning<4ul>::Transitions*)": 992,
+        "_ZZN4aioi6detail12_GLOBAL__N_17profileERNS1_11RootPruningILm4EEERNS0_14DirectionalFitEENK3$_1clINSt3__16vectorIdNS9_9allocatorIdEEEEEEDaRKT_RdRSD_": 250,
+        "aioi::detail::(anonymous namespace)::RootPruning<4ul>::transitions(aioi::detail::(anonymous namespace)::Generator<4ul> const&) const": 230,
+        "_dyld_start": 215,
+        "aioi::detail::directional_roots(aioi::Tree const&, aioi::Patterns const&, bool, std::map<std::pair<unsigned long, unsigned long>, aioi::detail::DirectionalFit>&)": 205,
+        "log": 74,
+        "ldexp": 69
+      }
+    },
+    "circulation": {
+      "duration_seconds": 3,
+      "sampling_interval_ms": 1,
+      "leaf_samples_top": {
+        "log": 1091,
+        "aioi::detail::final_circulation_roots(aioi::Tree const&, aioi::Patterns const&, aioi::Substitution const&, double, unsigned int, double&)": 958,
+        "DYLD-STUB$$log": 83
+      }
+    }
+  }
+}

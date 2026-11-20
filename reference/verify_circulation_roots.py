@@ -122,6 +122,16 @@ def check(binary,work):
     del only_dtl[only_dtl.index('--x-rate'):only_dtl.index('--x-rate')+2]
     del only_dtl[only_dtl.index('--event-support'):only_dtl.index('--event-support')+2]
     assert json.loads(subprocess.check_output(only_dtl+['--root-evidence','joint']))['root_support']['roots']
+    # Tiny positive lengths trigger the scaled path on this small tree. Direct
+    # pruning still represents every possible site likelihood for these tips.
+    import re
+    tree.write_text(re.sub(r':[0-9.]+', ':1e-36', template))
+    tiny=json.loads(subprocess.check_output(args+['--root-evidence','joint']))
+    tiny_scores=direct(tiny['outputs']['gene_tree_newick'],genes,np.array([.1,.2,.3,.4]),
+                       np.array(tiny['substitution_Q']).reshape(4,4),CYCLES)
+    for edge in tiny['root_support']['roots']:
+        key=summary(parse(edge['gene_tree_newick']))[3]
+        assert abs(edge['log_sequence_circulation']-tiny_scores[key])<1e-8
     # A strict DL boundary makes some splits infeasible. All sequence roots still
     # appear in the diagnostics; the sampler can draw only from feasible roots.
     zero=work/'zero';zero.write_text('{"duplication":0,"transfer":0,"loss":0}')

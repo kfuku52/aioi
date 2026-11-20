@@ -62,6 +62,23 @@ Vector project(const Matrix& p,const Vector& x) {
 struct Edge {NodeId a,b;double length;Matrix full{},midpoint_joint{};};
 struct Side {Vector conditional{},across{};double scale=0;};
 
+// Every positive full-tree assignment uses one entry from each unrooted
+// edge: a transition, or the endpoint joint on the root edge. Bounding every
+// such product also bounds the partial products on both sides of any edge.
+bool can_skip_scaling(const std::vector<Edge>& edges) {
+    double log_lower_bound=0;
+    for(const auto& edge:edges) {
+        double minimum=1;
+        for(const Matrix* matrix:{&edge.full,&edge.midpoint_joint})
+            for(const auto& row:*matrix) for(double p:row)
+                if(p>0 && p<minimum) minimum=p;
+        log_lower_bound+=std::log(minimum);
+        // Leave over 300 log units of headroom above double underflow.
+        if(log_lower_bound < -400.) return false;
+    }
+    return true;
+}
+
 double log_add(double a,double b) {
     if (a==impossible || b==impossible) return std::max(a,b);
     return std::max(a,b)+std::log1p(std::exp(-std::abs(a-b)));
@@ -158,36 +175,45 @@ EdgeLogLikelihoods final_circulation_roots(const Tree& tree,const Patterns& patt
             for (auto& t:tips)
                 for (unsigned m=0;m<16;++m) t.projections[m]=project(edges[t.side/2].full,masks[m]);
             std::fill(scores.begin(),scores.end(),0.);
-            for (std::size_t p=0;p<patterns.weights.size();++p) {
-                for (const auto& t:tips) {
-                    const auto mask=patterns.masks[p][t.column];
-                    msg[t.side].conditional=masks[mask];
-                    msg[t.side].across=t.projections[mask];
-                }
-                for (const auto& step:internal) {
-                    auto& m=msg[step.side];
-                    m.conditional.fill(1);
-                    m.scale=0;
-                    for (auto neighbor:step.incoming) {
-                        const auto& other=msg[neighbor];
-                        m.scale+=other.scale;
-                        for (unsigned i=0;i<4;++i) m.conditional[i]*=other.across[i];
+            auto accumulate_sites=[&]<bool scaled>() {
+                for (std::size_t p=0;p<patterns.weights.size();++p) {
+                    for (const auto& t:tips) {
+                        const auto mask=patterns.masks[p][t.column];
+                        msg[t.side].conditional=masks[mask];
+                        msg[t.side].across=t.projections[mask];
                     }
-                    const auto largest=*std::max_element(m.conditional.begin(),m.conditional.end());
-                    if (largest>0 && largest!=1) {
-                        for (auto& x:m.conditional) x/=largest;
-                        m.scale+=std::log(largest);
+                    for (const auto& step:internal) {
+                        auto& m=msg[step.side];
+                        m.conditional.fill(1);
+                        if constexpr(scaled) m.scale=0;
+                        for (auto neighbor:step.incoming) {
+                            const auto& other=msg[neighbor];
+                            if constexpr(scaled) m.scale+=other.scale;
+                            for (unsigned i=0;i<4;++i) m.conditional[i]*=other.across[i];
+                        }
+                        if constexpr(scaled) {
+                            const auto largest=*std::max_element(m.conditional.begin(),m.conditional.end());
+                            if (largest>0 && largest!=1) {
+                                for (auto& x:m.conditional) x/=largest;
+                                m.scale+=std::log(largest);
+                            }
+                        }
+                        m.across=project(edges[step.side/2].full,m.conditional);
                     }
-                    m.across=project(edges[step.side/2].full,m.conditional);
+                    for (std::size_t e=0;e<edges.size();++e) {
+                        const auto& left=msg[2*e];const auto& right=msg[2*e+1];
+                        const auto joint=project(edges[e].midpoint_joint,right.conditional);
+                        double prob=0;
+                        for (unsigned i=0;i<4;++i) prob+=left.conditional[i]*joint[i];
+                        double log_site=std::log(prob);
+                        if constexpr(scaled) log_site=(log_site+left.scale)+right.scale;
+                        scores[e]+=patterns.weights[p]*log_site;
+                    }
                 }
-                for (std::size_t e=0;e<edges.size();++e) {
-                    const auto& left=msg[2*e];const auto& right=msg[2*e+1];
-                    const auto joint=project(edges[e].midpoint_joint,right.conditional);
-                    double prob=0;
-                    for (unsigned i=0;i<4;++i) prob+=left.conditional[i]*joint[i];
-                    scores[e]+=patterns.weights[p]*(std::log(prob)+left.scale+right.scale);
-                }
-            }
+            };
+            // The first cycle also verifies the separate terminal NNI score.
+            if(c>0 && can_skip_scaling(edges)) accumulate_sites.template operator()<false>();
+            else accumulate_sites.template operator()<true>();
             for (std::size_t e=0;e<edges.size();++e) marginal[e]=log_add(marginal[e],scores[e]);
         }
         for (std::size_t e=0;e<edges.size();++e) {
