@@ -15,7 +15,9 @@ sys.path.insert(0,str(ROOT/'benchmarks/generax'))
 from trees import parse, summary
 from edge_speed_aa_verify import fasta
 
-def direct(tree, data, pi, q):
+CYCLES=((0,1,2,3),(0,1,3,2),(0,2,1,3))
+
+def direct(tree, data, pi, q, cycles=CYCLES[:1]):
     nodes,r=parse(tree)
     adj=[{} for n in nodes]
     for i,n in enumerate(nodes):
@@ -33,31 +35,32 @@ def direct(tree, data, pi, q):
         for v,t in edges.items():
             if u>=v: continue
             scores=[]
-            for amp in (0,-.4,.4,-.8,.8):
-                joint=np.diag(pi)@q
-                delta=amp*min(joint[i,(i+1)%4] for i in range(4))
-                for i in range(4):
-                    j=(i+1)%4
-                    joint[i,j]+=delta
-                    joint[j,i]-=delta
-                mat=joint/pi[:,None]
-                assert np.allclose(pi@mat,0) and np.allclose(mat.sum(axis=1),0)
-                def visit(at,prev):
-                    if at in tips: return tips[at],{nodes[at]['label']}
-                    partial=1
-                    labels=set()
-                    for child,length in adj[at].items():
-                        if child==prev: continue
-                        vector,labs=visit(child,at)
-                        partial=partial*(expm(mat*length)@vector)
-                        labels.update(labs)
-                    return partial,labels
-                x,labels=visit(u,v)
-                y,_=visit(v,u)
-                half=expm(mat*t/2)
-                scores.append(np.log(pi@((half@x)*(half@y))).sum())
+            for cycle in cycles:
+                for amp in (0,-.4,.4,-.8,.8):
+                    joint=np.diag(pi)@q
+                    pairs=list(zip(cycle,cycle[1:]+cycle[:1]))
+                    delta=amp*min(joint[i,j] for i,j in pairs)
+                    for i,j in pairs:
+                        joint[i,j]+=delta
+                        joint[j,i]-=delta
+                    mat=joint/pi[:,None]
+                    assert np.allclose(pi@mat,0) and np.allclose(mat.sum(axis=1),0)
+                    def visit(at,prev):
+                        if at in tips: return tips[at],{nodes[at]['label']}
+                        partial=1
+                        labels=set()
+                        for child,length in adj[at].items():
+                            if child==prev: continue
+                            vector,labs=visit(child,at)
+                            partial=partial*(expm(mat*length)@vector)
+                            labels.update(labs)
+                        return partial,labels
+                    x,labels=visit(u,v)
+                    y,_=visit(v,u)
+                    half=expm(mat*t/2)
+                    scores.append(np.log(pi@((half@x)*(half@y))).sum())
             split=min(tuple(sorted(labels)),tuple(sorted(all_tips-labels)))
-            result[split]=logsumexp(scores)-np.log(5)
+            result[split]=logsumexp(scores)-np.log(5*len(cycles))
     return result
 
 def check(binary,work):
@@ -77,7 +80,7 @@ def check(binary,work):
             row=json.loads(subprocess.check_output(args+['--root-evidence',arm]+(['--mad-rooting'] if mad else [])))
             jsonschema.validate(row,json.loads((ROOT/'schemas/run.schema.json').read_text()))
             if oracle is None:
-                oracle=direct(row['outputs']['gene_tree_newick'],genes,np.array([.1,.2,.3,.4]),np.array(row['substitution_Q']).reshape(4,4))
+                oracle=direct(row['outputs']['gene_tree_newick'],genes,np.array([.1,.2,.3,.4]),np.array(row['substitution_Q']).reshape(4,4),CYCLES)
                 assert max(oracle.values())-min(oracle.values())>1e-3
             roots=row['root_support']['roots']
             assert len(roots)==len(oracle)
@@ -93,6 +96,14 @@ def check(binary,work):
             prob=np.exp(logits-logsumexp(logits))
             assert np.allclose(prob,[e['weight'] for e in roots],rtol=1e-10,atol=1e-12)
     standard=json.loads(subprocess.check_output(args+['--root-evidence','joint']))
+    assert standard['root_support']['circulation_cycles']==3
+    legacy=json.loads(subprocess.check_output(args+['--root-evidence','joint','--root-cycles','1']))
+    single=direct(legacy['outputs']['gene_tree_newick'],genes,np.array([.1,.2,.3,.4]),
+                  np.array(legacy['substitution_Q']).reshape(4,4))
+    assert legacy['root_support']['circulation_cycles']==1
+    for edge in legacy['root_support']['roots']:
+        assert abs(edge['log_sequence_circulation']-single[summary(parse(edge['gene_tree_newick']))[3]])<1e-9
+    assert subprocess.run(args+['--root-cycles','2'],capture_output=True).returncode!=0
     for options in ([],['--mad-rooting']):
         auto=json.loads(subprocess.check_output(args+options))
         joint=json.loads(subprocess.check_output(args+options+['--root-evidence','joint']))

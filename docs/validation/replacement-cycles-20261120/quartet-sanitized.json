@@ -1,0 +1,11 @@
+{
+  "quartet_species_trees": 15,
+  "quartet_gene_trees": 15,
+  "latent_histories_per_pair": 13,
+  "scaffold_mixture_max_error": 1.6653345369377348e-16,
+  "base_permutations": 24,
+  "roots": 5,
+  "scipy_max_error": 2.2737367544323206e-13,
+  "permutation_max_error": 1.1368683772161603e-13,
+  "status": "pass"
+}

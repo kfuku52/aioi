@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.38-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.39-dev
 provides a **DNA/AA scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -116,12 +116,15 @@ incumbent obtained with a sequence start inside the shared cap. Optional
 keeps ML. Positive values require calibration for the intended data and do not
 guarantee better tree accuracy. With `--root-support conditional` (default),
 constant-rate DNA and constant undated DTLX use reconciliation and a stationary
-non-reversible sequence model to report support for each root edge.
+non-reversible sequence model to report support for each root edge. The report
+averages family likelihoods over all three four-base cycles on the fitted tree.
+The edge with the largest `root_support.roots[].weight` is the best-supported
+root in this report. Use `--root-cycles 1` to reproduce the earlier ranking.
 
 By default, eligible DTLX inference finishes the ordinary search with up to
 two rounds of non-reversible nearest-neighbor interchange (NNI). At fixed fitted
 D/T/L rates and η, this stage compares all midpoint roots and both alternative
-resolutions of every internal edge. Its selected tree is used for event calls
+resolutions of every internal edge using the A–C–G–T–A cycle. Its selected tree is used for event calls
 and traceback. Default event calls use reconciliation root weights.
 `--root-evidence joint` also applies sequence evidence to event calls.
 Use `--root-evidence reconciliation` for the previous weights or `--root-support off`
@@ -133,7 +136,7 @@ branch optimization is off (subtrees carry their lengths through each NNI).
 The run JSON records the circulation selection likelihood in `terminal_nni`;
 `scores` retains the ordinary model's verified likelihood on the returned tree.
 [Terminal NNI benchmark and validation](docs/terminal_nni_default_20261120.md) ·
-[Root-support model](docs/circulation_default_20261120.md)
+[Three-cycle root support and benchmarks](docs/three_cycle_default_20261120.md)
 
 Optional `--local-msc diagnostic|select` adds local quartet MSC diagnostics or
 candidate selection for **DNA JC DTLX**; default `off` preserves the baseline.

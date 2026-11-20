@@ -34,6 +34,7 @@ struct AnalysisOptions {
     SupportedEvents supported_events=SupportedEvents::dx;
     std::string root_evidence="auto";
     std::string terminal_nni="auto";
+    unsigned root_cycles=3;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

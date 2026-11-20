@@ -1,0 +1,29 @@
+{
+  "tests": {
+    "release_native": 82,
+    "release_reference": 104,
+    "safety_native": 82
+  },
+  "spec_files": 21,
+  "installed_version": "0.1.39-dev",
+  "base": "f0aa4a171b4a9f7cc9a08f931a522d813042f062",
+  "release_sha256": "cc2b71b60bf3016714c4608355c3ca16332daa25d88d3f7bbe043ae2b8daf5cb",
+  "scipy": "release and ASan/UBSan full rooted pruning, MAD, ambiguity and 24 simultaneous relabelings",
+  "inventory": {
+    "audit.json": "14910ecf9b4aa7bdee9feb39614d2235be97c0d6ec90f556720dd1dfd37bf471",
+    "comparison.pdf": "5c78296d3b2b0b7b458fd64396607fd60dd00c7dc79d00ac16a8501acb035d46",
+    "comparison.png": "e429512e21d7b0951787ae6951560b5c07ae79a759a54c9c6326c3cce8c62710",
+    "families.jsonl.gz": "df25493dfb55ae8730edc08d3404b725fa7eee728adafa4f366acd75b3c20864",
+    "kernel.json": "965bca273c447b36d1026deeeeff87d076ca435d52130b7f4b8384aaea26fc3c",
+    "panel.json": "87810a4d3cba9856a73744cef54b70f962e3b88d4a3683ec425d7013ded93e05",
+    "permutations-release.json": "758871ce8c0cdf587ca2c148966bbd3ac1d922b34ccbc4adfc771026c3c1c818",
+    "permutations-safety.json": "758871ce8c0cdf587ca2c148966bbd3ac1d922b34ccbc4adfc771026c3c1c818",
+    "release.json": "9672c48f800de76423ddcbaec069dc348e12ea2254806ad42a8a4fb11ab4dd56",
+    "safety.json": "a8be88b1b0a6c82835cd8b9367f4809d5ef6da0ba952d85affe98c0e38814e17",
+    "source-manifest.json.gz": "0182d32ae3657f76b52785e7ff773cf702bb932a50fccfce33c9f46a32420aee",
+    "standing-protocol.json.gz": "725d6020f9e055db1714fd9c3b8d76f3dde94360def22e102a2ec31da5cfddfd",
+    "standing-results.json.gz": "6c696540297cb6087175522f0bb294b1dd1efb8b1341e95cedbc0cd8de15037b",
+    "standing-summary.json.gz": "c1fa08437eee421afed55a027f3e6d1d79c229e96567daf2b85f5f50b295b6f0",
+    "standing-verification.json": "43141a3204653e16f4441b135787c377b950203afd70698e0da09daba615f60f"
+  }
+}

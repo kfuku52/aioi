@@ -1,0 +1,40 @@
+{
+  "families": 1188,
+  "cells": {
+    "gate": {
+      "vertical": 108,
+      "replacement": 108,
+      "additive": 108
+    },
+    "search": {
+      "vertical": 108,
+      "replacement": 108,
+      "additive": 108
+    },
+    "cycles": {
+      "reversible": 108,
+      "circulation": 108,
+      "alternate_GT": 108,
+      "alternate_CG": 108,
+      "gc_shift": 108
+    }
+  },
+  "identical_regenerations": 18,
+  "prior_seedsets_disjoint": {
+    "nonreversible-nni-20261120": 432,
+    "circulation-default-20261120": 432,
+    "native-event-support-20261120": 600,
+    "manuscript-confirmation-20261119": 1600
+  },
+  "packages": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "msprime": "1.4.4",
+    "tskit": "1.0.4",
+    "asymmetree": "2.3.2",
+    "tralda": "2.0.3",
+    "dendropy": "5.1.3"
+  },
+  "original_bundle_files_verified": 21,
+  "design": "4d31e25b4b722c1d81fb0d94600932be443f1fa130f0cd679eeee1243e7b2186"
+}

@@ -1,0 +1,71 @@
+{
+  "replacement": {
+    "pulse_calls": {
+      "correct_already": 63,
+      "wrong_new": 4,
+      "wrong_already": 17
+    },
+    "cherries": {
+      "sister_truth": 82,
+      "sister_in_baseline": 68,
+      "sister_in_pulse": 63,
+      "not_sister_truth": 26,
+      "not_sister_in_baseline": 0,
+      "not_sister_in_pulse": 0
+    },
+    "costs": {
+      "baseline_cost": {
+        "wall": 0.0083952705,
+        "cpu": 0.006383,
+        "rss": 3.9609375
+      },
+      "additional_cost": {
+        "wall": 0.0370343545,
+        "cpu": 0.034713499999999994,
+        "rss": 19.453125
+      }
+    }
+  },
+  "vertical": {
+    "pulse_calls": {
+      "wrong_already": 19,
+      "wrong_new": 4
+    },
+    "cherries": {},
+    "costs": {
+      "baseline_cost": {
+        "wall": 0.0080128335,
+        "cpu": 0.0061125,
+        "rss": 3.96875
+      },
+      "additional_cost": {
+        "wall": 0.037022354,
+        "cpu": 0.034624,
+        "rss": 19.453125
+      }
+    }
+  },
+  "additive": {
+    "pulse_calls": {},
+    "cherries": {
+      "not_sister_truth": 24,
+      "not_sister_in_baseline": 0,
+      "not_sister_in_pulse": 0,
+      "sister_truth": 84,
+      "sister_in_baseline": 72,
+      "sister_in_pulse": 0
+    },
+    "costs": {
+      "baseline_cost": {
+        "wall": 0.008828896,
+        "cpu": 0.0067635,
+        "rss": 4.09375
+      },
+      "additional_cost": {
+        "wall": 0.0299552085,
+        "cpu": 0.0276165,
+        "rss": 19.296875
+      }
+    }
+  }
+}

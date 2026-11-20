@@ -1,0 +1,86 @@
+{
+  "inputs": "24d2311dfc224d8343406ef8b885dd7e0b52b07e654f84d93fdbbefec88436c6",
+  "baseline_results": "64934ff7882fab221820a84575788dbf631b0833d6c7399afe8782f9641a5985",
+  "design": "4cf2c00d027184d23d3741cd598292750b73d16bf08dcf596961ced6f00181cf",
+  "driver": "9d2570de72eb4e6b2995a0683eaeb25ef3fd80f98fe48878d8c7ec6f32b73caa",
+  "binaries": {
+    "old": "5f3db08cd5e3249bd1433791e494e53fe676ba59fc35be84f997fe5167f5e5e4",
+    "new": "cc2b71b60bf3016714c4608355c3ca16332daa25d88d3f7bbe043ae2b8daf5cb",
+    "prototype": "806c9f6b532cd7df4d881d60c0a328eef6b6555fd0b7e733aeec89e0d22aab8b"
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "workers": 6,
+  "inventory": {
+    "success": 540
+  },
+  "family_rows": "df25493dfb55ae8730edc08d3404b725fa7eee728adafa4f366acd75b3c20864",
+  "edges": 16712,
+  "root_correct": {
+    "all": {
+      "old": 404.0,
+      "new": 431.0,
+      "primary": 404
+    },
+    "alternate_CG": {
+      "old": 79.0,
+      "new": 95.0,
+      "primary": 79
+    },
+    "alternate_GT": {
+      "old": 81.0,
+      "new": 92.0,
+      "primary": 81
+    },
+    "circulation": {
+      "old": 90.0,
+      "new": 90.0,
+      "primary": 90
+    },
+    "gc_shift": {
+      "old": 78.0,
+      "new": 78.0,
+      "primary": 78
+    },
+    "reversible": {
+      "old": 76.0,
+      "new": 76.0,
+      "primary": 76
+    }
+  },
+  "max_error": {
+    "weight": 3.842481888227667e-13,
+    "log_sequence_circulation": 3.637978807091713e-12
+  },
+  "median_cost": {
+    "old": {
+      "wall": 1.756421688,
+      "cpu": 1.6796539999999998,
+      "rss": 15032320.0
+    },
+    "new": {
+      "wall": 1.6748883129999999,
+      "cpu": 1.6215005,
+      "rss": 14966784.0
+    },
+    "prototype_extra": {
+      "wall": 0.026760582999999998,
+      "cpu": 0.0219535,
+      "rss": 5709824.0
+    }
+  },
+  "paired_ratio": {
+    "wall": 0.9712361408519767,
+    "cpu": 0.9710746589263861,
+    "rss": 0.9966462383433476
+  }
+}

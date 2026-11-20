@@ -8,4 +8,7 @@ namespace aioi::detail {
 using EdgeLogLikelihoods = std::map<std::pair<NodeId,NodeId>,double>;
 EdgeLogLikelihoods circulation_roots(const Tree&,const Patterns&,const Substitution&,
                                     double verified_reversible_log_likelihood);
+// The final-tree report can integrate all three undirected four-base cycles.
+EdgeLogLikelihoods final_circulation_roots(const Tree&,const Patterns&,const Substitution&,
+                                          double reversible,unsigned cycles,double& single_cycle_at_root);
 }

@@ -1,0 +1,75 @@
+{
+  "base": "f0aa4a171b4a9f7cc9a08f931a522d813042f062",
+  "design": "4d31e25b4b722c1d81fb0d94600932be443f1fa130f0cd679eeee1243e7b2186",
+  "compiled_sources": {
+    "scaffolds.cpp": "b370b47d50d9f7c50b1056c689c5e7cce080c11be057256b57f17e4d72e0ba95",
+    "three_cycles.cpp": "99f98386fcfc55e9468545413929e48ed3e240f5ab5650cf03b995d9e647095d"
+  },
+  "scripts": {
+    "audit_inputs.py": "6503a0de2a4cceeea8d35d1fb30a65c443a38cd29ca65043fdde73af63fc7502",
+    "audit_outputs.py": "aa420634a62bf5e36b6c9db929ef473de7b5ab4a8e1a87a05c706e19b7c6f998",
+    "diagnose_gate.py": "eeede414b6a6c36e18ff5409621c494f9abc5ae93be3717f433223a637657054",
+    "gate_decision.py": "ae7e5a7784df318b1f1683a1a664a9f7f442e8f28fab88b5c0cd741215cc10e3",
+    "inputs_study.py": "ac0db36462029bf837c0f3d7f4b37a59705b722ccb154b33e7f30a9b06edc0d2",
+    "oracles.py": "4961e5276563f28ff6c511ca862c1be90a420b83603a83ffd6cd7ce8dce05539",
+    "pulse.py": "fc5f0305b9a9bc9cbfd7709419fde76be6752e56b083db1645e5d8c95e3a4ec3",
+    "readout.py": "87f024d8f60264964a1073c97b1ab9421277c7f195f10e3aff7dc6fa1f6653e0",
+    "report.py": "d3f796774c3f6d9eea14f7d1978447110036e6c7991eb70c37572506ebb302ad",
+    "scaffold_reference.py": "ed415a36549ac024ff3bea42c260f48e8cfba2255887f447cb14e64e2d486059",
+    "study.py": "52a1ab2e1498a071ca834d49552ac822c8f5068a576906727f547d6d58513596"
+  },
+  "build_driver": "e124d20dad53029b298028f6f1388cf119be0293e2db22a593562ae84bde4d01",
+  "core": "ffa81f5565bcefa2085e71e147b9167e7f79850b1c88737f579c346dcc183096",
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/replacement-cycles-20261120/bin/aioi-three",
+      "executable_sha256": "806c9f6b532cd7df4d881d60c0a328eef6b6555fd0b7e733aeec89e0d22aab8b",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/terminal-nni-038/release/build/lib/libhmsbeagle-cpu.41.so": "e0c3ac68042cf2008a9a4de7bd8dfad4c5499fa52a7816a93c4015cf9e572a53",
+        "/opt/benchmark/user/.cache/aioi/terminal-nni-038/release/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+      "libraries": {}
+    }
+  },
+  "scaffolds": "4cf3d9207f69ad7a349169e068f5d6e8f050a1926662d51f4d5b6e87288d17f7",
+  "sanitized": {
+    "scaffolds": "fbe7bde210fc50c1f97079d58e7ea38f86ac7bd0c03b7728e09cf65b71653db7",
+    "aioi-three": "5a1a4222c37a4bdc69c76c9049b0aa47c479d2d653fe0b4a1dd6c51bff3891b4"
+  },
+  "targeted_cmake_contracts": [
+    "analysis_contract",
+    "terminal_nni_contract",
+    "version_contract"
+  ],
+  "checks": {
+    "comparison.pdf": "f83712c379d45384a4300dd8e524d6eb754c8a9297f643ae888d8a6e20928254",
+    "comparison.png": "481739a086f8ba09198167a4cc37af97ebaf519bc576a46a3c5016cdfedc97e4",
+    "cycles-receipt.json": "b40fc4b918a1df92d6fbe9a0948489fe84d94bce4eb8a54cac3396ff66277824",
+    "cycles-results.jsonl.gz": "64934ff7882fab221820a84575788dbf631b0833d6c7399afe8782f9641a5985",
+    "cycles.jsonl.gz": "24d2311dfc224d8343406ef8b885dd7e0b52b07e654f84d93fdbbefec88436c6",
+    "gate-decision.json": "02b70f173f85b0d6157b792fb48686c4ecc51f7791f1e4c7a6a052fcd126ff25",
+    "gate-diagnosis.json": "ba220881521671cd43226ed1b369b61f75f02d40442d1ac9d4aaf9e80b0799ca",
+    "gate-receipt.json": "173cebb07d6d9ecea650d1c015159e3d9832d4dfbafca37baca5689d8223f8d2",
+    "gate-results.jsonl.gz": "0253505cddff57ec2d56c57fd8059180a4ea2251d467aef4038263c03bea0470",
+    "gate.jsonl.gz": "bdd5d04c49f3f9963d33adce86bfd2c515b0a917269ffb6f5e6deead37d81d29",
+    "input-audit.json": "3886dc2b20450ba19c7f2411ea5d1456f33b839f9fe158c0a6f14ce9d7412d9f",
+    "output-audit.json": "6223ab5c7e67798c708c0026d4b86366b8dfe3d928c597847cb66a5c62adc8a9",
+    "quartet-sanitized.json": "758871ce8c0cdf587ca2c148966bbd3ac1d922b34ccbc4adfc771026c3c1c818",
+    "quartet.json": "758871ce8c0cdf587ca2c148966bbd3ac1d922b34ccbc4adfc771026c3c1c818",
+    "scaffold-public-reference.json": "059aa103348e7408582d4a9a25d1bf322832791ef4644a9d606ae6b34505a0ef",
+    "search-receipt.json": "bbbd59d89b15dbbc92cdde166a9470433b79a85c09ef2e2eac42a67326892e5d",
+    "search-results.jsonl.gz": "f303a084c6546aee251029f851ecb1234aedadc7448ed9d6f7266d4186d75e3e",
+    "search.jsonl.gz": "39b6536bc3ba86fb2ea904f957a4889c9cd01b3bfa98ac671218841cd6971baf",
+    "standing-protocol.json.gz": "9185bdd1d0e8712c75122370375d405f4b6993aede2d809997151b40f630c6e0",
+    "standing-results.json.gz": "539f4f435cbff6a9035d4345d232d0969a9a6b0e7406f358f5c5bcae310bdde5",
+    "standing-summary.json.gz": "b4561f4eaad17edfd42cd392e571fffc27b90f05feaa09c7474e7176b7f48a8c",
+    "standing.json": "0316b9d189b321bd69a6628816f59069bfa43677e3d6cb0e544c776bbc06d1d9",
+    "summary.json": "bd6516f827e896072919dd1a5f7c23a8303bc59ca31e86ed79b48e787d618c94"
+  }
+}

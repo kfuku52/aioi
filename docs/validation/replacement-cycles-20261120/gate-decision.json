@@ -1,0 +1,78 @@
+{
+  "evidence": "0253505cddff57ec2d56c57fd8059180a4ea2251d467aef4038263c03bea0470",
+  "summary": {
+    "vertical": {
+      "base": {
+        "T2": [
+          0,
+          41,
+          0
+        ],
+        "direction": 0,
+        "positive": 34,
+        "F1": 0.0
+      },
+      "candidate": {
+        "T2": [
+          0,
+          45,
+          0
+        ],
+        "direction": 0,
+        "positive": 35,
+        "F1": 0.0
+      },
+      "reports_pulse": 23,
+      "eligible": 108
+    },
+    "replacement": {
+      "base": {
+        "T2": [
+          68,
+          41,
+          40
+        ],
+        "direction": 68,
+        "positive": 100,
+        "F1": 0.6267281105990783
+      },
+      "candidate": {
+        "T2": [
+          68,
+          45,
+          40
+        ],
+        "direction": 68,
+        "positive": 101,
+        "F1": 0.6153846153846154
+      },
+      "reports_pulse": 84,
+      "eligible": 108
+    },
+    "additive": {
+      "base": {
+        "T2": [
+          72,
+          48,
+          36
+        ],
+        "direction": 72,
+        "positive": 100,
+        "F1": 0.631578947368421
+      },
+      "candidate": {
+        "T2": [
+          72,
+          48,
+          36
+        ],
+        "direction": 72,
+        "positive": 100,
+        "F1": 0.631578947368421
+      },
+      "reports_pulse": 0,
+      "eligible": 0
+    }
+  },
+  "proceed": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "verified",
+  "checks": {
+    "normal_trees": 5724,
+    "mixed_reports": 1404,
+    "fixed_root_evaluations": 1080
+  },
+  "paired_cycles": {
+    "families_with_changed_mixed_calls": 6,
+    "families_with_changed_RF": 4
+  }
+}

@@ -341,3 +341,38 @@ from the primary search allowance.
 The experimental choices have not met all independent recall/selectivity guards
 and remain off by default. See [results and limits](dtlx_event_stability_20261027_historical.md)
 and [publication validation](event_inference_publication_20261027.md).
+
+## Nonreversible DNA evidence for the root
+
+For an eligible constant-rate DNA family, take its fitted reversible rate matrix
+`Q` and stationary base frequencies `π`. For each ordered pair of distinct bases
+write its stationary flux as `F[i,j] = π[i] Q[i,j]`. Detailed balance means
+`F[i,j] = F[j,i]`. The generator can already have unequal reverse entries
+when the base frequencies differ. Each diagonal is the negative sum of the
+other entries in its row.
+
+For each four-base cycle, let `f` be the smallest forward flux along its edges.
+Add `a f` to each forward flux and subtract the same amount from its reverse,
+then divide each row by its base frequency to recover the generator. Inflow
+and outflow cancel at each base. The stationary frequencies, diagonal rates
+and mean substitution rate are preserved. The five amplitudes
+`a ∈ {0, −0.4, +0.4, −0.8, +0.8}` keep off-diagonal rates nonnegative.
+
+The final root report gives equal prior mass to A–C–G–T–A, A–C–T–G–A and
+A–G–C–T–A. At each candidate edge midpoint it averages the **whole-alignment
+likelihoods** over the three cycles and five amplitudes. Zero circulation has
+total prior probability 1/5. A single family is scored under each component
+before averaging. The substitution process can traverse any permitted edge of
+its rate matrix. The cycles specify which directional fluxes vary together.
+
+In eligible undated DTLX inference, terminal NNI uses one cycle. The final
+report integrates all three on its fitted topology and branch lengths.
+`root_support.circulation_cycles` identifies the report's model and
+`roots[].returned_root` marks the primary tree. The default uses joint
+sequence and reconciliation evidence for `weight` and reconciliation evidence
+for `event_sampling_weight`, with the configured MAD prior where applicable.
+`--root-cycles 1` selects the historical one-cycle report. Explicit
+`--root-evidence joint` applies the same sequence information to event draws.
+
+For unrestricted directional DNA rates see [Minh et al. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7182206/).
+The stationary detailed-balance condition is given by [Yap and Speed (2005)](https://pmc.ncbi.nlm.nih.gov/articles/PMC544347/).

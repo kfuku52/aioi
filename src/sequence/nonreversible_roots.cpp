@@ -68,8 +68,11 @@ double log_add(double a,double b) {
 }
 }
 
-EdgeLogLikelihoods circulation_roots(const Tree& tree,const Patterns& patterns,const Substitution& model,
-                                    double verified_reversible_log_likelihood) {
+EdgeLogLikelihoods final_circulation_roots(const Tree& tree,const Patterns& patterns,const Substitution& model,
+                                    double verified_reversible_log_likelihood,unsigned cycles,double& single_cycle_at_root) {
+    constexpr std::array<std::array<unsigned,4>,3> orders{{{0,1,2,3},{0,1,3,2},{0,2,1,3}}};
+    if (cycles!=1 && cycles!=3) invalid("Root circulation requires one or three cycles");
+    single_cycle_at_root=verified_reversible_log_likelihood;
     if (model.states!=4 || model.rates.size()!=1 || model.rates.front()!=1.)
         unsupported("Circulation root scoring requires constant-rate DNA");
     const auto& root=tree.nodes.at(tree.root);
@@ -107,64 +110,102 @@ EdgeLogLikelihoods circulation_roots(const Tree& tree,const Patterns& patterns,c
         if (it==patterns.taxa.end() || *it!=tree.nodes[v].label) invalid("Circulation tree/alignment tip mismatch");
         tip[v]=static_cast<std::size_t>(it-patterns.taxa.begin());
     }
-    double flux=std::numeric_limits<double>::infinity();
-    for (unsigned i=0;i<4;++i) flux=std::min(flux,model.frequencies[i]*model.q[4*i+(i+1)%4]);
-    // Detailed balance makes the zero-amplitude component identical on all edges.
-    std::vector<double> marginal(edges.size(),verified_reversible_log_likelihood);
+    // Resolve traversal dependencies once across all patterns and generators.
+    struct InternalSend {std::size_t side; std::vector<std::size_t> incoming;};
+    struct TipSend {std::size_t side,column; std::array<Vector,16> projections;};
+    std::vector<InternalSend> internal;
+    std::vector<TipSend> tips;
+    auto schedule=[&](NodeId u,std::size_t side) {
+        if (tree.nodes[u].leaf()) {tips.push_back({side,tip[u],{}});return;}
+        auto& step=internal.emplace_back(InternalSend{side,{}});
+        for (auto other:incident[u]) if (other!=side) step.incoming.push_back(other^1);
+    };
+    for (auto it=order.rbegin();it!=order.rend()-1;++it) schedule(*it,parent_side[*it]);
+    for (auto v:order) for (auto side:incident[v]) if (side!=parent_side[v]) schedule(v,side);
+    std::array<Vector,16> masks{};
+    for (unsigned mask=0;mask<16;++mask)
+        for (unsigned i=0;i<4;++i) masks[mask][i]=(mask>>i)&1;
+    std::vector<double> mixture(edges.size(),impossible),scores(edges.size());
     std::vector<Side> msg(2*edges.size());
-    for (double amplitude:circulating_amplitudes) {
-        Matrix q{};
-        for (unsigned i=0;i<4;++i) {
-            std::copy_n(model.q.begin()+4*i,4,q[i].begin());
-            q[i][(i+1)%4]+=amplitude*flux/model.frequencies[i];
-            q[i][(i+3)%4]-=amplitude*flux/model.frequencies[i];
+    for (unsigned c=0;c<cycles;++c) {
+        const auto& cycle=orders[c];
+        double flux=std::numeric_limits<double>::infinity();
+        for (unsigned k=0;k<4;++k) {
+            const auto i=cycle[k],j=cycle[(k+1)%4];
+            flux=std::min(flux,model.frequencies[i]*model.q[4*i+j]);
         }
-        for (auto& edge:edges) {
-            const auto half=transition(q,.5*edge.length);
-            edge.full=multiply(half,half);
-            // Sum the midpoint ancestral state once per edge and generator.
-            // Every site then uses this same joint distribution of endpoints.
-            for (unsigned i=0;i<4;++i) for (unsigned j=i;j<4;++j) {
-                double prob=0;
-                for (unsigned k=0;k<4;++k) prob+=model.frequencies[k]*half[k][i]*half[k][j];
-                edge.midpoint_joint[i][j]=edge.midpoint_joint[j][i]=prob;
+        // The reversible component has prior 1/5 within each cycle.
+        std::vector<double> marginal(edges.size(),verified_reversible_log_likelihood);
+        for (double amplitude:circulating_amplitudes) {
+            Matrix q{};
+            for (unsigned k=0;k<4;++k) {
+                const auto i=cycle[k];
+                std::copy_n(model.q.begin()+4*i,4,q[i].begin());
+                q[i][cycle[(k+1)%4]]+=amplitude*flux/model.frequencies[i];
+                q[i][cycle[(k+3)%4]]-=amplitude*flux/model.frequencies[i];
             }
-        }
-        std::vector<double> scores(edges.size());
-        for (std::size_t p=0;p<patterns.weights.size();++p) {
-            auto send=[&](NodeId u,std::size_t side) {
-                auto& m=msg[side];
-                const auto mask=tip[u]<patterns.taxa.size() ? patterns.masks[p][tip[u]] : 15;
-                m.scale=0;
-                for (unsigned i=0;i<4;++i) m.conditional[i]=(mask>>i)&1;
-                for (auto neighbor:incident[u]) if (neighbor!=side) {
-                    const auto& other=msg[neighbor^1];
-                    m.scale+=other.scale;
-                    for (unsigned i=0;i<4;++i) m.conditional[i]*=other.across[i];
+            for (auto& edge:edges) {
+                const auto half=transition(q,.5*edge.length);
+                edge.full=multiply(half,half);
+                // Sum the midpoint ancestral state once per edge and generator.
+                // Every site then uses this same joint distribution of endpoints.
+                for (unsigned i=0;i<4;++i) for (unsigned j=i;j<4;++j) {
+                    double prob=0;
+                    for (unsigned k=0;k<4;++k) prob+=model.frequencies[k]*half[k][i]*half[k][j];
+                    edge.midpoint_joint[i][j]=edge.midpoint_joint[j][i]=prob;
                 }
-                const auto largest=*std::max_element(m.conditional.begin(),m.conditional.end());
-                if (largest>0 && largest!=1) {
-                    for (auto& x:m.conditional) x/=largest;
-                    m.scale+=std::log(largest);
-                }
-                m.across=project(edges[side/2].full,m.conditional);
-            };
-            for (auto it=order.rbegin();it!=order.rend()-1;++it) send(*it,parent_side[*it]);
-            for (auto v:order)
-                for (auto side:incident[v]) if (side!=parent_side[v]) send(v,side);
-            for (std::size_t e=0;e<edges.size();++e) {
-                const auto& left=msg[2*e];const auto& right=msg[2*e+1];
-                const auto joint=project(edges[e].midpoint_joint,right.conditional);
-                double prob=0;
-                for (unsigned i=0;i<4;++i) prob+=left.conditional[i]*joint[i];
-                scores[e]+=patterns.weights[p]*(std::log(prob)+left.scale+right.scale);
             }
+            for (auto& t:tips)
+                for (unsigned m=0;m<16;++m) t.projections[m]=project(edges[t.side/2].full,masks[m]);
+            std::fill(scores.begin(),scores.end(),0.);
+            for (std::size_t p=0;p<patterns.weights.size();++p) {
+                for (const auto& t:tips) {
+                    const auto mask=patterns.masks[p][t.column];
+                    msg[t.side].conditional=masks[mask];
+                    msg[t.side].across=t.projections[mask];
+                }
+                for (const auto& step:internal) {
+                    auto& m=msg[step.side];
+                    m.conditional.fill(1);
+                    m.scale=0;
+                    for (auto neighbor:step.incoming) {
+                        const auto& other=msg[neighbor];
+                        m.scale+=other.scale;
+                        for (unsigned i=0;i<4;++i) m.conditional[i]*=other.across[i];
+                    }
+                    const auto largest=*std::max_element(m.conditional.begin(),m.conditional.end());
+                    if (largest>0 && largest!=1) {
+                        for (auto& x:m.conditional) x/=largest;
+                        m.scale+=std::log(largest);
+                    }
+                    m.across=project(edges[step.side/2].full,m.conditional);
+                }
+                for (std::size_t e=0;e<edges.size();++e) {
+                    const auto& left=msg[2*e];const auto& right=msg[2*e+1];
+                    const auto joint=project(edges[e].midpoint_joint,right.conditional);
+                    double prob=0;
+                    for (unsigned i=0;i<4;++i) prob+=left.conditional[i]*joint[i];
+                    scores[e]+=patterns.weights[p]*(std::log(prob)+left.scale+right.scale);
+                }
+            }
+            for (std::size_t e=0;e<edges.size();++e) marginal[e]=log_add(marginal[e],scores[e]);
         }
-        for (std::size_t e=0;e<edges.size();++e) marginal[e]=log_add(marginal[e],scores[e]);
+        for (std::size_t e=0;e<edges.size();++e) {
+            const double value=marginal[e]-std::log(1+circulating_amplitudes.size());
+            mixture[e]=log_add(mixture[e],value);
+            // The joined children of the fitted root form the last edge.
+            if (c==0 && e+1==edges.size()) single_cycle_at_root=value;
+        }
     }
     EdgeLogLikelihoods result;
     for (std::size_t e=0;e<edges.size();++e)
-        result.emplace(std::minmax(edges[e].a,edges[e].b),marginal[e]-std::log(1+circulating_amplitudes.size()));
+        result.emplace(std::minmax(edges[e].a,edges[e].b),mixture[e]-std::log(cycles));
     return result;
+}
+
+EdgeLogLikelihoods circulation_roots(const Tree& tree,const Patterns& patterns,const Substitution& model,
+                                    double reversible) {
+    double single_cycle_at_root;
+    return final_circulation_roots(tree,patterns,model,reversible,1,single_cycle_at_root);
 }
 }

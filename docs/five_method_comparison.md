@@ -1,3 +1,29 @@
+## Final-tree three-cycle root report in 0.1.39-dev (2026-11-20)
+
+All five methods ran on the same 112 inputs from 20 families, with one CPU thread, 60 s wall ceiling and a 500,000-evaluation cap for aioi. All 560 runs were fresh. Partial, failed, timeout and missing counts were zero. The standing suite scores the primary tree and uses its frozen root-report settings. The separate 540-family study evaluates the top-ranked root in the new report. The table gives family-weighted means; timings partly overlap the replay and sanitizer checks. [Verified execution inventories](validation/three-cycle-default-20261120/standing-verification.json) · [Standing protocol](validation/three-cycle-default-20261120/standing-protocol.json.gz) · [Root ranking and end-to-end timing](three_cycle_default_20261120.md)
+
+| Method | Success | Mean normalized RF ↓ | Correct primary root ↑ | Wall s ↓ | Peak RSS MiB ↓ |
+|---|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 51.88% | 0.244 | 11.28 |
+| GeneRax DTL | 112/112 | 0.0981 | 52.50% | 0.245 | 11.31 |
+| aioi DL | 112/112 | 0.1336 | 51.88% | 0.304 | 6.76 |
+| aioi DTL | 112/112 | 0.1046 | 52.50% | 0.316 | 6.78 |
+| aioi DTLX | 112/112 | 0.0866 | 51.88% | 1.001 | 8.73 |
+
+## Independent terminal replacement and three-cycle DNA tests (2026-11-20)
+
+On true rooted genealogies, the terminal replacement supplement added four false transfers and zero new true transfers across 108 replacement families (strict F1 0.627 to 0.615). It missed the advancement criterion. Six ordinary methods were evaluated on 324 separate MSC families. On 540 additional families, three-cycle versus published one-cycle normal DTLX searches gave correct root fractions of 0.861 versus 0.741 for the prespecified 216 alternate-cycle loci (paired difference +0.120, 95% interval +0.060 to +0.185). Normal-search T2 micro-F1 with mixed roots was 0.4164 versus 0.4190 on all 540. The median within-family wall ratio was 1.26. Research binaries only. [Design, both independent panels and figure](replacement_cycles_20261120.md)
+
+The standing regression used the actual experimental three-cycle binary for aioi. All 560 rows were fresh, with zero partial, failed, missing or timed-out outputs. Same 112 inputs from 20 families, one CPU, 60 s ceiling, 500,000 counted aioi evaluations. The machine also ran the paired scientific comparison. [Inventories](validation/replacement-cycles-20261120/standing.json) · [Execution protocol](validation/replacement-cycles-20261120/standing-protocol.json.gz)
+
+| Method | Completed | Mean normalized RF ↓ | Correct root ↑ | Family-weighted wall s ↓ |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 51.88% | 0.211 |
+| GeneRax DTL | 112/112 | 0.0981 | 52.50% | 0.218 |
+| aioi DL | 112/112 | 0.1336 | 51.88% | 0.290 |
+| aioi DTL | 112/112 | 0.1046 | 52.50% | 0.308 |
+| aioi DTLX | 112/112 | 0.0866 | 52.50% | 1.095 |
+
 ## Default terminal nonreversible NNI in 0.1.38-dev (2026-11-20)
 
 All five methods used the same 112 inputs from 20 families, one CPU and a 60 s wall ceiling. The aioi search and verification budget was 500,000 evaluations. All 560 outputs were freshly measured and verified. Failed, partial, timed-out and missing rows totalled zero. Values are family-weighted means. Some timings overlapped the paired 432-family implementation check and sanitizer suite. [Protocol and execution keys](validation/terminal-nni-default-20261120/standing-protocol.json.gz) · [Verification](validation/terminal-nni-default-20261120/standing-verification.json) · [Paired accuracy and timing of the new default](terminal_nni_default_20261120.md)
