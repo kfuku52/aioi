@@ -1,0 +1,3 @@
+# Root-only diagnostic on the matched SPR control
+
+Before viewing cohort outcomes, add a fixed-topology diagnostic on V. V and N use the same search algorithm, while the earlier terminal C starts from a different implementation. Hold each V tree, lengths and D/T/L/eta exactly fixed, recover every midpoint score from the production joint-root report and count correct roots after choosing its maximum. Resolve ties by counting the fraction of tied winners carrying the true root and report ties. Compare to V and N to assess how much accuracy is accessible after the reversible search alone. This diagnostic changes no primary outcome, adoption threshold or original arm. Report it outside the six timed arms.

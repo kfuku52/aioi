@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "reversible": {
+      "family": "nni037-ind-undated_forward-S-000",
+      "roots": 23,
+      "max_abs_error": 1.8189894035458565e-12,
+      "reversible_error": 1.8189894035458565e-12
+    },
+    "circulation": {
+      "family": "nni037-ind-undated_forward-S-001",
+      "roots": 29,
+      "max_abs_error": 9.094947017729282e-12,
+      "reversible_error": 8.185452315956354e-12
+    },
+    "off_axis": {
+      "family": "nni037-ind-undated_forward-S-002",
+      "roots": 29,
+      "max_abs_error": 1.8189894035458565e-12,
+      "reversible_error": 1.8189894035458565e-12
+    },
+    "gc_shift": {
+      "family": "nni037-ind-undated_forward-S-003",
+      "roots": 29,
+      "max_abs_error": 2.7284841053187847e-12,
+      "reversible_error": 2.7284841053187847e-12
+    }
+  },
+  "binary": "1496323ca2354252df1e045bf2d4160170158be1a081dd9493b562f018b4ee47",
+  "search": "70fd325c2146b6fa2969ab8586c5e00b9b3eef11d4e925999178861a9518ff6c"
+}

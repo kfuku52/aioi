@@ -1,0 +1,37 @@
+{
+  "version": "0.1.38-dev",
+  "source_manifest_sha256": "922265a548ae70b78019629a22be00835e70fc29f28e70d7d1e952aad7ed8b61",
+  "binary": "5f3db08cd5e3249bd1433791e494e53fe676ba59fc35be84f997fe5167f5e5e4",
+  "native_tests": 82,
+  "reference_enabled_tests": 104,
+  "sanitized_tests": 82,
+  "installed_version_contract": "passed",
+  "spec_manifest_files": 21,
+  "numerical_check": "Independent SciPy rooted pruning and feasibility, ASan/UBSan on macOS with detect_leaks=0",
+  "terminal_matches_archived_research_arm": {
+    "families": 432,
+    "fixed_root_T2": [
+      90,
+      128,
+      181
+    ],
+    "rooted_trees_and_lengths": 432,
+    "verified_joint_within": 1e-07,
+    "ordinary_fitted_parameters_unchanged": 432
+  },
+  "root_corrected": 23,
+  "root_lost": 7,
+  "same_mixed_T2_counts": 432,
+  "input_sha256": "f7034ba92360a570c743f2ddb189b615f23a5cd8a5190f951bb5a942707327a8",
+  "audit_sha256": {
+    "families.jsonl.gz": "fff59d9ff11974daa5839188af61eb18f69aa8d866d8ab191af44532a97fb838",
+    "panel.json": "9341ec3db186f68ae4729d11024fe021d69712f02afdc202d7c1c5f384ee1dcf",
+    "release.json": "c20d3f7f7fd73d7f69152c2c82e9520aa8a81f231fc5d6d0908889188a6941fd",
+    "safety.json": "662a24e440918c2419d0a8fbd1502755239665b67083d6d38b641bd0e172ece5",
+    "source-manifest.json.gz": "e12fc916c0ea50df47758e267598c36e7451504ee52d53dfb766e7098f9c2b80",
+    "standing-protocol.json.gz": "a4322fbb8891b451dc69566854624ec992b93185fac68914715229b8fb362e54",
+    "standing-results.json.gz": "e0f564d80541f8f8e9fdc5946e63fa8831ff63bc38c66f96b0f662b326556a87",
+    "standing-summary.json.gz": "e45d9254a6d7abdabde2a38ead2b81d046200aef104b27e87ab7bc42c0b1978d",
+    "standing-verification.json": "ed00d16d54dfabe0919e7f48e820142c33dc423bd098963a2c53e278781b5d45"
+  }
+}

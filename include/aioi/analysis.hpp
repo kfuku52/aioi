@@ -33,6 +33,7 @@ struct AnalysisOptions {
     bool mix_loss_roots=true;
     SupportedEvents supported_events=SupportedEvents::dx;
     std::string root_evidence="auto";
+    std::string terminal_nni="auto";
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

@@ -1,3 +1,23 @@
+## Default terminal nonreversible NNI in 0.1.38-dev (2026-11-20)
+
+All five methods used the same 112 inputs from 20 families, one CPU and a 60 s wall ceiling. The aioi search and verification budget was 500,000 evaluations. All 560 outputs were freshly measured and verified. Failed, partial, timed-out and missing rows totalled zero. Values are family-weighted means. Some timings overlapped the paired 432-family implementation check and sanitizer suite. [Protocol and execution keys](validation/terminal-nni-default-20261120/standing-protocol.json.gz) · [Verification](validation/terminal-nni-default-20261120/standing-verification.json) · [Paired accuracy and timing of the new default](terminal_nni_default_20261120.md)
+
+| Method | Completed | Normalized RF ↓ | Correct primary root ↑ | Wall (s) ↓ | Peak RSS (MiB) ↓ |
+|---|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 51.88% | 0.2186 | 11.26 |
+| GeneRax DTL | 112/112 | 0.0981 | 52.50% | 0.2252 | 11.31 |
+| aioi DL | 112/112 | 0.1336 | 51.88% | 0.2881 | 6.75 |
+| aioi DTL | 112/112 | 0.1046 | 52.50% | 0.3032 | 6.75 |
+| aioi DTLX | 112/112 | 0.0866 | 51.88% | 0.9498 | 8.63 |
+
+## Initial versus terminal use of nonreversible DNA evidence (2026-11-20)
+
+On the same 432-family research panel, direct reversible and nonreversible SPR from NJ had mean normalized RF 0.01883 and 0.01904. Ordinary SPR followed by nonreversible NNI had mean RF 0.00797. The matched from-NJ controls isolate the sequence scoring change. All six strategies produced a validated tree on each of 432 families. The standing GeneRax DL/DTL and aioi DL/DTL/DTLX regression separately passed all 560 inventory and execution-key checks using the existing 2026-11-20 timings of the unchanged public binary. [Research arms and remeasured times](nonreversible_initial_spr_20261120.md) · [Standing verification](validation/nonreversible-initial-spr-20261120/standing.json)
+
+## Nonreversible terminal NNI investigation (2026-11-20)
+
+The independent 432-family DTLX study found a topology gain in one family. The matched-condition mean normalized RF was 0.00719 for root reselection, 0.00719 for reversible NNI with the same per-sweep candidate budget and 0.00672 for nonreversible NNI. The topology adoption criteria were missed. The standing five-method runner used the same 0.1.37-dev release binary and verified all 560 execution keys and output inventories from the 2026-11-20 measurements below (112/112 successes per method, zero partial, failed, timeout or missing). The standing suite measures the public algorithms. The terminal NNI prototype has its own paired measurements. [Prototype comparison and costs](nonreversible_nni_20261120.md) · [Standing re-verification](validation/nonreversible-nni-20261120/standing.json)
+
 ## Default conditional root evidence in 0.1.37-dev (2026-11-20)
 
 The five-method delivery suite ran the final Release binary on the same 112 inputs from 20 families with one CPU, a 60 s ceiling and the 500,000 aioi evaluation cap. All 560 rows were fresh and successful. Failed, missing, partial and timed-out rows totalled zero. All tree hashes, accuracy records and native objectives matched the previous standing run. The root column scores the primary search tree. The separate 432-family experiment evaluates the new conditional root report. Times are family-weighted means. [Standing inventory verification](validation/circulation-default-20261120/standing-verification.json) · [Independent root-report accuracy and timing](circulation_default_20261120.md)

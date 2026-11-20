@@ -1,6 +1,7 @@
 #include "aioi/analysis.hpp"
 #include "aioi/detail/mad_rooting.hpp"
 #include "aioi/detail/nonreversible_roots.hpp"
+#include "aioi/detail/terminal_nni.hpp"
 #include "aioi/dated.hpp"
 #include "aioi/history.hpp"
 #include "aioi/history_io.hpp"
@@ -203,6 +204,14 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(events_enabled&&options.traceback_mode=="off") unsupported("Event inference requires explicit viterbi_derivation traceback");
     auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
     const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
+    const bool terminal_eligible=infer && loss_model && report.alignment.datatype==Datatype::dna &&
+        report.model.asrv=="constant" && !report.model.invariant && !options.memory_limit &&
+        !options.search.mad_rooting && options.root_search!="fixed";
+    if(options.terminal_nni!="auto" && options.terminal_nni!="off" && options.terminal_nni!="on")
+        invalid("Unsupported terminal NNI setting");
+    if(!infer && supplied("--terminal-nni")) unsupported("--terminal-nni is an infer option");
+    if(options.terminal_nni=="on" && !terminal_eligible)
+        unsupported("Terminal NNI requires free-root constant-rate DNA, constant undated DTLX, and no MAD rooting or memory limit");
     const bool explicit_circulation=options.root_evidence=="sequence" || options.root_evidence=="joint";
     const bool eligible=constant_undated && report.reconciliation!="none" &&
         report.alignment.datatype==Datatype::dna && report.model.asrv=="constant" && !report.model.invariant &&
@@ -431,7 +440,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         }
         if(!improved) {restore(first_substitution,first_rates,first_eta);estimator=std::move(first_estimator);}
         std::ostringstream seed_record;seed_record<<std::setprecision(17)<<"{\"enabled\":true,\"sequence_seed_evaluations\":"<<seed_evaluations<<",\"sequence_seed_physical_evaluations\":"<<physical_seed_evaluations<<",\"joint_probe_evaluations\":"<<probe_evaluations<<",\"optional_joint_start_skipped_for_budget_estimate\":"<<(budget_skipped?"true":"false")<<",\"probe_returns_primary_topology\":"<<(probe_returns_primary?"true":"false")<<",\"allocation\":\"fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot\",\"alternate_joint_evaluations\":"<<alternate_evaluations<<",\"distinct_unrooted_topology\":"<<(distinct?"true":"false")<<",\"improved_joint_objective\":"<<((improved||probe_improved)?"true":"false")<<",\"input_seed_objective\":"<<number(first_objective)<<",\"returned_objective\":"<<number(result.score.objective)<<",\"shared_evaluation_cap\":"<<stage_search.max_evaluations<<",\"joint_round_cap_per_start\":"<<stage_search.max_rounds<<",\"sequence_round_cap\":3}";seed_diagnostics=seed_record.str();
-        std::ostringstream trace;trace<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.37-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"sequence-seed-best\",\"evaluation\":"<<result.evaluations<<",\"objective\":"<<number(result.score.objective)<<"}";result.trace.push_back(trace.str());
+        std::ostringstream trace;trace<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.38-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"sequence-seed-best\",\"evaluation\":"<<result.evaluations<<",\"objective\":"<<number(result.score.objective)<<"}";result.trace.push_back(trace.str());
         };
     if(infer) {
         auto search=effective_search;search.root_search=options.root_search;
@@ -481,7 +490,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
                     dtl=make_reconciliation(report,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one");search_model.reconciliation=dtl.get();estimator=std::move(kept_estimator);
                 }
                 if(positive.budget_exhausted) {result.budget_exhausted=true;result.stop_reason="positive-eta-start-"+positive.stop_reason;}
-                result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.37-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
+                result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.38-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"positive-eta-start-best\",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
             }
             dtlx_initialization="{\"policy\":"+json_string(report.reconciliation=="DLX"?"adaptive_full_DL_with_sequence_seed_then_root_eta_profiled_DLX":"adaptive_full_DTL_with_sequence_seed_then_root_eta_profiled_DTLX")+",\"boundary_evaluations\":"+std::to_string(incumbent.evaluations)+",\"boundary_evaluation_cap\":"+std::to_string(boundary_options.max_evaluations)+",\"boundary_sequence_seed\":"+boundary_seed_diagnostics+",\"boundary_stop_reason\":"+json_string(incumbent.stop_reason)+",\"boundary_objective\":"+number(incumbent_objective)+",\"positive_start_eta\":0.2,\"positive_start_evaluations\":"+std::to_string(positive_evaluations)+",\"positive_start_improved\":"+(positive_improved?"true":"false")+",\"positive_start_skip_policy\":\"skip_if_eta_positive_or_remaining_less_than_completed_boundary_and_X_cost\",\"shared_evaluation_cap\":"+std::to_string(options.search.max_evaluations)+",\"accuracy_guaranteed\":false}";
         } else result=tracked_search(std::move(tree),search_model,search,"primary_search");
@@ -500,6 +509,37 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         result.evaluations+=guide_evaluations;
     }
     eta=search_model.eta;substitution=make_substitution(report.model,report.alignment.datatype,substitution_parameters);
+    const double ordinary_objective=result.score.objective;
+    detail::TerminalNniResult terminal;
+    std::string terminal_status="ineligible";
+    bool terminal_selected=false;
+    if(options.terminal_nni=="off") terminal_status="off";
+    else if(terminal_eligible) {
+        if(result.budget_exhausted) terminal_status="ordinary_budget_exhausted";
+        else if(!std::isfinite(ordinary_objective)) terminal_status="ordinary_infeasible";
+        else if(result.tree.nodes.size()==1) terminal_status="singleton";
+        else {
+            if(progress) progress->analysis_state("terminal_nni",result);
+            // Reserve one ordinary-format score for the selected tree. The
+            // independent final verifier has its existing, separate allowance.
+            const auto available=options.search.max_evaluations-result.evaluations;
+            terminal=detail::terminal_nni(result.tree,sequence,substitution,*dtl,eta,
+                                          options.search.optimize_branches,available?available-1:0);
+            result.evaluations+=terminal.evaluations;
+            terminal_status=terminal.exhausted?"budget_exhausted":"complete";
+            if(terminal.exhausted) {result.budget_exhausted=true;result.stop_reason="terminal-nni-budget";}
+            if(terminal.tree) {
+                result.tree=std::move(*terminal.tree);
+                terminal.tree.reset();
+                terminal_selected=true;
+                result.score=score_tree(result.tree,sequence,dtl.get(),eta,options.x_penalty,
+                                        search_model.eta_precision,search_model.eta_center);
+                ++result.evaluations;
+                if(std::abs(result.score.reconciliation-terminal.log_reconciliation)>1e-7)
+                    throw Error(ExitCode::numerical,"Terminal NNI reconciliation disagrees on the returned tree");
+            }
+        }
+    }
     // A fresh final pruning pass validates the best state after all trial model
     // changes. This is a verification evaluation, separate from the search cap.
     if(progress) progress->analysis_state("final_verification",result);
@@ -538,12 +578,23 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         std::any_of(report.quality.species.begin(),report.quality.species.end(),
             [](const auto& entry){return entry.second.detection!=1;}));
     std::optional<detail::EdgeLogLikelihoods> sequence_root_scores;
-    if(circulation && (options.root_support || need_weights) && final_dtl && feasible)
+    if((terminal_selected || (circulation && (options.root_support || need_weights))) && final_dtl && feasible)
         sequence_root_scores=detail::circulation_roots(result.tree,sequence.compressed_patterns(),substitution,result.score.sequence);
+    if(terminal_selected) {
+        const auto& ends=result.tree.nodes.at(result.tree.root).children;
+        const auto confirmed=sequence_root_scores.value().at(std::minmax(ends[0],ends[1]));
+        if(!std::isfinite(confirmed) || std::abs(confirmed-terminal.log_sequence)>1e-7)
+            throw Error(ExitCode::numerical,"Terminal NNI sequence likelihood failed final verification");
+        std::ostringstream trace;
+        trace<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.38-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"terminal-nni\",\"evaluation\":"
+             <<result.evaluations<<",\"objective\":"<<number(result.score.objective)
+             <<",\"selection_objective\":"<<number(terminal.joint)<<"}";
+        result.trace.push_back(trace.str());
+    }
     const auto root_support=(options.root_support || need_weights) && final_dtl && feasible
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
                            need_weights ? &loss_weights : nullptr,options.root_evidence,
-                           sequence_root_scores ? &*sequence_root_scores : nullptr):"null";
+                           circulation && sequence_root_scores ? &*sequence_root_scores : nullptr):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
@@ -633,7 +684,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     std::ostringstream out;out<<std::setprecision(17);
     const bool mad=options.search.mad_rooting;
     const std::string model_id="baseline:"+std::string(report.alignment.datatype==Datatype::dna?"DNA":"AA")+":"+report.model.text+":"+report.reconciliation+":"+report.dtl_mode+":"+report.undated_branch_model+":X1"+(mad?":mad":"");
-    out<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.37-dev\",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":{\"species_tree\":"<<file_record(options.input.species_tree)<<",\"gene_tree\":"<<file_record(options.input.gene_tree)<<",\"alignment\":"<<file_record(options.input.alignment)<<",\"mapping\":"<<file_record(options.input.mapping)<<",\"species_quality\":"<<(options.input.species_quality?file_record(*options.input.species_quality):"null");
+    out<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.38-dev\",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":{\"species_tree\":"<<file_record(options.input.species_tree)<<",\"gene_tree\":"<<file_record(options.input.gene_tree)<<",\"alignment\":"<<file_record(options.input.alignment)<<",\"mapping\":"<<file_record(options.input.mapping)<<",\"species_quality\":"<<(options.input.species_quality?file_record(*options.input.species_quality):"null");
     if(options.input.species_metadata) out<<",\"species_metadata\":"<<file_record(*options.input.species_metadata);
     if(options.dtl_parameters) out<<",\"dtl_parameters\":"<<file_record(*options.dtl_parameters);
     out<<"},\"model\":{\"datatype\":"<<json_string(datatype_name(report.alignment.datatype))<<",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(mad?"mad_weighted_joint_tree":eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(report.alignment.datatype==Datatype::aa?substitution.empirical_exchangeabilities:substitution_parameters.exchangeabilities)<<",\"kappa\":"<<(report.alignment.datatype==Datatype::aa?"null":number(substitution_parameters.kappa))<<",\"gamma_shape\":"<<(free_rate?"null":number(substitution_parameters.gamma_shape))<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(reconciliation_has_x1(report.reconciliation)?"X1":"none")<<",\"eta\":"<<(reconciliation_has_x1(report.reconciliation)?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_dimensionless_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)
@@ -647,6 +698,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         out<<",\"memory\":"<<memory_budget->plan().json();
     }
     if(events_enabled) out<<",\"event_inference\":"<<event_decision;
+    out<<",\"terminal_nni\":{\"requested\":"<<json_string(options.terminal_nni)<<",\"status\":"<<json_string(terminal_status)
+       <<",\"applied\":"<<(terminal_selected?"true":"false")<<",\"evaluations\":"<<terminal.evaluations
+       <<",\"sweeps\":"<<terminal.sweeps<<",\"neighbors\":"<<terminal.neighbors<<",\"moves\":"<<terminal.moves
+       <<",\"ordinary_objective\":"<<number(ordinary_objective)
+       <<",\"initial_best_root_joint\":"<<(terminal_selected?number(terminal.initial_joint):"null")
+       <<",\"selection_joint\":"<<(terminal_selected?number(terminal.joint):"null")
+       <<",\"log_sequence_circulation\":"<<(terminal_selected?number(terminal.log_sequence):"null")<<"}";
     out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":"<<root_support<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
     if(eta_guided) out<<","<<json_string("Local MSC eta anchor is a single-edge surrogate, not an exact X1 projection or ILS rate. Regularization is an explicit data-dependent empirical penalty, not a posterior or independent likelihood.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);

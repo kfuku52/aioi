@@ -84,7 +84,19 @@ def main():
             count = record['search']['evaluations'] + 1 + (record['parameter_diagnostics'] or {}).get('diagnostic_evaluations', 0)
             assert count == r['counted_evaluations'] <= cfg['aioi_total_cap']
             trace = [json.loads(v) for v in (folder / 'aioi.search.jsonl').read_text().splitlines()]
-            assert all(b['objective'] >= a['objective'] - 1e-7 and b['evaluation'] >= a['evaluation'] for a, b in zip(trace, trace[1:]))
+            ordinary = trace
+            terminal = record.get('terminal_nni', {})
+            if terminal.get('applied'):
+                ordinary = trace[:-1]
+                assert trace[-1]['action'] == 'terminal-nni' and ordinary
+                assert abs(ordinary[-1]['objective'] - terminal['ordinary_objective']) < 1e-7
+                assert trace[-1]['evaluation'] == record['search']['evaluations']
+                assert abs(trace[-1]['selection_objective'] - terminal['selection_joint']) < 1e-7
+                assert terminal['selection_joint'] >= terminal['initial_best_root_joint'] - 1e-7
+                joint = terminal['log_sequence_circulation'] + record['scores']['log_reconciliation']
+                assert abs(joint - terminal['selection_joint']) < 1e-7
+            assert all(b['evaluation'] >= a['evaluation'] for a, b in zip(trace, trace[1:]))
+            assert all(b['objective'] >= a['objective'] - 1e-7 for a, b in zip(ordinary, ordinary[1:]))
             assert abs(trace[-1]['objective'] - r['objective']) < 1e-7
             if r['method'] == 'aioi_DTLX' and d['eta_true'] is not None:
                 assert r['eta_absolute_error'] == abs(r['eta'] - d['eta_true'])

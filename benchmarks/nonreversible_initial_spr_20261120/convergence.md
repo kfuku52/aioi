@@ -1,0 +1,3 @@
+# Sensitivity to the round ceiling
+
+The status-only progress log reported at least one family that accepted a third SPR move. Before opening any family-level endpoints or summary, register a secondary convergence check. On the union of families where either new search hit its three-sweep ceiling, rerun both from exactly the same NJ with the same binary logic and ten sweeps. Verify the ordinary completion of the rerun and flag any further ceiling. Keep the three-sweep cohort, timings, primary effects and gates unchanged. Separately report revised accuracy and the number whose trees change, without treating this selected subset as a new confirmation.

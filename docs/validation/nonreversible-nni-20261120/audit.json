@@ -1,0 +1,67 @@
+{
+  "panel": {
+    "reversible": {
+      "complete": 108,
+      "baseline_imperfect_RF": 10,
+      "truth_T2": 67,
+      "opted_second_C_move": 0,
+      "C_impossible": 2104,
+      "R_impossible": 2104,
+      "C_families_impossible": 40,
+      "C_improved_joint": 0
+    },
+    "circulation": {
+      "complete": 108,
+      "baseline_imperfect_RF": 9,
+      "truth_T2": 75,
+      "opted_second_C_move": 0,
+      "C_impossible": 2028,
+      "R_impossible": 2028,
+      "C_families_impossible": 40,
+      "C_improved_joint": 23
+    },
+    "off_axis": {
+      "complete": 108,
+      "baseline_imperfect_RF": 8,
+      "truth_T2": 59,
+      "opted_second_C_move": 0,
+      "C_impossible": 2236,
+      "R_impossible": 2236,
+      "C_families_impossible": 45,
+      "C_improved_joint": 0
+    },
+    "gc_shift": {
+      "complete": 108,
+      "baseline_imperfect_RF": 15,
+      "truth_T2": 70,
+      "opted_second_C_move": 0,
+      "C_impossible": 2418,
+      "R_impossible": 2418,
+      "C_families_impossible": 45,
+      "C_improved_joint": 0
+    },
+    "all": {
+      "complete": 432,
+      "baseline_imperfect_RF": 42,
+      "truth_T2": 271,
+      "opted_second_C_move": 0,
+      "C_impossible": 8786,
+      "R_impossible": 8786,
+      "C_families_impossible": 170,
+      "C_improved_joint": 23
+    }
+  },
+  "sha256": {
+    "comparison.pdf": "8fec748b90956349c361c182cfc2d0daa5e4cf31211a51882297bf23ca0c9107",
+    "comparison.png": "95b43e2105f06b2a30a58a45fbf6c50867cff1e3777a97089d610c55e5dde72b",
+    "families.jsonl.gz": "9aa909a6e71bac2b02217fb9444c15179416edd0bfbda6414e842452497e0424",
+    "fixed-calls.jsonl.gz": "c4a09dbb851bc06c24632ad954e2698704a365f1efc2d30c732ad3a4c5e58bcb",
+    "initial-attempt.json": "3cfc1625ecd31bb2d28560df1dd76ceaa0cac1c40e4687a57a2854d519201bde",
+    "inputs.jsonl.gz": "f7034ba92360a570c743f2ddb189b615f23a5cd8a5190f951bb5a942707327a8",
+    "quartet.json": "09a03d29ead5fbc23d4a4f4d4c91b0432550b10c9151ab7b6367bce2c9f470b4",
+    "run.json": "2bacc6c119b57535c0c5b0f94b0c38afd4c88211028d57c39c72e8408a4575d0",
+    "sanitizers.json": "36d66f4e31f8b1889b7c8f1be1af8decb652b46c946924748e4e7976273ca4cf",
+    "standing.json": "d6b2e646c50d2aaf57755410736a12274a6a6043b9f55972542e9b0a868536f0",
+    "summary.json": "aa04beba2baca909daba332d1a35b3bbb9b7de67f493b141c29da6a876d4ae20"
+  }
+}

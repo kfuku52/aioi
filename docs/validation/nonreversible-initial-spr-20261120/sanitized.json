@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "V": {
+      "initial_abs_error": 2.2737367544323206e-12,
+      "all_root_max_abs_error": 1.3642420526593924e-12,
+      "final_abs_error": 4.547473508864641e-13,
+      "moves": 1,
+      "sweeps": 2
+    },
+    "N": {
+      "initial_abs_error": 4.547473508864641e-13,
+      "all_root_max_abs_error": 1.3642420526593924e-12,
+      "final_abs_error": 2.2737367544323206e-13,
+      "moves": 1,
+      "sweeps": 2
+    }
+  },
+  "binary": "578c858a362ed160d99581d30d42f5673735b9b850222d3ed4cb95363ffb629e",
+  "search": "a900ce6181eb5f316d40b7e22d7279e1b380b81b0f13f3353a00b4af4b1f2f7a"
+}

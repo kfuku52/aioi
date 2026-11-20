@@ -1,0 +1,45 @@
+{
+  "status": {
+    "success": 432
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "workers": 6,
+  "cfg": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/rf-power-20261027-v1/feasibility-inputs",
+        "select": "all",
+        "namespace": "feasibility"
+      }
+    ],
+    "budget_seconds": 120,
+    "aioi_total_cap": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0
+  },
+  "paths": [
+    "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/aioi",
+    "/opt/benchmark/user/.cache/aioi/nonreversible-nni-20261120/probe-v2"
+  ],
+  "sha256": {
+    "aioi": "1496323ca2354252df1e045bf2d4160170158be1a081dd9493b562f018b4ee47",
+    "probe-v2": "6527688415bba8cf53cd10360370fd16828d95f39fb856a7bad5885ab4528e98",
+    "probe.cpp": "4f59e6c9c2c9f385b2a56f9db08a914155c3c7c4244c23b446f3782eb258e820",
+    "run.py": "66d16943e6c2f6fec41fc6504f5622f85f6162a3c4a686ac2990e4c382cd8ac2",
+    "generate_panel.py": "3eb0fbe5711d417410e7a73c49d9114ceee6c9b4ead174288f1d4a76ab4b89b0",
+    "design.md": "ff879da41b34a0cc2192d556746b14ad0e2dced2cacbd986085e81e06da22440",
+    "inputs.jsonl.gz": "f7034ba92360a570c743f2ddb189b615f23a5cd8a5190f951bb5a942707327a8",
+    "families.jsonl.gz": "9aa909a6e71bac2b02217fb9444c15179416edd0bfbda6414e842452497e0424"
+  }
+}

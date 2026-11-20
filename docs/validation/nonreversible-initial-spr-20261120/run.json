@@ -1,0 +1,52 @@
+{
+  "statuses": {
+    "A": {
+      "success": 432
+    },
+    "B": {
+      "success": 432
+    },
+    "R": {
+      "success": 432
+    },
+    "C": {
+      "success": 432
+    },
+    "V": {
+      "success": 430,
+      "partial": 2
+    },
+    "N": {
+      "success": 428,
+      "partial": 4
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "workers": 6,
+  "paths": [
+    "/opt/benchmark/user/.cache/aioi/circulation-037/release-final/build/aioi",
+    "/opt/benchmark/user/.cache/aioi/nonreversible-nni-20261120/probe-v2",
+    "/opt/benchmark/user/.cache/aioi/nonreversible-initial-spr-20261120/search"
+  ],
+  "sha256": {
+    "aioi": "1496323ca2354252df1e045bf2d4160170158be1a081dd9493b562f018b4ee47",
+    "probe-v2": "6527688415bba8cf53cd10360370fd16828d95f39fb856a7bad5885ab4528e98",
+    "search": "70fd325c2146b6fa2969ab8586c5e00b9b3eef11d4e925999178861a9518ff6c",
+    "paired.py": "45a749220cd9d8a0535788e5518fb50ca27e02dae5865ae757d1737d34939391",
+    "design.md": "b154161fe50b9f16beaf6bfdabcb6b313feada970383ec1138abc4313a754eff",
+    "search.cpp": "547541b3e969d272e299156a95f35caf3fef73f87e58da059740302c99d0c198",
+    "inputs.jsonl.gz": "f7034ba92360a570c743f2ddb189b615f23a5cd8a5190f951bb5a942707327a8",
+    "audit.json": "212f61ae629c18122e46af166a3687dd0293b2ff328a57e4f272445e2ca901f9",
+    "families.jsonl.gz": "8ad8815a75d7f35d9258efbbab1afe877613082063280f358b5dfaef24888728"
+  }
+}

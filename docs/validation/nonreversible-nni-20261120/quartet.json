@@ -1,0 +1,30 @@
+{
+  "finite/C": {
+    "error": 0.0,
+    "moves": 1,
+    "impossible_trials": 0,
+    "correct_resolution": 1,
+    "evaluations": 17
+  },
+  "finite/R": {
+    "error": 0.0,
+    "moves": 1,
+    "impossible_trials": 0,
+    "correct_resolution": 1,
+    "evaluations": 17
+  },
+  "restricted/C": {
+    "error": 0.0,
+    "moves": 0,
+    "impossible_trials": 6,
+    "correct_resolution": 0,
+    "evaluations": 9
+  },
+  "restricted/R": {
+    "error": 4.547473508864641e-13,
+    "moves": 0,
+    "impossible_trials": 6,
+    "correct_resolution": 0,
+    "evaluations": 9
+  }
+}

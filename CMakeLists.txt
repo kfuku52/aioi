@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.37 LANGUAGES CXX)
+project(aioi VERSION 0.1.38 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -15,6 +15,7 @@ add_library(aioi_core
     src/io/input.cpp
     src/observation/quality.cpp
     src/io/validation.cpp
+    src/search/terminal_nni.cpp
     src/sequence/nonreversible_roots.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/dated.cpp
@@ -347,6 +348,9 @@ if(BUILD_TESTING)
     add_test(NAME dated_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/dated_contract.cmake")
+    add_test(NAME terminal_nni_contract COMMAND "${CMAKE_COMMAND}"
+        "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
+        -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/terminal_nni_contract.cmake")
     add_test(NAME mad_rooting_contract COMMAND "${CMAKE_COMMAND}"
         "-DAIOI_EXECUTABLE=$<TARGET_FILE:aioi>"
         -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/integration/mad_rooting_contract.cmake")
