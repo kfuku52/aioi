@@ -393,6 +393,7 @@
           "properties": {
             "status": {"const": "ok"},
             "conditioning": {"enum": ["returned_rooted_tree_and_fitted_parameters", "unrooted_tree_and_fitted_parameters_equal_root_prior", "unrooted_tree_and_fitted_parameters_mad_root_prior"]},
+            "root_evidence": {"enum": ["sequence_stationary_circulation_midpoint_feasible_roots", "joint_stationary_circulation_midpoint_feasible_roots"]},
             "complete_detection": {"type": "boolean"},
             "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
             "threshold": {"const": 0.35},
@@ -428,6 +429,7 @@
           "properties": {
             "status": {"const": "ok"},
             "conditioning": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/conditioning"},
+            "root_evidence": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/root_evidence"},
             "kinds": {"enum": ["DX", "DT2X"]},
             "seed": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/seed"},
             "threshold": {"const": 0.35},

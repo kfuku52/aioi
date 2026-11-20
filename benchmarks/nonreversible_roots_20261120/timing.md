@@ -1,0 +1,3 @@
+# Full-process timing supplement
+
+Written after collection and before tabulating outcomes. Time the first archived family in each of the 3 alignment conditions × 2 generators × 6 regimes (36 families). Use the identical ordinary inference arguments from the primary comparison, including root diagnostics and D/T2/X calls. Compare reconciliation and joint on the actual feature binary, two runs each, alternating ABBA/BAAB and shuffling families with seed 370102. Warm each arm. Four concurrent independent families, serialize both arms within family, at most 120 s per run. Retain process wall, CPU and peak RSS; pair by family and repeat, verify identical fitted trees, likelihoods, rates and search counts. Timing only; keep acceptance criteria and accuracy denominator fixed.

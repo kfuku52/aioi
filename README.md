@@ -116,7 +116,11 @@ incumbent obtained with a sequence start inside the shared cap. Optional
 keeps ML. Positive values require calibration for the intended data and do not
 guarantee better tree accuracy. `--root-support conditional` reports root weights
 at fitted parameters; they are not bootstrap support or integrated posteriors.
-Use `--root-support off` to avoid that diagnostic cost.
+Use `--root-support off` to suppress that diagnostic output. For constant-rate
+DNA, experimental `--root-evidence joint` combines a stationary non-reversible
+sequence likelihood with reconciliation at each candidate root after search.
+`--root-evidence sequence` gives the sequence-only comparison.
+[Model, supported inputs and accuracy](docs/nonreversible_roots_20261120.md)
 
 Optional `--local-msc diagnostic|select` adds local quartet MSC diagnostics or
 candidate selection for **DNA JC DTLX**; default `off` preserves the baseline.

@@ -1,3 +1,15 @@
+## Post-search non-reversible root evidence (2026-11-20)
+
+All five default methods completed 112 inputs from 20 families (560 success, 0 failed/partial/timeout/missing, 0 reused). All 560 tree hashes and accuracy records matched the previous build. The common suite used one CPU, a 60 s wall ceiling and a 500,000 aioi evaluation cap. Values are family-weighted means. Some runs overlapped the experimental panel. Compare the separately counterbalanced trials for the cost of enabling the new option. [Verified inventories and independent scores](validation/nonreversible-roots-20261120/standing-verification.json) · [Standing family means](validation/nonreversible-roots-20261120/standing-summary.json.gz) · [324-family opt-in experiment](nonreversible_roots_20261120.md)
+
+| Method | Success | Normalised RF ↓ | Correct root ↑ | Wall (s) ↓ |
+| --- | ---: | ---: | ---: | ---: |
+| GeneRax DL | 112/112 | 0.1300 | 51.88% | 0.1800 |
+| GeneRax DTL | 112/112 | 0.0981 | 52.50% | 0.1887 |
+| aioi DL | 112/112 | 0.1336 | 51.88% | 0.2669 |
+| aioi DTL | 112/112 | 0.1046 | 52.50% | 0.2825 |
+| aioi DTLX | 112/112 | 0.0866 | 51.88% | 0.8440 |
+
 ## 根を混合するイベント判定の高速化（0.1.36-dev、2026-11-20）
 
 同じ20家族の112入力を5手法で全件再計測した。上限は各1 CPU、60秒、aioiの総評価回数は最大50万。560/560件が成功し、partial・failed・timeout・missing・過去計測の再利用はすべて0件。直前の記録と560件すべてで樹と精度指標、aioiの336件すべてで目的関数が一致した。各家族を等しく重み付けした平均を示す。この常設計測の一部はsanitizer検査と重なった。高速化の効果は、検査終了後に順序を交互にして新旧実行物を比べた48家族で評価した。[旧版との対応比較](../benchmarks/root_sampler_20261120/README.md) · [全件の検証記録](validation/root-sampler-20261120/standing-verification.json)

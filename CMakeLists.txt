@@ -15,6 +15,7 @@ add_library(aioi_core
     src/io/input.cpp
     src/observation/quality.cpp
     src/io/validation.cpp
+    src/sequence/nonreversible_roots.cpp
     src/sequence/likelihood.cpp
     src/reconciliation/dated.cpp
     src/reconciliation/undated.cpp
@@ -361,6 +362,8 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
         message(FATAL_ERROR "AIOI_ENABLE_REFERENCE_TESTS requires BUILD_TESTING=ON")
     endif()
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
+    add_test(NAME nonreversible_root_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_circulation_roots.py" "$<TARGET_FILE:aioi>")
     add_test(NAME event_count_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/benchmarks/generax/event_counts_tests.py")
     add_test(NAME event_accuracy_reference COMMAND "${Python3_EXECUTABLE}"

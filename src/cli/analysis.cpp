@@ -1,5 +1,6 @@
 #include "aioi/analysis.hpp"
 #include "aioi/detail/mad_rooting.hpp"
+#include "aioi/detail/nonreversible_roots.hpp"
 #include "aioi/dated.hpp"
 #include "aioi/history.hpp"
 #include "aioi/history_io.hpp"
@@ -27,18 +28,36 @@ namespace {
 std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
 std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
-                              bool emit_diagnostics,LossRootWeights* loss_weights) {
+                              bool emit_diagnostics,LossRootWeights* loss_weights,
+                              const std::string& evidence,const detail::EdgeLogLikelihoods* seq) {
     TimingScope timing(TimingPhase::root_diagnostics);
     RootInsideReuse reuse(&dtl,tree);
     std::optional<detail::MadRootWeights> mad_weights;
     if(mad_rooting) mad_weights.emplace(tree);
     RootCandidates roots(tree);std::vector<double> likelihoods,weighted;
-    const auto& logits=mad_weights?weighted:likelihoods;
+    const auto& logits=(mad_weights || seq)?weighted:likelihoods;
+    auto edge_key=[](const Tree& candidate)->std::pair<NodeId,NodeId> {
+        const auto& ends=candidate.nodes[candidate.root].children;
+        if (ends.empty()) return {candidate.root,candidate.root};
+        return std::minmax(ends[0],ends[1]);
+    };
+    double seq_peak=0;
+    if (seq) {
+        seq_peak=std::max_element(seq->begin(),seq->end(),[](const auto& a,const auto& b){return a.second<b.second;})->second;
+        if (!std::isfinite(seq_peak)) throw Error(ExitCode::numerical,"No finite circulation sequence likelihood");
+    }
+    double feasible_peak=-std::numeric_limits<double>::infinity();
     double peak=-std::numeric_limits<double>::infinity();
     while(roots.next()) {
         const double ll=dtl.evaluate(roots.tree(),eta).log_likelihood;
         likelihoods.push_back(ll);
-        if(mad_weights) weighted.push_back(ll+mad_weights->log_weight(roots.tree()));
+        if(seq || mad_weights) {
+            double score=evidence=="sequence" ? 0 : ll;
+            if(seq) score+=seq->at(edge_key(roots.tree()))-seq_peak;
+            if(mad_weights) score+=mad_weights->log_weight(roots.tree());
+            weighted.push_back(score);
+        }
+        if(std::isfinite(ll)) feasible_peak=std::max(feasible_peak,logits.back());
         peak=std::max(peak,logits.back());
     }
     if(!std::isfinite(peak)) return "null";
@@ -46,6 +65,12 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
     // input validator guarantees unique tip labels, so each edge is one split.
     const auto& chosen=tree.nodes[tree.root].children;
     double total=0;for(double ll:logits) total+=std::exp(ll-peak);
+    double feasible_total=0;
+    if(evidence=="sequence") {
+        if(!std::isfinite(feasible_peak)) throw Error(ExitCode::numerical,"No feasible root for event sampling");
+        for(std::size_t k=0;k<logits.size();++k)
+            if(std::isfinite(likelihoods[k])) feasible_total+=std::exp(logits[k]-feasible_peak);
+    }
     double entropy=0,chosen_weight=0;std::ostringstream items;items<<std::setprecision(17);
     RootCandidates emitted(tree);std::size_t i=0;
     while(emitted.next()) {
@@ -54,20 +79,21 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
         const bool returned=ends==chosen ||
             (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]);
         const double weight=std::exp(logits[i]-peak)/total;
-        if(loss_weights) {
-            const auto edge=ends.empty()?std::pair{candidate.root,candidate.root}:
-                std::pair<NodeId,NodeId>(std::minmax(ends[0],ends[1]));
-            loss_weights->emplace(edge,weight);
-        }
+        const auto edge=edge_key(candidate);
+        const double sampling_weight=evidence=="sequence" ?
+            (std::isfinite(likelihoods[i]) ? std::exp(logits[i]-feasible_peak)/feasible_total : 0.) : weight;
+        if(loss_weights) loss_weights->emplace(edge,sampling_weight);
         if(!emit_diagnostics) {++i;continue;}
         if(weight>0) entropy-=weight*std::log(weight);if(returned) chosen_weight+=weight;
         if(i) items<<",";
         items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(emitted.tree(),false))<<",\"log_reconciliation\":"<<number(likelihoods[i]);
+        if(seq) items<<",\"log_sequence_circulation\":"<<number(seq->at(edge))<<",\"event_sampling_weight\":"<<number(sampling_weight);
         if(mad_weights) items<<",\"log_mad_root_weight\":"<<number(mad_weights->log_weight(emitted.tree()));
         items<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";++i;
     }
     if(!emit_diagnostics) return "null";
-    const std::string kind=mad_rooting?"mad_root_weights":"equal_root_weights";
+    std::string kind=mad_rooting?"mad_root_weights":"equal_root_weights";
+    if(seq) kind+="_"+evidence+"_stationary_circulation_midpoint";
     return "{\"kind\":\"conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_"+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":["+items.str()+"]}";
 }
 DtlParameters read_parameters(const std::filesystem::path& path) {
@@ -165,6 +191,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(events_enabled&&options.traceback_mode=="off") unsupported("Event inference requires explicit viterbi_derivation traceback");
     auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
     const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
+    const bool circulation=options.root_evidence!="reconciliation";
+    if(circulation && (!constant_undated || report.reconciliation=="none" ||
+        report.alignment.datatype!=Datatype::dna || report.model.asrv!="constant" || report.model.invariant ||
+        options.memory_limit || !options.mix_loss_roots))
+        unsupported("Sequence root evidence requires constant-rate DNA, mixed roots, and constant undated reconciliation without --memory-limit");
+    if(circulation && !options.root_support && !(loss_model && options.loss_support_draws))
+        unsupported("Sequence root evidence requires root diagnostics or mixed-root support sampling");
     if (((supplied("--event-support") && options.supported_events!=SupportedEvents::off) ||
          supplied("--support-roots") || supplied("--loss-support-roots") ||
          supplied("--support-seed") || supplied("--loss-support-seed") ||
@@ -489,9 +522,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     const bool need_weights = mix_losses && report.species_tree.nodes.size()<=2048 && (event_possible || parameters.loss>0 ||
         std::any_of(report.quality.species.begin(),report.quality.species.end(),
             [](const auto& entry){return entry.second.detection!=1;}));
+    std::optional<detail::EdgeLogLikelihoods> sequence_root_scores;
+    if(circulation && (options.root_support || need_weights) && final_dtl && feasible)
+        sequence_root_scores=detail::circulation_roots(result.tree,report.alignment,substitution);
     const auto root_support=(options.root_support || need_weights) && final_dtl && feasible
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
-                           need_weights ? &loss_weights : nullptr):"null";
+                           need_weights ? &loss_weights : nullptr,options.root_evidence,
+                           sequence_root_scores ? &*sequence_root_scores : nullptr):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
@@ -559,6 +596,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
                         options.loss_support_seed,mix_losses ? &loss_weights : nullptr,options.search.mad_rooting,
                         SupportedEvents::off).losses;
             }
+        }
+    }
+    if(circulation) {
+        for(auto* support:{&loss_support,&event_support}) {
+            if(!support->null() && support->contains("conditioning"))
+                std::get<Json::Object>(support->value)["root_evidence"]=options.root_evidence+"_stationary_circulation_midpoint_feasible_roots";
         }
     }
     if(progress) progress->analysis_state("parameter_diagnostics",result);

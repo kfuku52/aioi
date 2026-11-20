@@ -32,6 +32,7 @@ struct AnalysisOptions {
     std::uint32_t loss_support_seed=0;
     bool mix_loss_roots=true;
     SupportedEvents supported_events=SupportedEvents::dx;
+    std::string root_evidence="reconciliation";
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }
