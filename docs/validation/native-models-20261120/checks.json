@@ -1,0 +1,48 @@
+{
+  "release": {
+    "binary": "fbfd041485d73dfd3de3925e6ef989a48d2dd475958dedcf0f8afadf7549c973",
+    "manifest": "bf899fcfef1a99ae3576564f7cfbdb587a88eee9d8d188c695663805f873ad9d",
+    "native-tests": 82,
+    "reference-tests": 105
+  },
+  "safety": {
+    "binary": "b2bfd594890d47abfb5b6496c409046c2a14903ecae289c7905c709501eeb99b",
+    "manifest": "bf899fcfef1a99ae3576564f7cfbdb587a88eee9d8d188c695663805f873ad9d",
+    "native-tests": 82
+  },
+  "standing": {
+    "status": {
+      "equal": 560,
+      "compared": 560
+    },
+    "tree_sha256": {
+      "equal": 560,
+      "compared": 560
+    },
+    "objective": {
+      "equal": 560,
+      "compared": 560
+    },
+    "metrics": {
+      "equal": 560,
+      "compared": 560
+    },
+    "eta": {
+      "equal": 560,
+      "compared": 560
+    },
+    "estimated_parameters": {
+      "equal": 336,
+      "compared": 336
+    },
+    "counted_evaluations": {
+      "equal": 336,
+      "compared": 336
+    },
+    "stop_reason": {
+      "equal": 336,
+      "compared": 336
+    }
+  },
+  "baseline_results_sha256": "0d7a2394892f1cb26f55f3a782b4b35606c4cfe64d81259200b529a7fa0ced0c"
+}

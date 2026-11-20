@@ -1,4 +1,5 @@
 #include "aioi/input.hpp"
+#include "aioi/detail/codon.hpp"
 #include "aioi/error.hpp"
 #include <algorithm>
 #include <array>
@@ -70,24 +71,13 @@ std::uint64_t aa_mask(char c) {
     default: invalid(std::string("Invalid AA character (standard 20-state model): ") + c);
     }
 }
-const std::vector<std::string>& sense_codons() {
-    static const auto codons = [] {
-        std::vector<std::string> out;
-        for (char a : std::string_view("ACGT")) for (char b : std::string_view("ACGT")) for (char c : std::string_view("ACGT")) {
-            std::string codon{a,b,c};
-            if (codon != "TAA" && codon != "TAG" && codon != "TGA") out.push_back(codon);
-        }
-        return out;
-    }();
-    return codons;
-}
 std::uint64_t codon_mask(std::string_view codon) {
     constexpr std::uint64_t all = (1ULL << 61) - 1;
     if (codon == "---") return all;
     if (codon.find('-') != std::string_view::npos) invalid("Partial codon gap is unsupported input");
     const std::array<std::uint64_t,3> masks{dna_mask(codon[0]), dna_mask(codon[1]), dna_mask(codon[2])};
     std::uint64_t result = 0;
-    const auto& states = sense_codons();
+    const auto& states = detail::sense_codons();
     for (std::size_t i = 0; i < states.size(); ++i) {
         bool fits = true;
         for (std::size_t j = 0; j < 3; ++j) if (!(masks[j] & dna_mask(states[i][j]))) fits = false;

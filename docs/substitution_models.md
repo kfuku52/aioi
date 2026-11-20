@@ -49,4 +49,52 @@ paths are checked against independent uniformization and scaled pruning.
 Numerical tables come from BSD-2-Clause Pyvolve commit
 6145db82049941d559c9d7ba9756525fa6419ea1; the data hash is in
 `include/aioi/detail/empirical_aa.hpp` and its license is installed with aioi.
-JTT, AA +F/+FO and codon likelihoods remain unsupported (exit 3).
+JTT and AA +F/+FO remain unsupported (exit 3).
+
+## Codon likelihood
+
+The standard genetic code supplies the 61 sense codons in lexicographic A,C,G,T
+order. For codons i,j differing at a single position p, set
+m = κ^[transition] ω^[amino acids differ]. GY94 uses q_ij = m π_j and
+MG94 uses q_ij = m f_(p,j[p]). Multiple simultaneous changes have zero rate.
+F1X4 shares one nucleotide composition across positions, F3X4 uses three;
+π is the product conditioned on sense codons. GY94+F61 uses 61 codon
+frequencies directly. Row sums are zero and the stationary mean rate is one
+substitution per codon. These are the transition/transversion and single-ω
+variants specified in section 7.2. See [Goldman and Yang
+(1994)](https://doi.org/10.1093/oxfordjournals.molbev.a040153) and
+[Muse and Gaut (1994)](https://doi.org/10.1093/oxfordjournals.molbev.a040152).
+
+The CLI counts unambiguous sense codons with an additive half-count per
+frequency cell, pools across positions for F1X4, and records the resulting
+composition in `model.codon_composition`. Ambiguous observations and gaps still
+contribute their full state masks to the likelihood. Supply `--codon-frequencies`
+to replace this estimate with 4, 12 or 61 positive frequencies. Each nucleotide
+group, or the whole F61 vector, must sum to one. ML keeps the empirical or
+supplied composition fixed, fits κ in [0.01,100] and ω in [0.001,100], and
+optimizes branches and applicable rate mixtures. Fixed mode uses the specified
+κ and ω (defaults 2 and 1).
+
+## Directional root profiles
+
+UNREST parameterizes the 12 ordered nucleotide changes in row-major A,C,G,T
+order. Set T→G to one, optimize the other log rates within [−9.21,9.21],
+solve πQ=0 with sum(π)=1, and rescale the stationary mean rate to one.
+Each candidate midpoint starts independently from equal rates. The projected
+BFGS search uses one scaled pruning pass and its reverse derivative, plus
+matrix-exponential derivatives for the edges. Each root reports the relative
+rates, number of evaluations and maximum absolute projected gradient.
+Normalized profile weights condition on this tree and do not integrate parameter
+uncertainty. [Yang (1994)](https://pubmed.ncbi.nlm.nih.gov/8064867/).
+
+NQ.PFAM uses the published 20-state rate table in ARNDCQEGHILKMFPSTWYV order.
+The table contains six-decimal entries. Restore zero row sums from its
+off-diagonals, solve for the stationary distribution, and normalize the mean
+rate. All roots of the family use the same matrix. The numerical data are
+from the CC0 dataset, tabulated in the IQ-TREE 3.1.4 distribution.
+[Dang et al. (2022)](https://doi.org/10.1093/sysbio/syac007) ·
+[Dryad data](https://doi.org/10.5061/dryad.3tx95x6hx) ·
+[Tabulated matrix](https://github.com/iqtree/iqtree3/blob/v3.1.4/model/modelprotein.cpp).
+The source NQ.PFAM numeric block (20 matrix rows and the frequency row,
+between the model header newline and the semicolon) has SHA-256
+`3962e60cd2599e74765bf8461375f0abcac4b766918afc88cd4a3b30897e3c81`.

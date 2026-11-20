@@ -61,10 +61,11 @@ constraints and integration convergence require separate verification in M5.
 
 The input grammar recognizes DNA JC/HKY/GTR, AA LG/WAG/JTT with +F/+FO,
 and CODON GY94/MG94 with specified codon-frequency combinations. Numerical
-likelihoods implement DNA JC/HKY/GTR and AA LG/WAG, with conditional-mean Gamma,
+likelihoods implement DNA JC/HKY/GTR, AA LG/WAG and codon GY94/MG94, with conditional-mean Gamma,
 FreeRate and an optional invariant component. All retain overall weighted rate one.
 LG/WAG empirical frequencies and exchangeabilities stay fixed during ML fitting.
-JTT, AA +F/+FO and codon likelihoods reject explicitly with exit 3.
+JTT and AA +F/+FO reject explicitly with exit 3. Codon compositions, κ and ω
+follow the [codon model definitions](substitution_models.md#codon-likelihood).
 Sequence branches have expected-substitution units, separate from species time.
 
 `--model 'GTR+R4'` fits four FreeRate categories; `+R` is shorthand for `+R4`.
@@ -376,3 +377,23 @@ for `event_sampling_weight`, with the configured MAD prior where applicable.
 
 For unrestricted directional DNA rates see [Minh et al. (2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC7182206/).
 The stationary detailed-balance condition is given by [Yap and Speed (2005)](https://pmc.ncbi.nlm.nih.gov/articles/PMC544347/).
+
+The probability-flux construction has precedents in closed-cycle decompositions
+of stationary mutation generators and in four-base cycles used to represent DNA
+substitutions. aioi chooses a discrete family-level likelihood mixture over three
+orders and five amplitudes. [Burden and Tang (2016)](https://arxiv.org/abs/1607.00104) · [Fischer et al. (2012)](https://pmc.ncbi.nlm.nih.gov/articles/PMC3558369/) · [Comparison with general UNREST](unrest_root_20261120.md)
+
+
+### Alternative directional evidence on the final tree
+
+For constant-rate DNA, select `--root-model unrest --root-evidence joint` to
+profile 11 stationary-model rates independently at each possible root. For
+constant-rate LG or WAG protein input, use `--root-model nq.pfam` with the same
+evidence flag to score each root using the published directional protein matrix.
+`--root-evidence sequence` omits the reconciliation term from root ranking.
+Both options use the midpoint of every edge of the returned unrooted tree and
+require constant undated reconciliation and mixed roots. Read the largest
+`root_support.roots[].weight` to obtain the preferred split. The primary
+tree, search objective and terminal NNI retain their existing meanings.
+The 3-cycle DNA report remains the default for eligible DTLX runs.
+[Empirical tests and limits](native_models_20261120.md).

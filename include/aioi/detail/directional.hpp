@@ -1,0 +1,12 @@
+#pragma once
+#include "aioi/detail/nonreversible_roots.hpp"
+
+namespace aioi::detail {
+struct DirectionalFit {
+    std::vector<double> relative_rates;
+    double projected_gradient = 0;
+    size_t evaluations = 0;
+};
+using DirectionalFits = std::map<std::pair<NodeId,NodeId>,DirectionalFit>;
+EdgeLogLikelihoods directional_roots(const Tree&,const Patterns&,bool unrest,DirectionalFits&);
+}

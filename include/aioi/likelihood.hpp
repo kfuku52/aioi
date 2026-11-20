@@ -13,6 +13,8 @@ struct SubstitutionParameters {
     double invariant_fraction = .1;
     std::vector<double> free_rate_rates{};
     std::vector<double> free_rate_weights{};
+    double omega = 1;
+    std::vector<double> codon_composition{};
 };
 struct Substitution {
     std::size_t states = 4;

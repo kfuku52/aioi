@@ -1,0 +1,12 @@
+{
+  "codon_variants": 5,
+  "max_codon_abs_error": 8.967049325292464e-12,
+  "nq.pfam": {
+    "roots": 7,
+    "max_abs_error": 7.105427357601002e-15
+  },
+  "unrest": {
+    "roots": 7,
+    "max_abs_error": 5.684341886080802e-14
+  }
+}

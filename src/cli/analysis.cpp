@@ -1,4 +1,6 @@
 #include "aioi/analysis.hpp"
+#include "aioi/detail/codon.hpp"
+#include "aioi/detail/directional.hpp"
 #include "aioi/detail/mad_rooting.hpp"
 #include "aioi/detail/nonreversible_roots.hpp"
 #include "aioi/detail/terminal_nni.hpp"
@@ -30,7 +32,8 @@ std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringst
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
 std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
                               bool emit_diagnostics,LossRootWeights* loss_weights,
-                              const std::string& evidence,const detail::EdgeLogLikelihoods* seq,unsigned root_cycles) {
+                              const std::string& evidence,const detail::EdgeLogLikelihoods* seq,unsigned root_cycles,
+                              const std::string& root_model,const detail::DirectionalFits& fits) {
     TimingScope timing(TimingPhase::root_diagnostics);
     RootInsideReuse reuse(&dtl,tree);
     std::optional<detail::MadRootWeights> mad_weights;
@@ -47,7 +50,7 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
     double seq_peak=0;
     if (seq) {
         seq_peak=std::max_element(seq->begin(),seq->end(),[](const auto& a,const auto& b){return a.second<b.second;})->second;
-        if (!std::isfinite(seq_peak)) throw Error(ExitCode::numerical,"No finite circulation sequence likelihood");
+        if (!std::isfinite(seq_peak)) throw Error(ExitCode::numerical,"No finite directional sequence likelihood");
     }
     double feasible_peak=-std::numeric_limits<double>::infinity();
     double peak=-std::numeric_limits<double>::infinity();
@@ -99,16 +102,26 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
         if(weight>0) entropy-=weight*std::log(weight);if(returned) chosen_weight+=weight;
         if(i) items<<",";
         items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(emitted.tree(),false))<<",\"log_reconciliation\":"<<number(likelihoods[i]);
-        if(seq) items<<",\"log_sequence_circulation\":"<<number(seq->at(edge))<<",\"event_sampling_weight\":"<<number(sampling_weight);
+        if(seq) items<<",\"log_sequence_"<<(root_model=="nq.pfam"?"nq_pfam":root_model)<<"\":"<<number(seq->at(edge))<<",\"event_sampling_weight\":"<<number(sampling_weight);
+        if(auto it=fits.find(edge);it!=fits.end()) {
+            items<<",\"unrest_relative_rates\":"<<array(it->second.relative_rates)
+                 <<",\"unrest_projected_gradient\":"<<number(it->second.projected_gradient)
+                 <<",\"unrest_evaluations\":"<<it->second.evaluations;
+        }
         if(mad_weights) items<<",\"log_mad_root_weight\":"<<number(mad_weights->log_weight(emitted.tree()));
         items<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";++i;
     }
     if(!emit_diagnostics) return "null";
     std::string kind=mad_rooting?"mad_root_weights":"equal_root_weights";
-    if(report_only) kind+="_joint_stationary_circulation_midpoint_reconciliation_event_weights";
-    else if(seq) kind+="_"+evidence+"_stationary_circulation_midpoint";
-    const std::string cycle_field=seq ? "\"circulation_cycles\":"+std::to_string(root_cycles)+"," : "";
-    return "{"+cycle_field+"\"kind\":\"conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_"+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":["+items.str()+"]}";
+    if(report_only) kind+="_joint_stationary_"+root_model+"_midpoint_reconciliation_event_weights";
+    else if(seq) kind+="_"+evidence+"_stationary_"+root_model+"_midpoint";
+    const std::string cycle_field=seq && root_model=="circulation" ? "\"circulation_cycles\":"+std::to_string(root_cycles)+"," : "";
+    std::string fields=cycle_field;
+    if(seq && root_model!="circulation") fields+="\"root_model\":"+json_string(root_model)+",";
+    const std::string conditioning=seq && root_model=="unrest" ?
+        "conditional_on_returned_unrooted_tree_and_edge_lengths_UNREST_profiled_per_root_" :
+        "conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_";
+    return "{"+fields+"\"kind\":\""+conditioning+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":["+items.str()+"]}";
 }
 DtlParameters read_parameters(const std::filesystem::path& path) {
     // This deliberately narrow flat JSON contract cannot silently ignore keys.
@@ -214,15 +227,21 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(options.terminal_nni=="on" && !terminal_eligible)
         unsupported("Terminal NNI requires free-root constant-rate DNA, constant undated DTLX, and no MAD rooting or memory limit");
     const bool explicit_circulation=options.root_evidence=="sequence" || options.root_evidence=="joint";
+    const bool alternative=options.root_model!="circulation";
+    const auto required_datatype=options.root_model=="nq.pfam"?Datatype::aa:Datatype::dna;
+    if(alternative && options.root_evidence=="auto" && !options.root_support)
+        unsupported("Automatic directional root reporting requires conditional root support");
+    if(alternative && options.root_evidence=="reconciliation")
+        unsupported("A directional root model requires sequence or joint root evidence");
     const bool eligible=constant_undated && report.reconciliation!="none" &&
-        report.alignment.datatype==Datatype::dna && report.model.asrv=="constant" && !report.model.invariant &&
+        report.alignment.datatype==required_datatype && report.model.asrv=="constant" && !report.model.invariant &&
         !options.memory_limit && options.mix_loss_roots;
-    const bool circulation=explicit_circulation ||
+    const bool circulation=explicit_circulation || alternative ||
         (options.root_evidence=="auto" && eligible && loss_model && options.root_support);
-    if(supplied("--root-cycles") && !circulation)
-        unsupported("--root-cycles requires active sequence root evidence");
-    if(explicit_circulation && !eligible)
-        unsupported("Sequence root evidence requires constant-rate DNA, mixed roots, and constant undated reconciliation without --memory-limit");
+    if(supplied("--root-cycles") && (!circulation || alternative))
+        unsupported("--root-cycles requires active circulation root evidence");
+    if((supplied("--root-model") || explicit_circulation) && !eligible)
+        unsupported("Sequence root evidence requires compatible constant-rate input, mixed roots, and constant undated reconciliation without --memory-limit");
     if(circulation && !options.root_support && !(loss_model && options.loss_support_draws))
         unsupported("Sequence root evidence requires root diagnostics or mixed-root support sampling");
     if (((supplied("--event-support") && options.supported_events!=SupportedEvents::off) ||
@@ -238,7 +257,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         if(supplied("--root-search")&&options.root_search!="fixed") unsupported("evaluate does not implement root search");
         if(supplied("--branch-optimization")&&options.search.optimize_branches) unsupported("evaluate does not implement explicit branch optimization yet");
     }
-    if(supplied("--kappa")&&report.model.base!="HKY") unsupported("--kappa applies to HKY only");
+    const bool codon=report.alignment.datatype==Datatype::codon;
+    if(supplied("--kappa") && !codon && report.model.base!="HKY") unsupported("--kappa requires HKY or a codon model");
+    if(!codon && (supplied("--omega") || supplied("--codon-frequencies"))) unsupported("Codon parameters require codon input");
+    if(codon && supplied("--frequencies")) unsupported("Use --codon-frequencies for codon input");
     if(supplied("--exchangeabilities")&&report.model.base!="GTR") unsupported("--exchangeabilities applies to GTR only");
     if(supplied("--frequencies")&&report.alignment.datatype==Datatype::aa) unsupported("LG/WAG use fixed empirical state frequencies");
     if(supplied("--frequencies")&&report.model.base=="JC") unsupported("JC fixes state frequencies to one quarter");
@@ -270,6 +292,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(options.local_msc!="off"&&(report.reconciliation!="DTLX"||report.model.text!="JC")) unsupported("initial local MSC diagnostic/selection requires DNA JC DTLX");
     if(options.local_msc=="select"&&(!infer||!options.search.optimize_branches||!options.search.candidate_refinements||options.search.max_evaluations<30)) unsupported("local MSC selection requires branch-refining inference and at least 30 evaluations");
     auto substitution_parameters=options.substitution;
+    if(codon && substitution_parameters.codon_composition.empty())
+        substitution_parameters.codon_composition=detail::empirical_codon_composition(report.alignment,report.model);
     initialize_free_rate(report.model,substitution_parameters);
     if(free_rate&&ml) {
         auto& rates=substitution_parameters.free_rate_rates;
@@ -583,9 +607,12 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     std::optional<detail::EdgeLogLikelihoods> sequence_root_scores;
     const bool score_report=circulation && (options.root_support || need_weights);
     double confirmed=-std::numeric_limits<double>::infinity();
-    if((terminal_selected || score_report) && final_dtl && feasible)
+    detail::DirectionalFits directional_fits;
+    if((terminal_selected || (score_report && !alternative)) && final_dtl && feasible)
         sequence_root_scores=detail::final_circulation_roots(result.tree,sequence.compressed_patterns(),
-            substitution,result.score.sequence,score_report ? options.root_cycles : 1,confirmed);
+            substitution,result.score.sequence,score_report && !alternative ? options.root_cycles : 1,confirmed);
+    if(score_report && alternative && final_dtl && feasible)
+        sequence_root_scores=detail::directional_roots(result.tree,sequence.compressed_patterns(),options.root_model=="unrest",directional_fits);
     if(terminal_selected) {
         if(!std::isfinite(confirmed) || std::abs(confirmed-terminal.log_sequence)>1e-7)
             throw Error(ExitCode::numerical,"Terminal NNI sequence likelihood failed final verification");
@@ -598,7 +625,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     const auto root_support=(options.root_support || need_weights) && final_dtl && feasible
         ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
                            need_weights ? &loss_weights : nullptr,options.root_evidence,
-                           circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles):"null";
+                           circulation && sequence_root_scores ? &*sequence_root_scores : nullptr,options.root_cycles,options.root_model,directional_fits):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
@@ -671,7 +698,7 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(explicit_circulation) {
         for(auto* support:{&loss_support,&event_support}) {
             if(!support->null() && support->contains("conditioning"))
-                std::get<Json::Object>(support->value)["root_evidence"]=options.root_evidence+"_stationary_circulation_midpoint_feasible_roots";
+                std::get<Json::Object>(support->value)["root_evidence"]=options.root_evidence+"_stationary_"+options.root_model+"_midpoint_feasible_roots";
         }
     }
     if(progress) progress->analysis_state("parameter_diagnostics",result);
@@ -687,11 +714,11 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     struct utsname machine{};uname(&machine);
     std::ostringstream out;out<<std::setprecision(17);
     const bool mad=options.search.mad_rooting;
-    const std::string model_id="baseline:"+std::string(report.alignment.datatype==Datatype::dna?"DNA":"AA")+":"+report.model.text+":"+report.reconciliation+":"+report.dtl_mode+":"+report.undated_branch_model+":X1"+(mad?":mad":"");
+    const std::string model_id="baseline:"+std::string(report.alignment.datatype==Datatype::dna?"DNA":codon?"CODON":"AA")+":"+report.model.text+":"+report.reconciliation+":"+report.dtl_mode+":"+report.undated_branch_model+":X1"+(mad?":mad":"");
     out<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.39-dev\",\"software_name\":\"aioi\",\"git_commit\":null,\"model_id\":"<<json_string(model_id)<<",\"status\":"<<json_string(code==0?"success":code==6?"budget_exhausted":"failed")<<",\"exit_code\":"<<code<<",\"output_contract\":\"baseline-partial\",\"inputs\":{\"species_tree\":"<<file_record(options.input.species_tree)<<",\"gene_tree\":"<<file_record(options.input.gene_tree)<<",\"alignment\":"<<file_record(options.input.alignment)<<",\"mapping\":"<<file_record(options.input.mapping)<<",\"species_quality\":"<<(options.input.species_quality?file_record(*options.input.species_quality):"null");
     if(options.input.species_metadata) out<<",\"species_metadata\":"<<file_record(*options.input.species_metadata);
     if(options.dtl_parameters) out<<",\"dtl_parameters\":"<<file_record(*options.dtl_parameters);
-    out<<"},\"model\":{\"datatype\":"<<json_string(datatype_name(report.alignment.datatype))<<",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(mad?"mad_weighted_joint_tree":eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(report.alignment.datatype==Datatype::aa?substitution.empirical_exchangeabilities:substitution_parameters.exchangeabilities)<<",\"kappa\":"<<(report.alignment.datatype==Datatype::aa?"null":number(substitution_parameters.kappa))<<",\"gamma_shape\":"<<(free_rate?"null":number(substitution_parameters.gamma_shape))<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(reconciliation_has_x1(report.reconciliation)?"X1":"none")<<",\"eta\":"<<(reconciliation_has_x1(report.reconciliation)?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_dimensionless_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)
+    out<<"},\"model\":{\"datatype\":"<<json_string(datatype_name(report.alignment.datatype))<<",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(mad?"mad_weighted_joint_tree":eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(report.alignment.datatype==Datatype::dna?substitution_parameters.exchangeabilities:substitution.empirical_exchangeabilities)<<",\"kappa\":"<<(report.alignment.datatype==Datatype::aa?"null":number(substitution_parameters.kappa))<<(codon?",\"omega\":"+number(substitution_parameters.omega)+",\"codon_composition\":"+array(substitution_parameters.codon_composition)+",\"frequency_source\":"+json_string(supplied("--codon-frequencies")?"supplied":"empirical_unambiguous_half_count"):"")<<",\"gamma_shape\":"<<(free_rate?"null":number(substitution_parameters.gamma_shape))<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(reconciliation_has_x1(report.reconciliation)?"X1":"none")<<",\"eta\":"<<(reconciliation_has_x1(report.reconciliation)?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_dimensionless_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)
        <<(mad?",\"log_mad_root_weight\":"+number(result.score.log_mad_root_weight):"")<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((mad||eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":"<<json_string(sequence.backend()=="aioi-native-double-shared"?"single_edge_analytic_Newton_Brent_fallback_verified_by_native_root":"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE")<<",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":"<<json_string(report.alignment.datatype==Datatype::aa?"initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml":"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml")<<",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":1,\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"structured\":"<<solver_stats.structured<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"lru_evictions\":"<<cache_stats.lru_evictions<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":"<<options.search.inside_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.inside_cache.bytes<<"},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":"<<cache_stats.directional_hits<<",\"stores\":"<<cache_stats.directional_stores<<",\"evictions\":"<<cache_stats.directional_evictions<<",\"peak_accounted_bytes\":"<<cache_stats.directional_peak_bytes<<",\"entry_limit\":"<<options.search.root_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.root_cache.bytes<<"},\"ascertainment_probability\":"<<(dtl?number(dtl->ascertainment_probability()):"null")<<"},\"arguments\":[";
     for(std::size_t i=0;i<options.arguments.size();++i) {if(i) out<<",";out<<json_string(options.arguments[i]);}
     out<<"],\"time_metadata\":"<<(report.time?time_metadata_json(*report.time,report.species_tree):"null")<<",\"undated_branch_model\":"<<json_string(report.undated_branch_model)<<",\"numerical_reconciliation\":"<<(dtl?dtl->numerical_diagnostics():"null")<<",\"final_reconciliation_log_difference\":"<<number(final_difference);

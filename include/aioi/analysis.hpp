@@ -35,6 +35,7 @@ struct AnalysisOptions {
     std::string root_evidence="auto";
     std::string terminal_nni="auto";
     unsigned root_cycles=3;
+    std::string root_model="circulation";
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

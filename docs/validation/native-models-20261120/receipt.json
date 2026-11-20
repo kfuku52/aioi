@@ -1,0 +1,13 @@
+{
+  "binary": "fbfd041485d73dfd3de3925e6ef989a48d2dd475958dedcf0f8afadf7549c973",
+  "reference": "40faaa7ef5ee3ad795959de64954a2f98a098245332792d2c2a968642a96f61a",
+  "inputs": [
+    "24d2311dfc224d8343406ef8b885dd7e0b52b07e654f84d93fdbbefec88436c6",
+    "51e90bc1a3c0eaac6532443ebc2a7874758633ecfaa8936e4e1f88161cce39f6"
+  ],
+  "workers": 7,
+  "inventory": {
+    "success": 660
+  },
+  "results": "f6a681c3cd02d815758de45680404c2b208f1904c46eea9ea53b8721289bacbf"
+}

@@ -45,7 +45,7 @@ the supplied stem; --stem-length overrides it, otherwise crown height is the rec
 computational default. A zero-height dated tree needs positive stem.
 
 `validate` resolves model syntax rather than evaluating a likelihood. Its syntax
-catalogue is broader than the numerical DNA JC/HKY/GTR and AA LG/WAG support
+catalogue is broader than the numerical DNA JC/HKY/GTR, AA LG/WAG and codon GY94/MG94 support
 in evaluate/infer. See [implemented models](substitution_models.md).
 See implementation_status.md for supported analysis models and limits.
 All unused/unknown CLI options return 3 rather than being silently ignored.
@@ -127,7 +127,7 @@ entry. ML diagnostics add `parameter_diagnostics.free_rate` with bounds and
 boundary and identifiability indicators. A FreeRate ML search that stops after
 a continuous gain of at most 0.001 nat and a completed candidate check reports
 `search.stop_reason` as `free-rate-small-continuous-gain`.
-MAP, JTT, AA +F/+FO, codon and resume
+MAP, JTT, AA +F/+FO and resume
 explicitly return 3. Undated representative traceback
 is opt-in and independently re-scored. Prefix
 outputs remain baseline-partial, without a full-contract completed marker.

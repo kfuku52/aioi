@@ -1,0 +1,60 @@
+{
+  "native_sha256": "fbfd041485d73dfd3de3925e6ef989a48d2dd475958dedcf0f8afadf7549c973",
+  "iqtree_sha256": "6590d6faa15f882384dcf606a82e31b3ef56b0b3f67a032dedce109a1edf19d7",
+  "protein_iqtree": {
+    "rootwise_native_minus_iq": [
+      4.263256414560601e-12,
+      4.263256414560601e-12,
+      -4.516209628491197e-11,
+      1.0658141036401503e-13,
+      1.0658141036401503e-13,
+      1.0658141036401503e-13,
+      1.0658141036401503e-13
+    ],
+    "n": 7
+  },
+  "directional_infer": {
+    "unrest": {
+      "status": "success",
+      "roots": 7,
+      "replay_error": 2.3268597715286887e-08
+    },
+    "nq.pfam": {
+      "status": "success",
+      "roots": 7,
+      "replay_error": 0.0
+    }
+  },
+  "codon_ml_search": [
+    {
+      "model": "GY94+F3X4",
+      "status": "success",
+      "kappa": 3.061752664111627,
+      "omega": 0.05062323042958239,
+      "fixed_replay_difference": 0.0,
+      "cost": {
+        "wall": 1.5383262499963166,
+        "cpu": 1.535394,
+        "rss": 5324800
+      }
+    },
+    {
+      "model": "MG94+F1X4",
+      "status": "success",
+      "kappa": 4.420346174399627,
+      "omega": 0.06093626474076207,
+      "fixed_replay_difference": 0.0,
+      "cost": {
+        "wall": 1.5386228339921217,
+        "cpu": 1.5357679999999998,
+        "rss": 5259264
+      }
+    }
+  ],
+  "codon_reconciliation": {
+    "DL": -5.932373020132786,
+    "DLX": -6.354043190164223,
+    "DTL": -6.182806581526136,
+    "DTLX": -6.582419411092469
+  }
+}

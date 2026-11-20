@@ -1,0 +1,16 @@
+{
+  "inventory": {
+    "success": 660
+  },
+  "cores": 7,
+  "host": "arm64",
+  "threads": 1,
+  "iq_version": "IQ-TREE version 3.1.4 for MacOS ARM 64-bit built Sep 29 2026",
+  "design": "7f21843e9cb615c2abb0e63e7a76f34c4da4f35542f6dba0810f3a7dd5bd0afa",
+  "binaries": {
+    "/opt/benchmark/user/.cache/aioi/three-cycle-default-039/release/build/aioi": "cc2b71b60bf3016714c4608355c3ca16332daa25d88d3f7bbe043ae2b8daf5cb",
+    "/opt/benchmark/user/miniforge3-arm64/envs/iqtree-3.1.4/bin/iqtree3": "6590d6faa15f882384dcf606a82e31b3ef56b0b3f67a032dedce109a1edf19d7"
+  },
+  "driver": "24a3fa30fd82ab85b27b048a217e2c43348263f20cea5ff6e4a93e18e3955ca1",
+  "results": "40faaa7ef5ee3ad795959de64954a2f98a098245332792d2c2a968642a96f61a"
+}

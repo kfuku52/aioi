@@ -1,0 +1,160 @@
+{
+  "completed": 660,
+  "inventory": {
+    "success": 636,
+    "failed": 24
+  },
+  "failed_by_phase": {
+    "cycle": 24
+  },
+  "errors": [
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DTL-042",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-6839.68890158, {'feasible': True, 'log_sequence': -6839.688785694049, 'log_reconciliation': -20.988500498465125, 'log_ascertainment_correction': 0.16820751057365843, 'log_parameter_prior': 0, 'objective_value': -6860.677286192515, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-undated_forward-DL-007",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-6596.98112396, {'feasible': True, 'log_sequence': -6596.980530168763, 'log_reconciliation': -22.40111762709638, 'log_ascertainment_correction': 0.1682096393022808, 'log_parameter_prior': 0, 'objective_value': -6619.381647795859, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DTLX-035",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-6854.70552894, {'feasible': True, 'log_sequence': -6854.705006819457, 'log_reconciliation': -43.879309922142525, 'log_ascertainment_correction': 0.16821012011865455, 'log_parameter_prior': 0, 'objective_value': -6898.5843167416, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DLX-008",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-7325.12440253, {'feasible': True, 'log_sequence': -7325.124224865147, 'log_reconciliation': -24.10684727543776, 'log_ascertainment_correction': 0.16822049300281774, 'log_parameter_prior': 0, 'objective_value': -7349.231072140585, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-undated_forward-DLX-038",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-6801.30715102, {'feasible': True, 'log_sequence': -6801.306331807247, 'log_reconciliation': -41.15692630806715, 'log_ascertainment_correction': 0.16821592698314994, 'log_parameter_prior': 0, 'objective_value': -6842.463258115315, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DL-029",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-9383.50555025, {'feasible': True, 'log_sequence': -9383.50544421922, 'log_reconciliation': -54.3242330970576, 'log_ascertainment_correction': 0.16820820304831824, 'log_parameter_prior': 0, 'objective_value': -9437.829677316277, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DLX-039",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-8379.03861872, {'feasible': True, 'log_sequence': -8379.038491617079, 'log_reconciliation': -44.9045911616918, 'log_ascertainment_correction': 0.16820665975989393, 'log_parameter_prior': 0, 'objective_value': -8423.943082778771, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DL-040",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-7155.64541182, {'feasible': True, 'log_sequence': -7155.6452782687775, 'log_reconciliation': -40.86141005774751, 'log_ascertainment_correction': 0.16821654293201568, 'log_parameter_prior': 0, 'objective_value': -7196.506688326525, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DL-016",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-11124.5790737, {'feasible': True, 'log_sequence': -11124.578480686196, 'log_reconciliation': -38.080931759557956, 'log_ascertainment_correction': 0.16822007406672218, 'log_parameter_prior': 0, 'objective_value': -11162.659412445753, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DTL-008",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-8502.49458703, {'feasible': True, 'log_sequence': -8502.49447166586, 'log_reconciliation': -41.69690051867066, 'log_ascertainment_correction': 0.1682342018606829, 'log_parameter_prior': 0, 'objective_value': -8544.19137218453, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-S-016",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-8457.30426142, {'feasible': True, 'log_sequence': -8457.304110127647, 'log_reconciliation': -30.1584665687409, 'log_ascertainment_correction': 0.16823509103003023, 'log_parameter_prior': 0, 'objective_value': -8487.462576696387, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DL-035",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-8668.67726481, {'feasible': True, 'log_sequence': -8668.677158553579, 'log_reconciliation': -37.15890722933677, 'log_ascertainment_correction': 0.1682129927869164, 'log_parameter_prior': 0, 'objective_value': -8705.836065782916, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DL-018",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-9444.39351908, {'feasible': True, 'log_sequence': -9444.393371617374, 'log_reconciliation': -45.54103432583894, 'log_ascertainment_correction': 0.1682242938629298, 'log_parameter_prior': 0, 'objective_value': -9489.934405943213, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DLX-027",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-7770.63504155, {'feasible': True, 'log_sequence': -7770.634931634485, 'log_reconciliation': -42.70787548988947, 'log_ascertainment_correction': 0.1681868572185913, 'log_parameter_prior': 0, 'objective_value': -7813.342807124374, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "unrest-ind-finite_time_asymmetree-DTL-005",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-7531.70533326, {'feasible': True, 'log_sequence': -7531.705132426101, 'log_reconciliation': -39.77615431402741, 'log_ascertainment_correction': 0.16820311617042025, 'log_parameter_prior': 0, 'objective_value': -7571.481286740129, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-undated_forward-S-037",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-7884.91822119, {'feasible': True, 'log_sequence': -7884.917841761971, 'log_reconciliation': -30.95678029436237, 'log_ascertainment_correction': 0.16820488774652673, 'log_parameter_prior': 0, 'objective_value': -7915.8746220563335, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DLX-035",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-9215.46227599, {'feasible': True, 'log_sequence': -9215.462153056984, 'log_reconciliation': -57.900558357665126, 'log_ascertainment_correction': 0.16822293836854887, 'log_parameter_prior': 0, 'objective_value': -9273.36271141465, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DL-004",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-12821.7836976, {'feasible': True, 'log_sequence': -12821.783191854822, 'log_reconciliation': -47.72917232315094, 'log_ascertainment_correction': 0.1682081859141783, 'log_parameter_prior': 0, 'objective_value': -12869.512364177972, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "unrest-ind-undated_forward-DTLX-004",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-5763.93650509, {'feasible': True, 'log_sequence': -5763.936299500182, 'log_reconciliation': -48.182623340543444, 'log_ascertainment_correction': 0.16821319361981793, 'log_parameter_prior': 0, 'objective_value': -5812.118922840726, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-S-024",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-8606.78134674, {'feasible': True, 'log_sequence': -8606.781195221092, 'log_reconciliation': -25.598332736472187, 'log_ascertainment_correction': 0.1682352192818745, 'log_parameter_prior': 0, 'objective_value': -8632.379527957564, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-finite_time_asymmetree-DTL-007",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-9491.05544232, {'feasible': True, 'log_sequence': -9491.055251920523, 'log_reconciliation': -44.77134761077361, 'log_ascertainment_correction': 0.16822487585295987, 'log_parameter_prior': 0, 'objective_value': -9535.826599531296, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "cycles-ind-undated_forward-DTL-004",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-8097.6166357, {'feasible': True, 'log_sequence': -8097.616535140146, 'log_reconciliation': -61.680888362528634, 'log_ascertainment_correction': 0.16822254900569067, 'log_parameter_prior': 0, 'objective_value': -8159.297423502675, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "unrest-ind-finite_time_asymmetree-DTLX-007",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-7893.83396224, {'feasible': True, 'log_sequence': -7893.833636216834, 'log_reconciliation': -66.33708142993346, 'log_ascertainment_correction': 0.16822497897605615, 'log_parameter_prior': 0, 'objective_value': -7960.170717646767, 'objective_kind': 'joint_tree_ml'})\n"
+    },
+    {
+      "family": "unrest-ind-finite_time_asymmetree-X-002",
+      "status": "failed",
+      "phase": "cycle",
+      "error": "Traceback (most recent call last):\n  File \"/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/unrest_root_20261120/compare.py\", line 161, in execute\n    assert abs(g-native['scores']['log_sequence'])<1e-4,(g,native['scores'])\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (-6319.62884041, {'feasible': True, 'log_sequence': -6319.628620474099, 'log_reconciliation': -22.473417071180656, 'log_ascertainment_correction': 0.1682129268397136, 'log_parameter_prior': 0, 'objective_value': -6342.10203754528, 'objective_kind': 'joint_tree_ml'})\n"
+    }
+  ],
+  "data_sha256": "2cb11ea8f81ffb78b8a07ea6004a1a6ecfbeee6ab335f5ef0c07c17b2657d89f",
+  "driver_sha256": "6921f32246005a8643e0d8a1d06e7ff1679f2b64d8e31fc9c23c5c3f2d973e73",
+  "tolerance": 0.001,
+  "included_in_science_summary": false
+}

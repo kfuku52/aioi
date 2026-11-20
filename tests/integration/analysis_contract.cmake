@@ -286,7 +286,7 @@ foreach(datatype IN ITEMS aa codon)
         set(expected 0)
     else()
         set(model GY94+F3X4+G4)
-        set(expected 3)
+        set(expected 0)
     endif()
     expect_exit(${expected} evaluate --species-tree "${AIOI_SOURCE_DIR}/examples/species.nwk"
         --gene-tree "${AIOI_SOURCE_DIR}/examples/initial_gene.nwk"
@@ -294,3 +294,19 @@ foreach(datatype IN ITEMS aa codon)
         --mapping "${AIOI_SOURCE_DIR}/examples/gene_to_species.tsv"
         --datatype ${datatype} --model ${model} --parameter-mode fixed --reconciliation none)
 endforeach()
+
+set(codon_inputs --species-tree "${AIOI_SOURCE_DIR}/examples/species.nwk"
+    --gene-tree "${AIOI_SOURCE_DIR}/examples/initial_gene.nwk" --mapping "${AIOI_SOURCE_DIR}/examples/gene_to_species.tsv"
+    --alignment "${AIOI_SOURCE_DIR}/examples/family.codon.fasta" --datatype codon)
+expect_exit(0 infer ${codon_inputs} --model MG94+F1X4 --parameter-mode fixed --reconciliation none
+    --branch-optimization on --max-evaluations 20000)
+expect_exit(3 evaluate ${codon_inputs} --model MG94+F61 --reconciliation none)
+expect_exit(2 evaluate ${codon_inputs} --model GY94+F61 --codon-frequencies .25,.25,.25,.25 --reconciliation none)
+expect_exit(3 evaluate ${inputs} --root-model unrest --reconciliation DTL --dtl-parameters "${work}/dtl.json")
+set(directional_inputs --species-tree "${AIOI_SOURCE_DIR}/examples/species.nwk"
+    --gene-tree "${AIOI_SOURCE_DIR}/examples/initial_gene.nwk" --mapping "${AIOI_SOURCE_DIR}/examples/gene_to_species.tsv"
+    --dtl-parameters "${work}/dtl.json" --reconciliation DTL --parameter-mode fixed --root-evidence joint)
+expect_exit(0 evaluate ${directional_inputs} --alignment "${AIOI_SOURCE_DIR}/examples/family.dna.fasta"
+    --datatype dna --model JC --root-model unrest)
+expect_exit(0 evaluate ${directional_inputs} --alignment "${AIOI_SOURCE_DIR}/examples/family.aa.fasta"
+    --datatype aa --model LG --root-model nq.pfam)

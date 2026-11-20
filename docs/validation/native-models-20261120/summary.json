@@ -1,0 +1,67 @@
+{
+  "inventory": {
+    "success": 660
+  },
+  "panels": {
+    "Original panel": {
+      "n": 540,
+      "correct": {
+        "native": 238.0,
+        "native_joint": 402.0,
+        "unrest": 238.0,
+        "unrest_joint": 402.0,
+        "cycle": 247.08759482301008,
+        "cycle_joint": 409.0
+      }
+    },
+    "General UNREST": {
+      "n": 120,
+      "correct": {
+        "native": 63.0,
+        "native_joint": 97.0,
+        "unrest": 63.0,
+        "unrest_joint": 97.0,
+        "cycle": 53.0,
+        "cycle_joint": 94.0
+      }
+    },
+    "All": {
+      "n": 660,
+      "correct": {
+        "native": 301.0,
+        "native_joint": 499.0,
+        "unrest": 301.0,
+        "unrest_joint": 499.0,
+        "cycle": 300.0875948230101,
+        "cycle_joint": 503.0
+      }
+    }
+  },
+  "all_top_splits_identical": {
+    "sequence": 660,
+    "joint": 660
+  },
+  "wall_context": "Single native invocation per family versus archived separate IQ-TREE process per candidate root plus reconciliation; timings gathered on different runs.",
+  "median_costs": {
+    "native": {
+      "wall": 0.08276166699943133,
+      "cpu": 0.07790449999999999,
+      "rss": 6709248.0
+    },
+    "iqtree": {
+      "wall": 2.4232434799851035,
+      "cpu": 2.278021,
+      "rss": 11829248.0
+    }
+  },
+  "edges": 20362,
+  "native_minus_iq_logL": {
+    "min": -1.130865712184459e-08,
+    "median": 1.230046200362267e-05,
+    "max": 0.022932108654458716
+  },
+  "projected_gradient": {
+    "max": 0.009398620199917218,
+    "over_1e-4": 1
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "families": 660,
+  "inventory": {
+    "success": 660
+  },
+  "edges": 20362,
+  "previous": {
+    "n": 540,
+    "available": 538,
+    "correct": {
+      "rec": 398.0,
+      "jc": 256.0975304388295,
+      "cycle": 247.08759482301008,
+      "unrest": 238.0,
+      "jc_joint": 413.0,
+      "cycle_joint": 409.0,
+      "unrest_joint": 402.0
+    },
+    "sequence": {
+      "difference": -0.016828879301870495,
+      "ci": [
+        -0.02917102060852524,
+        -0.004754458110527488
+      ],
+      "gain": 5,
+      "loss": 168
+    },
+    "joint": {
+      "difference": -0.012962962962962963,
+      "ci": [
+        -0.025925925925925925,
+        0.0
+      ],
+      "gain": 3,
+      "loss": 10
+    }
+  },
+  "new": {
+    "n": 120,
+    "available": 120,
+    "correct": {
+      "rec": 92.0,
+      "jc": 52.000772693876144,
+      "cycle": 53.0,
+      "unrest": 63.0,
+      "jc_joint": 95.0,
+      "cycle_joint": 94.0,
+      "unrest_joint": 97.0
+    },
+    "sequence": {
+      "difference": 0.08333333333333333,
+      "ci": [
+        0.008333333333333333,
+        0.15833333333333333
+      ],
+      "gain": 18,
+      "loss": 8
+    },
+    "joint": {
+      "difference": 0.025,
+      "ci": [
+        -0.025,
+        0.08333333333333333
+      ],
+      "gain": 7,
+      "loss": 4
+    }
+  },
+  "conditions": {
+    "alternate_CG": {
+      "n": 108,
+      "available": 108,
+      "correct": {
+        "rec": 80.0,
+        "jc": 85.0,
+        "cycle": 80.0,
+        "unrest": 79.0,
+        "jc_joint": 89.0,
+        "cycle_joint": 87.0,
+        "unrest_joint": 86.0
+      },
+      "sequence": {
+        "difference": -0.009259259259259259,
+        "ci": [
+          -0.027777777777777776,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 1
+      },
+      "joint": {
+        "difference": -0.009259259259259259,
+        "ci": [
+          -0.037037037037037035,
+          0.018518518518518517
+        ],
+        "gain": 1,
+        "loss": 2
+      }
+    },
+    "alternate_GT": {
+      "n": 108,
+      "available": 108,
+      "correct": {
+        "rec": 85.0,
+        "jc": 79.0,
+        "cycle": 75.0,
+        "unrest": 74.0,
+        "jc_joint": 81.0,
+        "cycle_joint": 79.0,
+        "unrest_joint": 78.0
+      },
+      "sequence": {
+        "difference": -0.009259259259259259,
+        "ci": [
+          -0.037037037037037035,
+          0.018518518518518517
+        ],
+        "gain": 1,
+        "loss": 2
+      },
+      "joint": {
+        "difference": -0.009259259259259259,
+        "ci": [
+          -0.027777777777777776,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 1
+      }
+    },
+    "circulation": {
+      "n": 108,
+      "available": 107,
+      "correct": {
+        "rec": 78.0,
+        "jc": 85.0,
+        "cycle": 82.0,
+        "unrest": 80.0,
+        "jc_joint": 88.0,
+        "cycle_joint": 88.0,
+        "unrest_joint": 86.0
+      },
+      "sequence": {
+        "difference": -0.018518518518518517,
+        "ci": [
+          -0.046296296296296294,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 2
+      },
+      "joint": {
+        "difference": -0.018518518518518517,
+        "ci": [
+          -0.05555555555555555,
+          0.009259259259259259
+        ],
+        "gain": 1,
+        "loss": 3
+      }
+    },
+    "gc_shift": {
+      "n": 108,
+      "available": 108,
+      "correct": {
+        "rec": 78.0,
+        "jc": 3.540554102074066,
+        "cycle": 6.625856581492713,
+        "unrest": 4.0,
+        "jc_joint": 78.0,
+        "cycle_joint": 78.0,
+        "unrest_joint": 76.0
+      },
+      "sequence": {
+        "difference": -0.02431348686567327,
+        "ci": [
+          -0.06761111749990753,
+          0.016910489909129054
+        ],
+        "gain": 3,
+        "loss": 60
+      },
+      "joint": {
+        "difference": -0.018518518518518517,
+        "ci": [
+          -0.046296296296296294,
+          0.0
+        ],
+        "gain": 0,
+        "loss": 2
+      }
+    },
+    "general_UNREST": {
+      "n": 120,
+      "available": 120,
+      "correct": {
+        "rec": 92.0,
+        "jc": 52.000772693876144,
+        "cycle": 53.0,
+        "unrest": 63.0,
+        "jc_joint": 95.0,
+        "cycle_joint": 94.0,
+        "unrest_joint": 97.0
+      },
+      "sequence": {
+        "difference": 0.08333333333333333,
+        "ci": [
+          0.008333333333333333,
+          0.15833333333333333
+        ],
+        "gain": 18,
+        "loss": 8
+      },
+      "joint": {
+        "difference": 0.025,
+        "ci": [
+          -0.025,
+          0.08333333333333333
+        ],
+        "gain": 7,
+        "loss": 4
+      }
+    },
+    "reversible": {
+      "n": 108,
+      "available": 107,
+      "correct": {
+        "rec": 77.0,
+        "jc": 3.5569763367554503,
+        "cycle": 3.461738241517355,
+        "unrest": 1.0,
+        "jc_joint": 77.0,
+        "cycle_joint": 77.0,
+        "unrest_joint": 76.0
+      },
+      "sequence": {
+        "difference": -0.02279387260664217,
+        "ci": [
+          -0.03304844344014398,
+          -0.0035497356661235266
+        ],
+        "gain": 1,
+        "loss": 103
+      },
+      "joint": {
+        "difference": -0.009259259259259259,
+        "ci": [
+          -0.037037037037037035,
+          0.018518518518518517
+        ],
+        "gain": 1,
+        "loss": 2
+      }
+    }
+  },
+  "median": {
+    "cycle": {
+      "wall": 0.05980229150009109,
+      "cpu": 0.05232099999999999,
+      "rss": 10911744.0
+    },
+    "unrest_sequence": {
+      "wall": 2.4103418969898485,
+      "cpu": 2.2678374999999997,
+      "rss": 11829248.0
+    },
+    "unrest_joint": {
+      "wall": 2.4232434799851035,
+      "cpu": 2.278021,
+      "rss": 11829248.0
+    }
+  },
+  "joint_paired_wall_ratio": 36.48830409257751,
+  "num_unrest_oracles": 12,
+  "max_unrest_oracle_error": 1.2450436770450324e-07,
+  "max_gtr_log_error": 1.4490069588646293e-07,
+  "source_rows_sha256": "40faaa7ef5ee3ad795959de64954a2f98a098245332792d2c2a968642a96f61a"
+}

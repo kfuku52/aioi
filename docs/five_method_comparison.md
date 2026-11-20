@@ -1,3 +1,27 @@
+## Native directional root models and codon likelihoods (2026-11-20)
+
+The 112-input standing suite was executed with the new release binary
+(`fbfd041485d7`) on all 20 families, one thread and a 60-second wall ceiling.
+aioi retained its 500,000-evaluation cap. All 560 executions succeeded with
+zero reused, partial, failed, timed-out or missing rows. Tree file hashes,
+objectives and accuracy metrics matched the previous build in all 560 pairs.
+
+| Ordinary method | Complete / scheduled | Mean normalized unrooted RF ↓ | Root accuracy ↑ |
+|---|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 0.1300 | 0.5188 |
+| GeneRax DTL | 112 / 112 | 0.0981 | 0.5250 |
+| aioi DL | 112 / 112 | 0.1336 | 0.5188 |
+| aioi DTL | 112 / 112 | 0.1046 | 0.5250 |
+| aioi DTLX | 112 / 112 | 0.0866 | 0.5188 |
+
+These are family-balanced summaries. The separate opt-in UNREST comparison
+uses 660 families with the same edge midpoints and per-root reconciliation
+scores in both programs. Native aioi and IQ-TREE each recovered the joint
+root in 499/660. Reported UNREST wall times include one native invocation per
+family versus separate IQ-TREE invocations per root. [Root comparison and
+figure](native_models_20261120.md) · [Standing measurements](validation/native-models-20261120/standing-summary.json.gz)
+· [Independent audit](validation/native-models-20261120/standing-verification.json).
+
 ## Final-tree three-cycle root report in 0.1.39-dev (2026-11-20)
 
 All five methods ran on the same 112 inputs from 20 families, with one CPU thread, 60 s wall ceiling and a 500,000-evaluation cap for aioi. All 560 runs were fresh. Partial, failed, timeout and missing counts were zero. The standing suite scores the primary tree and uses its frozen root-report settings. The separate 540-family study evaluates the top-ranked root in the new report. The table gives family-weighted means; timings partly overlap the replay and sanitizer checks. [Verified execution inventories](validation/three-cycle-default-20261120/standing-verification.json) · [Standing protocol](validation/three-cycle-default-20261120/standing-protocol.json.gz) · [Root ranking and end-to-end timing](three_cycle_default_20261120.md)

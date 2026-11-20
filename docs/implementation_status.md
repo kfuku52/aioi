@@ -1,3 +1,20 @@
+## Native UNREST, NQ.PFAM and 61-state codon models (2026-11-20)
+
+The public CLI now supports per-root stationary UNREST on DNA, fixed NQ.PFAM
+protein root evidence and standard-code GY94/MG94 sequence likelihoods with
+tree search and branch fitting. In 660 matched families (20,362 midpoints),
+native and IQ-TREE UNREST selected identical sequence-only and joint roots.
+Independent pruning agreed within 9.0e−12 nat across all five codon model and
+composition combinations. Root profiles require constant-rate input.
+The ordinary default remains the three-cycle DNA report. Release passed 82
+native and 105 reference-enabled tests, ASan/UBSan passed 82 native tests,
+and the fresh five-method suite passed 560/560 rows.
+[Usage, measurements, figure and remaining limits](native_models_20261120.md).
+
+## Stationary DNA circulation versus general UNREST (2026-11-20)
+
+On matched sequence-only NJ trees, the released GTR three-cycle scorer and IQ-TREE 3.1.4 per-root UNREST fits evaluated all 20,362 midpoint roots of 660 simulated families. With the same DTLX evidence, three-cycle versus UNREST top-root accuracy was 409/540 versus 402/540 on the previous panel and 94/120 versus 97/120 on independent general-UNREST families. On the general-UNREST families, sequence alone recovered 53/120 versus 63/120. All 660 final comparisons passed numerical and output checks. This benchmark concerns root ranking at fixed branch lengths. [Primary literature, paired intervals, runtime and data](unrest_root_20261120.md)
+
 ## Three-cycle support on the fitted DNA tree in 0.1.39-dev (2026-11-20)
 
 The default DTLX report integrates three four-base cycles on the final tree. On the 540-family replay the highest-supported root was correct in 431 families, up from 404. Both versions returned the same 540 primary trees, representative histories and default event votes. Optimized three-cycle scoring took 23.7% less wall time per family than the research scorer (paired median on 24 families). Whole-process paired wall was 2.9% lower than 0.1.38. Release 82/82, reference-enabled 104/104 and sanitizer 82/82 tests passed. Independent all-edge pruning, 24 base relabelings and all 560 standing inventories passed. [Measured accuracy, costs and limitations](three_cycle_default_20261120.md)

@@ -1,4 +1,5 @@
 #include "aioi/likelihood.hpp"
+#include "aioi/detail/codon.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/error.hpp"
@@ -209,12 +210,7 @@ void eigensystem(Substitution& s) {
         s.eigenvectors[i*n+i]=1;
         for(std::size_t j=0;j<n;++j) a[i*n+j]=std::sqrt(s.frequencies[i]/s.frequencies[j])*s.q[i*n+j];
     }
-    bool converged=false;
-    for(std::size_t sweep=0;sweep<100*n*n;++sweep) {
-        std::size_t p=0,r=1; double largest=0;
-        for(std::size_t i=0;i<n;++i) for(std::size_t j=i+1;j<n;++j)
-            if(std::abs(a[i*n+j])>largest) {largest=std::abs(a[i*n+j]);p=i;r=j;}
-        if(largest<1e-14) {converged=true;break;}
+    auto rotate=[&](size_t p,size_t r) {
         const double angle=.5*std::atan2(2*a[p*n+r],a[r*n+r]-a[p*n+p]);
         const double c=std::cos(angle),t=std::sin(angle);
         const double ap=a[p*n+p],ar=a[r*n+r],apr=a[p*n+r];
@@ -230,6 +226,26 @@ void eigensystem(Substitution& s) {
             const double vkp=s.eigenvectors[k*n+p],vkr=s.eigenvectors[k*n+r];
             s.eigenvectors[k*n+p]=c*vkp-t*vkr;
             s.eigenvectors[k*n+r]=t*vkp+c*vkr;
+        }
+    };
+    bool converged=false;
+    if(n>20) {
+        // Cyclic Jacobi avoids a full 61x61 pivot search for every rotation.
+        for(unsigned sweep=0;sweep<100;++sweep) {
+            bool changed=false;
+            for(size_t p=0;p<n;++p) for(size_t r=p+1;r<n;++r) {
+                if(std::abs(a[p*n+r])<1e-14) continue;
+                changed=true;rotate(p,r);
+            }
+            if(!changed) {converged=true;break;}
+        }
+    } else {
+        for(std::size_t sweep=0;sweep<100*n*n;++sweep) {
+            std::size_t p=0,r=1; double largest=0;
+            for(std::size_t i=0;i<n;++i) for(std::size_t j=i+1;j<n;++j)
+                if(std::abs(a[i*n+j])>largest) {largest=std::abs(a[i*n+j]);p=i;r=j;}
+            if(largest<1e-14) {converged=true;break;}
+            rotate(p,r);
         }
     }
     if(!converged) throw Error(ExitCode::numerical,"Substitution eigensystem did not converge");
@@ -383,10 +399,10 @@ void initialize_free_rate(const Model& model,SubstitutionParameters& parameters)
 }
 
 Substitution make_substitution(const Model& model,Datatype datatype,const SubstitutionParameters& p) {
-    if(datatype==Datatype::codon) unsupported("Codon sequence likelihood is not implemented");
     if(datatype==Datatype::aa&&!model.frequencies.empty()) unsupported("AA +F/+FO frequency modifiers are not implemented");
     Substitution s;
-    if(datatype==Datatype::aa) {
+    if(datatype==Datatype::codon) detail::build_codon_generator(s,model,p);
+    else if(datatype==Datatype::aa) {
         if(model.base!="LG"&&model.base!="WAG") unsupported("AA likelihood implements LG and WAG only");
         const auto& f=model.base=="LG"?detail::lg_frequencies:detail::wag_frequencies;
         const auto& r=model.base=="LG"?detail::lg_exchangeabilities:detail::wag_exchangeabilities;
@@ -432,6 +448,7 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
     double mean=0;
     const auto n=s.states;
     for(std::size_t i=0;i<n;++i) {for(std::size_t j=0;j<n;++j) if(i!=j) s.q[i*n+i]-=s.q[i*n+j];mean-=s.frequencies[i]*s.q[i*n+i];}
+    if(!(mean>0 && std::isfinite(mean))) invalid("Mean substitution rate is outside numeric range");
     for(double& x:s.q) x/=mean;
     s.rates={1};s.weights={1};
     if(model.asrv=="gamma") {
@@ -662,11 +679,12 @@ struct SequenceLikelihood::Impl {
     bool compact_tip(NodeId id) const {
         return compact_native_tips&&native_tip_rows[id];
     }
-    std::array<double,400> left_basis{},right_basis{};
+    std::vector<double> left_basis,right_basis;
     std::uint64_t basis_token=0;
     void prepare_basis() {
         if(basis_token==model_token) return;
         const auto n=substitution.states;
+        left_basis.resize(n*n);right_basis.resize(n*n);
         for(unsigned i=0;i<n;++i) for(unsigned k=0;k<n;++k) {
             const double root=std::sqrt(substitution.frequencies[i]);
             left_basis[i*n+k]=substitution.eigenvectors[i*n+k]/root;
@@ -1255,7 +1273,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
             const auto& matrices=impl_->native_matrices;
             const auto& partial=impl_->native_partials;
             const auto& scales=impl_->native_scales;
-            std::array<double,20> recomputed{};const double* outside=nullptr;double log_scale=0;NodeId parent=tree.root;
+            std::array<double,61> recomputed{};const double* outside=nullptr;double log_scale=0;NodeId parent=tree.root;
             if(impl_->incremental) {
                 // Messages stay immutable while this profile is assembled. Read
                 // their state values directly instead of allocating per pattern.
@@ -1268,7 +1286,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
                 log_scale+=scales[sibling][k]+normalize(recomputed.data());
             };
             if(!impl_->incremental) for(auto child:path) {
-                through_sibling(child);std::array<double,20> next{};for(unsigned j=0;j<n;++j) for(unsigned i=0;i<n;++i) next[j]+=recomputed[i]*matrices[child][cat*(n*n)+i*n+j];
+                through_sibling(child);std::array<double,61> next{};for(unsigned j=0;j<n;++j) for(unsigned i=0;i<n;++i) next[j]+=recomputed[i]*matrices[child][cat*(n*n)+i*n+j];
                 recomputed=std::move(next);log_scale+=normalize(recomputed.data());parent=child;
             }
             if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
