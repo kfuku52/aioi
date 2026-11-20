@@ -1,0 +1,114 @@
+{
+  "statuses": {
+    "returned": {
+      "ok": 96
+    },
+    "true_tree": {
+      "ok": 96
+    },
+    "plus_origin": {
+      "ok": 89,
+      "zero_origin_likelihood": 7
+    }
+  },
+  "n_with_T1": 96,
+  "joint_n": 89,
+  "all_returned": {
+    "total": {
+      "S": 397,
+      "T": 129
+    },
+    "hits": {
+      "S": 163,
+      "T": 2
+    }
+  },
+  "joint": {
+    "returned": {
+      "hits": {
+        "S": 157,
+        "T": 2
+      },
+      "total": {
+        "S": 374,
+        "T": 121
+      }
+    },
+    "true_tree": {
+      "hits": {
+        "S": 160,
+        "T": 1
+      },
+      "total": {
+        "S": 374,
+        "T": 121
+      }
+    },
+    "plus_origin": {
+      "hits": {
+        "S": 185,
+        "T": 4
+      },
+      "total": {
+        "S": 374,
+        "T": 121
+      }
+    }
+  },
+  "mask": {
+    "n": 100,
+    "statuses": {
+      "ok": 100
+    },
+    "observed_to_physical": {
+      "n": 100,
+      "baseline_counts": [
+        209,
+        244,
+        200
+      ],
+      "candidate_counts": [
+        158,
+        147,
+        251
+      ],
+      "precision": {
+        "baseline": 0.4613686534216336,
+        "candidate": 0.5180327868852459,
+        "change": 0.05666413346361232,
+        "ci": [
+          0.02458819992095992,
+          0.09083469013700331
+        ]
+      },
+      "recall": {
+        "baseline": 0.511002444987775,
+        "candidate": 0.3863080684596577,
+        "change": -0.12469437652811732,
+        "ci": [
+          -0.16312150055991043,
+          -0.08980506863908191
+        ]
+      },
+      "f1": {
+        "baseline": 0.48491879350348027,
+        "candidate": 0.4425770308123249,
+        "change": -0.04234176269115536,
+        "ci": [
+          -0.07641709613436139,
+          -0.009688351546934995
+        ]
+      }
+    },
+    "masked_only": [
+      102,
+      86
+    ],
+    "physical_truth": 409,
+    "masked_truth": 198,
+    "observed_copies": 1387,
+    "original_copies": 1730,
+    "analytic_expected": 0.5,
+    "analytic_sampled": 0.4921875
+  }
+}

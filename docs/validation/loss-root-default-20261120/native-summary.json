@@ -1,0 +1,61 @@
+{
+  "families": 600,
+  "binary": {
+    "available": true,
+    "path": "/opt/benchmark/user/.cache/aioi/loss-root-mixture-20261120/build/aioi",
+    "executable_sha256": "e8d5d56fc5e47394328bf30a5e7d84d44778c3569ea3d8ea488d52dd238c2d8d",
+    "libraries": {
+      "/opt/benchmark/user/.cache/aioi/loss-root-mixture-20261120/build/lib/libhmsbeagle-cpu.41.so": "2f3e3169f4cfd31fae0e98af34920a20c62f022b8a1fcc2149e99c51c40391d9",
+      "/opt/benchmark/user/.cache/aioi/loss-root-mixture-20261120/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "modes": {
+    "fixed": {
+      "statuses": {
+        "success": 600
+      },
+      "counts": [
+        913,
+        164,
+        510
+      ],
+      "median_resources": {
+        "wall": 1.4749719165,
+        "cpu": 1.3876214999999998,
+        "rss": 14450688.0
+      },
+      "total_wall_seconds": 1040.186053793
+    },
+    "mixed": {
+      "statuses": {
+        "success": 600
+      },
+      "counts": [
+        913,
+        147,
+        510
+      ],
+      "median_resources": {
+        "wall": 1.4677950835,
+        "cpu": 1.3934755,
+        "rss": 14458880.0
+      },
+      "total_wall_seconds": 1047.821615907
+    }
+  },
+  "protocol_sha256": "d9b4f08dcac86e97fab28c4e6fa11e1c210af2fed1f8f0849e838fd414209e1d",
+  "rows_sha256": "366a68dafc148626b1541d1fcd783789d2be230de4dec351acf119f795c54049",
+  "design_sha256": "638fb2dc8aab2b87d0e681f6a4e51795a324d708d5258b23e5ea664c49beae30",
+  "runner_sha256": "c6e90b2d91015f69c7d3bb7c484490d66e2ddb96e2b97f03ca2960af4fe2c08f"
+}

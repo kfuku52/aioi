@@ -1,0 +1,29 @@
+{
+  "started": "2026-11-20T03:43:08.674000+00:00",
+  "machine": "macOS-27.0.1-arm64-arm-64bit",
+  "processor": "Apple M2 Max",
+  "ram_bytes": 68719476736,
+  "workers": 8,
+  "env": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "warmup": "ind-undated_forward-DL-014",
+  "search_sha256": "aea37b09632eb950f19de9f2e88e9c4eca8430dd970913f6cf2366c51823f884",
+  "probe_sha256": "d210e161eeef7a5852b6ab9476177ec3c174e504c36c59895f3b3bcc2cc65c4a",
+  "protocol_sha256": "df36ba21a9654fb04a1fa05e22f7d279059aa73f7570e61676c92839460415bb",
+  "input_sha256": "c116486d1b13136fedcdde30dea676c1aeeb55b4a4e67b03f6079ae5484ea8cc",
+  "source_sha256": {
+    "resource-design.md": "c6aedf292dedfcd25f50a5efbfcde13489b09ec677518208bccf75ef7bcf94f8",
+    "resources.py": "85389e1959b2d13a2d4b1b7447456579ce4c91dd800296260762488fcad35ac6",
+    "resource_support.cpp": "c087c51d929a87de7d7bb8cff192d58e4e072c5a644701b39afd97ee7d7a365f",
+    "probe.cpp": "abc60d4d94be9344f0fd03c70f43df88b88239b5ec5eeb536e456fbc194800c2"
+  },
+  "batch_elapsed": 280.86629316599283,
+  "finished": "2026-11-20T03:47:49.560236+00:00",
+  "statuses": {
+    "success": 1200
+  },
+  "measurement_sha256": "6d8a2cfe7a013d58cf7c640676361139f28232ae6109e2deb048ec84c2c17c27"
+}

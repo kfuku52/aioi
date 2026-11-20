@@ -1,0 +1,35 @@
+{
+  "sampler": {
+    "draws": 32768,
+    "exact": [
+      0.24355971896955497,
+      0.0022091584487033966
+    ],
+    "empirical": [
+      0.24066162109375,
+      0.00250244140625
+    ]
+  },
+  "baseline_family_scores_verified": 1200,
+  "matched_selection_pairs": 128,
+  "oracle_status": {
+    "success": 392,
+    "inadmissible": 8
+  },
+  "probe_sha256": "8427a720a613775cdf17515b418f80da194d5c01709b0beedbd2a057b2bdaf09",
+  "archive_sha256": {
+    "manuscript-length-20261119/inputs.json.gz": "ffcfb3323768db99f7e5674d76150e54ec9cd7cc6b27d28bc9e34a33b43a08d8",
+    "manuscript-length-20261119/results.jsonl.gz": "445d18049f14bb8c4819cef0472699e11eea0094ae8c06b223e193e456e4eb72",
+    "manuscript-length-20261119/protocol.json": "82be4a4dadda1f964bbb7da3dc1ebc8b8fc7d2b4d5729e4573abc40f1db90d66",
+    "manuscript-confirmation-20261119/protocol.json": "df36ba21a9654fb04a1fa05e22f7d279059aa73f7570e61676c92839460415bb",
+    "manuscript-confirmation-20261119/inputs.jsonl.gz": "c116486d1b13136fedcdde30dea676c1aeeb55b4a4e67b03f6079ae5484ea8cc",
+    "manuscript-confirmation-20261119/family-metrics.csv.gz": "329f1500ec78dd3763a978d4ae35a5214a92ef64c3f9392b3dd3a125b4303871"
+  },
+  "inventories": {
+    "confirmation-audit.jsonl.gz": "e23077c785d3a3d52cdde5d46366f69540d92c25ea27f2e349086a5d42564f74",
+    "confirmation.jsonl.gz": "2ae7cd99a1303a6cda263fe132286722cfa66bcf7b9976ff67522ed73b67583e",
+    "development.jsonl.gz": "4b1d9b703a15aab7fb1fbbae656149a73835bb8cf541f10fb707ae2de6154b08",
+    "selection-audit.jsonl.gz": "68885e1480f7d67b0d6c5e37f8c2435a61884dbacf61d5bf330bb1a405fcbb3e",
+    "selection.jsonl.gz": "1430d439f7e2e29c605bf1d9608a1c6f3459e196764877c5173ac6fac8e8b3e7"
+  }
+}

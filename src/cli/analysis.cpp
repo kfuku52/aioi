@@ -26,7 +26,8 @@ namespace aioi {
 namespace {
 std::string number(double x) {if(!std::isfinite(x)) return "null";std::ostringstream out;out<<std::setprecision(17)<<x;return out.str();}
 std::string array(const std::vector<double>& a) {std::string out="[";for(std::size_t i=0;i<a.size();++i) {if(i) out+=",";out+=number(a[i]);}return out+"]";}
-std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting) {
+std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,double eta,bool mad_rooting,
+                              bool emit_diagnostics,LossRootWeights* loss_weights) {
     TimingScope timing(TimingPhase::root_diagnostics);
     RootInsideReuse reuse(&dtl,tree);
     std::optional<detail::MadRootWeights> mad_weights;
@@ -53,12 +54,19 @@ std::string conditional_roots(const Tree& tree,const ReconciliationBackend& dtl,
         const bool returned=ends==chosen ||
             (ends.size()==2 && chosen.size()==2 && ends[0]==chosen[1] && ends[1]==chosen[0]);
         const double weight=std::exp(logits[i]-peak)/total;
+        if(loss_weights) {
+            const auto edge=ends.empty()?std::pair{candidate.root,candidate.root}:
+                std::pair<NodeId,NodeId>(std::minmax(ends[0],ends[1]));
+            loss_weights->emplace(edge,weight);
+        }
+        if(!emit_diagnostics) {++i;continue;}
         if(weight>0) entropy-=weight*std::log(weight);if(returned) chosen_weight+=weight;
         if(i) items<<",";
         items<<"{\"gene_tree_newick\":"<<json_string(canonical_newick(emitted.tree(),false))<<",\"log_reconciliation\":"<<number(likelihoods[i]);
         if(mad_weights) items<<",\"log_mad_root_weight\":"<<number(mad_weights->log_weight(emitted.tree()));
         items<<",\"weight\":"<<number(weight)<<",\"returned_root\":"<<(returned?"true":"false")<<"}";++i;
     }
+    if(!emit_diagnostics) return "null";
     const std::string kind=mad_rooting?"mad_root_weights":"equal_root_weights";
     return "{\"kind\":\"conditional_on_returned_unrooted_tree_and_fixed_fitted_parameters_"+kind+"\",\"parameter_uncertainty_integrated\":false,\"is_bootstrap_support\":false,\"diagnostic_evaluations\":"+std::to_string(likelihoods.size())+",\"returned_root_weight\":"+number(chosen_weight)+",\"entropy\":"+number(entropy)+",\"normalized_entropy\":"+number(likelihoods.size()>1?entropy/std::log(likelihoods.size()):0)+",\"roots\":["+items.str()+"]}";
 }
@@ -156,6 +164,13 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     if(options.event_decision.mode=="marginal"&&!reconciliation_has_x1(report.reconciliation)) unsupported("Marginal event refit requires DLX/DTLX");
     if(events_enabled&&options.traceback_mode=="off") unsupported("Event inference requires explicit viterbi_derivation traceback");
     auto supplied=[&](const std::string& name) {return std::find(options.arguments.begin(),options.arguments.end(),name)!=options.arguments.end();};
+    const bool loss_model = report.reconciliation=="DTLX" && constant_undated;
+    if (((supplied("--event-support") && options.supported_events!=SupportedEvents::off) ||
+         supplied("--support-roots") || supplied("--loss-support-roots") ||
+         supplied("--support-seed") || supplied("--loss-support-seed") ||
+         ((supplied("--support-draws") || supplied("--loss-support-draws")) && options.loss_support_draws))
+        && (!loss_model || options.memory_limit || !options.loss_support_draws))
+        unsupported("Event and loss sampling controls require constant undated DTLX with positive draws and without --memory-limit");
     for(const std::string name:{"--root-cache-mib","--inside-cache-mib"})
         if(supplied(name)&&report.reconciliation=="none") unsupported(name+" requires DL, DLX, DTL or DTLX");
     if(!infer) {
@@ -466,8 +481,17 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     const auto cache_stats=dtl?dtl->cache_statistics():ReconciliationCacheStatistics{};
     const bool feasible=std::isfinite(result.score.objective);
     if(progress) progress->analysis_state("root_support",result);
-    const auto root_support=options.root_support&&final_dtl&&feasible
-        ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting):"null";
+    LossRootWeights loss_weights;
+    const bool mix_losses = loss_model && options.mix_loss_roots && options.loss_support_draws &&
+        !options.memory_limit && feasible;
+    const bool event_possible=options.supported_events!=SupportedEvents::off &&
+        (parameters.duplication>0 || eta>0 || (options.supported_events==SupportedEvents::dtx && parameters.transfer>0));
+    const bool need_weights = mix_losses && report.species_tree.nodes.size()<=2048 && (event_possible || parameters.loss>0 ||
+        std::any_of(report.quality.species.begin(),report.quality.species.end(),
+            [](const auto& entry){return entry.second.detection!=1;}));
+    const auto root_support=(options.root_support || need_weights) && final_dtl && feasible
+        ?conditional_roots(result.tree,*final_dtl,eta,options.search.mad_rooting,options.root_support,
+                           need_weights ? &loss_weights : nullptr):"null";
     const int code=!feasible?4:result.budget_exhausted?6:0;
     if(options.local_msc=="diagnostic"&&!local_guide) prepare_guide();
     const auto local_diagnostics=local_guide?local_guide->diagnostics(result.tree,options.local_msc=="off"?"eta-"+options.msc_eta:options.local_msc):"null";
@@ -502,6 +526,41 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     // dense verifier. Release it before allocating perturbed rate diagnostics;
     // keep those diagnostics on the original optimized backend as before.
     final_dtl.reset();
+    Json loss_support,event_support;
+    if (report.reconciliation=="DTLX") {
+        const Json disabled=Json::Object{{"status",std::string("disabled")}};
+        event_support=disabled;
+        if (!options.loss_support_draws) loss_support=disabled;
+        else if (!loss_model || options.memory_limit || !feasible) {
+            const std::string reason = !loss_model ? "requires_constant_undated_DTLX" :
+                options.memory_limit ? "sampling_workspace_outside_memory_plan" : "infeasible_fitted_state";
+            loss_support=Json::Object{{"status",std::string("unavailable")},{"reason",reason}};
+            if (options.supported_events!=SupportedEvents::off) event_support=loss_support;
+        } else {
+            if(progress) progress->analysis_state("observable_loss_support",result);
+            try {
+                const auto mapping=parse_mapping(read_text(options.input.mapping));
+                const bool conditioned=options.input.ascertainment=="at-least-one";
+                auto reports=observable_support(report.species_tree,report.quality,mapping,
+                    parameters,options.input.origin,conditioned,result.tree,eta,options.loss_support_draws,
+                    options.loss_support_seed,mix_losses ? &loss_weights : nullptr,options.search.mad_rooting,
+                    options.supported_events);
+                loss_support=std::move(reports.losses);
+                event_support=std::move(reports.events);
+            } catch (const Error& e) {
+                if (e.code()!=ExitCode::resource) throw;
+                loss_support=Json::Object{{"status",std::string("unavailable")},{"reason",std::string(e.what())}};
+                if (options.supported_events!=SupportedEvents::off) event_support=loss_support;
+                // An analytically empty loss report remains valid even when event sampling hit a limit.
+                if (event_possible && parameters.loss==0 && std::all_of(report.quality.species.begin(),
+                    report.quality.species.end(),[](const auto& entry){return entry.second.detection==1;}))
+                    loss_support=observable_support(report.species_tree,report.quality,{},parameters,options.input.origin,
+                        options.input.ascertainment=="at-least-one",result.tree,eta,options.loss_support_draws,
+                        options.loss_support_seed,mix_losses ? &loss_weights : nullptr,options.search.mad_rooting,
+                        SupportedEvents::off).losses;
+            }
+        }
+    }
     if(progress) progress->analysis_state("parameter_diagnostics",result);
     const auto parameter_diagnostics=estimator?estimator->diagnostics(result.tree):"null";
     const auto seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
@@ -533,7 +592,10 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     out<<",\"seed_diagnostics\":"<<seed_diagnostics<<",\"dtlx_initialization\":"<<dtlx_initialization<<",\"parameter_diagnostics\":"<<parameter_diagnostics<<",\"root_support\":"<<root_support<<",\"local_msc\":"<<local_diagnostics<<",\"msc_eta\":"<<eta_diagnostics<<",\"local_msc_profile_seconds\":"<<local_profile_seconds<<",\"warnings\":[\"Bounded local ML/branch optimization and heuristic NNI/SPR/root search; a global optimum is not certified.\",\"Undated DL/DLX/DTL/DTLX representative traceback is opt-in; histories marginalize nonobserved sides and are not posterior support. Checkpoint/resume and the full inference output contract remain pending.\",\"Candidate refinement uses joint/sequence/reconciliation/exploratory shortlists. Conditional parameter slices hold other values fixed and are not confidence intervals.\"";
     if(eta_guided) out<<","<<json_string("Local MSC eta anchor is a single-edge surrogate, not an exact X1 projection or ILS rate. Regularization is an explicit data-dependent empirical penalty, not a posterior or independent likelihood.");
     for(const auto& warning:report.warnings) if(warning.find("M0")==std::string::npos) out<<","<<json_string(warning);
-    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<representative<<",\"reconciliation_document\":"<<document<<"}"<<traceback<<"}\n";
+    out<<"],\"substitution_Q\":"<<array(substitution.q)<<",\"outputs\":{\"gene_tree_newick\":"<<json_string(canonical_newick(result.tree))<<",\"latent_tree\":"<<latent<<",\"representative_reconciliation\":"<<representative<<",\"reconciliation_document\":"<<document;
+    if (!event_support.null()) out<<",\"observable_event_support\":"<<event_support.dump();
+    if (!loss_support.null()) out<<",\"observable_loss_support\":"<<loss_support.dump();
+    out<<"}"<<traceback<<"}\n";
     auto record=out.str();
     if(dtl&&feasible&&report.dtl_mode=="undated"&&report.undated_branch_model=="constant") {auto state=fixed_history_state(report.species_tree,result.tree,report.quality,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",eta,report.reconciliation,result.score.reconciliation,report.species_units);record.erase(record.size()-2);record+=",\"reconciliation_state\":"+state.dump()+",\"reconciliation_state_sha256\":"+json_string(sha256(state.dump()))+"}\n";}
     if(options.prefix) {

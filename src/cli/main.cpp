@@ -47,6 +47,8 @@ Usage:
              [--local-msc-windows 16]
              [--msc-eta off|proposal|regularized] [--msc-eta-strength 16]
              [--x-penalty NONNEGATIVE]
+             [--event-support dx|dtx|off] [--support-roots mixed|fixed]
+             [--support-draws 256] [--support-seed 0]
              [--event-inference off|conditional|marginal]
              [--event-draws 512] [--event-refit-rounds 1] [--event-seed 0]
              [--event-decoder viterbi|sampled] [--event-candidates 128] [--event-x-beta 1]
@@ -95,6 +97,10 @@ The initial memory policy supports undated analyses without traceback/events/MSC
 JTT/codon likelihoods, AA +F/+FO, +R, MAP priors,
 resume is pending (exit 3). Undated DL/DLX/DTL/DTLX traceback is
 opt-in with --traceback-mode viterbi_derivation and independently re-scored.
+Constant undated DTLX averages loss, duplication and X support over possible roots
+with 256 total draws and a 0.35 threshold. --event-support dtx also includes directed T2;
+off leaves loss calls only. --support-roots fixed uses the returned root.
+--support-draws 0 disables both readouts. --loss-support-{roots,draws,seed} are aliases.
 Output contract is baseline-partial:
 run/diagnostics/gene tree/quality/search, without a full-run completed marker.
 
@@ -113,10 +119,12 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
     aioi::ValidationOptions options;
     std::set<std::string> seen;
     for (int i = 2; i < argc; ++i) {
-        const std::string name = argv[i];
+        std::string name = argv[i];
+        if (name=="--loss-support-roots" || name=="--loss-support-draws" || name=="--loss-support-seed")
+            name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
-        const std::set<std::string> analysis_options{"--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+        const std::set<std::string> analysis_options{"--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
         if(analysis&&name=="--force") {analysis->force=true;continue;}
         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
@@ -156,6 +164,23 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
             }
             else if(name=="--prefix") analysis->prefix=value;
+            else if(name=="--event-support") {
+                if(value=="dx") analysis->supported_events=aioi::SupportedEvents::dx;
+                else if(value=="dtx") analysis->supported_events=aioi::SupportedEvents::dtx;
+                else if(value=="off") analysis->supported_events=aioi::SupportedEvents::off;
+                else aioi::invalid("--event-support must be dx, dtx or off");
+            }
+            else if(name=="--support-roots") {
+                if(value!="mixed" && value!="fixed") aioi::invalid("--support-roots must be mixed or fixed");
+                analysis->mix_loss_roots=value=="mixed";
+            }
+            else if(name=="--support-draws"||name=="--support-seed") {
+                const double n=aioi::parse_number(value,name);
+                const double upper=name=="--support-draws"?65536.:4294967295.;
+                if(n<0||n>upper||std::floor(n)!=n) aioi::invalid(name+" outside its unsigned integer range");
+                if(name=="--support-draws") analysis->loss_support_draws=static_cast<std::size_t>(n);
+                else analysis->loss_support_seed=static_cast<std::uint32_t>(n);
+            }
             else if(name=="--traceback-mode") analysis->traceback_mode=value;
             else if(name=="--memory-limit") analysis->memory_limit=aioi::parse_memory_size(value);
             else if(name=="--profile-timing") analysis->profile_timing=value;

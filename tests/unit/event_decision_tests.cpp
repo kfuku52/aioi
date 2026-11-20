@@ -1,5 +1,7 @@
 #include "aioi/event_decision.hpp"
 #include "aioi/json.hpp"
+#include "aioi/search.hpp"
+#include <algorithm>
 #include <cmath>
 #include <iostream>
 #include <set>
@@ -56,5 +58,59 @@ int main()try{
   for(unsigned axis=0;axis<2;++axis)require(candidates[selected].at("D_T_stability").array()[axis].number()+margin+1e-12>=constraint.at("reference_D_T").array()[axis].number(),"D/T protection violated");
   for(const auto& candidate:candidates)if(candidate.at("stability_feasible").boolean())require(candidate.at("utility").number()<=candidates[selected].at("utility").number()+1e-12,"Constrained utility is not maximal");
  }
+ // With no D/T/L and only A observable, either the root splits with B
+ // undetected or the single gene starts at A. Uniform origins give equal mass.
+ const Tree pair=parse_newick("(A,B);",true), tip=parse_newick("a;",false);
+ QualityResult detection;
+ detection.species["A"].detection=1;
+ detection.species["B"].detection=0;
+ const std::map<std::string,std::string> single{{"a","A"}};
+ const auto half=observable_loss_support(pair,detection,single,{0,0,0},"uniform",true,tip,0,8192,17);
+ const auto& calls=half.at("calls").array();
+ require(!half.at("complete_detection").boolean() && calls.size()==1,"Missing undetected-side boundary");
+ const auto& boundary=calls.front();
+ require(names(boundary.at("gene_clade"))==std::set<std::string>{"a"} &&
+         names(boundary.at("species_clade"))==std::set<std::string>{"B"} &&
+         boundary.at("occurrence").number()==1,"Wrong loss signature");
+ require(std::abs(boundary.at("support").number()-.5)<.025 &&
+         boundary.at("support").number()==boundary.at("votes").number()/8192,"Analytic boundary support disagrees");
+ const auto single_mixture=mixed_root_loss_support(pair,detection,single,{0,0,0},"uniform",true,tip,0,8192,17,
+     {{{tip.root,tip.root},1.0}},false);
+ require(single_mixture.at("calls").dump()==half.at("calls").dump(),"Singleton mixture changed the analytic posterior");
+ // A point mass on an alternative root must draw exactly its fixed-root histories.
+ const auto alternatives=root_candidates(g);
+ for(const auto& selected : alternatives) {
+     LossRootWeights weights;
+     for(const auto& candidate : alternatives) {
+         const auto& ends=candidate.nodes[candidate.root].children;
+         weights[std::minmax(ends[0],ends[1])]=ends==selected.nodes[selected.root].children ? 1.0 : 0.0;
+     }
+     for(const std::size_t budget : {1,137}) {
+         const auto mixture=mixed_root_loss_support(s,q,mapping,{.12,.04,.2},"uniform",true,g,.3,budget,32,weights,false);
+         const auto fixed=observable_loss_support(s,q,mapping,{.12,.04,.2},"uniform",true,selected,.3,budget,32);
+         require(mixture.at("calls").dump()==fixed.at("calls").dump(),"Mixture changed votes at a deterministic root");
+         require(mixture.at("draws_completed").number()==static_cast<double>(budget),"Mixture used wrong total budget");
+     }
+ }
+ detection.species["B"].detection=1;
+ const auto empty=observable_loss_support(pair,detection,single,{0,0,0},"uniform",true,tip,0,256,17);
+ require(empty.at("draws_completed").number()==0 && empty.at("calls").array().empty(),"Complete detection zero-loss shortcut");
+ // With two sampled copies in one species every observed split is a duplication,
+ // even with complete detection and exactly zero loss. The two readouts have
+ // different analytic shortcuts while sharing the sampled histories.
+ const auto both=parse_newick("(a1,a2);",false);
+ const auto only_a=parse_newick("A;",true);
+ QualityResult full; full.species["A"].detection=1;
+ const auto certain=observable_support(only_a,full,{{"a1","A"},{"a2","A"}},{.1,0,0},
+     "uniform",true,both,0,37,19,nullptr,false,SupportedEvents::dx);
+ require(certain.losses.at("draws_completed").number()==0,"Zero loss should be exact");
+ const auto& dc=certain.events.at("calls").array();
+ require(dc.size()==1 && dc[0].at("feature").array()[0].string()=="D" &&
+         dc[0].at("votes").number()==37 && dc[0].at("support").number()==1,
+         "Zero loss suppressed an obligatory duplication");
+ const auto missing=observable_support(pair,detection,single,{0,0,.1},"uniform",true,
+     tip,0,17,32,nullptr,false,SupportedEvents::dtx);
+ require(missing.events.at("calls").array().empty() && missing.events.at("draws_completed").number()==0 &&
+         missing.losses.at("draws_completed").number()==17,"Zero event rates suppressed loss sampling");
  std::cout<<"X signature / expected utility cases=8; sampled histories="<<sampled<<"\n";
 }catch(const std::exception& e){std::cerr<<e.what()<<'\n';return 1;}

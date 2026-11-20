@@ -28,6 +28,10 @@ struct AnalysisOptions {
     // Appended to preserve positional initialization of the legacy fields.
     std::optional<std::size_t> memory_limit;
     bool mad_branch_brent=false;
+    std::size_t loss_support_draws=256;
+    std::uint32_t loss_support_seed=0;
+    bool mix_loss_roots=true;
+    SupportedEvents supported_events=SupportedEvents::dx;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

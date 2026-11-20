@@ -1,0 +1,48 @@
+{
+  "native_root_weight_checks": {
+    "aioi_DTLX": 600,
+    "aioi_DL": 12,
+    "aioi_DLX": 12,
+    "aioi_DTL": 12
+  },
+  "max_weight_difference": 9.547918011776346e-15,
+  "all_replayed_native_DTLX_fixed_calls": 600,
+  "original_spec_files": 21,
+  "source_sha256": {
+    "plot.py": "60a452dcb51a7a4788be2f986250018cb990b2a1b4afaf70e08ea6a0dbd04a6a",
+    "diagnostics.py": "db7fea64ecd1a1195ba494ef0d34920150c49d0a6bb0567ece112f739832ff37",
+    "probe.cpp": "030012df5f1e1d12cfea790b764df5e6d0cdc511d30bd3c183c9c78fac898763",
+    "support.inc": "5b31719415dd4722a713146c97d55292babf0bfdc4d8c15bca99c4f2d9b894b4",
+    "probe_check.py": "5102a230280f0a153add2c2452a8b6220a42f7775e9d2f50c22830b4bc628c90",
+    "inputs.py": "4612b902df24fdcc1514f54f3b0075f0e84ad3a438d1b0a0550d6ad28484762a",
+    "common.py": "6ea5b578c2bc6b7497f7e17d368ba9a67d9bc627713da3d7273fb95cce28ebb0",
+    "search.py": "b7cfac71a6b72b4f5a2e39e6c94d94a5b9ac162ca8c7f352172b07ece5b5c4fa",
+    "oracle.py": "107afb7e8562c4cce77f43e6484b6f4d269c896e631d377c8fcc3fb104f5f467",
+    "design.md": "31c401584732ae511fc930c9f4310a787d2f53dc28a8ff93f39ff241cdf186bd",
+    "verify.py": "78e6c1057be16357a91b3fc8a06e52cfc0307e0697bba5dc7b8d19bae6e1a34d",
+    "confirm.py": "e8e4ce3318a3a681fefa70ccccbf08f44cf41984a4d0d757a2f7258a7094c3a1"
+  },
+  "data_sha256": {
+    "mechanism-families.jsonl.gz": "32360fe672c5f8ae5f3ed515bb0f3049514def3887aafffd36a94de7aed5a82f",
+    "fits-14.jsonl.gz": "adc308a418f9317d2681c2369e2ef600da1e12f9606ce2991acb70609f130269",
+    "fits-02.jsonl.gz": "1cc5d6d28f39e779d5953e997b5cadffdda2b8f2d9a3c6c5bd8a949e5098364b",
+    "fits-03.jsonl.gz": "536b42a98dfc8a7ad8cfc6c319fd1c6eb45f5028c4500d0daf07b317f75217fc",
+    "family-scores.jsonl.gz": "e05b129cb618f189b124e9b18f5c82b76d0d94144b9e695bc8366c674cddc298",
+    "fits-08.jsonl.gz": "b1579d67861075d4178d975a23480d818876810104ccfd425d996117a80987db",
+    "fits-09.jsonl.gz": "d286e8e4470a79bcec5e15b713cf3bc9b079a90329837cb58eaad1e6cd7996e2",
+    "inputs.jsonl.gz": "ed1c9959cc719b74ee1b822985ef7dfea6319e4f4dbc14cf38b69e3405f76994",
+    "mask-families.jsonl.gz": "720e4ff7adef2663cb8212358a400d02e8491f8528edc7344e6933abc301a51f",
+    "fits-05.jsonl.gz": "558ae8f961387578d5fba60a7b65e8872a5dbe490e6668f1f672e2b23f8ff6a4",
+    "fits-04.jsonl.gz": "f88e44184608c2fbc8367420be2993f825a0180c1387cab72c69055236e20365",
+    "fits-12.jsonl.gz": "81868f1a67bceaf95b0ce57f5303c4b54841b59032e9ac7d132087a6a3bc4eb9",
+    "fits-13.jsonl.gz": "208ffd718113ba229f855d0ec994e6c1d9cf4ff465ea0c6c8d0a1544e4e13964",
+    "oracle-families.jsonl.gz": "9c8528afb17b1c69fbd28cf35a207bb8a7e4f9220a62684cf8227a30005bb1fc",
+    "fits-01.jsonl.gz": "19110c3e1232604352fbcf62c719e3a8848f3b38f03fcc823b4375d897bfe89b",
+    "fits-00.jsonl.gz": "c9e4f2813db44e87bbcd23e3790219279bc90c6c5da42515b417eafc8e315843",
+    "fits-11.jsonl.gz": "a9d725766d3163c8929c2b5173fba53cd47aebb5d19a2801cfc819f3c16bd210",
+    "fits-10.jsonl.gz": "3b0bba8cf043105d1623698b302cb63835e7922bb4f12ab05585c49a5e197da9",
+    "fits-06.jsonl.gz": "85723f08dd7d16d0bfdeb5fd91032e3e588086d8d79fddfad49e5ef3f28c8216",
+    "fits-07.jsonl.gz": "d4b8694646591e4fb7b30d7e5d66b56cd5d79e69460053c26076ebe5dc76ece1"
+  },
+  "binary_sha256": "864d3ce3ce564e2e78e37dcc895aeb89bdd1334dbc197ecf99fda912d63c0a6d"
+}

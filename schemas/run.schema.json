@@ -195,7 +195,11 @@
     "warnings": {"type": "array", "items": {"type": "string"}},
     "reconciliation_state": {"$ref": "#/$defs/fixedReconciliationState"},
     "reconciliation_state_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
-    "outputs": {"type": "object"},
+    "outputs": {
+      "type": "object",
+      "properties": {"observable_loss_support": {"$ref": "#/$defs/observableLossSupport"},
+                     "observable_event_support": {"$ref": "#/$defs/observableEventSupport"}}
+    },
     "event_inference": {
       "type": [
         "object",
@@ -380,6 +384,75 @@
   ],
   "dependentRequired": {"reconciliation_state": ["reconciliation_state_sha256"], "reconciliation_state_sha256": ["reconciliation_state"]},
   "$defs": {
+    "observableLossSupport": {
+      "oneOf": [
+        {"type": "object", "properties": {"status": {"const": "disabled"}}, "required": ["status"], "additionalProperties": false},
+        {"type": "object", "properties": {"status": {"const": "unavailable"}, "reason": {"type": "string", "minLength": 1}}, "required": ["status", "reason"], "additionalProperties": false},
+        {
+          "type": "object",
+          "properties": {
+            "status": {"const": "ok"},
+            "conditioning": {"enum": ["returned_rooted_tree_and_fitted_parameters", "unrooted_tree_and_fitted_parameters_equal_root_prior", "unrooted_tree_and_fitted_parameters_mad_root_prior"]},
+            "complete_detection": {"type": "boolean"},
+            "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
+            "threshold": {"const": 0.35},
+            "draws_requested": {"type": "integer", "minimum": 1, "maximum": 65536},
+            "draws_completed": {"type": "integer", "minimum": 0, "maximum": 65536},
+            "calls": {
+              "type": "array", "items": {
+                "type": "object",
+                "properties": {
+                  "gene_clade": {"$ref": "#/$defs/lossClade"},
+                  "species_clade": {"$ref": "#/$defs/lossClade"},
+                  "occurrence": {"type": "integer", "minimum": 1},
+                  "votes": {"type": "integer", "minimum": 1, "maximum": 65536},
+                  "support": {"type": "number", "minimum": 0.35, "maximum": 1}
+                },
+                "required": ["gene_clade", "species_clade", "occurrence", "votes", "support"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["status", "conditioning", "complete_detection", "seed", "threshold", "draws_requested", "draws_completed", "calls"],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "observableEventSupport": {
+      "oneOf": [
+        {"$ref": "#/$defs/observableLossSupport/oneOf/0"},
+        {"$ref": "#/$defs/observableLossSupport/oneOf/1"},
+        {
+          "type": "object",
+          "required": ["status", "conditioning", "kinds", "seed", "threshold", "draws_requested", "draws_completed", "calls"],
+          "properties": {
+            "status": {"const": "ok"},
+            "conditioning": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/conditioning"},
+            "kinds": {"enum": ["DX", "DT2X"]},
+            "seed": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/seed"},
+            "threshold": {"const": 0.35},
+            "draws_requested": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/draws_requested"},
+            "draws_completed": {"$ref": "#/$defs/observableLossSupport/oneOf/2/properties/draws_completed"},
+            "calls": {"type": "array", "items": {
+              "type": "object", "required": ["feature", "votes", "support"], "additionalProperties": false,
+              "properties": {
+                "votes": {"type": "integer", "minimum": 1, "maximum": 65536},
+                "support": {"type": "number", "minimum": 0.35, "maximum": 1},
+                "feature": {"oneOf": [
+                  {"type": "array", "minItems": 3, "maxItems": 3, "prefixItems": [
+                    {"const": "D"}, {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/lossClade"}},
+                    {"$ref": "#/$defs/lossClade"}]},
+                  {"type": "array", "minItems": 5, "maxItems": 5, "prefixItems": [{"enum": ["T2", "X"]}],
+                   "items": {"$ref": "#/$defs/lossClade"}}
+                ]}
+              }
+            }}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "lossClade": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
     "fixedReconciliationState": {"type": "object", "properties": {"kind": {"const": "fixed_reconciliation_state"}, "schema_version": {"const": "0.1.0"}, "species_tree": {"type": "string", "minLength": 1}, "gene_tree": {"type": "string", "minLength": 1}, "mapping": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}}, "detection": {"type": "object", "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}}, "duplication": {"type": "number", "minimum": 0}, "transfer": {"type": "number", "minimum": 0}, "loss": {"type": "number", "minimum": 0}, "eta": {"type": "number", "minimum": 0, "maximum": 1}, "origin": {"enum": ["uniform", "crown"]}, "ascertainment": {"type": "boolean"}, "model": {"enum": ["DL", "DLX", "DTL", "DTLX"]}, "log_reconciliation": {"type": "number"}, "species_units": {"enum": ["topology", "coalescent", "time"]}}, "additionalProperties": false, "required": ["kind", "schema_version", "species_tree", "gene_tree", "mapping", "detection", "duplication", "transfer", "loss", "eta", "origin", "ascertainment", "model", "log_reconciliation", "species_units"]},
     "inputFile": {
       "type": "object",

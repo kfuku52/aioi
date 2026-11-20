@@ -1,0 +1,23 @@
+{
+  "n": 600,
+  "master": 1460000000,
+  "design_sha256": "9fe7997bf13e1c71f376b2705c6aeee15d4ac4d675b745de6d007a59624c159d",
+  "input_sha256": "ecc9b597034419907fbb46998b66614e60197444339058a5269e0e1f313b6642",
+  "source_sha256": "9e047c881097fc0745ab528cbe3131e2d00ad26c464a7b76091510ee18018a84",
+  "generator_sha256": "cd6e27a7a0373362902cec7ed02041c6b8d0f4e9b2007b9c53754317807807a9",
+  "reference_protocol_sha256": "d9b4f08dcac86e97fab28c4e6fa11e1c210af2fed1f8f0849e838fd414209e1d",
+  "cfg": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/rf-power-20261027-v1/feasibility-inputs",
+        "select": "all",
+        "namespace": "feasibility"
+      }
+    ],
+    "budget_seconds": 120,
+    "aioi_total_cap": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0
+  }
+}

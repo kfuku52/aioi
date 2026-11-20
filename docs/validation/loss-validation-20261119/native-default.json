@@ -1,0 +1,77 @@
+{
+  "families": 1200,
+  "statuses": {
+    "success": 1200
+  },
+  "workers": 8,
+  "binary_sha256": "864d3ce3ce564e2e78e37dcc895aeb89bdd1334dbc197ecf99fda912d63c0a6d",
+  "rows_sha256": "4898e055635d7b333c7269d4d78a4b4232068b1965ecffc65932a04495bd6f98",
+  "protocol_sha256": "df36ba21a9654fb04a1fa05e22f7d279059aa73f7570e61676c92839460415bb",
+  "original_votes_sha256": "2ae7cd99a1303a6cda263fe132286722cfa66bcf7b9976ff67522ed73b67583e",
+  "machine": "macOS-27.0.1-arm64-arm-64bit",
+  "archived_seed_matches": 1200,
+  "loss": {
+    "n": 1200,
+    "baseline_counts": [
+      1788,
+      317,
+      1102
+    ],
+    "candidate_counts": [
+      1827,
+      311,
+      1063
+    ],
+    "precision": {
+      "baseline": 0.8494061757719715,
+      "candidate": 0.8545369504209541,
+      "change": 0.0051307746489825945,
+      "ci": [
+        -0.004552181965622631,
+        0.014735199409645926
+      ]
+    },
+    "recall": {
+      "baseline": 0.6186851211072665,
+      "candidate": 0.6321799307958478,
+      "change": 0.0134948096885813,
+      "ci": [
+        0.0070246921291736404,
+        0.020275786503894746
+      ]
+    },
+    "f1": {
+      "baseline": 0.715915915915916,
+      "candidate": 0.7267303102625299,
+      "change": 0.01081439434661391,
+      "ci": [
+        0.00466033705305936,
+        0.016984088028595846
+      ]
+    }
+  },
+  "cost": {
+    "wall": {
+      "off_median": 1.3808310625,
+      "default_median": 1.3879563955,
+      "paired_median_delta": 0.008846812500000079,
+      "paired_median_ratio": 1.0064510963909656,
+      "aggregate_ratio": 1.0065374096891357
+    },
+    "cpu": {
+      "off_median": 1.3411735,
+      "default_median": 1.34945,
+      "paired_median_delta": 0.009162500000000018,
+      "paired_median_ratio": 1.0067810754550244,
+      "aggregate_ratio": 1.0064257984926757
+    },
+    "rss": {
+      "off_median": 13.953125,
+      "default_median": 14.0,
+      "paired_median_delta": 0.09375,
+      "paired_median_ratio": 1.006578947368421,
+      "aggregate_ratio": 1.0063035906296238
+    }
+  },
+  "accuracy_gate_passed": true
+}

@@ -1,0 +1,76 @@
+{
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/loss-default-20261120/build/aioi",
+      "executable_sha256": "864d3ce3ce564e2e78e37dcc895aeb89bdd1334dbc197ecf99fda912d63c0a6d",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/loss-default-20261120/build/lib/libhmsbeagle-cpu.41.so": "0185e3417eafb19c4e1a604e35652ed09b436a8322d29a745b8c822154a49b4c",
+        "/opt/benchmark/user/.cache/aioi/loss-default-20261120/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+      "libraries": {}
+    }
+  },
+  "cfg": {
+    "sources": [
+      {
+        "directory": "/opt/benchmark/user/worktrees/snapshot/aioi/benchmarks/results/rf-power-20261027-v1/feasibility-inputs",
+        "select": "all",
+        "namespace": "feasibility"
+      }
+    ],
+    "budget_seconds": 120,
+    "aioi_total_cap": 10000000,
+    "aioi_max_rounds": 1000,
+    "spr_radius": 5,
+    "seed": 0
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "methods": [
+    "GeneRax_DL",
+    "GeneRax_DTL",
+    "aioi_DL",
+    "aioi_DLX",
+    "aioi_DTL",
+    "aioi_DTLX"
+  ],
+  "engine_version": "0.1.35-dev",
+  "input_sha256": "ed1c9959cc719b74ee1b822985ef7dfea6319e4f4dbc14cf38b69e3405f76994",
+  "prior_input_sha256": "c116486d1b13136fedcdde30dea676c1aeeb55b4a4e67b03f6079ae5484ea8cc",
+  "design_sha256": "31c401584732ae511fc930c9f4310a787d2f53dc28a8ff93f39ff241cdf186bd",
+  "generator_sha256": "cd6e27a7a0373362902cec7ed02041c6b8d0f4e9b2007b9c53754317807807a9",
+  "source_hashes": {
+    "rf_power_generate.py": "a9f5b6804a3c3e211ca822a179055938d37dc4e4b75922e0f10bebc2a4c24b34",
+    "dtlx_generate.py": "3658c063103adcffe27a86e35d6512df003cac3fffac8726a17287549d36d819",
+    "event_confidence_study.py": "b930db335ed7adfebde4dee9513c48db44e6d59456b7020f086738acb6af8493",
+    "trees.py": "91042db69ada923b89c21788f2e5851318fedda84cf77581348d3e4e4e7c6943",
+    "event_accuracy.py": "073664b47050c05403a60ead5d174aee6ffc89e9c0326588d580f7b762806e71",
+    "fair_compare.py": "44d3303fa70d8978b842285ae211caa26e5323103646763e68260c739a1ca049",
+    "latest_six_refresh.py": "20524c67d67da61b5dbd7d52daf590dfff316c2a4edeced3dd6e4daaeea6c5d3"
+  },
+  "versions": {
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "asymmetree": "2.3.2",
+    "tralda": "2.0.3",
+    "dendropy": "5.1.3",
+    "msprime": "1.4.4",
+    "tskit": "1.0.4"
+  },
+  "n": 600
+}

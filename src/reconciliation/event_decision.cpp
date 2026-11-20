@@ -35,6 +35,8 @@ struct Primitive {
 using DaughterSplit = std::pair<Labels, Labels>;
 enum class SplitEvent { duplication, transfer, speciation };
 using DrawSplits = std::map<DaughterSplit, SplitEvent>;
+using LossBoundary = std::pair<Labels, NodeId>;
+using DrawLosses = std::map<LossBoundary, unsigned>;
 
 struct Expr {bool join=false;NodeId node=absent_node;std::size_t a=0,b=0;Inside value;Labels genes;};
 struct Sampler {
@@ -42,6 +44,8 @@ struct Sampler {
  std::vector<Expr> expr;std::map<NodeId,std::size_t> fs;std::map<std::pair<std::size_t,std::size_t>,std::size_t> bs;
  std::mt19937_64& rng;std::size_t steps=0;
  DrawSplits* split_events=nullptr;
+ DrawLosses* loss_events=nullptr;
+ SupportedEvents alongside_losses=SupportedEvents::off;
  History* materialized=nullptr;std::vector<Labels> materialized_genes;
  Sampler(const Tree& tree,const UndatedDtl& kernel,const Primitive& primitive,double x,std::mt19937_64& random):g(tree),k(kernel),p(primitive),eta(x),rng(random){auto id=F(g.root);const auto a=k.log_probability(expr[id].value),b=k.evaluate(g,eta).log_unconditional;if(std::abs(a-b)>1e-8||!std::isfinite(a))throw Error(ExitCode::numerical,"Posterior expression sum differs from native likelihood");}
  void account(){if(expr.size()>8000000/p.s.nodes.size())throw Error(ExitCode::resource,"Event decision expression ceiling exceeded");}
@@ -62,20 +66,27 @@ struct Sampler {
  std::size_t choose(const std::vector<double>& logweights){double peak=*std::max_element(logweights.begin(),logweights.end());if(!std::isfinite(peak))throw Error(ExitCode::numerical,"Empty event posterior choice");
   double total=0;for(auto x:logweights)total+=std::exp(x-peak);double u=std::generate_canonical<double,53>(rng)*total;
   for(std::size_t j=0;j<logweights.size();++j){u-=std::exp(logweights[j]-peak);if(u<=0&&std::isfinite(logweights[j]))return j;}for(std::size_t j=logweights.size();j-->0;)if(std::isfinite(logweights[j]))return j;throw Error(ExitCode::numerical,"Invalid event posterior draw");}
- NodeId sample(std::size_t id,NodeId state,std::set<std::string>& events,NodeId gene=absent_node){
+ NodeId sample(std::size_t id,NodeId state,std::set<std::string>& events,NodeId gene=absent_node,std::size_t depth=0){
+  if(loss_events && depth>=512) throw Error(ExitCode::resource,"Loss-support sampling recursion limit reached");
   if(++steps>100000)throw Error(ExitCode::resource,"Event posterior path ceiling exceeded; no draws discarded");
+  const auto collect=loss_events ? alongside_losses : SupportedEvents::dtx;
   const Expr current=expr[id]; // F/B insertion may grow expr during descent.
   if(!current.join&&!g.nodes[current.node].leaf()){
-   const auto c=g.nodes[current.node].children;const auto base=B(F(c[0]),F(c[1]));std::vector<double> weights,factors;std::vector<std::size_t> choices;std::vector<std::string> marks;std::vector<HistoryBlock> blocks;
-   auto add=[&](double w,std::size_t e,std::string mark,HistoryBlock block=HistoryBlock{}){weights.push_back(lp(w)+value(e,state));factors.push_back(w);choices.push_back(e);marks.push_back(std::move(mark));blocks.push_back(block);};
-   add((!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1,base,"");
+   const auto c=g.nodes[current.node].children;const auto base=B(F(c[0]),F(c[1]));std::vector<double> weights,factors;std::vector<std::size_t> choices;std::vector<HistoryBlock> blocks;
+   auto add=[&](double w,std::size_t e,HistoryBlock block=HistoryBlock{}){weights.push_back(lp(w)+value(e,state));factors.push_back(w);choices.push_back(e);blocks.push_back(block);};
+   add((!g.nodes[c[0]].leaf()||!g.nodes[c[1]].leaf())?1-eta:1,base);
    if(eta>0)for(unsigned side=0;side<2;++side){auto ab=c[side],other=c[1-side];if(g.nodes[ab].leaf())continue;auto ac=g.nodes[ab].children;
     for(unsigned r=0;r<2;++r){auto first=F(ac[r]),last=F(ac[1-r]),third=F(other);auto inner=B(first,third),outer=B(inner,last);
-     add(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf()))),outer,feature("X",{labels(current.genes),labels(expr[inner].genes),labels(expr[F(ab)].genes),labels(expr[third].genes)}),{absent_node,absent_node,current.node,ab,{ac[0],ac[1],other},r+1});}}
-   auto pick=choose(weights);if(!marks[pick].empty())events.insert(marks[pick]);
+     add(eta/(2*(1+static_cast<unsigned>(!g.nodes[ac[1-r]].leaf()))),outer,{absent_node,absent_node,current.node,ab,{ac[0],ac[1],other},r+1});}}
+   auto pick=choose(weights);
+   if(pick!=0 && collect!=SupportedEvents::off) {
+    const auto& block=blocks[pick];
+    events.insert(feature("X",{labels(current.genes),labels(expr[expr[choices[pick]].a].genes),
+                              labels(expr[fs.at(block.target_consumed)].genes),labels(expr[fs.at(block.boundary[2])].genes)}));
+   }
    if(materialized)materialized->log_unconditional+=lp(factors[pick]);
-   auto result=sample(choices[pick],state,events,gene);
-   if(materialized&&!marks[pick].empty()){
+   auto result=sample(choices[pick],state,events,gene,depth+1);
+   if(materialized&&pick!=0){
     auto block=blocks[pick];block.source=result;
     for(auto child:materialized->latent_tree.nodes[result].children)if(materialized_genes[child]==expr[expr[choices[pick]].a].genes)block.consumed=child;
     if(block.consumed==absent_node)throw Error(ExitCode::numerical,"Sampled X consumed clade missing");
@@ -99,11 +110,15 @@ struct Sampler {
   const auto c=choices[choose(weights)];
   if(materialized&&gene==absent_node){gene=materialized->latent_tree.nodes.size();materialized->latent_tree.nodes.push_back(Node{});materialized_genes.push_back(current.genes);}
   if(c.kind==0){
-   if(materialized){const bool transfer=std::find(p.rec[state].begin(),p.rec[state].end(),c.a)!=p.rec[state].end();
+   if(materialized || loss_events){
+    const bool transfer=p.s.nodes[c.a].parent!=state;
     const auto empty=transfer?state:(sc[0]==c.a?sc[1]:sc[0]);
+    if(loss_events) ++(*loss_events)[{current.genes,empty}];
+    if(materialized){
     materialized->events.push_back({transfer?HistoryKind::hidden_transfer:HistoryKind::hidden_speciation,gene,state,{gene,absent_node},{c.a,absent_node},empty});
     materialized->log_unconditional+=lp(transfer?p.pt[state]/static_cast<double>(p.rec[state].size()):p.ps[state])+lp(p.e[empty]);
-   }return sample(id,c.a,events,gene);
+    }
+   }return sample(id,c.a,events,gene,depth+1);
   }
   if(c.kind==1){if(materialized){materialized->latent_tree.nodes[gene].label=g.nodes[current.node].label;materialized->events.push_back({HistoryKind::leaf,gene,state});materialized->log_unconditional+=lp(p.ps[state])+lp(p.rho[state]);}return gene;}
   const auto a=current.a,b=current.b;
@@ -113,11 +128,11 @@ struct Sampler {
    if(!split_events->emplace(DaughterSplit{daughters.first,daughters.second},event).second)
     throw Error(ExitCode::numerical,"A daughter split occurred twice in a sampled binary history");
   }
-  if(c.kind==2){auto aa=expr[a].genes,bb=expr[b].genes;if(bb<aa)std::swap(aa,bb);events.insert(feature("D",{Json::Array{labels(aa),labels(bb)},labels(p.sp[state])}));}
-  if(c.kind==3)events.insert(feature("T2",{labels(expr[c.flip?b:a].genes),labels(expr[c.flip?a:b].genes),labels(p.sp[c.a]),labels(p.sp[c.b])}));
+  if(collect!=SupportedEvents::off && c.kind==2){auto aa=expr[a].genes,bb=expr[b].genes;if(bb<aa)std::swap(aa,bb);events.insert(feature("D",{Json::Array{labels(aa),labels(bb)},labels(p.sp[state])}));}
+  if(collect==SupportedEvents::dtx && c.kind==3)events.insert(feature("T2",{labels(expr[c.flip?b:a].genes),labels(expr[c.flip?a:b].genes),labels(p.sp[c.a]),labels(p.sp[c.b])}));
   std::size_t position=0;if(materialized){position=materialized->events.size();materialized->events.push_back({c.kind==2?HistoryKind::duplication:c.kind==3?HistoryKind::transfer:HistoryKind::speciation,gene,state});materialized->log_unconditional+=label+lp(c.kind==2?p.pd[state]:c.kind==3?p.pt[state]/static_cast<double>(p.rec[state].size()):p.ps[state]);}
   NodeId left,right;
-  if(c.kind==3&&c.flip){left=sample(b,c.a,events);right=sample(a,c.b,events);}else{left=sample(a,c.a,events);right=sample(b,c.b,events);}
+  if(c.kind==3&&c.flip){left=sample(b,c.a,events,absent_node,depth+1);right=sample(a,c.b,events,absent_node,depth+1);}else{left=sample(a,c.a,events,absent_node,depth+1);right=sample(b,c.b,events,absent_node,depth+1);}
   if(materialized){materialized->latent_tree.nodes[gene].children={left,right};materialized->latent_tree.nodes[left].parent=gene;materialized->latent_tree.nodes[right].parent=gene;materialized->events[position].genes={left,right};materialized->events[position].states={c.a,c.b};}
   return gene;
  }
@@ -145,7 +160,167 @@ std::set<std::string> features(const Tree& s,const Tree& g,const History& h){
  for(const auto& b:h.blocks){auto remaining=hs[b.source];for(const auto& x:gs[b.target_consumed])remaining.erase(std::remove(remaining.begin(),remaining.end(),x),remaining.end());out.insert(feature("X",{labels(hs[b.source]),labels(hs[b.consumed]),labels(gs[b.target_consumed]),labels(remaining)}));}return out;
 }
 std::string kind(const std::string& f){return parse_json(f).array().front().string();}
+
+struct SupportVotes {
+    std::map<LossBoundary,std::vector<unsigned>> losses;
+    std::map<std::string,unsigned> events;
+    SupportedEvents kinds;
+};
+
+void sample_calls(const Tree& gene, const UndatedDtl& backend, const Primitive& primitive,
+                   double eta, std::mt19937_64& rng, std::size_t draws, SupportVotes& votes) {
+    Sampler sampler(gene, backend, primitive, eta, rng);
+    const auto root = sampler.F(gene.root);
+    std::vector<double> origins;
+    for (NodeId i=0; i<primitive.q.size(); ++i)
+        origins.push_back(lp(primitive.q[i]) + sampler.value(root,i));
+    DrawLosses occurrences;
+    std::set<std::string> observed;
+    sampler.alongside_losses = votes.kinds;
+    sampler.loss_events = &occurrences;
+    for (std::size_t i=0; i<draws; ++i) {
+        occurrences.clear();
+        sampler.steps = 0;
+        observed.clear();
+        sampler.sample(root,sampler.choose(origins),observed);
+        for (const auto& feature : observed) ++votes.events[feature];
+        for (const auto& [boundary,count] : occurrences) {
+            auto& levels = votes.losses[boundary];
+            if (levels.size() < count) levels.resize(count);
+            for (unsigned j=0; j<count; ++j) ++levels[j];
+        }
+    }
 }
+
+// RootCandidates orders edges by node ID. Number the search result in its
+// saved Newick traversal order so replaying a fitted state gives the same
+// allocation and history draws, even after moves have permuted internal IDs.
+Tree loss_sampling_tree(const Tree& gene, std::vector<NodeId>& original) {
+    std::vector<NodeId> pending{gene.root}, index(gene.nodes.size());
+    while (!pending.empty()) {
+        const auto id=pending.back();
+        pending.pop_back();
+        index[id]=original.size();
+        original.push_back(id);
+        const auto& children=gene.nodes[id].children;
+        pending.insert(pending.end(),children.rbegin(),children.rend());
+    }
+    Tree ordered;
+    ordered.unrooted=gene.unrooted;
+    ordered.nodes.reserve(original.size());
+    for (auto id : original) {
+        auto node=gene.nodes[id];
+        if (node.parent) node.parent=index[*node.parent];
+        for (auto& child : node.children) child=index[child];
+        ordered.nodes.push_back(std::move(node));
+    }
+    return ordered;
+}
+
+void sample_roots(const Tree& gene, const UndatedDtl& backend, const Primitive& primitive,
+                       double eta, std::size_t draws, std::uint32_t seed, std::mt19937_64& rng,
+                       const LossRootWeights& weights, SupportVotes& votes) {
+    std::size_t remaining=0;
+    double total=0;
+    for (const auto& [edge,weight] : weights) {
+        if (!std::isfinite(weight) || weight<0) invalid("Invalid loss-support root weight");
+        total+=weight;
+        if (weight>0) ++remaining;
+    }
+    if (std::abs(total-1)>1e-10) invalid("Loss-support root weights must sum to one");
+    // Systematic resampling uses one uniform offset independent of history draws.
+    std::mt19937_64 allocation_rng(std::uint64_t{2026112005} ^ seed);
+    const double offset=std::generate_canonical<double,53>(allocation_rng);
+    std::vector<NodeId> original;
+    const Tree ordered=loss_sampling_tree(gene,original);
+    RootCandidates roots(ordered);
+    std::size_t allocated=0;
+    double cumulative=0;
+    while (roots.next()) {
+        const auto& candidate=roots.tree();
+        const auto& ends=candidate.nodes[candidate.root].children;
+        const auto edge=ends.empty()?std::pair{gene.root,gene.root}:
+            std::pair<NodeId,NodeId>(std::minmax(original[ends[0]],original[ends[1]]));
+        const auto found=weights.find(edge);
+        if (found==weights.end()) invalid("Missing loss-support root edge");
+        if (found->second==0) continue;
+        cumulative+=found->second;
+        --remaining;
+        const auto first=allocated;
+        while (allocated<draws && (remaining==0 ||
+               (static_cast<double>(allocated)+offset)/static_cast<double>(draws)<cumulative)) ++allocated;
+        if (allocated>first) sample_calls(candidate,backend,primitive,eta,rng,allocated-first,votes);
+    }
+    if (remaining || allocated!=draws) invalid("Incomplete loss-support root allocation");
+}
+
+} // namespace
+
+SupportedCalls observable_support(const Tree& species, const QualityResult& quality,
+    const std::map<std::string,std::string>& mapping, DtlParameters rates,
+    const std::string& origin, bool ascertainment, const Tree& gene, double eta,
+    std::size_t draws, std::uint32_t seed, const LossRootWeights* weights, bool mad_rooting, SupportedEvents kinds) {
+    constexpr double threshold = 0.35;
+    if (!draws || draws > 65536) invalid("Loss-support draws must be in [1,65536]");
+    const bool complete = std::all_of(quality.species.begin(), quality.species.end(),
+        [](const auto& item) { return item.second.detection == 1; });
+    const bool exact_empty = rates.loss == 0 && complete;
+    const bool sample_events=kinds!=SupportedEvents::off &&
+        (rates.duplication>0 || eta>0 || (kinds==SupportedEvents::dtx && rates.transfer>0));
+    Json::Array calls, event_calls;
+    if (!exact_empty || sample_events) {
+        if (species.nodes.size() > 2048)
+            throw Error(ExitCode::resource,"Loss support exceeds the 2048 species-node limit");
+        UndatedDtl backend(species, quality, mapping, rates, origin, ascertainment);
+        Primitive primitive(species, quality, mapping, rates, origin, backend);
+        std::mt19937_64 rng(seed);
+        SupportVotes votes{{},{},sample_events ? kinds : SupportedEvents::off};
+        if (weights) sample_roots(gene,backend,primitive,eta,draws,seed,rng,*weights,votes);
+        else sample_calls(gene,backend,primitive,eta,rng,draws,votes);
+        for (const auto& [feature,count] : votes.events) {
+            const double support=static_cast<double>(count)/static_cast<double>(draws);
+            if (support>=threshold) event_calls.emplace_back(Json::Object{
+                {"feature",parse_json(feature)},{"votes",double(count)},{"support",support}});
+        }
+        for (const auto& [boundary,levels] : votes.losses) {
+            for (std::size_t j=0; j<levels.size(); ++j) {
+                const double support = static_cast<double>(levels[j])/draws;
+                if (support < threshold) break;
+                calls.emplace_back(Json::Object{{"gene_clade",labels(boundary.first)},
+                    {"species_clade",labels(primitive.sp[boundary.second])},{"occurrence",double(j+1)},
+                    {"votes",double(levels[j])},{"support",support}});
+            }
+        }
+    }
+    const std::string conditioning = !weights ? "returned_rooted_tree_and_fitted_parameters" :
+        mad_rooting ? "unrooted_tree_and_fitted_parameters_mad_root_prior" :
+                     "unrooted_tree_and_fitted_parameters_equal_root_prior";
+    Json loss=Json::Object{{"status",std::string("ok")},{"conditioning",conditioning},
+        {"complete_detection",complete},{"threshold",threshold},{"seed",double(seed)},{"draws_requested",double(draws)},
+        {"draws_completed",exact_empty?0.:double(draws)},{"calls",std::move(calls)}};
+    Json events=Json::Object{{"status",std::string("disabled")}};
+    if (kinds!=SupportedEvents::off)
+        events=Json::Object{{"status",std::string("ok")},{"conditioning",conditioning},
+            {"kinds",std::string(kinds==SupportedEvents::dx ? "DX" : "DT2X")},{"threshold",threshold},
+            {"seed",double(seed)},{"draws_requested",double(draws)},{"draws_completed",sample_events?double(draws):0.},
+            {"calls",std::move(event_calls)}};
+    return {std::move(loss),std::move(events)};
+}
+
+Json observable_loss_support(const Tree& species, const QualityResult& quality,
+    const std::map<std::string,std::string>& mapping, DtlParameters rates,
+    const std::string& origin, bool ascertainment, const Tree& gene, double eta,
+    std::size_t draws, std::uint32_t seed) {
+    return observable_support(species,quality,mapping,rates,origin,ascertainment,gene,eta,draws,seed,nullptr,false,SupportedEvents::off).losses;
+}
+
+Json mixed_root_loss_support(const Tree& species, const QualityResult& quality,
+    const std::map<std::string,std::string>& mapping, DtlParameters rates,
+    const std::string& origin, bool ascertainment, const Tree& gene, double eta,
+    std::size_t draws, std::uint32_t seed, const LossRootWeights& weights, bool mad_rooting) {
+    return observable_support(species,quality,mapping,rates,origin,ascertainment,gene,eta,draws,seed,&weights,mad_rooting,SupportedEvents::off).losses;
+}
+
 std::string event_decision_json(const Tree& s,const QualityResult& quality,const std::map<std::string,std::string>& mapping,DtlParameters parameters,const std::string& origin,bool cond,const Tree& g,double eta,const std::string& model,double penalty,const EventDecisionOptions& options){
  if(options.mode!="conditional"&&options.mode!="marginal")unsupported("Event inference mode must be conditional or marginal");
  if(!options.draws||options.draws>65536||options.refit_rounds>4||!options.candidates||options.candidates>4096||!std::isfinite(options.x_beta)||options.x_beta<1||options.x_beta>4)invalid("Invalid event posterior controls");

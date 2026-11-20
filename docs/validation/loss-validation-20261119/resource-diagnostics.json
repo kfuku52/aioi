@@ -1,0 +1,38 @@
+{
+  "oracle": {
+    "n": 392,
+    "wall": {
+      "baseline_median": 0.004285000000000001,
+      "candidate_median": 0.0043643959999999996,
+      "paired_median_delta": 4.806199999999976e-05
+    },
+    "cpu": {
+      "baseline_median": 0.003423,
+      "candidate_median": 0.0034695,
+      "paired_median_delta": 3.800000000000027e-05
+    },
+    "rss": {
+      "baseline_median": 2.84375,
+      "candidate_median": 2.875,
+      "paired_median_delta": 0.0
+    }
+  },
+  "selection": {
+    "n": 128,
+    "wall": {
+      "baseline_median": 0.0125581245,
+      "candidate_median": 0.0436529795,
+      "paired_median_delta": 0.0307411245
+    },
+    "cpu": {
+      "baseline_median": 0.011651499999999999,
+      "candidate_median": 0.0426155,
+      "paired_median_delta": 0.030474
+    },
+    "rss": {
+      "baseline_median": 2.625,
+      "candidate_median": 4.9609375,
+      "paired_median_delta": 2.328125
+    }
+  }
+}

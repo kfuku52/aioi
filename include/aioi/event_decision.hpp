@@ -1,6 +1,7 @@
 #pragma once
 #include "aioi/history.hpp"
 #include "aioi/reconciliation.hpp"
+#include "aioi/json.hpp"
 #include <cstdint>
 namespace aioi {
 struct EventDecisionOptions {
@@ -18,4 +19,22 @@ struct EventDecisionOptions {
 std::string event_decision_json(const Tree&,const QualityResult&,
     const std::map<std::string,std::string>&,DtlParameters,const std::string&,bool,
     const Tree&,double,const std::string&,double,const EventDecisionOptions&);
+// Marginal occurrence counts on the fixed returned root, before hidden-cycle removal.
+Json observable_loss_support(const Tree&, const QualityResult&,
+    const std::map<std::string,std::string>&, DtlParameters, const std::string&, bool,
+    const Tree&, double eta, std::size_t draws, std::uint32_t seed);
+// Probabilities are keyed by the two original endpoints of the suppressed
+// root edge. A one-tip tree uses (root, root).
+using LossRootWeights = std::map<std::pair<NodeId,NodeId>,double>;
+enum class SupportedEvents { off, dx, dtx };
+struct SupportedCalls { Json losses, events; };
+SupportedCalls observable_support(const Tree&, const QualityResult&,
+    const std::map<std::string,std::string>&, DtlParameters, const std::string&, bool,
+    const Tree&, double eta, std::size_t draws, std::uint32_t seed,
+    const LossRootWeights* mixed_weights, bool mad_rooting, SupportedEvents);
+Json mixed_root_loss_support(const Tree&, const QualityResult&,
+    const std::map<std::string,std::string>&, DtlParameters, const std::string&, bool,
+    const Tree&, double eta, std::size_t draws, std::uint32_t seed,
+    const LossRootWeights&, bool mad_rooting);
+
 }

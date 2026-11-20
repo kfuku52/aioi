@@ -1,0 +1,41 @@
+{
+  "release_reference": {
+    "passed": 102,
+    "log_sha256": "233f506650d5264fdd66b9a70b29411be571e782e3bf651eba9976a2175a3a18"
+  },
+  "asan_ubsan_targeted": {
+    "passed": 4,
+    "log_sha256": "04b9894e39f59eb0b8bdb8f9336915b22e79b9115e94a40949dc91270bebbc12"
+  },
+  "asan_options": "detect_leaks=0:halt_on_error=1",
+  "ubsan_options": "halt_on_error=1",
+  "spec_sha256_entries_checked": 21,
+  "standing_equivalence": {
+    "identical_tree_and_metrics": 560,
+    "reused_exact_prior_keys": 224,
+    "same_native_objective": 336
+  },
+  "new_binary_sha256": "e8d5d56fc5e47394328bf30a5e7d84d44778c3569ea3d8ea488d52dd238c2d8d",
+  "previous_binary_sha256": "864d3ce3ce564e2e78e37dcc895aeb89bdd1334dbc197ecf99fda912d63c0a6d",
+  "results_sha256": {
+    "native-families.jsonl.gz": "366a68dafc148626b1541d1fcd783789d2be230de4dec351acf119f795c54049",
+    "native-summary.json": "3527d739c1f0281995895148475926afce750c28b34e361115f86e2cf6390736",
+    "standing-protocol.json.gz": "df50c569f0953c037c6cd831a01931c272fa1822af20af17972b8aac855d39f6",
+    "standing-results.json.gz": "129780f1a8669a1d2a613a12faaf1a850e33ed87bbf733609abbbd4eb1a6bc37",
+    "standing-summary.json.gz": "8c9c26f3a83a10fbfcce299b34b9b8039d4ab10f177fac98c548ea9948949b7a",
+    "standing-verification.json": "fb0f14a3216c9b7368c8319566aad82a387d6f9e56f82f509c0e64996b22f1ba"
+  },
+  "source_sha256": {
+    "src/reconciliation/event_decision.cpp": "cf09d2024314fe2fe7c617e486828003845119c37b5d5fa8f1487c1bcc1adf42",
+    "include/aioi/event_decision.hpp": "7c16663ab35025812b7459adf58adae489608f2ca7301374fd7a6edd48b98434",
+    "src/cli/analysis.cpp": "22f019d6ed86d30697de9e2bb15a53b34912a79465dbc240710a2a6727237ac0",
+    "include/aioi/analysis.hpp": "2d9449310a3fa0b39a38a0ed52d6e554024e94fd9810c52e573da2f35b669102",
+    "src/cli/main.cpp": "8d488455754fd2a2a0b91eba72188e7906deacbc1ea647572f52e1c4ab9265fa",
+    "schemas/run.schema.json": "5b43a17a64b3c5520e9999c5029905ca639bd017425e1d08a6f298df4c12e550",
+    "tests/unit/event_decision_tests.cpp": "1ddc09e78483e247252576272144130781c30ca7f4ede744f850a6dc4992f75d",
+    "tests/integration/event_decision_contract.cmake": "ed5f7ffc070aa49e2e3140f5e8b0063227a8fc55398d03791930142db207a2eb",
+    "benchmarks/loss_root_default_20261120/validate.py": "c6e90b2d91015f69c7d3bb7c484490d66e2ddb96e2b97f03ca2960af4fe2c08f",
+    "benchmarks/loss_root_default_20261120/design.md": "638fb2dc8aab2b87d0e681f6a4e51795a324d708d5258b23e5ea664c49beae30",
+    "benchmarks/loss_root_default_20261120/verify_release.py": "6af2d112f57073e0ccab75d50cb8977f01a0229c12167a8ca8f4a90458e10bdd"
+  }
+}

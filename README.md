@@ -137,6 +137,23 @@ In 264 fresh inputs, regularization leaves combined known-eta MAE nearly equal
 (.252718 -> .252994), has mixed tree effects, and no speed gain. It remains
 experimental; large-eta underestimation and zero-eta errors can worsen.
 
+Undated, constant-rate DTLX reports individually supported duplications and
+local discordances in `outputs.observable_event_support.calls`, and loss
+boundaries in `outputs.observable_loss_support.calls`. The two reports share
+256 sampled histories. An event is called at support ≥0.35 after pooling over
+gene-tree root edges weighted by their reconciliation likelihood at the fitted
+rates. `--mad-rooting` also applies the MAD edge prior.
+`--event-support dtx` includes directed transfers with observed descendants
+on both sides. `--event-support off` retains just the loss report.
+Use `--support-roots fixed` for calls on the supplied or returned root, or
+`--support-draws 0` to disable both reports. The older `--loss-support-roots`,
+`--loss-support-draws` and `--loss-support-seed` spellings are aliases for
+the shared controls. With incomplete detection a loss boundary may contain
+undetected genes. A coherent joint history is available separately with
+`--traceback-mode viterbi_derivation`.
+[Event support and independent verification](docs/native_event_support_20261120.md) ·
+[Loss boundary accuracy and scope](docs/loss_roots_20261120.md)
+
 Analysis JSON meets the minimum run schema, but its **file contract is
 baseline-partial**: gene tree, run/diagnostics, quality and search trace only.
 Latent tree/reconciliation are unavailable; no completed marker is emitted.
