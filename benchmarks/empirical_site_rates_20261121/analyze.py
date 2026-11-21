@@ -2,6 +2,7 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+import gzip
 import hashlib
 import itertools
 import json
@@ -179,6 +180,13 @@ def main():
             for kind,base in contrasts:
                 deltas.append(dict(**id_,endpoint=metric,contrast=kind,base=' '.join(base),
                                    **compare(observations,fam,base,(t,m,s),metric)))
+    with gzip.open(out/'families.csv.gz', 'wt', newline='') as stream:
+        fields = ['family','cohort','type','method','setting','status',*ENDPOINTS,'hgt','wall','cpu','rss']
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator='\n')
+        writer.writeheader()
+        for (family,t,m,s), obs in sorted(observations.items()):
+            writer.writerow(dict(family=family, cohort=cases['empirical',family]['condition'], type=t,
+                                 method=m, setting=s, **obs))
     save(out/'completion.csv',counts)
     save(out/'endpoints.csv',stats)
     save(out/'paired.csv',deltas)
