@@ -14,7 +14,7 @@ from common import (HERE, OUT, PRIOR_OUT, BASE, SUFFIX, SETTINGS, METHODS, TYPES
                     reconciled_G, parse, summary)
 
 
-def work(task, cases, engines):
+def work(task, cases, engines, *, view_builder=encode_views):
     panel, family, dt, method, setting = task
     row=dict(panel=panel,family=family,type=dt,method=method,setting=setting,mode='ml',stages=[])
     c=cases[panel,family]
@@ -32,7 +32,7 @@ def work(task, cases, engines):
     try:
         with tempfile.TemporaryDirectory(prefix='aioi-asrv-') as temp:
             d=Path(temp)
-            views,_=encode_views(c)
+            views,_=view_builder(c)
             assert all(hashlib.sha256(v.encode()).hexdigest()==c['view_sha'][k] for k,v in views.items())
             content={'seq':views['multistate'] if dt=='codon' and not native else views[dt], 'native_seq':views[dt],
                      'st':c['species'], 'nj':c['initial'],'map':'gene\tspecies\n'+''.join(f'{g}\t{s}\n' for g,s in sorted(c['mapping'].items())),

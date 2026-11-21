@@ -7,8 +7,7 @@ from common import (PRIOR_OUT,OUT,BASE,SUFFIX,SETTINGS,TYPES,source_check,as_dic
                     WORK_RATES,WORK_WEIGHTS,COMPOSITION,KAPPA,OMEGA,fixed_suffix,native_fixed)
 
 
-def main():
-    engines=source_check()['engines']
+def check(engines):
     data=json.loads((PRIOR_OUT/'capability.json').read_text())['input']
     results=[]
     with tempfile.TemporaryDirectory() as tmp:
@@ -38,8 +37,12 @@ def main():
                 if q.returncode:raise RuntimeError(label+' '+q.stderr[-500:])
                 al=json.loads(q.stdout)['scores']['log_sequence']
                 results.append(dict(type=dt,setting=setting,aioi=al,generax=gl,difference=al-gl,passed=abs(al-gl)<.01))
+    assert all(r['passed'] for r in results)
+    return results
+
+def main():
+    results=check(source_check()['engines'])
     (OUT/'qualification.json').write_text(json.dumps(results,indent=2)+'\n')
     print([(r['type'],r['setting'],round(r['difference'],4)) for r in results])
-    assert all(r['passed'] for r in results)
 
 if __name__=='__main__':main()
