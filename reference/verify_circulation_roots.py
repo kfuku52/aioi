@@ -147,7 +147,7 @@ def check(binary,work):
     assert any(e['log_reconciliation'] is None and e['event_sampling_weight']==0 and e['weight']>0 for e in roots)
     assert abs(sum(e['event_sampling_weight'] for e in roots)-1)<1e-12
     args2[args2.index('--model')+1]='GTR+G4'
-    assert subprocess.run(args2+['--root-evidence','joint'],capture_output=True).returncode==3
+    assert json.loads(subprocess.check_output(args2+['--root-evidence','joint']))['root_support']['circulation_cycles']==3
 
 if __name__=='__main__':
     with TemporaryDirectory() as tmp:

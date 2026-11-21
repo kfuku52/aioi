@@ -13,7 +13,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.39-dev — native scientific baseline
+    std::cout << R"(aioi 0.1.40-dev — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -49,7 +49,7 @@ Usage:
              [--x-penalty NONNEGATIVE]
              [--event-support dx|dtx|off] [--support-roots mixed|fixed]
              [--root-evidence auto|reconciliation|sequence|joint] [--root-cycles 1|3]
-             [--root-model circulation|unrest|nq.pfam]
+             [--root-model circulation|unrest|nq.pfam|synonymous-cycle]
              [--terminal-nni auto|on|off]
              [--support-draws 256] [--support-seed 0]
              [--event-inference off|conditional|marginal]
@@ -70,6 +70,9 @@ reports condition on the fitted tree and rates. For constant-rate DNA in undated
 constant DTLX, auto reports joint midpoint root weights and uses reconciliation
 weights for event calls. Other configurations use reconciliation. Explicit joint
 or sequence applies the chosen evidence to both reporting and event sampling.
+Opt-in circulation (DNA), nq.pfam (protein), and synonymous-cycle (standard
+fourfold codons) accept fitted +R, +G and +I for final midpoint scoring.
+UNREST root profiles and the optional terminal DNA NNI require constant rates.
 An explicit x-penalty adds -lambda*eta to a labelled penalized objective;
 default lambda=0 preserves ML. It never silently switches DTLX to DTL.
 Dated parameters are rates per original --time-unit; internal rates multiply
@@ -178,7 +181,7 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
                 analysis->terminal_nni=value;
             }
             else if(name=="--root-model") {
-                if(value!="circulation" && value!="unrest" && value!="nq.pfam") aioi::invalid("--root-model must be circulation, unrest or nq.pfam");
+                if(value!="circulation" && value!="unrest" && value!="nq.pfam" && value!="synonymous-cycle") aioi::invalid("--root-model must be circulation, unrest, nq.pfam or synonymous-cycle");
                 analysis->root_model=value;
             }
             else if(name=="--root-cycles") {
@@ -285,7 +288,7 @@ int run(int argc, char** argv) {
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.39-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG","GY94","MG94"],"root_sequence_models":["circulation","unrest","nq.pfam"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.40-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG","GY94","MG94"],"root_sequence_models":["circulation","unrest","nq.pfam","synonymous-cycle"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

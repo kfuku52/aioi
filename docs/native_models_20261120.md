@@ -30,7 +30,9 @@ the existing terminal DNA circulation NNI. Only the root report and explicitly
 selected mixed-root event evidence use the new directional scores. Read the
 split with maximum `root_support.roots[].weight` for the preferred root.
 The final-tree comparison fixes edge lengths and places each root at the edge
-midpoint. The directional root models require a constant rate without +G, +R or +I. The codon models
+midpoint. In this November 20 benchmark the directional root models required constant rates.
+The subsequent [rate-mixture study](rate_mixture_roots_20261121.md) extends final root
+scoring to DNA and protein site-rate mixtures and adds a synonymous codon cycle. The original codon models
 are reversible and support ordinary reconciliation-based root search.
 [Parameter definitions, frequency conventions and sources](substitution_models.md).
 

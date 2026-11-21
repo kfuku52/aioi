@@ -1,0 +1,53 @@
+{
+  "dna": {
+    "baseline_wall_s": [
+      0.00535129097988829,
+      0.005197250022320077,
+      0.005018249998101965
+    ],
+    "feature_exit_before": 3,
+    "baseline_scores": {
+      "feasible": true,
+      "log_sequence": -127.07354208617267,
+      "log_reconciliation": -10.565194290323035,
+      "log_ascertainment_correction": 0.0891751913405765,
+      "log_parameter_prior": 0,
+      "objective_value": -137.6387363764957,
+      "objective_kind": "joint_tree_ml"
+    }
+  },
+  "aa": {
+    "baseline_wall_s": [
+      0.005441916990093887,
+      0.005391957995016128,
+      0.005277040996588767
+    ],
+    "feature_exit_before": 3,
+    "baseline_scores": {
+      "feasible": true,
+      "log_sequence": -44.82108770986822,
+      "log_reconciliation": -10.565194290323035,
+      "log_ascertainment_correction": 0.0891751913405765,
+      "log_parameter_prior": 0,
+      "objective_value": -55.38628200019126,
+      "objective_kind": "joint_tree_ml"
+    }
+  },
+  "codon": {
+    "baseline_wall_s": [
+      0.01280308299465105,
+      0.012809708015993237,
+      0.012820416974136606
+    ],
+    "feature_exit_before": 2,
+    "baseline_scores": {
+      "feasible": true,
+      "log_sequence": -125.0843871897454,
+      "log_reconciliation": -10.565194290323035,
+      "log_ascertainment_correction": 0.0891751913405765,
+      "log_parameter_prior": 0,
+      "objective_value": -135.64958148006843,
+      "objective_kind": "joint_tree_ml"
+    }
+  }
+}

@@ -81,6 +81,8 @@ public:
     std::size_t site_block_patterns() const;
     std::string backend() const;
 private:
+    friend class ParameterEstimator;
+    void update_site_categories(const Model&,const SubstitutionParameters&);
     bool uses_free_rate() const;
     double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr);
     explicit SequenceLikelihood(std::unique_ptr<Impl>);

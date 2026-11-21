@@ -274,19 +274,32 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
         }
     }
     if(report_.model.invariant) axes.push_back({"invariant_fraction",0,.99,[](const auto& p) {return p.invariant_fraction;},[](auto& p,double x) {p.invariant_fraction=x;}});
+    // Codon composition and generator family are fixed for this entire fit.
+    // Only kappa and omega can change its eigensystem. Start with no key, so
+    // even a fit on a reconstructed estimator first installs its own model.
+    std::optional<std::pair<double,double>> installed_codon;
+    auto install=[&](const SubstitutionParameters& p) {
+        const auto key=std::pair{p.kappa,p.omega};
+        if(installed_codon && *installed_codon==key) {
+            model_.sequence.update_site_categories(report_.model,p);
+        } else {
+            model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,p));
+            if(report_.alignment.datatype==Datatype::codon) installed_codon=key;
+        }
+    };
     if(axes.size()>1) {
         const auto original=substitution_;auto best_parameters=original;auto best_score=score;
         std::vector<double> x,low,high;for(const auto& axis:axes) {x.push_back(axis.get(original));low.push_back(axis.low);high.push_back(axis.high);}
         auto trial=[&](const auto& values,double& f) {
             if(!consume()) return false;auto candidate=original;
             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
-            model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
+            install(candidate);
             auto s=score;s.sequence=model_.sequence.evaluate(tree);s.update_objective();f=s.objective;
             if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
         };
         const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
         if(best_score.objective>score.objective+1e-8) ++updates_;
-        substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,substitution_));
+        substitution_=best_parameters;score=best_score;install(substitution_);
         if(!best.complete) return false;
     }
     for(unsigned pass=0;pass<1;++pass) {
@@ -295,13 +308,13 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             const auto original=substitution_;auto best_parameters=original;auto best_score=score;
             auto trial=[&](double x,double& f) {
                 if(!consume()) return false;
-                auto candidate=original;axis.set(candidate,x);model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,candidate));
+                auto candidate=original;axis.set(candidate,x);install(candidate);
                 auto s=score;s.sequence=model_.sequence.evaluate(tree);s.update_objective();f=s.objective;
                 if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
             };
             const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);
             if(best_score.objective>score.objective+1e-8) ++updates_;
-            substitution_=best_parameters;score=best_score;model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,substitution_));
+            substitution_=best_parameters;score=best_score;install(substitution_);
             if(!best.complete) return false;
         }
         if(!(score.objective>before+1e-5)) break;

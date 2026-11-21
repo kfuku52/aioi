@@ -1,0 +1,48 @@
+{
+  "inputs": "a85059cbd170f1ed8bc798cadae1d62ad07d08e0ba4978bd2210db92b0dccbe5",
+  "design": "cc49a428e5befdb5002b6c15458021bf51bd53f445ae9c9741d30dec22e9134b",
+  "engines": {
+    "aioi": {
+      "available": true,
+      "path": "/opt/benchmark/user/.cache/aioi/rate-mixture-roots-20261121/build/aioi",
+      "executable_sha256": "f8db3777852a401ad19d2e44ee531148ea15d773e8a8ac144248324edf6bd35b",
+      "libraries": {
+        "/opt/benchmark/user/.cache/aioi/rate-mixture-roots-20261121/build/lib/libhmsbeagle-cpu.41.so": "2479c99b4c12b2a978212eedf2953e346868f264529b5343bc7afffe411dfa82",
+        "/opt/benchmark/user/.cache/aioi/rate-mixture-roots-20261121/build/lib/libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3"
+      }
+    },
+    "GeneRax": {
+      "available": true,
+      "path": "/opt/benchmark/user/repos/aioi/.bench-deps/GeneRax-2.1.3/build-optimized/bin/generax",
+      "executable_sha256": "41253862cefa911e09a4f075521f3cfc5fbc982ec79fe32307ae8c35c099b4b7",
+      "libraries": {}
+    }
+  },
+  "host": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "processor": "Apple M2 Max",
+    "threads": 1,
+    "environment": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    },
+    "collector": "954f36dc56db95b711e48b3cfdbe7f60ff067843fcceb7ceb7c32ea26f0aa224"
+  },
+  "qualification": "ed5943bb08d44226aad2168247c37c7b58d38cf9fde0a690b423ec28321e9d20",
+  "scripts": {
+    "common.py": "543da1db3c878000c4fdc585e5e64fe0d10f4fc24e937703e63dccb44c76d0c0",
+    "run.py": "b8a7088d88590b1da5029f744c1f2f93c9ca02c796aaecd98a7270abf9171e62",
+    "qualify.py": "baedbc442d991e82a8c67dc7c15ac3a0644c10141ab0957728699aa0ce14fa92"
+  },
+  "prior_scripts": {
+    "search.py": "63b19c58d0e1336a5bc295ea35f659d9b27da982384fb7ff2a16bf75bdf49da2",
+    "measure.py": "e155f9f36d441986ae2ea9e4fabacc98aa8b4e901ff12fd7328128c9172d6f53",
+    "models.py": "a953ee6377c15e45fec42b7f35b63efa5ec2505420e9e8a6a73bb145638fcedb",
+    "panel_input.py": "d554589a63ff88f4d3a903666de2b6c12e0aa0cb58e9668143a95b651a458edb"
+  },
+  "task_order": "78b193127d52126753dec332516d1c0beb085311235d8236e3c41e0b233cf584",
+  "families": 120,
+  "workers": 8,
+  "new_panel_hash": "dcb71dc9a71bd02316ab71bb5421defc44b64e63f62d68cdce8e97b5c4673903"
+}

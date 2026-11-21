@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "equal": {
+      "n": 240,
+      "maximum_abs_delta": 0.004978888762707356,
+      "exceptions": 0
+    },
+    "I": {
+      "n": 240,
+      "maximum_abs_delta": 0.004932493593514664,
+      "exceptions": 0
+    },
+    "G4": {
+      "n": 240,
+      "maximum_abs_delta": 0.00496626317180926,
+      "exceptions": 0
+    },
+    "G4I": {
+      "n": 240,
+      "maximum_abs_delta": 0.00497374075348489,
+      "exceptions": 0
+    },
+    "R4": {
+      "n": 240,
+      "maximum_abs_delta": 0.004994788031126518,
+      "exceptions": 0
+    },
+    "R4I": {
+      "n": 240,
+      "maximum_abs_delta": 0.004950324995206756,
+      "exceptions": 0
+    }
+  },
+  "exceptions": []
+}

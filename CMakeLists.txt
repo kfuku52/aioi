@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(aioi VERSION 0.1.39 LANGUAGES CXX)
+project(aioi VERSION 0.1.40 LANGUAGES CXX)
 
 include(CTest)
 include(GNUInstallDirs)
@@ -17,6 +17,7 @@ add_library(aioi_core
     src/io/validation.cpp
     src/search/terminal_nni.cpp
     src/sequence/codon.cpp
+    src/sequence/mixture_roots.cpp
     src/sequence/directional.cpp
     src/sequence/nonreversible_roots.cpp
     src/sequence/likelihood.cpp
@@ -370,6 +371,8 @@ if(AIOI_ENABLE_REFERENCE_TESTS)
     find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
     add_test(NAME native_directional_codon_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_native_models.py" "$<TARGET_FILE:aioi>")
+    add_test(NAME mixture_root_reference COMMAND "${Python3_EXECUTABLE}"
+        "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_mixture_roots.py" "$<TARGET_FILE:aioi>")
     add_test(NAME nonreversible_root_reference COMMAND "${Python3_EXECUTABLE}"
         "${CMAKE_CURRENT_SOURCE_DIR}/reference/verify_circulation_roots.py" "$<TARGET_FILE:aioi>")
     add_test(NAME event_count_reference COMMAND "${Python3_EXECUTABLE}"

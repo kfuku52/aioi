@@ -1,0 +1,16 @@
+{
+  "pairs": 560,
+  "exact_counts": {
+    "status": 560,
+    "metrics": 560,
+    "tree_sha256": 560,
+    "eta": 560,
+    "objective": 560
+  },
+  "baseline_binary": "23447d894f7514095a1615fd7d33796e4c33a5b207110f3965b407ae4b058346",
+  "binary": "f8db3777852a401ad19d2e44ee531148ea15d773e8a8ac144248324edf6bd35b",
+  "baseline_manifest": "0fa86edf9112c0f4e9ccf9ce4961ce6787018cdec2a4410e20364e98f88418f9",
+  "manifest_differences_from_head": [],
+  "reused_generax": 224,
+  "reused_aioi": 0
+}

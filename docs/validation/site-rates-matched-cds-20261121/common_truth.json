@@ -1,0 +1,42 @@
+{
+  "original/dna": {
+    "n": 119,
+    "n_T2_positive": 21,
+    "truth": {
+      "D": 140,
+      "T2": 42,
+      "Lobs": 114,
+      "X": 35
+    }
+  },
+  "original/aa": {
+    "n": 118,
+    "n_T2_positive": 21,
+    "truth": {
+      "D": 140,
+      "T2": 42,
+      "Lobs": 114,
+      "X": 36
+    }
+  },
+  "original/codon": {
+    "n": 114,
+    "n_T2_positive": 20,
+    "truth": {
+      "D": 120,
+      "T2": 40,
+      "Lobs": 97,
+      "X": 36
+    }
+  },
+  "invariant25/dna": {
+    "n": 118,
+    "n_T2_positive": 21,
+    "truth": {
+      "D": 140,
+      "T2": 42,
+      "Lobs": 114,
+      "X": 35
+    }
+  }
+}

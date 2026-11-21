@@ -1,0 +1,82 @@
+{
+  "D": 141,
+  "T2": 42,
+  "Lobs": 115,
+  "X": 36,
+  "T2_positive_families": 21,
+  "T2_negative_families": 99,
+  "initial_root_accuracy": 0.075,
+  "initial_normalized_rf": 0.06487433862433863,
+  "common_sets": {
+    "controlled_full": {
+      "families": 120,
+      "events": {
+        "D": 141,
+        "T2": 42,
+        "Lobs": 115,
+        "X": 36
+      },
+      "transfer_positive_families": 21,
+      "strata": {
+        "finite_time_asymmetree/DL": 10,
+        "finite_time_asymmetree/DLX": 10,
+        "finite_time_asymmetree/DTL": 10,
+        "finite_time_asymmetree/DTLX": 10,
+        "finite_time_asymmetree/S": 10,
+        "finite_time_asymmetree/X": 10,
+        "undated_forward/DL": 10,
+        "undated_forward/DLX": 10,
+        "undated_forward/DTL": 10,
+        "undated_forward/DTLX": 10,
+        "undated_forward/S": 10,
+        "undated_forward/X": 10
+      }
+    },
+    "ml_full": {
+      "families": 110,
+      "events": {
+        "D": 116,
+        "T2": 34,
+        "Lobs": 85,
+        "X": 35
+      },
+      "transfer_positive_families": 18,
+      "strata": {
+        "finite_time_asymmetree/DL": 8,
+        "finite_time_asymmetree/DLX": 10,
+        "finite_time_asymmetree/DTL": 8,
+        "finite_time_asymmetree/DTLX": 10,
+        "finite_time_asymmetree/S": 9,
+        "finite_time_asymmetree/X": 9,
+        "undated_forward/DL": 8,
+        "undated_forward/DLX": 10,
+        "undated_forward/DTL": 10,
+        "undated_forward/DTLX": 8,
+        "undated_forward/S": 10,
+        "undated_forward/X": 10
+      }
+    },
+    "ml_original24": {
+      "families": 17,
+      "events": {
+        "D": 13,
+        "T2": 5,
+        "Lobs": 8,
+        "X": 5
+      },
+      "transfer_positive_families": 2,
+      "strata": {
+        "finite_time_asymmetree/DL": 1,
+        "finite_time_asymmetree/DLX": 2,
+        "finite_time_asymmetree/DTL": 1,
+        "finite_time_asymmetree/DTLX": 2,
+        "finite_time_asymmetree/S": 2,
+        "finite_time_asymmetree/X": 1,
+        "undated_forward/DLX": 2,
+        "undated_forward/DTL": 2,
+        "undated_forward/S": 2,
+        "undated_forward/X": 2
+      }
+    }
+  }
+}

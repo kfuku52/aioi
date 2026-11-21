@@ -1,0 +1,19 @@
+{
+  "inputs": "a85059cbd170f1ed8bc798cadae1d62ad07d08e0ba4978bd2210db92b0dccbe5",
+  "design": "ede15bafed0058327150471cf19fbf637c7b7608155a20dcd3604a680e1f57fd",
+  "builder": "d554589a63ff88f4d3a903666de2b6c12e0aa0cb58e9668143a95b651a458edb",
+  "library": "353c696093a75b2f2ba5f9fd5885f7e4ad9be949ffeaae3194cb2a61073497bb",
+  "seed": {
+    "master": 1617000000,
+    "pilot_offset": 0,
+    "confirmation_offset": 100000000,
+    "generator_stride": 10000000,
+    "regime_stride": 100000,
+    "family_stride": 1000,
+    "execution_order": 2026102791,
+    "bootstrap": 2026102792
+  },
+  "families": 120,
+  "tips": 1001,
+  "codon_columns_across_tips": 300300
+}

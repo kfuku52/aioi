@@ -398,6 +398,39 @@ void initialize_free_rate(const Model& model,SubstitutionParameters& parameters)
         invalid("FreeRate requires one rate and weight per category");
 }
 
+namespace {
+void set_site_categories(Substitution& s,const Model& model,const SubstitutionParameters& p) {
+    s.free_rate=false;
+    s.rates={1};s.weights={1};
+    if(model.asrv=="gamma") {
+        const auto k=static_cast<std::size_t>(model.categories);
+        s.rates=gamma_category_rates(k,p.gamma_shape);
+        s.weights.assign(k,1.0/static_cast<double>(k));
+    } else if(model.asrv=="free-rate") {
+        s.free_rate=true;
+        if(p.free_rate_rates.empty()&&p.free_rate_weights.empty()) {
+            auto defaults=p;
+            initialize_free_rate(model,defaults);
+            set_free_rate_categories(s,defaults);
+        } else {
+            if(model.categories<1||p.free_rate_rates.size()!=static_cast<std::size_t>(model.categories)
+               ||p.free_rate_weights.size()!=p.free_rate_rates.size())
+                invalid("FreeRate requires one rate and weight per category");
+            set_free_rate_categories(s,p);
+        }
+    } else if(model.asrv!="constant") unsupported("Undefined ASRV likelihood: "+model.asrv);
+    if(model.invariant) {
+        if(!(p.invariant_fraction>=0&&p.invariant_fraction<1)) invalid("Invariant fraction must be in [0,1)");
+        for(double& r:s.rates) r/=1-p.invariant_fraction;
+        for(double& w:s.weights) w*=1-p.invariant_fraction;
+        s.rates.insert(s.rates.begin(),0);s.weights.insert(s.weights.begin(),p.invariant_fraction);
+        if(model.asrv=="free-rate"&&(!std::isfinite(s.rates.back())||
+           std::any_of(s.weights.begin()+1,s.weights.end(),[](double weight){return weight==0;})))
+            invalid("FreeRate +I mixture is outside the supported numeric range");
+    }
+}
+}
+
 Substitution make_substitution(const Model& model,Datatype datatype,const SubstitutionParameters& p) {
     if(datatype==Datatype::aa&&!model.frequencies.empty()) unsupported("AA +F/+FO frequency modifiers are not implemented");
     Substitution s;
@@ -450,33 +483,7 @@ Substitution make_substitution(const Model& model,Datatype datatype,const Substi
     for(std::size_t i=0;i<n;++i) {for(std::size_t j=0;j<n;++j) if(i!=j) s.q[i*n+i]-=s.q[i*n+j];mean-=s.frequencies[i]*s.q[i*n+i];}
     if(!(mean>0 && std::isfinite(mean))) invalid("Mean substitution rate is outside numeric range");
     for(double& x:s.q) x/=mean;
-    s.rates={1};s.weights={1};
-    if(model.asrv=="gamma") {
-        const auto k=static_cast<std::size_t>(model.categories);
-        s.rates=gamma_category_rates(k,p.gamma_shape);
-        s.weights.assign(k,1.0/static_cast<double>(k));
-    } else if(model.asrv=="free-rate") {
-        s.free_rate=true;
-        if(p.free_rate_rates.empty()&&p.free_rate_weights.empty()) {
-            auto defaults=p;
-            initialize_free_rate(model,defaults);
-            set_free_rate_categories(s,defaults);
-        } else {
-            if(model.categories<1||p.free_rate_rates.size()!=static_cast<std::size_t>(model.categories)
-               ||p.free_rate_weights.size()!=p.free_rate_rates.size())
-                invalid("FreeRate requires one rate and weight per category");
-            set_free_rate_categories(s,p);
-        }
-    } else if(model.asrv!="constant") unsupported("Undefined ASRV likelihood: "+model.asrv);
-    if(model.invariant) {
-        if(!(p.invariant_fraction>=0&&p.invariant_fraction<1)) invalid("Invariant fraction must be in [0,1)");
-        for(double& r:s.rates) r/=1-p.invariant_fraction;
-        for(double& w:s.weights) w*=1-p.invariant_fraction;
-        s.rates.insert(s.rates.begin(),0);s.weights.insert(s.weights.begin(),p.invariant_fraction);
-        if(model.asrv=="free-rate"&&(!std::isfinite(s.rates.back())||
-           std::any_of(s.weights.begin()+1,s.weights.end(),[](double weight){return weight==0;})))
-            invalid("FreeRate +I mixture is outside the supported numeric range");
-    }
+    set_site_categories(s,model,p);
     if(datatype==Datatype::aa) {
         // The supported empirical LG/WAG Q and frequencies are fixed. ASRV
         // changes rates/weights, never this decomposition. Keep just the two
@@ -629,10 +636,11 @@ struct SequenceLikelihood::Impl {
     // length. The cache also survives category changes under the same Q.
     static constexpr std::size_t transition_slots=64;
     std::array<std::uint64_t,transition_slots> transition_keys{};
+    std::size_t next_codon_slot=0;
     std::vector<double> transition_cache;
     std::vector<double> transition_factors;
     bool cache_transitions(const Substitution& model) const {
-        return incremental && (model.free_rate || model.states==20) && !MemoryBudget::current();
+        return incremental && (model.free_rate || model.states==20 || model.states==61) && !MemoryBudget::current();
     }
     void copy_transition(double length,std::span<double> destination) {
         if(!cache_transitions(substitution) || !(length>=0 && std::isfinite(length))) {
@@ -645,11 +653,20 @@ struct SequenceLikelihood::Impl {
         auto mixed=key^(key>>30);
         mixed*=0xbf58476d1ce4e5b9ULL;
         mixed^=mixed>>27;
-        const auto slot=static_cast<std::size_t>(mixed%transition_slots);
+        auto slot=static_cast<std::size_t>(mixed%transition_slots);
         const auto width=destination.size();
         if(transition_cache.empty()) {
             transition_cache.resize(transition_slots*width);
             transition_keys.fill(std::numeric_limits<std::uint64_t>::max());
+        }
+        // A 61-state matrix is expensive enough to search all 64 exact keys.
+        // Round-robin eviction avoids losing colliding branch/category pairs.
+        if(substitution.states==61 && transition_keys[slot]!=key) {
+            const auto found=std::find(transition_keys.begin(),transition_keys.end(),key);
+            if(found==transition_keys.end()) {
+                slot=next_codon_slot;
+                next_codon_slot=(next_codon_slot+1)%transition_slots;
+            } else slot=static_cast<std::size_t>(found-transition_keys.begin());
         }
         auto* cached=transition_cache.data()+slot*width;
         if(transition_keys[slot]!=key) {
@@ -847,7 +864,7 @@ struct SequenceLikelihood::Impl {
             timing_count(TimingCounter::native_partials);
             auto values=native_partials[id];auto scales=native_scales[id];
             auto& representatives=native_representatives[id];
-            const bool use_repeats=substitution.states==20 && sites>=64;
+            const bool use_repeats=(substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
             Key repeat_key{};
             if(use_repeats) {
                 if(node.leaf()) repeat_key={0,dependencies[id][1],0,0,0};
@@ -915,6 +932,16 @@ struct SequenceLikelihood::Impl {
                     double maximum=0;
                     if(substitution.rates[cat]==0) {
                         for(unsigned i=0;i<substitution.states;++i) {const double value=native_partials[a][a_offset+i]*native_partials[b][b_offset+i];values[offset+i]=value;maximum=std::max(maximum,value);}
+                    } else if(substitution.states==61 && tree.nodes[a].leaf() && tree.nodes[b].leaf()
+                              && std::has_single_bit(patterns.masks[site][dependencies[a][1]])
+                              && std::has_single_bit(patterns.masks[site][dependencies[b][1]])) {
+                        const auto left=static_cast<std::size_t>(std::countr_zero(patterns.masks[site][dependencies[a][1]]));
+                        const auto right=static_cast<std::size_t>(std::countr_zero(patterns.masks[site][dependencies[b][1]]));
+                        for(std::size_t i=0;i<61;++i) {
+                            const auto row=(cat*61+i)*61;
+                            const double value=(native_matrices[a][row+left]+0.0)*(native_matrices[b][row+right]+0.0);
+                            values[offset+i]=value;maximum=std::max(maximum,value);
+                        }
                     } else if(substitution.states==4) {
                         for(unsigned i=0;i<4;++i) {double x=0,y=0;for(unsigned j=0;j<4;++j) {x+=native_matrices[a][cat*16+i*4+j]*native_partials[a][a_offset+j];y+=native_matrices[b][cat*16+i*4+j]*native_partials[b][b_offset+j];}values[offset+i]=x*y;maximum=std::max(maximum,x*y);}
                     } else {
@@ -976,7 +1003,7 @@ struct SequenceLikelihood::Impl {
         const bool sibling_tip=compact_tip(sibling);
         if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             const auto states=substitution.states;
-            const bool observed_sibling=states==20&&tree.nodes[sibling].leaf();
+            const bool observed_sibling=(states==20||states==61)&&tree.nodes[sibling].leaf();
             for(std::size_t site=0;site<sites;++site) {
                 std::size_t observed=states;
                 if(observed_sibling) {
@@ -1182,6 +1209,11 @@ std::size_t SequenceLikelihood::site_block_patterns() const {return impl_->block
 std::string SequenceLikelihood::backend() const {return impl_->backend;}
 bool SequenceLikelihood::uses_free_rate() const {return impl_->substitution.free_rate;}
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
+void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
+    auto next=impl_->substitution;
+    set_site_categories(next,model,parameters);
+    set_substitution(std::move(next));
+}
 void SequenceLikelihood::set_substitution(Substitution s) {
     if(s.states!=impl_->substitution.states||s.rates.size()!=impl_->substitution.rates.size())
         unsupported("Updating a substitution model cannot change its state/category count");
@@ -1598,7 +1630,7 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
 std::string beagle_resources_json() {
     const auto* resources=beagleGetResourceList();std::ostringstream out;
     if(!resources) throw Error(ExitCode::resource,"BEAGLE resource discovery failed");
-    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.39-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
+    out<<"{\"software_name\":\"aioi\",\"software_version\":\"0.1.40-dev\",\"schema_version\":\"0.1.0\",\"model_id\":\"resources\",\"backend\":\"BEAGLE\",\"backend_version\":"<<json_string(beagleGetVersion())<<",\"cpu_likelihood_available\":";
     bool available=false;for(int i=0;i<resources->length;++i) if(resources->list[i].supportFlags&BEAGLE_FLAG_PROCESSOR_CPU) available=true;
     out<<(available?"true":"false")<<",\"effective_threads\":1,\"resources\":[";
     for(int i=0;i<resources->length;++i) {if(i) out<<",";out<<"{\"name\":"<<json_string(resources->list[i].name)<<",\"flags\":"<<resources->list[i].supportFlags<<"}";}out<<"]}\n";return out.str();

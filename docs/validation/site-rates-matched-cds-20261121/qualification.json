@@ -1,0 +1,146 @@
+[
+  {
+    "type": "dna",
+    "setting": "equal",
+    "aioi": -1118.2328373824066,
+    "generax": -1118.23,
+    "difference": -0.002837382406596589,
+    "passed": true
+  },
+  {
+    "type": "dna",
+    "setting": "I",
+    "aioi": -1121.3412428118431,
+    "generax": -1121.34,
+    "difference": -0.0012428118432126212,
+    "passed": true
+  },
+  {
+    "type": "dna",
+    "setting": "G4",
+    "aioi": -1130.3264396040663,
+    "generax": -1130.33,
+    "difference": 0.0035603959336185653,
+    "passed": true
+  },
+  {
+    "type": "dna",
+    "setting": "G4I",
+    "aioi": -1138.421406200787,
+    "generax": -1138.42,
+    "difference": -0.0014062007869597437,
+    "passed": true
+  },
+  {
+    "type": "dna",
+    "setting": "R4",
+    "aioi": -1123.1407086291176,
+    "generax": -1123.14,
+    "difference": -0.000708629117525561,
+    "passed": true
+  },
+  {
+    "type": "dna",
+    "setting": "R4I",
+    "aioi": -1128.7056243338277,
+    "generax": -1128.71,
+    "difference": 0.004375666172336423,
+    "passed": true
+  },
+  {
+    "type": "aa",
+    "setting": "equal",
+    "aioi": -762.9233815855553,
+    "generax": -762.923,
+    "difference": -0.0003815855552602443,
+    "passed": true
+  },
+  {
+    "type": "aa",
+    "setting": "I",
+    "aioi": -761.9794557642786,
+    "generax": -761.979,
+    "difference": -0.0004557642785130156,
+    "passed": true
+  },
+  {
+    "type": "aa",
+    "setting": "G4",
+    "aioi": -762.5067965279627,
+    "generax": -762.507,
+    "difference": 0.00020347203724213614,
+    "passed": true
+  },
+  {
+    "type": "aa",
+    "setting": "G4I",
+    "aioi": -764.7860939744367,
+    "generax": -764.786,
+    "difference": -9.397443670877692e-05,
+    "passed": true
+  },
+  {
+    "type": "aa",
+    "setting": "R4",
+    "aioi": -761.7527953981923,
+    "generax": -761.753,
+    "difference": 0.000204601807695326,
+    "passed": true
+  },
+  {
+    "type": "aa",
+    "setting": "R4I",
+    "aioi": -762.3366006166731,
+    "generax": -762.337,
+    "difference": 0.00039938332690780953,
+    "passed": true
+  },
+  {
+    "type": "codon",
+    "setting": "equal",
+    "aioi": -1130.612860379184,
+    "generax": -1130.61,
+    "difference": -0.0028603791840851045,
+    "passed": true
+  },
+  {
+    "type": "codon",
+    "setting": "I",
+    "aioi": -1105.5919717051784,
+    "generax": -1105.59,
+    "difference": -0.0019717051784482464,
+    "passed": true
+  },
+  {
+    "type": "codon",
+    "setting": "G4",
+    "aioi": -1095.0665994859482,
+    "generax": -1095.07,
+    "difference": 0.0034005140516910615,
+    "passed": true
+  },
+  {
+    "type": "codon",
+    "setting": "G4I",
+    "aioi": -1090.901717820097,
+    "generax": -1090.9,
+    "difference": -0.0017178200969283353,
+    "passed": true
+  },
+  {
+    "type": "codon",
+    "setting": "R4",
+    "aioi": -1104.9899192377488,
+    "generax": -1104.99,
+    "difference": 8.076225117292779e-05,
+    "passed": true
+  },
+  {
+    "type": "codon",
+    "setting": "R4I",
+    "aioi": -1093.0304409981304,
+    "generax": -1093.03,
+    "difference": -0.0004409981304434041,
+    "passed": true
+  }
+]

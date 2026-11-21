@@ -1,0 +1,131 @@
+{
+  "baseline": "aioi-before",
+  "baseline_sha256": "e98a65ae86b0972db231d36a0fa663c1d89f534886b4f3a168d22812212ffda6",
+  "candidate_sha256": "20b338341bd1908c940576ef226c2f9dc7f0def4d25db72ab4f94fad44eb5547",
+  "git_base": "899eff05850fc40a8c9781d984cc1079e5db86fd",
+  "host": "Apple M2 Max",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "config": [
+    "AIOI_BEAGLE_SOURCE_DIR:PATH=/opt/benchmark/user/repos/aioi/.deps/beagle-lib-615c85312953c7febffc0d79b213d060e5302412",
+    "AIOI_ENABLE_REFERENCE_TESTS:BOOL=ON",
+    "AIOI_ENABLE_SANITIZERS:BOOL=OFF",
+    "CMAKE_BUILD_TYPE:STRING=Release"
+  ],
+  "lib_hashes": {
+    "libhmsbeagle.1.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3",
+    "libhmsbeagle.dylib": "8d42a0a5e8f8436f3aa35574044d8ed19b8cc6d977023855ea6ca4b5c3fd8ad3",
+    "libhmsbeagle-cpu.41.so": "f516692ccc3073043baaf3a7b822c8f80864040e40523f84b34fcc10bef26019"
+  },
+  "initial_touched_sources": {
+    "src/sequence/likelihood.cpp": "5d81087a9f834fc123b262591ad87918f7dbca08f8adde6701b37067d45d0040",
+    "src/search/parameters.cpp": "c53b0e245b5cf8fe772db2f4008dd46827ef801d471d38e039b4884a3219dbce",
+    "include/aioi/likelihood.hpp": "bacaa43d8473126376f0960bcae3c7c5c950948add56c740ded82bf7e5f86923"
+  },
+  "candidate_touched_sources": {
+    "src/sequence/likelihood.cpp": "f492c1482ae305bf6fa1d8fe3213bd8b3c26d4dc9fb0651da1484e94ba9e6be4",
+    "src/search/parameters.cpp": "b5d93cdca25b7134505916257a0134aa6663c1dead97074936cd6651659ff213",
+    "include/aioi/likelihood.hpp": "91fc80281b76a16663ab42c24511b2dbd7c678a35993ce3f2870b700570c2c79"
+  },
+  "prior_codon_exclusive_phases": {
+    "sequence_setup": {
+      "calls": 2,
+      "exclusive_seconds": 0.197615167
+    },
+    "sequence_evaluate": {
+      "calls": 2653,
+      "exclusive_seconds": 18.531100563000003
+    },
+    "edge_prepare": {
+      "calls": 1132,
+      "exclusive_seconds": 0.020498284000000002
+    },
+    "native_prepare": {
+      "calls": 1132,
+      "exclusive_seconds": 5.376280865
+    },
+    "edge_outside": {
+      "calls": 1132,
+      "exclusive_seconds": 5.22968395
+    },
+    "edge_evaluate": {
+      "calls": 7094,
+      "exclusive_seconds": 0.18188183600000002
+    },
+    "edge_derivatives": {
+      "calls": 3843,
+      "exclusive_seconds": 0.860142995
+    },
+    "sequence_parameter_fit": {
+      "calls": 3,
+      "exclusive_seconds": 2.2980930120000003
+    }
+  },
+  "prior_partial_exclusive_phases": {
+    "sequence_evaluate": {
+      "calls": 52556,
+      "exclusive_seconds": 0.675150345
+    },
+    "edge_prepare": {
+      "calls": 29280,
+      "exclusive_seconds": 0.08744805800000001
+    },
+    "native_prepare": {
+      "calls": 29280,
+      "exclusive_seconds": 0.319917705
+    },
+    "edge_outside": {
+      "calls": 29280,
+      "exclusive_seconds": 0.489790863
+    },
+    "edge_evaluate": {
+      "calls": 256315,
+      "exclusive_seconds": 0.584841893
+    },
+    "edge_derivatives": {
+      "calls": 94873,
+      "exclusive_seconds": 0.24669669500000002
+    },
+    "sequence_parameter_fit": {
+      "calls": 232,
+      "exclusive_seconds": 0.034010689000000004
+    },
+    "search": {
+      "calls": 3,
+      "exclusive_seconds": 0.010202931
+    },
+    "dtl_inside_prepare": {
+      "calls": 47284,
+      "exclusive_seconds": 0.012392031000000001
+    },
+    "dtl_inside_recur": {
+      "calls": 47284,
+      "exclusive_seconds": 0.044011401000000006
+    },
+    "branch_brent": {
+      "calls": 14330,
+      "exclusive_seconds": 0.017007571000000003
+    }
+  },
+  "prior_partial": {
+    "stop_reason": "max-evaluations",
+    "evaluations": 500000,
+    "rounds": 117,
+    "accepted_moves": 1,
+    "root_candidates": 11547,
+    "topology_candidates": 1874,
+    "stall_rescue_candidates": 1840
+  },
+  "prior_codon_two_second_sample_leaf_counts": {
+    "aioi::(anonymous namespace)::transition_matrix(aioi::Substitution const&, double, std::span<double const, 18446744073709551615ul>)": 163,
+    "beagle::cpu::BeagleCPUImpl<double, 1, 0>::calcStatesPartials(double*, int const*, double const*, double const*, double const*, int, int)": 134,
+    "aioi::SequenceLikelihood::Impl::prepare_native(aioi::Tree const&, std::span<unsigned long const, 18446744073709551615ul> const*)": 110,
+    "beagle::cpu::BeagleCPUImpl<double, 1, 0>::calcPartialsPartials(double*, double const*, double const*, double const*, double const*, int, int)": 82,
+    "aioi::SequenceLikelihood::prepare_edge_likelihood(aioi::Tree const&, unsigned long, aioi::EdgeLikelihood&) const": 54,
+    "aioi::(anonymous namespace)::eigensystem(aioi::Substitution&)": 52,
+    "aioi::SequenceLikelihood::Impl::sibling_message(aioi::Tree const&, unsigned long)": 23,
+    "beagle::cpu::BeagleCPUImpl<double, 1, 0>::rescalePartials(double*, double*, double*, int)": 18,
+    "aioi::SequenceLikelihood::Impl::propagated_message(aioi::Tree const&, unsigned long)": 16,
+    "aioi::EdgeLikelihood::derivatives(double) const": 11
+  }
+}

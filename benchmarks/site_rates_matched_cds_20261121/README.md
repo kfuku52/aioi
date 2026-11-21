@@ -1,0 +1,7 @@
+# Among-site rate benchmark
+
+This [preregistered study](design.md) compares equal rates, +I, +G4, +G4+I, +R4 and +R4+I on all six reconciliation methods, using the three original coding alignment views. Its matched DNA control has 75 structurally invariant codons per family.
+
+Use the repository's manuscript-confirmation Python environment on macOS. The preceding matched-CDS study provides the source alignments, binary identities, timing collector and event codec. From the repository root, run qualify.py, run.py, assess.py, plot.py and report.py, in that order, from this directory with Python. Fit batches have an exact key inventory, hash and protocol receipt. Launch one runner instance. Results are stored in the [validation directory](../../docs/validation/site-rates-matched-cds-20261121).
+
+The qualifying fixture contains all 61 sense codons. For GeneRax codon searches, fit GY94 and the requested site model using sequence-only aioi calibration at the common start, with the calibration time included in each arm. Recover variable-only conditional rates and weights from the full FreeRate plus invariant mixture for the GeneRax representation. Both programs use conditional-mean Gamma discretization. GeneRax's native DNA/protein code fits the applicable alpha, p-invariant and FreeRate parameters. The completion and paired tables retain method- and model-specific denominators. All 4,000-draw family bootstrap intervals use the two generators crossed with the six history regimes as strata and are unadjusted for multiple comparisons.

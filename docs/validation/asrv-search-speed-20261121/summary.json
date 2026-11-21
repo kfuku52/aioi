@@ -1,0 +1,55 @@
+{
+  "completed_confirmation_codon": 4,
+  "paired_median_wall_ratio": 0.8585832707116868,
+  "paired_median_cpu_ratio": 0.8581278403936976,
+  "median_paired_rss_change_mib": 1.953125,
+  "completed_codon_totals": {
+    "before": 67.92101637498126,
+    "after": 58.86951191700064
+  },
+  "primary_statuses": {
+    "before": {
+      "success": 5,
+      "partial": 2,
+      "timeout": 1
+    },
+    "after": {
+      "success": 5,
+      "partial": 2,
+      "timeout": 1
+    }
+  },
+  "repeated": {
+    "ind-finite_time_asymmetree-DTL-007": {
+      "n": 3,
+      "wall_ratios": [
+        0.8712553301502025,
+        0.9041525969855471,
+        0.8841754192471508
+      ],
+      "median_wall": {
+        "before": 17.935281832993496,
+        "after": 15.857935334002832
+      }
+    },
+    "ind-undated_forward-DL-007": {
+      "n": 3,
+      "wall_ratios": [
+        0.8398184155461148,
+        0.8290234416097466,
+        0.8489413227666213
+      ],
+      "median_wall": {
+        "before": 19.336364374990808,
+        "after": 16.415438750002068
+      }
+    }
+  },
+  "standing_agreement": {
+    "status": 560,
+    "objective": 560,
+    "eta": 560,
+    "tree_sha256": 560,
+    "metrics": 560
+  }
+}

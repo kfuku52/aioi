@@ -1,0 +1,21 @@
+{
+  "release": {
+    "passed": 96,
+    "failed": 0,
+    "log_sha256": "5b97004863bccd8abe6e30b3b7238a95e0ecc6266fcca9133224c44b0308ad7e"
+  },
+  "asan_ubsan": {
+    "passed": 96,
+    "failed": 0,
+    "log_sha256": "98fa660549b0033813979e771caa9d9491977753104996eb166ad6478b4a5f6c"
+  },
+  "original_spec_files_verified": 21,
+  "standing": {
+    "before": {
+      "success": 560
+    },
+    "after": {
+      "success": 560
+    }
+  }
+}

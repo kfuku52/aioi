@@ -14,7 +14,7 @@ by default. [Model/options](docs/model.md#dlx-and-experimental-event-decisions),
 # aioi
 
 C++20 software for single-family gene-tree reconstruction with a fixed species
-tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.39-dev
+tree. The contract is [AIOI_SPEC.md](AIOI_SPEC.md) v0.3.0. Software 0.1.40-dev
 provides a **DNA, AA and standard-code codon scientific baseline in ordinary undated mode**, with summed DTL+X1 likelihoods
 and heuristic NNI/SPR/root search with native ML parameter estimation.
 Dated inference and species-branch exposure are implemented experimental features.
@@ -40,8 +40,11 @@ independent CPU BEAGLE final check. LG/WAG AA likelihoods use fixed empirical Q
 with Gamma, FreeRate and +I fitting. The shared native root workspace stores one partial
 per tip and site for large multi-rate alignments under the default memory policy.
 [Paired memory and runtime measurements](docs/native_tip_compaction_20261111.md).
-Final-tree root profiles also support native DNA UNREST and protein NQ.PFAM.
-[Usage and 660-family comparison](docs/native_models_20261120.md).
+Final-tree directional root profiles support DNA circulation, protein NQ.PFAM
+and a synonymous codon cycle with FreeRate, Gamma or invariant sites. Native DNA
+UNREST fits rates separately at each root for constant-rate alignments.
+[Models and options](docs/substitution_models.md#directional-root-profiles) ·
+[Paired rate-mixture validation](docs/rate_mixture_roots_20261121.md).
 JTT, MAP priors and resume remain unsupported (exit 3). Undated representative
 traceback is opt-in and independently re-scored.
 Experimental time inputs use `--species-units time` and optionally an age table, time-unit

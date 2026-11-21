@@ -5349,3 +5349,49 @@ install/版情報契約を通過。旧版helpに起因する初回74/75の失敗
 原本bundle22hash不変。公開段階の新規ASan/速度優位の主張はしない。
 [公開検証](validation/recurrence-publication-20261027/publication.json)。
 <!-- END RECURRENCE PUBLICATION 0.1.25 -->
+
+## Directional final-root evidence with site-rate mixtures (2026-11-21)
+
+Explicit directional root reports now combine site-specific rate mixtures
+with three-cycle DNA, fixed protein NQ.PFAM, or a shared synonymous
+fourfold-box circulation on GY94/MG94. The implementation reuses partials
+across midpoint roots and uniformization powers across rates and branches.
+Rate mixtures are integrated per site and circulation components per family.
+The conditional root report is available from both `infer` and `evaluate`.
+General DNA UNREST profiling remains constant-rate.
+
+All 96 Release/reference and 96 ASan/UBSan/reference tests passed.
+Independent site pruning at all seven candidate midpoints agreed within
+5.7e-13 log likelihood. Root weights and scores matched the initial
+implementation exactly in the timed power-reuse comparison, with a codon
+median wall ratio of 0.479. The paired +R4 benchmark completed all 120
+histories in each alphabet and both arms. Joint versus reconciliation-only
+roots were correct in 93 vs 92 DNA, 85 vs 91 protein, and 87 vs 91 codon
+families. Directed transfer micro-F1 was 0.356 vs 0.335, 0.364 vs 0.361
+and 0.325 vs 0.327 respectively. No alphabet qualified for held-out
+terminal NNI. The new options are explicit.
+[Study and figures](rate_mixture_roots_20261121.md) ·
+[Build and numerical checks](validation/rate-mixture-roots-20261121/verification.json).
+
+A matched-CDS follow-up used the same 900 nucleotides or their exact translation
+in all three representations for 120 families. From a common protein-based NJ
+start, reconciliation-only root accuracy was 90/120 in each representation.
+Adding directional evidence gave 88, 86 and 86 correct roots for DNA, protein
+and codons. The paired median end-to-end codon/DNA wall ratio with joint
+evidence was 95.9. [Matched-CDS comparison and figures](matched_cds_20261121.md).
+
+## Shared CDS and 61-state GeneRax codon comparison (2026-11-21)
+
+The benchmark translated and losslessly re-encoded 300,300 sense codons from 120 independent families. GeneRax 2.1.3 accepted a constrained GY94 matrix through its multistate interface. On a four-tip fixture containing every sense codon, its sequence log likelihood was −1104.99, versus −1104.989919 in aioi on the same exported tree. The native GY94 parameter-fitting step in the fitted GeneRax workflow uses sequence-only aioi calibration on the shared starting tree. [Numerical fixture](validation/generax-matched-cds-20261121/capability.json) · [Six-method protocol](../benchmarks/generax_matched_cds_20261121/README.md)
+
+The completed benchmark audited 4,320 inference records, including 2,160 common-parameter checks. All 960 independent sequence-likelihood comparisons on GeneRax's exported trees agreed within printed precision (maximum absolute difference 0.0050). For fitted models, 19 codon runs reached 180 seconds, with 110 of 120 families complete across every method and input view. [Results and resource measurements](generax_matched_cds_20261121.md)
+
+## Gamma, FreeRate and invariant-site benchmark (2026-11-21)
+
+The installed engines completed all 18 fixed-tree site-model/alphabet qualification comparisons. All 1,440 successful fitted GeneRax codon trees reproduced their sequence log likelihood in aioi within printed precision (maximum absolute difference 0.004995). On the paired DNA controls, the median invariant fraction recovered by aioi DTL with +I alone was 37.5% for truth 0% and 52.5% for truth 25%. With +G4+I the corresponding medians were 9.6% and 22.5%. All 9 partial +R4+I searches reproduced an evaluation-budget exit. [Numerical and search evidence](site_rates_matched_cds_20261121.md)
+
+## コドン尤度と樹形探索の高速化（2026-11-21）
+
+コドンMLでκ・ωと組成が同一の試行間で固有分解を再利用する。枝長とカテゴリ速度から決まる遷移行列の再利用、部分木の反復サイトと一意な末端コドンの処理も改善した。通常探索の完了した確認用4家族でwallの対応短縮率中央値14.1%、CPU時間14.2%、ピークRSSの対応差中央値+1.95 MiB。8条件の状態は両版とも成功5・部分終了2・180秒終了1。返却された全7組で科学出力と評価回数が完全に一致した。固定樹120家族と常設5法560枠の比較にも合格した。
+
+Release・ASan/UBSanは独立数値参照と、曖昧なコドン、反復サイト、枝長・生成行列変更を含む新しい回帰検査を含め、いずれも96/96合格。元仕様の21ファイルはSHA-256一致。計測環境はmacOS arm64。[詳細・図・完了できなかった条件](asrv_search_speed_20261121.md) · [検証結果](validation/asrv-search-speed-20261121/checks.json)

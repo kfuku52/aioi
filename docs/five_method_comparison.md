@@ -2489,3 +2489,34 @@ family内平均後に20familyを等重み集計。同じwall上限は同じ消�
 [実行protocol](validation/recurrence-fastpaths-20261027/five-protocol.json) ·
 [独立監査](validation/recurrence-fastpaths-20261027/five-audit.json)。
 <!-- END RECURRENCE FASTPATHS 20261027 -->
+
+## Site-rate mixtures and directional root profiles (2026-11-21)
+
+On the standing 112 inputs / 20 families, the final Release executable
+completed 336 native runs. The 224 GeneRax results were measured earlier
+on November 21 on this host during this study and reused by exact execution
+key and verified inventory. All 560 succeeded, with zero partial, failed,
+timeout or missing results. Normalized RF was 0.1300 and 0.0981 for GeneRax
+DL and DTL, and 0.1336, 0.1046 and 0.0866 for aioi DL, DTL and DTLX. The
+reported scientific metrics, tree hashes, eta and objectives matched the
+899eff0 standing results in every row. This constant-rate suite disables
+root reporting. The separate paired +R4 study measures the new options.
+[Five-method table](validation/rate-mixture-roots-20261121/standing-comparison.md) ·
+[Inventory and equivalence](validation/rate-mixture-roots-20261121/standing-equivalence.json) ·
+[Three-alphabet accuracy and resource study](rate_mixture_roots_20261121.md).
+
+## Shared coding alignments across six methods (2026-11-21)
+
+All 2,160 fixed-parameter searches completed on 120 families, with DNA, translated protein and sense-codon views of each alignment. Roots were correct in 95 families with aioi DTLX for each view, 90 with aioi DTL, and 89/88/89 with GeneRax DTL (DNA/protein/codon). On DNA, directed-transfer micro-F1 was 0.326 for GeneRax DTL, 0.277 for aioi DTL and 0.310 for aioi DTLX. There were 42 observable two-sided transfers. [Controlled accuracy figure](validation/generax-matched-cds-20261121/accuracy-controlled.png)
+
+Under family-specific fitting, 2,141/2,160 runs completed. All 19 timeouts were aioi codon fits. On the 110 families completed by all 18 combinations, directed-transfer F1 was 0.180/0.173/0.178 for GeneRax DTL, 0.286/0.280/0.283 for aioi DTL and 0.267/0.267/0.267 for aioi DTLX (DNA/protein/codon). GeneRax DTL had the shortest fitted DTL wall median in all three views. Pairwise-complete aioi DTL minus GeneRax DTL transfer-F1 differences were +0.114, +0.118 and +0.113, respectively. [Complete comparison, uncertainty, limits and figures](generax_matched_cds_20261121.md)
+
+## Site-rate sensitivity on shared coding alignments (2026-11-21)
+
+The six-method factorial compared equal rates, +I, +G4, +G4+I, +R4 and +R4+I on 120 shared-CDS families and a paired DNA control with 25% invariant codons. Of 17,280 new searches, 17,256 completed, 9 reached the evaluation cap and 15 timed out. In 114 codon families complete across all 36 arms, aioi DTL returned directed-transfer F1 0.288 and the correct root in 87 families under all six rate specifications. Median wall rose from 5.03 s for equal rates to 43.27 s for +R4+I. On protein, +G4 reduced aioi DTLX mean normalized RF by 0.0120 relative to equal rates (120 paired families, bootstrap 95% interval −0.0244 to −0.0021). [Paired effects, all six methods, completion and figures](site_rates_matched_cds_20261121.md)
+
+## コドン尤度の再利用を導入した実行物の常設比較（2026-11-21）
+
+GeneRax DL・DTL、aioi DL・DTL・DTLXの順で、共通112入力（20家族）の家族等重み平均正規化RFは **0.1300、0.0981、0.1336、0.1046、0.0866**（低いほどよい）。変更前と変更後はどちらも560/560成功。partial、failed、timeout、missingは各0で、全行の樹ハッシュ・精度指標・目的関数・ηが一致した。Apple M2 Max、1スレッド、各60秒上限。GeneRaxの224測定は両版に共通。aioiは各版336枠を新規測定した。すべて11月21日19:39–19:51 JSTの計測であり、再集計時に全コマンドと出力inventoryを独立検証した。
+
+コドンの通常探索は別の対応比較で検証した。開発用を除き両版で完了した4家族では実時間が中央値14.1%短縮し、ピークRSSが中央値1.95 MiB増加した。確認用の残るコドン1家族は両版とも180秒で時間切れだった。[常設5法の全結果](validation/asrv-search-speed-20261121/standing-comparison.md) · [コドンの測定・図・実装](asrv_search_speed_20261121.md)

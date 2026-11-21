@@ -1,0 +1,14 @@
+{
+  "before": {
+    "eigensystems": 1656,
+    "all_matrix_builds": 76976,
+    "nonzero_matrix_builds": 74645,
+    "release_scientific_fields_match": true
+  },
+  "after": {
+    "eigensystems": 517,
+    "all_matrix_builds": 75680,
+    "nonzero_matrix_builds": 73746,
+    "release_scientific_fields_match": true
+  }
+}

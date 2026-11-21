@@ -393,7 +393,7 @@
           "properties": {
             "status": {"const": "ok"},
             "conditioning": {"enum": ["returned_rooted_tree_and_fitted_parameters", "unrooted_tree_and_fitted_parameters_equal_root_prior", "unrooted_tree_and_fitted_parameters_mad_root_prior"]},
-            "root_evidence": {"enum": ["sequence_stationary_circulation_midpoint_feasible_roots", "joint_stationary_circulation_midpoint_feasible_roots"]},
+            "root_evidence": {"type": "string", "pattern": "^(sequence|joint)_stationary_(circulation|unrest|nq[.]pfam|synonymous-cycle)_midpoint_feasible_roots$"},
             "complete_detection": {"type": "boolean"},
             "seed": {"type": "integer", "minimum": 0, "maximum": 4294967295},
             "threshold": {"const": 0.35},

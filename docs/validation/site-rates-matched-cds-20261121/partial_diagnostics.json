@@ -1,0 +1,92 @@
+[
+  {
+    "panel": "original",
+    "family": "ind-finite_time_asymmetree-DLX-002",
+    "type": "aa",
+    "method": "aioi_DLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "positive-eta-start-max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "original",
+    "family": "ind-undated_forward-DTLX-005",
+    "type": "dna",
+    "method": "aioi_DTLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "invariant25",
+    "family": "ind-finite_time_asymmetree-DTLX-003",
+    "type": "dna",
+    "method": "aioi_DTLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "original",
+    "family": "ind-finite_time_asymmetree-S-001",
+    "type": "aa",
+    "method": "aioi_DTLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "invariant25",
+    "family": "ind-undated_forward-S-005",
+    "type": "dna",
+    "method": "aioi_DTLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "invariant25",
+    "family": "ind-undated_forward-S-005",
+    "type": "dna",
+    "method": "aioi_DLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "original",
+    "family": "ind-finite_time_asymmetree-S-001",
+    "type": "aa",
+    "method": "aioi_DLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "original",
+    "family": "ind-finite_time_asymmetree-DLX-002",
+    "type": "aa",
+    "method": "aioi_DTLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "positive-eta-start-max-evaluations",
+    "status": "budget_exhausted"
+  },
+  {
+    "panel": "invariant25",
+    "family": "ind-finite_time_asymmetree-DTLX-003",
+    "type": "dna",
+    "method": "aioi_DLX",
+    "setting": "R4I",
+    "replay": 6,
+    "stop": "max-evaluations",
+    "status": "budget_exhausted"
+  }
+]

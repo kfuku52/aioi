@@ -1,5 +1,6 @@
 #include "aioi/detail/codon.hpp"
 #include "aioi/error.hpp"
+#include <algorithm>
 #include <array>
 #include <bit>
 #include <cmath>
@@ -27,6 +28,21 @@ size_t composition_size(const Model& m) {
     if(m.frequencies=="F3X4" || m.frequencies.empty()) return 12;
     unsupported("Undefined codon frequency model");
 }
+}
+const std::vector<std::array<size_t,4>>& fourfold_codon_boxes() {
+    static const auto boxes=[] {
+        std::vector<std::array<size_t,4>> result;
+        const auto& codons=sense_codons();
+        for(size_t block=0;block<16;++block) {
+            const auto aa=translation.substr(4*block,4);
+            if(aa.front()=='*' || aa.find_first_not_of(aa.front())!=aa.npos) continue;
+            std::string first{bases[block/4],bases[block%4],'A'};
+            const auto i=static_cast<size_t>(std::lower_bound(codons.begin(),codons.end(),first)-codons.begin());
+            result.push_back({i,i+1,i+2,i+3});
+        }
+        return result;
+    }();
+    return boxes;
 }
 std::vector<double> empirical_codon_composition(const Alignment& alignment,const Model& model) {
     const auto n=composition_size(model);

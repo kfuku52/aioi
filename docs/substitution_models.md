@@ -100,3 +100,38 @@ from the CC0 dataset, tabulated in the IQ-TREE 3.1.4 distribution.
 The source NQ.PFAM numeric block (20 matrix rows and the frequency row,
 between the model header newline and the semicolon) has SHA-256
 `3962e60cd2599e74765bf8461375f0abcac4b766918afc88cd4a3b30897e3c81`.
+
+
+For conditional midpoint-root evidence, `infer` first runs its ordinary tree
+search and `evaluate` uses the input tree. Supply the following switches with
+constant undated reconciliation and mixed-root support.
+
+| Input and example sequence model | Directional root model | Site rates supported |
+|---|---|---|
+| DNA, `GTR+R4` | `--root-model circulation --root-evidence joint` | Constant, Gamma, FreeRate, invariant sites |
+| Protein, `LG+R4` or `WAG+G4+I` | `--root-model nq.pfam --root-evidence joint` | Same |
+| Standard-code sense codons, `GY94+F3X4+R4` or `MG94+F3X4+G4` | `--root-model synonymous-cycle --root-evidence joint` | Same |
+| DNA, `GTR` | `--root-model unrest --root-evidence joint` | Constant |
+
+For site pattern *s*, a root edge receives the probability
+Σₖ wₖ Lₛ(Q, rₖ), using one rate category for all branches at that site.
+The likelihood integrates sites before averaging over family-wide circulation
+components. A zero-rate category contributes the stationary mass of the states
+compatible with all tips. The root is at the midpoint of the unrooted edge.
+Category rates, weights and ordinary branch lengths come from the fitted
+substitution model. Protein profiles use the stationary distribution of NQ.PFAM.
+
+The codon option adds directional flow around the A–C–G–T–A wobble-base cycle
+in each of the eight fourfold-degenerate boxes of the standard code. Each box
+scales the same signed amplitude by its smallest forward equilibrium flow. The
+five amplitudes 0, ±0.4 and ±0.8 have equal family-level weights. This preserves
+the original stationary codon frequencies, mean rate, nonsynonymous rates and
+single-nucleotide connectivity. DNA averages the three cyclic orders by default.
+
+Use `--root-evidence sequence` for a sequence-only ranking or `joint` to
+include reconciliation and use the resulting weights for supported event calls.
+The highest-weight edge is in `root_support.roots`. The profile itself does
+not replace the returned gene tree. These extensions require explicit selection.
+The established automatic terminal NNI applies to eligible constant-rate DNA
+DTLX. A user-specified memory limit excludes directional root diagnostics.
+[Accuracy, runtime and scope of the validation](rate_mixture_roots_20261121.md).

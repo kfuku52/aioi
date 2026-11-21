@@ -1,0 +1,30 @@
+{
+  "independent_families": 120,
+  "unique_tips_within_families": 1001,
+  "translated_and_decoded_codon_cells": 300300,
+  "fixed_parameter_inventories_verified": 2160,
+  "sequence_likelihood_checks": {
+    "controlled_dna": {
+      "n": 240,
+      "max_absolute_difference": 0.004997831564651278,
+      "outside_tolerance": 0
+    },
+    "controlled_codon": {
+      "n": 240,
+      "max_absolute_difference": 0.004999455174584,
+      "outside_tolerance": 0
+    },
+    "controlled_aa": {
+      "n": 240,
+      "max_absolute_difference": 0.004886590117166634,
+      "outside_tolerance": 0
+    },
+    "ml_codon": {
+      "n": 240,
+      "max_absolute_difference": 0.004994788031126518,
+      "outside_tolerance": 0
+    }
+  },
+  "exceptions": [],
+  "verified_unique_inventory": 4320
+}

@@ -1,5 +1,5 @@
 #include "aioi/detail/directional.hpp"
-#include "aioi/detail/nq_pfam.hpp"
+#include "directional_matrix.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/search.hpp"
 #include "aioi/error.hpp"
@@ -11,38 +11,7 @@
 
 namespace aioi::detail {
 namespace {
-template<size_t N> using Row=std::array<double,N>;
-template<size_t N> using Matrix=std::array<Row<N>,N>;
-
-template<size_t N> struct Generator {Matrix<N> q{};Row<N> pi{};};
-template<size_t N> Generator<N> normalize(Matrix<N> q) {
-    Matrix<N> system{};Row<N> rhs{};
-    for(size_t i=0;i<N;++i) {
-        q[i][i]=0;q[i][i]=-std::accumulate(q[i].begin(),q[i].end(),0.);
-        for(size_t j=0;j<N-1;++j) system[j][i]=q[i][j];
-        system[N-1][i]=1;
-    }
-    rhs.back()=1;
-    for(size_t k=0;k<N;++k) {
-        size_t pivot=k;
-        for(size_t i=k+1;i<N;++i) if(std::abs(system[i][k])>std::abs(system[pivot][k])) pivot=i;
-        if(system[pivot][k]==0) throw Error(ExitCode::numerical,"Singular stationary equations");
-        std::swap(system[k],system[pivot]);std::swap(rhs[k],rhs[pivot]);
-        for(size_t i=k+1;i<N;++i) {
-            const double r=system[i][k]/system[k][k];
-            for(size_t j=k+1;j<N;++j) system[i][j]-=r*system[k][j];
-            rhs[i]-=r*rhs[k];
-        }
-    }
-    for(size_t i=N;i-->0;) {
-        for(size_t j=i+1;j<N;++j) rhs[i]-=system[i][j]*rhs[j];
-        rhs[i]/=system[i][i];
-        if(!(rhs[i]>0)) throw Error(ExitCode::numerical,"Invalid stationary frequency");
-    }
-    double mean=0;for(size_t i=0;i<N;++i) mean-=rhs[i]*q[i][i];
-    for(auto& row:q) for(double& x:row) x/=mean;
-    return {q,rhs};
-}
+using namespace directional;
 Generator<4> unrest_generator(const std::vector<double>& log_rates) {
     Matrix<4> q{};size_t k=0;
     for(size_t i=0;i<4;++i) for(size_t j=0;j<4;++j) if(i!=j) {
@@ -50,40 +19,6 @@ Generator<4> unrest_generator(const std::vector<double>& log_rates) {
     }
     return normalize(q);
 }
-template<size_t N> Matrix<N> multiply(const Matrix<N>& a,const Matrix<N>& b) {
-    Matrix<N> c{};
-    for(size_t i=0;i<N;++i) for(size_t k=0;k<N;++k)
-        for(size_t j=0;j<N;++j) c[i][j]+=a[i][k]*b[k][j];
-    return c;
-}
-// Uniformization on a small interval, then repeated squaring. Stochastic
-// matrices keep the series nonnegative, including on very short edges.
-template<size_t N> Matrix<N> transition(const Matrix<N>& q,double length) {
-    double lambda=0;for(size_t i=0;i<N;++i) lambda=std::max(lambda,-q[i][i]);
-    double x=lambda*length;
-    if(!std::isfinite(x)) throw Error(ExitCode::numerical,"Nonfinite directional branch distance");
-    int squares=0;while(x>.5) {x*=.5;++squares;}
-    Matrix<N> jump{},power{},out{};
-    double w=std::exp(-x);
-    for(size_t i=0;i<N;++i) {
-        for(size_t j=0;j<N;++j) jump[i][j]=q[i][j]/lambda;
-        jump[i][i]+=1;power[i][i]=1;out[i][i]=w;
-    }
-    for(unsigned k=1;k<=18 && x>0;++k) {
-        power=multiply(power,jump);w*=x/k;
-        for(size_t i=0;i<N;++i) for(size_t j=0;j<N;++j) out[i][j]+=w*power[i][j];
-        if(w<1e-18 && k>=N-1) break;
-    }
-    for(int k=0;k<squares;++k) {
-        out=multiply(out,out);
-        for(auto& row:out) {
-            double sum=std::accumulate(row.begin(),row.end(),0.);
-            for(double& v:row) v/=sum;
-        }
-    }
-    return out;
-}
-
 template<size_t N> struct NodePatterns {
     std::array<NodeId,2> children{};
     bool tip=false;
@@ -329,11 +264,7 @@ EdgeLogLikelihoods directional_roots(const Tree& tree,const Patterns& patterns,b
             RootPruning<4> pruning(t,patterns);
             out[key]=profile(pruning,fits[key]);
         } else {
-            static const auto model=[] {
-                Matrix<20> q{};
-                for(size_t i=0;i<20;++i) std::copy_n(nq_pfam.data()+i*20,20,q[i].begin());
-                return normalize(q);
-            }();
+            const auto& model=directional::nq_generator();
             RootPruning<20> pruning(t,patterns);
             RootPruning<20>::Transitions transitions{model.pi,{}};
             for(double t:pruning.distances()) {

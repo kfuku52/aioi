@@ -1,0 +1,8 @@
+{
+  "status": "verified",
+  "master": 1542000000,
+  "archive_sha256": "2a36f3b08aff609891dd6265181cd5ef79b3e92f49f7a34e5d177a07be0d81d0",
+  "records": 360,
+  "histories": 120,
+  "complete_regeneration_matches": true
+}

@@ -345,7 +345,7 @@ and [publication validation](event_inference_publication_20261027.md).
 
 ## Nonreversible DNA evidence for the root
 
-For an eligible constant-rate DNA family, take its fitted reversible rate matrix
+For an eligible DNA family, take its fitted reversible rate matrix
 `Q` and stationary base frequencies `π`. For each ordered pair of distinct bases
 write its stationary flux as `F[i,j] = π[i] Q[i,j]`. Detailed balance means
 `F[i,j] = F[j,i]`. The generator can already have unequal reverse entries
@@ -388,12 +388,17 @@ orders and five amplitudes. [Burden and Tang (2016)](https://arxiv.org/abs/1607.
 
 For constant-rate DNA, select `--root-model unrest --root-evidence joint` to
 profile 11 stationary-model rates independently at each possible root. For
-constant-rate LG or WAG protein input, use `--root-model nq.pfam` with the same
+LG or WAG protein input, use `--root-model nq.pfam` with the same
 evidence flag to score each root using the published directional protein matrix.
 `--root-evidence sequence` omits the reconciliation term from root ranking.
-Both options use the midpoint of every edge of the returned unrooted tree and
+For GY94 and MG94 codons, select `--root-model synonymous-cycle` to add a
+shared directional circulation to synonymous substitutions in fourfold boxes.
+DNA circulation, protein NQ.PFAM and the synonymous codon cycle support
+FreeRate, Gamma and invariant sites. All three mix fitted rates per site.
+These options use the midpoint of every edge of the returned unrooted tree and
 require constant undated reconciliation and mixed roots. Read the largest
 `root_support.roots[].weight` to obtain the preferred split. The primary
 tree, search objective and terminal NNI retain their existing meanings.
 The 3-cycle DNA report remains the default for eligible DTLX runs.
-[Empirical tests and limits](native_models_20261120.md).
+[Original constant-rate study](native_models_20261120.md) ·
+[Rate-mixture benchmark and model definitions](rate_mixture_roots_20261121.md).

@@ -47,6 +47,38 @@ Distribution channel(const Ptr& h,double eta) {
     return result;
 }
 aioi::QualityResult quality(const aioi::Tree& s,double rho=1) {aioi::QualityResult q;for(const auto& label:s.leaf_labels()) q.species[label].detection=rho;return q;}
+void codon_search_workspace_tests() {
+    // Globally distinct sites can still share the same partial on the a,b cherry.
+    aioi::Alignment alignment;
+    alignment.datatype=aioi::Datatype::codon;
+    alignment.sites=83;alignment.columns=3*alignment.sites;
+    for(std::size_t site=0;site<alignment.sites;++site) {
+        alignment.masks["a"].push_back(site%7==0?3:1);
+        alignment.masks["b"].push_back(site%5==0?15:2);
+        alignment.masks["c"].push_back(std::uint64_t{1}<<(site%61));
+        alignment.masks["d"].push_back(std::uint64_t{1}<<(site/61));
+    }
+    auto tree=aioi::parse_newick("((a:0.13,b:0.27):0.19,(c:0.31,d:0.12):0.22);",false);
+    const auto model=aioi::parse_model("GY94+F3X4+R4+I",alignment.datatype);
+    aioi::SubstitutionParameters parameters;
+    auto substitution=aioi::make_substitution(model,alignment.datatype,parameters);
+    aioi::SequenceLikelihood cached(alignment,substitution),full(alignment,substitution,false);
+    expect(cached.pattern_count()>=64,"Codon test exercises subtree pattern reuse");
+    const auto edge=tree.nodes[tree.root].children.front();
+    for(unsigned round=0;round<5;++round) {
+        for(auto id:aioi::postorder(tree)) if(id!=tree.root)
+            tree.nodes[id].length=.01*static_cast<double>(round*tree.nodes.size()+id+1);
+        if(round==3) {
+            parameters.omega=.4;parameters.invariant_fraction=.25;
+            substitution=aioi::make_substitution(model,alignment.datatype,parameters);
+            cached.set_substitution(substitution);full.set_substitution(substitution);
+        }
+        close(cached.evaluate(tree),full.evaluate(tree),1e-10,"Codon transition reuse with changing lengths and Q");
+        auto profile=cached.edge_likelihood(tree,edge);
+        auto trial=tree;trial.nodes[edge].length=.2;
+        close(profile.evaluate(.2),full.evaluate(trial),1e-9,"Codon edge profile with one-hot and ambiguous tips");
+    }
+}
 void sequence_tests() {
     const auto a=aioi::parse_fasta(">a\nACGTNRACGTAC\n>b\nACGTR?ACGTTC\n>c\nTCGTN-ACGTGC\n>d\nTCGTNYACGTGC\n","dna");
     const auto tree=aioi::parse_newick("((a:0.13,b:0.27):0.19,(c:0.31,d:0.12):0.22);",false);
@@ -532,4 +564,4 @@ void mixture_weight_tests() {
         profile.prepare_mixture();expect(profile.mixture_centers==centers&&profile.category_scales==scales,"Cached libm category logs match original per-site formula exactly");
     }
 }
-int main() {try {sequence_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();sequence_release_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}
+int main() {try {sequence_tests();codon_search_workspace_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();sequence_release_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}

@@ -8,5 +8,6 @@ struct DirectionalFit {
     size_t evaluations = 0;
 };
 using DirectionalFits = std::map<std::pair<NodeId,NodeId>,DirectionalFit>;
+EdgeLogLikelihoods mixture_roots(const Tree&,const Patterns&,const Substitution&,double reversible,unsigned cycles);
 EdgeLogLikelihoods directional_roots(const Tree&,const Patterns&,bool unrest,DirectionalFits&);
 }
