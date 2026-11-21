@@ -1,3 +1,22 @@
+## Sequence-only search delivery, 0.1.41-dev (2026-11-21)
+
+All five methods ran afresh on 112 registered inputs from 20 families. The
+suite used one worker, the registered radius-five comparison and a common
+60-second wall ceiling. Native searches had a 500,000-evaluation limit.
+Part of the comparison overlapped the sanitizer test run on the same host.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 0 | 0.1300 | 0.1844 |
+| GeneRax DTL | 112 / 112 | 0 | 0.0981 | 0.1905 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.2708 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.2823 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 0.8950 |
+
+Partial, timeout, failed and missing counts were zero. All 560 tree hashes,
+objectives, accuracy metrics and statuses matched the 0.1.40-dev delivery.
+[Delivery checks and standing audit](validation/two-round-seed-20261121/delivery-041.json)
+
 ## Two-round extra-start research build (2026-11-21)
 
 The prototype ran the registered five-method comparison with research

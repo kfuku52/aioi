@@ -1,0 +1,202 @@
+{
+  "version": "0.1.41-dev",
+  "upstream_before": "95b0dfbf70d5dd92f0881a655c511b6682c7e31e",
+  "source_commit": "946c0fe2e6e660a1c122aabb75fccc68977d9fef",
+  "source_manifest_sha256": "5427840c7ea4048bfef8d36e414b11c19f8fa93bffb8079e560acbc5011aea2a",
+  "delivery_driver": "benchmarks/accuracy_12_20261025/delivery.py",
+  "driver_sha256": "98a03598eedf80e0e3f0896eea65dad1b3c5d40fb4fff426757b63495211676b",
+  "installed_binary_sha256": "ad7950fd8a41ef9534860779bd59837e3178a08b55b1c47bebb9aafcca41f0ee",
+  "phases": {
+    "release": {
+      "commands": {
+        "configure": 0,
+        "build": 0,
+        "native-tests": 0,
+        "install": 0,
+        "installed-version-contract": 0,
+        "reference-configure": 0,
+        "reference-build": 0,
+        "reference-tests": 0,
+        "five-standing": 0
+      },
+      "tests": {
+        "native-tests": {
+          "passed": 82,
+          "log_sha256": "8b46d85dc5285b72cf60d6d1cf97b5a5f936bd0847f294cc9534bd41df4c57e7"
+        },
+        "reference-tests": {
+          "passed": 106,
+          "log_sha256": "0dcdb4ff02c59a8e2699fa61142d0f373fc54a3ee031604292d0e6961946d569"
+        }
+      },
+      "receipt_sha256": "380e55de0c5f1e0cd2f5d78e0da2eeacf8cace3facc759da4a423adae9f2b6b0",
+      "binary_sha256": "c6b941102fc7321993d44ab7497184aa63e9b14a71b54f699294768035ec9423"
+    },
+    "safety": {
+      "commands": {
+        "configure": 0,
+        "build": 0,
+        "native-tests": 0
+      },
+      "tests": {
+        "native-tests": {
+          "passed": 82,
+          "log_sha256": "1afaa94f3045239e4ff08a8cf6014c6064c22e759c63b82f5a683485c4c3634c"
+        }
+      },
+      "receipt_sha256": "e7b12e50bb8f2405962480e6ef79e518220a7f16f2ea54168847996d19d11562",
+      "binary_sha256": "e6a97a77e6b91f25562dea1926e9785776b3b0b0666d836085d9adba0a9a3bce"
+    }
+  },
+  "original_spec_files_verified": 21,
+  "standing_audit": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 0,
+    "protocol_sha256": "e8edd199efeaf3cececd04c6fd9bcdebd2db755b936e9d0fcde527609651e9e6"
+  },
+  "standing_0_1_40_comparison": {
+    "baseline_results_sha256": "06779a5d971ddbe09cd82d0b0682e7654947a7dfe1fa200b3a7077c98e8aa805",
+    "results_sha256": "324649ed0953413177cec27e7034719760bf3c86fe7e0ce99eb82b9ecd234542",
+    "matches": {
+      "status": {
+        "compared": 560,
+        "equal": 560
+      },
+      "tree_sha256": {
+        "compared": 560,
+        "equal": 560
+      },
+      "objective": {
+        "compared": 560,
+        "equal": 560
+      },
+      "metrics": {
+        "compared": 560,
+        "equal": 560
+      },
+      "eta": {
+        "compared": 560,
+        "equal": 560
+      },
+      "counted_evaluations": {
+        "compared": 336,
+        "equal": 336
+      },
+      "stop_reason": {
+        "compared": 336,
+        "equal": 336
+      }
+    }
+  },
+  "methods": [
+    {
+      "method": "GeneRax_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1299934012066365,
+      "quartet_error": 0.06276176244635998,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.1843977729384278,
+      "process_peak_rss_bytes": 11793408,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1299934012066365
+    },
+    {
+      "method": "GeneRax_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.09807079562594269,
+      "quartet_error": 0.0466387189307081,
+      "root_correct": 0.525,
+      "wall_seconds": 0.19046308175711602,
+      "process_peak_rss_bytes": 11849216,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.09807079562594269
+    },
+    {
+      "method": "aioi_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1335510935143288,
+      "quartet_error": 0.06667175091420448,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.27076718335556504,
+      "process_peak_rss_bytes": 7096832,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1335510935143288
+    },
+    {
+      "method": "aioi_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.10457720588235295,
+      "quartet_error": 0.050984578609385114,
+      "root_correct": 0.525,
+      "wall_seconds": 0.28229470855021643,
+      "process_peak_rss_bytes": 7091302.4,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.10457720588235295
+    },
+    {
+      "method": "aioi_DTLX",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.08661434766214178,
+      "quartet_error": 0.042575181955986904,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.8949620336150474,
+      "process_peak_rss_bytes": 9199308.8,
+      "eta_absolute_error": 0.17163938692496686,
+      "complete_only_rf": 0.08661434766214178
+    }
+  ]
+}

@@ -1,3 +1,14 @@
+## Sequence-only search delivery, 0.1.41-dev (2026-11-21)
+
+The release sets the sequence-only SPR radius to four when omitted. The
+study patches retain the experimental search policies. The release passed
+82 native tests, 106 reference-enabled tests, the installed version contract
+and 82 macOS ASan/UBSan tests (leak detection off). All 21 original
+specification files matched their SHA-256 manifest. The five-method
+comparison completed all 560 planned fits. All tree hashes, objectives and
+accuracy metrics matched 0.1.40-dev.
+[Delivery checks and standing audit](validation/two-round-seed-20261121/delivery-041.json)
+
 ## Two-round extra-start screening within SPR4 (2026-11-21)
 
 A separate Release build tested a one-nat cutoff after the ordinary two-round
