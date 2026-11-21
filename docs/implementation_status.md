@@ -5395,3 +5395,5 @@ The installed engines completed all 18 fixed-tree site-model/alphabet qualificat
 コドンMLでκ・ωと組成が同一の試行間で固有分解を再利用する。枝長とカテゴリ速度から決まる遷移行列の再利用、部分木の反復サイトと一意な末端コドンの処理も改善した。通常探索の完了した確認用4家族でwallの対応短縮率中央値14.1%、CPU時間14.2%、ピークRSSの対応差中央値+1.95 MiB。8条件の状態は両版とも成功5・部分終了2・180秒終了1。返却された全7組で科学出力と評価回数が完全に一致した。固定樹120家族と常設5法560枠の比較にも合格した。
 
 Release・ASan/UBSanは独立数値参照と、曖昧なコドン、反復サイト、枝長・生成行列変更を含む新しい回帰検査を含め、いずれも96/96合格。元仕様の21ファイルはSHA-256一致。計測環境はmacOS arm64。[詳細・図・完了できなかった条件](asrv_search_speed_20261121.md) · [検証結果](validation/asrv-search-speed-20261121/checks.json)
+
+The 0.1.40-dev delivery passed 82 native and 106 reference-enabled Release tests, 82 ASan/UBSan tests, the installed-version contract and the original 21-file specification checksum. All 560 fresh standing comparisons completed and passed independent verification. [Delivery receipt](validation/asrv-search-speed-20261121/delivery-040.json)

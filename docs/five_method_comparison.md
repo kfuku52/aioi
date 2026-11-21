@@ -2520,3 +2520,5 @@ The six-method factorial compared equal rates, +I, +G4, +G4+I, +R4 and +R4+I on 
 GeneRax DL・DTL、aioi DL・DTL・DTLXの順で、共通112入力（20家族）の家族等重み平均正規化RFは **0.1300、0.0981、0.1336、0.1046、0.0866**（低いほどよい）。変更前と変更後はどちらも560/560成功。partial、failed、timeout、missingは各0で、全行の樹ハッシュ・精度指標・目的関数・ηが一致した。Apple M2 Max、1スレッド、各60秒上限。GeneRaxの224測定は両版に共通。aioiは各版336枠を新規測定した。すべて11月21日19:39–19:51 JSTの計測であり、再集計時に全コマンドと出力inventoryを独立検証した。
 
 コドンの通常探索は別の対応比較で検証した。開発用を除き両版で完了した4家族では実時間が中央値14.1%短縮し、ピークRSSが中央値1.95 MiB増加した。確認用の残るコドン1家族は両版とも180秒で時間切れだった。[常設5法の全結果](validation/asrv-search-speed-20261121/standing-comparison.md) · [コドンの測定・図・実装](asrv_search_speed_20261121.md)
+
+The 0.1.40-dev delivery repeated all 560 searches on 112 inputs from 20 families with the new Release executable. All five methods completed all 112 inputs. Partial, failed, timeout and missing counts were zero. Independent RF, command and output inventory checks passed. [Method estimates and delivery receipt](validation/asrv-search-speed-20261121/delivery-040.json)
