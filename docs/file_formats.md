@@ -57,7 +57,9 @@ All unused/unknown CLI options return 3 rather than being silently ignored.
 `infer` accepts rooted binary or unrooted binary input. `--root-search all` and
 `adaptive` both scan all edges; `fixed` requires an explicitly rooted input.
 `--topology-moves nni|spr` defaults to spr (NNI plus rooted SPR);
-`--spr-radius 0` means all distances. SPR preserves the root node, while NNI can
+`--spr-radius` defaults to 4 for sequence-only SPR and 0 for reconciliation
+searches. An explicit `--spr-radius 0` scans all distances. SPR preserves the
+root node, while NNI can
 change its child bipartition; fixed is not a constraint that fixes taxon sides of
 the root. Root relocation is explicitly controlled by root-search.
 `--candidate-refinements 8` selects the top eight fully scored joint candidates,

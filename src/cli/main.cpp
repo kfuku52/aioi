@@ -13,7 +13,7 @@
 
 namespace {
 void help() {
-    std::cout << R"(aioi 0.1.40-dev — native scientific baseline
+    std::cout << R"(aioi 0.1.41-dev — native scientific baseline
 
 Usage:
   aioi validate --species-tree S.nwk --gene-tree G.nwk
@@ -39,7 +39,7 @@ Usage:
              (explicit evaluation cap up to 1000000000000 on 64-bit builds)
              [--branch-optimization on|off] [--topology-moves nni|spr]
              [--mad-branch-newton|--mad-branch-brent]
-             [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
+             [--spr-radius DISTANCE] [--candidate-refinements 8] [--sequence-seed on|off]
              [--root-eta-profile on|off] [--root-support conditional|off]
              [--root-cache-mib 0..16384] [--inside-cache-mib 0..16384]
              [--memory-limit POSITIVE_INTEGER[B|KiB|MiB|GiB|TiB]]
@@ -87,6 +87,7 @@ Fixed DNA options: --frequencies A,C,G,T; --exchangeabilities AC,AG,AT,CG,CT,GT;
 FreeRate options: --free-rate-rates r1,...,rk and --free-rate-weights w1,...,wk.
 infer performs NNI/SPR, bounded continuous branch optimization and root search.
 Root adaptive/all currently scans all edges. SPR radius 0 means all distances.
+Sequence-only SPR defaults to radius 4. Reconciliation searches default to 0.
 Root cache defaults to 128 MiB; 0 disables retained directions. Its accounting
 limit is separate from process RSS. Larger budgets trade memory for reuse.
 Inside/raw cache defaults to 64 MiB per rate backend; 0 disables its stores.
@@ -284,11 +285,14 @@ int run(int argc, char** argv) {
     } else if(command=="evaluate"||command=="infer") {
         aioi::AnalysisOptions options;options.search.topology_moves="spr";options.input=arguments(argc,argv,&options);
         for(int i=0;i<argc;++i) options.arguments.emplace_back(argv[i]);
+        if(command=="infer"&&options.input.reconciliation=="none"&&options.search.topology_moves=="spr"&&
+           std::find(options.arguments.begin(),options.arguments.end(),"--spr-radius")==options.arguments.end())
+            options.search.spr_radius=4;
         return aioi::run_analysis(options,command=="infer");
     } else if (command == "reconcile") {return aioi::restore_history(argc,argv);
     } else if (command == "models") {
         if (argc != 2) aioi::unsupported("models takes no options in M0");
-        std::cout << R"({"software_name":"aioi","software_version":"0.1.40-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG","GY94","MG94"],"root_sequence_models":["circulation","unrest","nq.pfam","synonymous-cycle"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
+        std::cout << R"({"software_name":"aioi","software_version":"0.1.41-dev","schema_version":"0.1.0","model_id":"catalogue","validation_only":false,"likelihood_models":["JC","HKY","GTR","LG","WAG","GY94","MG94"],"root_sequence_models":["circulation","unrest","nq.pfam","synonymous-cycle"],"likelihood_asrv":["+Gk","+Rk","+I"],"reconciliation_models":["undated_DL","undated_DLX_X1","undated_DTL","undated_DTLX_X1","dated_DL","dated_DLX_X1","dated_DTL","dated_DTLX_X1","experimental_scaled_undated"],"parameter_modes":["fixed","ml"],"validated_syntax":{"dna":["JC","HKY","GTR"],"aa":["LG","WAG","JTT"],"codon":["GY94+F1X4","GY94+F3X4","GY94+F61","MG94+F1X4","MG94+F3X4"],"asrv":["+Gk","+Rk","+I"],"aa_frequencies":["+F","+FO"]}})" << '\n';
     } else if (command == "resources") {
         if (argc != 2) aioi::unsupported("resources takes no options in M0");
         std::cout << aioi::beagle_resources_json();

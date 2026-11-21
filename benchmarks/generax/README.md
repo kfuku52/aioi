@@ -465,7 +465,24 @@ limits are recorded in [the full10k investigation](../../docs/full10k_ml_2026101
 
 ## Reusable five-method report
 
-The standing comparison now lives in `fair_compare.py` and `fair_suite.json`.
+### Search settings for new manuscript comparisons
+
+Use the tested release's default topology search and internal stopping rules
+for the primary manuscript comparison. Set the model, one-thread allocation,
+input and external wall limit explicitly. Record engine versions, full
+commands, model settings, starting-tree preparation, and seed where the engine
+accepts one. Supply a sequence-derived NJ tree when the engine requires a
+starting tree. Let engines with their own initialization use it in the
+default-search comparison.
+
+Report completion, partial, timeout, failure and missing results for every
+planned run. Report both final outcomes and available matched-time progress.
+The shared wall ceiling sets the maximum runtime per process. Store the
+results under a new registered suite with its own execution keys. A study
+that controls the starting tree or changes the search schedule uses a
+separate diagnostic suite.
+
+The standing comparison lives in `fair_compare.py` and `fair_suite.json`.
 It always has **GeneRax DL, GeneRax DTL, aioi DL, aioi DTL, aioi DTLX** rows.
 Use an explicitly named, freshly built aioi executable; the runner never guesses
 which historical build represents the current source:
