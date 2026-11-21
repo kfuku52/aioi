@@ -1,0 +1,30 @@
+{
+  "cases": {
+    "dna25-b402-r4": [
+      "dna25-b402",
+      "dna",
+      "GTR+R4"
+    ]
+  },
+  "external_cap_seconds": 90,
+  "aioi_evaluation_cap": 1000000,
+  "aioi_round_cap": 50,
+  "tight_budget": {
+    "evaluations": 10000,
+    "rounds": 10,
+    "iqtree": "Use the screen IQ-TREE reference when displaying target differences."
+  },
+  "iqtree_seed": 7,
+  "case_concurrency": 3,
+  "arms": {
+    "ordinary": [],
+    "gate": [
+      "--research-spr-policy",
+      "two-round-gate"
+    ]
+  },
+  "phases": [
+    "screen"
+  ],
+  "design": "Post hoc repeat of the observed material loss, same draw and search controls. Verify both saved states independently in IQ-TREE."
+}

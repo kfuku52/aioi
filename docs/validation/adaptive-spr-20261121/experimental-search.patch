@@ -1,0 +1,160 @@
+--- a/include/aioi/search.hpp
++++ b/include/aioi/search.hpp
+@@ -28,6 +28,8 @@
+     InsideCacheLimits inside_cache;
+     bool mad_rooting=false;
+     bool mad_branch_newton=false;
++    bool spr_escalation=false;
++    double sequence_plateau_nat=0;
+ };
+ struct SearchResult {
+     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
+--- a/src/cli/main.cpp
++++ b/src/cli/main.cpp
+@@ -40,6 +40,7 @@
+              [--branch-optimization on|off] [--topology-moves nni|spr]
+              [--mad-branch-newton|--mad-branch-brent]
+              [--spr-radius 0] [--candidate-refinements 8] [--sequence-seed on|off]
++             [--spr-escalation on|off] [--sequence-plateau-nat NAT]
+              [--root-eta-profile on|off] [--root-support conditional|off]
+              [--root-cache-mib 0..16384] [--inside-cache-mib 0..16384]
+              [--memory-limit POSITIVE_INTEGER[B|KiB|MiB|GiB|TiB]]
+@@ -136,7 +137,7 @@
+             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
+         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
+-        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
++        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--spr-escalation","--sequence-plateau-nat","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
+         if(analysis&&name=="--force") {analysis->force=true;continue;}
+         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
+@@ -171,7 +172,14 @@
+             else if(name=="--dtl-parameters") analysis->dtl_parameters=value;
+             else if(name=="--root-search") analysis->root_search=value;
+             else if(name=="--topology-moves") analysis->search.topology_moves=value;
+-            else if(name=="--spr-radius"||name=="--candidate-refinements") {
++            else if(name=="--spr-escalation") {
++                if(value!="on"&&value!="off") aioi::invalid("--spr-escalation must be on or off");
++                analysis->search.spr_escalation=value=="on";
++            } else if(name=="--sequence-plateau-nat") {
++                const double tolerance=aioi::parse_number(value,name);
++                if(tolerance<0) aioi::invalid("--sequence-plateau-nat must be nonnegative");
++                analysis->search.sequence_plateau_nat=tolerance;
++            } else if(name=="--spr-radius"||name=="--candidate-refinements") {
+                 const double n=aioi::parse_number(value,name);if(n<0||n>1000000||std::floor(n)!=n) aioi::invalid("Search control must be an integer in [0,1000000]");
+                 if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
+             }
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -194,6 +194,10 @@
+     if(options.rate_optimizer!="legacy"&&(!ml||!infer)) unsupported("analytic rate optimizer requires ML inference");
+     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
+     const auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input);}();
++    const bool sequence_search_trial=options.search.spr_escalation||options.search.sequence_plateau_nat>0;
++    if(sequence_search_trial&&(!infer||!ml||report.reconciliation!="none"||options.root_search!="fixed"||
++                               options.sequence_seed||!options.search.optimize_branches))
++        unsupported("Experimental sequence search requires sequence-only ML infer, a fixed root, branch optimization and --sequence-seed off");
+     if(options.traceback_mode!="off"&&options.traceback_mode!="viterbi_derivation") unsupported("traceback-mode must be off or viterbi_derivation");
+     if(options.traceback_mode!="off"&&(report.dtl_mode=="dated"||report.undated_branch_model=="scaled")) unsupported("Saved-state traceback currently supports constant undated reconciliation only");
+     if(options.traceback_mode!="off"&&report.reconciliation=="none") unsupported("Traceback requires an explicit undated reconciliation model");
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -151,6 +151,14 @@
+     if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");
+     if(options.topology_moves!="nni"&&options.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
+     if(options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
++    if(options.spr_escalation&&(options.topology_moves!="spr"||options.spr_radius==0||
++                               options.spr_radius>std::numeric_limits<std::size_t>::max()/2))
++        unsupported("SPR escalation requires SPR and a positive starting radius that can be doubled");
++    if(!std::isfinite(options.sequence_plateau_nat)||options.sequence_plateau_nat<0)
++        invalid("Sequence plateau tolerance must be finite and nonnegative");
++    if((options.spr_escalation||options.sequence_plateau_nat>0)&&
++       (model.reconciliation||options.root_search!="fixed"))
++        unsupported("Experimental sequence search requires sequence-only fixed-root inference");
+     if(options.mad_rooting&&!model.reconciliation) unsupported("MAD rooting requires a reconciliation model");
+     if(tree.unrooted) {
+         if(options.root_search=="fixed") unsupported("A fixed root requires a rooted input tree");
+@@ -337,7 +345,9 @@
+     // then alternate ML parameter and tree updates under the same likelihood.
+     bool parameters_active=!model.fit_parameters;
+     const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
+-    constexpr double free_rate_round_tolerance=0.001;
++    const double continuous_tolerance=fit_free_rate?0.001:1e-7;
++    std::size_t spr_radius=options.spr_radius;
++    unsigned small_continuous_rounds=0;
+     struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr_move;};
+     auto root_weights=[&](const Tree& t) {
+         std::optional<detail::MadRootWeights> weights;
+@@ -423,8 +433,8 @@
+         };
+         auto scan_spr=[&]() {
+             ProgressPhase progress_phase("spr_scan");
+-            if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
+-            SprCandidates candidates(current,options.spr_radius);
++            if(!options.stream_spr) return scan(spr_neighbors(current,spr_radius),"spr");
++            SprCandidates candidates(current,spr_radius);
+             while(candidates.next()) {
+                 JointScore score;++result.topology_candidates;
+                 const auto view=candidates.view();if(!evaluate(candidates.tree(),score,nullptr,&view)) return false;
+@@ -477,18 +487,24 @@
+                 if(!complete) {commit();return result;}
+             }
+         }
+-        bool free_rate_plateau=false;
++        bool continuous_plateau=false;
++        bool trial_plateau=false;
+         if(best.score.objective<=original_score+1e-8) {
+             // Finish the current tree's alternating optimization before
+             // spending work on broader branch-refined topology proposals.
+             const double before=result.score.objective;parameters_active=true;
+             if(!fit()||!all_branches(8)) return result;
+             const double continuous_gain=result.score.objective-before;
+-            if(continuous_gain>(fit_free_rate?free_rate_round_tolerance:1e-7)) {
++            if(options.sequence_plateau_nat>0) {
++                if(continuous_gain<=options.sequence_plateau_nat) ++small_continuous_rounds;
++                else small_continuous_rounds=0;
++                trial_plateau=small_continuous_rounds>=2;
++            }
++            if(continuous_gain>continuous_tolerance&&!trial_plateau) {
+                 progress_mark("round_end");
+                 continue;
+             }
+-            free_rate_plateau=fit_free_rate&&continuous_gain>1e-7;
++            continuous_plateau=trial_plateau||(fit_free_rate&&continuous_gain>1e-7);
+             // Even a flat parameter update can change another tree's score.
+             // Never retain proposals scored under the previous Q or DTL rates.
+             best={result.tree,result.score,"none",model.eta,{},{}};
+@@ -523,14 +539,28 @@
+         }
+         const auto accepted_before_commit=result.accepted_moves;
+         commit();
+-        if(free_rate_plateau&&result.accepted_moves==accepted_before_commit) {
+-            result.stop_reason="free-rate-small-continuous-gain";
++        const bool accepted_move=result.accepted_moves!=accepted_before_commit;
++        if(accepted_move) {
++            small_continuous_rounds=0;
++            if(spr_radius!=options.spr_radius) {
++                spr_radius=options.spr_radius;
++                trace("spr-reset-radius");
++            }
++        }
++        const bool stalled=(continuous_plateau&&!accepted_move)||!(result.score.objective>original_score+1e-8);
++        if(stalled) {
++            if(options.spr_escalation&&spr_radius!=0) {
++                spr_radius=spr_radius==options.spr_radius?2*spr_radius:0;
++                trace(spr_radius?"spr-expand-double":"spr-expand-all");
++                progress_mark("round_end");
++                continue;
++            }
++            if(trial_plateau) result.stop_reason="sequence-small-continuous-gain";
++            else if(continuous_plateau&&!accepted_move) result.stop_reason="free-rate-small-continuous-gain";
++            else result.stop_reason="no-improving-tested-move";
+             trace("stop");
+             return result;
+         }
+-        if(!(result.score.objective>original_score+1e-8)) {
+-            result.stop_reason="no-improving-tested-move";trace("stop");return result;
+-        }
+         if((parameters_active&&!fit())||!all_branches(4)) return result;
+         progress_mark("round_end");
+     }

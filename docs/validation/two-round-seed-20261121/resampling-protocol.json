@@ -1,0 +1,85 @@
+{
+  "cases": {
+    "dna56-b401-g4": [
+      "dna56-b401",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-b401-r4": [
+      "dna56-b401",
+      "dna",
+      "GTR+R4"
+    ],
+    "dna56-b402-g4": [
+      "dna56-b402",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-b402-r4": [
+      "dna56-b402",
+      "dna",
+      "GTR+R4"
+    ],
+    "dna56-b403-g4": [
+      "dna56-b403",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-b403-r4": [
+      "dna56-b403",
+      "dna",
+      "GTR+R4"
+    ],
+    "dna25-b401-g4": [
+      "dna25-b401",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna25-b401-r4": [
+      "dna25-b401",
+      "dna",
+      "GTR+R4"
+    ],
+    "dna25-b402-g4": [
+      "dna25-b402",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna25-b402-r4": [
+      "dna25-b402",
+      "dna",
+      "GTR+R4"
+    ],
+    "dna25-b403-g4": [
+      "dna25-b403",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna25-b403-r4": [
+      "dna25-b403",
+      "dna",
+      "GTR+R4"
+    ]
+  },
+  "external_cap_seconds": 90,
+  "aioi_evaluation_cap": 1000000,
+  "aioi_round_cap": 50,
+  "tight_budget": {
+    "evaluations": 10000,
+    "rounds": 10,
+    "iqtree": "Use the screen IQ-TREE reference when displaying target differences."
+  },
+  "iqtree_seed": 7,
+  "case_concurrency": 3,
+  "arms": {
+    "ordinary": [],
+    "gate": [
+      "--research-spr-policy",
+      "two-round-gate"
+    ]
+  },
+  "phases": [
+    "screen"
+  ],
+  "design": "Site-bootstrap sensitivity study. Independently sample the original number of aligned columns with replacement, sharing the drawn columns across taxa. Rebuild a common NJ for each of six samples. Test G4 and R4. One ordinary and one gated run per condition, same high-budget limits. Directly count censored runs and cases where rejection loses more than 0.1 nat. This study uses resamples of the original datasets."
+}

@@ -1,0 +1,367 @@
+--- a/include/aioi/search.hpp
++++ b/include/aioi/search.hpp
+@@ -28,6 +28,7 @@
+     InsideCacheLimits inside_cache;
+     bool mad_rooting=false;
+     bool mad_branch_newton=false;
++    std::string research_search;
+ };
+ struct SearchResult {
+     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
+--- a/src/cli/main.cpp
++++ b/src/cli/main.cpp
+@@ -137,7 +137,7 @@
+             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
+         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
+-        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
++        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--research-search","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
+         if(analysis&&name=="--force") {analysis->force=true;continue;}
+         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
+@@ -172,6 +172,7 @@
+             else if(name=="--dtl-parameters") analysis->dtl_parameters=value;
+             else if(name=="--root-search") analysis->root_search=value;
+             else if(name=="--topology-moves") analysis->search.topology_moves=value;
++            else if(name=="--research-search") analysis->search.research_search=value;
+             else if(name=="--spr-radius"||name=="--candidate-refinements") {
+                 const double n=aioi::parse_number(value,name);if(n<0||n>1000000||std::floor(n)!=n) aioi::invalid("Search control must be an integer in [0,1000000]");
+                 if(name=="--spr-radius") analysis->search.spr_radius=static_cast<std::size_t>(n);else analysis->search.candidate_refinements=static_cast<std::size_t>(n);
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -16,6 +16,7 @@
+ #include "aioi/memory.hpp"
+ #include <chrono>
+ #include <algorithm>
++#include <random>
+ #include <cctype>
+ #include <cmath>
+ #include <fstream>
+@@ -194,6 +195,24 @@
+     if(options.rate_optimizer!="legacy"&&(!ml||!infer)) unsupported("analytic rate optimizer requires ML inference");
+     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
+     const auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input);}();
++    const auto& research=options.search.research_search;
++    if(!research.empty()) {
++        if(!infer||!ml||report.reconciliation!="none"||options.root_search!="fixed"||options.sequence_seed||
++           !options.search.optimize_branches||
++           (report.alignment.datatype!=Datatype::dna&&report.alignment.datatype!=Datatype::aa))
++            unsupported("Research search requires sequence-only DNA/AA ML infer with a fixed root and --sequence-seed off");
++        if(research=="staged-spr") {
++            if(options.search.topology_moves!="spr"||options.search.spr_radius!=5)
++                unsupported("Staged research SPR requires --spr-radius 5");
++        } else if(research=="five-edge-nni"||research=="stochastic-nni"||
++                  research=="batched-nni"||research=="batched-stochastic") {
++            if(options.search.topology_moves!="nni"||
++               std::none_of(report.gene_tree.nodes[report.gene_tree.root].children.begin(),
++                            report.gene_tree.nodes[report.gene_tree.root].children.end(),
++                            [&](auto child) {return report.gene_tree.nodes[child].leaf();}))
++                unsupported("Research NNI requires --topology-moves nni and a terminal root");
++        } else unsupported("Unknown research search strategy");
++    }
+     if(options.traceback_mode!="off"&&options.traceback_mode!="viterbi_derivation") unsupported("traceback-mode must be off or viterbi_derivation");
+     if(options.traceback_mode!="off"&&(report.dtl_mode=="dated"||report.undated_branch_model=="scaled")) unsupported("Saved-state traceback currently supports constant undated reconciliation only");
+     if(options.traceback_mode!="off"&&report.reconciliation=="none") unsupported("Traceback requires an explicit undated reconciliation model");
+@@ -533,6 +552,87 @@
+         result.evaluations=1;result.stop_reason="fixed-tree-evaluation";
+         if(estimator&&!estimator->fit(result.tree,result.score,result.evaluations,options.search.max_evaluations)) {result.budget_exhausted=true;result.stop_reason="max-evaluations";}
+     }
++    const bool batched_stochastic=research=="batched-stochastic";
++    if((research=="stochastic-nni"||batched_stochastic)&&!result.budget_exhausted) {
++        struct PoolTree {Tree tree;std::string key;double lnl;};
++        std::vector<PoolTree> pool{{result.tree,canonical_newick(result.tree,false),result.score.objective}};
++        std::mt19937_64 rng(0);
++        bool improved=false;
++        auto record=[&](const std::string& action) {
++            result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.39-dev\",\"model_id\":\"search-cached-verified\",\"action\":"+json_string(action)+
++                                   ",\"evaluation\":"+std::to_string(result.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
++        };
++        for(unsigned attempt=0;attempt<(batched_stochastic?12:6);++attempt) {
++            if(result.evaluations>=search_cap||result.rounds>=options.search.max_rounds) break;
++            Tree perturbed=pool[std::uniform_int_distribution<std::size_t>(0,pool.size()-1)(rng)].tree;
++            std::vector<NodeId> internal;
++            for(auto id:postorder(perturbed))
++                if(!perturbed.nodes[id].leaf()&&perturbed.nodes[id].parent&&
++                   *perturbed.nodes[id].parent!=perturbed.root) internal.push_back(id);
++            if(internal.empty()) break;
++            std::shuffle(internal.begin(),internal.end(),rng);
++            for(std::size_t i=0;i<(internal.size()+1)/2;++i)
++                apply_nni(perturbed,{internal[i],static_cast<unsigned>(rng()&1)});
++            auto local=effective_search;
++            local.root_search="fixed";
++            local.research_search=batched_stochastic?"batched-nni":"five-edge-nni";
++            local.max_evaluations=search_cap-result.evaluations;
++            local.max_rounds=std::min<std::size_t>(batched_stochastic?4:3,options.search.max_rounds-result.rounds);
++            SearchModel fixed_model{sequence};
++            auto probe=tracked_search(std::move(perturbed),fixed_model,local,"nni_perturbation");
++            result.evaluations+=probe.evaluations;
++            result.rounds+=probe.rounds;
++            result.accepted_moves+=probe.accepted_moves;
++            result.branch_updates+=probe.branch_updates;
++            result.topology_candidates+=probe.topology_candidates;
++            const auto key=canonical_newick(probe.tree,false);
++            auto duplicate=std::find_if(pool.begin(),pool.end(),[&](const auto& entry){return entry.key==key;});
++            if(duplicate==pool.end()) pool.push_back({probe.tree,key,probe.score.objective});
++            else if(probe.score.objective>duplicate->lnl) *duplicate={probe.tree,key,probe.score.objective};
++            std::stable_sort(pool.begin(),pool.end(),[](const auto& a,const auto& b){return a.lnl>b.lnl;});
++            if(pool.size()>5) pool.pop_back();
++            const double improvement=probe.score.objective-result.score.objective;
++            const bool gain=improvement>1e-8;
++            if(gain) {
++                result.tree=std::move(probe.tree);
++                result.score=probe.score;
++                improved=true;
++            }
++            record(gain?"nni-perturbation-gain":"nni-perturbation");
++            if(batched_stochastic&&improvement>0.01) {
++                if(!estimator->fit_sequence(result.tree,result.score,result.evaluations,search_cap)) {
++                    result.budget_exhausted=true;
++                    result.stop_reason="max-evaluations";
++                    break;
++                }
++                // After changing the substitution model, compare pool trees
++                // again under the common parameters before using their ranks.
++                bool complete=true;
++                for(auto& entry:pool) {
++                    if(result.evaluations==search_cap) {complete=false;break;}
++                    auto score=score_tree(entry.tree,sequence,nullptr,0);
++                    ++result.evaluations;
++                    entry.lnl=score.objective;
++                    if(score.objective>result.score.objective+1e-8) {
++                        result.tree=entry.tree;
++                        result.score=score;
++                    }
++                }
++                record("nni-perturbation-refit");
++                if(!complete) break;
++                std::stable_sort(pool.begin(),pool.end(),[](const auto& a,const auto& b){return a.lnl>b.lnl;});
++                improved=false;
++            }
++        }
++        if(result.evaluations>=search_cap||result.rounds>=options.search.max_rounds) {
++            result.budget_exhausted=true;
++            result.stop_reason=result.evaluations>=search_cap?"max-evaluations":"max-rounds";
++        } else if(improved&&!estimator->fit_sequence(result.tree,result.score,result.evaluations,search_cap)) {
++            result.budget_exhausted=true;
++            result.stop_reason="max-evaluations";
++        } else result.stop_reason="nni-perturbations-complete";
++        record("nni-perturbation-final");
++    }
+     if(infer&&ml) run_sequence_seed(result,effective_search,initial_eta,reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto");
+     if(guide_evaluations) {
+         for(auto& entry:result.trace) {const auto begin=entry.find("\"evaluation\":")+13,end=entry.find(',',begin);entry.replace(begin,end-begin,std::to_string(std::stoull(entry.substr(begin,end-begin))+guide_evaluations));}
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -326,7 +326,20 @@
+         }
+         trace("parameters");return true;
+     };
+-    if(!all_branches(2)) return result;
++    const bool batched=options.research_search=="batched-nni"||
++                       options.research_search=="batched-stochastic";
++    const bool model_fit=model.fit_sequence_parameters!=nullptr;
++    if(!all_branches(batched?1:2)) return result;
++    auto fit_substitution=[&]() {
++        ProgressPhase progress_phase("sequence_parameter_fitting");
++        if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {
++            result.budget_exhausted=true;
++            result.stop_reason="max-evaluations";
++            return false;
++        }
++        trace("sequence-parameters");
++        return true;
++    };
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return result;}
+@@ -338,6 +351,10 @@
+     bool parameters_active=!model.fit_parameters;
+     const bool fit_free_rate=model.fit_sequence_parameters&&seq.uses_free_rate();
+     constexpr double free_rate_round_tolerance=0.001;
++    const bool staged=options.research_search=="staged-spr";
++    const bool five_edge=batched||options.research_search=="five-edge-nni"||
++                         options.research_search=="stochastic-nni";
++    std::size_t active_spr_radius=staged?1:options.spr_radius;
+     struct Candidate {Tree tree;JointScore score;std::string action;double eta=0;std::optional<NniMove> move;std::optional<SprMove> spr_move;};
+     auto root_weights=[&](const Tree& t) {
+         std::optional<detail::MadRootWeights> weights;
+@@ -362,6 +379,14 @@
+         }
+         return true;
+     };
++    auto nni_branches=[](const Tree& t,const NniMove& move) {
++        const auto parent=*t.nodes[move.child].parent;
++        const auto& children=t.nodes[move.child].children;
++        const auto& neighbors=t.nodes[parent].children;
++        const auto sibling=neighbors[neighbors[0]==move.child?1:0];
++        return std::vector<NodeId>{move.child,children[0],children[1],sibling,parent};
++    };
++    std::vector<NodeId> changed_centers;
+     for(std::size_t round=0;round<options.max_rounds;++round) {
+         if(!parameters_active&&round>=5) {
+             parameters_active=true;if(!fit()||!all_branches(2)) return result;
+@@ -410,21 +435,55 @@
+             }
+             return true;
+         };
+-        auto scan_nni=[&]() {
++        // Revisit edges within two edges of the last moves. A local stall
++        // triggers a full scan of the skipped candidates on this same tree.
++        std::vector<int> distance;
++        if(!changed_centers.empty()) {
++            distance.assign(current.nodes.size(),-1);
++            std::queue<NodeId> fringe;
++            auto visit=[&](NodeId id,int depth) {
++                if(distance[id]==-1) {distance[id]=depth;fringe.push(id);}
++            };
++            for(auto id:changed_centers) visit(id,0);
++            while(!fringe.empty()) {
++                const auto id=fringe.front();fringe.pop();
++                if(distance[id]==2) continue;
++                const auto& node=current.nodes[id];
++                if(node.parent) visit(*node.parent,distance[id]+1);
++                for(auto child:node.children) visit(child,distance[id]+1);
++            }
++        }
++        auto scan_nni=[&](bool skipped=false) {
+             ProgressPhase progress_phase("nni_scan");
+             if(!options.stream_nni) return scan(nni_neighbors(current),"nni");
+             NniCandidates candidates(current);
+             while(candidates.next()) {
++                const auto move=candidates.move();
++                const auto parent=*current.nodes[move.child].parent;
++                // The supplied root splits a terminal edge. Moves crossing
++                // that artificial root do not represent an unrooted NNI.
++                if(five_edge&&parent==current.root) continue;
++                if(!distance.empty()) {
++                    const bool nearby=distance[move.child]!=-1||distance[parent]!=-1;
++                    if(nearby==skipped) continue;
++                }
+                 JointScore s;++result.topology_candidates;
+                 const auto view=candidates.view();if(!evaluate(candidates.tree(),s,nullptr,&view)) return false;
+-                Candidate c{{},s,"nni",model.eta,candidates.move()};retain(c);ranked.push_back(std::move(c));
++                Candidate c{{},s,"nni",model.eta,move};
++                if(five_edge) {
++                    c.tree=candidates.tree();
++                    const bool complete=optimize(c.tree,c.score,nni_branches(c.tree,move),1);
++                    retain(c);
++                    if(!complete) return false;
++                }
++                retain(c);ranked.push_back(std::move(c));
+             }
+             return true;
+         };
+         auto scan_spr=[&]() {
+             ProgressPhase progress_phase("spr_scan");
+-            if(!options.stream_spr) return scan(spr_neighbors(current,options.spr_radius),"spr");
+-            SprCandidates candidates(current,options.spr_radius);
++            if(!options.stream_spr) return scan(spr_neighbors(current,active_spr_radius),"spr");
++            SprCandidates candidates(current,active_spr_radius);
+             while(candidates.next()) {
+                 JointScore score;++result.topology_candidates;
+                 const auto view=candidates.view();if(!evaluate(candidates.tree(),score,nullptr,&view)) return false;
+@@ -433,7 +492,71 @@
+             return true;
+         };
+         if(!scan_nni()||(options.topology_moves=="spr"&&!scan_spr())) {commit();return result;}
+-        if(options.optimize_branches) {
++        if(batched) {
++            if(!distance.empty()&&best.score.objective<=original_score+1e-8&&!scan_nni(true)) {
++                commit();return result;
++            }
++            changed_centers.clear();
++            if(best.score.objective<=original_score+1e-8) {
++                if(!all_branches(model_fit?4:1)) return result;
++                if(model_fit&&!fit_substitution()) return result;
++                if(result.score.objective>original_score+0.01) {
++                    progress_mark("round_end");
++                    continue;
++                }
++                result.stop_reason="no-improving-tested-move";
++                trace("stop");
++                return result;
++            }
++
++            // Rank the individual moves and take a conservative compatible
++            // subset. Disjoint five-edge neighborhoods also protect the
++            // stored branch lengths when applying the moves together.
++            std::vector<std::size_t> order(ranked.size());
++            std::iota(order.begin(),order.end(),0);
++            std::stable_sort(order.begin(),order.end(),[&](auto a,auto b) {
++                return ranked[a].score.objective>ranked[b].score.objective;
++            });
++            std::vector<bool> touched(current.nodes.size());
++            std::vector<const Candidate*> selected;
++            for(auto i:order) {
++                const auto& candidate=ranked[i];
++                if(candidate.score.objective<=original_score+1e-8) break;
++                const auto branches=nni_branches(candidate.tree,*candidate.move);
++                if(std::any_of(branches.begin(),branches.end(),[&](auto id){return touched[id];})) continue;
++                for(auto id:branches) touched[id]=true;
++                selected.push_back(&candidate);
++            }
++            changed_centers={best.move->child,*current.nodes[best.move->child].parent};
++            if(selected.size()>1) {
++                Tree combined=current;
++                for(auto candidate:selected) {
++                    apply_nni(combined,*candidate->move);
++                    for(auto id:nni_branches(candidate->tree,*candidate->move))
++                        combined.nodes[id].length=candidate->tree.nodes[id].length;
++                }
++                JointScore score;
++                if(!evaluate(combined,score)||!optimize(combined,score,postorder(combined),1)) {
++                    commit();return result;
++                }
++                if(score.objective>=best.score.objective) {
++                    best={std::move(combined),score,"nni-batch",model.eta};
++                    changed_centers.clear();
++                    for(auto candidate:selected) {
++                        const auto child=candidate->move->child;
++                        changed_centers.push_back(child);
++                        changed_centers.push_back(*current.nodes[child].parent);
++                    }
++                    result.accepted_moves+=selected.size()-1;
++                }
++            }
++            const bool batch=best.action=="nni-batch";
++            commit();
++            if(!batch&&!all_branches(1)) return result;
++            progress_mark("round_end");
++            continue;
++        }
++        if(options.optimize_branches&&!five_edge) {
+             // Union of joint, sequence, reconciliation and evenly spaced
+             // exploratory candidates; no single score discards every candidate.
+             std::vector<std::size_t> selected,indices(ranked.size());
+@@ -504,7 +627,7 @@
+                 }
+             }
+         }
+-        if(options.optimize_branches&&best.score.objective<=result.score.objective+1e-8&&!ranked.empty()) {
++        if(options.optimize_branches&&!five_edge&&best.score.objective<=result.score.objective+1e-8&&!ranked.empty()) {
+             // Inherited branch lengths can hide a favorable SPR. Before a
+             // stall, fully refine a broader deterministic score union. This
+             // is still a bounded neighborhood check, not a global certificate.
+@@ -523,14 +646,17 @@
+         }
+         const auto accepted_before_commit=result.accepted_moves;
+         commit();
+-        if(free_rate_plateau&&result.accepted_moves==accepted_before_commit) {
+-            result.stop_reason="free-rate-small-continuous-gain";
++        const bool free_rate_stop=free_rate_plateau&&result.accepted_moves==accepted_before_commit;
++        if(free_rate_stop||!(result.score.objective>original_score+1e-8)) {
++            if(staged&&active_spr_radius<options.spr_radius) {
++                ++active_spr_radius;
++                trace("spr-radius-"+std::to_string(active_spr_radius));
++                continue;
++            }
++            result.stop_reason=free_rate_stop?"free-rate-small-continuous-gain":"no-improving-tested-move";
+             trace("stop");
+             return result;
+         }
+-        if(!(result.score.objective>original_score+1e-8)) {
+-            result.stop_reason="no-improving-tested-move";trace("stop");return result;
+-        }
+         if((parameters_active&&!fit())||!all_branches(4)) return result;
+         progress_mark("round_end");
+     }

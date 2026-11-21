@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-21",
+  "question": "Can batched NNI, local rescans and a candidate pool close the likelihood and time gaps observed with the first aioi NNI prototype?",
+  "cases": {
+    "example-g4": [
+      "example",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-g4": [
+      "dna56",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-r4": [
+      "dna56",
+      "dna",
+      "GTR+R4"
+    ],
+    "yeast-g4": [
+      "yeast22",
+      "aa",
+      "LG+G4"
+    ],
+    "yeast-r4": [
+      "yeast22",
+      "aa",
+      "LG+R4"
+    ],
+    "dna25-r4": [
+      "dna25",
+      "dna",
+      "GTR+R4"
+    ],
+    "aa21-g4": [
+      "aa21",
+      "aa",
+      "LG+G4"
+    ],
+    "aa21-r4": [
+      "aa21",
+      "aa",
+      "LG+R4"
+    ]
+  },
+  "arms": {
+    "fixed4": [],
+    "nni5": [
+      "--research-search",
+      "five-edge-nni"
+    ],
+    "batched": [
+      "--research-search",
+      "batched-nni"
+    ],
+    "pool": [
+      "--research-search",
+      "batched-stochastic"
+    ],
+    "iqtree": []
+  },
+  "fixed4": "One ordinary aioi SPR search at radius 4.",
+  "nni5": "Search with NNI only. Refit the central branch and four adjacent branches of each NNI candidate for one pass. Use aioi's whole-tree branches and parameter fits on accepted trees. A terminal root lets each true unrooted internal edge be searched once.",
+  "iqtree": "Released IQ-TREE 3.1.4 with ordinary topology exploration and stopping. Common NJ for the mechanism comparison, +FO with GTR, one thread and the same alignment and declared model.",
+  "controls": "One thread, 90-second hard wall ceiling per process. Aioi diagnostic arms share 1000000 search evaluations and at most 50 rounds, fixed terminal root, sequence seed off, no reconciliation. Use the same terminal-rooted representation of the supplied NJ for all diagnostic arms. Alternate arm order across cases. Three concurrent case lanes. Each program uses one thread. Separate standing reconciliation regression uses one lane.",
+  "metrics": "Completion, native trial counts, final gap to IQ-TREE, gap at IQ-TREE finish, first checkpoint within 0.1 nat of IQ-TREE final, wall, CPU, RSS, topology, and fixed-state likelihood replay. Run two paired blocks with opposite order. Use the two runs to assess timing repeatability with the same search seeds.",
+  "external_cap_seconds": 90,
+  "aioi_evaluation_cap": 1000000,
+  "aioi_round_cap": 50,
+  "iqtree_seed": 7,
+  "case_concurrency": 3,
+  "upstream": {
+    "version": "3.1.4",
+    "tag_commit": "63c330d",
+    "source": "https://github.com/iqtree/iqtree3/tree/v3.1.4"
+  },
+  "cases_scope": "All eight prior diagnostic cases. Input membership, alignments, model settings and start topology are unchanged.",
+  "batched": "Initial full five-edge NNI scan, nonconflicting five-edge neighborhoods in greedy score order, verified batch or best single move, one global branch sweep after each accepted step. Revisit edges near a changed central edge and scan remaining edges on a local stall. With a fitted model, polish branches and refit parameters on a full scan stall. Continue if this improves by more than 0.01 nat.",
+  "pool": "Batched NNI followed by at most 12 perturbations, top 5 distinct candidates, reproducible seed 0 and NNI on half of eligible edges. Each restart gets at most 4 local rounds. Fixed substitution parameters within restarts. An improvement above 0.01 nat triggers a substitution-parameter refit and a common-model rescore of pool members. Entire fit shares the native evaluation, round, and wall budgets.",
+  "phases": [
+    "screen",
+    "repeat"
+  ],
+  "single_seed_per_arm": true
+}

@@ -1,0 +1,96 @@
+{
+  "date": "2026-11-21",
+  "question": "Measure earlier topology moves, selective five-edge NNI inside SPR4, and screening of the ordinary sequence seed.",
+  "cases": {
+    "example-g4": [
+      "example",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-g4": [
+      "dna56",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-r4": [
+      "dna56",
+      "dna",
+      "GTR+R4"
+    ],
+    "yeast-g4": [
+      "yeast22",
+      "aa",
+      "LG+G4"
+    ],
+    "yeast-r4": [
+      "yeast22",
+      "aa",
+      "LG+R4"
+    ],
+    "dna25-r4": [
+      "dna25",
+      "dna",
+      "GTR+R4"
+    ],
+    "aa21-g4": [
+      "aa21",
+      "aa",
+      "LG+G4"
+    ],
+    "aa21-r4": [
+      "aa21",
+      "aa",
+      "LG+R4"
+    ]
+  },
+  "cases_scope": "All eight previously registered common-NJ cases. Identical alignments, models and terminal-rooted NJ.",
+  "arms": {
+    "fixed4": [],
+    "early": [
+      "--research-spr-policy",
+      "early"
+    ],
+    "nni-top8": [
+      "--research-spr-policy",
+      "shortlist-nni"
+    ],
+    "seed-on": [],
+    "seed-screen": [
+      "--research-spr-policy",
+      "screen-seed"
+    ],
+    "iqtree": []
+  },
+  "early": "The initial branch fit uses one pass before and one after the initial model estimate. After topology moves, one pass fits incident branches at the changed nodes. Full branch and model fitting occurs at stalls. Reserve min(10000, floor(native evaluation cap/8)) for a fixed-topology branch, model, branch polish of up to 4+4 passes.",
+  "nni-top8": "Score all ordinary SPR4 and NNI candidates. Rank eligible NNI by inherited-length likelihood, fit their five adjacent branches for one pass on the top eight, then rerank them with the ordinary SPR4 candidates. Use the ordinary subsequent candidate shortlist, skipping duplicated branch refinement on the top NNI. Retain the ordinary stall rescue.",
+  "seed-screen": "Use the ordinary 3-round seed generation. Search at fixed fitted model for one NNI round with a cap of 3000 before deciding on additional SPR4. Promote a distinct probe if its deficit from the primary fit is at most 1 nat. Continue from the probed tree, retain any directly improved state. Historical seed-on uses a 2-round probe capped at 10000 and its original selection and continuation.",
+  "seed_scope": "Only seed-on and seed-screen use the additional sequence seed. The other aioi arms isolate the new local-search designs with the seed disabled. Same native binary in all aioi arms.",
+  "iqtree": "Released IQ-TREE 3.1.4 with ordinary topology exploration and stopping. Common NJ for the mechanism comparison, +FO with GTR, one thread and the same alignment and declared model.",
+  "controls": "One inference thread, 90-second external wall ceiling, same fixed terminal NJ root, no reconciliation. Two paired high-budget blocks with reverse arm scheduling and unchanged seeds. Five concurrent processes with tasks distributed across cases, plus one reconciliation regression worker during the first part. Native round ceilings are per topology-search stage. Profile, wall, CPU and RSS include application startup through output.",
+  "metrics": "Final verified score, time to IQ-TREE final minus 0.1 nat, first NNI/SPR time/evaluation, local and final fit work, additional seed generation/probe/continuation work, branch/model time, exit and budget status.",
+  "external_cap_seconds": 90,
+  "aioi_evaluation_cap": 1000000,
+  "aioi_round_cap": 50,
+  "tight_budget": {
+    "evaluations": 10000,
+    "rounds": 10,
+    "iqtree": "Use the screen IQ-TREE reference when displaying target differences."
+  },
+  "case_dispatch": [
+    "yeast-r4",
+    "yeast-g4",
+    "aa21-r4",
+    "aa21-g4",
+    "dna25-r4",
+    "dna56-r4",
+    "dna56-g4",
+    "example-g4"
+  ],
+  "phases": [
+    "screen",
+    "repeat",
+    "tight"
+  ],
+  "iqtree_seed": 7,
+  "case_concurrency": 5
+}

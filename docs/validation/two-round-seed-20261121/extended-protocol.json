@@ -1,0 +1,49 @@
+{
+  "cases": {
+    "aa32-g4": [
+      "aa32",
+      "aa",
+      "LG+G4"
+    ]
+  },
+  "external_cap_seconds": 240,
+  "aioi_evaluation_cap": 1000000,
+  "aioi_round_cap": 50,
+  "tight_budget": {
+    "evaluations": 10000,
+    "rounds": 10,
+    "iqtree": "Use the screen IQ-TREE reference when displaying target differences."
+  },
+  "iqtree_seed": 7,
+  "case_concurrency": 2,
+  "arms": {
+    "ordinary": [],
+    "gate": [
+      "--research-spr-policy",
+      "two-round-gate"
+    ],
+    "top8": [
+      "--research-spr-policy",
+      "lg4-top8"
+    ],
+    "combined": [
+      "--research-spr-policy",
+      "lg4-combined"
+    ]
+  },
+  "phases": [
+    "screen"
+  ],
+  "original_cases": [
+    "example-g4",
+    "dna56-g4",
+    "dna56-r4",
+    "yeast-g4",
+    "yeast-r4",
+    "dna25-r4",
+    "aa21-g4",
+    "aa21-r4"
+  ],
+  "design": "Post hoc completion check after the first ordinary 32-protein run timed out during alternate-start fitting. Run each of the four seeded native arms once with a common 240-second ceiling. Preserve all 90-second rows.",
+  "extension": "Remaining corax test alignments DNA_3 (G4 and R4), AA_2 (G4), AA_3 (G4, 32 of 78 evenly spaced input-order taxa, all sites), plus first grass-A DNA record (GTR+R4) from the archived matched-CDS panel. Selected before fits."
+}

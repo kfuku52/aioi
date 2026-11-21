@@ -1,0 +1,112 @@
+{
+  "cases": {
+    "example-g4": [
+      "example",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-g4": [
+      "dna56",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna56-r4": [
+      "dna56",
+      "dna",
+      "GTR+R4"
+    ],
+    "yeast-g4": [
+      "yeast22",
+      "aa",
+      "LG+G4"
+    ],
+    "yeast-r4": [
+      "yeast22",
+      "aa",
+      "LG+R4"
+    ],
+    "dna25-r4": [
+      "dna25",
+      "dna",
+      "GTR+R4"
+    ],
+    "aa21-g4": [
+      "aa21",
+      "aa",
+      "LG+G4"
+    ],
+    "aa21-r4": [
+      "aa21",
+      "aa",
+      "LG+R4"
+    ],
+    "dna5-g4": [
+      "dna5",
+      "dna",
+      "GTR+G4"
+    ],
+    "dna5-r4": [
+      "dna5",
+      "dna",
+      "GTR+R4"
+    ],
+    "grass-r4": [
+      "grass",
+      "dna",
+      "GTR+R4"
+    ],
+    "aa21b-g4": [
+      "aa21b",
+      "aa",
+      "LG+G4"
+    ],
+    "aa32-g4": [
+      "aa32",
+      "aa",
+      "LG+G4"
+    ]
+  },
+  "external_cap_seconds": 90,
+  "aioi_evaluation_cap": 1000000,
+  "aioi_round_cap": 50,
+  "tight_budget": {
+    "evaluations": 10000,
+    "rounds": 10,
+    "iqtree": "Use the screen IQ-TREE reference when displaying target differences."
+  },
+  "iqtree_seed": 7,
+  "case_concurrency": 5,
+  "arms": {
+    "ordinary": [],
+    "gate": [
+      "--research-spr-policy",
+      "two-round-gate"
+    ],
+    "top8": [
+      "--research-spr-policy",
+      "lg4-top8"
+    ],
+    "combined": [
+      "--research-spr-policy",
+      "lg4-combined"
+    ],
+    "iqtree": []
+  },
+  "phases": [
+    "screen",
+    "repeat",
+    "tight"
+  ],
+  "original_cases": [
+    "example-g4",
+    "dna56-g4",
+    "dna56-r4",
+    "yeast-g4",
+    "yeast-r4",
+    "dna25-r4",
+    "aa21-g4",
+    "aa21-r4"
+  ],
+  "design": "Paired ordinary seed versus 2-round 10000-evaluation pilot with a 1-nat rejection gate. On LG+G4 cross the gate with top-eight five-edge NNI on primary and full SPR stages only. All native arms seed on and radius four. Seed generation, pilot, and the starting tree of any accepted continuation follow the ordinary algorithm. The gate rejects strictly above 1 nat. Compare final likelihood, material loss (>0.1 nat), wall, CPU, RSS, stages and budgets. One thread, 90 s, two same-seed high-budget blocks, one 10k block. IQ-TREE receives the common NJ and GTR+FO for GTR.",
+  "extension": "Remaining corax test alignments DNA_3 (G4 and R4), AA_2 (G4), AA_3 (G4, 32 of 78 evenly spaced input-order taxa, all sites), plus first grass-A DNA record (GTR+R4) from the archived matched-CDS panel. Selected before fits."
+}

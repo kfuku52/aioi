@@ -1,0 +1,235 @@
+--- a/include/aioi/search.hpp
++++ b/include/aioi/search.hpp
+@@ -28,6 +28,7 @@
+     InsideCacheLimits inside_cache;
+     bool mad_rooting=false;
+     bool mad_branch_newton=false;
++    std::string research_spr_policy;
+ };
+ struct SearchResult {
+     Tree tree;JointScore score;std::size_t evaluations=0,accepted_moves=0,branch_updates=0,rounds=0;
+--- a/src/cli/main.cpp
++++ b/src/cli/main.cpp
+@@ -137,7 +137,7 @@
+             name.erase(2,5); // Canonicalise legacy aliases before duplicate checking.
+         if (!seen.insert(name).second) aioi::invalid("Duplicate option: " + name);
+         const std::set<std::string> supported{"--species-tree","--gene-tree","--alignment","--mapping","--datatype","--model","--species-quality","--species-metadata","--species-units","--dtl-mode","--reconciliation","--discordance-model","--x-rate","--origin","--ascertainment","--default-detection","--fragmented-weight","--stem-length","--time-unit","--undated-branch-model","--dated-max-step"};
+-        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
++        const std::set<std::string> analysis_options{"--omega","--codon-frequencies","--root-model","--root-cycles","--terminal-nni","--root-evidence","--event-support","--support-roots","--support-seed","--support-draws","--mad-rooting","--mad-branch-newton","--mad-branch-brent","--event-stability","--event-decoder","--event-candidates","--event-x-beta","--event-inference","--event-draws","--event-refit-rounds","--event-seed","--parameter-mode","--rate-optimizer","--traceback-mode","--dtl-parameters","--root-search","--max-evaluations","--max-rounds","--branch-optimization","--prefix","--force","--threads","--seed","--frequencies","--exchangeabilities","--kappa","--gamma-shape","--free-rate-rates","--free-rate-weights","--invariant-fraction","--topology-moves","--spr-radius","--candidate-refinements","--sequence-seed","--root-eta-profile","--root-support","--root-cache-mib","--inside-cache-mib","--research-spr-policy","--x-penalty","--local-msc","--local-msc-mean","--local-msc-windows","--msc-eta","--msc-eta-strength","--memory-limit","--profile-timing","--progress-log","--progress-interval"};
+         if (!supported.contains(name)&&(!analysis||!analysis_options.contains(name))) aioi::unsupported("Unsupported option: " + name);
+         if(analysis&&name=="--force") {analysis->force=true;continue;}
+         if(analysis&&name=="--mad-rooting") {analysis->search.mad_rooting=true;continue;}
+@@ -219,6 +219,7 @@
+             else if(name=="--threads") {if(value!="1") aioi::unsupported("Baseline supports --threads 1 only");}
+             else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
+             else if(name=="--branch-optimization") {if(value!="on"&&value!="off") aioi::invalid("branch-optimization must be on or off");analysis->search.optimize_branches=value=="on";}
++            else if(name=="--research-spr-policy") analysis->search.research_spr_policy=value;
+             else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}
+             else if(name=="--root-eta-profile") {if(value!="on"&&value!="off") aioi::invalid("root-eta-profile must be on or off");analysis->root_eta_profile=value=="on";}
+             else if(name=="--root-support") {if(value!="conditional"&&value!="off") aioi::unsupported("root-support must be conditional or off");analysis->root_support=value=="conditional";}
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -194,6 +194,17 @@
+     if(options.rate_optimizer!="legacy"&&(!ml||!infer)) unsupported("analytic rate optimizer requires ML inference");
+     if(infer&&options.root_search!="fixed"&&options.root_search!="all"&&options.root_search!="adaptive") unsupported("Root search must be fixed, all or adaptive");
+     const auto report=[&] {TimingScope timing(TimingPhase::input_validation);return validate_inputs(options.input);}();
++    const auto& research=options.search.research_spr_policy;
++    const bool early_spr=research=="early";
++    const bool screen_seed=research=="screen-seed";
++    if(!research.empty()) {
++        if(!early_spr&&!screen_seed&&research!="shortlist-nni") unsupported("Unknown research SPR policy");
++        if(!infer||!ml||report.reconciliation!="none"||options.root_search!="fixed"||
++           !options.search.optimize_branches||options.search.topology_moves!="spr"||options.search.spr_radius!=4||
++           (report.alignment.datatype!=Datatype::dna&&report.alignment.datatype!=Datatype::aa))
++            unsupported("Research SPR requires branch-refining sequence-only DNA/AA ML infer with a fixed root and radius four");
++        if(options.sequence_seed!=screen_seed) unsupported("Research SPR seed mode does not match the selected policy");
++    }
+     if(options.traceback_mode!="off"&&options.traceback_mode!="viterbi_derivation") unsupported("traceback-mode must be off or viterbi_derivation");
+     if(options.traceback_mode!="off"&&(report.dtl_mode=="dated"||report.undated_branch_model=="scaled")) unsupported("Saved-state traceback currently supports constant undated reconciliation only");
+     if(options.traceback_mode!="off"&&report.reconciliation=="none") unsupported("Traceback requires an explicit undated reconciliation model");
+@@ -394,7 +405,9 @@
+         ProgressStage scope(stage);return search_joint(std::move(candidate),model,std::move(controls));
+     };
+     const auto search_cap=options.search.max_evaluations-guide_evaluations;
+-    auto effective_search=options.search;effective_search.max_evaluations=search_cap;
++    auto effective_search=options.search;
++    const auto polish_reserve=early_spr?std::min<std::size_t>(10000,search_cap/8):0;
++    effective_search.max_evaluations=search_cap-polish_reserve;
+     effective_search.mad_branch_newton=mad_branch_search&&constant_undated&&!options.mad_branch_brent;
+     struct SequenceSeed {
+         Tree tree;
+@@ -412,6 +425,10 @@
+         const auto first_substitution=substitution_parameters;const auto first_rates=parameters;const double first_eta=search_model.eta;
+         auto first_estimator=std::move(estimator);
+         const auto first_objective=result.score.objective;std::size_t seed_evaluations=0,physical_seed_evaluations=0,probe_evaluations=0,alternate_evaluations=0;bool improved=false,distinct=false,probe_returns_primary=false,probe_improved=false,budget_skipped=false;
++        std::optional<Tree> screened_start;
++        std::optional<double> probe_gap;
++        std::size_t probe_cap=0;
++        bool screen_skipped=false;
+         auto restore=[&](const auto& s,const auto& p,double e) {
+             substitution_parameters=s;parameters=p;search_model.eta=e;
+             sequence.set_substitution(make_substitution(report.model,report.alignment.datatype,s));
+@@ -443,25 +460,29 @@
+             if(distinct&&remaining>seed_evaluations+100) {
+                 restore(first_substitution,first_rates,first_eta);
+                 auto probe_options=stage_search;probe_options.root_search=options.root_search;
+-                probe_options.topology_moves="nni";probe_options.max_rounds=2;probe_options.candidate_refinements=4;
+-                probe_options.max_evaluations=std::min<std::size_t>(10000,(remaining-seed_evaluations)/3);
++                probe_options.topology_moves="nni";probe_options.max_rounds=screen_seed?1:2;probe_options.candidate_refinements=4;
++                probe_options.max_evaluations=std::min<std::size_t>(screen_seed?3000:10000,(remaining-seed_evaluations)/3);
++                probe_cap=probe_options.max_evaluations;
+                 SearchModel probe_model{sequence,dtl.get(),first_eta,{},{}};probe_model.eta_penalty=options.x_penalty;probe_model.local_msc=search_model.local_msc;
+                 probe_model.eta_hint=search_model.eta_hint;probe_model.eta_precision=search_model.eta_precision;probe_model.eta_center=search_model.eta_center;
+-                const auto probe=tracked_search(seed.tree,probe_model,probe_options,"sequence_seed_probe");probe_evaluations=probe.evaluations;
++                auto probe=tracked_search(seed.tree,probe_model,probe_options,"sequence_seed_probe");probe_evaluations=probe.evaluations;
+                 result.accepted_moves+=probe.accepted_moves;result.branch_updates+=probe.branch_updates;result.rounds+=probe.rounds;result.root_moves+=probe.root_moves;result.spr_moves+=probe.spr_moves;result.root_candidates+=probe.root_candidates;result.topology_candidates+=probe.topology_candidates;result.rescue_candidates+=probe.rescue_candidates;result.root_eta_evaluations+=probe.root_eta_evaluations;result.local_msc_selected+=probe.local_msc_selected;result.local_msc_selection_rounds+=probe.local_msc_selection_rounds;
+                 probe_returns_primary=key(probe.tree)==key(result.tree);
++                probe_gap=first_objective-probe.score.objective;
+                 if(probe.score.objective>result.score.objective+1e-8) {result.tree=probe.tree;result.score=probe.score;probe_improved=true;}
++                if(screen_seed&&!probe_returns_primary&&*probe_gap<=1.0) screened_start=std::move(probe.tree);
+             }
+             // Do not launch a full optional basin with less work than the
+             // minimum 10,000-trial pilot (or the actual cheaper primary cost),
+             // unless the probe found a gain. A previous full-basin cost can
+             // overestimate the cost of a better seed.
+             budget_skipped=distinct&&!probe_returns_primary&&!probe_improved&&remaining-seed_evaluations-probe_evaluations<std::min<std::size_t>(10000,result.evaluations);
+-            if(distinct&&!probe_returns_primary&&!budget_skipped&&remaining>seed_evaluations+probe_evaluations) {
++            screen_skipped=screen_seed&&distinct&&!probe_returns_primary&&!screened_start;
++            if(distinct&&!probe_returns_primary&&!budget_skipped&&!screen_skipped&&remaining>seed_evaluations+probe_evaluations) {
+                 restore(first_substitution,initial_rates,seed_initial_eta);
+                 estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",fit_eta,substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
+                 auto alternate_options=stage_search;alternate_options.root_search=options.root_search;alternate_options.max_evaluations=remaining-seed_evaluations-probe_evaluations;
+-                const auto alternate=tracked_search(seed.tree,search_model,alternate_options,"alternate_seed");alternate_evaluations=alternate.evaluations;
++                const auto alternate=tracked_search(screened_start?std::move(*screened_start):seed.tree,search_model,alternate_options,"alternate_seed");alternate_evaluations=alternate.evaluations;
+                 result.evaluations+=seed_evaluations+probe_evaluations+alternate_evaluations;result.accepted_moves+=alternate.accepted_moves;result.branch_updates+=alternate.branch_updates;
+                 result.rounds+=alternate.rounds;result.rescue_candidates+=alternate.rescue_candidates;result.root_moves+=alternate.root_moves;result.spr_moves+=alternate.spr_moves;result.root_candidates+=alternate.root_candidates;result.topology_candidates+=alternate.topology_candidates;result.root_eta_evaluations+=alternate.root_eta_evaluations;result.local_msc_selected+=alternate.local_msc_selected;result.local_msc_selection_rounds+=alternate.local_msc_selection_rounds;
+                 if(alternate.score.objective>result.score.objective+1e-8) {result.tree=alternate.tree;result.score=alternate.score;improved=true;}
+@@ -469,7 +490,11 @@
+             } else result.evaluations+=seed_evaluations+probe_evaluations;
+         }
+         if(!improved) {restore(first_substitution,first_rates,first_eta);estimator=std::move(first_estimator);}
+-        std::ostringstream seed_record;seed_record<<std::setprecision(17)<<"{\"enabled\":true,\"sequence_seed_evaluations\":"<<seed_evaluations<<",\"sequence_seed_physical_evaluations\":"<<physical_seed_evaluations<<",\"joint_probe_evaluations\":"<<probe_evaluations<<",\"optional_joint_start_skipped_for_budget_estimate\":"<<(budget_skipped?"true":"false")<<",\"probe_returns_primary_topology\":"<<(probe_returns_primary?"true":"false")<<",\"allocation\":\"fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot\",\"alternate_joint_evaluations\":"<<alternate_evaluations<<",\"distinct_unrooted_topology\":"<<(distinct?"true":"false")<<",\"improved_joint_objective\":"<<((improved||probe_improved)?"true":"false")<<",\"input_seed_objective\":"<<number(first_objective)<<",\"returned_objective\":"<<number(result.score.objective)<<",\"shared_evaluation_cap\":"<<stage_search.max_evaluations<<",\"joint_round_cap_per_start\":"<<stage_search.max_rounds<<",\"sequence_round_cap\":3}";seed_diagnostics=seed_record.str();
++        std::ostringstream seed_record;seed_record<<std::setprecision(17)<<"{\"enabled\":true,\"sequence_seed_evaluations\":"<<seed_evaluations<<",\"sequence_seed_physical_evaluations\":"<<physical_seed_evaluations<<",\"joint_probe_evaluations\":"<<probe_evaluations<<",\"optional_joint_start_skipped_for_budget_estimate\":"<<(budget_skipped?"true":"false")<<",\"probe_returns_primary_topology\":"<<(probe_returns_primary?"true":"false")<<",\"allocation\":\"fitted_Q_seed_fixed_phi_NNI_probe_skip_redundant_or_below_minimum_pilot\",\"alternate_joint_evaluations\":"<<alternate_evaluations<<",\"distinct_unrooted_topology\":"<<(distinct?"true":"false")<<",\"improved_joint_objective\":"<<((improved||probe_improved)?"true":"false")<<",\"input_seed_objective\":"<<number(first_objective)<<",\"returned_objective\":"<<number(result.score.objective)<<",\"shared_evaluation_cap\":"<<stage_search.max_evaluations<<",\"joint_round_cap_per_start\":"<<stage_search.max_rounds<<",\"sequence_round_cap\":3";
++        if(screen_seed) seed_record<<",\"screen_skipped\":"<<(screen_skipped?"true":"false")
++                                   <<",\"probe_deficit_nat\":"<<(probe_gap?number(*probe_gap):"null")
++                                   <<",\"probe_evaluation_cap\":"<<probe_cap;
++        seed_record<<"}";seed_diagnostics=seed_record.str();
+         std::ostringstream trace;trace<<std::setprecision(17)<<"{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.39-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"sequence-seed-best\",\"evaluation\":"<<result.evaluations<<",\"objective\":"<<number(result.score.objective)<<"}";result.trace.push_back(trace.str());
+         };
+     if(infer) {
+@@ -534,6 +559,23 @@
+         if(estimator&&!estimator->fit(result.tree,result.score,result.evaluations,options.search.max_evaluations)) {result.budget_exhausted=true;result.stop_reason="max-evaluations";}
+     }
+     if(infer&&ml) run_sequence_seed(result,effective_search,initial_eta,reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto");
++    if(polish_reserve) {
++        auto polish=effective_search;
++        polish.max_evaluations=polish_reserve;
++        polish.research_spr_policy="polish";
++        const auto refined=tracked_search(result.tree,search_model,polish,"research_polish");
++        if(refined.score.objective+1e-7<result.score.objective)
++            throw Error(ExitCode::numerical,"Research polish decreased the incumbent");
++        result.tree=refined.tree;
++        result.score=refined.score;
++        result.evaluations+=refined.evaluations;
++        result.branch_updates+=refined.branch_updates;
++        if(refined.budget_exhausted&&!result.budget_exhausted) {
++            result.budget_exhausted=true;
++            result.stop_reason="research-polish-max-evaluations";
++        }
++        result.trace.push_back("{\"schema_version\":\"0.1.0\",\"software_version\":\"0.1.39-dev\",\"model_id\":\"search-cached-verified\",\"action\":\"research-polish\",\"evaluation\":"+std::to_string(result.evaluations)+",\"polish_evaluations\":"+std::to_string(refined.evaluations)+",\"objective\":"+number(result.score.objective)+"}");
++    }
+     if(guide_evaluations) {
+         for(auto& entry:result.trace) {const auto begin=entry.find("\"evaluation\":")+13,end=entry.find(',',begin);entry.replace(begin,end-begin,std::to_string(std::stoull(entry.substr(begin,end-begin))+guide_evaluations));}
+         result.evaluations+=guide_evaluations;
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -326,11 +326,19 @@
+         }
+         trace("parameters");return true;
+     };
+-    if(!all_branches(2)) return result;
++    if(options.research_spr_policy=="polish") {
++        if(!all_branches(4)||!fit()||!all_branches(4)) return result;
++        result.stop_reason="research-polish-complete";
++        return result;
++    }
++    const bool early=options.research_spr_policy=="early";
++    const bool shortlist_nni=options.research_spr_policy=="shortlist-nni";
++    const unsigned warmup_passes=early?1:2;
++    if(!all_branches(warmup_passes)) return result;
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason="max-evaluations";return result;}
+-        trace("initial-DNA-parameters");if(!all_branches(2)) return result;
++        trace("initial-DNA-parameters");if(!all_branches(warmup_passes)) return result;
+     }
+     // On a poor starting tree, estimating a rate as exactly zero can lock out
+     // useful topology changes. First optimize the supplied positive-rate model,
+@@ -433,6 +441,33 @@
+             return true;
+         };
+         if(!scan_nni()||(options.topology_moves=="spr"&&!scan_spr())) {commit();return result;}
++        std::vector<std::size_t> refined_nni;
++        if(shortlist_nni) {
++            ProgressPhase progress_phase("nni_shortlist_refinement");
++            for(std::size_t i=0;i<ranked.size();++i) {
++                const auto& candidate=ranked[i];
++                if(candidate.move&&*current.nodes[candidate.move->child].parent!=current.root)
++                    refined_nni.push_back(i);
++            }
++            const auto count=std::min<std::size_t>(8,refined_nni.size());
++            std::partial_sort(refined_nni.begin(),refined_nni.begin()+count,refined_nni.end(),[&](auto a,auto b) {
++                const auto one=ranked[a].score.objective,two=ranked[b].score.objective;
++                return one==two?a<b:one>two;
++            });
++            refined_nni.resize(count);
++            for(auto index:refined_nni) {
++                auto& candidate=ranked[index];
++                materialize(candidate);
++                const auto child=candidate.move->child;
++                const auto parent=*candidate.tree.nodes[child].parent;
++                const auto& children=candidate.tree.nodes[child].children;
++                const auto& adjacent=candidate.tree.nodes[parent].children;
++                const auto sibling=adjacent[adjacent[0]==child?1:0];
++                const bool complete=optimize(candidate.tree,candidate.score,{child,children[0],children[1],sibling,parent},1);
++                retain(candidate);
++                if(!complete) {commit();return result;}
++            }
++        }
+         if(options.optimize_branches) {
+             // Union of joint, sequence, reconciliation and evenly spaced
+             // exploratory candidates; no single score discards every candidate.
+@@ -456,6 +491,7 @@
+                 for(std::size_t i=0;i<std::min<std::size_t>(4,indices.size());++i) {const auto before=selected.size();add(indices[i]);result.local_msc_selected+=selected.size()>before;}
+             }else if(options.candidate_refinements) for(std::size_t i=0;i<4&&i<ranked.size();++i) add(i*ranked.size()/4);
+             for(auto i:selected) {
++                if(std::find(refined_nni.begin(),refined_nni.end(),i)!=refined_nni.end()) continue;
+                 auto& candidate=ranked[i];
+                 materialize(candidate);
+                 if(model.reconciliation&&options.root_search!="fixed") {
+@@ -531,7 +567,24 @@
+         if(!(result.score.objective>original_score+1e-8)) {
+             result.stop_reason="no-improving-tested-move";trace("stop");return result;
+         }
+-        if((parameters_active&&!fit())||!all_branches(4)) return result;
++        if(early) {
++            if(result.accepted_moves>accepted_before_commit) {
++                std::vector<bool> near_move(current.nodes.size());
++                for(auto id:postorder(result.tree)) {
++                    const auto& before=current.nodes[id];
++                    const auto& after=result.tree.nodes[id];
++                    if(before.parent==after.parent&&before.children==after.children) continue;
++                    near_move[id]=true;
++                    if(after.parent) near_move[*after.parent]=true;
++                    for(auto child:after.children) near_move[child]=true;
++                }
++                std::vector<NodeId> local;
++                for(auto id:postorder(result.tree)) if(id!=result.tree.root&&near_move[id]) local.push_back(id);
++                const bool complete=optimize(result.tree,result.score,local,1);
++                trace("moved-branches");
++                if(!complete) return result;
++            }
++        } else if((parameters_active&&!fit())||!all_branches(4)) return result;
+         progress_mark("round_end");
+     }
+     result.budget_exhausted=true;result.stop_reason="max-rounds";trace("budget");return result;

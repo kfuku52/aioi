@@ -1,3 +1,129 @@
+## Two-round extra-start research build (2026-11-21)
+
+The prototype ran the registered five-method comparison with research
+switches omitted, on 112 inputs from 20 independent families. Every
+method received the registered 60-second wall ceiling and nominal
+radius 5. Native runs had a 500,000-evaluation limit. One worker ran
+the suite. Time consumed and evaluation counts depend on the method.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | 0.1300 | 0.1840 |
+| GeneRax DTL | 112 / 112 | 112 | 0.0981 | 0.1896 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.2677 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.2787 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 0.8808 |
+
+All 336 aioi records are fresh. All 224 GeneRax records reuse exact
+execution keys and verified output inventories measured earlier on
+November 21 on the same host. Partial, timeout, failed and missing
+counts were zero. All 560 records matched the preceding suite on status,
+objective, metrics, eta and tree hash.
+[Audit](validation/two-round-seed-20261121/standing-audit.json) ·
+[Sequence-only experiment](validation/two-round-seed-20261121/README.md)
+
+## SPR4 policy research build regression (2026-11-21)
+
+The Release executable used to test the three sequence-only SPR4 proposals
+ran the standing comparison with the research switch omitted. The suite
+uses 112 inputs in 20 independent families, a single worker, a 60-second
+wall ceiling and the registered radius 5 controls. Native runs have
+500,000 total evaluations. The 336 aioi runs are fresh. The 224 GeneRax
+runs reuse inventory-verified exact-key measurements from earlier on
+November 21 on the same host. Limits were matched across methods by
+wall time. The method-specific stopping rules determine time consumed
+and evaluation counts.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | 0.1300 | 0.1840 |
+| GeneRax DTL | 112 / 112 | 112 | 0.0981 | 0.1896 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.3135 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.3254 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 1.0684 |
+
+Partial, timeout, failed and missing counts were zero. All 560 records
+matched the preceding registered reconciliation benchmark on status,
+tree hash, metrics, objective and eta.
+[Standing run audit](validation/spr-policy-screen-20261121/standing-audit.json) ·
+[Sequence-only diagnostics](validation/spr-policy-screen-20261121/README.md)
+
+## Batched NNI research build regression (2026-11-21)
+
+The Release build used for the sequence-only NNI experiment completed the
+standing 112-input, 20-family reconciliation comparison with the research
+switch omitted. Each run had one worker and a 60-second wall limit. Aioi
+used the registered radius 5 controls and 500,000 total evaluations. The
+336 aioi runs are fresh measurements. The 224 exact-key GeneRax runs use
+inventory-verified measurements from earlier on November 21 on the same
+host. The comparison uses common wall limits and method-specific stopping
+rules.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | 0.1300 | 0.1840 |
+| GeneRax DTL | 112 / 112 | 112 | 0.0981 | 0.1896 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.2650 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.2763 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 0.8725 |
+
+Partial, timeout, failed and missing counts were zero. All 560 output
+statuses, tree hashes, metrics, objectives and eta values matched the
+previous registered reconciliation benchmark.
+[Standing audit](validation/iqtree-batched-nni-20261121/standing-audit.json) ·
+[Sequence diagnostics](validation/iqtree-batched-nni-20261121/README.md)
+
+## Sequence-only radius 4 release regression (2026-11-21)
+
+The Release executable with the radius 4 sequence-only CLI default passed
+the standing 112-input, 20-family reconciliation benchmark. Each execution
+had one worker and a 60-second wall ceiling, with a native total cap of
+500,000 evaluations. The 336 aioi timings are fresh. The 224 GeneRax timings
+are exact-key, inventory-verified same-host measurements from earlier on
+November 21. The comparison uses the registered nominal radius 5 controls.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | 0.1300 | 0.1840 |
+| GeneRax DTL | 112 / 112 | 112 | 0.0981 | 0.1896 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.3055 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.3248 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 1.0687 |
+
+Partial, timeout, failed and missing counts were zero. The 560 tree hashes,
+metrics, objectives and eta records matched the site-rate mixture standing
+run. Prospective manuscript comparisons use the tested tools' default
+search settings and record incomplete runs. A small default sequence-only
+pilot and a controlled search strategy diagnostic accompany this release.
+[Standing audit](validation/search-strategies-20261121/standing-audit.json) ·
+[Manuscript policy](../benchmarks/generax/README.md#search-settings-for-new-manuscript-comparisons) ·
+[Default pilot and diagnostic](validation/search-strategies-20261121/search-diagnostics.json.gz)
+
+## Sequence-only SPR and stopping prototype regression (2026-11-21)
+
+The actual Release prototype executable ran the registered 112 inputs
+from 20 families. This standing JC suite uses ordinary reconciliation
+search, one worker, a 60-second wall ceiling and a 500,000-evaluation
+native cap. The three aioi arms were freshly measured. The GeneRax arms
+reuse same-host measurements from earlier on November 21 with exact
+execution keys and full inventory checks on both the original cache
+entries and their copies. The wall ceiling is common across methods.
+
+| Method | Complete / planned | Reused | Mean normalized RF | Family-balanced wall s |
+|---|---:|---:|---:|---:|
+| GeneRax DL | 112 / 112 | 112 | 0.1300 | 0.1840 |
+| GeneRax DTL | 112 / 112 | 112 | 0.0981 | 0.1896 |
+| aioi DL | 112 / 112 | 0 | 0.1336 | 0.3301 |
+| aioi DTL | 112 / 112 | 0 | 0.1046 | 0.3432 |
+| aioi DTLX | 112 / 112 | 0 | 0.0866 | 1.1224 |
+
+Partial, failed, timeout and missing counts were zero. All 560 status,
+tree hash, accuracy, objective and eta records matched the previous
+site-rate mixture benchmark. Experimental options are tested separately
+on the GTR/LG sequence-only suite.
+[Standing audit](validation/adaptive-spr-20261121/standing-audit.json) ·
+[Sequence-only trials](validation/adaptive-spr-20261121/sequence-search-study.json.gz)
+
 ## Native root-profile efficiency (2026-11-20)
 
 All 560 standing runs were fresh (112 common inputs, 20 families, one thread,

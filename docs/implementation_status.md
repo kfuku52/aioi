@@ -1,3 +1,158 @@
+## Two-round extra-start screening within SPR4 (2026-11-21)
+
+A separate Release build tested a one-nat cutoff after the ordinary two-round
+NNI probe in 13 empirical conditions and 12 DNA column-resampling conditions.
+At 90 seconds the gate completed 24 of 26 high-budget empirical searches
+with two partials. Ordinary seeded SPR4 completed 22 with two partials
+and two timeouts. In completed empirical comparisons, including the longer
+32-protein follow-up, the largest loss from gating was 0.000020 nat.
+The gate skipped eight of 12 resampled starts, with a median wall-time
+reduction of 31.6%. One rejection lost 0.15869 nat, reproduced on repeat.
+Top-eight five-edge NNI sped up two LG+G4 conditions and slowed the other
+two when tested on its own. Ordinary seeded SPR4 remains the reference.
+
+All 128 exported native fits passed fixed-state replay in IQ-TREE 3.1.4
+within 0.000064 nat. Four focused Release CTests passed. The standing
+suite completed 560 of 560 records, including 336 fresh native fits.
+[Results, cutoffs and experimental patch](validation/two-round-seed-20261121/README.md) ·
+[Five-method comparison](five_method_comparison.md#two-round-extra-start-research-build-2026-11-21)
+
+## Sequence-only SPR4 policy experiments (2026-11-21)
+
+A separate Release build tested an earlier topology schedule with final
+polish, top-eight five-edge NNI refinement within SPR4, and a screened
+sequence seed. The registered study used eight previous DNA and protein
+conditions with GTR+G4, GTR+R4, LG+G4 and LG+R4. It ran 96 paired
+high-budget trials, including IQ-TREE 3.1.4, and 40 native trials with
+a 10,000-evaluation cap. All runs used one thread and a 90-second wall
+limit.
+
+Earlier topology reduced first-move evaluation counts in all seven
+cases with a move and the median count ratio was 0.781. Its median
+completion ratio was 1.099. Top-eight NNI was faster in four of eight
+cases in both blocks. Its largest high-budget final likelihood
+difference from ordinary SPR4 was 0.00237 nat. Its 10,000-evaluation
+results lost 3.04 nat on one GTR+R4 input and 0.65 nat on one LG+R4
+input.
+
+Screening reduced the 56-sequence GTR+G4 seed cost from 114,372 to
+13,000 evaluations with the same final score. It completed 12 trials
+and timed out four times during full continuation on the two yeast
+conditions. The 40 native tight-cap trials exported partial results.
+
+All 116 exported native fits passed fixed-state replay within 0.000064
+nat. Four focused Release CTests passed. The standing reconciliation
+suite completed 560 of 560 runs, with 336 fresh native measurements
+and 224 inventory-verified exact-key GeneRax reuses.
+[Study results, controls and patch](validation/spr-policy-screen-20261121/README.md) ·
+[Standing benchmark](five_method_comparison.md#spr4-policy-research-build-regression-2026-11-21)
+
+## Batched sequence-only NNI prototype (2026-11-21)
+
+A separate Release research build implements compatible five-edge NNI
+batches, local scans around accepted changes, and an optional perturbed
+candidate pool. The 80-invocation study compared four aioi arms with
+IQ-TREE 3.1.4 using a common terminal-rooted NJ per alignment, one
+thread, a 90-second wall cap, and up to one million native evaluations
+and 50 rounds. Timing blocks reversed arm order and kept the search
+seeds fixed. The research switches are provided in the experimental patch.
+
+Batched local NNI finished all 16 trials. Relative to the old five-edge
+NNI prototype, the median per-case wall ratio was 0.743. Its median
+completion time was lower in all eight conditions, with four final
+likelihood gains above 0.1 nat and two losses above 0.1 nat. With an
+IQ-TREE final-likelihood target minus 0.1 nat, the old NNI, batched NNI,
+and SPR radius 4 reached the target in 3, 4 and 6 out of 8 conditions,
+respectively. Batched NNI reached the target sooner than IQ-TREE in the
+21-protein LG+R4 condition. The pool exported four complete trials and
+ten partial trials. Two additional trials hit the wall limit. It
+increased the exported likelihood over batched NNI on the 25-sequence
+GTR+R4 and yeast LG+G4 conditions. Yeast LG+R4 logged an improved
+incumbent before the wall limit.
+
+All 62 exported native scores matched fixed-tree, fixed-parameter
+IQ-TREE replay within 0.000065 nat. The separate fixed-topology refits
+left the large DNA-56 and yeast gaps in place. Four focused Release
+CTests passed (analysis, model, sequence branch and version contracts).
+The standing reconciliation comparison completed 560 of 560 runs, with
+336 fresh aioi measurements and 224 exact-key GeneRax cache reuses.
+[Detailed results and patch](validation/iqtree-batched-nni-20261121/README.md) ·
+[Standing benchmark](five_method_comparison.md#batched-nni-research-build-regression-2026-11-21)
+
+## Sequence-only SPR radius 4 and search strategy diagnostics (2026-11-21)
+
+The `infer --reconciliation none` CLI now uses SPR radius 4 when the
+radius is omitted. The analysis contract checks this default, an explicit
+radius of 0 and the default reconciliation search. Four focused Release
+CTests passed.
+[Initial IQ-TREE, profiling and radius comparisons](validation/sequence-search-controls-20261121/README.md)
+
+A separate research build isolated search changes using the same native
+sequence likelihood, branch optimizer, model and terminal-rooted NJ tree.
+Eight DNA and protein conditions covered GTR and LG with +G4 and +R4,
+under a 90-second wall ceiling, one million native trials and 50 rounds.
+The staged SPR arm advanced from radius 1 to 5 at successive stalls.
+The five-edge NNI arm refined the five adjacent branches of each move.
+The stochastic arm added six perturbed starts from a pool after that NNI
+search and locally refined them at the fitted model.
+
+| Search | Complete / planned | Timeout | Comparison with fixed radius 4 |
+|---|---:|---:|---|
+| aioi SPR radius 4 | 8 / 8 | 0 | Baseline |
+| aioi staged SPR | 5 / 8 | 3 | Slower in all five complete pairs. Log likelihood changes from −1.919 to +0.00236 nat. |
+| aioi five-edge NNI | 8 / 8 | 0 | Faster in seven cases. Six lost 0.832–4.807 nat. |
+| aioi stochastic NNI | 7 / 8 | 1 | Zero gains over the first NNI fit in the seven complete trials. |
+| IQ-TREE with common NJ | 8 / 8 | 0 | Separate ordinary IQ-TREE search reference. |
+
+Yeast LG+G4 was the useful five-edge case. It took 28.8 and 30.7 seconds
+versus 61.9 and 62.8 seconds for SPR radius 4, with equal log likelihood
+within 0.000001 nat. The second pair reversed arm order. A separate
+default-search pilot used each tool's own internal stopping rules. All
+four aioi runs returned an evaluated partial state at 10,000 trials
+and IQ-TREE completed all four. The registered limits and status apply
+to every run in the two comparisons.
+
+Across the 50 experiments, 42 completed, four were internal-limit
+partials and four timed out. Fixed-state IQ-TREE replay verified all
+34 emitted native estimates within 0.000053 nat. The Release executable
+passed the standing five-method regression. The research search variants
+are available as an experimental patch.
+[Protocol and measured rows](validation/search-strategies-20261121/search-diagnostics.json.gz) ·
+[Research patch](validation/search-strategies-20261121/research-search.patch) ·
+[Standing checks](validation/search-strategies-20261121/standing-audit.json)
+
+## Experimental sequence-only SPR escalation and stopping (2026-11-21)
+
+A Release prototype compared fixed SPR radius 4, stall-triggered expansion
+to radius 8 and all distances, a likelihood stopping rule, and both changes
+together with IQ-TREE 3.1.4. All aioi arms used sequence-only ML, the same
+NJ start, a fixed root and no additional sequence seed. Five alignments
+were fitted with both +G4 and +R4, including two new Coraxlib fixtures. On
+the seven conditions where both finished, expanding SPR took 1.4–1.9
+times the fixed-radius wall time and increased log likelihood by at most
+0.000070 nat. Three escalation runs reached the 90-second cap.
+
+The stopping rule checks the candidate neighborhood after two consecutive
+rounds with unchanged topology and continuous gains at most 0.05 nat.
+On the 17-tip GTR+G4 case it reduced wall time from 10.1–10.3 to 7.2–7.6
+seconds with less than 0.000001 nat lost. On the new 25-tip GTR+R4 case it
+lost 0.838452 nat in both repetitions. The combined arm lost 0.810989 nat
+on that case. Two supplementary capped LG+R4 replays preserved the
+resulting score within 0.00185 nat of the best logged fixed-radius score
+and reproduced the chosen round exactly. Counting small gains on all
+rounds, including topology changes, would have missed later gains greater
+than 0.1 nat in 3/10 fixed-radius traces, with a maximum loss of 6.51 nat.
+The experiment ran in a separate scratch build.
+
+Four focused Release CTests and three option-rejection checks passed.
+The 56 study executions produced 47 complete, 2 internal-limit
+replays and 7 timeouts. All 39 emitted native states agreed with fixed-state
+IQ-TREE scoring within 0.000049 nat. The same executable passed the standing
+five-method ordinary-search comparison.
+[Experimental patch](validation/adaptive-spr-20261121/experimental-search.patch) ·
+[Protocol, timing and numerical evidence](validation/adaptive-spr-20261121/sequence-search-study.json.gz) ·
+[Standing verification](validation/adaptive-spr-20261121/standing-audit.json)
+
 ## Faster native root profiles (2026-11-20)
 
 Native DNA UNREST reuses the forward likelihood calculation for the gradient
