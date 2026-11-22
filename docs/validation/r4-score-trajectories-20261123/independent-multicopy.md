@@ -1,0 +1,37 @@
+# An early SPR on a second 10,000-tip multicopy family
+
+On a new simulated family with 1,000 species and 10,000 gene tips, one early joint-scored subtree prune-and-regraft (SPR) brought the starting unrooted RF distance from 120 to 66 under GTR+R4 and to 68 under LG+R4. Both changes occurred within 15 search CPU seconds, in both execution orders. The other five methods retained the starting topology through that limit. At 120 seconds the ordinary GTR search caught up to RF 66 and finished with a higher joint score. Under LG the early move still improved both RF and the joint score relative to the same warm-start procedure without either intervention.
+
+## Search outcomes
+
+The second simulation generated a new species tree, its multicopy gene tree, the displaced starting topology, and DNA and amino-acid alignments. The four seeds came from fixed role labels before running inference. Regeneration reproduced all ten registered input hashes. Each method used one worker, the supplied gene tree, constant undated DTL, all-edge root search and the default unrestricted joint SPR distance. The Linux AArch64 GNU build ran with two container vCPUs and a 6,500 MiB memory limit with no additional swap. [Frozen suite and seed derivation](../../../benchmarks/cpu_budget_r4/asymmetric_confirmation_suite.json)
+
+The 899a80c8 and Q columns show absolute joint log objectives. The other score columns show the difference from Q in the same group. Q is the sister-pair GTR initialization on the 7970c0b3 experimental code line. LG keeps its published exchangeabilities. The current comparison binary is 1c027103. The 32-pattern screen ranks FreeRate proposals and checks its selection on the complete alignment. The delayed arm screens after one branch pass. The early-move arm screens before the branch pass and then tests an SPR using the full joint score.
+
+| Model | Search CPU ceiling (s) | Run order | 899a80c8 | Q | Current Δ | Early screen Δ | Delayed screen Δ | Early screen + SPR Δ | RF Q / early / early + SPR | First early SPR (CPU s) |
+|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GTR+R4 | 15 | First | -3,014,854.64 | -2,884,462.90 | -128,630.28 | +36,977.29 | +4.25 | +34,986.79 | 120 / 120 / 66 | 11.59 |
+| LG+R4 | 15 | First | -1,350,381.66 | -1,350,248.02 | +89.39 | +18,188.89 | +51.84 | +18,517.89 | 120 / 120 / 68 | 13.90 |
+| LG+R4 | 120 | First | SIGKILL | -1,325,701.28 | +467.33 | +4,223.05 | +510.95 | +4,567.85 | 120 / 120 / 68 | 13.63 |
+| GTR+R4 | 120 | First | -2,849,807.87 | -2,821,328.66 | -15,546.92 | -793.92 | +0.35 | -766.36 | 66 / 66 / 66 | 11.91 |
+| LG+R4 | 15 | Reverse | -1,350,390.45 | -1,350,317.20 | +110.64 | +18,805.09 | +130.92 | +18,548.70 | 120 / 120 / 68 | 14.22 |
+| GTR+R4 | 15 | Reverse | -3,015,322.40 | -2,884,407.42 | -129,376.72 | +36,800.50 | -81.18 | +35,133.82 | 120 / 120 / 66 | 11.29 |
+
+In each short GTR repeat, the early move corrected 150,732,300,632 quartets relative to the starting tree and lost zero. In the LG repeats it corrected the same number and lost 19,992. The denominator is 416,416,712,497,500 resolved four-tip sets. The short joint gains included an improvement of 8.13 log units in the reconciliation component. Most of the score gain came from the sequence component.
+
+At 120 seconds, the early GTR move reached RF 66 at 11.91 seconds. Q accepted its first SPR at 71.55 seconds and reached the same RF. Its final joint objective was 766.36 log units higher. The early LG move reached RF 68 at 13.63 seconds. Q stayed at RF 120. The early arm gained 4,567.85 log units against Q and 344.80 against the early screen alone. Both terminal model and topology matter when choosing a default. The move-only arm on these same inputs is a separate follow-up experiment.
+
+## What the saved search time cost
+
+CPU, wall and RSS pairs below are Q / early screen + SPR. The reach columns give the first recorded primary-search CPU time when the early arm matched the corresponding verified terminal objective within 10⁻⁷. Final verification and program setup are included in whole-process time. GNU process times describe the recorded runs, including shared-host load.
+
+| Model | Ceiling (s) | Run order | Whole CPU (s) | Wall (s) | Peak RSS (GiB) | Reach Q (CPU s) | Reach 899a80c8 (CPU s) |
+|---|---:|---|---:|---:|---:|---:|---:|
+| GTR+R4 | 15 | First | 75.26 / 74.06 | 75.95 / 74.12 | 1.549 / 1.553 | 6.35 | 6.08 |
+| LG+R4 | 15 | First | 77.65 / 76.03 | 78.41 / 76.09 | 2.083 / 2.088 | 8.73 | 8.73 |
+| LG+R4 | 120 | First | 180.93 / 179.59 | 181.05 / 179.67 | 2.085 / 2.088 | 72.01 | — |
+| GTR+R4 | 120 | First | 195.72 / 195.97 | 195.78 / 196.09 | 1.621 / 1.621 | — | 15.12 |
+| LG+R4 | 15 | Reverse | 77.15 / 76.65 | 77.26 / 76.80 | 2.084 / 2.088 | 8.98 | 8.98 |
+| GTR+R4 | 15 | Reverse | 79.21 / 73.79 | 78.96 / 73.82 | 1.549 / 1.553 | 6.27 | 6.01 |
+
+Of 36 planned processes, 35 returned verified budget-limited results (exit 6). The 120-second historical LG process was killed by SIGKILL and its cgroup OOM-kill counter rose by one. It returned no verified likelihood or tree, so the 120-second LG comparison has no historical target. No process hit the wall timeout, and all 36 execution outcomes are represented. The archive contains commands, source and executable identities, library and input hashes, objective components, RF and quartet checks, progress timings, cgroup observations, and output inventories. [All 36 measurements](independent-multicopy.json.gz) · [First-family and empirical experiments](linux-six-arm.md)

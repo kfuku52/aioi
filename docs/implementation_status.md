@@ -1,3 +1,7 @@
+## Early topology recovery on the independently generated multicopy family (2026-11-23)
+
+At 15 search CPU seconds, a 32-pattern FreeRate screen followed by one early SPR reduced RF from 120 to 66 under GTR+R4 and to 68 under LG+R4 in both execution orders. The other five arms retained the starting topology. At 120 seconds LG still gained 4,567.85 joint log units over the warm-start control, while DNA reached the same RF 66 and scored 766.36 lower. All 36 processes are accounted for, including the historical LG memory failure and 35 verified partial fits. [Independent suite, quartet changes, first moves, CPU, RSS and all outcomes](validation/r4-score-trajectories-20261123/independent-multicopy.md)
+
 ## Separating frequencies and exchangeabilities in initial GTR estimates (2026-11-23)
 
 On two 10,000-tip multicopy simulations and three Kew loci, the estimated exchangeabilities alone recovered 88.7–93.4% of the gain from updating the entire GTR model on the starting tree. All 48 fixed-state evaluations succeeded, with native and IQ-TREE sequence scores differing by at most 0.000049. At 120 search CPU seconds, the experimental start improved the joint score by 18,714 on the first multicopy family and 26 on the independent family. Each pair finished at the same RF distance. On an earlier 300-second pair the joint score rose by 34 while RF worsened from 66 to 68. [All 44 search outcomes, first moves, costs and parameter controls](validation/r4-score-trajectories-20261123/gtr-start.md)
