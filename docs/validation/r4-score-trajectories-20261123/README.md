@@ -38,3 +38,5 @@ With the GTR estimate alone, the sequence and reconciliation terms improved by 1
 [Snapshots, inputs, binary hashes, settings and score components for all six arms](asym120-warm-start.json)
 
 The completed six-arm panel covers all twelve primary conditions, the reversed TL17 repeat and two fixed-work controls. It compares independently verified 15-second results with the historical 120-second runs. [All 86 outcomes and the four matched short-to-long comparisons](linux-six-arm.md)
+
+A separate 64-process experiment tests whether to select FreeRate parameters before branch fitting or after an initial postorder prefix. [Scores and times to the first topology move](branch-prefix.md)
