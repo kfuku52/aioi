@@ -1,3 +1,9 @@
+## BEAGLE root scale precision on large trees (2026-11-22)
+
+A 10,000-tip GTR+R4 + DTL run could lose its output at a short CPU cutoff. Grouping per-node BEAGLE log scales reduced the sequence discrepancy against the retained native score from 1.27 × 10⁻⁷ to 9.31 × 10⁻¹⁰ at 181,581 evaluations. All three fixed-work replays retained the exact tree, and two independent 15-second runs returned verified partials. On the separate 10,000-tip scalar regression both fresh and cached BEAGLE errors fell from 8.70 × 10⁻⁷ to 3.73 × 10⁻⁹. The same absolute 10⁻⁷ verification check applies. Four matched-work GTR+R4/LG+R4 sequence-only and joint controls preserved trees and fitted models. Release passed 78/78 tests and the 560-fit standing comparison.
+
+[Cutoff reproduction, scalar error, matched-work timings and hashes](validation/grouped-root-scales-20261122/README.md)
+
 ## Early constant-undated DTL fitting and compact observation reuse (2026-11-22)
 
 At the same 90 or 120 search CPU seconds, all six 10,000-tip comparisons improved the joint objective by 7,253.77–7,503.12 over 6072e5ba. Almost all of the gain came from fitting D/T/L before the full sequence-model optimizer. The six unrooted RF distances stayed the same. On the real 1KP single-copy locus the screen retained the original rates. Fixed-work sequence-only plant scores, parameters and trees matched exactly. Isolated cache timings across 16 exact 10,000-tip replays reduced mean whole-process CPU by 7.8–17.3% for DNA and 2.7–6.4% for protein. The long protein result spans two repetitions per arm with overlapping times. The regular Release passed 78/78 tests and the 560-fit standing comparison.

@@ -22,8 +22,26 @@ void near(double a,double b) {
     if(!std::isfinite(a)||!std::isfinite(b)||std::abs(a-b)>1e-7)
         throw std::runtime_error("Large shared-root likelihood differs from independent BEAGLE");
 }
+void large_root_scale_accuracy() {
+    constexpr unsigned count=4096;
+    auto tree=aioi::parse_newick(subtree(0,count)+";",false);
+    for(auto& node:tree.nodes) if(node.parent) node.length=.08;
+    aioi::Alignment a;a.datatype=aioi::Datatype::dna;a.sites=a.columns=512;
+    for(unsigned k=0;k<count;++k)
+        a.masks["t"+std::to_string(k)].assign(a.sites,1u<<(k%4));
+    const auto model=aioi::make_substitution(aioi::parse_model("GTR+R4",a.datatype),a.datatype);
+    aioi::SequenceLikelihood fresh(a,model,false),cached(a,model,true,false);
+    for(double length:{.08,.11}) {
+        tree.nodes[tree.nodes[tree.root].children.front()].length=length;
+        const double reference=aioi::reference_sequence_log_likelihood(tree,fresh.compressed_patterns(),model);
+        for(const auto score:{fresh.evaluate(tree),cached.evaluate(tree)})
+            if(!(std::abs(score-reference)<=1e-7))
+                throw std::runtime_error("Large-tree BEAGLE root scales failed independent scalar verification");
+    }
+}
 }
 int main() {try {
+    large_root_scale_accuracy();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);
     const std::string alphabet="ARNDCQEGHILKMFPSTWYVBZX?-";

@@ -28,6 +28,9 @@
 
 namespace aioi {
 namespace {
+// A second scale buffer keeps long sums of BEAGLE's per-node log factors
+// accurate on large trees in both cached and fresh evaluations.
+bool group_root_scales(int tips) {return tips>=1000;}
 
 // The x86 baseline preserves the same arithmetic after loop interchange.
 // Other targets retain the scalar outside messages. Large FreeRate protein
@@ -1210,9 +1213,9 @@ struct SequenceLikelihood::Impl {
         const int compact_count=static_cast<int>(std::count(compact.begin(),compact.end(),1));
         BeagleInstanceDetails info{};
         const long flags=BEAGLE_FLAG_PROCESSOR_CPU|BEAGLE_FLAG_PRECISION_DOUBLE|BEAGLE_FLAG_THREADING_NONE|BEAGLE_FLAG_SCALING_MANUAL|BEAGLE_FLAG_SCALERS_LOG;
-        // Keep every buffer ID and the internal workspace unchanged. Only tip
+        // All existing partial and scale buffer IDs are stable. Only tip
         // storage and the exact state/state or state/partial kernel differ.
-        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips,nullptr,0,flags,flags,&info);
+        handle=beagleCreateInstance(tips,std::max(tips+1,2*tips-1)-compact_count,compact_count,static_cast<int>(substitution.states),static_cast<int>(patterns.masks.size()),1,2*tips,static_cast<int>(substitution.rates.size()),tips+static_cast<int>(group_root_scales(tips)),nullptr,0,flags,flags,&info);
         checked(handle,"create CPU double instance");
         try {
             if(!(info.flags&BEAGLE_FLAG_PROCESSOR_CPU)||!(info.flags&BEAGLE_FLAG_PRECISION_DOUBLE)) throw Error(ExitCode::numerical,"BEAGLE did not provide required CPU/double resource");
@@ -1627,8 +1630,8 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         if(buffer!=impl_->buffer_layout) impl_->beagle_keys.assign(tree.nodes.size(),0);
         impl_->buffer_layout=buffer;
     }
-    // BEAGLE's scale sum must retain the full current postorder, including its
-    // floating-point addition order. Only keys/matrices/partials use the frontier.
+    // BEAGLE's scale sum always uses the complete postorder. A frontier
+    // restricts the matrix and partial updates only.
     if(consecutive) for(auto id:impl_->evaluation_order) if(!tree.nodes[id].leaf()) scale_indices.push_back(buffer[id]-tips);
 
     for(auto id:order) {
@@ -1661,7 +1664,19 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
     const int cumulative=tips-1;
     checked(beagleResetScaleFactors(impl_->handle,cumulative),"reset scale");
     if(!operations.empty()) checked(beagleUpdatePartials(impl_->handle,operations.data(),static_cast<int>(operations.size()),BEAGLE_OP_NONE),"scaled pruning");
-    if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
+    if(group_root_scales(tips)) {
+        // The independent CPU backend stores per-node log scale factors. Sum
+        // short groups first so 10,000 consecutive additions do not lose the
+        // low bits that the native, tree-ordered scale sum preserves.
+        const int group_buffer=tips;
+        constexpr std::size_t group_size=64;
+        for(std::size_t first=0;first<scale_indices.size();first+=group_size) {
+            const auto count=std::min(group_size,scale_indices.size()-first);
+            checked(beagleResetScaleFactors(impl_->handle,group_buffer),"reset group scale");
+            checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data()+first,static_cast<int>(count),group_buffer),"accumulate group scales");
+            checked(beagleAccumulateScaleFactors(impl_->handle,&group_buffer,1,cumulative),"accumulate group totals");
+        }
+    } else if(!scale_indices.empty()) checked(beagleAccumulateScaleFactors(impl_->handle,scale_indices.data(),static_cast<int>(scale_indices.size()),cumulative),"accumulate cached scales");
     const int root=buffer[tree.root],zero=0;double result=0;
     // A leaf may itself be the root, including a public-API subtree query.
     // BEAGLE's root integrator reads partials, even when pruning uses states.

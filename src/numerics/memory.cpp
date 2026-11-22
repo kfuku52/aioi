@@ -90,6 +90,7 @@ MemoryPlan plan_memory(const MemoryRequest& r) {
     const bool shared=edges&&r.sequences>=1000;
     const auto row_nodes=edges?add(mul(nodes,shared?2:3),r.sequences):nodes;
     auto per_pattern=mul(mul(row_nodes,r.categories),mul(add(r.states,1),sizeof(double)));
+    if(r.sequences>=1000) per_pattern=add(per_pattern,sizeof(double)); // BEAGLE log-scale group
     if(edges) per_pattern=add(per_pattern,mul(nodes,sizeof(std::size_t)));
     const auto matrices=mul(mul(mul(nodes,r.categories),mul(r.states,r.states)),24);
     p.profile=edges?mul(mul(mul(r.patterns,r.categories),add(mul(r.states,3),3)),16):0;

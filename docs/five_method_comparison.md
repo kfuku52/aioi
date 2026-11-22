@@ -1,3 +1,17 @@
+## Grouped BEAGLE scale accumulation (2026-11-22)
+
+All five methods finished on all 112 registered JC inputs across 20 families. Each used one worker, nominal radius five and a common 60-second wall ceiling. The Aioi cap was 500,000 evaluations and 100 rounds. Its 336 timings are fresh. The 224 GeneRax measurements were reused after exact execution-key and output inventory checks on the same host on November 22. There were zero partial, failed, missing or timed-out rows. All 560 scientific outputs and all 336 native evaluation counts matched afec383b. Family means follow each method's own stopping rule.
+
+| Method | Success / total | Reused | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 112 | 112 | 0.1300 | 0.0628 | 0.2019 | 11.2547 | — |
+| GeneRax_DTL | 112 / 112 | 112 | 0.0981 | 0.0466 | 0.2095 | 11.3003 | — |
+| aioi_DL | 112 / 112 | 0 | 0.1336 | 0.0667 | 0.3268 | 6.8744 | — |
+| aioi_DTL | 112 / 112 | 0 | 0.1046 | 0.0510 | 0.3397 | 6.9059 | — |
+| aioi_DTLX | 112 / 112 | 0 | 0.0866 | 0.0426 | 1.0801 | 8.9485 | 0.1716 |
+
+[Audit and measurements](validation/grouped-root-scales-20261122/measurements.json) · [10,000-tip verification](validation/grouped-root-scales-20261122/README.md)
+
 ## Early DTL and compact observation cache regression (2026-11-22)
 
 The five-method comparison completed all 560 runs on the registered 112 JC inputs from 20 families. Each method used one worker, nominal radius five and a common 60-second wall ceiling; Aioi used 500,000 counted evaluations and 100 rounds. All 336 native runs were fresh. The two GeneRax methods reused their same-host exact-key, inventory-verified measurements from November 22. There were zero partial, failed, missing or timed-out runs. All scores, trees and metrics, plus all 336 native evaluation counts, agreed with 6072e5ba. Times and RSS are family means. Consumed CPU and work depend on each method's stopping rule.
