@@ -72,6 +72,47 @@ void fixed_r4_parameter_trials() {
         }
     }
 }
+void deep_edge_profiles() {
+    constexpr unsigned tips = 1000;
+    auto newick = subtree(0, 875);
+    for (unsigned i = 875; i < tips; ++i)
+        newick = "(" + newick + ",t" + std::to_string(i) + ":0.08):0.06";
+    auto tree = aioi::parse_newick(newick + ";", false);
+    aioi::Alignment alignment;
+    alignment.datatype = aioi::Datatype::dna;
+    alignment.columns = alignment.sites = 71;
+    std::mt19937 rng(17713);
+    for (unsigned i = 0; i < tips; ++i) {
+        auto& row = alignment.masks["t" + std::to_string(i)];
+        for (unsigned site = 0; site < alignment.sites; ++site)
+            row.push_back(std::uint64_t{1} << (rng() % 4));
+    }
+    const auto model = aioi::make_substitution(aioi::parse_model("GTR+R4", alignment.datatype), alignment.datatype);
+    aioi::SequenceLikelihood shared(alignment, model, true, true), independent(alignment, model, false);
+    if (shared.pattern_count() < 64) throw std::runtime_error("Deep edge test has too few patterns");
+    // Revisit the deepest tip after traversing other paths and changing their lengths.
+    aioi::EdgeLikelihood held;
+    double original = 0;
+    for (const std::string label : {"t0", "t110", "t999", "t976", "t0"}) {
+        const auto it = std::find_if(tree.nodes.begin(), tree.nodes.end(), [&](const auto& n) { return n.label == label; });
+        if (it == tree.nodes.end()) throw std::runtime_error("Missing deep-tree test tip");
+        const auto edge = static_cast<aioi::NodeId>(it - tree.nodes.begin());
+        const auto profile = shared.edge_likelihood(tree, edge);
+        if (held.coefficients.empty()) { held = profile; original = held.evaluate(.11); }
+        const double length = it->length.value_or(.1) * .7;
+        it->length = length;
+        near(profile.evaluate(length), independent.evaluate(tree));
+        near(shared.evaluate(tree), independent.evaluate(tree));
+        if (held.evaluate(.11) != original) throw std::runtime_error("Previously returned edge profile changed");
+    }
+    aioi::SearchModel search{shared};
+    aioi::SearchOptions options;
+    options.max_evaluations = 100;
+    const auto fitted = aioi::search_joint(tree, search, options);
+    if (!fitted.budget_exhausted || fitted.branch_updates == 0)
+        throw std::runtime_error("Deep branch sweep did not exercise a budgeted length update");
+    near(fitted.score.sequence, independent.evaluate(fitted.tree));
+}
 void large_root_scale_accuracy() {
     constexpr unsigned count=4096;
     auto tree=aioi::parse_newick(subtree(0,count)+";",false);
@@ -93,6 +134,7 @@ void large_root_scale_accuracy() {
 int main() {try {
     large_root_scale_accuracy();
     fixed_r4_parameter_trials();
+    deep_edge_profiles();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);
     const std::string alphabet="ARNDCQEGHILKMFPSTWYVBZX?-";

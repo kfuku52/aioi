@@ -1080,10 +1080,10 @@ struct SequenceLikelihood::Impl {
         for(std::size_t k=0;k<size;++k) std::copy_n(substitution.frequencies.data(),substitution.states,m.values.data()+k*substitution.states);
         m.key=key;m.token=fresh_token();
     }
-    void sibling_message(const Tree& tree,NodeId child) {
+    void sibling_message(const Tree& tree,NodeId child,NodeId parent_slot,NodeId child_slot) {
         const auto parent=*tree.nodes[child].parent;
         const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
-        const auto& source=incoming[parent];auto& m=outgoing[child];
+        const auto& source=incoming[parent_slot];auto& m=outgoing[child_slot];
         const Key key{source.token,node_tokens[sibling],std::bit_cast<std::uint64_t>(tree.nodes[sibling].length.value_or(.1)),0,2};
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
@@ -1129,8 +1129,8 @@ struct SequenceLikelihood::Impl {
         }
         m.key=key;m.token=fresh_token();timing_count(TimingCounter::outside_messages);
     }
-    void propagated_message(const Tree& tree,NodeId child) {
-        const auto& source=outgoing[child];auto& m=incoming[child];
+    void propagated_message(const Tree& tree,NodeId child,NodeId slot) {
+        const auto& source=outgoing[slot];auto& m=incoming[slot];
         const Key key{source.token,std::bit_cast<std::uint64_t>(tree.nodes[child].length.value_or(.1)),0,0,3};
         if(m.token&&m.key==key) {timing_count(TimingCounter::outside_reused);return;}
         const auto cats=substitution.rates.size(),sites=patterns.masks.size();
@@ -1495,10 +1495,24 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
     const auto& left_basis=impl_->left_basis;const auto& right_basis=impl_->right_basis;
     auto normalize=[n](double* values) {const double maximum=*std::max_element(values,values+n);if(maximum==0) return -std::numeric_limits<double>::infinity();for(unsigned i=0;i<n;++i) values[i]/=maximum;return std::log(maximum);};
     TimingScope outside_timing(TimingPhase::edge_outside);
+    NodeId edge_slot=edge;
     if(impl_->incremental) {
-        impl_->root_message(tree.root);
-        for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
-        impl_->sibling_message(tree,edge);
+        // The branch sweep follows the entire root-to-edge path. Reuse its common
+        // prefix across visits. At most one pair of numeric buffers per visited
+        // depth is needed, including on highly unbalanced trees.
+        const bool by_depth=impl_->branch_matches(tree) && impl_->shared_root && s.free_rate && categories==4 && (n==4 || n==20) &&
+                            count>=64 && !impl_->block_patterns && !MemoryBudget::current();
+        auto slot=by_depth?NodeId{0}:tree.root;
+        const auto child_slot=[&](NodeId child) {return by_depth?slot+1:child;};
+        impl_->root_message(slot);
+        for(auto child:path) {
+            const auto next=child_slot(child);
+            impl_->sibling_message(tree,child,slot,next);
+            impl_->propagated_message(tree,child,next);
+            slot=next;
+        }
+        edge_slot=child_slot(edge);
+        impl_->sibling_message(tree,edge,slot,edge_slot);
     }
     for(std::size_t site=0;site<count;++site) {
         for(std::size_t cat=0;cat<categories;++cat) {
@@ -1510,7 +1524,7 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
             if(impl_->incremental) {
                 // Messages stay immutable while this profile is assembled. Read
                 // their state values directly instead of allocating per pattern.
-                const auto& message=impl_->outgoing[edge];outside=message.values.data()+offset;log_scale=message.scales[k];
+                const auto& message=impl_->outgoing[edge_slot];outside=message.values.data()+offset;log_scale=message.scales[k];
             } else std::copy_n(s.frequencies.data(),n,recomputed.data());
             auto through_sibling=[&](NodeId child) {
                 const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];

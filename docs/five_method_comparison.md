@@ -1,3 +1,17 @@
+## Branch-sweep outside messages (2026-11-22)
+
+The common JC suite completed 560/560 runs on 112 datasets from 20 families with a 60-second wall ceiling and nominal radius five. All 336 native rows used the candidate. The 224 external rows reused exact, inventory-verified same-host November 22 executions. All five methods completed 112/112, with zero failed, missing, partial or timed-out rows. Fitted scientific outputs and stop reasons matched ddd32ec4 across all 560 rows. Aioi had caps of 500,000 evaluations and 100 rounds. Family means follow each method’s own stopping rule.
+
+| Method | Completed | Mean normalized RF | Quartet error | Root correct | Mean wall s | Mean peak MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.5188 | 0.202 | 11.25 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.5250 | 0.209 | 11.30 |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.5188 | 0.652 | 6.97 |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.5250 | 0.681 | 7.00 |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.5188 | 2.094 | 8.84 |
+
+[Input, coverage and 10,000-tip fixed-work measurements](validation/branch-sweep-outside-20261122/README.md)
+
 ## Fixed-tree FreeRate model fits (2026-11-22)
 
 The registered 112 JC datasets from 20 families used a common 60-second wall ceiling, one worker, and nominal radius five. Aioi had caps of 500,000 evaluations and 100 rounds. All 336 aioi runs used the candidate executable. The 224 GeneRax rows reused the same host’s November 22 results with verified execution keys and output inventories. All 560 succeeded, with zero failed, missing, partial or timed-out runs. All fitted parameters, objectives, scientific metrics, tree hashes and native work counts matched 1c16f13a. Times and RSS are family means under each method’s stopping rule.

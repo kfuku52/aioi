@@ -1,3 +1,7 @@
+## Branch-sweep memory at 10,000 tips (2026-11-22)
+
+During eligible native FreeRate branch sweeps, numeric outside messages are cached by root-to-edge depth. In the Linux AArch64 6,500 MiB cgroup, empirical Kew GTR+R4 reached 776,185 evaluations in 188.51 CPU seconds with 3.837 GiB peak RSS. Both earlier implementations exceeded the memory limit. On the asymmetric 1,000-species, 10,000-gene LG+R4 DTL family, the baseline and candidate reached identical fitted states at 481,325 evaluations. Peak RSS fell from 6.323 to 3.920 GiB. macOS Release passed 83/83 and the standing five-method audit passed 560/560. [Exact measurements, platform and coverage limits](validation/branch-sweep-outside-20261122/README.md)
+
 ## Fixed-tree FreeRate model fits at 10,000 tips (2026-11-22)
 
 Aioi reuses exact subtree site classes across model parameter trials for supported native GTR+R4 and LG+R4 fits. On Linux AArch64, two fixed-work asymmetric GTR+R4 runs per executable reduced mean whole-process CPU from 263.68 to 245.14 seconds with identical trees, fitted parameters and scores. The standing comparison passed 560/560, the macOS Release suite passed 78/78, and sanitized scorer comparisons matched the full native likelihood bit for bit on 30 states. [Full-search and optimizer timings, empirical Kew data, eligibility, accuracy and replicate counts](validation/compact-r4-model-fit-20261122/README.md)
