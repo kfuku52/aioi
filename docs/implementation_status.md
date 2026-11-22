@@ -1,3 +1,7 @@
+## Initializing large GTR+R4 fits from sister-tip observations (2026-11-23)
+
+The default 10,000-tip GTR+R4 search now scores a sister-pair estimate of base frequencies and exchangeabilities before optimizing branches. At 120 search CPU seconds, the integrated implementation gained 11,351 and 15,178 joint log units on two independent 1,000-species multicopy families at equal RF 66, and 28,785 sequence log units on Kew 4757. Its first SPR occurred later on both simulations. The update cost 0.26–0.46 process CPU seconds and one full evaluation. The checkout passed 97 tests and two ordinary 10,000-tip parity checks. The benchmark build passed 107 tests and all 336 aioi runs in the common 560-run panel. [Eligibility, timing, memory, topology and comparison with 899a80c8](validation/r4-score-trajectories-20261123/gtr-start-default.md)
+
 ## Testing start estimates that account for sister-pair distance (2026-11-23)
 
 On the 10,000-tip Kew 4471 and 4757 alignments, the stratified GTR start gained 177–362 sequence log units over direct counts across the primary 15- and 120-second trials. On the asymmetric multicopy simulation it gained 1,286 joint log units at 15 seconds and lost 318 at 120, with equal RF in each pair. Delaying the FreeRate screen until after the first branch sweep cost 36,458 log units at 15 seconds and gained 3,362 at 120 when both arms made an early SPR. All 107 CLI runs returned verified budget-limited fits. [Fixed-tree checks, timings, RF and all outcomes](validation/r4-score-trajectories-20261123/stratified-start.md)

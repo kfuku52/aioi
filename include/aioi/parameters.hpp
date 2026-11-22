@@ -14,6 +14,7 @@ public:
         std::string,bool,bool,SubstitutionParameters&,DtlParameters&,
         std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
+    bool screen_gtr_start(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool screen_undated_dtl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts);

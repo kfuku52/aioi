@@ -431,8 +431,20 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         (report.model.base=="GTR" || report.model.base=="LG") && !free_rates_supplied &&
         report.alignment.masks.size()>=1000;
     search_model.probe_distant_tips=ml && screen_r4_starts;
+    bool first_gtr_start=true;
     if(ml) {
         estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto",substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
+        if(screen_r4_starts && report.model.base=="GTR" && !MemoryBudget::current() && options.search.optimize_branches &&
+           (report.reconciliation=="none" || (report.reconciliation=="DTL" && constant_undated)) &&
+           !supplied("--frequencies") && !supplied("--exchangeabilities") &&
+           options.substitution.frequencies==SubstitutionParameters{}.frequencies &&
+           options.substitution.exchangeabilities==SubstitutionParameters{}.exchangeabilities) {
+            search_model.fit_initial_substitution=[&](const Tree& tree,JointScore& score,std::size_t& used,std::size_t budget) {
+                if(!first_gtr_start) return true;
+                first_gtr_start=false;
+                return estimator->screen_gtr_start(tree,score,used,budget);
+            };
+        }
         if(report.model.base!="JC"||report.model.asrv!="constant"||report.model.invariant) search_model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {
             const bool first_screen=screen_r4_starts;
             screen_r4_starts=false;

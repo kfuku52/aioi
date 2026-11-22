@@ -341,6 +341,13 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
         }
         trace("parameters");return true;
     };
+    if(model.fit_initial_substitution) {
+        const double previous=result.score.objective;
+        if(!model.fit_initial_substitution(result.tree,result.score,result.evaluations,options.max_evaluations)) {
+            result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;
+        }
+        if(result.score.objective>previous) trace("initial-GTR-parameters");
+    }
     if(!all_branches(2)) return result;
     if(model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
        options.spr_radius==0 && result.evaluations<options.max_evaluations && !MemoryBudget::current()) {

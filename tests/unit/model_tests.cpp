@@ -287,6 +287,53 @@ void search_tests() {
     expect(optimized.score.objective>=initial_score&&optimized.branch_updates>0,"Branch sweeps improve all-site score");
     close(optimized.score.objective,sequence.evaluate(optimized.tree),1e-8,"Returned best tree and score agree");
 }
+void sister_gtr_start_tests() {
+    const auto tree=aioi::parse_newick("(a:0.05,b:0.05);",false);
+    for(const auto& name:{"signal","misleading","ambiguous","protein"}) {
+        const std::string scenario=name;
+        const bool protein=scenario=="protein";
+        std::string a(16,'A'),b(16,'G');
+        if(scenario=="misleading") {
+            for(unsigned i=0;i<256;++i) { a+="ACGT"[i%4]; b+='?'; }
+        } else if(scenario=="ambiguous") {
+            b.assign(16,'R');
+        } else if(protein) {
+            a.assign(16,'W');b.assign(16,'Y');
+        }
+        aioi::ValidationReport report;
+        report.reconciliation="none";
+        report.alignment=aioi::parse_fasta(">a\n"+a+"\n>b\n"+b+"\n",protein?"aa":"dna");
+        report.model=aioi::parse_model(protein?"LG+R4":"GTR+R4",report.alignment.datatype);
+        report.species_tree=aioi::parse_newick("S;",true);
+        report.quality=quality(report.species_tree);
+        aioi::SubstitutionParameters parameters;
+        aioi::DtlParameters dtl_parameters;
+        std::unique_ptr<aioi::ReconciliationBackend> no_dtl;
+        aioi::SequenceLikelihood scorer(report.alignment,aioi::make_substitution(report.model,report.alignment.datatype,parameters));
+        aioi::SearchModel model{scorer,nullptr,0,{}};
+        aioi::ParameterEstimator fit(report,{{"a","S"},{"b","S"}},"uniform",true,false,parameters,dtl_parameters,no_dtl,model);
+        auto score=aioi::score_tree(tree,scorer,nullptr,0);
+        const auto initial=score;const auto incumbent=parameters;
+        std::size_t used=1;
+        if(!protein) {
+            expect(!fit.screen_gtr_start(tree,score,used,1),"GTR proposal ignored exhausted evaluation cap");
+            expect(used==1 && initial.objective==score.objective,"Unaffordable GTR proposal changed incumbent");
+        }
+        expect(fit.screen_gtr_start(tree,score,used,2),"GTR proposal did not finish within one trial");
+        const bool tried=scenario=="signal" || scenario=="misleading";
+        expect(used==(tried?2u:1u),"Wrong number of charged GTR evaluations");
+        if(scenario=="signal") {
+            expect(score.objective>initial.objective && parameters.exchangeabilities.back()==1.,"Favorable GTR proposal was lost");
+        } else {
+            expect(score.objective==initial.objective && parameters.frequencies==incumbent.frequencies &&
+                   parameters.exchangeabilities==incumbent.exchangeabilities,"Skipped or rejected GTR proposal changed incumbent");
+        }
+        const auto installed=aioi::make_substitution(report.model,report.alignment.datatype,parameters);
+        const auto independent=aioi::reference_sequence_log_likelihood(tree,aioi::compress_patterns(report.alignment),installed);
+        close(score.sequence,independent,1e-8,"Screened GTR state failed independent pruning");
+        close(scorer.evaluate(tree),independent,1e-8,"GTR proposal left the active scorer at a different state");
+    }
+}
 void parameter_tests() {
     const auto parabola=aioi::maximize_bounded(0,10,8,-std::pow(8-2.31,2),[](double x,double& f) {f=-std::pow(x-2.31,2);return true;});
     close(parabola.x,2.31,1e-5,"Brent analytic interior maximum");
@@ -564,4 +611,4 @@ void mixture_weight_tests() {
         profile.prepare_mixture();expect(profile.mixture_centers==centers&&profile.category_scales==scales,"Cached libm category logs match original per-site formula exactly");
     }
 }
-int main() {try {sequence_tests();codon_search_workspace_tests();dtl_tests();search_tests();parameter_tests();incremental_tests();outside_dependency_tests();sequence_release_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}
+int main() {try {sequence_tests();codon_search_workspace_tests();dtl_tests();search_tests();sister_gtr_start_tests();parameter_tests();incremental_tests();outside_dependency_tests();sequence_release_tests();mixture_weight_tests();std::cout<<"model checks: "<<checks<<" passed\n";}catch(const std::exception& e) {std::cerr<<e.what()<<"\n";return 1;}}

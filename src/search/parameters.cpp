@@ -25,6 +25,44 @@ namespace {
 constexpr double free_rate_weight_log_bound=16;
 constexpr double free_rate_ratio_bound=10000;
 constexpr double negative_infinity=-std::numeric_limits<double>::infinity();
+// For a short reversible path, unordered substitutions are proportional to
+// pi[i]*pi[j]*R[i,j]. Every disjoint sister pair contributes at most once per site.
+bool estimate_sister_gtr(const Tree& tree,const Alignment& alignment,SubstitutionParameters& candidate) {
+    std::array<double,4> bases{.5,.5,.5,.5};
+    std::array<std::array<double,4>,4> differences{};
+    std::size_t substitutions=0;
+    for(const auto& parent:tree.nodes) {
+        if(parent.children.size()!=2) continue;
+        const auto& left=tree.nodes[parent.children[0]];
+        const auto& right=tree.nodes[parent.children[1]];
+        if(!left.leaf() || !right.leaf()) continue;
+        const auto& a=alignment.masks.at(left.label);
+        const auto& b=alignment.masks.at(right.label);
+        for(std::size_t site=0;site<a.size();++site) {
+            if(site%8192==0 && detail::CpuBudget::expired()) return false;
+            if(!std::has_single_bit(a[site]) || !std::has_single_bit(b[site])) continue;
+            const auto i=static_cast<std::size_t>(std::countr_zero(a[site]));
+            const auto k=static_cast<std::size_t>(std::countr_zero(b[site]));
+            ++bases[i];++bases[k];
+            if(i!=k) {
+                ++differences[std::min(i,k)][std::max(i,k)];
+                ++substitutions;
+            }
+        }
+    }
+    if(substitutions<6) return false;
+    const double total=std::accumulate(bases.begin(),bases.end(),0.);
+    for(std::size_t i=0;i<4;++i) candidate.frequencies[i]=bases[i]/total;
+    for(std::size_t i=0;i<3;++i)
+        if(std::abs(std::log(bases[i]/bases[3]))>11.5) return false;
+    const auto& pi=candidate.frequencies;
+    const double anchor=(differences[2][3]+1)/(pi[2]*pi[3]);
+    std::size_t index=0;
+    for(std::size_t i=0;i<4;++i) for(std::size_t k=i+1;k<4;++k)
+        candidate.exchangeabilities[index++]=std::clamp((differences[i][k]+1)/(pi[i]*pi[k]*anchor),.01,100.);
+    candidate.exchangeabilities.back()=1;
+    return true;
+}
 double& rate(DtlParameters& p,unsigned i) {return i==0?p.duplication:i==1?p.transfer:p.loss;}
 }
 ParameterEstimator::BackendOwner& ParameterEstimator::BackendOwner::operator=(std::unique_ptr<ReconciliationBackend> value) {
@@ -263,6 +301,29 @@ bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t
     }
     if(screen_only) return true;
     const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
+}
+bool ParameterEstimator::screen_gtr_start(const Tree& tree,JointScore& best,std::size_t& evaluations,std::size_t budget) {
+    if(report_.alignment.datatype!=Datatype::dna || report_.model.base!="GTR") return true;
+    if(evaluations>=budget || detail::CpuBudget::expired()) return false;
+    TimingScope timing(TimingPhase::sequence_parameter_fit);
+    auto candidate=substitution_;
+    if(!estimate_sister_gtr(tree,report_.alignment,candidate)) return !detail::CpuBudget::expired();
+    if(detail::CpuBudget::expired()) return false;
+    if(candidate.exchangeabilities==substitution_.exchangeabilities && candidate.frequencies==substitution_.frequencies) return true;
+    ++evaluations;++trials_;progress_poll();
+    auto install=[&](const SubstitutionParameters& parameters) {
+        model_.sequence.set_substitution(make_substitution(report_.model,report_.alignment.datatype,parameters));
+    };
+    install(candidate);
+    auto trial=best;
+    trial.sequence=model_.sequence.evaluate(tree);
+    trial.update_objective();
+    if(trial.objective>best.objective) {
+        best=trial;
+        substitution_=std::move(candidate);
+        ++updates_;
+    } else install(substitution_);
+    return true;
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
     return fit_sequence(tree,score,evaluations,budget,false);

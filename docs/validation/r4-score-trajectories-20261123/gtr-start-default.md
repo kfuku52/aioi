@@ -1,0 +1,34 @@
+# Starting large GTR+R4 fits from sister-tip observations
+
+With 120 search CPU seconds, initializing GTR from observed sister tips increased the joint log likelihood by 11,351 on multicopy family A and 15,178 on the independently generated family B. Both have 10,000 tips mapped to 1,000 species. The parent and candidate both recovered RF 66 on each family. On the 10,000-species Kew locus 4757 the candidate gained 28,785 sequence log units at the same limit.
+
+The default applies once at the start of ML inference with GTR+R4, at least 1,000 sequences, estimated branch lengths, automatic memory, and either sequence likelihood alone or constant undated DTL. The search uses the existing starting values when the user supplies GTR frequencies, exchangeabilities or FreeRate parameters. Sister pairs contribute unambiguous observations and the proposal uses one exact whole-alignment likelihood evaluation. The candidate is accepted only if the objective increases. With insufficient substitutions the starting state requires no new evaluation.
+
+## Paired ordinary searches
+
+These 16 fresh fits compare the integrated implementation to its immediate parent, 62c1e090. Multicopy DTL used four workers and searched all root edges. Kew used one worker with a fixed root. RF is measured to simulated truth for A/B and to the supplied tree for Kew. The reach column gives the first recorded candidate search CPU time at or above the terminal parent objective. Wall and RSS include verification and diagnostics.
+
+| Data | Model | Search CPU limit, s | Candidate minus parent | RF, parent → candidate | Reach, s | Whole CPU s, parent → candidate | Wall s, parent → candidate | Peak GiB, parent → candidate |
+|---|---|---:|---:|---|---:|---|---|---|
+| Multicopy B | GTR+R4 | 15 | +128,578.14 | 120 → 120 | 2.01 | 41.97 → 43.43 | 122.47 → 123.55 | 1.58 → 1.72 |
+| Kew 4757 | GTR+R4 | 15 | +29,068.26 | 0 → 0 | 1.09 | 15.84 → 15.77 | 60.94 → 66.74 | 1.82 → 1.30 |
+| Multicopy A | GTR+R4 | 15 | +119,712.13 | 106 → 106 | 1.91 | 43.77 → 42.83 | 94.34 → 90.11 | 2.15 → 1.97 |
+| Multicopy B | GTR+R4 | 120 | +15,177.54 | 66 → 66 | 71.89 | 152.44 → 152.56 | 485.25 → 548.16 | 1.58 → 1.58 |
+| Kew 4757 | GTR+R4 | 120 | +28,784.85 | 0 → 0 | 1.07 | 120.77 → 120.71 | 400.16 → 385.48 | 1.18 → 1.15 |
+| Multicopy A | GTR+R4 | 120 | +11,351.20 | 66 → 66 | 72.97 | 148.40 → 149.05 | 306.95 → 411.29 | 2.46 → 1.60 |
+| Multicopy A | LG+R4 | 15 | -52.10 | 106 → 106 | — | 43.91 → 43.86 | 66.06 → 69.66 | 3.03 → 3.03 |
+| Multicopy B repeat | GTR+R4 | 15 | +127,017.38 | 120 → 120 | 1.66 | 40.39 → 40.47 | 57.15 → 61.74 | 2.16 → 2.16 |
+
+The initial GTR update used 0.26–0.46 process CPU seconds beyond the initial scored checkpoint in the seven eligible runs. At 120 seconds the first SPR occurred later on both multicopy datasets, at 69.39 versus 58.86 seconds on A and 69.16 versus 66.25 on B. All paired reconciliation scores matched. The advantage came from sequence likelihood. The LG control used the same model and search code and reached different numbers of branch evaluations under its CPU limit.
+
+The earlier implementation on family B gained only 25.72 at 120 seconds. Both implementations had the same first-move objective and work index within each arm, but different amounts of terminal parameter optimization fit in the time budget. In an earlier 300-second family A pair, the joint score improved by 34 while RF went from 66 to 68. The size of the timed gain and the final topology depend on the budget. [Earlier cohorts and cross-engine checks](gtr-start.md)
+
+## Historical comparison to 899a80c8
+
+The archive includes 10 matched historical targets for the 16 new search outputs, measured on the same shared host on November 23 JST. At packaging, the six targets for B, including its repeated short pair, awaited the separate one-worker macOS benchmark. At 120 seconds, family A gained 54,258 joint log units relative to 899a80c8, with RF 66 versus 106. The new run first reached that historical terminal objective at 25.46 search CPU seconds. The candidate used four workers and the historical binary used one. Both Kew runs used one worker and the 120-second gain was 28,752 sequence log units. The 15-second LG control on family A scored 0.80 lower than the historical output. Each target records its original execution, inventory, and dates in the archive.
+
+## Verification
+
+All 16 timed runs returned independently verified partial fits at the CPU ceiling. The 16 fixed-work processes and one additional single-evaluation control returned verified partials at their evaluation ceilings. There were zero missing or failed executions and zero wall timeouts in these panels. The fixed controls include explicit GTR parameters, LG, an explicit memory limit and an exhausted initial budget. A one-evaluation stop saved creation of an unused edge profile. The archived record retains the corresponding physical counter differences and both RSS-dependent cache allowances.
+
+The integrated Release binary passed 107 reference-enabled tests and the canonical five-method benchmark. The normal checkout Release build passed its 97 enabled tests. Its ordinary CLI returned the same tree, scores, model, diagnostics and physical counters as the benchmark binary in two additional 10,000-tip two-evaluation checks. [Five-method results](../../five_method_comparison.md) · [Executables, execution keys, inventories, scores and elapsed times](gtr-start-default.json.gz)
