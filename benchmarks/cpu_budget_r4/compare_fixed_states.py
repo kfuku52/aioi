@@ -59,10 +59,16 @@ def score(engine, output):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    for flag in ["--aioi", "--iqtree", "--kew", "--asymmetric", "--directory"]:
+    for flag in ["--aioi", "--iqtree", "--directory"]:
         cli.add_argument(flag, required=True, type=Path)
-    cli.add_argument("--kew-4691", type=Path, help="Also check the held-out TL17 LG state")
+    cli.add_argument("--kew", type=Path, help="Prepared Kew 4471 input")
+    cli.add_argument("--asymmetric", type=Path, help="Prepared asymmetric multicopy input")
+    cli.add_argument("--kew-4691", type=Path, help="Prepared Kew TL17 input")
+    cli.add_argument("--kew-4757", type=Path, help="Prepared independent Kew 4757 input")
     args = cli.parse_args()
+    inputs = {"kew": args.kew, "asym": args.asymmetric, "kew-4691": args.kew_4691, "kew-4757": args.kew_4757}
+    if not any(inputs.values()):
+        cli.error("supply at least one prepared family directory")
     args.aioi = args.aioi.resolve(strict=True)
     args.iqtree = args.iqtree.resolve(strict=True)
     output = args.directory.resolve()
@@ -71,7 +77,6 @@ def main():
     results = []
     failures = 0
     hashes = {"aioi": digest(args.aioi), "iqtree": digest(args.iqtree)}
-    inputs = {"kew": args.kew, "asym": args.asymmetric, "kew-4691": args.kew_4691}
     for family in suite["families"]:
         case, datatype = family["case"], family["datatype"]
         directory = inputs[case]

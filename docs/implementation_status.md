@@ -1,3 +1,7 @@
+## Fixed-state comparison on independent Kew locus 4757 (2026-11-23)
+
+On 10,000 empirical species, the 32-pattern FreeRate prototype gained 435.58 sequence log units over the 64-pattern prototype with 15 search CPU seconds under GTR+R4, then lost 414.39 at 120 seconds. All 32 fits stopped at their CPU limits before testing any topology move. Exchanging fitted models and branch lengths across 44 states separated the two contributions. All 88 fixed-score processes passed, with a maximum absolute difference of 0.000049 between aioi and IQ-TREE 3.1.4. [All arms, repeat, resource use and replay](validation/fixed-r4-iqtree-20261123/kew-4757.md)
+
 ## Parallel final verification and rate diagnostics in undated DTL (2026-11-23)
 
 `infer --threads 4` parallelizes independent dense verification tiles and diagnostic parameter points in large constant-rate undated DTL fits. The default uses one worker. On the registered 1,000-species, 10,000-tip family, elapsed time at fixed work fell from 210.07 to 164.59 seconds for GTR+R4 and from 261.64 to 221.83 seconds for LG+R4. All 15 fixed-work processes reproduced their control's scientific outputs, including trees with branch lengths and likelihood components. Four additional search-CPU-limited fits returned verified partial results. Checks passed for 97 reference-enabled CTests, 24 macOS CLI cases, four ThreadSanitizer runs and the 560-run five-method comparison. [Timing, CPU and memory](validation/parallel-dtl-verification-20261123/README.md)

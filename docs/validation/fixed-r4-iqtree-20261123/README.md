@@ -47,3 +47,7 @@ To include the TL17 tree on which the named-LG comparison exceeded the 0.0001 to
 ```sh
 python3 benchmarks/cpu_budget_r4/kew_control.py --locus 4691 --source-cache /tmp/kew-downloads --directory /tmp/kew4691
 ```
+
+## Independent Kew locus 4757
+
+On a further 10,000-species empirical locus, 32 CPU-limited searches compared FreeRate initializations under GTR+R4 and LG+R4. Aioi and IQ-TREE also scored 44 combinations of the returned branch lengths and model coefficients. The 32-pattern sampler gained 435.58 log units over the earlier 64-pattern sampler for 15-second GTR fits and lost 414.39 at 120 seconds. [Full outcomes, crossed scores and replay](kew-4757.md)
