@@ -1,3 +1,7 @@
+## Fixed-state IQ-TREE replay of the GTR initialization benchmark (2026-11-23)
+
+IQ-TREE 3.1.4 and the native checkout independently scored the eight actual terminal trees and fitted models used in the 120-second GTR comparisons and the 15-second LG control. All 16 evaluations succeeded, with a maximum IQ-TREE deviation below 0.00005 sequence log units. This reproduces the sequence component for the returned states. The external end-to-end searches have separate stopping criteria. [Per-state score differences and all eight trees and models](validation/r4-score-trajectories-20261123/gtr-start-default.md#independent-terminal-sequence-likelihoods)
+
 ## Initializing large GTR+R4 fits from sister-tip observations (2026-11-23)
 
 The default 10,000-tip GTR+R4 search now scores a sister-pair estimate of base frequencies and exchangeabilities before optimizing branches. At 120 search CPU seconds, the integrated implementation gained 11,351 and 15,178 joint log units on two independent 1,000-species multicopy families at equal RF 66, and 28,785 sequence log units on Kew 4757. Its first SPR occurred later on both simulations. The update cost 0.26–0.46 process CPU seconds and one full evaluation. The checkout passed 97 tests and two ordinary 10,000-tip parity checks. The benchmark build passed 107 tests and all 336 aioi runs in the common 560-run panel. [Eligibility, timing, memory, topology and comparison with 899a80c8](validation/r4-score-trajectories-20261123/gtr-start-default.md)

@@ -32,3 +32,20 @@ The archive includes 10 matched historical targets for the 16 new search outputs
 All 16 timed runs returned independently verified partial fits at the CPU ceiling. The 16 fixed-work processes and one additional single-evaluation control returned verified partials at their evaluation ceilings. There were zero missing or failed executions and zero wall timeouts in these panels. The fixed controls include explicit GTR parameters, LG, an explicit memory limit and an exhausted initial budget. A one-evaluation stop saved creation of an unused edge profile. The archived record retains the corresponding physical counter differences and both RSS-dependent cache allowances.
 
 The integrated Release binary passed 107 reference-enabled tests and the canonical five-method benchmark. The normal checkout Release build passed its 97 enabled tests. Its ordinary CLI returned the same tree, scores, model, diagnostics and physical counters as the benchmark binary in two additional 10,000-tip two-evaluation checks. [Five-method results](../../five_method_comparison.md) · [Executables, execution keys, inventories, scores and elapsed times](gtr-start-default.json.gz)
+
+## Independent terminal sequence likelihoods
+
+IQ-TREE 3.1.4 and the native checkout separately scored all eight returned states of the two 120-second multicopy GTR pairs, the 120-second Kew 4757 GTR pair and the 15-second multicopy LG control pair. Both engines used each returned tree, all branch lengths, the corresponding fixed frequencies and exchangeabilities and the four fitted FreeRate weights and rates. Each row is one fixed-state evaluation per engine. The table shows the terminal sequence score and the independently computed score minus that value.
+
+| Data | Model | Search CPU cap, s | Source | Sequence log likelihood | Native difference | IQ-TREE difference |
+|---|---|---:|---|---:|---:|---:|
+| Multicopy B | GTR+R4 | 120 | Sister-pair start | -2795375.266587 | +0.000000000 | -0.000013238 |
+| Multicopy B | GTR+R4 | 120 | Parent | -2810552.809962 | +0.000000000 | -0.000037744 |
+| Multicopy A | GTR+R4 | 120 | Sister-pair start | -2718016.281074 | +0.000000000 | -0.000026326 |
+| Multicopy A | GTR+R4 | 120 | Parent | -2729367.481139 | +0.000000001 | +0.000039303 |
+| Kew 4757 | GTR+R4 | 120 | Parent | -786069.840161 | +0.000000000 | -0.000038603 |
+| Kew 4757 | GTR+R4 | 120 | Sister-pair start | -757284.988338 | -0.000000000 | +0.000038159 |
+| Multicopy A | LG+R4 | 15 | Parent | -1313952.020872 | +0.000000000 | -0.000027551 |
+| Multicopy A | LG+R4 | 15 | Sister-pair start | -1314004.123226 | +0.000000000 | +0.000026348 |
+
+All 16 external-process evaluations succeeded. The largest absolute deviation was 0.000039303 log units for IQ-TREE and 0.000000001 for the native replay. The two engines assess the sequence component conditionally on each returned state. End-to-end topology search and the DTL component are evaluated separately. [Eight fitted models and trees, fixed-state commands and output fingerprints](gtr-terminal-replay.json.gz)
