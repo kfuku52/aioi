@@ -1,3 +1,7 @@
+## Timing the early topology proposal on its own (2026-11-23)
+
+On the independent 10,000-tip family the isolated first SPR recovered RF 66 for GTR+R4 and LG+R4. In the two fresh 15-second pairs it finished below the GTR-start control by 1,952.15 and 417.23 joint units, respectively. The combined FreeRate and SPR schedule outscored the isolated move in the short comparisons. All 22 GNU executions returned verified partial results. [Simulated truth, empirical controls and both longer-budget results](validation/r4-score-trajectories-20261123/early-spr-linux.md)
+
 ## Five traversals for the FreeRate part of a numerical gradient (2026-11-23)
 
 On nine fitted 10,000-tip GTR and LG states, five full-data traversals estimated all six FreeRate derivatives 2.52–2.67 times faster than the separate central evaluations. The method met its registered score and gradient tolerances in 15/15 conditions, including two zero-rate exact fallbacks. The prototype uses exact scores to accept states. The ordinary search speed and terminal likelihood are measured separately. [Numerical errors, timing and source models](validation/r4-score-trajectories-20261123/free-rate-stencil.md)

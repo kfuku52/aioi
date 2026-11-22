@@ -35,3 +35,5 @@ CPU, wall and RSS pairs below are Q / early screen + SPR. The reach columns give
 | GTR+R4 | 15 | Reverse | 79.21 / 73.79 | 78.96 / 73.82 | 1.549 / 1.553 | 6.27 | 6.01 |
 
 Of 36 planned processes, 35 returned verified budget-limited results (exit 6). The 120-second historical LG process was killed by SIGKILL and its cgroup OOM-kill counter rose by one. It returned no verified likelihood or tree, so the 120-second LG comparison has no historical target. No process hit the wall timeout, and all 36 execution outcomes are represented. The archive contains commands, source and executable identities, library and input hashes, objective components, RF and quartet checks, progress timings, cgroup observations, and output inventories. [All 36 measurements](independent-multicopy.json.gz) · [First-family and empirical experiments](linux-six-arm.md)
+
+The follow-up isolated an early topology proposal from its starting FreeRate model. Both alphabets reached RF 66 with the isolated proposal on family B. [Move-only scores, correct-start controls and empirical contrasts](early-spr-linux.md)

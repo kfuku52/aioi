@@ -1,3 +1,7 @@
+## GNU early-SPR and FreeRate control on 10,000 tips (2026-11-23)
+
+Twenty-two additional searches used the retained GNU executable from the six-arm study. All 22 returned verified partial fits. The five-method results for the common regression suite remain the separately recorded GeneRax DL/DTL and aioi DL/DTL/DTLX comparisons on the shared macOS host. The GNU measurements cover search time limits of 15 and 120 CPU seconds. One historical 120-second GNU protein reference was killed and has no terminal score. [Full 10,000-tip endpoints and paired controls](validation/r4-score-trajectories-20261123/early-spr-linux.md)
+
 ## Five-point FreeRate gradient study (2026-11-23)
 
 The exact study executable in stock mode ran all 336 aioi cases on the 112 registered inputs. GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX each completed 112/112, with family-mean wall seconds 0.202, 0.209, 0.977, 1.039, 3.206, respectively. The 224 GeneRax executions were reused by exact key and verified inventory from November 22 on the same shared host. All 560 returned scientific records and counted evaluations matched. At the common 60-second wall ceiling, nominal radius five and native 500,000-evaluation/100-round ceilings, there were zero missing, partial, failed or timed-out rows. [Large-family gradient study and standing inventory](validation/r4-score-trajectories-20261123/free-rate-stencil.md)
