@@ -1,0 +1,62 @@
+{
+  "name": "Asymmetric multicopy R4 topology-recovery control",
+  "species": 1000,
+  "tips": 10000,
+  "tree_seed": 710677,
+  "perturbation_seed": 955824,
+  "cut_size_intervals": [
+    [
+      2,
+      5
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      35,
+      55
+    ]
+  ],
+  "starting_unrooted_rf": 106,
+  "IQ_TREE": "3.1.4",
+  "DendroPy": "5.1.3",
+  "panels": {
+    "dna": {
+      "fit_model": "GTR+R4",
+      "simulation_model": "GTR{1.2,4,.7,.8,3,1}+F{.31,.19,.23,.27}+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+      "simulation_seed": 784301,
+      "sites": 768,
+      "sha256": {
+        "alignment.fa": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+        "truth.nwk": "41bd05c75d75f7f8d4cfa7c2630734a91f780011de61137c82b2fb765e73e538",
+        "gene.nwk": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+        "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+        "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+      }
+    },
+    "aa": {
+      "fit_model": "LG+R4",
+      "simulation_model": "LG+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+      "simulation_seed": 314159,
+      "sites": 256,
+      "sha256": {
+        "alignment.fa": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+        "truth.nwk": "41bd05c75d75f7f8d4cfa7c2630734a91f780011de61137c82b2fb765e73e538",
+        "gene.nwk": "9118281497b18dedee583d85cf432f39857c0c7012866d7f5af51c2d9b09328a",
+        "species.nwk": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+        "mapping.tsv": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+      }
+    }
+  },
+  "search": {
+    "cpu_seconds": [
+      120,
+      300
+    ],
+    "inference_threads": 1,
+    "reconciliation": "DTL",
+    "root_search": "all",
+    "spr_radius": 0
+  }
+}

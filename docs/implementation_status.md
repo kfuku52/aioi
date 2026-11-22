@@ -1,3 +1,7 @@
+## Asymmetric 10,000-tip topology recovery (2026-11-22)
+
+A registered AliSim panel covers one uneven 1,000-species family with 4–16 sequenced copies per species. Independent regeneration reproduced all ten input hashes. Starting from unrooted RF 106, the committed GTR+R4 and LG+R4 searches reached RF 66 and 66, respectively, under individual 120-CPU-second limits. Both returned verified partials. [Inputs, component scores and timing](validation/asymmetric-10k-20261122/README.md)
+
 ## Empirical 10,000-species R4 regression panel (2026-11-22)
 
 Kew release 4.0 provides a deposited nuclear coding alignment and gene tree covering 16,594 angiosperms. A registered, reproducible 10,000-species selection yields 1,416 nucleotide columns and 472 homologous protein columns. Both models ran under sequence-only radius-four defaults. At matched work, 6d9720bd and an interleaved-sweep prototype reproduced all fitted model parameters, tree bytes and sequence log likelihoods exactly (587,894 GTR and 255,963 LG evaluations). Independent 120-CPU-second runs stopped at different branch updates. All eight runs returned verified partials. This empirical control complements the synthetic 10,000-copy / 1,000-species reconciliation benchmark.

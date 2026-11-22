@@ -75,3 +75,21 @@ aioi infer --alignment "$d/alignment.fa" --gene-tree "$d/gene.nwk" \
 ```
 
 For protein use the `aa` directory, `--datatype aa --model LG+R4`, and a distinct prefix. The standard sequence-only radius is four. The separately registered unlimited-radius comparison supplies `--spr-radius 0` and 300 search CPU seconds. The required species-tree input and identity mapping serve the sequence-only CLI. The 1,000-species reconciliation target remains the synthetic, multicopy gene family described above.
+
+## Asymmetric multicopy topology-recovery control
+
+This panel tests recovery of known splits on an uneven species tree. Each of 1,000 species contributes 4–16 copies to one 10,000-tip gene family. The starting tree displaces three clades of 4, 20 and 41 tips, giving unrooted Robinson–Foulds distance 106 from the generating tree. AliSim simulates 768 DNA or 256 protein columns with four unequal rate-class weights. Each row has a short missing block. The generator constructs the gene tree by replacing each species tip with a prescribed copy subtree. RF tests gene-tree recovery under this sampling scheme. [Registered inputs, models and hashes](asymmetric_suite.json)
+
+Use IQ-TREE 3.1.4 with AliSim and DendroPy 5.1.3. The generator checks the starting RF distance and the ten registered input hashes. For inference, supply the perturbed tree and the model name only. Reserve the generating tree and parameters for evaluation. The 120- and 300-CPU-second fits use this command with the corresponding cap, directory, model and output prefix.
+
+```sh
+python3 benchmarks/cpu_budget_r4/asymmetric_control.py --iqtree /path/to/iqtree3 --directory /tmp/r4-asymmetric
+d=/tmp/r4-asymmetric/dna
+aioi infer --alignment "$d/alignment.fa" --gene-tree "$d/gene.nwk" \
+    --species-tree "$d/species.nwk" --mapping "$d/mapping.tsv" --datatype dna \
+    --model GTR+R4 --reconciliation DTL --root-search all --root-support off \
+    --threads 1 --spr-radius 0 --max-rounds 10000 --max-evaluations 1000000000 \
+    --max-cpu-seconds 120 --prefix /tmp/r4-asymmetric-dna-120
+```
+
+For the protein panel use the `aa` directory, `--datatype aa --model LG+R4` and a new prefix. Report RF against `truth.nwk` alongside Aioi's sequence and DTL components, the joint objective, realized work and stopping reason.
