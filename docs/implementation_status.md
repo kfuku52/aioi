@@ -1,3 +1,7 @@
+## Empirical confirmation input for FreeRate site selection (2026-11-23)
+
+The Kew input generator now reproduces locus 4757 (LOC_Os05g06330), selected in release order after TL17. The two preceding loci yielded 63 and zero eligible species. Locus 4757 yielded 17,399, from which the registered sample takes 10,000. The nucleotide alignment has 585 columns and the protein alignment has 195. A separate run through the command-line generator reproduced all ten files byte for byte, including the generated input inventory. [Selection protocol, measurements and input hashes](../benchmarks/cpu_budget_r4/kew_4757_suite.json)
+
 ## Bounded residual check for the structured DTL solve (2026-11-23)
 
 On a 1,000-species, 10,000-tip Linux AArch64 family, total process CPU fell from 241.35 to 209.52 seconds for GTR+R4 and from 269.33 to 257.55 seconds for LG+R4. Both fits used the same evaluation limits as their controls and returned identical trees, scores and model parameters. The Release GCC 13 implementation retains the binary128 verifier for uncertain residual bounds. The 560-run standing audit and all 36 numerical replay processes passed. [Measurements and eligibility](validation/tree-transfer-residual-20261123/README.md)

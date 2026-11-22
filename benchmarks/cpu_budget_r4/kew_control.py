@@ -160,7 +160,7 @@ def prepare(suite, sources, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--locus", choices=("4471", "4691"), default="4471",
+    parser.add_argument("--locus", choices=("4471", "4691", "4757"), default="4471",
                         help="Registered Kew release 4.0 coding locus (default 4471)")
     parser.add_argument("--directory", type=Path, required=True, help="New output directory")
     parser.add_argument("--source-cache", type=Path, required=True, help="Cache for the two Kew files")

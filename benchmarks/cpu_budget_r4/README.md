@@ -64,6 +64,8 @@ Kew Tree of Life release 4.0 provides an aligned nuclear coding locus and its ge
 
 The held-out TL17 locus (4691) provides a shorter regression benchmark with 552 nucleotide or 184 amino acid columns and the same 10,000-tip sample size. The next locus in release order, PUR2 (4527), had 628 eligible species. TL17 had 15,344. Selection used deposited order and input eligibility. Its protocol pairs GTR+R4 and LG+R4 at 15 and 120 search CPU seconds. To prepare TL17, add `--locus 4691` to the preparation command below and use a fresh directory for the inputs. [Held-out protocol, source hashes and exclusions](kew_4691_suite.json)
 
+Locus 4757 (LOC_Os05g06330) tests site-pattern selection on a third empirical alignment. It has 585 nucleotide or 195 amino acid columns. The sample includes 10,000 of 17,399 eligible species. Add `--locus 4757` to the preparation command. The manifest records the two preceding ineligible loci, source checksums, site variation, and the preselected comparison arms. [Confirmation suite](kew_4757_suite.json)
+
 Run the following from the repository root with DendroPy 5.1.3. The preparation checks the two deposited files, the selected label map and every generated inference input against the recorded SHA-256. Each directory must be new except the download cache.
 
 ```sh

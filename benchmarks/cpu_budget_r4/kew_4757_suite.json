@@ -1,0 +1,210 @@
+{
+  "locus_id": "4757",
+  "taxa": 10000,
+  "rank_prefix": "kew-4.0-4757-v1|",
+  "minimum_called_codons": 98,
+  "sources": [
+    {
+      "file": "4757.dna.aln.fasta",
+      "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/fasta/alignments/4757.dna.aln.fasta",
+      "bytes": 12629916,
+      "sha256": "a5eb8a656c3892c0162b613acc531d2dce396a70e905d3eb10d826222eda0544"
+    },
+    {
+      "file": "4757.tree",
+      "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/tree/gene/4757.tree",
+      "bytes": 1419883,
+      "sha256": "99b8d68524313e57d45dfd5f266da2335089f28773df02d033973be4c6df0c6c"
+    }
+  ],
+  "expected": {
+    "locus": "4757 LOC_Os05g06330",
+    "records": 18379,
+    "unique_species": 18379,
+    "tree_tips": 18379,
+    "eligible": 17399,
+    "excluded": {
+      "partial_gap": 339,
+      "stop": 387,
+      "unmatched_tree": 254
+    },
+    "tips": 10000,
+    "dna_columns": 585,
+    "protein_columns": 195,
+    "label_map_sha256": "0e002fa61e049c96c716500b59674292c2fcb50df4b7102a400c11dd3aa2211b",
+    "inputs": {
+      "dna": {
+        "alignment.fa": "9d8ff7ab7ebf262cfec301eaaa8af91ba0a9a0f4ad8ed5ac17044a6ecc398e71",
+        "gene.nwk": "891bc15a3622e92c9de58ceed5da3c1c99ab7de55ec78eb5eb31b0048d1e1903",
+        "species.nwk": "891bc15a3622e92c9de58ceed5da3c1c99ab7de55ec78eb5eb31b0048d1e1903",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      },
+      "aa": {
+        "alignment.fa": "6fd54616b5f3a9043d193ddc6c6ee1f4c22e70cb313efac8a2f498739c785886",
+        "gene.nwk": "891bc15a3622e92c9de58ceed5da3c1c99ab7de55ec78eb5eb31b0048d1e1903",
+        "species.nwk": "891bc15a3622e92c9de58ceed5da3c1c99ab7de55ec78eb5eb31b0048d1e1903",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      }
+    }
+  },
+  "name": "Kew 4.0 locus 4757 confirmation of FreeRate site-pattern selection",
+  "release": "https://sftp.kew.org/pub/treeoflife/releases/4.0/",
+  "rf_reference": "published gene topology restricted to the sampled species",
+  "selection": {
+    "rule": "First eligible numeric locus after TL17 with at least 10000 matched distinct eligible species, independent of likelihood or run time.",
+    "candidate_locus_ids": [
+      "4724",
+      "4744",
+      "4757",
+      "4793",
+      "4796",
+      "4802"
+    ],
+    "attempted": [
+      {
+        "locus_id": "4724",
+        "gene": "AT-IE",
+        "sources": [
+          {
+            "file": "4724.dna.aln.fasta",
+            "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/fasta/alignments/4724.dna.aln.fasta",
+            "bytes": 14869094,
+            "sha256": "09c9bf5071e0458cdd907e9d0e5db828eaa490b78aa606251ddac3f42cb0f4d0"
+          },
+          {
+            "file": "4724.tree",
+            "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/tree/gene/4724.tree",
+            "bytes": 1418472,
+            "sha256": "4994036b46e2106876b38e19d5561048042ee3df12b0a4e757e79317c2ad49e6"
+          }
+        ],
+        "outcome": "insufficient eligible species",
+        "minimum_called_codons": 120,
+        "eligible": 63,
+        "excluded": {
+          "partial_gap": 18284,
+          "stop": 5,
+          "unmatched_tree": 1
+        }
+      },
+      {
+        "locus_id": "4744",
+        "gene": "DET1",
+        "sources": [
+          {
+            "file": "4744.dna.aln.fasta",
+            "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/fasta/alignments/4744.dna.aln.fasta",
+            "bytes": 28794941,
+            "sha256": "e41606826b7fe6cd20343daa0ee8c329be0975255c01f4db170c5d2a53f96406"
+          },
+          {
+            "file": "4744.tree",
+            "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/tree/gene/4744.tree",
+            "bytes": 1168328,
+            "sha256": "6ad3713fe567372595c99119310a8f387d07ce07d93f96601943db8f8beee861"
+          }
+        ],
+        "outcome": "insufficient eligible species",
+        "minimum_called_codons": 301,
+        "eligible": 0,
+        "excluded": {
+          "partial_gap": 15169
+        }
+      },
+      {
+        "locus_id": "4757",
+        "gene": "LOC_Os05g06330",
+        "outcome": "selected"
+      }
+    ]
+  },
+  "variation": {
+    "dna": {
+      "taxa": 10000,
+      "sites": 585,
+      "observed_fraction": {
+        "min": 0.0034,
+        "q10": 0.8945,
+        "median": 0.9328,
+        "q90": 0.9956,
+        "max": 0.9962
+      },
+      "variable_columns": 581,
+      "entropy_nats": {
+        "min": -0.0,
+        "q10": 0.006918636724042987,
+        "median": 0.15737477345870618,
+        "q90": 1.08631034066465,
+        "max": 1.3664343295230823
+      },
+      "minority_fraction": {
+        "min": 0.0,
+        "q10": 0.0007754948861127933,
+        "median": 0.03207585233003829,
+        "q90": 0.4628170985539928,
+        "max": 0.6893372383121814
+      },
+      "mean_entropy_by_codon_position": [
+        0.20999286568908465,
+        0.1219954272006762,
+        0.8345583489975897
+      ]
+    },
+    "aa": {
+      "taxa": 10000,
+      "sites": 195,
+      "observed_fraction": {
+        "min": 0.0034,
+        "q10": 0.8999,
+        "median": 0.9328,
+        "q90": 0.9956,
+        "max": 0.9962
+      },
+      "variable_columns": 194,
+      "entropy_nats": {
+        "min": -0.0,
+        "q10": 0.014744418369438742,
+        "median": 0.10705353585506121,
+        "q90": 0.8530114512438276,
+        "max": 1.9986771291993672
+      },
+      "minority_fraction": {
+        "min": 0.0,
+        "q10": 0.0016906513074216982,
+        "median": 0.01776237409292758,
+        "q90": 0.33134542215012924,
+        "max": 0.6812386156648451
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "mode": "sequence-only",
+      "models": [
+        "GTR+R4",
+        "LG+R4"
+      ],
+      "threads": 1,
+      "spr_radius": 4,
+      "search_cpu_seconds": [
+        15,
+        120
+      ],
+      "arms": [
+        "899a80c8",
+        "fa77fc78",
+        "GTR start with R4 grid off",
+        "64 patterns sampled by cherry contrasts",
+        "32 patterns sampled by estimated rate position",
+        "32 patterns sampled by root likelihood contrasts",
+        "64 patterns sampled by root likelihood contrasts"
+      ],
+      "short_repeat": [
+        "64 patterns sampled by cherry contrasts",
+        "32 patterns sampled by root likelihood contrasts"
+      ],
+      "primary_fits": 28,
+      "additional_fits": 4
+    }
+  ]
+}
