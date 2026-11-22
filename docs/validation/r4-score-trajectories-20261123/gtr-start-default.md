@@ -79,3 +79,18 @@ At the parent's two observed ceilings the new start had yet to reach its first S
 The previously observed 120-second gain changed from 25.72 to 15,177.54 across two executable pairs. The parent gained 15,226.52 units between evaluations 528,838 and 528,912 on identical returned branches. The new start gained 74.70 between evaluations 561,431 and 561,499. Both pairs ended within these narrow intervals. This accounts for the change in the observed gain on this family. At the same evaluation cap, whole-process CPU also differed by almost a factor of two in some rows. Both elapsed CPU and the stopping rule matter when comparing search quality.
 
 One returned state occurred twice. IQ-TREE 3.1.4 and the native evaluator independently scored all nine distinct fixed tree/model states in 18 successful processes. Maximum absolute differences from the terminal sequence score were 0.000044949 and 0.000000001, respectively. [Fixed and timed runs, trees, models, external scores, CPU, wall time and RSS](post-spr-work.json.gz)
+
+## How much likelihood remained on two returned topologies?
+
+On Kew locus 4757, IQ-TREE 3.1.4 increased the sequence log likelihood by **4,094.73** on the exact topology returned by the 120-search-CPU-second GTR+R4 run. It held all 19,997 unrooted edge lengths fixed and estimated 14 substitution and FreeRate parameters. The largest edge difference after serializing both trees was 5.50 × 10⁻¹¹. The 10,000-tip aioi endpoint retained substantial model-fitting headroom at that budget.
+
+On multicopy family B, an IQ-TREE branch-only refit of the 600-search-CPU-second GTR+R4 endpoint gained **0.44** sequence log units over all 19,997 free branch lengths. This measures a different source of headroom on a different dataset. Both optimized topologies had RF zero to their corresponding input.
+
+| Native endpoint | Fixed-topology refit | Native input sequence log likelihood | IQ-TREE fitted sequence log likelihood | External whole CPU s | Wall s | Peak GiB |
+|---|---|---:|---:|---:|---:|---:|
+| Kew 4757, 120 s | Model only | -757,284.988338 | -753,190.2563 | 161.33 | 413.92 | 0.89 |
+| Family B, 600 s | Branches only | -2,792,105.122680 | -2,792,104.6867 | 35.10 | 85.39 | 1.26 |
+
+Independent aioi and IQ-TREE fixed-state evaluations of the serialized fitted models and branches agreed within 0.000021 on both states. On Kew the replays were 0.00609 and 0.00610 log units above the external optimizer's printed endpoint. On B the corresponding deviations were 0.000021 and zero. The external timings use a single worker and a separate wall ceiling of 1,800 seconds.
+
+The first Kew model-only command ended with exit 2 when the default FreeRate optimizer required rescaling the fixed branches. The successful run used IQ-TREE’s simultaneous one-block BFGS optimizer, which normalizes the mean rate while updating weights and rates. This interim record contains two verified fits, one rejected command and 21 further registered comparisons outstanding at the snapshot. The original design has 18 commands and the explicit optimizer follow-up has six. The end-to-end IQ-TREE and GeneRax searches have separate completion and timing records. [Fixed states, independent replays and failed command](iq-refit-first.json.gz) · [IQ-TREE rate normalization](https://github.com/iqtree/iqtree3/blob/v3.1.4/model/ratefree.cpp#L435-L480) · [Fixed-length check](https://github.com/iqtree/iqtree3/blob/v3.1.4/model/modelfactory.cpp#L1715-L1723)

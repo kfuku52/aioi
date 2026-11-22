@@ -1,3 +1,7 @@
+## External conditional refits of two 10,000-tip endpoints (2026-11-23)
+
+On the 120-search-CPU-second Kew 4757 GTR+R4 topology, IQ-TREE improved the sequence log likelihood by 4,094.73 by fitting only the 14 model parameters. On the 600-second multicopy B endpoint, refitting only the branch lengths gained 0.44. Independent fixed-state evaluators agreed within 0.000021. Two refits, one rejected default command and 21 outstanding conditions form the first snapshot. [Scores, elapsed CPU and fitted states](validation/r4-score-trajectories-20261123/gtr-start-default.md#how-much-likelihood-remained-on-two-returned-topologies)
+
 ## Early SPR count on an independent multicopy family (2026-11-23)
 
 In 20 one-worker 10,000-tip searches with known truth, three early SPR moves recovered RF 8 under GTR+R4 and LG+R4, versus RF 28 with two. The third move improved joint likelihood at 15 search CPU seconds under both models. The 120-second joint scores and exact quartet errors are recorded for every schedule. [All five schedules, resource use and scores](validation/r4-score-trajectories-20261123/independent-multicopy.md#two-or-three-early-spr-moves-on-independent-family-b)
