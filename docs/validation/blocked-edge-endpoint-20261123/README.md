@@ -60,3 +60,20 @@ All 560 requested fits succeeded on the 112 registered inputs with the common 60
 | aioi DTLX | 112 / 112 | 0 | 0.0866 | 0.0426 | 3.295 |
 
 The archive includes the integrated source hashes, executable digest, exact benchmark protocol, input and output hashes for the Kew checks, all 560 standing keys and their independent verification. The timed 10,000-tip experiments measure bounded search. [Integrated evidence](integration.json.gz) · [Standing protocol](../../../benchmarks/generax/README.md)
+
+## Integrated GNU/Linux run against 899a80c8
+
+With the integrated implementation, all four 6 GiB LG+R4 multicopy fits used exactly 1,000 evaluations. In parent, candidate, candidate, parent order they consumed 505.89, 413.85, 402.99 and 489.03 whole-process CPU seconds. That is a mean reduction of 17.9%, with the same returned tree, branch lengths, model and objective. Native partial-row visits fell from 13,799,310 to 11,060,560. At the 130-evaluation GTR+R4 ceiling, parent CPU was 79.69 seconds and candidate CPU was 74.59 seconds, with row visits falling from 1,139,943 to 780,089.
+
+At a 120-second search CPU ceiling and 5 GiB limit, the newest implementation exceeded the historical multicopy LG joint objective by 1.28 units and the Kew 4471 LG sequence objective by 0.000032 units. It reached the historical terminal objectives at 107.74 and 114.37 recorded search CPU seconds. The stopping check runs at work boundaries and whole-process times include verification. No run in the table accepted a topology move. RF is relative to the true simulated tree on multicopy A and the supplied tree on Kew.
+
+| Data | Version | Final objective | Evaluations | RF | Whole CPU s | Wall s | Peak GiB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Kew 4471 | 899a80c8 | -590,979.342778 | 152 | 0 | 127.95 | 128.07 | 1.10 |
+| Kew 4471 | Integrated | -590,979.342746 | 158 | 0 | 129.09 | 129.18 | 1.10 |
+| Kew 4471 | Parent | -590,979.342778 | 152 | 0 | 130.61 | 130.64 | 1.10 |
+| A | Parent | -1,353,897.024023 | 306 | 106 | 182.79 | 182.91 | 1.05 |
+| A | Integrated | -1,353,895.742455 | 346 | 106 | 181.92 | 181.98 | 1.05 |
+| A | 899a80c8 | -1,353,897.024023 | 306 | 106 | 191.11 | 191.24 | 1.05 |
+
+The panel contained 18 executions on Linux AArch64 with GNU 13, a two-CPU container quota and a 6,500 MiB cgroup ceiling. All 16 eligible fits returned independently verified partials at their prescribed limits. Both 32 MiB controls rejected the job at planning as expected. There were zero missing runs, unexpected failures or timeouts. The archive retains actual memory-dependent cache allowances and terminal occupancy. Baseline resident memory can differ even for repeats of the same binary; the fixed-work checks additionally verified the elected block width, entry conservation, unchanged hit counts and byte ceilings. [Commands, all outcomes, timing, RF and historical crossings](blocked-gnu-integrated.json.gz)

@@ -1,3 +1,7 @@
+## Integrated GNU/Linux site-block comparison with historical 899a80c8 (2026-11-23)
+
+Four matched 10,000-tip multicopy LG+R4 fits at 1,000 evaluations and 6 GiB on GNU/Linux used 505.89 and 489.03 CPU seconds for the parent, versus 413.85 and 402.99 for the integrated implementation. The returned trees, model parameters, scores and logical evaluation counts matched. At 120 search CPU seconds, the integrated version reached the historical terminal objective at 107.74 seconds on the multicopy family and 114.37 seconds on empirical Kew 4471. All 16 eligible fits returned verified partials and both 32 MiB controls rejected the run. [Endpoint scores, CPU, RSS, RF and per-execution inventories](validation/blocked-edge-endpoint-20261123/README.md#integrated-gnulinux-run-against-899a80c8)
+
 ## Fixed-work DNA sibling projections on two 10,000-tip multicopy families (2026-11-23)
 
 On macOS the GTR+R4 prototype reduced CPU from 223.10 to 213.71 seconds on multicopy A at 554,103 evaluations. At 180,000 evaluations CPU fell 6.7% on A, 1.5% on independent B and 13.6% on empirical Kew 4471. All fixed-work pairs matched in tree with branch lengths, parameters, all scored components and counters. All 28 searches and 40 direct processes returned verified outputs. A separate GNU/Linux component retry is in progress following a killed parent process. [Raw timings, empirical controls and historical scores](validation/r4-score-trajectories-20261123/dna-projection.md)
