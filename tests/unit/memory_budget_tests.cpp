@@ -77,6 +77,20 @@ int main() {try {
         const auto a=alignment(aa);const auto patterns=aioi::compress_patterns(a);
         expect(aioi::count_sequence_patterns(a)==patterns.masks.size(),"Pattern count mismatch");
         expect(aioi::count_sequence_patterns(a,0)==patterns.masks.size(),"Hash collision changed pattern count");
+        // The independent final verifier streams the fitted R4 model in
+        // global pattern order, including repeated sites and ambiguous tips.
+        const auto rate_model=aioi::parse_model(aa?"LG+R4":"GTR+R4",a.datatype);
+        aioi::SubstitutionParameters fitted;
+        fitted.free_rate_rates={0.03,0.47,1.13,3.7};
+        fitted.free_rate_weights={0.39,0.13,0.41,0.07};
+        const auto r4=aioi::make_substitution(rate_model,a.datatype,fitted);
+        const auto verified_tree=aioi::parse_newick("((a:.01,b:.02):.03,(c:.04,d:.05):.06);",false);
+        aioi::SequenceLikelihood independent(a,r4,false);
+        const auto expected=independent.evaluate(verified_tree);
+        for(std::size_t width:{1,2,4}) {
+            aioi::SequenceLikelihood verifier(a,r4,false,false,width);
+            expect(verifier.evaluate(verified_tree)==expected,"Independent R4 block verification changed the log likelihood");
+        }
         for(const auto* name:aa?std::array<const char*,3>{"LG","LG+G4+I","WAG+G4"}:std::array<const char*,3>{"JC","HKY+G4+I","GTR+G4"}) {
             const auto model=aioi::parse_model(name,a.datatype);
             aioi::SubstitutionParameters parameters;parameters.gamma_shape=.7;parameters.invariant_fraction=.2;

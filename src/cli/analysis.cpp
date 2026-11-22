@@ -1,3 +1,4 @@
+#include <bit>
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/analysis.hpp"
 #include "aioi/detail/codon.hpp"
@@ -668,7 +669,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     std::unique_ptr<ReconciliationBackend> final_dtl;double final_difference=0;
     { // The fresh sequence backend is needed only by final score verification.
     TimingScope verification_sequence_timing(TimingPhase::verification_sequence_setup);
-    SequenceLikelihood final_sequence(report.alignment,substitution,false);
+    std::size_t verification_block=0;
+    if(!options.memory_limit && report.alignment.masks.size()>=1000 && report.model.asrv=="free-rate" &&
+       report.model.categories==4 && !report.model.invariant && (report.model.base=="GTR" || report.model.base=="LG")) {
+        // Bound the independent verifier's site workspace. The remaining
+        // patterns are returned in the same global summation order.
+        constexpr std::size_t partial_bytes=512ULL*1024*1024;
+        const auto sites=partial_bytes/report.alignment.masks.size()/substitution.states/4/sizeof(double);
+        verification_block=std::bit_floor(std::max<std::size_t>(1,sites));
+    }
+    SequenceLikelihood final_sequence(report.alignment,substitution,false,false,verification_block);
     verification_sequence_timing.finish();
     {TimingScope phase(TimingPhase::verification_reconciliation_setup);
     if(dtl) final_dtl=make_reconciliation(report,parse_mapping(read_text(options.input.mapping)),parameters,options.input.origin,options.input.ascertainment=="at-least-one",true);}

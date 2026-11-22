@@ -1,3 +1,17 @@
+## Independent FreeRate verification (2026-11-23)
+
+The registered JC suite covers 112 inputs from 20 families. Each method had the same 60-second wall ceiling and nominal SPR radius five. Aioi also had caps of 500,000 evaluations and 100 rounds. All 336 aioi runs used the candidate binary. The audit verified the output inventories and exact execution keys of the 224 GeneRax measurements from November 22, 2026 on the same host. All five methods succeeded on 112/112. The counts of missing, failed, partial and timed-out runs were zero. Tree hashes, estimated parameters, accuracy, objectives and evaluation counts matched the preceding executable on all 560 inputs/methods. The table gives family means under each method’s stopping rule.
+
+| Method | Successful | Normalized RF | Quartet error | Root correct | Wall s | Peak MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.5188 | 0.202 | 11.25 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.5250 | 0.209 | 11.30 |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.5188 | 0.838 | 6.99 |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.5250 | 0.903 | 7.01 |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.5188 | 2.595 | 8.78 |
+
+[Measured 10,000-tip memory, numerical checks and execution coverage](validation/r4-verification-blocks-20261123/README.md)
+
 ## Branch-sweep outside messages (2026-11-22)
 
 The common JC suite completed 560/560 runs on 112 datasets from 20 families with a 60-second wall ceiling and nominal radius five. All 336 native rows used the candidate. The 224 external rows reused exact, inventory-verified same-host November 22 executions. All five methods completed 112/112, with zero failed, missing, partial or timed-out rows. Fitted scientific outputs and stop reasons matched ddd32ec4 across all 560 rows. Aioi had caps of 500,000 evaluations and 100 rounds. Family means follow each method’s own stopping rule.

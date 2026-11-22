@@ -1,3 +1,7 @@
+## Independent FreeRate verification at 10,000 tips (2026-11-23)
+
+A fresh, nonincremental BEAGLE verifier can stream the independent sequence pass for large GTR+R4 and LG+R4 fits. In Linux AArch64 single-thread fits on 1,000 species and 10,000 gene tips, whole-process peak RSS fell from 2.550 to 1.849 GiB for GTR+R4 DTL and from 3.920 to 2.464 GiB for LG+R4 DTL. Search work, tree, model and scores matched at their fixed evaluation caps. On the empirical 10,000-tip protein fit, peak RSS fell from 6.049 to 4.109 GiB in a fresh pair at 160,000 evaluations. macOS Release passed 83/83, and all five methods completed the 560-run standing comparison. [Whole-process timings, fitted-state checks, resource ceilings and coverage](validation/r4-verification-blocks-20261123/README.md)
+
 ## Branch-sweep memory at 10,000 tips (2026-11-22)
 
 During eligible native FreeRate branch sweeps, numeric outside messages are cached by root-to-edge depth. In the Linux AArch64 6,500 MiB cgroup, empirical Kew GTR+R4 reached 776,185 evaluations in 188.51 CPU seconds with 3.837 GiB peak RSS. Both earlier implementations exceeded the memory limit. On the asymmetric 1,000-species, 10,000-gene LG+R4 DTL family, the baseline and candidate reached identical fitted states at 481,325 evaluations. Peak RSS fell from 6.323 to 3.920 GiB. macOS Release passed 83/83 and the standing five-method audit passed 560/560. [Exact measurements, platform and coverage limits](validation/branch-sweep-outside-20261122/README.md)
