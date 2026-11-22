@@ -9,7 +9,8 @@
 #include <limits>
 
 namespace aioi {
-std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,const Patterns& patterns) {
+namespace {
+std::vector<NodeId> ordered_tips(const Tree& tree,const Patterns& patterns) {
     std::vector<NodeId> tips;
     tips.reserve(patterns.taxa.size());
     for(NodeId id=0;id<tree.nodes.size();++id) if(tree.nodes[id].leaf()) tips.push_back(id);
@@ -18,6 +19,11 @@ std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,con
     for(std::size_t i=0;i<tips.size();++i)
         if(tree.nodes[tips[i]].label!=patterns.taxa[i]) invalid("SPR probe tip and alignment labels differ");
 
+    return tips;
+}
+}
+std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,const Patterns& patterns) {
+    const auto tips=ordered_tips(tree,patterns);
     std::vector<std::size_t> rank(tips.size());
     std::iota(rank.begin(),rank.end(),0);
     const auto count=std::min<std::size_t>(4,rank.size());
@@ -51,6 +57,94 @@ std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,con
             if(distance<best) {best=distance;nearest=j;}
         }
         if(nearest!=query) proposals.push_back({{tips[query],tips[nearest]},best*.5});
+    }
+    return proposals;
+}
+
+std::vector<detail::TipSprProposal> detail::propose_clade_spr(const Tree& tree,const Patterns& patterns) {
+    struct Summary {
+        std::size_t size=0;
+        std::size_t first_tip=0;
+        double height=0;
+    };
+    const auto tips=ordered_tips(tree,patterns);
+    std::vector<Summary> info(tree.nodes.size());
+    for(std::size_t i=0;i<tips.size();++i) info[tips[i]]={1,i,0};
+    std::vector<NodeId> eligible;
+    for(NodeId id:postorder(tree)) {
+        const auto& node=tree.nodes[id];
+        if(node.leaf()) continue;
+        auto& summary=info[id];
+        summary.first_tip=tips.size();
+        for(NodeId child:node.children) {
+            const auto& below=info[child];
+            summary.size+=below.size;
+            summary.first_tip=std::min(summary.first_tip,below.first_tip);
+            summary.height+=(below.height+tree.nodes[child].length.value_or(.1))*static_cast<double>(below.size);
+        }
+        summary.height/=static_cast<double>(summary.size);
+        if(summary.size<=8 && node.parent && *node.parent!=tree.root) eligible.push_back(id);
+    }
+    if(eligible.empty()) return {};
+    const auto length=[&](NodeId id){return tree.nodes[id].length.value_or(.1);};
+    auto middle=eligible.begin()+static_cast<std::ptrdiff_t>(eligible.size()/2);
+    std::nth_element(eligible.begin(),middle,eligible.end(),[&](NodeId a,NodeId b){return length(a)<length(b);});
+    const double minimum=3*length(*middle);
+    std::erase_if(eligible,[&](NodeId id){return length(id)<=minimum;});
+    const auto count=std::min<std::size_t>(4,eligible.size());
+    std::partial_sort(eligible.begin(),eligible.begin()+count,eligible.end(),[&](NodeId a,NodeId b) {
+        if(length(a)!=length(b)) return length(a)>length(b);
+        if(info[a].first_tip!=info[b].first_tip) return info[a].first_tip<info[b].first_tip;
+        return info[a].size<info[b].size;
+    });
+    eligible.resize(count);
+    const auto sites=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
+    struct Counts {double overlap=0,mismatch=0;};
+    std::vector<Counts> counts(tips.size());
+    std::vector<TipSprProposal> proposals;
+    for(NodeId cut:eligible) {
+        std::vector<std::size_t> members;
+        auto visit=[&](auto&& self,NodeId id)->void {
+            if(tree.nodes[id].leaf()) members.push_back(info[id].first_tip);
+            else for(NodeId child:tree.nodes[id].children) self(self,child);
+        };
+        visit(visit,cut);
+        std::fill(counts.begin(),counts.end(),Counts{});
+        for(std::size_t site=0;site<patterns.masks.size();++site) {
+            if(site%32==0 && CpuBudget::expired()) return proposals;
+            const auto& masks=patterns.masks[site];
+            std::array<unsigned char,64> frequency{};
+            unsigned observed=0;
+            for(auto i:members) if(std::has_single_bit(masks[i])) {
+                ++frequency[std::countr_zero(masks[i])];++observed;
+            }
+            if(!observed) continue;
+            const double weight=patterns.weights[site];
+            for(std::size_t j=0;j<tips.size();++j) if(std::has_single_bit(masks[j])) {
+                counts[j].overlap+=weight*observed;
+                counts[j].mismatch+=weight*(observed-frequency[std::countr_zero(masks[j])]);
+            }
+        }
+        for(auto i:members) counts[i].overlap=0;
+        double best=std::numeric_limits<double>::infinity();
+        NodeId target=tree.root;
+        for(std::size_t j=0;j<tips.size();++j) {
+            const auto& value=counts[j];
+            if(value.overlap==0 || value.overlap*2<sites*static_cast<double>(members.size())) continue;
+            const double distance=value.mismatch/value.overlap;
+            if(distance<best) {best=distance;target=tips[j];}
+        }
+        if(target==tree.root) continue;
+        auto ancestor=[&](NodeId a,NodeId b) {
+            while(b!=a && tree.nodes[b].parent) b=*tree.nodes[b].parent;
+            return a==b;
+        };
+        const double stem=std::max(0.,best*.5-info[cut].height);
+        for(NodeId edge:{target,*tree.nodes[target].parent}) {
+            if(edge==tree.root || tree.nodes[cut].parent==tree.nodes[edge].parent ||
+               ancestor(cut,edge) || ancestor(edge,cut)) continue;
+            proposals.push_back({{cut,edge},stem});
+        }
     }
     return proposals;
 }

@@ -11,10 +11,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "benchmarks/cpu_bud
 from run import digest, generate, MODELS
 
 
-def prepare(directory, datatype):
+def prepare(directory, datatype, scenario="tip"):
+    sequence_seed, topology_seed, cut_sizes = {
+        "tip": (43721, 57233, (1, 2, 4)),
+        "clade": (19373, 21467, (2, 5, 9)),
+    }[scenario]
     inputs = generate(directory, 1000, 10000, datatype)
     _, alphabet, length = MODELS[datatype]
-    rng = random.Random(43721)
+    rng = random.Random(sequence_seed)
     probabilities = [.012, .04, .08, .17] * (length // 4)
     rng.shuffle(probabilities)
     sequences = {}
@@ -40,8 +44,8 @@ def prepare(directory, datatype):
     for node in nodes:
         sizes[node] = 1 if node.is_leaf() else sum(sizes[c] for c in node.child_node_iter())
     edits = []
-    rng = random.Random(57233)
-    for size in [1, 2, 4]:
+    rng = random.Random(topology_seed)
+    for size in cut_sizes:
         eligible = [n for n in nodes if sizes[n] == size and n.parent_node and n.parent_node.parent_node]
         cut = rng.choice(eligible)
         subtree = set(cut.preorder_iter())
@@ -66,7 +70,8 @@ def prepare(directory, datatype):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", required=True, type=Path)
+    parser.add_argument("--scenario", choices=("tip", "clade"), default="tip")
     args = parser.parse_args()
     args.directory.mkdir(parents=True, exist_ok=False)
     for datatype in MODELS:
-        prepare(args.directory / datatype, datatype)
+        prepare(args.directory / datatype, datatype, args.scenario)

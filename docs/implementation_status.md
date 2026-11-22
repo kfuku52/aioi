@@ -1,3 +1,9 @@
+## Distance-guided SPR for small clades (2026-11-22)
+
+The default large FreeRate search now also tests small clades with unusually long stems. On two independently seeded 10,000-tip families the joint log likelihood rose by 605.63–748.17 across four matched-budget GTR+R4/LG+R4 comparisons. RF from the generating tree fell from 82 to 4 and from 118 to 44. The correct-start controls retained RF zero. On the original registered protein family the 90-second run scored 244.87 lower; at matched evaluation counts DNA and protein reproduced the prior scores and trees exactly. The empirical 1KP locus also reproduced both objectives and unrooted splits at fixed work. All 78 native tests and the 560-fit comparison passed.
+
+[10,000-tip comparisons, component scores and limits](validation/clade-spr-20261122/README.md)
+
 ## Early tip-guided SPR on large R4 fits (2026-11-22)
 
 The ordinary single-worker binary probes the four longest pendant branches after initial branch fitting in eligible unlimited-SPR searches. A move must improve the full configured objective. In four 1,000-species, 10,000-tip synthetic comparisons the new 90-CPU-second fits exceeded the preceding 300-CPU-second fits. For GTR+R4 and LG+R4 the unrooted RF distance from the generating tree changed from 44 to 0 on the original family and from 114 to 82 on the independently seeded heterogeneous family. All eight fits returned verified partial results. On 1,022 tips from the empirical 1KP dataset, both models reproduced the preceding scores and splits at the same evaluation counts. The final Release build passed 78/78 native CTests and the independent 560-fit standing regression.

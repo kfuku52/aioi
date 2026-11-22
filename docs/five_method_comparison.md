@@ -1,3 +1,17 @@
+## Small-clade SPR regression (2026-11-22)
+
+The registered 112 JC inputs across 20 families ran with one worker, nominal radius five and a common 60-second wall ceiling. The Aioi allowance was 500,000 evaluations and 100 rounds. Each method completed 112/112 fits. Zero runs were partial, missing, failed or timed out. The 336 native runs were fresh. Both GeneRax methods reused 112 same-host, exact-key, inventory-verified observations per method from earlier on November 22. All 560 scores, trees and metrics and all 336 native evaluation counts matched the preceding 1d65af20 suite. Times and RSS below are family-level means under each method's stopping rule.
+
+| Method | Success / total | Reused | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 112 | 112 | 0.1300 | 0.0628 | 0.2019 | 11.2547 | — |
+| GeneRax_DTL | 112 / 112 | 112 | 0.0981 | 0.0466 | 0.2095 | 11.3003 | — |
+| aioi_DL | 112 / 112 | 0 | 0.1336 | 0.0667 | 0.3162 | 6.8607 | — |
+| aioi_DTL | 112 / 112 | 0 | 0.1046 | 0.0510 | 0.3289 | 6.8757 | — |
+| aioi_DTLX | 112 / 112 | 0 | 0.0866 | 0.0426 | 1.0319 | 8.8827 | 0.1716 |
+
+[Standing audit and measurements](validation/clade-spr-20261122/measurements.json) · [Target and 1KP results](validation/clade-spr-20261122/README.md)
+
 ## Early tip-guided SPR regression (2026-11-22)
 
 The regular binary completed all 560 fits on the registered 112 JC inputs from 20 families. Each method used one worker, nominal SPR radius five and the common 60-second wall ceiling. Aioi had 500,000 total counted evaluations and 100 rounds. All 336 aioi measurements were fresh. Both GeneRax methods reused 112 exact-key, inventory-verified measurements from earlier on 2026-11-22 on the same shared host. Partial, failed, missing and timed-out counts were zero. All trees, objectives and accuracy metrics agreed with the preceding regular binary. All 336 native counted evaluation totals agreed as well. These methods stop under their respective convergence criteria.

@@ -23,6 +23,28 @@ void tip_distance_proposals() {
     expect(tree.nodes[first.move.target].label=="c","Nearest taxon must meet overlap and use deterministic ties");
     expect(first.pendant_length==.125,"SPR distance must count weighted sites");
 }
+void clade_distance_proposals() {
+    auto tree=aioi::parse_newick("((((a:.03125,b:.03125):2,(c:.1,d:.1):.1):.1,(e:.1,f:.1):.1):.1,((g:.1,h:.1):.1,(i:.1,j:.1):.1):.1);",false);
+    const auto alignment=aioi::parse_fasta(
+        ">a\nAAAACCCC\n>b\nAAAGCCCC\n>c\nAA??????\n>d\nGGGGGGGG\n"
+        ">e\nAAAACCGG\n>f\nGGGGGGGG\n>g\nAAAACCGG\n>h\nGGGGGGGG\n"
+        ">i\nGGGGGGGG\n>j\nGGGGGGGG\n","dna");
+    auto patterns=aioi::compress_patterns(alignment);
+    const auto candidates=aioi::detail::propose_clade_spr(tree,patterns);
+    expect(candidates.size()==2,"Expected the nearest sufficiently observed tip and its parent");
+    const auto first=candidates[0].move,second=candidates[1].move;
+    expect(tree.nodes[first.target].label=="e" && tree.nodes[first.target].parent==second.target,
+           "Resolve equal clade distances by taxon label and omit sparse observations");
+    expect(first.pruned==second.pruned && tree.nodes[first.pruned].children.size()==2 &&
+           tree.nodes[first.pruned].length==2,"Only the unusually long internal stem qualifies");
+    expect(candidates[0].pendant_length==.125 && candidates[1].pendant_length==.125,
+           "Seed the clade stem from weighted mismatch minus average within-clade depth");
+    tree.nodes[first.pruned].length=.1;
+    expect(aioi::detail::propose_clade_spr(tree,patterns).empty(),"Ordinary stems should need no clade probes");
+    tree.nodes[first.pruned].length=2;
+    for(auto& site:patterns.masks) for(auto& mask:site) mask=15;
+    expect(aioi::detail::propose_clade_spr(tree,patterns).empty(),"An unobserved clade cannot select an external tip");
+}
 void identical(const aioi::Tree& a,const aioi::Tree& b) {
     expect(a.root==b.root&&a.unrooted==b.unrooted&&a.nodes.size()==b.nodes.size(),"SPR layout differs");
     for(std::size_t i=0;i<a.nodes.size();++i) {const auto& x=a.nodes[i];const auto& y=b.nodes[i];expect(x.label==y.label&&x.children==y.children&&x.parent==y.parent&&x.length==y.length,"SPR ordered node/optional length differs");}
@@ -58,6 +80,7 @@ void results(const aioi::SearchResult& a,const aioi::SearchResult& b) {
 }
 int main() {try {
     tip_distance_proposals();
+    clade_distance_proposals();
     std::mt19937 rng(2026101503);
     for(const auto& text:{"a;","(a:0,b:10);","((a,b),c);","(((a,b)named,c),(d,e));","[&U] ((a,b),(c,d),e);"}) {
         const auto t=aioi::parse_newick(text,false);for(std::size_t radius:{0U,1U,2U,3U,5U,100U}) stream(t,radius,true);

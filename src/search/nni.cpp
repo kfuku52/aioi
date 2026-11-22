@@ -364,6 +364,34 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
                 trace("spr");
             }
         }
+        for(unsigned pass=0;pass<2;++pass) {
+            if(stop_cpu()) return result;
+            if(result.evaluations>=options.max_evaluations) break;
+            const auto clades=detail::propose_clade_spr(result.tree,seq.compressed_patterns());
+            std::optional<Tree> best;
+            JointScore best_score=result.score;
+            for(const auto& proposal:clades) {
+                Tree candidate=result.tree;
+                apply_spr(candidate,proposal.move);
+                candidate.nodes[proposal.move.pruned].length=proposal.pendant_length;
+                JointScore score;
+                if(!evaluate(candidate,score)) break;
+                ++result.topology_candidates;
+                if(score.objective>best_score.objective+1e-8) {
+                    best=std::move(candidate);
+                    best_score=score;
+                }
+            }
+            if(best) {
+                result.tree=std::move(*best);
+                result.score=best_score;
+                ++result.accepted_moves;
+                ++result.spr_moves;
+                trace("spr");
+            }
+            if(result.budget_exhausted || stop_cpu()) return result;
+            if(!best) break;
+        }
         if(stop_cpu()) return result;
     }
     if(model.fit_sequence_parameters) {
