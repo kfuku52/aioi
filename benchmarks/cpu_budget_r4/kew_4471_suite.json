@@ -67,6 +67,19 @@
       ],
       "search_cpu_seconds": 300,
       "threads": 1
+    },
+    {
+      "mode": "unlimited-radius SPR fixed-work model-fit replay",
+      "models": [
+        "GTR+R4"
+      ],
+      "spr_radius": 0,
+      "max_evaluations": [
+        776185,
+        776221
+      ],
+      "threads": 1,
+      "selection": "The two work counts observed in the initial paired 300-search-CPU-second GTR fits."
     }
   ],
   "rf_reference": "published gene topology restricted to the sampled species"

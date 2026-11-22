@@ -1,0 +1,24 @@
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -341,9 +341,10 @@
+         }
+         trace("parameters");return true;
+     };
+-    if(!all_branches(2)) return result;
+-    if(model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
+-       options.spr_radius==0 && result.evaluations<options.max_evaluations && !MemoryBudget::current()) {
++    const bool early_spr=model.probe_distant_tips && options.optimize_branches && options.topology_moves=="spr" &&
++        options.spr_radius==0 && !MemoryBudget::current();
++    if(!all_branches(early_spr?1:2)) return result;
++    if(early_spr && result.evaluations<options.max_evaluations) {
+         ProgressPhase phase("tip_spr_probe");
+         const auto proposals=detail::propose_tip_spr(result.tree,seq.compressed_patterns());
+         for(const auto& proposal:proposals) {
+@@ -394,6 +395,7 @@
+         }
+         if(stop_cpu()) return result;
+     }
++    if(early_spr && !all_branches(1)) return result;
+     if(model.fit_sequence_parameters) {
+         ProgressPhase progress_phase("sequence_parameter_fitting");
+         if(!model.fit_sequence_parameters(result.tree,result.score,result.evaluations,options.max_evaluations)) {result.budget_exhausted=true;result.stop_reason=evaluation_limit_reason();return result;}

@@ -25,3 +25,19 @@ We used the smaller observed work count for each model, removed the CPU cap, and
 | LG+R4 | Interleaved prototype | 255,963 | 12,328 | -585147.163709 | 124.5 | 170.9 | 6.64 |
 
 There were eight verified partials, zero missing runs, zero failures and zero wall timeouts across these two comparisons. The public-input preparation reproduced all alignment, tree, mapping and label-map checksums in a separate directory. The suite also registers 300-second unlimited-radius runs to exercise the changed scheduling path. [Measurements](measurements.json) · [Registered suite and source hashes](../../../benchmarks/cpu_budget_r4/kew_4471_suite.json)
+
+## Unlimited-radius search and the GTR stopping boundary
+
+With an explicit SPR radius of zero, the experimental schedule moves the second full branch sweep from before the first SPR proposals to immediately after them. On the 10,000-species Kew GTR+R4 alignment, three pairs received 300 search CPU seconds per fit. Every fit retained the published topology. Repeats used opposite execution orders on the same shared host.
+
+| CPU pair | Evaluations, baseline / interleaved | Sequence lnL, baseline / interleaved | Difference |
+|---|---:|---:|---:|
+| Initial comparison | 776,221 / 776,185 | -1535596.329 / -1541293.158 | -5696.829 |
+| Repeat, baseline first | 776,151 / 776,127 | -1541337.613 / -1541545.159 | -207.545 |
+| Repeat, prototype first | 776,026 / 776,010 | -1543339.346 / -1543339.346 | +0.000 |
+
+The two evaluation counts from the initial pair were then used as exact ceilings for **both** executables. At 776,185 evaluations, both returned −1,541,293.158067. At 776,221, both returned −1,535,596.328987. At each ceiling the serialized tree including branch lengths, fitted model, substitution matrix and score agreed exactly. The additional 36 parameter trials account for the entire initial 5,696.829 difference in log likelihood. The two ceilings provide deterministic regression cases for model-evaluation changes.
+
+The LG+R4 comparison at the same 300-second ceiling went from -580,955.122 to -580,758.382 (+196.740), with 0 and 3 accepted SPR moves. It has one run per schedule. All twelve fits in this section returned verified partials at the registered limit, with zero failures, missing runs or wall timeouts. [Commands, fitted parameters, work, CPU, wall, peak RSS and hashes](radius0_boundary.json)
+
+To reproduce the schedule comparison, build the baseline from `6d9720bd`, apply the [experimental patch](interleaved-sweeps.patch) to a separate copy and rebuild with the same flags. Use the registered Kew sequence-only command with `--spr-radius 0`. For the deterministic replay, remove the CPU limit and set `--max-evaluations` to 776185 or 776221.
