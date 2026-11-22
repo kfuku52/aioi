@@ -1,8 +1,25 @@
 # Checking the structured DTL solve at 10,000 gene tips
 
-On Linux AArch64 with GCC 13, the structured DTL solver now checks an interval bound for the residual of the returned double-precision solution. The interval encloses the result of the existing binary128 residual computation. When any equation overlaps the tolerance boundary, the solver checks the complete RHS in binary128. The elimination, return values, and tolerance are identical. The bounds occupy scratch slots that the elimination has finished using.
+On Linux AArch64, the structured DTL solver now checks an interval bound for the residual of the returned double-precision solution. The interval encloses the result of the existing binary128 residual computation. When any equation overlaps the tolerance boundary, the solver checks the complete RHS in binary128. The elimination, return values, and tolerance are identical. The bounds occupy scratch slots that the elimination has finished using.
 
-The fast path applies to species trees with at least 1,023 nodes under an optimized Release build, ordinary floating-point settings, and automatic memory management. Directed rounding, traps, flush-to-zero, explicit memory plans and other platforms use the existing verifier. The final fresh dense-LU verification of the fitted reconciliation score still runs separately.
+The fast path applies to species trees with at least 1,023 nodes under an optimized GNU-compatible build with binary64 double, binary128 long double and ordinary floating-point settings. Both automatic memory management and explicit memory limits use the bounds in existing scratch space. Directed rounding, enabled traps and flush-to-zero use the binary128 verifier. The final fresh dense-LU verification of the fitted reconciliation score still runs separately.
+
+## Clang and explicit memory limits
+
+Linux AArch64 Release builds with GCC 13.3 and Clang 18.1.3 ran the same asymmetric family with 1,000 species and 10,000 gene tips. The control was `fa77fc78`, before the interval check. Each table entry gives whole-process CPU seconds for one paired single-worker run. The 6 GiB limit is the application's explicit memory limit. Both settings ran inside a two-vCPU, 6,500 MiB no-swap container.
+
+| Model | Evaluation limit | Memory setting | GCC 13 control → interval | Clang 18 control → interval |
+|---|---:|---|---:|---:|
+| GTR+R4 | 1 | 6 GiB | 75.36 → 65.52 | 67.30 → 56.85 |
+| LG+R4 | 1,000 | 6 GiB | 503.21 → 489.29 | 351.69 → 346.21 |
+| GTR+R4 | 554,103 | Automatic | 245.25 → 209.89 | 272.87 → 237.73 |
+| LG+R4 | 481,325 | Automatic | 267.20 → 259.77 | 328.64 → 301.55 |
+
+All eight fixed-work pairs had identical tree hashes, model parameters, score components, work counters, parameter diagnostics and final reconciliation checks within each compiler. The two long Clang pairs saved 12.9% and 8.2% of whole-process CPU. Peak RSS was 1.622 GiB in both long Clang GTR runs and 2.158 → 2.159 GiB for LG. The previous release already used the interval check on GCC 13 with automatic memory management.
+
+At the 120-second GTR search CPU limit the interval build gained 17,516.08 joint log units with GCC and 29,416.05 with Clang. Whole-process CPU was 190.78 → 197.28 seconds and 196.48 → 188.80 seconds, respectively. At 15 search CPU seconds for LG with a 6 GiB limit, the score gains were 0.00 and 0.72. All 24 fits returned verified partial results. Four deliberate 32 MiB runs rejected the input at the memory limit. These one-family, one-pair timings measure bounded search.
+
+The numerical replay passed 52/52 processes each for GCC, Clang and Clang with AddressSanitizer and UndefinedBehaviorSanitizer. It checked return values, rejected right-hand sides, retained bytes and solution bits on captured initial and fitted systems. The permanent tree-workspace regression passed 7,309 checks on each Linux compiler, including 800 rollback cases each. Both passed the three affected Linux CTests, and the candidate macOS Release suite passed 83/83. The worktree Release build with mathematical reference tests enabled passed 97/97. [Per-run commands, hashes, numerical replays and five-method audit](extended-platforms.json)
 
 ## Inference measurements
 

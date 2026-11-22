@@ -1,3 +1,7 @@
+## Structured DTL residual checks with Clang and explicit memory limits (2026-11-23)
+
+On Linux AArch64, Clang 18 now uses the bounded residual check, and GCC and Clang can use it under an explicit memory limit. On one 10,000-tip family the long fixed-evaluation Clang runs took 272.87 → 237.73 process CPU seconds for GTR+R4 and 328.64 → 301.55 for LG+R4. Across both compilers all eight fixed-work pairs had identical trees, scores, parameters and diagnostics. All 24 bounded fits returned partial results, and all four 32 MiB runs rejected the input. The three numerical replay builds passed 156/156 processes in total. [Conditions and verification](validation/tree-transfer-residual-20261123/README.md#clang-and-explicit-memory-limits)
+
 ## Exact quartet counts for early 10,000-tip SPR moves (2026-11-23)
 
 Under a 15-second search CPU ceiling, one early SPR reduced exact quartet error by 10.50%, 13.95% and 9.98% relative to the grid-only control on three simulated families. All 12 pilot fits, including the Kew sequence-only control and local polishing arms, returned partial results. A development-only comparator reproduces corrected and lost quartets from the archived topologies. [Inputs, exact counts, scores and limits](validation/early-spr-quartets-20261123/README.md)

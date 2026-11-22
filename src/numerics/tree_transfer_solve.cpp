@@ -1,6 +1,5 @@
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/error.hpp"
-#include "aioi/memory.hpp"
 #include <cfloat>
 #include <cstdint>
 #include <cstring>
@@ -104,7 +103,7 @@ std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,d
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
     auto result=source;solve_inplace(result,tolerance);return result;
 }
-#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
 namespace {
 // Bound the residual recomputed from the returned doubles. The binary64
 // endpoints also enclose every possible rounded result of the ordinary
@@ -231,8 +230,8 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
         result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
     }
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
-#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
-    if(size_>=1023 && !MemoryBudget::current() && normal_arm_fp_environment() &&
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && FLT_RADIX == 2 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+    if(size_>=1023 && normal_arm_fp_environment() &&
        residual_enclosed(result,total_source_,tolerance*std::max(norm,1e-100))) {
         restore.committed=true;
         return;
