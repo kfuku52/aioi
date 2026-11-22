@@ -1,3 +1,7 @@
+## Moving sequence-model fitting ahead by one branch sweep (2026-11-23)
+
+At 120 search CPU seconds on the 10,000-tip multicopy simulation, shortening the initial sweep schedule advanced the first SPR to 35.72 seconds from 62.87 under GTR+R4 and to about 53 from 100 under LG+R4. The shorter fits ended 7,158 and 5,105 joint log units lower, at the same RF 66. At 410,000 evaluations, the GTR result favored the shorter schedule by 16,319 units at RF 66 versus 106. The shorter schedule improved four of ten timed conditions and the default retains two initial sweeps. All 36 searches and 22 boundary checks returned verified partials. [Individual gains, empirical controls, timings, RSS and historical targets](validation/r4-score-trajectories-20261123/sweep-allocation.md)
+
 ## Fixed-state IQ-TREE replay of the GTR initialization benchmark (2026-11-23)
 
 IQ-TREE 3.1.4 and the native checkout independently scored the eight actual terminal trees and fitted models used in the 120-second GTR comparisons and the 15-second LG control. All 16 evaluations succeeded, with a maximum IQ-TREE deviation below 0.00005 sequence log units. This reproduces the sequence component for the returned states. The external end-to-end searches have separate stopping criteria. [Per-state score differences and all eight trees and models](validation/r4-score-trajectories-20261123/gtr-start-default.md#independent-terminal-sequence-likelihoods)
