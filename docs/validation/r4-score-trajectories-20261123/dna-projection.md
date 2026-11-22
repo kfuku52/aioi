@@ -1,0 +1,32 @@
+# Reusing unchanged DNA subtree contributions after a branch edit
+
+On the multicopy 10,000-tip GTR+R4 family A, caching the unchanged child's transition-matrix product reduced whole-process CPU from 223.10 to 213.71 seconds at a ceiling of 554,103 evaluations. Both versions returned the same branch lengths, tree, parameters, likelihoods and search work. The 180,000-evaluation runs saved more CPU on Kew locus 4471 (13.6%) than on independent multicopy family B (1.5%).
+
+The study starts from the implementation in a42ce118. After an accepted branch-length edit, only one child changes at most ancestors of the edited edge. The prototype retains products for up to 32 ancestors with up to 12 MiB of numeric storage per eligible workspace. Its keys include the node, child's content and incident length, site classes and fitted substitution model. The benchmark covers the native unblocked path for DNA with four FreeRate categories on at least 1,000 tips and at least 64 patterns. The protein and explicit-memory controls exercise their usual paths.
+
+## Fixed work
+
+Each row summarizes whole processes on shared Apple silicon. A and B each have 10,000 tips mapped to 1,000 species and use four workers with all-root DTL. The two empirical Kew loci each have 10,000 tips, a fixed root and one worker. Times are arithmetic means where an order-reversed repeat was registered. Peak RSS is the maximum within each arm. Every fixed-work group matched in logical evaluations, all raw counters, scores, diagnostics and tree including lengths.
+
+| Case and model | Evaluation cap | Pairs | Parent → prototype CPU s | CPU change | Parent → prototype wall s | Parent → prototype peak GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| Kew 4757 GTR+R4 | 100,000 | 2 | 18.08 → 16.11 | -10.9% | 55.14 → 48.82 | 1.82 → 1.82 |
+| A GTR+R4 | 180,000 | 2 | 49.53 → 46.21 | -6.7% | 125.82 → 108.53 | 2.16 → 2.16 |
+| Kew 4757 LG+R4 | 1,000 | 1 | 4.88 → 4.79 | -1.8% | 11.96 → 12.95 | 2.77 → 2.77 |
+| B GTR+R4 | 180,000 | 2 | 44.17 → 43.53 | -1.4% | 76.32 → 82.15 | 2.16 → 2.16 |
+| Kew 4471 GTR+R4 | 180,000 | 1 | 45.31 → 39.17 | -13.5% | 95.25 → 83.72 | 3.25 → 3.23 |
+| Kew 4757 GTR+R4 (6GiB limit) | 1,000 | 1 | 2.23 → 2.29 | +2.9% | 4.88 → 4.61 | 3.52 → 3.52 |
+| A GTR+R4 | 554,103 | 1 | 223.10 → 213.71 | -4.2% | 408.86 → 375.82 | 2.30 → 2.43 |
+
+## Equal search CPU ceilings
+
+The score change is the joint objective on A and the sequence log likelihood on Kew. RF is measured to simulation truth on A and to the starting tree on Kew. The last column compares the early part of each prototype trajectory with the historical 899a80c8 terminal score at the same ceiling. Historical multicopy fits used one worker. Wall time for these shared-host runs includes contention.
+
+| Case | Search CPU limit s | Terminal score change | RF, parent → prototype | First topology change, CPU s | Whole CPU s | First reach of parent / historical score, search CPU s |
+|---|---:|---:|---:|---:|---:|---:|
+| A GTR+R4 | 15 | +1,321.25 | 106 → 106 | — → — | 40.68 → 40.36 | 13.69 / 1.75 |
+| Kew 4757 GTR+R4 | 15 | +87.79 | 0 → 0 | — → — | 15.62 → 15.63 | 13.14 / 0.91 |
+| A GTR+R4 | 120 | +442.28 | 66 → 66 | 59.89 → 51.52 | 148.11 → 147.44 | 120.04 / 18.57 |
+| Kew 4757 GTR+R4 | 120 | +1,589.18 | 0 → 0 | — → — | 120.66 → 120.65 | 120.03 / 0.88 |
+
+All 28 search processes returned independently verified partial fits at their respective ceilings, with zero failures or wall timeouts. All 40 direct kernel processes completed and matched their paired traces byte for byte, including repeated/zero rates, topology and taxon-label changes, model replacement and an independent terminal scorer. The exact study build passed 107/107 CTests and all five methods completed 112/112 inputs on the standing suite. These results cover the macOS prototype. A separate GNU/Linux component trial retained 25 successful direct probes before a parent process was killed. Its independent retry uses the original memory ceiling. [Commands, kernel source and patch, all per-arm measurements, historical targets and five-method inventory](dna-projection.json.gz)

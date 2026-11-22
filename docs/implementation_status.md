@@ -1,3 +1,7 @@
+## Fixed-work DNA sibling projections on two 10,000-tip multicopy families (2026-11-23)
+
+On macOS the GTR+R4 prototype reduced CPU from 223.10 to 213.71 seconds on multicopy A at 554,103 evaluations. At 180,000 evaluations CPU fell 6.7% on A, 1.5% on independent B and 13.6% on empirical Kew 4471. All fixed-work pairs matched in tree with branch lengths, parameters, all scored components and counters. All 28 searches and 40 direct processes returned verified outputs. A separate GNU/Linux component retry is in progress following a killed parent process. [Raw timings, empirical controls and historical scores](validation/r4-score-trajectories-20261123/dna-projection.md)
+
 ## The GTR start on independent multicopy DNA at 600 CPU seconds (2026-11-23)
 
 With 10,000 tips, 1,000 species and one worker, the new and preceding versions recovered the same topology (RF 68) and differed by 2.62 joint log units in favor of the preceding version. The new start exceeded historical 899a80c8 by 12,192 joint units and reached its 600-second score at 71.26 search CPU seconds. Nine tree/model combinations and eight rescaled states were independently evaluated with native aioi and IQ-TREE. Historical targets are now available for all 16 earlier short runs. [Timings, RSS, historical scores and branch-scale analysis](validation/r4-score-trajectories-20261123/gtr-start-default.md#independent-multicopy-b-at-600-search-cpu-seconds)
