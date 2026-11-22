@@ -108,6 +108,16 @@ aioi infer --alignment "$d/alignment.fa" --gene-tree "$d/gene.nwk" \
 
 For the protein panel use the `aa` directory, `--datatype aa --model LG+R4` and a new prefix. Report RF against `truth.nwk` alongside Aioi's sequence and DTL components, the joint objective, realized work and stopping reason.
 
+The independent confirmation uses a second species tree, copy distribution, gene
+tree, three clade displacements and two alignments. Its starting unrooted RF
+distance is 120. The original and confirmation inputs each passed all ten
+SHA-256 checks with IQ-TREE 3.1.4 and DendroPy 5.1.3. To reproduce the
+confirmation, add `--suite benchmarks/cpu_budget_r4/asymmetric_confirmation_suite.json`
+to the generation command and choose a new output directory. The registered
+comparison includes 15- and 120-second search CPU ceilings and a reversed-order
+repeat at 15 seconds for each alphabet. The manifest records the seed derivation
+and all six arms. [Confirmation suite](asymmetric_confirmation_suite.json)
+
 ## Fast fixed-tree model fit
 
 The opt-in probe runs the sequence parameter optimizer used by inference. Use it

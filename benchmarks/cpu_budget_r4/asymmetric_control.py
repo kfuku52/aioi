@@ -114,8 +114,10 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--iqtree", type=Path, required=True, help="IQ-TREE 3.1.4 with AliSim")
     cli.add_argument("--directory", type=Path, required=True, help="New output directory")
+    cli.add_argument("--suite", type=Path, default=Path(__file__).with_name("asymmetric_suite.json"),
+                     help="Suite manifest with simulation seeds, expected RF distance and input hashes")
     args = cli.parse_args()
-    suite = json.loads(Path(__file__).with_name("asymmetric_suite.json").read_text())
+    suite = json.loads(args.suite.read_text())
     output = args.directory.resolve()
     output.mkdir(parents=True)
     gene_labels = write_trees(output, suite)

@@ -1,0 +1,108 @@
+{
+  "name": "Independent asymmetric multicopy R4 confirmation",
+  "species": 1000,
+  "tips": 10000,
+  "tree_seed": 944819,
+  "perturbation_seed": 298549,
+  "cut_size_intervals": [
+    [
+      2,
+      5
+    ],
+    [
+      15,
+      25
+    ],
+    [
+      35,
+      55
+    ]
+  ],
+  "starting_unrooted_rf": 120,
+  "IQ_TREE": "3.1.4",
+  "DendroPy": "5.1.3",
+  "panels": {
+    "dna": {
+      "fit_model": "GTR+R4",
+      "simulation_model": "GTR{1.2,4,.7,.8,3,1}+F{.31,.19,.23,.27}+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+      "simulation_seed": 789958,
+      "sites": 768,
+      "sha256": {
+        "alignment.fa": "022976176e36f7637ad5cb8357117d3b44782818be522e8f9cc65a1e77a08f15",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "gene.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa"
+      }
+    },
+    "aa": {
+      "fit_model": "LG+R4",
+      "simulation_model": "LG+R4{0.40,0.20,0.32,0.60,0.20,1.75,0.08,4.725}",
+      "simulation_seed": 170834,
+      "sites": 256,
+      "sha256": {
+        "alignment.fa": "fa4a2715f20c4c29b523509f0948c7c4edc859ecfcfb75b1bee8a324cb602904",
+        "truth.nwk": "f9bb70ac6606164b5c8eb20c9cbed1d591726b48aa6665a8fb71b0e7868d16cb",
+        "gene.nwk": "2802349fd35966f2b955f793a76decbe4290a309d7015b1da2c86c6beee07d37",
+        "species.nwk": "493b1615d010c33db62c3cc21713ed7bf4eea57562b75ab15a2e1b89d00e7f53",
+        "mapping.tsv": "9131c8c4d71b2683be8ad2b806fcb489c6d5655687c1fcdf1644857b3c02a6aa"
+      }
+    }
+  },
+  "search": {
+    "cpu_seconds": [
+      15,
+      120
+    ],
+    "inference_threads": 1,
+    "reconciliation": "DTL",
+    "root_search": "all",
+    "spr_radius": 0,
+    "first_limited_repeat": 15,
+    "arms": [
+      "899",
+      "current",
+      "Q",
+      "early32",
+      "mid32",
+      "early32-move"
+    ],
+    "arm_definitions": {
+      "899": "Historical 899a80c8 default",
+      "current": "Committed 1c027103 default",
+      "Q": "Initial sister-pair GTR proposal, standard LG initialization",
+      "early32": "Q plus 32-pattern FreeRate screen before the first branch pass",
+      "mid32": "Q plus the same screen after the first branch pass",
+      "early32-move": "Q plus the early screen and one early SPR probe"
+    },
+    "primary_order": [
+      [
+        "dna",
+        15
+      ],
+      [
+        "aa",
+        15
+      ],
+      [
+        "aa",
+        120
+      ],
+      [
+        "dna",
+        120
+      ]
+    ],
+    "reverse_order_repeats": [
+      [
+        "aa",
+        15
+      ],
+      [
+        "dna",
+        15
+      ]
+    ]
+  },
+  "seed_derivation": "1 + (first four big-endian bytes of SHA-256('aioi asymmetric R4 independent family 20261123/' + role) modulo 1000000); roles tree, displacement, dna, aa"
+}
