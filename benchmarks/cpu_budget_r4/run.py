@@ -101,6 +101,27 @@ def baseline_crossing(primary, baseline):
                 absolute_tolerance=1e-7, first_recorded_reach=crossing)
 
 
+def terminal_comparison(candidate, baseline, target):
+    delta = reached = cpu_ratio = wall_ratio = None
+    scores = candidate.get("scores") or {}
+    candidate_score = scores.get("objective_value")
+    if (target["objective"] is not None and candidate["exit"] in (0, 6) and not candidate["timed_out"]
+            and candidate.get("tree_sha256") and scores.get("feasible") and candidate_score is not None
+            and math.isfinite(candidate_score) and scores.get("objective_kind") == target["objective_kind"]
+            and all((arm.get("search") or {}).get("final_verification_evaluations", 0) > 0
+                    for arm in (candidate, baseline))):
+        delta = candidate_score - target["objective"]
+        reached = delta >= -target["absolute_tolerance"]
+        if reached:
+            if candidate["process_cpu_seconds"] > 0:
+                cpu_ratio = baseline["process_cpu_seconds"] / candidate["process_cpu_seconds"]
+            if candidate["wall_seconds"] > 0:
+                wall_ratio = baseline["wall_seconds"] / candidate["wall_seconds"]
+    return dict(baseline_cpu_limit=baseline["cpu_limit"], candidate_cpu_limit=candidate["cpu_limit"],
+                objective_difference=delta, reached=reached,
+                baseline_over_candidate_process_cpu=cpu_ratio, baseline_over_candidate_wall=wall_ratio)
+
+
 def run(binary, inputs, directory, datatype, leaves, species, seconds, args, baseline=None):
     directory.mkdir(parents=True)  # Never mix results from different executions.
     cmd = [str(binary), "infer"]
@@ -139,6 +160,7 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
                                                and s.get("action") in ("nni", "spr"))
     if baseline is not None:
         row["baseline_target"] = baseline_crossing(primary, baseline)
+        row["terminal_comparison"] = terminal_comparison(row, baseline, row["baseline_target"])
     row["first_scored_cpu"] = primary[0]["snapshot_cpu_seconds"] if primary else None
     row["last_phase"] = snapshots[-1]["phase"] if snapshots else None
     row["checkpoints"] = {}
@@ -155,27 +177,37 @@ def run(binary, inputs, directory, datatype, leaves, species, seconds, args, bas
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--aioi", type=Path, required=True)
-    parser.add_argument("--baseline", type=Path, help="Second binary supporting the same requested limits")
+    parser.add_argument("--baseline", type=Path, help="Second binary used as the score reference")
     parser.add_argument("--directory", type=Path, required=True)
     parser.add_argument("--tier", choices=TIERS, default="quick")
     parser.add_argument("--datatype", choices=MODELS)
     parser.add_argument("--sequence-only", action="store_true", help="Run the fixed-root sequence-only control")
     parser.add_argument("--leaves", type=int, help="Select one registered size from this tier")
     parser.add_argument("--fixed-work", type=int, help="Use this evaluation cap on both arms, without a CPU limit")
+    parser.add_argument("--cpu-seconds", type=float, help="Override the tier's search CPU limit for both arms")
+    parser.add_argument("--baseline-cpu-seconds", type=float, help="Override the search CPU limit for the baseline alone")
     parser.add_argument("--wall-limit", type=float, default=600, help="Independent per-process wall timeout")
     args = parser.parse_args()
     rows = []
     root = args.directory.resolve()
     cases = [case for case in TIERS[args.tier] if args.leaves is None or case[1] == args.leaves]
-    if not cases or args.wall_limit <= 0 or (args.fixed_work is not None and args.fixed_work < 1):
+    limits = (args.wall_limit, args.cpu_seconds, args.baseline_cpu_seconds)
+    if (not cases or any(x is not None and (not math.isfinite(x) or x <= 0) for x in limits)
+            or (args.fixed_work is not None and args.fixed_work < 1)):
         parser.error("Choose a registered size and positive budget")
+    if args.baseline_cpu_seconds is not None and args.baseline is None:
+        parser.error("--baseline-cpu-seconds requires --baseline")
+    if args.fixed_work is not None and (args.cpu_seconds is not None or args.baseline_cpu_seconds is not None):
+        parser.error("--fixed-work cannot be combined with search CPU limits")
     for species, leaves, seconds in cases:
+        seconds = args.cpu_seconds or seconds
         for datatype in ([args.datatype] if args.datatype else MODELS):
             case = root/f"{args.tier}-{leaves}-{datatype}"
             inputs = generate(case/"inputs", species, leaves, datatype)
             baseline = None
             if args.baseline:
-                baseline = run(args.baseline.resolve(), inputs, case/"baseline", datatype, leaves, species, seconds, args)
+                baseline = run(args.baseline.resolve(), inputs, case/"baseline", datatype, leaves, species,
+                               args.baseline_cpu_seconds or seconds, args)
                 rows.append(baseline)
             rows.append(run(args.aioi.resolve(), inputs, case/"candidate", datatype, leaves, species, seconds, args, baseline))
     if any(r["exit"] not in (0,6) or r["status"]=="missing_result" for r in rows):

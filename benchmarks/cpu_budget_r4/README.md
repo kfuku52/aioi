@@ -44,6 +44,24 @@ case come from a single fit. The status, exit code and wall timeout distinguish
 a verified partial fit, an unscored receipt, or a missing result. Child CPU and
 peak RSS come from wait4. Child CPU includes final verification and output.
 
+For a short candidate search against a longer historical fit, supply both
+limits explicitly. This example runs the registered 10,000-tip GTR+R4 family.
+
+```sh
+python3 benchmarks/cpu_budget_r4/run.py --tier target --datatype dna \
+  --aioi /path/to/new/aioi --baseline /path/to/old/aioi \
+  --cpu-seconds 15 --baseline-cpu-seconds 120 --directory /tmp/r4-short-long
+```
+
+`--cpu-seconds` sets the allowance for both arms unless
+`--baseline-cpu-seconds` overrides the reference. The candidate's
+`terminal_comparison` reports its final objective minus the baseline's and
+whether it met the target within 10⁻⁷. When it did, the two ratios divide the
+baseline's whole-process CPU and wall time by the candidate's corresponding
+times. Both fits must have a scored output tree and a recorded final
+verification. Otherwise the comparison fields are null. The same fields
+are available for equal CPU ceilings and fixed work.
+
 `first_topology_move` records the first accepted NNI or SPR update in the
 primary search. With `--baseline`, the candidate's `baseline_target` records
 the first primary-search snapshot within 10⁻⁷ log units of, or above, the
