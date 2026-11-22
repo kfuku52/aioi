@@ -1,3 +1,7 @@
+## Six-arm Linux search budgets on 10,000 tips (2026-11-23)
+
+Across 86 registered fits, 84 returned independently verified partial results and two historical LG+R4 processes were killed by the Linux OOM killer. An experimental early FreeRate screen improved the result over the same binary with the screen disabled in six of six 15-second conditions and three of six 120-second conditions. Its verified 15-second fits exceeded the historical 120-second terminal scores on asymmetric joint GTR+R4 and Kew 4757 sequence GTR+R4, using 72.77 versus 187.29 and 15.56 versus 120.93 total process CPU seconds, respectively. Both matched LG comparisons fell below the longer historical fit. [Scores, RF, memory, time and inventory](validation/r4-score-trajectories-20261123/linux-six-arm.md)
+
 ## Fixed-state comparison on independent Kew locus 4757 (2026-11-23)
 
 On 10,000 empirical species, the 32-pattern FreeRate prototype gained 435.58 sequence log units over the 64-pattern prototype with 15 search CPU seconds under GTR+R4, then lost 414.39 at 120 seconds. All 32 fits stopped at their CPU limits before testing any topology move. Exchanging fitted models and branch lengths across 44 states separated the two contributions. All 88 fixed-score processes passed, with a maximum absolute difference of 0.000049 between aioi and IQ-TREE 3.1.4. [All arms, repeat, resource use and replay](validation/fixed-r4-iqtree-20261123/kew-4757.md)

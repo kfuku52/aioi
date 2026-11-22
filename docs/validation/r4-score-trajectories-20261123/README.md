@@ -36,3 +36,5 @@ The same 120-second comparison included four experimental arms. All six arms use
 With the GTR estimate alone, the sequence and reconciliation terms improved by 10,609.33 and 10,486.86 log units relative to the baseline. The first recorded crossing preceded the first accepted SPR at 85.27 search CPU seconds. The early screens reached the same target sooner and finished with a slightly lower joint score than the GTR estimate alone. All four variants used more whole-process CPU than the baseline. This cell measures early search quality on one simulated family. Each prototype used the 7970c0b3 residual kernel.
 
 [Snapshots, inputs, binary hashes, settings and score components for all six arms](asym120-warm-start.json)
+
+The completed six-arm panel covers all twelve primary conditions, the reversed TL17 repeat and two fixed-work controls. It compares independently verified 15-second results with the historical 120-second runs. [All 86 outcomes and the four matched short-to-long comparisons](linux-six-arm.md)
