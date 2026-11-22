@@ -1,3 +1,69 @@
+## Apple arm64 FreeRate pruning (2026-11-22)
+
+The regular single-worker Release build on Apple Clang 21 vectorizes the parent-state calculations in large protein FreeRate families. A 1,000-species, 10,000-gene-tip LG+R4 fit took 107.46 s versus 160.28 s at the same evaluation ceiling (one pair). The native regression checks raw edge coefficients and also evaluates the tree independently with BEAGLE. The normal Release test suite passed 78/78 and the focused Release ASan/UBSan test passed.
+
+In the separate macOS four-worker prototype, median wall time on that target changed from 61.27 to 47.43 s for LG+R4 and from 37.85 to 37.30 s for GTR+R4. All 28 bounded threaded-study fits matched the serial control and its binary branch trace. Both builds passed the 560-slot registered comparison. The parallel implementation is distributed in the study's cumulative patch. [Large-family R4 comparison](validation/r4-pruning-kernels-20261122/README.md) · [Five-method audit](five_method_comparison.md)
+
+## Four-worker FreeRate and verifier efficiency (2026-11-22)
+
+The macOS arm64 experimental binary shares transition matrices across equal
+branch lengths, reuses valid tip rows, parallelizes the root and branch-profile
+calculations, and distributes independent eight-column LU tiles in final
+DTL verification. At 1,000 species / 10,000 gene tips, four-worker median
+wall time changed from 51.31 to 37.57 s for GTR+R4 and 77.57 to
+61.29 s for LG+R4. Four-worker efficiency relative to each
+binary's serial time changed from 40.8% to 54.4% and from
+55.8% to 67.8%, respectively.
+
+All 40 primary and additional fits matched the production fit and branch
+rescore trace controls at their evaluation ceilings. Sixteen boundary cases,
+two ThreadSanitizer fits, an additional bit-exact numerical check including
+DTLX and streaming block replacement, 13 selected CTests and all 560
+standing single-worker fits passed. The study contains a cumulative patch
+against `6c7b5bf6`.
+
+[Measurements, patch and reproduction](validation/parallel-r4-efficiency-20261122/README.md) ·
+[Standing five-method comparison](five_method_comparison.md)
+
+## Site-pattern parallelism for branch rescoring (2026-11-22)
+
+A macOS arm64 research binary parallelized the changed branch-to-root path
+over site patterns. On a single family spanning 1,000 species and 10,000
+gene tips, median four-worker wall time was 51.28 s for GTR+R4 and
+78.58 s for LG+R4. Relative to the previous four-worker prototype,
+whole-process speedups were 1.25× and 1.78×. The branch rescoring phase
+sped up 2.26× and 3.13×. All 24 bounded DTL fits matched the
+production control on scores, returned tree, estimates and search trace. At
+10,000 tips the one- and four-worker traces matched on all 39,965 DNA and
+39,934 protein branch rescoring events. Sixteen threshold/mixed-mask
+controls, two ThreadSanitizer fits, ten selected CTests and the 560-fit
+standing control passed. The production CLI still exposes one compute thread.
+
+[Raw observations, implementation and reproduction](validation/branch-site-rescore-20261122/README.md) ·
+[Standing five-method control](five_method_comparison.md)
+
+## Within-family FreeRate threading experiment (2026-11-22)
+
+The production CLI at `6c7b5bf6` accepts one compute thread. A separate
+macOS prototype parallelized independent internal-node rows in large native
+whole-tree FreeRate updates. At 1,000 tips the four-worker median wall speedup
+was 1.70× for GTR+R4 and 1.39× for LG+R4. At 1,000 species and 10,000 gene
+tips, single observations gave 1.21× and 1.10× for whole DTL fits through
+their fixed evaluation ceilings. All 34 fixed-work partials matched stock
+exactly on tree, trace, scores and fitted parameters. Eight 20-CPU-second
+runs showed shorter wall time and lower final joint log likelihoods with
+four workers. Ten targeted Release CTests passed, and four parallel
+ThreadSanitizer runs reported no race. The registered single-worker
+five-method control completed 560/560 fits.
+
+The separate 10,000-tip fixed-tree GTR stress state exposed a pre-existing
+absolute discrepancy of 1.50 × 10⁻⁷ between native pruning and BEAGLE.
+The stock CLI also exited 4 on those parameters. The scalar reference
+matched the native value. Fixed-tree speedups exclude this condition.
+
+[Experiment, reproduction and measurements](validation/thread-scaling-r4-20261122/README.md) ·
+[Standing control](five_method_comparison.md)
+
 ## Process CPU search budget and R4 scale (2026-11-22)
 
 `infer --max-cpu-seconds` limits the process CPU spent from initialization

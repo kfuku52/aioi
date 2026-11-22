@@ -1,0 +1,186 @@
+--- a/include/aioi/detail/study_threads.hpp
++++ b/include/aioi/detail/study_threads.hpp
+@@ -4,4 +4,5 @@
+ namespace aioi::detail {
+ inline unsigned study_threads=1;
+ inline std::size_t parallel_levels=0,parallel_rows=0;
++inline std::size_t site_path_dispatches=0,site_path_rows=0;
+ }
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1,3 +1,7 @@
++#include <bit>
++#include <cstdint>
++#include <cstdlib>
++#include <fstream>
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/search.hpp"
+ #include "aioi/detail/mad_rooting.hpp"
+@@ -148,6 +152,11 @@
+ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+     InsideCacheBudget inside_budget(options.inside_cache);
+     TimingScope timing(TimingPhase::search);
++    std::ofstream branch_trace;
++    if(const char* path=std::getenv("AIOI_STUDY_BRANCH_TRACE")) {
++        branch_trace.exceptions(std::ios::badbit|std::ios::failbit);
++        branch_trace.open(path,std::ios::binary|std::ios::app);
++    }
+     auto& seq=model.sequence;
+     if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");
+     if(options.topology_moves!="nni"&&options.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
+@@ -318,6 +327,12 @@
+                     TimingScope verification_timing(TimingPhase::branch_coordinate_verify);
+                     seq.set_branch_length(current,id,best_length);JointScore verified;
+                     if(!evaluate(current,verified,&current_score)) {seq.set_branch_length(current,id,original);return false;}
++                    if(branch_trace.is_open()) {
++                        const std::array<std::uint64_t,4> event{static_cast<std::uint64_t>(id),
++                            std::bit_cast<std::uint64_t>(best_length),std::bit_cast<std::uint64_t>(verified.sequence),
++                            std::bit_cast<std::uint64_t>(verified.objective)};
++                        branch_trace.write(reinterpret_cast<const char*>(event.data()),sizeof(event));
++                    }
+                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
+                     if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
+                     else seq.set_branch_length(current,id,original);
+--- a/src/numerics/timing.cpp
++++ b/src/numerics/timing.cpp
+@@ -74,7 +74,8 @@
+     std::ostringstream out;out<<std::setprecision(17);
+     std::uint64_t exclusive=0;for(const auto& metric:phases_) exclusive+=metric.exclusive_ns;
+     out<<"{\"schema_version\":\"0.1.0\",\"kind\":\"opt_in_process_wall_profile\",\"enabled\":"<<(enabled_?"true":"false")
+-       <<",\"clock\":\"steady_clock\",\"threads\":"<<detail::study_threads<<",\"parallel_levels\":"<<detail::parallel_levels<<",\"parallel_rows\":"<<detail::parallel_rows<<",\"scope\":\"all_generations_in_this_session\",\"units\":\"seconds\","
++       <<",\"clock\":\"steady_clock\",\"threads\":"<<detail::study_threads<<",\"parallel_levels\":"<<detail::parallel_levels<<",\"parallel_rows\":"<<detail::parallel_rows
++       <<",\"site_path_dispatches\":"<<detail::site_path_dispatches<<",\"site_path_rows\":"<<detail::site_path_rows<<",\"scope\":\"all_generations_in_this_session\",\"units\":\"seconds\","
+        <<"\"inclusive_times_overlap\":true,\"exclusive_sum_seconds\":"<<static_cast<double>(exclusive)*1e-9
+        <<",\"phases\":{";
+     for(std::size_t i=0;i<phase_names.size();++i) {
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -793,7 +793,8 @@
+     }
+     // Zero-rate categories have identity transitions, with unchanged positive
+     // state products, normalization and log-scale addition order.
+-    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr) {
++    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
++                        bool rescore_branch=false) {
+         TimingScope timing(TimingPhase::native_prepare);
+         if(const auto* budget=MemoryBudget::current()) budget->check();
+         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
+@@ -857,29 +858,16 @@
+         const bool use_repeats=(dna_repeats || substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
+         // Metadata, matrix caches, equivalence classes and their generations are
+         // updated by the caller. Only independent row arithmetic runs on workers.
+-        auto compute_row=[&](NodeId id) {
++        // Each lane owns a contiguous band for the whole dirty path. A duplicate
++        // whose representative belongs to another band is recomputed from its
++        // children in the same band, so lanes never read another lane's output.
++        auto compute_sites=[&](NodeId id,std::size_t first,std::size_t last) {
+             const auto& node=tree.nodes[id];
+             auto values=native_partials[id];auto scales=native_scales[id];
+             const auto& representatives=native_representatives[id];
+-            if(compact_tip(id)) {
+-                const auto states=substitution.states;
+-                const auto taxon=dependencies[id][1];
+-                for(std::size_t site=0;site<sites;++site) {
+-                    const auto mask=patterns.masks[site][taxon];
+-                    for(unsigned state=0;state<states;++state)
+-                        values[site*states+state]=(mask&(std::uint64_t{1}<<state))?1:0;
+-                }
+-                native_keys[id]=node_tokens[id];
+-                return;
+-            }
+-            // Internal rows write every state and set each scale from the
+-            // children, including rows copied from a site representative.
+-            // Expanded tips also overwrite every state, with zero log scales.
+-            if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
+-            if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+-            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
++            for(std::size_t site=first;site<last;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                 const auto k=site*cats+cat,offset=k*substitution.states;
+-                if(use_repeats && representatives[site]!=site) {
++                if(use_repeats && representatives[site]>=first && representatives[site]!=site) {
+                     const auto source=representatives[site]*cats+cat;
+                     std::copy_n(values.data()+source*substitution.states,substitution.states,values.data()+offset);scales[k]=scales[source];continue;
+                 }
+@@ -912,6 +900,28 @@
+                     if(maximum>0) {for(unsigned i=0;i<substitution.states;++i) values[offset+i]/=maximum;scales[k]+=std::log(maximum);}else scales[k]=-std::numeric_limits<double>::infinity();
+                 }
+             }
++        };
++        auto compute_row=[&](NodeId id) {
++            const auto& node=tree.nodes[id];
++            auto values=native_partials[id];auto scales=native_scales[id];
++            const auto& representatives=native_representatives[id];
++            if(compact_tip(id)) {
++                const auto states=substitution.states;
++                const auto taxon=dependencies[id][1];
++                for(std::size_t site=0;site<sites;++site) {
++                    const auto mask=patterns.masks[site][taxon];
++                    for(unsigned state=0;state<states;++state)
++                        values[site*states+state]=(mask&(std::uint64_t{1}<<state))?1:0;
++                }
++                native_keys[id]=node_tokens[id];
++                return;
++            }
++            // Internal rows write every state and set each scale from the
++            // children, including rows copied from a site representative.
++            // Expanded tips also overwrite every state, with zero log scales.
++            if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
++            if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
++                compute_sites(id,0,sites);
+             } else {
+             if(node.leaf()) {
+                 for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+@@ -938,7 +948,12 @@
+             }
+             native_keys[id]=node_tokens[id];
+         };
+-        const bool batch=detail::study_threads>1 && shared_root && substitution.free_rate &&
++        const bool site_batch=rescore_branch && frontier && !candidate_order && !order.empty()
++            && detail::study_threads>1 && !native_fixed_rows && shared_root && substitution.free_rate
++            && (substitution.states==4 || substitution.states==20) && !MemoryBudget::current() && sites>=128;
++        std::vector<NodeId> site_rows;
++        if(site_batch) site_rows.reserve(order.size());
++        const bool batch=!site_batch && detail::study_threads>1 && shared_root && substitution.free_rate &&
+             !MemoryBudget::current() && order.size()>=256;
+         std::vector<unsigned> depth;
+         std::vector<std::vector<NodeId>> levels;
+@@ -990,6 +1005,7 @@
+             native_representative_keys[id]=repeat_key;
+             native_representative_tokens[id]=fresh_token();
+             }
++            if(site_batch && !node.leaf()) {site_rows.push_back(id);continue;}
+             if(!batch) {compute_row(id);continue;}
+             if(depth.empty()) depth.resize(n);
+             unsigned level=0;
+@@ -997,6 +1013,22 @@
+             depth[id]=level;
+             if(level>=levels.size()) levels.resize(level+1);
+             levels[level].push_back(id);
++        }
++        if(!site_rows.empty()) {
++            const auto lanes=static_cast<std::size_t>(detail::study_threads);
++            std::array<std::exception_ptr,8> failures{};
++            auto work=[&](std::size_t lane) {
++                try {
++                    const auto begin=sites*lane/lanes,end=sites*(lane+1)/lanes;
++                    for(auto id:site_rows) compute_sites(id,begin,end);
++                } catch(...) { failures[lane]=std::current_exception(); }
++            };
++            dispatch_apply_f(lanes,dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),&work,
++                [](void* ctx,std::size_t lane) {(*static_cast<decltype(work)*>(ctx))(lane);});
++            for(const auto& failure:failures) if(failure) std::rethrow_exception(failure);
++            for(auto id:site_rows) native_keys[id]=node_tokens[id];
++            ++detail::site_path_dispatches;
++            detail::site_path_rows+=site_rows.size();
+         }
+         for(const auto& rows:levels) {
+             if(rows.size()<2) {if(!rows.empty()) compute_row(rows.front());continue;}
+@@ -1569,7 +1601,7 @@
+         // The search and edge profiles own one scaled pruning workspace.
+         // Nonincremental final verification below uses fresh full BEAGLE
+         // partials and scaling independently of this native arithmetic.
+-        impl_->prepare_native(tree,consecutive?&changed:nullptr);
++        impl_->prepare_native(tree,consecutive?&changed:nullptr,!view && impl_->branch_matches(tree));
+         const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
+         const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
+         const bool root_tip=impl_->compact_tip(tree.root);

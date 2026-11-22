@@ -1,0 +1,879 @@
+--- /dev/null
++++ b/include/aioi/detail/study_threads.hpp
+@@ -0,0 +1,24 @@
++#pragma once
++#include <array>
++#include <cstddef>
++#include <exception>
++#include <dispatch/dispatch.h>
++
++namespace aioi::detail {
++inline unsigned study_threads=1;
++inline std::size_t parallel_levels=0,parallel_rows=0;
++inline std::size_t site_path_dispatches=0,site_path_rows=0;
++inline std::size_t fused_root_calls=0,parallel_edge_profiles=0,parallel_lu_tiles=0;
++inline std::size_t parallel_matrix_owners=0,copied_matrices=0,reused_tip_rows=0;
++
++// All worker exceptions are joined on the caller before it publishes results.
++template<class F> void parallel_lanes(std::size_t lanes,F&& fn) {
++    std::array<std::exception_ptr,8> errors{};
++    auto invoke=[&](std::size_t lane) {
++        try {fn(lane);} catch(...) {errors[lane]=std::current_exception();}
++    };
++    dispatch_apply_f(lanes,dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),&invoke,
++        [](void* ctx,std::size_t lane) {(*static_cast<decltype(invoke)*>(ctx))(lane);});
++    for(const auto& error:errors) if(error) std::rethrow_exception(error);
++}
++}
+--- a/src/cli/analysis.cpp
++++ b/src/cli/analysis.cpp
+@@ -1,3 +1,4 @@
++#include "aioi/detail/study_threads.hpp"
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/analysis.hpp"
+ #include "aioi/detail/codon.hpp"
+@@ -804,7 +805,7 @@
+     if(options.input.species_metadata) out<<",\"species_metadata\":"<<file_record(*options.input.species_metadata);
+     if(options.dtl_parameters) out<<",\"dtl_parameters\":"<<file_record(*options.dtl_parameters);
+     out<<"},\"model\":{\"datatype\":"<<json_string(datatype_name(report.alignment.datatype))<<",\"substitution\":"<<json_string(report.model.text)<<",\"parameter_mode\":"<<json_string(options.parameter_mode)<<",\"criterion\":"<<json_string(mad?"mad_weighted_joint_tree":eta_regularized?"local_MSC_empirical_eta_penalty":options.x_penalty>0?"explicit_eta_penalty":"ml")<<",\"x_penalty\":"<<number(options.x_penalty)<<",\"eta_penalty_formula\":\"-lambda*eta_unnormalized\",\"frequencies\":"<<array(substitution.frequencies)<<",\"exchangeabilities\":"<<array(report.alignment.datatype==Datatype::dna?substitution_parameters.exchangeabilities:substitution.empirical_exchangeabilities)<<",\"kappa\":"<<(report.alignment.datatype==Datatype::aa?"null":number(substitution_parameters.kappa))<<(codon?",\"omega\":"+number(substitution_parameters.omega)+",\"codon_composition\":"+array(substitution_parameters.codon_composition)+",\"frequency_source\":"+json_string(supplied("--codon-frequencies")?"supplied":"empirical_unambiguous_half_count"):"")<<",\"gamma_shape\":"<<(free_rate?"null":number(substitution_parameters.gamma_shape))<<",\"invariant_fraction\":"<<(report.model.invariant?number(substitution_parameters.invariant_fraction):"0")<<",\"category_rates\":"<<array(substitution.rates)<<",\"category_weights\":"<<array(substitution.weights)<<",\"reconciliation\":"<<json_string(report.reconciliation)<<",\"dtl_mode\":"<<json_string(dtl?report.dtl_mode:"none")<<",\"discordance_model\":"<<json_string(reconciliation_has_x1(report.reconciliation)?"X1":"none")<<",\"eta\":"<<(reconciliation_has_x1(report.reconciliation)?number(eta):"null")<<",\"observation_mode\":"<<json_string(report.quality.observation_mode=="complete-assumption"?"complete-assumption":"species-probabilities")<<",\"ascertainment\":"<<json_string(options.input.ascertainment)<<",\"species_units\":"<<json_string(report.species_units)<<",\"coalescent_lengths_used\":false,\"origin\":{\"mode\":"<<json_string(options.input.origin)<<",\"includes_root_ancestor_branch\":true},\"dtl_parameters\":{\"semantics\":"<<json_string(report.dtl_mode=="dated"?"rates_per_time":"undated_dimensionless_propensities")<<",\"duplication\":"<<number(parameters.duplication)<<",\"transfer\":"<<number(parameters.transfer)<<",\"loss\":"<<number(parameters.loss)<<"}},\"scores\":{\"feasible\":"<<(feasible?"true":"false")<<",\"log_sequence\":"<<number(result.score.sequence)<<",\"log_reconciliation\":"<<number(result.score.reconciliation)<<",\"log_ascertainment_correction\":"<<number(result.score.ascertainment_correction)<<",\"log_parameter_prior\":"<<number(result.score.parameter_prior)
+-       <<(mad?",\"log_mad_root_weight\":"+number(result.score.log_mad_root_weight):"")<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((mad||eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":"<<json_string(sequence.backend()=="aioi-native-double-shared"?"single_edge_analytic_Newton_Brent_fallback_verified_by_native_root":"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE")<<",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":"<<json_string(report.alignment.datatype==Datatype::aa?"initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml":"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml")<<",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":1,\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"structured\":"<<solver_stats.structured<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"lru_evictions\":"<<cache_stats.lru_evictions<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":"<<options.search.inside_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.inside_cache.bytes<<"},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":"<<cache_stats.directional_hits<<",\"stores\":"<<cache_stats.directional_stores<<",\"evictions\":"<<cache_stats.directional_evictions<<",\"peak_accounted_bytes\":"<<cache_stats.directional_peak_bytes<<",\"entry_limit\":"<<options.search.root_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.root_cache.bytes<<"},\"ascertainment_probability\":"<<(dtl?number(dtl->ascertainment_probability()):"null")<<"},\"arguments\":[";
++       <<(mad?",\"log_mad_root_weight\":"+number(result.score.log_mad_root_weight):"")<<",\"objective_value\":"<<number(result.score.objective)<<",\"objective_kind\":"<<json_string((mad||eta_regularized||options.x_penalty>0)?"penalized_joint_tree":dtl?"joint_tree_ml":"sequence_ml")<<"},\"search\":{\"seed\":0,\"exhaustive\":false,\"stop_reason\":"<<json_string(result.stop_reason)<<",\"evaluations\":"<<result.evaluations<<",\"accepted_moves\":"<<result.accepted_moves<<",\"branch_updates\":"<<result.branch_updates<<",\"rounds\":"<<result.rounds<<",\"root_search_mode\":"<<json_string(infer?options.root_search:"fixed")<<",\"root_scan\":\"all_edges_when_enabled\",\"topology_moves\":"<<json_string(infer?options.search.topology_moves:"none")<<",\"spr_radius\":"<<options.search.spr_radius<<",\"candidate_refinements\":"<<options.search.candidate_refinements<<",\"root_moves\":"<<result.root_moves<<",\"spr_moves\":"<<result.spr_moves<<",\"root_candidates\":"<<result.root_candidates<<",\"root_eta_profile_enabled\":"<<(search_model.profile_root_eta?"true":"false")<<",\"root_eta_evaluations\":"<<result.root_eta_evaluations<<",\"topology_candidates\":"<<result.topology_candidates<<",\"stall_rescue_candidates\":"<<result.rescue_candidates<<",\"branch_optimizer\":"<<json_string(sequence.backend()=="aioi-native-double-shared"?"single_edge_analytic_Newton_Brent_fallback_verified_by_native_root":"single_edge_analytic_Newton_Brent_fallback_verified_by_BEAGLE")<<",\"local_msc_selected_extra\":"<<result.local_msc_selected<<",\"local_msc_selection_rounds\":"<<result.local_msc_selection_rounds<<",\"local_msc_profile_evaluations_charged\":"<<guide_evaluations<<",\"candidate_shortlist\":"<<json_string(options.local_msc=="select"?"joint_top_k_plus_sequence4_reconciliation4_localMSC4_stall_full_branch_union32_8_8":"joint_top_k_plus_sequence4_reconciliation4_exploratory4_stall_full_branch_union32_8_8")<<",\"parameter_schedule\":"<<json_string(report.alignment.datatype==Datatype::aa?"initial_AA_ASRV_fit_fixed_DTL_warmup_then_alternating_ml":"initial_DNA_fit_fixed_DTL_warmup_then_alternating_ml")<<",\"parameter_warmup_round_cap\":5,\"final_verification_evaluations\":1,\"cache\":"<<json_string(report.dtl_mode=="dated"?"full_time_function_recomputation_no_inside_cache":"dependency_keyed_partials_shared_species_context_bounded_F_and_raw_B")<<",\"branch_trial_bounds\":[0,10],\"initialized_branches\":"<<initialized<<"},\"runtime\":{\"seconds\":"<<number(seconds)<<",\"peak_rss_bytes\":"<<rss<<",\"system\":"<<json_string(machine.sysname)<<",\"machine\":"<<json_string(machine.machine)<<",\"threads\":"<<detail::study_threads<<",\"backend\":"<<json_string(sequence.backend())<<",\"sites\":"<<report.alignment.sites<<",\"patterns\":"<<sequence.pattern_count()<<",\"species\":"<<report.species_tree.leaf_labels().size()<<",\"sequences\":"<<report.alignment.masks.size()<<"},\"solver\":{\"extinction_residual\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->extinction_residual()):"null")<<",\"mean_progeny_spectral_radius_upper_bound\":"<<(dtl&&report.dtl_mode=="undated"?number(dtl->finite_process_bound()):"null")<<",\"final_reconciliation_verifier\":"<<json_string(dtl?(report.dtl_mode=="dated"?"fresh_RK4_Hermite_half_step":"fresh_uncached_batched_dense_LU8_positive_sibling_subtree_sums"):"none")<<",\"optimized_recipient_policy\":"<<json_string(report.dtl_mode=="dated"?"epoch_contemporaneous_uniform_excluding_self_zero_hazard_if_none":"legacy_initialization_and_small_species_positive_sibling_exceptions_ge32_species")<<",\"nni_candidate_policy\":\"ordered_stream_lazy_move_materialization\",\"linear_solver_policy\":"<<json_string(report.dtl_mode=="dated"?"RK4_cubic_Hermite":"tree_elimination_large_species_certified_Neumann_same_equation_LU_fallback_exact_zero_transfer_postorder")<<",\"current_parameter_generation_solves\":{\"iterative\":"<<solver_stats.iterative<<",\"dense\":"<<solver_stats.dense<<",\"triangular\":"<<solver_stats.triangular<<",\"structured\":"<<solver_stats.structured<<",\"max_iterations\":"<<solver_stats.max_iterations<<"},\"current_parameter_generation_cache\":{\"subtree_hits\":"<<cache_stats.subtree_hits<<",\"raw_join_hits\":"<<cache_stats.raw_join_hits<<",\"joins\":"<<cache_stats.joins<<",\"clears\":"<<cache_stats.clears<<",\"lru_evictions\":"<<cache_stats.lru_evictions<<",\"entries\":"<<cache_stats.entries<<",\"accounted_bytes\":"<<cache_stats.bytes<<",\"entry_limit\":"<<options.search.inside_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.inside_cache.bytes<<"},\"root_directional_cache\":{\"policy\":\"scoped_lazy_directed_edges_exact_eta_generation\",\"hits\":"<<cache_stats.directional_hits<<",\"stores\":"<<cache_stats.directional_stores<<",\"evictions\":"<<cache_stats.directional_evictions<<",\"peak_accounted_bytes\":"<<cache_stats.directional_peak_bytes<<",\"entry_limit\":"<<options.search.root_cache.entries<<",\"accounting_limit_bytes\":"<<options.search.root_cache.bytes<<"},\"ascertainment_probability\":"<<(dtl?number(dtl->ascertainment_probability()):"null")<<"},\"arguments\":[";
+     for(std::size_t i=0;i<options.arguments.size();++i) {if(i) out<<",";out<<json_string(options.arguments[i]);}
+     out<<"],\"time_metadata\":"<<(report.time?time_metadata_json(*report.time,report.species_tree):"null")<<",\"undated_branch_model\":"<<json_string(report.undated_branch_model)<<",\"numerical_reconciliation\":"<<(dtl?dtl->numerical_diagnostics():"null")<<",\"final_reconciliation_log_difference\":"<<number(final_difference);
+     if(report.undated_branch_model=="scaled") out<<",\"species_branch_weights\":"<<array(substitution_branch_weights(report.species_tree));
+--- a/src/cli/main.cpp
++++ b/src/cli/main.cpp
+@@ -1,3 +1,4 @@
++#include "aioi/detail/study_threads.hpp"
+ #include "aioi/input.hpp"
+ #include "aioi/error.hpp"
+ #include "aioi/analysis.hpp"
+@@ -219,7 +220,9 @@
+             else if(name=="--profile-timing") analysis->profile_timing=value;
+             else if(name=="--progress-log") {if(value.empty()) aioi::invalid("progress-log requires a nonempty path");analysis->progress_log=value;}
+             else if(name=="--progress-interval") {const double n=aioi::parse_number(value,name);if(n<.001||n>86400) aioi::invalid("progress-interval must be in [0.001,86400] seconds");analysis->progress_interval=n;}
+-            else if(name=="--threads") {if(value!="1") aioi::unsupported("Baseline supports --threads 1 only");}
++            else if(name=="--threads") {if(value!="1" && value!="2" && value!="4" && value!="8")
++                    aioi::unsupported("Study uses 1, 2, 4 or 8 workers");
++                aioi::detail::study_threads=static_cast<unsigned>(std::stoul(value));}
+             else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
+             else if(name=="--branch-optimization") {if(value!="on"&&value!="off") aioi::invalid("branch-optimization must be on or off");analysis->search.optimize_branches=value=="on";}
+             else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}
+--- a/src/numerics/dense_lu.cpp
++++ b/src/numerics/dense_lu.cpp
+@@ -1,3 +1,7 @@
++#include "aioi/detail/study_threads.hpp"
++#include "aioi/memory.hpp"
++#include <optional>
++#include <type_traits>
+ #include "aioi/detail/dense_lu.hpp"
+ #include "aioi/error.hpp"
+ #include "aioi/timing.hpp"
+@@ -79,56 +83,55 @@
+ }
+ std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vector<double>>& rhs) const {
+     if(!reference_) unsupported("Batched LU is an independent reference-only policy");
+-    std::vector<std::vector<double>> results;results.reserve(rhs.size());
++    std::vector<std::vector<double>> results(rhs.size());
+     for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
+-    for(std::size_t start=0;start<rhs.size();start+=tile_width) {
+-        const auto width=std::min(tile_width,rhs.size()-start);
+-        if(width==1) {results.push_back(solve(rhs[start]));continue;}
+-        TimingScope solve_timing(TimingPhase::dtl_dense_solve);
+-        timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
+-        timing_max(TimingCounter::reference_lu_max_batch_width,width);
++    auto solve_tile=[&]<bool profile>(std::size_t start,std::size_t width,std::vector<double>& tile,std::vector<double>& source) {
+         std::array<double,tile_width> norm{},residual{};
+-        {TimingScope phase(TimingPhase::reference_lu_batch_pack);
+-        tile_.assign(n_*tile_width,0);source_.assign(n_*tile_width,0);
++        {std::optional<TimingScope> phase;if constexpr(profile) phase.emplace(TimingPhase::reference_lu_batch_pack);
++        tile.assign(n_*tile_width,0);source.assign(n_*tile_width,0);
+         for(std::size_t i=0;i<n_;++i) for(std::size_t r=0;r<width;++r) {
+-            source_[i*tile_width+r]=tile_[i*tile_width+r]=rhs[start+r][i];norm[r]=std::max(norm[r],std::abs(rhs[start+r][i]));
++            source[i*tile_width+r]=tile[i*tile_width+r]=rhs[start+r][i];norm[r]=std::max(norm[r],std::abs(rhs[start+r][i]));
+         }}
+-        {TimingScope phase(TimingPhase::reference_lu_pivots);
+-        for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile_[k*tile_width+r],tile_[pivots_[k]*tile_width+r]);}
+-        {TimingScope phase(TimingPhase::reference_lu_forward);
++        {std::optional<TimingScope> phase;if constexpr(profile) phase.emplace(TimingPhase::reference_lu_pivots);
++        for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile[k*tile_width+r],tile[pivots_[k]*tile_width+r]);}
++        {std::optional<TimingScope> phase;if constexpr(profile) phase.emplace(TimingPhase::reference_lu_forward);
+         // Independent rows share completed RHS loads over their common prefix.
+         // Within each row j still increases exactly as in scalar substitution.
+         // Finish the intra-block dependencies before publishing each row.
+         constexpr std::size_t forward_rows=4;
+-        for(std::size_t begin=0;begin<n_;begin+=forward_rows) {
+-            const auto count=std::min(forward_rows,n_-begin);
++        const auto block=[&](std::size_t begin,auto count) {
+             std::array<std::array<double,tile_width>,forward_rows> rows;
+-            for(std::size_t row=0;row<count;++row) std::copy_n(tile_.data()+(begin+row)*tile_width,tile_width,rows[row].begin());
++            for(std::size_t row=0;row<count;++row) std::copy_n(tile.data()+(begin+row)*tile_width,tile_width,rows[row].begin());
+             for(std::size_t j=0;j<begin;++j) for(std::size_t row=0;row<count;++row) {
+                 const auto coefficient=a_[(begin+row)*n_+j];
+-                for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
++                for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile[j*tile_width+r];
+             }
+             for(std::size_t row=0;row<count;++row) {
+                 const auto i=begin+row;
+                 for(std::size_t j=begin;j<i;++j) {
+                     const auto coefficient=a_[i*n_+j];
+-                    for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
++                    for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile[j*tile_width+r];
+                 }
+-                std::copy(rows[row].begin(),rows[row].end(),tile_.data()+i*tile_width);
++                std::copy(rows[row].begin(),rows[row].end(),tile.data()+i*tile_width);
+             }
+-        }}
+-        {TimingScope phase(TimingPhase::reference_lu_backward);
++        };
++        std::size_t begin=0;
++        for(;n_-begin>=forward_rows;begin+=forward_rows)
++            block(begin,std::integral_constant<std::size_t,forward_rows>{});
++        if(begin<n_) block(begin,n_-begin);
++        }
++        {std::optional<TimingScope> phase;if constexpr(profile) phase.emplace(TimingPhase::reference_lu_backward);
+         for(std::size_t i=n_;i-->0;) {
+             std::array<double,tile_width> row;
+-            std::copy_n(tile_.data()+i*tile_width,tile_width,row.begin());
++            std::copy_n(tile.data()+i*tile_width,tile_width,row.begin());
+             for(std::size_t j=i+1;j<n_;++j) {
+                 const auto coefficient=a_[i*n_+j];
+-                for(std::size_t r=0;r<tile_width;++r) row[r]-=coefficient*tile_[j*tile_width+r];
++                for(std::size_t r=0;r<tile_width;++r) row[r]-=coefficient*tile[j*tile_width+r];
+             }
+             for(std::size_t r=0;r<tile_width;++r) row[r]/=a_[i*n_+i];
+-            std::copy(row.begin(),row.end(),tile_.data()+i*tile_width);
++            std::copy(row.begin(),row.end(),tile.data()+i*tile_width);
+         }}
+-        {TimingScope phase(TimingPhase::reference_lu_residual);
++        {std::optional<TimingScope> phase;if constexpr(profile) phase.emplace(TimingPhase::reference_lu_residual);
+         // Retain the j order of each dot product; adjacent rows share RHS
+         // loads, while their independent accumulators remain in local storage.
+         constexpr std::size_t residual_rows=4;
+@@ -138,16 +141,41 @@
+             for(std::size_t j=0;j<n_;++j) {
+                 for(std::size_t row=0;row<count;++row) {
+                     const auto coefficient=original_[(begin+row)*n_+j];
+-                    for(std::size_t r=0;r<tile_width;++r) value[row][r]+=coefficient*tile_[j*tile_width+r];
++                    for(std::size_t r=0;r<tile_width;++r) value[row][r]+=coefficient*tile[j*tile_width+r];
+                 }
+             }
+             for(std::size_t row=0;row<count;++row) for(std::size_t r=0;r<width;++r)
+-                residual[r]=std::max(residual[r],std::abs(value[row][r]-source_[(begin+row)*tile_width+r]));
++                residual[r]=std::max(residual[r],std::abs(value[row][r]-source[(begin+row)*tile_width+r]));
+         }
+         // Never replace per-column relative residuals with a pooled/global norm.
+         for(std::size_t r=0;r<width;++r) if(residual[r]>1e-10*std::max(norm[r],1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
+-        {TimingScope phase(TimingPhase::reference_lu_batch_pack);
+-        for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile_[i*tile_width+r];results.push_back(std::move(column));}}
++        {std::optional<TimingScope> phase;if constexpr(profile) phase.emplace(TimingPhase::reference_lu_batch_pack);
++        for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile[i*tile_width+r];results[start+r]=std::move(column);}}
++    };
++    // Each tile has the original eight RHS lanes and its own scratch. No
++    // pivot, per-column operation order, residual check or output index changes.
++    std::size_t start=0;
++    const auto tiles=rhs.size()/tile_width;
++    if(study_threads>1 && n_>=256 && tiles>=2 && !MemoryBudget::current()) {
++        TimingScope phase(TimingPhase::dtl_dense_solve);
++        const auto lanes=std::min<std::size_t>(tiles,study_threads);
++        parallel_lanes(lanes,[&](std::size_t lane) {
++            std::vector<double> tile,source;
++            for(auto t=lane;t<tiles;t+=lanes) solve_tile.template operator()<false>(t*tile_width,tile_width,tile,source);
++        });
++        start=tiles*tile_width;
++        parallel_lu_tiles+=tiles;
++        timing_count(TimingCounter::reference_lu_batches,tiles);
++        timing_count(TimingCounter::reference_lu_batched_rhs,start);
++        timing_max(TimingCounter::reference_lu_max_batch_width,tile_width);
++    }
++    for(;start<rhs.size();start+=tile_width) {
++        const auto width=std::min(tile_width,rhs.size()-start);
++        if(width==1) {results[start]=solve(rhs[start]);continue;}
++        TimingScope phase(TimingPhase::dtl_dense_solve);
++        timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
++        timing_max(TimingCounter::reference_lu_max_batch_width,width);
++        solve_tile.template operator()<true>(start,width,tile_,source_);
+     }
+     return results;
+ }
+--- a/src/numerics/timing.cpp
++++ b/src/numerics/timing.cpp
+@@ -1,3 +1,4 @@
++#include "aioi/detail/study_threads.hpp"
+ #include "aioi/timing.hpp"
+ #include <algorithm>
+ #include <cassert>
+@@ -73,7 +74,12 @@
+     std::ostringstream out;out<<std::setprecision(17);
+     std::uint64_t exclusive=0;for(const auto& metric:phases_) exclusive+=metric.exclusive_ns;
+     out<<"{\"schema_version\":\"0.1.0\",\"kind\":\"opt_in_process_wall_profile\",\"enabled\":"<<(enabled_?"true":"false")
+-       <<",\"clock\":\"steady_clock\",\"threads\":1,\"scope\":\"all_generations_in_this_session\",\"units\":\"seconds\","
++       <<",\"clock\":\"steady_clock\",\"threads\":"<<detail::study_threads<<",\"parallel_levels\":"<<detail::parallel_levels<<",\"parallel_rows\":"<<detail::parallel_rows
++       <<",\"site_path_dispatches\":"<<detail::site_path_dispatches<<",\"site_path_rows\":"<<detail::site_path_rows
++       <<",\"fused_root_calls\":"<<detail::fused_root_calls<<",\"parallel_edge_profiles\":"<<detail::parallel_edge_profiles
++       <<",\"parallel_lu_tiles\":"<<detail::parallel_lu_tiles
++       <<",\"parallel_matrix_owners\":"<<detail::parallel_matrix_owners<<",\"copied_matrices\":"<<detail::copied_matrices
++       <<",\"reused_tip_rows\":"<<detail::reused_tip_rows<<",\"scope\":\"all_generations_in_this_session\",\"units\":\"seconds\","
+        <<"\"inclusive_times_overlap\":true,\"exclusive_sum_seconds\":"<<static_cast<double>(exclusive)*1e-9
+        <<",\"phases\":{";
+     for(std::size_t i=0;i<phase_names.size();++i) {
+--- a/src/reconciliation/undated.cpp
++++ b/src/reconciliation/undated.cpp
+@@ -1,3 +1,4 @@
++#include "aioi/detail/study_threads.hpp"
+ #include "aioi/reconciliation.hpp"
+ #include "aioi/timing.hpp"
+ #include "aioi/likelihood.hpp"
+@@ -885,7 +886,8 @@
+         levels[heights[id]].push_back(id);
+     }
+     std::vector<Inside> f(tree.nodes.size());ReconciliationScore score;
+-    constexpr std::size_t nodes_per_chunk=8;
++    const std::size_t nodes_per_chunk=detail::DenseLu::tile_width*
++        (p.n>=256 && !MemoryBudget::current()?detail::study_threads:1);
+     for(std::size_t start=0;start<levels[0].size();start+=nodes_per_chunk) {
+         const auto end=std::min(start+nodes_per_chunk,levels[0].size());std::vector<std::vector<double>> sources;
+         for(std::size_t k=start;k<end;++k) {
+--- a/src/search/nni.cpp
++++ b/src/search/nni.cpp
+@@ -1,3 +1,7 @@
++#include <bit>
++#include <cstdint>
++#include <cstdlib>
++#include <fstream>
+ #include "aioi/detail/cpu_budget.hpp"
+ #include "aioi/search.hpp"
+ #include "aioi/detail/mad_rooting.hpp"
+@@ -148,6 +152,11 @@
+ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
+     InsideCacheBudget inside_budget(options.inside_cache);
+     TimingScope timing(TimingPhase::search);
++    std::ofstream branch_trace;
++    if(const char* path=std::getenv("AIOI_STUDY_BRANCH_TRACE")) {
++        branch_trace.exceptions(std::ios::badbit|std::ios::failbit);
++        branch_trace.open(path,std::ios::binary|std::ios::app);
++    }
+     auto& seq=model.sequence;
+     if(!options.max_evaluations||!options.max_rounds) invalid("Search budgets must be positive");
+     if(options.topology_moves!="nni"&&options.topology_moves!="spr") unsupported("Topology moves must be nni or spr");
+@@ -318,6 +327,12 @@
+                     TimingScope verification_timing(TimingPhase::branch_coordinate_verify);
+                     seq.set_branch_length(current,id,best_length);JointScore verified;
+                     if(!evaluate(current,verified,&current_score)) {seq.set_branch_length(current,id,original);return false;}
++                    if(branch_trace.is_open()) {
++                        const std::array<std::uint64_t,4> event{static_cast<std::uint64_t>(id),
++                            std::bit_cast<std::uint64_t>(best_length),std::bit_cast<std::uint64_t>(verified.sequence),
++                            std::bit_cast<std::uint64_t>(verified.objective)};
++                        branch_trace.write(reinterpret_cast<const char*>(event.data()),sizeof(event));
++                    }
+                     if(std::isfinite(verified.objective)&&std::abs(verified.objective-best_objective)>1e-7) throw Error(ExitCode::numerical,"Edge likelihood failed full BEAGLE verification");
+                     if(verified.objective>current_score.objective+1e-8) {current_score=verified;++result.branch_updates;}
+                     else seq.set_branch_length(current,id,original);
+--- a/src/sequence/likelihood.cpp
++++ b/src/sequence/likelihood.cpp
+@@ -1,3 +1,5 @@
++#include <dispatch/dispatch.h>
++#include "aioi/detail/study_threads.hpp"
+ #include "aioi/likelihood.hpp"
+ #include "aioi/detail/codon.hpp"
+ #include "aioi/tree_update.hpp"
+@@ -46,6 +48,31 @@
+         out[j*N+i]=matrix[i*N+j];
+     return out;
+ }
++#if defined(__aarch64__) && defined(__apple_build_version__)
++// Project one child through its transition matrix. Contiguous lanes are
++// independent parent states. Each dot product visits child states in order.
++template<std::size_t N>
++std::array<double,N> project_child(const std::array<double,N*N>& transposed,
++                                   const double* partial, std::uint64_t tip_mask) {
++#pragma clang fp contract(off)
++    std::array<double,N> projected{};
++    if(std::has_single_bit(tip_mask)) {
++        const auto column=static_cast<std::size_t>(std::countr_zero(tip_mask))*N;
++        for(std::size_t i=0;i<N;++i) projected[i]=transposed[column+i]+0.0;
++    } else {
++        // The audited arm64 Release kernel rounds the products in full
++        // eight-state groups, then uses FMA for the remaining states.
++        // Preserve that contract while vectorizing the parent-state axis.
++        constexpr std::size_t rounded=N/8*8;
++        for(std::size_t j=0;j<rounded;++j)
++            for(std::size_t i=0;i<N;++i) projected[i]+=transposed[j*N+i]*partial[j];
++        for(std::size_t j=rounded;j<N;++j)
++            for(std::size_t i=0;i<N;++i) projected[i]=std::fma(transposed[j*N+i],partial[j],projected[i]);
++    }
++    return projected;
++}
++#endif
++
+ template<std::size_t N>
+ void native_inside_rows(double* out,double* scales,const double* a,const double* as,
+                         const double* c,const double* cs,const double* am,const double* cm,
+@@ -642,6 +669,14 @@
+     bool cache_transitions(const Substitution& model) const {
+         return incremental && (model.free_rate || model.states==20 || model.states==61) && !MemoryBudget::current();
+     }
++    void prepare_transition_factors() {
++        if(transition_factors.empty()) {
++            const auto n=substitution.states;
++            transition_factors.resize(n*n);
++            for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j)
++                transition_factors[i*n+j]=std::sqrt(substitution.frequencies[j]/substitution.frequencies[i]);
++        }
++    }
+     void copy_transition(double length,std::span<double> destination) {
+         if(!cache_transitions(substitution) || !(length>=0 && std::isfinite(length))) {
+             const auto matrix=substitution.transition(length);
+@@ -670,12 +705,7 @@
+         }
+         auto* cached=transition_cache.data()+slot*width;
+         if(transition_keys[slot]!=key) {
+-            if(transition_factors.empty()) {
+-                const auto n=substitution.states;
+-                transition_factors.resize(width);
+-                for(std::size_t i=0;i<n;++i) for(std::size_t j=0;j<n;++j)
+-                    transition_factors[i*n+j]=std::sqrt(substitution.frequencies[j]/substitution.frequencies[i]);
+-            }
++            prepare_transition_factors();
+             const auto matrix=transition_matrix(substitution,length,transition_factors);
+             std::copy(matrix.begin(),matrix.end(),cached);
+             transition_keys[slot]=key;
+@@ -692,6 +722,7 @@
+     std::vector<Key> native_representative_keys;
+     std::vector<std::uint64_t> native_representative_tokens;
+     std::vector<unsigned char> native_tip_rows;
++    std::vector<std::size_t> compact_taxon;
+     bool native_layout_valid=false;
+     bool compact_tip(NodeId id) const {
+         return compact_native_tips&&native_tip_rows[id];
+@@ -789,9 +820,74 @@
+             if(!node_tokens[id]||dependencies[id]!=key) {dependencies[id]=key;node_tokens[id]=fresh_token();}
+         }
+     }
++    // Matrices for equal branch lengths and a common substitution are identical.
++    // Write one native slot for each distinct length, then copy only after all
++    // producers finish. Small branch updates retain the existing transition cache.
++    void prepare_matrix_batch(const Tree& tree,std::span<const NodeId> order) {
++        std::vector<NodeId> dirty;
++        for(auto id:order) if(id!=tree.root && native_lengths[id]!=tree.nodes[id].length.value_or(.1))
++            dirty.push_back(id);
++        if(dirty.empty()) return;
++        const auto cats=substitution.rates.size(),width=substitution.states*substitution.states;
++        std::unordered_map<std::uint64_t,NodeId> owners;
++        std::vector<NodeId> unique;
++        std::vector<std::pair<NodeId,NodeId>> copies;
++        for(auto id:dirty) {
++            const auto length=tree.nodes[id].length.value_or(.1);
++            const auto key=std::bit_cast<std::uint64_t>(length);
++            auto [it,inserted]=owners.emplace(key,id);
++            if(inserted) unique.push_back(id);
++            else copies.emplace_back(id,it->second);
++        }
++        const auto lanes=detail::study_threads;
++        if(lanes==1 || unique.size()<lanes*2) {
++            for(auto id:unique) for(std::size_t cat=0;cat<cats;++cat)
++                copy_transition(tree.nodes[id].length.value_or(.1)*substitution.rates[cat],
++                                native_matrices[id].subspan(cat*width,width));
++        } else {
++            prepare_transition_factors();
++            detail::parallel_lanes(lanes,[&](std::size_t lane) {
++                for(auto i=unique.size()*lane/lanes;i<unique.size()*(lane+1)/lanes;++i) {
++                    const auto id=unique[i];
++                    for(std::size_t cat=0;cat<cats;++cat) {
++                        const auto matrix=transition_matrix(substitution,tree.nodes[id].length.value_or(.1)*substitution.rates[cat],transition_factors);
++                        std::copy(matrix.begin(),matrix.end(),native_matrices[id].data()+cat*width);
++                    }
++                }
++            });
++            detail::parallel_matrix_owners+=unique.size();
++        }
++        auto copy=[&](std::size_t begin,std::size_t end) {
++            for(auto i=begin;i<end;++i) {
++                const auto [to,from]=copies[i];
++                std::copy(native_matrices[from].begin(),native_matrices[from].end(),native_matrices[to].begin());
++            }
++        };
++        if(lanes>1 && copies.size()>=64)
++            detail::parallel_lanes(lanes,[&](std::size_t lane) {copy(copies.size()*lane/lanes,copies.size()*(lane+1)/lanes);});
++        else copy(0,copies.size());
++        for(auto id:dirty) native_lengths[id]=tree.nodes[id].length.value_or(.1);
++        timing_count(TimingCounter::native_matrices,dirty.size());
++        detail::copied_matrices+=copies.size();
++    }
++    double root_site_mixture(NodeId root,std::size_t site,std::span<const double> log_weights) const {
++        const auto& s=substitution;
++        const auto cats=s.rates.size();
++        const auto values=native_partials[root],scales=native_scales[root];
++        const bool root_tip=compact_tip(root);
++        double mixture=-std::numeric_limits<double>::infinity();
++        for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
++            const auto k=site*cats+cat,offset=(root_tip?site:k)*s.states;double probability=0;
++            for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
++            if(probability>0) mixture=logadd(mixture,log_weights[cat]+std::log(probability)+scales[k]);
++        }
++        return mixture;
++    }
+     // Zero-rate categories have identity transitions, with unchanged positive
+     // state products, normalization and log-scale addition order.
+-    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr) {
++    void prepare_native(const Tree& tree,const std::span<const NodeId>* candidate_order=nullptr,
++                        bool rescore_branch=false,std::vector<double>* site_mixtures=nullptr,
++                        std::span<const double> log_weights={}) {
+         TimingScope timing(TimingPhase::native_prepare);
+         if(const auto* budget=MemoryBudget::current()) budget->check();
+         const auto n=tree.nodes.size(),cats=substitution.rates.size(),sites=patterns.masks.size();
+@@ -838,6 +934,9 @@
+                 partial_offset+=width;
+                 if(!tip) scale_offset+=scale_width;
+             }
++            compact_taxon.clear();
++            if(compact_native_tips && shared_root && substitution.free_rate && !MemoryBudget::current())
++                compact_taxon.assign(n,std::numeric_limits<std::size_t>::max());
+             native_representatives.assign(n,{});
+             native_representative_keys.assign(n,{});
+             native_representative_tokens.assign(n,0);
+@@ -851,76 +950,68 @@
+         }
+         const std::span<const NodeId> order=candidate_order?*candidate_order:frontier?std::span<const NodeId>(native_dirty):std::span<const NodeId>(native_order);keys(tree,order);
+         timing_count(candidate_order?TimingCounter::sequence_candidate_rows:frontier?TimingCounter::sequence_branch_rows:TimingCounter::sequence_checked_rows,order.size());
+-        for(auto id:order) {
++        const bool dna_repeats=shared_root && substitution.states==4 && substitution.free_rate && !MemoryBudget::current();
++        const bool use_repeats=(dna_repeats || substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
++        // Metadata, matrix caches, equivalence classes and their generations are
++        // updated by the caller. Only independent row arithmetic runs on workers.
++        // Each lane owns a contiguous band for the whole dirty path. A duplicate
++        // whose representative belongs to another band is recomputed from its
++        // children in the same band, so lanes never read another lane's output.
++        auto compute_sites=[&](NodeId id,std::size_t first,std::size_t last) {
+             const auto& node=tree.nodes[id];
+-            if(id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
+-                timing_count(TimingCounter::native_matrices);
+-                const auto width=substitution.states*substitution.states;
+-                for(std::size_t cat=0;cat<substitution.rates.size();++cat)
+-                    copy_transition(node.length.value_or(.1)*substitution.rates[cat],native_matrices[id].subspan(cat*width,width));
+-                native_lengths[id]=node.length.value_or(.1);
+-            }
+-            if(incremental&&native_keys[id]==node_tokens[id]) continue;
+-            timing_count(TimingCounter::native_partials);
+             auto values=native_partials[id];auto scales=native_scales[id];
+-            auto& representatives=native_representatives[id];
+-            const bool dna_repeats=shared_root && substitution.states==4 && substitution.free_rate && !MemoryBudget::current();
+-            const bool use_repeats=(dna_repeats || substitution.states==20 || (substitution.states==61 && !MemoryBudget::current())) && sites>=64;
+-            Key repeat_key{};
+-            if(use_repeats) {
+-                if(node.leaf()) repeat_key={0,dependencies[id][1],0,0,0};
+-                else repeat_key={1,native_representative_tokens[node.children[0]],native_representative_tokens[node.children[1]],0,0};
+-            }
+-            if(use_repeats && (!native_representative_tokens[id] || native_representative_keys[id]!=repeat_key)) {
+-            representatives.resize(sites);
+-            if(node.leaf()) {
+-                std::unordered_map<std::uint64_t,std::size_t> first;
+-                first.reserve(std::min(sites,std::size_t{256}));
+-                for(std::size_t site=0;site<sites;++site) {
+-                    auto [it,added]=first.emplace(patterns.masks[site][dependencies[id][1]],site);
+-                    representatives[site]=it->second;
+-                }
+-            } else {
++            const auto& representatives=native_representatives[id];
++#if defined(__aarch64__) && defined(__apple_build_version__)
++            if(shared_root && substitution.free_rate && !MemoryBudget::current() && !node.leaf() &&
++               (substitution.states==4 || substitution.states==20)) {
++                if(node.children.size()!=2) unsupported("Edge likelihood requires binary tree");
+                 const auto a=node.children[0],b=node.children[1];
+-                struct Pair {
+-                    std::size_t a,b;
+-                    bool operator==(const Pair&) const = default;
+-                };
+-                struct Hash {
+-                    std::size_t operator()(const Pair& p) const noexcept {
+-                        return p.a^(p.b+std::size_t{0x9e3779b9}+(p.a<<6)+(p.a>>2));
++                const bool a_leaf=tree.nodes[a].leaf(),b_leaf=tree.nodes[b].leaf();
++                const bool a_compact=compact_tip(a),b_compact=compact_tip(b);
++                const auto project_sites=[&]<std::size_t N>() {
++                    for(std::size_t cat=0;cat<cats;++cat) {
++                        const bool identity=substitution.rates[cat]==0;
++                        std::array<double,N*N> at,bt;
++                        if(!identity) {
++                            at=transpose_native<N>(native_matrices[a].data()+cat*N*N);
++                            bt=transpose_native<N>(native_matrices[b].data()+cat*N*N);
++                        }
++                        for(std::size_t site=first;site<last;++site) {
++                            const auto k=site*cats+cat;
++                            auto* dest=values.data()+k*N;
++                            if(use_repeats && representatives[site]>=first && representatives[site]!=site) {
++                                const auto source=representatives[site]*cats+cat;
++                                std::copy_n(values.data()+source*N,N,dest);
++                                scales[k]=scales[source];
++                                continue;
++                            }
++                            const auto* left=native_partials[a].data()+(a_compact?site:k)*N;
++                            const auto* right=native_partials[b].data()+(b_compact?site:k)*N;
++                            scales[k]=native_scales[a][k]+native_scales[b][k];
++                            if(identity) {
++                                for(std::size_t i=0;i<N;++i) dest[i]=left[i]*right[i];
++                            } else {
++                                const auto x=project_child<N>(at,left,a_leaf?patterns.masks[site][dependencies[a][1]]:0);
++                                const auto y=project_child<N>(bt,right,b_leaf?patterns.masks[site][dependencies[b][1]]:0);
++                                for(std::size_t i=0;i<N;++i) dest[i]=x[i]*y[i];
++                            }
++                            double maximum=0;
++                            for(std::size_t i=0;i<N;++i) maximum=std::max(maximum,dest[i]);
++                            if(maximum>0) {
++                                for(std::size_t i=0;i<N;++i) dest[i]/=maximum;
++                                scales[k]+=std::log(maximum);
++                            } else scales[k]=-std::numeric_limits<double>::infinity();
++                        }
+                     }
+                 };
+-                std::unordered_map<Pair,std::size_t,Hash> first;
+-                first.reserve(sites);
+-                for(std::size_t site=0;site<sites;++site) {
+-                    auto [it,added]=first.emplace(Pair{native_representatives[a][site],native_representatives[b][site]},site);
+-                    representatives[site]=it->second;
+-                }
+-            }
+-            // Repeat classes depend on masks/topology, not lengths or model.
+-            native_representative_keys[id]=repeat_key;
+-            native_representative_tokens[id]=fresh_token();
+-            }
+-            if(compact_tip(id)) {
+-                const auto states=substitution.states;
+-                const auto taxon=dependencies[id][1];
+-                for(std::size_t site=0;site<sites;++site) {
+-                    const auto mask=patterns.masks[site][taxon];
+-                    for(unsigned state=0;state<states;++state)
+-                        values[site*states+state]=(mask&(std::uint64_t{1}<<state))?1:0;
+-                }
+-                native_keys[id]=node_tokens[id];
+-                continue;
+-            }
+-            // Internal rows write every state and set each scale from the
+-            // children, including rows copied from a site representative.
+-            // Expanded tips also overwrite every state, with zero log scales.
+-            if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
+-            if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
+-            for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
++                if(substitution.states==4) project_sites.template operator()<4>();
++                else project_sites.template operator()<20>();
++                return;
++            }
++#endif
++            for(std::size_t site=first;site<last;++site) for(std::size_t cat=0;cat<cats;++cat) {
+                 const auto k=site*cats+cat,offset=k*substitution.states;
+-                if(use_repeats && representatives[site]!=site) {
++                if(use_repeats && representatives[site]>=first && representatives[site]!=site) {
+                     const auto source=representatives[site]*cats+cat;
+                     std::copy_n(values.data()+source*substitution.states,substitution.states,values.data()+offset);scales[k]=scales[source];continue;
+                 }
+@@ -953,6 +1044,29 @@
+                     if(maximum>0) {for(unsigned i=0;i<substitution.states;++i) values[offset+i]/=maximum;scales[k]+=std::log(maximum);}else scales[k]=-std::numeric_limits<double>::infinity();
+                 }
+             }
++        };
++        auto compute_row=[&](NodeId id) {
++            const auto& node=tree.nodes[id];
++            auto values=native_partials[id];auto scales=native_scales[id];
++            const auto& representatives=native_representatives[id];
++            if(compact_tip(id)) {
++                const auto states=substitution.states;
++                const auto taxon=dependencies[id][1];
++                for(std::size_t site=0;site<sites;++site) {
++                    const auto mask=patterns.masks[site][taxon];
++                    for(unsigned state=0;state<states;++state)
++                        values[site*states+state]=(mask&(std::uint64_t{1}<<state))?1:0;
++                }
++                if(!compact_taxon.empty()) compact_taxon[id]=taxon;
++                native_keys[id]=node_tokens[id];
++                return;
++            }
++            // Internal rows write every state and set each scale from the
++            // children, including rows copied from a site representative.
++            // Expanded tips also overwrite every state, with zero log scales.
++            if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
++            if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
++                compute_sites(id,0,sites);
+             } else {
+             if(node.leaf()) {
+                 for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
+@@ -978,6 +1092,109 @@
+             }
+             }
+             native_keys[id]=node_tokens[id];
++        };
++        const bool site_batch=rescore_branch && frontier && !candidate_order && !order.empty()
++            && detail::study_threads>1 && !native_fixed_rows && shared_root && substitution.free_rate
++            && (substitution.states==4 || substitution.states==20) && !MemoryBudget::current() && sites>=128;
++        std::vector<NodeId> site_rows;
++        if(site_batch) site_rows.reserve(order.size());
++        const bool batch=!site_batch && detail::study_threads>1 && shared_root && substitution.free_rate &&
++            !MemoryBudget::current() && order.size()>=256;
++        const bool matrix_batch=shared_root && substitution.free_rate && (substitution.states==4 || substitution.states==20)
++            && !MemoryBudget::current() && order.size()>=256;
++        if(matrix_batch) prepare_matrix_batch(tree,order);
++        std::vector<unsigned> depth;
++        std::vector<std::vector<NodeId>> levels;
++        for(auto id:order) {
++            const auto& node=tree.nodes[id];
++            if(!matrix_batch && id!=tree.root&&native_lengths[id]!=node.length.value_or(.1)) {
++                timing_count(TimingCounter::native_matrices);
++                const auto width=substitution.states*substitution.states;
++                for(std::size_t cat=0;cat<substitution.rates.size();++cat)
++                    copy_transition(node.length.value_or(.1)*substitution.rates[cat],native_matrices[id].subspan(cat*width,width));
++                native_lengths[id]=node.length.value_or(.1);
++            }
++            if(incremental&&native_keys[id]==node_tokens[id]) continue;
++            timing_count(TimingCounter::native_partials);
++            auto& representatives=native_representatives[id];
++            Key repeat_key{};
++            if(use_repeats) {
++                if(node.leaf()) repeat_key={0,dependencies[id][1],0,0,0};
++                else repeat_key={1,native_representative_tokens[node.children[0]],native_representative_tokens[node.children[1]],0,0};
++            }
++            if(use_repeats && (!native_representative_tokens[id] || native_representative_keys[id]!=repeat_key)) {
++            representatives.resize(sites);
++            if(node.leaf()) {
++                std::unordered_map<std::uint64_t,std::size_t> first;
++                first.reserve(std::min(sites,std::size_t{256}));
++                for(std::size_t site=0;site<sites;++site) {
++                    auto [it,added]=first.emplace(patterns.masks[site][dependencies[id][1]],site);
++                    representatives[site]=it->second;
++                }
++            } else {
++                const auto a=node.children[0],b=node.children[1];
++                struct Pair {
++                    std::size_t a,b;
++                    bool operator==(const Pair&) const = default;
++                };
++                struct Hash {
++                    std::size_t operator()(const Pair& p) const noexcept {
++                        return p.a^(p.b+std::size_t{0x9e3779b9}+(p.a<<6)+(p.a>>2));
++                    }
++                };
++                std::unordered_map<Pair,std::size_t,Hash> first;
++                first.reserve(sites);
++                for(std::size_t site=0;site<sites;++site) {
++                    auto [it,added]=first.emplace(Pair{native_representatives[a][site],native_representatives[b][site]},site);
++                    representatives[site]=it->second;
++                }
++            }
++            // Repeat classes depend on masks/topology, not lengths or model.
++            native_representative_keys[id]=repeat_key;
++            native_representative_tokens[id]=fresh_token();
++            }
++            if(compact_tip(id) && !compact_taxon.empty() && compact_taxon[id]==dependencies[id][1]) {
++                native_keys[id]=node_tokens[id];
++                ++detail::reused_tip_rows;
++                continue;
++            }
++            if(site_batch && !node.leaf()) {site_rows.push_back(id);continue;}
++            if(!batch) {compute_row(id);continue;}
++            if(depth.empty()) depth.resize(n);
++            unsigned level=0;
++            for(auto child:node.children) level=std::max(level,depth[child]+1);
++            depth[id]=level;
++            if(level>=levels.size()) levels.resize(level+1);
++            levels[level].push_back(id);
++        }
++        if(!site_rows.empty()) {
++            const auto lanes=static_cast<std::size_t>(detail::study_threads);
++            site_mixtures->resize(sites);
++            detail::parallel_lanes(lanes,[&](std::size_t lane) {
++                const auto begin=sites*lane/lanes,end=sites*(lane+1)/lanes;
++                for(auto id:site_rows) compute_sites(id,begin,end);
++                for(auto site=begin;site<end;++site)
++                    (*site_mixtures)[site]=root_site_mixture(tree.root,site,log_weights);
++            });
++            ++detail::fused_root_calls;
++            for(auto id:site_rows) native_keys[id]=node_tokens[id];
++            ++detail::site_path_dispatches;
++            detail::site_path_rows+=site_rows.size();
++        }
++        for(const auto& rows:levels) {
++            if(rows.size()<2) {if(!rows.empty()) compute_row(rows.front());continue;}
++            const auto lanes=std::min<std::size_t>(detail::study_threads,rows.size());
++            ++detail::parallel_levels;detail::parallel_rows+=rows.size();
++            std::array<std::exception_ptr,8> failures{};
++            auto work=[&](std::size_t lane) {
++                try {
++                    for(auto j=rows.size()*lane/lanes;j<rows.size()*(lane+1)/lanes;++j)
++                        compute_row(rows[j]);
++                } catch(...) { failures[lane]=std::current_exception(); }
++            };
++            dispatch_apply_f(lanes,dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),&work,
++                [](void* ctx,std::size_t lane) {(*static_cast<decltype(work)*>(ctx))(lane);});
++            for(const auto& failure:failures) if(failure) std::rethrow_exception(failure);
+         }
+         if(branch_matches(tree)) {native_branch_ready=true;clean_branch(native_dirty,native_marked);}
+     }
+@@ -1104,6 +1321,7 @@
+                 std::fill(worker.node_tokens.begin(),worker.node_tokens.end(),0);
+                 std::fill(worker.native_keys.begin(),worker.native_keys.end(),0);
+                 std::fill(worker.beagle_keys.begin(),worker.beagle_keys.end(),0);
++                std::fill(worker.compact_taxon.begin(),worker.compact_taxon.end(),std::numeric_limits<std::size_t>::max());
+                 std::fill(worker.native_representative_tokens.begin(),worker.native_representative_tokens.end(),0);
+                 for(auto* messages:{&worker.incoming,&worker.outgoing})
+                     for(auto& message:*messages) {message.key={};message.token=0;}
+@@ -1183,7 +1401,7 @@
+         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
+         drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
+         drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);
+-        drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
++        drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);drop(compact_taxon);
+         drop(incoming);drop(outgoing);
+         drop(branch_rank);drop(native_dirty);drop(beagle_dirty);drop(native_marked);drop(beagle_marked);
+     }
+@@ -1302,61 +1520,69 @@
+         for(auto child:path) {impl_->sibling_message(tree,child);impl_->propagated_message(tree,child);}
+         impl_->sibling_message(tree,edge);
+     }
+-    for(std::size_t site=0;site<count;++site) {
+-        for(std::size_t cat=0;cat<categories;++cat) {
+-            const auto k=site*categories+cat,offset=k*n,inside_offset=(edge_tip?site:k)*n;
+-            const auto& matrices=impl_->native_matrices;
+-            const auto& partial=impl_->native_partials;
+-            const auto& scales=impl_->native_scales;
+-            std::array<double,61> recomputed{};const double* outside=nullptr;double log_scale=0;NodeId parent=tree.root;
+-            if(impl_->incremental) {
+-                // Messages stay immutable while this profile is assembled. Read
+-                // their state values directly instead of allocating per pattern.
+-                const auto& message=impl_->outgoing[edge];outside=message.values.data()+offset;log_scale=message.scales[k];
+-            } else std::copy_n(s.frequencies.data(),n,recomputed.data());
+-            auto through_sibling=[&](NodeId child) {
+-                const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
+-                const auto sibling_offset=(impl_->compact_tip(sibling)?site:k)*n;
+-                for(unsigned i=0;i<n;++i) {double value=0;for(unsigned j=0;j<n;++j) value+=matrices[sibling][cat*(n*n)+i*n+j]*partial[sibling][sibling_offset+j];recomputed[i]*=value;}
+-                log_scale+=scales[sibling][k]+normalize(recomputed.data());
+-            };
+-            if(!impl_->incremental) for(auto child:path) {
+-                through_sibling(child);std::array<double,61> next{};for(unsigned j=0;j<n;++j) for(unsigned i=0;i<n;++i) next[j]+=recomputed[i]*matrices[child][cat*(n*n)+i*n+j];
+-                recomputed=std::move(next);log_scale+=normalize(recomputed.data());parent=child;
+-            }
+-            if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
+-            profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
+-            for(unsigned i=0;i<n;++i) {profile.inside[offset+i]=partial[edge][inside_offset+i];profile.outside[offset+i]=outside[i];}
+-            std::size_t observed=n;
+-            if(observed_leaf) {
+-                const auto mask=patterns.masks[site][impl_->dependencies[edge][1]];
+-                if(std::has_single_bit(mask)) observed=static_cast<std::size_t>(std::countr_zero(mask));
+-            }
+-            if(observed<n) {
+-                // The native leaf vector is exactly one-hot. Adding positive
+-                // zero preserves the old dot product's signed-zero result.
+-                for(unsigned k=0;k<n;++k) {
+-                    double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
+-                    profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);
++    auto project=[&](std::size_t begin,std::size_t end) {
++        for(std::size_t site=begin;site<end;++site) {
++            for(std::size_t cat=0;cat<categories;++cat) {
++                const auto k=site*categories+cat,offset=k*n,inside_offset=(edge_tip?site:k)*n;
++                const auto& matrices=impl_->native_matrices;
++                const auto& partial=impl_->native_partials;
++                const auto& scales=impl_->native_scales;
++                std::array<double,61> recomputed{};const double* outside=nullptr;double log_scale=0;NodeId parent=tree.root;
++                if(impl_->incremental) {
++                    // Messages stay immutable while this profile is assembled. Read
++                    // their state values directly instead of allocating per pattern.
++                    const auto& message=impl_->outgoing[edge];outside=message.values.data()+offset;log_scale=message.scales[k];
++                } else std::copy_n(s.frequencies.data(),n,recomputed.data());
++                auto through_sibling=[&](NodeId child) {
++                    const auto sibling=tree.nodes[parent].children[tree.nodes[parent].children[0]==child?1:0];
++                    const auto sibling_offset=(impl_->compact_tip(sibling)?site:k)*n;
++                    for(unsigned i=0;i<n;++i) {double value=0;for(unsigned j=0;j<n;++j) value+=matrices[sibling][cat*(n*n)+i*n+j]*partial[sibling][sibling_offset+j];recomputed[i]*=value;}
++                    log_scale+=scales[sibling][k]+normalize(recomputed.data());
++                };
++                if(!impl_->incremental) for(auto child:path) {
++                    through_sibling(child);std::array<double,61> next{};for(unsigned j=0;j<n;++j) for(unsigned i=0;i<n;++i) next[j]+=recomputed[i]*matrices[child][cat*(n*n)+i*n+j];
++                    recomputed=std::move(next);log_scale+=normalize(recomputed.data());parent=child;
+                 }
+-            } else {
+-            if(n==20&&!native_fixed_rows) {
+-                // The portable AA path uses contiguous basis rows with unchanged sums.
+-                std::array<double,20> projected_left{},projected_right{};
+-                for(unsigned i=0;i<20;++i) for(unsigned k=0;k<20;++k) {
+-                    projected_left[k]+=outside[i]*left_basis[i*20+k];
+-                    projected_right[k]+=partial[edge][inside_offset+i]*right_basis[i*20+k];
++                if(!impl_->incremental) {through_sibling(edge);outside=recomputed.data();}
++                profile.log_scales[site*categories+cat]=log_scale+scales[edge][k];
++                for(unsigned i=0;i<n;++i) {profile.inside[offset+i]=partial[edge][inside_offset+i];profile.outside[offset+i]=outside[i];}
++                std::size_t observed=n;
++                if(observed_leaf) {
++                    const auto mask=patterns.masks[site][impl_->dependencies[edge][1]];
++                    if(std::has_single_bit(mask)) observed=static_cast<std::size_t>(std::countr_zero(mask));
+                 }
+-                for(unsigned k=0;k<20;++k) profile.coefficients[offset+k]=projected_left[k]*projected_right[k];
+-            } else {
+-                for(unsigned k=0;k<n;++k) {
+-                    double left=0,right=0;for(unsigned i=0;i<n;++i) {left+=outside[i]*left_basis[i*n+k];right+=partial[edge][inside_offset+i]*right_basis[i*n+k];}
+-                    profile.coefficients[offset+k]=left*right;
++                if(observed<n) {
++                    // The native leaf vector is exactly one-hot. Adding positive
++                    // zero preserves the old dot product's signed-zero result.
++                    for(unsigned k=0;k<n;++k) {
++                        double left=0;for(unsigned i=0;i<n;++i) left+=outside[i]*left_basis[i*n+k];
++                        profile.coefficients[offset+k]=left*(right_basis[observed*n+k]+0.0);
++                    }
++                } else {
++                if(n==20&&!native_fixed_rows) {
++                    // The portable AA path uses contiguous basis rows with unchanged sums.
++                    std::array<double,20> projected_left{},projected_right{};
++                    for(unsigned i=0;i<20;++i) for(unsigned k=0;k<20;++k) {
++                        projected_left[k]+=outside[i]*left_basis[i*20+k];
++                        projected_right[k]+=partial[edge][inside_offset+i]*right_basis[i*20+k];
++                    }
++                    for(unsigned k=0;k<20;++k) profile.coefficients[offset+k]=projected_left[k]*projected_right[k];
++                } else {
++                    for(unsigned k=0;k<n;++k) {
++                        double left=0,right=0;for(unsigned i=0;i<n;++i) {left+=outside[i]*left_basis[i*n+k];right+=partial[edge][inside_offset+i]*right_basis[i*n+k];}
++                        profile.coefficients[offset+k]=left*right;
++                    }
+                 }
+-            }
+-            }
+-        }
+-    }
++                }
++            }
++        }
++    };
++    if(detail::study_threads>1 && impl_->shared_root && s.free_rate && (n==4 || n==20) &&
++       count>=128 && !MemoryBudget::current()) {
++        const auto lanes=detail::study_threads;
++        detail::parallel_lanes(lanes,[&](std::size_t lane) {project(count*lane/lanes,count*(lane+1)/lanes);});
++        ++detail::parallel_edge_profiles;
++    } else project(0,count);
+     outside_timing.finish();
+     if(impl_->incremental) profile.prepare_mixture();
+     else {profile.mixture_centers.clear();profile.category_scales.clear();}
+@@ -1535,21 +1761,18 @@
+         // The search and edge profiles own one scaled pruning workspace.
+         // Nonincremental final verification below uses fresh full BEAGLE
+         // partials and scaling independently of this native arithmetic.
+-        impl_->prepare_native(tree,consecutive?&changed:nullptr);
+-        const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
+-        const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
+-        const bool root_tip=impl_->compact_tip(tree.root);
+-        std::vector<double> log_weights(cats);
+-        for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) log_weights[cat]=std::log(s.weights[cat]);
++        const auto& s=impl_->substitution;
++        const auto sites=impl_->patterns.masks.size();
++        std::vector<double> log_weights(s.rates.size());
++        for(std::size_t cat=0;cat<s.weights.size();++cat) if(s.weights[cat]>0) log_weights[cat]=std::log(s.weights[cat]);
++        std::vector<double> site_mixtures;
++        impl_->prepare_native(tree,consecutive?&changed:nullptr,!view && impl_->branch_matches(tree),&site_mixtures,log_weights);
+         double result=ordered_accumulator?*ordered_accumulator:0;
+-        for(std::size_t site=0;site<sites;++site) {
+-            double mixture=-std::numeric_limits<double>::infinity();
+-            for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
+-                const auto k=site*cats+cat,offset=(root_tip?site:k)*s.states;double probability=0;
+-                for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
+-                if(probability>0) mixture=logadd(mixture,log_weights[cat]+std::log(probability)+scales[k]);
+-            }
+-            result+=impl_->patterns.weights[site]*mixture;
++        if(site_mixtures.empty()) {
++            for(std::size_t site=0;site<sites;++site)
++                result+=impl_->patterns.weights[site]*impl_->root_site_mixture(tree.root,site,log_weights);
++        } else {
++            for(std::size_t site=0;site<sites;++site) result+=impl_->patterns.weights[site]*site_mixtures[site];
+         }
+         if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
+         if(ordered_accumulator) *ordered_accumulator=result;

@@ -43,3 +43,17 @@ or parameter trials. The 15, 30, 60 and 120 second checkpoints of a medium
 case come from a single fit. The status, exit code and wall timeout distinguish
 a verified partial fit, an unscored receipt, or a missing result. Child CPU and
 peak RSS come from wait4. Child CPU includes final verification and output.
+
+The [within-family threading study](../../docs/validation/thread-scaling-r4-20261122/README.md)
+contains the experimental patch and commands for fixed-work, fixed-CPU and
+fixed-tree comparisons on these inputs.
+
+The [branch-rescoring experiment](../../docs/validation/branch-site-rescore-20261122/README.md)
+compares four workers before and after splitting branch rescoring by site
+pattern and checks the binary likelihood trace against one worker.
+
+The [R4 parallel efficiency study](../../docs/validation/parallel-r4-efficiency-20261122/README.md)
+compares the preceding and revised binaries at one and four workers and
+checks scaling to eight. Its cumulative patch applies to the base commit.
+
+The [large-family pruning comparison](../../docs/validation/r4-pruning-kernels-20261122/README.md) includes standard single-worker LG+R4 builds and matched four-worker GTR+R4 and LG+R4 trials.

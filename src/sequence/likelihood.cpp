@@ -30,8 +30,8 @@ namespace aioi {
 namespace {
 
 // The x86 baseline preserves the same arithmetic after loop interchange.
-// The ARM20-state prototype changed floating-point bits; retain the original
-// audited arithmetic until a separate exact-order ARM implementation passes.
+// Other targets retain the scalar outside messages. Large FreeRate protein
+// inside messages on Apple arm64 have their own ordered kernel below.
 #if defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))
 constexpr bool native_fixed_rows=true;
 #else
@@ -46,7 +46,7 @@ std::array<double,N*N> transpose_native(const double* matrix) {
         out[j*N+i]=matrix[i*N+j];
     return out;
 }
-template<std::size_t N>
+template<std::size_t N,bool arm_protein=false>
 void native_inside_rows(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives,
@@ -69,8 +69,33 @@ void native_inside_rows(double* out,double* scales,const double* a,const double*
             }
         } else {
             std::array<double,N> x{},y{};
-            for(std::size_t j=0;j<N;++j) for(std::size_t i=0;i<N;++i) {
-                x[i]+=at[j*N+i]*a[a_offset+j];y[i]+=ct[j*N+i]*c[c_offset+j];
+            if constexpr(arm_protein) {
+                // Match the arm64 Release reduction: the vectorized prefix
+                // rounds each product; the four scalar tail terms use FMA.
+                // Each parent state still sums child states in ascending order.
+#ifdef __clang__
+#pragma clang fp contract(off)
+#endif
+                static_assert(N==20);
+#if defined(__apple_build_version__)
+                // UBSan bounds checks keep the original reduction scalar;
+                // that build fuses all 20 multiply-adds.
+                constexpr std::size_t rounded_prefix=__has_feature(undefined_behavior_sanitizer)?0:16;
+#else
+                constexpr std::size_t rounded_prefix=16;
+#endif
+                for(std::size_t j=0;j<rounded_prefix;++j) for(std::size_t i=0;i<N;++i) {
+                    x[i]+=at[j*N+i]*a[a_offset+j];
+                    y[i]+=ct[j*N+i]*c[c_offset+j];
+                }
+                for(std::size_t j=rounded_prefix;j<N;++j) for(std::size_t i=0;i<N;++i) {
+                    x[i]=std::fma(at[j*N+i],a[a_offset+j],x[i]);
+                    y[i]=std::fma(ct[j*N+i],c[c_offset+j],y[i]);
+                }
+            } else {
+                for(std::size_t j=0;j<N;++j) for(std::size_t i=0;i<N;++i) {
+                    x[i]+=at[j*N+i]*a[a_offset+j];y[i]+=ct[j*N+i]*c[c_offset+j];
+                }
             }
             for(std::size_t i=0;i<N;++i) {out[offset+i]=x[i]*y[i];maximum=std::max(maximum,out[offset+i]);}
         }
@@ -917,6 +942,23 @@ struct SequenceLikelihood::Impl {
             // children, including rows copied from a site representative.
             // Expanded tips also overwrite every state, with zero log scales.
             if(node.leaf()) std::fill(scales.begin(),scales.end(),0.0);
+#if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__ == 21 && defined(NDEBUG) && defined(__OPTIMIZE__)
+            // Leave the observed two-tip shortcut in charge of cherries.
+            if(shared_root && substitution.free_rate && substitution.states==20 &&
+               !MemoryBudget::current() && node.children.size()==2 &&
+               !(tree.nodes[node.children[0]].leaf() && tree.nodes[node.children[1]].leaf())) {
+                const auto a=node.children[0],c=node.children[1];
+                for(std::size_t cat=0;cat<cats;++cat)
+                    native_inside_rows<20,true>(values.data(),scales.data(),
+                        native_partials[a].data(),native_scales[a].data(),
+                        native_partials[c].data(),native_scales[c].data(),
+                        native_matrices[a].data()+cat*400,native_matrices[c].data()+cat*400,
+                        sites,cats,cat,substitution.rates[cat]==0,use_repeats?representatives.data():nullptr,
+                        compact_tip(a),compact_tip(c));
+                native_keys[id]=node_tokens[id];
+                continue;
+            }
+#endif
             if(!native_fixed_rows || (substitution.states!=4 && substitution.states!=20)) {
             for(std::size_t site=0;site<sites;++site) for(std::size_t cat=0;cat<cats;++cat) {
                 const auto k=site*cats+cat,offset=k*substitution.states;

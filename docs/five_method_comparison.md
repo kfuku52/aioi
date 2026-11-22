@@ -1,3 +1,85 @@
+## Normal and experimental R4 kernel controls (2026-11-22)
+
+Each executable completed all 560 registered fits on 112 JC inputs from 20 families. Each method used one worker, nominal SPR radius five and a 60-second wall ceiling. Aioi used limits of 500,000 evaluations and 100 rounds. There were zero partial, failed, missing or timed-out fits in either suite. Both inventories and all 560 final trees, objectives and accuracy metrics per suite were independently checked against the preceding parallel R4 run. All 336 applicable aioi parameter, evaluation-count and stop-reason records per suite matched. Wall times and RSS are family-balanced.
+
+All 560 timings in the prototype suite were fresh on 2026-11-22. The normal-build suite reused 224 exact-key records from that same day's prototype suite after inventory verification. The runs shared the Apple M2 Max with other validation tasks. The separate R4 throughput timings ran sequentially.
+
+| Method | Success / partial / other per suite | Stock reused (old) | Prototype reused (old) | RF | Quartet error | Stock wall s | Prototype wall s | Stock peak MiB | Prototype peak MiB | Eta MAE |
+|---|---|---|---|---|---|---|---|---|---|---|
+| GeneRax_DL | 112 / 0 / 0 | 112 (0) | 0 (0) | 0.1300 | 0.0628 | 0.1826 | 0.1826 | 11.2428 | 11.2428 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 112 (0) | 0 (0) | 0.0981 | 0.0466 | 0.1896 | 0.1896 | 11.2929 | 11.2929 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0 (0) | 0.1336 | 0.0667 | 0.2612 | 0.2674 | 6.7160 | 6.7315 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0 (0) | 0.1046 | 0.0510 | 0.2757 | 0.2822 | 6.7414 | 6.7768 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0 (0) | 0.0866 | 0.0426 | 0.8710 | 0.8859 | 8.6715 | 8.8153 | 0.1716 |
+
+[Both standing audits](validation/r4-pruning-kernels-20261122/standing.json) · [Large-family R4 comparison](validation/r4-pruning-kernels-20261122/README.md)
+
+## R4 parallel efficiency prototype control (2026-11-22)
+
+All 560 fits on the registered 112 JC inputs from 20 families completed
+with one worker, nominal SPR radius 5 and the common 60-second wall ceiling.
+Aioi used 500,000 evaluations and 100 rounds. Partial, failed, missing and
+timed-out counts were zero, and all timings were fresh. All trees, accuracy
+metrics and objectives matched the preceding branch-site prototype on the
+same date. All applicable aioi evaluation counts, parameter estimates and
+stop reasons also matched (336/336). Other verification jobs shared the
+host. Wall and RSS entries are family-balanced.
+
+| Method | Success / partial / other | Reused (old) | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1838 | 11.2449 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1862 | 11.2896 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.2646 | 6.8042 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.2794 | 6.8241 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.8840 | 8.7942 | 0.1716 |
+
+[Standing audit](validation/parallel-r4-efficiency-20261122/standing.json) ·
+[R4 efficiency study](validation/parallel-r4-efficiency-20261122/README.md)
+
+## Site-parallel branch rescoring prototype control (2026-11-22)
+
+The new Release executable completed all 560 fits on the registered 112 JC
+inputs from 20 families, with one worker, matched 60-second wall ceilings,
+and nominal SPR radius 5. Aioi used 500,000 evaluations and 100 rounds.
+All runs were fresh. Partial, failed, missing and timeout counts were zero.
+The tree, objective and accuracy metrics matched the preceding tree-level
+prototype on all 560 rows. The 336 aioi runs also matched on fitted parameters,
+stop reasons and evaluation counts. These family-balanced timings include
+other validation jobs on a shared host.
+
+| Method | Success / partial / other | Reused (old) | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1746 | 11.2396 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1818 | 11.2842 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.2612 | 6.7254 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.2759 | 6.7697 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.8707 | 8.6666 | 0.1716 |
+
+[Standing audit](validation/branch-site-rescore-20261122/standing.json) ·
+[Four-worker R4 comparisons](validation/branch-site-rescore-20261122/README.md)
+
+## Within-family threading prototype control (2026-11-22)
+
+The macOS R4 threading prototype ran the standing single-worker JC protocol
+on all 112 inputs from 20 families. Each method had the registered 60-second
+wall ceiling. Aioi used 500,000 evaluations, 100 rounds and nominal SPR radius 5.
+All 560 fits succeeded, with zero partial, failed, missing, timed-out or reused
+rows. Compared with the CPU-budget baseline collected on the same date, the
+tree hashes, objectives and accuracy metrics matched on 560/560; fitted model
+parameters, evaluation counts and stop reasons matched on 336/336 aioi runs.
+Times and peak RSS are family-balanced. Other jobs shared the host.
+
+| Method | Success / partial / other | Reused (old) | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 0 / 0 | 0 (0) | 0.1300 | 0.0628 | 0.1875 | 11.2457 | — |
+| GeneRax_DTL | 112 / 0 / 0 | 0 (0) | 0.0981 | 0.0466 | 0.1938 | 11.2896 | — |
+| aioi_DL | 112 / 0 / 0 | 0 (0) | 0.1336 | 0.0667 | 0.2672 | 6.7506 | — |
+| aioi_DTL | 112 / 0 / 0 | 0 (0) | 0.1046 | 0.0510 | 0.2807 | 6.7729 | — |
+| aioi_DTLX | 112 / 0 / 0 | 0 (0) | 0.0866 | 0.0426 | 0.8832 | 8.7782 | 0.1716 |
+
+[Standing audit](validation/thread-scaling-r4-20261122/standing.json) ·
+[Within-family R4 thread scaling](validation/thread-scaling-r4-20261122/README.md)
+
 ## Process CPU budget regression (2026-11-22)
 
 Fresh Release runs on all 112 registered JC inputs from 20 families, one worker,

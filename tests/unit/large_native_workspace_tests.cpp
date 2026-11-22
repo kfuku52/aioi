@@ -105,7 +105,20 @@ int main() {try {
         const double expected=full.evaluate(original);
         near(native.evaluate(original),expected);
         const auto edge=original.nodes[original.root].children.front();
-        near(native.edge_likelihood(original,edge).evaluate(*original.nodes[edge].length),expected);
+        const auto profile=native.edge_likelihood(original,edge);
+        near(profile.evaluate(*original.nodes[edge].length),expected);
+        // Identical Q, categories and weights, with the FreeRate fast path
+        // disabled. Edge coefficients expose rounding changes that can be
+        // hidden when per-site values are summed into the root score.
+        auto generic_model=substitution;
+        generic_model.free_rate=false;
+        aioi::SequenceLikelihood generic(alignment,generic_model,true,true);
+        const auto reference=generic.edge_likelihood(original,edge);
+        std::string fast_bits,reference_bits;
+        add(fast_bits,native.evaluate(original));add(reference_bits,generic.evaluate(original));
+        add(fast_bits,profile.coefficients);add(reference_bits,reference.coefficients);
+        add(fast_bits,profile.inside);add(reference_bits,reference.inside);
+        if(fast_bits!=reference_bits) throw std::runtime_error("FreeRate protein pruning changed the native arithmetic");
         if(generation==0) {
             params.free_rate_weights={4,3,2,1};
             substitution=aioi::make_substitution(free,aioi::Datatype::aa,params);

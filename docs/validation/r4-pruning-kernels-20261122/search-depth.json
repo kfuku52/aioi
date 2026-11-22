@@ -1,0 +1,200 @@
+{
+  "case": "one simulated family, 1000 species, 10000 tips",
+  "iqtree_version": "3.1.4",
+  "dendropy_version": "5.1.3",
+  "seed": 7,
+  "iqtree_threads": 4,
+  "generax_final_on_these_inputs": "not measured",
+  "iqtree_default_search": "not measured",
+  "cases": {
+    "GTR+R4": {
+      "input_sha256": {
+        "alignment": "a68d9c981d4ea4fd4d0a427350b3350a8815b76fa465044a5b593d23a2513226",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943"
+      },
+      "native": {
+        "scores": {
+          "feasible": true,
+          "log_sequence": -5204401.087794777,
+          "log_reconciliation": -43333.71544055748,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -5247734.803235334,
+          "objective_kind": "joint_tree_ml"
+        },
+        "evaluations": 544616,
+        "status": "budget_exhausted",
+        "stop_reason": "max-evaluations",
+        "rounds": 0,
+        "branch_updates": 39965,
+        "topology_candidates": 0,
+        "root_candidates": 0,
+        "unrooted_rf_to_start": 0,
+        "tree_sha256": "a59c66e12152530acaa66d39f06b27b475120003a2d1cbdd99f4b73caece000c"
+      },
+      "native_300_search_cpu_seconds": {
+        "executable_sha256": "352b1ce5eef7406900ef732346181bc4251a45335260ef85a58f06f9cf05bb5a",
+        "scores": {
+          "feasible": true,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "log_reconciliation": -43333.71544055748,
+          "log_sequence": -5203336.968206874,
+          "objective_kind": "joint_tree_ml",
+          "objective_value": -5246670.683647431
+        },
+        "status": "budget_exhausted",
+        "topology_candidates": 0,
+        "root_candidates": 0,
+        "joint_gain": 1064.119587902911
+      },
+      "fixed_topology": {
+        "options": {
+          "model": "GTR+FO+R4",
+          "tree_mode": "-te",
+          "keep_ident": true,
+          "iterations": null
+        },
+        "timeout_seconds": 300,
+        "status": "complete",
+        "sequence_log_likelihood": -5204400.5292,
+        "gain_over_native": 0.5585947772487998,
+        "unrooted_rf_to_native": 0,
+        "tree_sha256": "aac20817090791bb527fd62d5afd31cd35a5c3912060daebf24074d6e673d04e",
+        "report_sha256": "8104cd83338b8e58540a7d200078f24824efc742fd0bb45bf6b536b7f533dcc0"
+      },
+      "one_iteration": {
+        "options": {
+          "model": "GTR+FO+R4",
+          "tree_mode": "-t",
+          "keep_ident": true,
+          "iterations": 1
+        },
+        "timeout_seconds": 300,
+        "status": "complete",
+        "sequence_log_likelihood": -5204391.3497,
+        "gain_over_native": 9.73809477686882,
+        "unrooted_rf_to_native": 10,
+        "tree_sha256": "a1dd9bce2ae12f82a603362cd9dc4354eb4771a75dd7b00cda4c9d56b51a400d",
+        "report_sha256": "0333e49e24d6a69f55318d6735612a91c6fdb9837dcf9449e9c6542152a3b742"
+      },
+      "fixed_state_replays": {
+        "timed": {
+          "exact_model_argument": "GTR{0.99803401822996307,1.0041446854102789,0.99932303234410691,0.99817046643126195,0.99979819454838181}+F{0.25081712323171185,0.24899325087226026,0.2502337729584197,0.24995585293760822}+R4{0.24960275280158795,0.13658654112256263,0.24959905718485506,0.47608088727365322,0.25088300905622418,1.0008655820961212,0.24991518095733289,2.384721534533722}",
+          "iqtree_lnl": -5204401.0878,
+          "native_lnl": -5204401.087794777,
+          "difference": -5.2228569984436035e-06
+        },
+        "longer": {
+          "exact_model_argument": "GTR{0.99699388684212609,1.002247686083942,0.99753427957636565,0.99830466580137911,1.0000888751981691}+F{0.25054662239316294,0.24962343888461763,0.24991309209367349,0.24991684662854591}+R4{6.2792329130642016e-05,0.0048830269689515418,0.00051289224185269199,0.99008041879275432,0.99939921786371344,1.0000520301734843,2.5097565303265597e-05,1.6205571681499098}",
+          "iqtree_lnl": -5203336.9682,
+          "native_lnl": -5203336.968206874,
+          "difference": 6.874091923236847e-06
+        }
+      }
+    },
+    "LG+R4": {
+      "input_sha256": {
+        "alignment": "6781c88b52a7a100d268d76992dd74d55555f4714fdf8693a3dcc708851ab0b4",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943"
+      },
+      "native": {
+        "scores": {
+          "feasible": true,
+          "log_sequence": -2913422.449745148,
+          "log_reconciliation": -43333.71544055748,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -2956756.1651857053,
+          "objective_kind": "joint_tree_ml"
+        },
+        "evaluations": 504122,
+        "status": "budget_exhausted",
+        "stop_reason": "max-evaluations",
+        "rounds": 0,
+        "branch_updates": 39934,
+        "topology_candidates": 0,
+        "root_candidates": 0,
+        "unrooted_rf_to_start": 0,
+        "tree_sha256": "f1a5a5992e56cbec054b80407a0d6d2d952c323068fedd26aa216834809d9d74"
+      },
+      "native_300_search_cpu_seconds": {
+        "executable_sha256": "352b1ce5eef7406900ef732346181bc4251a45335260ef85a58f06f9cf05bb5a",
+        "scores": {
+          "feasible": true,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "log_reconciliation": -43333.71544055748,
+          "log_sequence": -2909476.531372467,
+          "objective_kind": "joint_tree_ml",
+          "objective_value": -2952810.2468130244
+        },
+        "status": "budget_exhausted",
+        "topology_candidates": 0,
+        "root_candidates": 0,
+        "joint_gain": 3945.9183726808988
+      },
+      "fixed_topology": {
+        "options": {
+          "model": "LG+R4",
+          "tree_mode": "-te",
+          "keep_ident": true,
+          "iterations": null
+        },
+        "timeout_seconds": 300,
+        "status": "complete",
+        "sequence_log_likelihood": -2913421.2096,
+        "gain_over_native": 1.2401451477780938,
+        "unrooted_rf_to_native": 0,
+        "tree_sha256": "07ec61cf00075e320a4a4f4c45e21749c6e8d44698883104f2489aff2ec3af3f",
+        "report_sha256": "cf0bf2b632f8c807ee702016e1390f34171f0f03e51388080e3d0fc5ff1dadab"
+      },
+      "one_iteration": {
+        "options": {
+          "model": "LG+R4",
+          "tree_mode": "-t",
+          "keep_ident": true,
+          "iterations": 1
+        },
+        "timeout_seconds": 300,
+        "status": "complete",
+        "sequence_log_likelihood": -2912205.3504,
+        "gain_over_native": 1217.0993451480754,
+        "unrooted_rf_to_native": 44,
+        "tree_sha256": "e2cfc9f8805ab6b51563a7917f95691e753404640943726b2f2170bb2fd05f8c",
+        "report_sha256": "1abf3638d13931203b19d696b42a72267ff7db242d5d38f1e25f753c4c58ac4c"
+      },
+      "fixed_state_replays": {
+        "timed": {
+          "exact_model_argument": "LG+R4{0.24997263734191449,0.13706634169456694,0.24997390731892308,0.47659634122373168,0.25005724851020955,0.99961260880020941,0.24999620682895285,2.3865967587329431}",
+          "iqtree_lnl": -2913422.4398,
+          "native_lnl": -2913422.449745148,
+          "difference": 0.009945148136466742
+        },
+        "longer": {
+          "exact_model_argument": "LG+R4{0.53583677084099679,0.86720064728175039,0.35820788137403414,1.0688883979581485,0.090773968408938435,1.28254507265088,0.015181379376030559,2.3723833145534079}",
+          "iqtree_lnl": -2909476.5216,
+          "native_lnl": -2909476.531372467,
+          "difference": 0.009772466961294413
+        }
+      }
+    }
+  },
+  "iqtree_binary_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+  "fixed_state_replay_options": [
+    "-te",
+    "<exported tree>",
+    "-blfix",
+    "-blmin",
+    "1e-12",
+    "--keep-ident",
+    "-seed",
+    "7",
+    "-T",
+    "4"
+  ]
+}
