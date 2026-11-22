@@ -977,6 +977,12 @@ struct SequenceLikelihood::Impl {
                 const auto k=site*cats+cat,offset=k*substitution.states;
                 if(use_repeats && representatives[site]!=site) {
                     const auto source=representatives[site]*cats+cat;
+                    if(dna_repeats) {
+                        // At the first category, the whole repeated DNA site is contiguous.
+                        std::copy_n(values.data()+source*4,cats*4,values.data()+offset);
+                        std::copy_n(scales.data()+source,cats,scales.data()+k);
+                        break;
+                    }
                     std::copy_n(values.data()+source*substitution.states,substitution.states,values.data()+offset);scales[k]=scales[source];continue;
                 }
                 if(node.leaf()) {auto mask=patterns.masks[site][dependencies[id][1]];for(unsigned i=0;i<substitution.states;++i) values[offset+i]=(mask&(std::uint64_t{1}<<i))?1:0;}

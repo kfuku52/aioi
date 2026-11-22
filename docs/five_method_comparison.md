@@ -1,3 +1,17 @@
+## Contiguous repeated DNA partials (2026-11-22)
+
+The registered 112 JC inputs from 20 families ran with a common 60-second wall ceiling, nominal SPR radius five and one worker. Aioi had caps of 500,000 evaluations and 100 rounds. All 336 native runs used the candidate binary. The 224 GeneRax timings were reused from the same host on November 22 after exact execution-key and output inventory verification. All 560 runs succeeded, with zero failed, missing, partial or timed-out rows. Tree hashes, objectives, scientific metrics, fitted parameters and native evaluation counts agreed with 6d9720bd. Times and RSS are family means under each method’s own stopping rule.
+
+| Method | Success | External rows reused | Normalized RF | Quartet error | Wall seconds | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 112 | 0.1300 | 0.0628 | 0.2019 | 11.255 | — |
+| GeneRax_DTL | 112/112 | 112 | 0.0981 | 0.0466 | 0.2095 | 11.300 | — |
+| aioi_DL | 112/112 | 0 | 0.1336 | 0.0667 | 0.3474 | 6.835 | — |
+| aioi_DTL | 112/112 | 0 | 0.1046 | 0.0510 | 0.3562 | 6.877 | — |
+| aioi_DTLX | 112/112 | 0 | 0.0866 | 0.0426 | 1.2769 | 8.637 | 0.1716 |
+
+[Audit and 10,000-tip fixed-work comparisons](validation/dna-repeat-rows-20261122/README.md)
+
 ## Grouped BEAGLE scale accumulation (2026-11-22)
 
 All five methods finished on all 112 registered JC inputs across 20 families. Each used one worker, nominal radius five and a common 60-second wall ceiling. The Aioi cap was 500,000 evaluations and 100 rounds. Its 336 timings are fresh. The 224 GeneRax measurements were reused after exact execution-key and output inventory checks on the same host on November 22. There were zero partial, failed, missing or timed-out rows. All 560 scientific outputs and all 336 native evaluation counts matched afec383b. Family means follow each method's own stopping rule.

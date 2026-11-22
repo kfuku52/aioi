@@ -1,3 +1,7 @@
+## FreeRate DNA repeat reuse at 10,000 tips (2026-11-22)
+
+The native scalar pruning path copies a repeated DNA site across all rate categories at once. In fixed-work single-worker GTR+R4 searches, mean process CPU fell 14.2% on the registered multicopy family and 14.5% on the independent heterogeneous family. All 20 scheduled GTR+R4 and LG+R4 fits returned verified partials with identical fitted coefficients, score components, work counts and tree bytes across versions. One additional interrupted Kew attempt was rerun. The 90 numerical checks matched byte for byte, CTest passed 78/78 and the standing comparison passed 560/560. [Per-input runtime, memory, numerical checks and limits](validation/dna-repeat-rows-20261122/README.md)
+
 ## Bounded GTR+R4 and LG+R4 model-fit benchmark (2026-11-22)
 
 The optional release benchmark times the sequence optimizer on a supplied tree and independently verifies its returned model with full BEAGLE pruning. The benchmark target built with testing disabled. On the registered 32-tip inputs, limits of 1 and 12 used exactly that many evaluations for each model. With a limit of 3,000, GTR+R4 finished in 1,158 and LG+R4 in 770. All six scores agreed with the independent verifier. [Build, inputs and JSON fields](../benchmarks/cpu_budget_r4/README.md#fast-fixed-tree-model-fit)
