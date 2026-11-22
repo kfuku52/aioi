@@ -19,6 +19,19 @@ These are paired single-worker process measurements against `fa77fc78` under Lin
 
 The 1- and 2-evaluation ceilings both stopped at one evaluation. The two longer DTL fits saved 13.2% and 4.4% of total process CPU. These comparisons measure cost at fixed work. The independent GeneRax and IQ-TREE search stopping criteria are outside this experiment.
 
+## Equal search CPU ceilings
+
+Eight single-worker processes used the same asymmetric 10,000-tip family, initial tree and model in the AArch64 GCC 13 container. Each process returned a verified partial result at its search CPU limit. Each pair has one run per binary. The joint score includes the sequence and reconciliation log likelihoods. RF is the unrooted split distance from the simulated tree. Whole-process CPU includes the independent final verification and parameter diagnostics.
+
+| Model | Search limit (s) | Evaluations, old → new | Joint score gain | RF, old → new | Whole CPU s, old → new |
+|---|---:|---:|---:|---:|---:|
+| GTR+R4 | 15 | 101,952 → 116,315 | +1,592.35 | 106 → 106 | 83.10 → 73.38 |
+| GTR+R4 | 120 | 553,913 → 553,946 | +10,502.78 | 66 → 66 | 196.38 → 198.90 |
+| LG+R4 | 15 | 22,622 → 26,292 | +158.59 | 106 → 106 | 84.85 → 74.82 |
+| LG+R4 | 120 | 298,227 → 308,287 | +819.19 | 106 → 106 | 192.98 → 180.45 |
+
+At the 120-second GTR ceiling, both runs accepted one SPR move. The new build reached the control's terminal joint score at the first recorded SPR update at 87.26 search CPU seconds. The control recorded this update at 99.61 seconds. At termination, the additional gain split into +24.05 in sequence log likelihood and +10,478.73 in reconciliation log likelihood. The limit is polled between operations, and actual search CPU was 124.77 seconds in the control and 120.08 in the new build. Whole-process CPU rose 2.52 seconds in this pair, and peak RSS rose from 1.560 to 1.621 GiB. The remaining three pairs accepted zero topology moves and all of their gains came from the sequence term. The experiment covers one synthetic family and provides no convergence estimate. [Commands, checksums, score components and recorded search updates](cpu-budgets.json)
+
 ## Numerical checks and reproduction
 
 On 1,999-node systems taken from the asymmetric DTL fits, the median solver CPU for 832 right-hand sides fell from 0.460 to 0.309 seconds at the initial parameters and from 0.459 to 0.308 seconds at the refitted parameters. Each median uses three repetitions. Both implementations retained 416,184 bytes. All 36 replay processes matched the expected status and result bits, including signed inputs, tolerances around the measured acceptance boundary, directed rounding, explicit memory limits, and solver reuse after rejection.
