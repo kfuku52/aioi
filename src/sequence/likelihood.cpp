@@ -1521,7 +1521,13 @@ void SequenceLikelihood::prepare_edge_likelihood(const Tree& tree,NodeId edge,Ed
         else {profile.mixture_centers.clear();profile.category_scales.clear();}
         EdgeLikelihood part;
         auto copy=[](const auto& from,auto& to,std::size_t offset) {std::copy(from.begin(),from.end(),to.begin()+static_cast<std::ptrdiff_t>(offset));};
-        for(std::size_t begin=0;begin<count;begin+=impl_->block_patterns) {
+        // The profile writes each pattern at its original position. Start at the
+        // resident endpoint to reuse its pruning workspace across edge and
+        // root evaluations. The ordered likelihood reduction stays unchanged.
+        const auto blocks=1+(count-1)/impl_->block_patterns;
+        const bool reverse=impl_->block && impl_->block_begin!=0;
+        for(std::size_t i=0;i<blocks;++i) {
+            const auto begin=(reverse?blocks-1-i:i)*impl_->block_patterns;
             impl_->load_block(begin).prepare_edge_likelihood(tree,edge,part);
             copy(part.coefficients,profile.coefficients,begin*cats*states);
             copy(part.inside,profile.inside,begin*cats*states);copy(part.outside,profile.outside,begin*cats*states);

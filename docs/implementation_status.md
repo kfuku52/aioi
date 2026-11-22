@@ -1,3 +1,7 @@
+## Reusing resident site blocks during branch optimization (2026-11-23)
+
+At 300 evaluations on the 10,000-species Kew 4757 alignment, LG+R4 CPU fell from 67.70 to 49.57 seconds with a 3 GiB limit and GTR+R4 from 28.23 to 23.69 seconds with 2 GiB. Both pairs matched in final tree with lengths, scores, parameters and search work. On the simulated 10,000-tip multicopy family with 6 GiB, LG+R4 used 17–19% less CPU on Linux and 22% less on macOS at 1,000 evaluations. The integrated binary passed 107 CTests and all 336 aioi fits in the 560-fit comparison. [Per-arm CPU, wall time, RSS, scientific checks and limits](validation/blocked-edge-endpoint-20261123/README.md)
+
 ## Timing the FreeRate screen within the first branch pass (2026-11-23)
 
 On Kew TL17 LG+R4, delaying the 64-pattern screen until 625 or 2,500 of 19,998 edges had been adjusted still cost 637 or 549 sequence log units relative to disabling it at 15 search CPU seconds. All four fits returned identical FreeRate weights and rates. On the asymmetric protein simulation all four 120-second fits reached RF 66. The disabled screen accepted its first SPR at 100.40 seconds, the immediate screen at 104.65, and the delayed screens at 104.15 and 103.09. All 52 comparison fits and 12 evaluation-boundary controls returned verified partials. [Full panel, RSS, historical targets and stopping reasons](validation/r4-score-trajectories-20261123/branch-prefix.md)
