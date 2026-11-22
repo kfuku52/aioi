@@ -150,4 +150,23 @@ int main() {try {
         }
         std::swap(dna_tree.nodes[order.front()].label,dna_tree.nodes[order[1]].label);
     }
+    // A compact row stores a taxon's masks across model changes. Reassign
+    // labels while switching models, then restore the original association.
+    auto reassigned=original;
+    auto a=std::find_if(reassigned.nodes.begin(),reassigned.nodes.end(),[](const auto& n){return n.label=="t0";});
+    auto b=std::find_if(reassigned.nodes.begin(),reassigned.nodes.end(),[](const auto& n){return n.label=="t777";});
+    std::swap(a->label,b->label);
+    const auto gamma=aioi::make_substitution(aioi::parse_model("GTR+G4",aioi::Datatype::dna),aioi::Datatype::dna);
+    for(const auto& state:std::vector<aioi::Substitution>{dna_model,gamma,dna_model}) {
+        shared_dna.set_substitution(state);
+        const auto& current=state.free_rate?original:reassigned;
+        aioi::SequenceLikelihood independent(dna,state,false);
+        near(shared_dna.evaluate(current),independent.evaluate(current));
+    }
+    shared_dna.release_workspace();
+    near(shared_dna.evaluate(original),full_dna.evaluate(original));
+    // Equal-width blocks have the same taxon labels but different observations.
+    aioi::SequenceLikelihood blocked(dna,dna_model,true,true,13);
+    near(blocked.evaluate(original),full_dna.evaluate(original));
+    near(blocked.evaluate(reassigned),full_dna.evaluate(reassigned));
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}}

@@ -21,6 +21,39 @@ int main() {try {
     report.alignment=aioi::parse_fasta(">a\nACGTACGT\n>b\nTCGTACGT\n>c\nGGGTATGT\n>d\nACGTATGC\n>e\nTCGTTCGC\n>f\nGGGTTCGC\n","dna");
     const std::map<std::string,std::string> mapping{{"a","A"},{"b","B"},{"c","C"},{"d","D"},{"e","A"},{"f","B"}};
     auto tree=aioi::parse_newick("(((a:.1,c:.1):.1,b:.1):.1,(d:.1,(e:.1,f:.1):.1):.1);",false);
+    // Early DTL starts use the caller's remaining budget and keep the best
+    // completed trial, including when the next candidate cannot be evaluated.
+    report.reconciliation="DTL";
+    report.dtl_mode="undated";
+    report.quality=quality(report.species_tree,1.);
+    const std::array<aioi::DtlParameters,3> starts={{{.25,.05,.1},{.4,.001,.2},{.025,.025,.1}}};
+    for(std::size_t remaining=0;remaining<=starts.size();++remaining) {
+        aioi::SubstitutionParameters sub;
+        const auto subst=aioi::make_substitution(report.model,aioi::Datatype::dna,sub);
+        aioi::SequenceLikelihood seq(report.alignment,subst);
+        aioi::DtlParameters fitted{.1,.1,.2},expected=fitted;
+        auto backend=std::make_unique<aioi::UndatedDtl>(report.species_tree,report.quality,mapping,fitted);
+        aioi::SearchModel model{seq,backend.get(),0,{},{}};
+        auto score=aioi::score_tree(tree,seq,backend.get(),0);
+        const double original_sequence=score.sequence;
+        double expected_rec=score.reconciliation;
+        for(std::size_t i=0;i<remaining;++i) {
+            const aioi::UndatedDtl dense(report.species_tree,report.quality,mapping,starts[i],"uniform",true,false);
+            const double v=dense.evaluate(tree,0).log_likelihood;
+            if(v>expected_rec+1e-8) {expected_rec=v; expected=starts[i];}
+        }
+        aioi::ParameterEstimator est(report,mapping,"uniform",true,false,sub,fitted,backend,model);
+        std::size_t used=7;
+        const bool complete=est.screen_undated_dtl(tree,score,used,7+remaining);
+        expect(used==7+remaining && complete==(remaining==starts.size()),"Early DTL screening exceeded or lost budget");
+        expect(fitted.duplication==expected.duplication && fitted.transfer==expected.transfer && fitted.loss==expected.loss,
+               "Early DTL screening must retain the best feasible positive incumbent");
+        expect(model.reconciliation==backend.get() && score.sequence==original_sequence,
+               "Early DTL screening lost the selected backend or altered sequence likelihood");
+        close(score.reconciliation,expected_rec);
+        close(score.objective,score.sequence+expected_rec);
+        close(backend->evaluate(tree,0).log_likelihood,expected_rec);
+    }
     std::size_t memo_hits=0,backend_hits=0,evictions=0;
     for(unsigned config=0;config<6;++config) for(std::size_t cap:{1,2,5,20,80,250,800,4000}) {
         report.reconciliation=config==0?"DL":"DTLX";report.quality=quality(report.species_tree,config%2?1:.1);

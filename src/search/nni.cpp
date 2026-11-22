@@ -352,7 +352,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             if(parent==result.tree.root || parent==result.tree.nodes[target].parent) continue;
             Tree candidate=result.tree;
             apply_spr(candidate,proposal.move);
-            candidate.nodes[tip].length=proposal.pendant_length;
+            candidate.nodes[tip].length=proposal.stem_length;
             JointScore score;
             if(!evaluate(candidate,score)) return result;
             ++result.topology_candidates;
@@ -373,7 +373,7 @@ SearchResult search_joint(Tree tree,SearchModel& model,SearchOptions options) {
             for(const auto& proposal:clades) {
                 Tree candidate=result.tree;
                 apply_spr(candidate,proposal.move);
-                candidate.nodes[proposal.move.pruned].length=proposal.pendant_length;
+                candidate.nodes[proposal.move.pruned].length=proposal.stem_length;
                 JointScore score;
                 if(!evaluate(candidate,score)) break;
                 ++result.topology_candidates;

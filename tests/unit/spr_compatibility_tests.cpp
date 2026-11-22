@@ -21,7 +21,7 @@ void tip_distance_proposals() {
     const auto& first=candidates.front();
     expect(tree.nodes[first.move.pruned].label=="a","Longest pendant branch must be tried first");
     expect(tree.nodes[first.move.target].label=="c","Nearest taxon must meet overlap and use deterministic ties");
-    expect(first.pendant_length==.125,"SPR distance must count weighted sites");
+    expect(first.stem_length==.125,"SPR distance must count weighted sites");
 }
 void clade_distance_proposals() {
     auto tree=aioi::parse_newick("((((a:.03125,b:.03125):2,(c:.1,d:.1):.1):.1,(e:.1,f:.1):.1):.1,((g:.1,h:.1):.1,(i:.1,j:.1):.1):.1);",false);
@@ -37,7 +37,7 @@ void clade_distance_proposals() {
            "Resolve equal clade distances by taxon label and omit sparse observations");
     expect(first.pruned==second.pruned && tree.nodes[first.pruned].children.size()==2 &&
            tree.nodes[first.pruned].length==2,"Only the unusually long internal stem qualifies");
-    expect(candidates[0].pendant_length==.125 && candidates[1].pendant_length==.125,
+    expect(candidates[0].stem_length==.125 && candidates[1].stem_length==.125,
            "Seed the clade stem from weighted mismatch minus average within-clade depth");
     tree.nodes[first.pruned].length=.1;
     expect(aioi::detail::propose_clade_spr(tree,patterns).empty(),"Ordinary stems should need no clade probes");

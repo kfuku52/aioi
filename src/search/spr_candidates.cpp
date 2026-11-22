@@ -1,6 +1,7 @@
 #include "aioi/search.hpp"
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/detail/tip_spr.hpp"
+#include <array>
 #include <bit>
 #include <numeric>
 #include "aioi/error.hpp"
@@ -22,7 +23,7 @@ std::vector<NodeId> ordered_tips(const Tree& tree,const Patterns& patterns) {
     return tips;
 }
 }
-std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,const Patterns& patterns) {
+std::vector<detail::DistanceSprProposal> detail::propose_tip_spr(const Tree& tree,const Patterns& patterns) {
     const auto tips=ordered_tips(tree,patterns);
     std::vector<std::size_t> rank(tips.size());
     std::iota(rank.begin(),rank.end(),0);
@@ -34,7 +35,7 @@ std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,con
     struct Counts {double overlap=0,differences=0;};
     std::vector<Counts> counts(tips.size());
     const double sites=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
-    std::vector<TipSprProposal> proposals;
+    std::vector<DistanceSprProposal> proposals;
     for(std::size_t q=0;q<count;++q) {
         const auto query=rank[q];
         std::fill(counts.begin(),counts.end(),Counts{});
@@ -61,7 +62,7 @@ std::vector<detail::TipSprProposal> detail::propose_tip_spr(const Tree& tree,con
     return proposals;
 }
 
-std::vector<detail::TipSprProposal> detail::propose_clade_spr(const Tree& tree,const Patterns& patterns) {
+std::vector<detail::DistanceSprProposal> detail::propose_clade_spr(const Tree& tree,const Patterns& patterns) {
     struct Summary {
         std::size_t size=0;
         std::size_t first_tip=0;
@@ -100,8 +101,9 @@ std::vector<detail::TipSprProposal> detail::propose_clade_spr(const Tree& tree,c
     eligible.resize(count);
     const auto sites=std::accumulate(patterns.weights.begin(),patterns.weights.end(),0.);
     struct Counts {double overlap=0,mismatch=0;};
+    if(eligible.empty()) return {};
     std::vector<Counts> counts(tips.size());
-    std::vector<TipSprProposal> proposals;
+    std::vector<DistanceSprProposal> proposals;
     for(NodeId cut:eligible) {
         std::vector<std::size_t> members;
         auto visit=[&](auto&& self,NodeId id)->void {

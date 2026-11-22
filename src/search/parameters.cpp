@@ -80,6 +80,12 @@ std::unique_ptr<ReconciliationBackend> ParameterEstimator::make_dtl(DtlParameter
     return make_reconciliation(report_,mapping_,p,origin_,ascertainment_);
 }
 bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    return fit_impl(tree,score,evaluations,budget,false);
+}
+bool ParameterEstimator::screen_undated_dtl(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    return fit_impl(tree,score,evaluations,budget,true);
+}
+bool ParameterEstimator::fit_impl(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool screen_only) {
     const double rate_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
     const double rate_upper=report_.dtl_mode=="dated"?100:20;
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
@@ -184,10 +190,16 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
             for(std::size_t i=0;i<starts.size();++i) if(same(starts[i],rates_)&&eta_starts[i]==*model_.eta_hint) duplicate=true;
             if(!duplicate) {starts.push_back(rates_);eta_starts.push_back(*model_.eta_hint);}
         }
+        if(screen_only) {
+            // Positive starts keep D, T and L possible during the following topology search.
+            // The native feasibility check and exact conditional score decide which to retain.
+            starts={{.25,.05,.1},{.4,.001,.2},{.025,.025,.1}};
+        }
         for(std::size_t start_index=0;start_index<starts.size();++start_index) {
             auto p=starts[start_index];
-            double eta=estimate_eta_&&first_?eta_starts[start_index]:model_.eta;JointScore local=score;
+            double eta=estimate_eta_&&first_&&!screen_only?eta_starts[start_index]:model_.eta;JointScore local=score;
             if(!evaluate(p,eta,local)) {complete=false;break;}
+            if(screen_only) continue;
             if(start_index==3) ++eta_hint_starts_;
             std::vector<unsigned> dimensions{0,2};if(reconciliation_has_transfer(report_.reconciliation)) dimensions.insert(dimensions.begin()+1,1);
             std::vector<double> simplex_start;for(auto axis:dimensions) simplex_start.push_back(std::log1p(rate(p,axis)*rate_scale));
@@ -244,6 +256,7 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
         rates_=global;model_.eta=global_eta;score=global_score;model_.reconciliation=dtl_.get();
         if(!complete) return false;
     }
+    if(screen_only) return true;
     const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {

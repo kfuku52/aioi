@@ -1,0 +1,1211 @@
+{
+  "baseline": "6072e5ba",
+  "binary_sha256": {
+    "clade": "400dd2176dae3ff1074fb7b76f87cf0f73ad087fb11184bf6a5815d80854f8ca",
+    "combined": "ffaa6feab6e6f24d407d5cc699d7b637d7edbee8c91769df6dd04a797ac6e116",
+    "mask_cache_with_tip_spr": "95b75005cd4af1dcd26b2780ec86b0e080abc2e5438ad06ee26bb995ba54da5a",
+    "tip_spr": "1a19439e92b4d1e541ae2f122a42e6e0f82c7bbee89a0baceed5dea24b93d437"
+  },
+  "cohorts": [
+    {
+      "cohort": "registered",
+      "datatype": "dna",
+      "cpu_cap": 90,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "a68d9c981d4ea4fd4d0a427350b3350a8815b76fa465044a5b593d23a2513226"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -5202061.185620309,
+          "log_reconciliation": -43317.46883680418,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -5245378.654457113,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": 48.551671,
+        "first_at_baseline_joint": 90.272593,
+        "search_cpu": 90.272704,
+        "wall": 112.4566849579569,
+        "cpu": 110.111779,
+        "peak_rss": 5695209472,
+        "evals": 544648,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 7.275957614183426e-12,
+        "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -5202060.910028735,
+          "log_reconciliation": -36059.214322815875,
+          "log_ascertainment_correction": 0.14529354463472297,
+          "log_parameter_prior": 0,
+          "objective_value": -5238120.124351551,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.4,
+          "transfer": 0.001,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": 39.578033000000005,
+        "first_at_baseline_joint": 41.803715000000004,
+        "search_cpu": 90.075788,
+        "wall": 112.34742008399999,
+        "cpu": 111.41609000000001,
+        "peak_rss": 5694816256,
+        "evals": 544730,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 1.8917489796876907e-10,
+        "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+      }
+    },
+    {
+      "cohort": "registered",
+      "datatype": "aa",
+      "cpu_cap": 90,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "6781c88b52a7a100d268d76992dd74d55555f4714fdf8693a3dcc708851ab0b4"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -2908364.821165946,
+          "log_reconciliation": -43317.46883680418,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -2951682.29000275,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": 84.89520300000001,
+        "first_at_baseline_joint": 90.680299,
+        "search_cpu": 90.680403,
+        "wall": 114.85752825002419,
+        "cpu": 112.21991799999999,
+        "peak_rss": 7688077312,
+        "evals": 504098,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 7.275957614183426e-12,
+        "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -2908119.9552668813,
+          "log_reconciliation": -36059.214322815875,
+          "log_ascertainment_correction": 0.14529354463472297,
+          "log_parameter_prior": 0,
+          "objective_value": -2944179.169589697,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.4,
+          "transfer": 0.001,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": 68.473121,
+        "first_at_baseline_joint": 70.024685,
+        "search_cpu": 90.55381100000001,
+        "wall": 115.01870470799997,
+        "cpu": 113.504147,
+        "peak_rss": 8555593728,
+        "evals": 504123,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 1.8917489796876907e-10,
+        "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+      }
+    },
+    {
+      "cohort": "heldout",
+      "datatype": "dna",
+      "cpu_cap": 90,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "929e7f4367a9078d2623bf739e03f8f66346fb2c4dd8bbe7d6ff7b20858ea83c",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "5747701f759ec332181c7ddada06bf9dc165368ff5f3a08f0c32322e4c94ba76"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -4375469.211775083,
+          "log_reconciliation": -43321.3493894768,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -4418790.56116456,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 4,
+        "first_spr": 46.821255,
+        "first_at_baseline_joint": 90.01845,
+        "search_cpu": 90.01855300000001,
+        "wall": 116.90399800002342,
+        "cpu": 111.769886,
+        "peak_rss": 5255348224,
+        "evals": 544686,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 7.275957614183426e-12,
+        "tree_sha256": "8642b1d366b3b1aabf391ccc3369d95b5c73a393eab87be257798b0e672745f7"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -4375464.673347294,
+          "log_reconciliation": -36064.109592198336,
+          "log_ascertainment_correction": 0.14529354463472297,
+          "log_parameter_prior": 0,
+          "objective_value": -4411528.782939493,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.4,
+          "transfer": 0.001,
+          "loss": 0.2
+        },
+        "rf": 4,
+        "first_spr": 42.207059,
+        "first_at_baseline_joint": 46.788178,
+        "search_cpu": 90.094113,
+        "wall": 112.83751116600001,
+        "cpu": 111.198088,
+        "peak_rss": 5776179200,
+        "evals": 544745,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 1.8917489796876907e-10,
+        "tree_sha256": "8642b1d366b3b1aabf391ccc3369d95b5c73a393eab87be257798b0e672745f7"
+      }
+    },
+    {
+      "cohort": "heldout",
+      "datatype": "aa",
+      "cpu_cap": 90,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "929e7f4367a9078d2623bf739e03f8f66346fb2c4dd8bbe7d6ff7b20858ea83c",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "bd110c8b3f549abfef2679c1e4b4dfbda4d154a7eccc6297aea82539808e0176"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -2528515.977193574,
+          "log_reconciliation": -43319.253475440964,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -2571835.230669015,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 4,
+        "first_spr": 83.381896,
+        "first_at_baseline_joint": 90.564156,
+        "search_cpu": 90.564274,
+        "wall": 118.94510554202134,
+        "cpu": 113.989368,
+        "peak_rss": 7812874240,
+        "evals": 514408,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 7.275957614183426e-12,
+        "tree_sha256": "78dd8b644a96c5432fd9a41a54b6f2694354b12fd55f9b0ab97234dd0bd10bd5"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -2528515.977193574,
+          "log_reconciliation": -36061.83645730577,
+          "log_ascertainment_correction": 0.14529354463472297,
+          "log_parameter_prior": 0,
+          "objective_value": -2564577.8136508795,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.4,
+          "transfer": 0.001,
+          "loss": 0.2
+        },
+        "rf": 4,
+        "first_spr": 74.175172,
+        "first_at_baseline_joint": 78.460059,
+        "search_cpu": 90.400982,
+        "wall": 114.92685645900008,
+        "cpu": 113.482203,
+        "peak_rss": 7891632128,
+        "evals": 514423,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 1.8189894035458565e-10,
+        "tree_sha256": "78dd8b644a96c5432fd9a41a54b6f2694354b12fd55f9b0ab97234dd0bd10bd5"
+      }
+    },
+    {
+      "cohort": "unseen",
+      "datatype": "dna",
+      "cpu_cap": 120,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "ad8a252bcedf923c3ff81a37f2e452e4b1a38e93aacac4e6324a3f1864930d86",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "1316604b2f89263aecf637d57d75ce3e853b790dbaabf8d77234aa01daba41ee"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -4375732.243179065,
+          "log_reconciliation": -43324.4393851321,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -4419056.682564197,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 44,
+        "first_spr": 47.428867000000004,
+        "first_at_baseline_joint": 120.048464,
+        "search_cpu": 120.04858,
+        "wall": 149.47669954103185,
+        "cpu": 141.174056,
+        "peak_rss": 5708890112,
+        "evals": 547117,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 7.275957614183426e-12,
+        "tree_sha256": "7fd0fe2c77d133d2fb2178fe9ae00381baea15dd7d429adc74c46baafa85e48a"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -4375731.845266623,
+          "log_reconciliation": -36071.06545497988,
+          "log_ascertainment_correction": 0.14529354463472297,
+          "log_parameter_prior": 0,
+          "objective_value": -4411802.910721603,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.4,
+          "transfer": 0.001,
+          "loss": 0.2
+        },
+        "rf": 44,
+        "first_spr": 47.265871000000004,
+        "first_at_baseline_joint": 52.204072000000004,
+        "search_cpu": 120.150002,
+        "wall": 148.80371970799996,
+        "cpu": 142.548573,
+        "peak_rss": 5761875968,
+        "evals": 547173,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 1.964508555829525e-10,
+        "tree_sha256": "7fd0fe2c77d133d2fb2178fe9ae00381baea15dd7d429adc74c46baafa85e48a"
+      }
+    },
+    {
+      "cohort": "unseen",
+      "datatype": "aa",
+      "cpu_cap": 120,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "ad8a252bcedf923c3ff81a37f2e452e4b1a38e93aacac4e6324a3f1864930d86",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "f18d332ba64079b4c2f9fb35fcd8f43d2c40c35f8a6ac3783881df0374775325"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -2533636.228695431,
+          "log_reconciliation": -43324.4393851321,
+          "log_ascertainment_correction": 0.1682822301687421,
+          "log_parameter_prior": 0,
+          "objective_value": -2576960.6680805627,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 44,
+        "first_spr": 76.09327400000001,
+        "first_at_baseline_joint": 120.822056,
+        "search_cpu": 120.822181,
+        "wall": 150.3663969580084,
+        "cpu": 145.812568,
+        "peak_rss": 6172442624,
+        "evals": 500784,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 7.275957614183426e-12,
+        "tree_sha256": "297441bd1f3c5f77235b4d005ef89d9337541b5845e9dfe04c4cc871fa87e9dd"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -2533580.640278246,
+          "log_reconciliation": -36071.06545497988,
+          "log_ascertainment_correction": 0.14529354463472297,
+          "log_parameter_prior": 0,
+          "objective_value": -2569651.7057332257,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.4,
+          "transfer": 0.001,
+          "loss": 0.2
+        },
+        "rf": 44,
+        "first_spr": 73.509295,
+        "first_at_baseline_joint": 78.364022,
+        "search_cpu": 120.250474,
+        "wall": 149.05541954199998,
+        "cpu": 145.910273,
+        "peak_rss": 7960559616,
+        "evals": 500799,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 1.964508555829525e-10,
+        "tree_sha256": "297441bd1f3c5f77235b4d005ef89d9337541b5845e9dfe04c4cc871fa87e9dd"
+      }
+    },
+    {
+      "cohort": "control",
+      "datatype": "dna",
+      "cpu_cap": 90,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "6141b0a58d84098ed4d08a8935eb574b351a532d45c30652d346e4a0d30d4340",
+        "gene-tree": "4454bf5a4d71b24476944556730d13576cd82526a77a01492d84fb00a76f94ea",
+        "mapping": "627bdc4f47b4237ef7622d703792a8659f2ccac092c2297eaee08301a1b0244d",
+        "alignment": "913f22f6b6aae9c1e12b28007cd9c6a6686f6aea6ebd3ce5df09877964584aaf"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -447748.49295610894,
+          "log_reconciliation": -3770.456060943055,
+          "log_ascertainment_correction": 0.16827969157038372,
+          "log_parameter_prior": 0,
+          "objective_value": -451518.949017052,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": null,
+        "first_at_baseline_joint": 32.760607,
+        "search_cpu": 90.028744,
+        "wall": 91.45506212499458,
+        "cpu": 90.340076,
+        "peak_rss": 708198400,
+        "evals": 164980,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 0,
+        "tree_sha256": "5ded7409d159ceb21489ca857aa0806c162802df7932ce80cfe09364e82c1af5"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -447748.49295610894,
+          "log_reconciliation": -3443.321445842578,
+          "log_ascertainment_correction": 0.07754282234436063,
+          "log_parameter_prior": 0,
+          "objective_value": -451191.8144019515,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.25,
+          "transfer": 0.05,
+          "loss": 0.1
+        },
+        "rf": 0,
+        "first_spr": null,
+        "first_at_baseline_joint": 22.832458,
+        "search_cpu": 90.02859400000001,
+        "wall": 91.39624687499997,
+        "cpu": 90.30160799999999,
+        "peak_rss": 697483264,
+        "evals": 168261,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 9.094947017729282e-13,
+        "tree_sha256": "5ded7409d159ceb21489ca857aa0806c162802df7932ce80cfe09364e82c1af5"
+      }
+    },
+    {
+      "cohort": "control",
+      "datatype": "aa",
+      "cpu_cap": 90,
+      "rf_reference": "generating tree",
+      "input_sha256": {
+        "species-tree": "6141b0a58d84098ed4d08a8935eb574b351a532d45c30652d346e4a0d30d4340",
+        "gene-tree": "4454bf5a4d71b24476944556730d13576cd82526a77a01492d84fb00a76f94ea",
+        "mapping": "627bdc4f47b4237ef7622d703792a8659f2ccac092c2297eaee08301a1b0244d",
+        "alignment": "a2be15d56fef54bfb222fa347dc58078dbe0f8b9cf0a38e67c1a62ba7eb4e4ca"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -262828.19763906585,
+          "log_reconciliation": -3770.456060943055,
+          "log_ascertainment_correction": 0.16827969157038372,
+          "log_parameter_prior": 0,
+          "objective_value": -266598.65370000893,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": null,
+        "first_at_baseline_joint": 37.42248,
+        "search_cpu": 90.015652,
+        "wall": 91.629369125003,
+        "cpu": 90.466797,
+        "peak_rss": 978403328,
+        "evals": 125893,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 0,
+        "tree_sha256": "21379eca3856c9df0b291b0741692a716fafdd61d12b68c5bf767f69ca8dd9d3"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -262828.19763906585,
+          "log_reconciliation": -3443.321445842578,
+          "log_ascertainment_correction": 0.07754282234436063,
+          "log_parameter_prior": 0,
+          "objective_value": -266271.5190849084,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.25,
+          "transfer": 0.05,
+          "loss": 0.1
+        },
+        "rf": 0,
+        "first_spr": null,
+        "first_at_baseline_joint": 25.781422,
+        "search_cpu": 90.01247599999999,
+        "wall": 91.49805116699997,
+        "cpu": 90.455535,
+        "peak_rss": 878215168,
+        "evals": 127165,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": 9.094947017729282e-13,
+        "tree_sha256": "21379eca3856c9df0b291b0741692a716fafdd61d12b68c5bf767f69ca8dd9d3"
+      }
+    },
+    {
+      "cohort": "empirical",
+      "datatype": "dna",
+      "cpu_cap": 90,
+      "rf_reference": "published starting gene tree",
+      "input_sha256": {
+        "species-tree": "7ce6dae5b2f1947c18bb6ba6b8b461326e5ceb9d5d6983de51b83bd60b5c740c",
+        "gene-tree": "d34d8aa64bc5c882bb14bcc3359974bb0a385f10b864f72eda20105d492151a7",
+        "alignment": "ee649d5024efd6e9d24d76bf9f0e009a25a534bf2694f0c128b0c2acfec4d469",
+        "mapping": "155b1b0e774073d13ff672a53d8404bed1afc90053473a5d066322b5697b3288"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -150238.74998648712,
+          "log_reconciliation": -3456.269475448236,
+          "log_ascertainment_correction": 0.16825135025025822,
+          "log_parameter_prior": 0,
+          "objective_value": -153695.01946193536,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 2,
+        "first_spr": null,
+        "first_at_baseline_joint": 90.005438,
+        "search_cpu": 90.005834,
+        "wall": 100.91332362499999,
+        "cpu": 94.808376,
+        "peak_rss": 788496384,
+        "evals": 123930,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": -9.094947017729282e-13,
+        "tree_sha256": "27250ab9999ffb76493f8aeacc8985b288fcbbb5134192a3fc0493d13d2f4186"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -150238.74998648712,
+          "log_reconciliation": -3456.269475448236,
+          "log_ascertainment_correction": 0.16825135025025822,
+          "log_parameter_prior": 0,
+          "objective_value": -153695.01946193536,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 2,
+        "first_spr": null,
+        "first_at_baseline_joint": 90.00173799999999,
+        "search_cpu": 90.001925,
+        "wall": 95.53501329200014,
+        "cpu": 94.295428,
+        "peak_rss": 818659328,
+        "evals": 126220,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": -9.094947017729282e-13,
+        "tree_sha256": "27250ab9999ffb76493f8aeacc8985b288fcbbb5134192a3fc0493d13d2f4186"
+      }
+    },
+    {
+      "cohort": "empirical",
+      "datatype": "aa",
+      "cpu_cap": 90,
+      "rf_reference": "published starting gene tree",
+      "input_sha256": {
+        "species-tree": "7ce6dae5b2f1947c18bb6ba6b8b461326e5ceb9d5d6983de51b83bd60b5c740c",
+        "gene-tree": "12ffad0150800d6e72fa50ab496180895aef1c9cbd6c50be1688bdeaa7812ca9",
+        "alignment": "2500060e8e7744b8ecaba8489c29c5f322129740cbc80764f95cadde5b80a07a",
+        "mapping": "155b1b0e774073d13ff672a53d8404bed1afc90053473a5d066322b5697b3288"
+      },
+      "host": "macOS-27.0.1-arm64-arm-64bit",
+      "old": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -143599.33646979625,
+          "log_reconciliation": -3684.3129539861156,
+          "log_ascertainment_correction": 0.16825135025025822,
+          "log_parameter_prior": 0,
+          "objective_value": -147283.64942378236,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": null,
+        "first_at_baseline_joint": 90.016936,
+        "search_cpu": 90.01712900000001,
+        "wall": 101.633895917,
+        "cpu": 95.157774,
+        "peak_rss": 1624883200,
+        "evals": 67248,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": -9.094947017729282e-13,
+        "tree_sha256": "2d5beb045ac8a0a4a887cd089eff83ecb6f4eb6b91df649c75fe33d9da73e344"
+      },
+      "new": {
+        "score": {
+          "feasible": true,
+          "log_sequence": -143597.06550201259,
+          "log_reconciliation": -3684.3129539861156,
+          "log_ascertainment_correction": 0.16825135025025822,
+          "log_parameter_prior": 0,
+          "objective_value": -147281.3784559987,
+          "objective_kind": "joint_tree_ml"
+        },
+        "rates": {
+          "semantics": "undated_dimensionless_propensities",
+          "duplication": 0.1,
+          "transfer": 0.1,
+          "loss": 0.2
+        },
+        "rf": 0,
+        "first_spr": null,
+        "first_at_baseline_joint": 79.30646300000001,
+        "search_cpu": 90.00205700000001,
+        "wall": 95.92381395799998,
+        "cpu": 94.641254,
+        "peak_rss": 1678344192,
+        "evals": 88024,
+        "exit": 6,
+        "stop": "max-cpu-seconds",
+        "verify": -9.094947017729282e-13,
+        "tree_sha256": "c4f5c41ea4db9eeb6e1587dbb657afeee0ffdbc9453e765c6314ca92790ca393"
+      }
+    }
+  ],
+  "cache_only_10k": [
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 544702,
+      "repeat": 0,
+      "arm": "old",
+      "cpu": 109.243074,
+      "wall": 109.89704758299999,
+      "rss": 6246989824,
+      "objective": -5245378.383303245,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 544702,
+      "repeat": 1,
+      "arm": "new",
+      "cpu": 99.177989,
+      "wall": 99.70160804100001,
+      "rss": 6243418112,
+      "objective": -5245378.383303245,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 544702,
+      "repeat": 2,
+      "arm": "new",
+      "cpu": 102.13938499999999,
+      "wall": 103.24135904100001,
+      "rss": 6249512960,
+      "objective": -5245378.383303245,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 544702,
+      "repeat": 3,
+      "arm": "old",
+      "cpu": 109.05566400000001,
+      "wall": 109.87755691699999,
+      "rss": 6046810112,
+      "objective": -5245378.383303245,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 504118,
+      "repeat": 0,
+      "arm": "new",
+      "cpu": 125.222986,
+      "wall": 129.53295599999996,
+      "rss": 7801143296,
+      "objective": -2951437.4241036857,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 504118,
+      "repeat": 1,
+      "arm": "old",
+      "cpu": 128.389248,
+      "wall": 136.327177334,
+      "rss": 8327118848,
+      "objective": -2951437.4241036857,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 504118,
+      "repeat": 2,
+      "arm": "old",
+      "cpu": 128.25061,
+      "wall": 134.16359025000008,
+      "rss": 5946048512,
+      "objective": -2951437.4241036857,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 90,
+      "fixed_evaluations": 504118,
+      "repeat": 3,
+      "arm": "new",
+      "cpu": 114.94562400000001,
+      "wall": 117.43119454199996,
+      "rss": 7299203072,
+      "objective": -2951437.4241036857,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 545413,
+      "repeat": 0,
+      "arm": "old",
+      "cpu": 316.74227,
+      "wall": 319.3474509580001,
+      "rss": 6245187584,
+      "objective": -5245376.658253831,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 545413,
+      "repeat": 1,
+      "arm": "new",
+      "cpu": 259.355799,
+      "wall": 260.09676487499996,
+      "rss": 6246563840,
+      "objective": -5245376.658253831,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 545413,
+      "repeat": 2,
+      "arm": "new",
+      "cpu": 258.976962,
+      "wall": 259.5890857910001,
+      "rss": 6347063296,
+      "objective": -5245376.658253831,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "dna",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 545413,
+      "repeat": 3,
+      "arm": "old",
+      "cpu": 309.741874,
+      "wall": 318.2956081660002,
+      "rss": 6233899008,
+      "objective": -5245376.658253831,
+      "exit": 6,
+      "tree_sha256": "918da3ae75374203514e6259004e9485b49303d5ea4ede623e460f6d71ca7f06"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 504389,
+      "repeat": 0,
+      "arm": "new",
+      "cpu": 323.350103,
+      "wall": 326.97618683300016,
+      "rss": 7845085184,
+      "objective": -2951340.0290339864,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 504389,
+      "repeat": 1,
+      "arm": "old",
+      "cpu": 338.954842,
+      "wall": 348.353659334,
+      "rss": 7842185216,
+      "objective": -2951340.0290339864,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 504389,
+      "repeat": 2,
+      "arm": "old",
+      "cpu": 331.21618800000005,
+      "wall": 335.2427567499999,
+      "rss": 7656030208,
+      "objective": -2951340.0290339864,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    },
+    {
+      "datatype": "aa",
+      "budget_fixture_seconds": 300,
+      "fixed_evaluations": 504389,
+      "repeat": 3,
+      "arm": "new",
+      "cpu": 328.757105,
+      "wall": 333.5192152499999,
+      "rss": 7844904960,
+      "objective": -2951340.0290339864,
+      "exit": 6,
+      "tree_sha256": "a74253d4085cfb647dc2933176b1a1614c92034f721fdae57b09d66ee32580d7"
+    }
+  ],
+  "cache_means": [
+    {
+      "datatype": "dna",
+      "fixture": 90,
+      "evaluations": 544702,
+      "old": {
+        "cpu": 109.14936900000001,
+        "wall": 109.88730224999999,
+        "rss": 6146899968
+      },
+      "new": {
+        "cpu": 100.65868699999999,
+        "wall": 101.47148354100001,
+        "rss": 6246465536
+      }
+    },
+    {
+      "datatype": "dna",
+      "fixture": 300,
+      "evaluations": 545413,
+      "old": {
+        "cpu": 313.242072,
+        "wall": 318.82152956200014,
+        "rss": 6239543296
+      },
+      "new": {
+        "cpu": 259.1663805,
+        "wall": 259.84292533300004,
+        "rss": 6296813568
+      }
+    },
+    {
+      "datatype": "aa",
+      "fixture": 90,
+      "evaluations": 504118,
+      "old": {
+        "cpu": 128.319929,
+        "wall": 135.24538379200004,
+        "rss": 7136583680
+      },
+      "new": {
+        "cpu": 120.084305,
+        "wall": 123.48207527099996,
+        "rss": 7550173184
+      }
+    },
+    {
+      "datatype": "aa",
+      "fixture": 300,
+      "evaluations": 504389,
+      "old": {
+        "cpu": 335.085515,
+        "wall": 341.79820804199994,
+        "rss": 7749107712
+      },
+      "new": {
+        "cpu": 326.053604,
+        "wall": 330.2477010415,
+        "rss": 7844995072
+      }
+    }
+  ],
+  "empirical_sequence_only": [
+    {
+      "dt": "dna",
+      "evaluations": 122392,
+      "objective": -150237.57095106662,
+      "tree_sha256": "c270b3e13048fae8b36ba18fd86a60428c8bcd8bc536d0812a833cd7695cba58",
+      "cpu": [
+        87.55034599999999,
+        78.203339
+      ],
+      "wall": [
+        92.247975125,
+        83.125460625
+      ],
+      "peak_rss": [
+        764788736,
+        675332096
+      ],
+      "stop": "max-evaluations"
+    },
+    {
+      "dt": "aa",
+      "evaluations": 65701,
+      "objective": -143601.584034204,
+      "tree_sha256": "5651067810c23569d4ed3ece232cb49c06ed072b2db822e24e19bf0e6b56798a",
+      "cpu": [
+        89.373902,
+        79.74636100000001
+      ],
+      "wall": [
+        93.292677041,
+        81.340401667
+      ],
+      "peak_rss": [
+        1380155392,
+        1371684864
+      ],
+      "stop": "max-evaluations"
+    }
+  ],
+  "iqtree_fixed_topology": [
+    {
+      "score": -5202059.1894,
+      "delta_to_native": 1.7023645341396332e-05,
+      "native_sequence": -5202059.189417023,
+      "tree_sha256": "ff3ed58b06218fdc91e868ba2d7da0ef0826ad7a8f1b39aa4a612b243f7e3a4f",
+      "binary_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+      "alignment_sha256": "a68d9c981d4ea4fd4d0a427350b3350a8815b76fa465044a5b593d23a2513226",
+      "wall_seconds": 1.1080274170000024,
+      "process_cpu_seconds": 1.075591,
+      "peak_rss_bytes": 1254490112,
+      "datatype": "dna",
+      "mode": "native-fixed",
+      "model_argument": "GTR{0.9968154760572373,1.0021254192118212,0.99749997248385691,0.99819297456260125,1.000067552169418}+F{0.25056472815618025,0.24964295015171817,0.24991118573074039,0.24988113596136124}+R4{0.054520300269776598,0.99999855373942204,0.088497496798525657,0.99999987886037267,0.065805421097856545,1.0000000189440044,0.7911767818338411,1.0000001116368664}"
+    },
+    {
+      "score": -5203098.8498,
+      "delta_to_native": -1039.6603829767555,
+      "native_sequence": -5202059.189417023,
+      "tree_sha256": "ff3ed58b06218fdc91e868ba2d7da0ef0826ad7a8f1b39aa4a612b243f7e3a4f",
+      "binary_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+      "alignment_sha256": "a68d9c981d4ea4fd4d0a427350b3350a8815b76fa465044a5b593d23a2513226",
+      "wall_seconds": 58.694405875,
+      "process_cpu_seconds": 57.115086,
+      "peak_rss_bytes": 1375567872,
+      "datatype": "dna",
+      "mode": "native-refit",
+      "model_argument": "GTR+FO+R4"
+    },
+    {
+      "score": -2908022.5504,
+      "delta_to_native": 0.009797181934118271,
+      "native_sequence": -2908022.560197182,
+      "tree_sha256": "086dde7a0973b04dc2672b529209cac5b33f0ecdfdcfee78d95ca7912387ed92",
+      "binary_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+      "alignment_sha256": "6781c88b52a7a100d268d76992dd74d55555f4714fdf8693a3dcc708851ab0b4",
+      "wall_seconds": 1.6853695,
+      "process_cpu_seconds": 1.66334,
+      "peak_rss_bytes": 2274852864,
+      "datatype": "aa",
+      "mode": "native-fixed",
+      "model_argument": "LG+R4{0.2060713574350885,0.82116632850662485,0.37303498636306576,0.92975875908780548,0.33922592152148429,1.1053266067459071,0.081667734680361509,1.3345926351255257}"
+    },
+    {
+      "score": -2912205.3504,
+      "delta_to_native": -4182.79020281788,
+      "native_sequence": -2908022.560197182,
+      "tree_sha256": "086dde7a0973b04dc2672b529209cac5b33f0ecdfdcfee78d95ca7912387ed92",
+      "binary_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+      "alignment_sha256": "6781c88b52a7a100d268d76992dd74d55555f4714fdf8693a3dcc708851ab0b4",
+      "wall_seconds": 21.267186917,
+      "process_cpu_seconds": 21.024536,
+      "peak_rss_bytes": 2324692992,
+      "datatype": "aa",
+      "mode": "native-refit",
+      "model_argument": "LG+R4"
+    }
+  ],
+  "standing": {
+    "methods": [
+      {
+        "method": "GeneRax_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1299934012066365,
+        "quartet_error": 0.06276176244635998,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.2019354812837264,
+        "process_peak_rss_bytes": 11801395.2,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1299934012066365
+      },
+      {
+        "method": "GeneRax_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 112,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.09807079562594269,
+        "quartet_error": 0.0466387189307081,
+        "root_correct": 0.525,
+        "wall_seconds": 0.2094988392709638,
+        "process_peak_rss_bytes": 11849216,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.09807079562594269
+      },
+      {
+        "method": "aioi_DL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.1335510935143288,
+        "quartet_error": 0.06667175091420448,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.2948572296430939,
+        "process_peak_rss_bytes": 7203328,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.1335510935143288
+      },
+      {
+        "method": "aioi_DTL",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.10457720588235295,
+        "quartet_error": 0.050984578609385114,
+        "root_correct": 0.525,
+        "wall_seconds": 0.3191225059272256,
+        "process_peak_rss_bytes": 7259136,
+        "eta_absolute_error": null,
+        "complete_only_rf": 0.10457720588235295
+      },
+      {
+        "method": "aioi_DTLX",
+        "runs": 112,
+        "statuses": {
+          "success": 112
+        },
+        "reused": 0,
+        "imported": 0,
+        "eligible": 112,
+        "common_pairs": 112,
+        "complete_pairs": 112,
+        "unrooted_rf_normalized": 0.08661434766214178,
+        "quartet_error": 0.042575181955986904,
+        "root_correct": 0.51875,
+        "wall_seconds": 0.9819535798964353,
+        "process_peak_rss_bytes": 9210675.2,
+        "eta_absolute_error": 0.17163938692496686,
+        "complete_only_rf": 0.08661434766214178
+      }
+    ],
+    "audit": {
+      "status": "verified",
+      "checks": {
+        "complete_cache_inventories": 560,
+        "exact_process_peak_rss": 560,
+        "command_contracts": 560,
+        "generax_model_rate_contract": 224,
+        "independent_RF": 1120,
+        "native_schema_budget_trace": 336,
+        "independent_family_means": 5
+      },
+      "rows": 560,
+      "datasets": 112,
+      "statuses": {
+        "success": 560
+      },
+      "reused": 224,
+      "protocol_sha256": "5d917bb3020d2ee9f3c43034dbe334e4adacbace75a46f2e90fa7fc5f5a9e431"
+    },
+    "matching_scientific_outputs": 560,
+    "matching_native_counts": 336
+  }
+}

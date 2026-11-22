@@ -1,3 +1,9 @@
+## Early constant-undated DTL fitting and compact observation reuse (2026-11-22)
+
+At the same 90 or 120 search CPU seconds, all six 10,000-tip comparisons improved the joint objective by 7,253.77–7,503.12 over 6072e5ba. Almost all of the gain came from fitting D/T/L before the full sequence-model optimizer. The six unrooted RF distances stayed the same. On the real 1KP single-copy locus the screen retained the original rates. Fixed-work sequence-only plant scores, parameters and trees matched exactly. Isolated cache timings across 16 exact 10,000-tip replays reduced mean whole-process CPU by 7.8–17.3% for DNA and 2.7–6.4% for protein. The long protein result spans two repetitions per arm with overlapping times. The regular Release passed 78/78 tests and the 560-fit standing comparison.
+
+[Measured effects, IQ-TREE fixed-state replay and limits](validation/positive-dtl-mask-cache-20261122/README.md)
+
 ## Distance-guided SPR for small clades (2026-11-22)
 
 The default large FreeRate search now also tests small clades with unusually long stems. On two independently seeded 10,000-tip families the joint log likelihood rose by 605.63–748.17 across four matched-budget GTR+R4/LG+R4 comparisons. RF from the generating tree fell from 82 to 4 and from 118 to 44. The correct-start controls retained RF zero. On the original registered protein family the 90-second run scored 244.87 lower; at matched evaluation counts DNA and protein reproduced the prior scores and trees exactly. The empirical 1KP locus also reproduced both objectives and unrooted splits at fixed work. All 78 native tests and the 560-fit comparison passed.

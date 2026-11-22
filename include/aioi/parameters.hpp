@@ -14,10 +14,12 @@ public:
         std::string,bool,bool,SubstitutionParameters&,DtlParameters&,
         std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
+    bool screen_undated_dtl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts);
     std::string diagnostics(const Tree&);
 private:
+    bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only);
     class BackendOwner {
     public:
         explicit BackendOwner(std::unique_ptr<ReconciliationBackend>& v):generic_(&v) {}

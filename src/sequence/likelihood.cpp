@@ -717,6 +717,7 @@ struct SequenceLikelihood::Impl {
     std::vector<Key> native_representative_keys;
     std::vector<std::uint64_t> native_representative_tokens;
     std::vector<unsigned char> native_tip_rows;
+    std::vector<std::size_t> compact_row_taxon;
     bool native_layout_valid=false;
     bool compact_tip(NodeId id) const {
         return compact_native_tips&&native_tip_rows[id];
@@ -863,6 +864,8 @@ struct SequenceLikelihood::Impl {
                 partial_offset+=width;
                 if(!tip) scale_offset+=scale_width;
             }
+            compact_row_taxon.clear();
+            if(compact_native_tips) compact_row_taxon.assign(n,std::numeric_limits<std::size_t>::max());
             native_representatives.assign(n,{});
             native_representative_keys.assign(n,{});
             native_representative_tokens.assign(n,0);
@@ -930,11 +933,18 @@ struct SequenceLikelihood::Impl {
             if(compact_tip(id)) {
                 const auto states=substitution.states;
                 const auto taxon=dependencies[id][1];
+                // This compact row holds only observation masks. Its transition
+                // matrix above still follows the current branch length and model.
+                if(compact_row_taxon[id]==taxon) {
+                    native_keys[id]=node_tokens[id];
+                    continue;
+                }
                 for(std::size_t site=0;site<sites;++site) {
                     const auto mask=patterns.masks[site][taxon];
                     for(unsigned state=0;state<states;++state)
                         values[site*states+state]=(mask&(std::uint64_t{1}<<state))?1:0;
                 }
+                compact_row_taxon[id]=taxon;
                 native_keys[id]=node_tokens[id];
                 continue;
             }
@@ -1147,6 +1157,7 @@ struct SequenceLikelihood::Impl {
                 std::fill(worker.native_keys.begin(),worker.native_keys.end(),0);
                 std::fill(worker.beagle_keys.begin(),worker.beagle_keys.end(),0);
                 std::fill(worker.native_representative_tokens.begin(),worker.native_representative_tokens.end(),0);
+                std::fill(worker.compact_row_taxon.begin(),worker.compact_row_taxon.end(),std::numeric_limits<std::size_t>::max());
                 for(auto* messages:{&worker.incoming,&worker.outgoing})
                     for(auto& message:*messages) {message.key={};message.token=0;}
                 // Matrices and eigensystem bases depend on the model/lengths,
@@ -1224,7 +1235,7 @@ struct SequenceLikelihood::Impl {
         drop(evaluation_order);drop(native_order);drop(edge_path);drop(evaluation_buffer);
         drop(scale_indices);drop(operations);drop(transition_buffer);drop(transition_cache);drop(transition_factors);
         drop(native_representatives);drop(native_representative_keys);drop(native_representative_tokens);
-        drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);
+        drop(native_partials);drop(native_scales);drop(native_matrices);drop(native_tip_rows);drop(compact_row_taxon);
         drop(native_partial_storage);drop(native_scale_storage);drop(native_matrix_storage);
         drop(incoming);drop(outgoing);
         drop(branch_rank);drop(native_dirty);drop(beagle_dirty);drop(native_marked);drop(beagle_marked);

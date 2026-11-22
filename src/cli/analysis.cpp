@@ -432,6 +432,8 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
         if(report.model.base!="JC"||report.model.asrv!="constant"||report.model.invariant) search_model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {
             const bool first_screen=screen_r4_starts;
             screen_r4_starts=false;
+            if(first_screen && constant_undated && report.reconciliation=="DTL" && !options.dtl_parameters && !options.memory_limit &&
+               !estimator->screen_undated_dtl(t,s,n,budget)) return false;
             return estimator->fit_sequence(t,s,n,budget,first_screen);
         };
         search_model.fit_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {return estimator->fit(t,s,n,budget);};
