@@ -54,6 +54,34 @@ void fixed_r4_parameter_trials() {
         aioi::ParameterEstimator estimator(report, {}, "uniform", true, false, parameters,
                                           rates, no_reconciliation, search);
         auto tree = aioi::parse_newick(subtree(0, tips) + ";", false);
+        // Revisit a sister after more than 64 distinct tips have been read.
+        // The same edge profile must also agree with a full traversal when
+        // the two observations are reassigned between distant cherries.
+        std::vector<aioi::NodeId> cherries;
+        for (auto id : aioi::postorder(tree)) {
+            const auto& children = tree.nodes[id].children;
+            if (children.size() == 2 && tree.nodes[children[0]].leaf() && tree.nodes[children[1]].leaf())
+                cherries.push_back(id);
+        }
+        aioi::SequenceLikelihood independent(alignment, model, false);
+        for (unsigned round = 0; round < 2; ++round) {
+            if (round) std::swap(tree.nodes[tree.nodes[cherries.front()].children[0]].label,
+                                 tree.nodes[tree.nodes[cherries.back()].children[1]].label);
+            const double reference = independent.evaluate(tree);
+            near(sequence.evaluate(tree), reference);
+            for (unsigned i = 0; i < 73; ++i) {
+                const auto parent = cherries.at((i % 72) * 5);
+                const auto edge = tree.nodes[parent].children[round];
+                const auto length = tree.nodes[edge].length;
+                const auto profile = sequence.edge_likelihood(tree, edge);
+                near(profile.evaluate(*length), reference);
+                if (i == 72) {
+                    tree.nodes[edge].length = .071;
+                    near(profile.evaluate(.071), independent.evaluate(tree));
+                    tree.nodes[edge].length = length;
+                }
+            }
+        }
         for (unsigned topology = 0; topology < 2; ++topology) {
             if (topology) {
                 aioi::NniCandidates candidates(tree);

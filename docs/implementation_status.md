@@ -1,3 +1,7 @@
+## Bounded native FreeRate tip observations (2026-11-23)
+
+On the 10,000-tip empirical Kew locus at fixed work, bounded native tip observations reduced GNU/Linux whole-process peak RSS from 4.109 to 3.410 GiB for LG+R4 and from 3.020 to 2.600 GiB for GTR+R4. Returned model, tree, diagnostics, scores and work matched the prior binary. The registered five-method suite passed 560/560. [Coverage, asymmetric DTL results, tests and timings](validation/native-tip-observations-20261123/README.md)
+
 ## Independent FreeRate verification at 10,000 tips (2026-11-23)
 
 A fresh, nonincremental BEAGLE verifier can stream the independent sequence pass for large GTR+R4 and LG+R4 fits. In Linux AArch64 single-thread fits on 1,000 species and 10,000 gene tips, whole-process peak RSS fell from 2.550 to 1.849 GiB for GTR+R4 DTL and from 3.920 to 2.464 GiB for LG+R4 DTL. Search work, tree, model and scores matched at their fixed evaluation caps. On the empirical 10,000-tip protein fit, peak RSS fell from 6.049 to 4.109 GiB in a fresh pair at 160,000 evaluations. macOS Release passed 83/83, and all five methods completed the 560-run standing comparison. [Whole-process timings, fitted-state checks, resource ceilings and coverage](validation/r4-verification-blocks-20261123/README.md)
