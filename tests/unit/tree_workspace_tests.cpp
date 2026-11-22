@@ -42,6 +42,30 @@ aioi::Tree reversed_ids(const aioi::Tree& source) {
     }
     return result;
 }
+void check_residual_boundary(const aioi::detail::LegacyTreeTransferSolve& reference,
+                             const aioi::detail::TreeTransferSolve& solver,
+                             const std::vector<double>& source,const std::vector<double>& expected) {
+    auto reference_accepts=[&](double tolerance) {
+        try {reference.solve(source,tolerance);return true;}
+        catch(const aioi::Error& error) {
+            if(std::string(error.what())!="Tree-transfer linear solve residual exceeds tolerance") throw;
+            return false;
+        }
+    };
+    double fail=1e-30,pass=1e-12;
+    expect(!reference_accepts(fail)&&reference_accepts(pass),"Failed to bracket the reference residual");
+    while(std::nextafter(fail,pass)!=pass) {
+        const double middle=fail+(pass-fail)/2;
+        if(reference_accepts(middle)) pass=middle;else fail=middle;
+    }
+    auto result=source;
+    bool rejected=false;
+    try {solver.solve_inplace(result,fail);}
+    catch(const aioi::Error& error) {rejected=std::string(error.what())=="Tree-transfer linear solve residual exceeds tolerance";}
+    expect(rejected&&exact(result,source),"Solver accepted the last failing tolerance or changed the RHS");
+    solver.solve_inplace(result,pass);
+    expect(exact(result,expected),"Solver missed the first passing tolerance after rollback");
+}
 }
 int main() {try {
     std::mt19937_64 rng(2026101607);std::uniform_real_distribution<double> uniform(0,1);
@@ -56,6 +80,7 @@ int main() {try {
             std::vector<double> source(n);
             for(auto& value:source) value=rep==0?0:rep==1?-0.:rep==2?1:(uniform(rng)-.5)*(rep%3==0?1e-200:rep%3==1?1e100:1);
             const auto original=source,expected=legacy.solve(source,1e-12),checked=model.solve(source,1e-12);
+            if(leaves==1000 && rep==5) check_residual_boundary(legacy,model,original,expected);
             expect(exact(source,original),"Const solver modified RHS");expect(exact(checked,expected),"Const solver changed archived result bits");
             model.solve_inplace(source,1e-12);expect(exact(source,expected),"Inplace solver changed archived result bits");
             auto retry=original;bool old_failed=false,new_failed=false;

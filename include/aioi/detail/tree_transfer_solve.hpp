@@ -27,6 +27,7 @@ private:
     std::vector<long double> total_gain_,node_gain_,left_gain_,right_gain_,denominator_;
     mutable std::vector<long double> node_source_,total_source_,left_source_,right_source_,
         incoming_;
+    bool residual_enclosed(const std::vector<double>&,const std::vector<long double>&,double) const;
     bool provably_non_m_matrix(const std::vector<NodeId>& order,
                               const std::vector<NodeId>& left,
                               const std::vector<NodeId>& right) const;

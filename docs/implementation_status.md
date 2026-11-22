@@ -1,3 +1,7 @@
+## Bounded residual check for the structured DTL solve (2026-11-23)
+
+On a 1,000-species, 10,000-tip Linux AArch64 family, total process CPU fell from 241.35 to 209.52 seconds for GTR+R4 and from 269.33 to 257.55 seconds for LG+R4. Both fits used the same evaluation limits as their controls and returned identical trees, scores and model parameters. The Release GCC 13 implementation retains the binary128 verifier for uncertain residual bounds. The 560-run standing audit and all 36 numerical replay processes passed. [Measurements and eligibility](validation/tree-transfer-residual-20261123/README.md)
+
 ## Matching LG frequencies in the fixed-state replay (2026-11-23)
 
 The fixed-state comparison now supplies IQ-TREE with the 20 stationary frequencies from the fitted aioi LG model. On held-out TL17, the engines differed by up to 0.000156 in total sequence log likelihood when each used its built-in LG frequencies. Matching the frequencies brought both fits within 0.000045, including an independent full-matrix reconstruction. The expanded replay passed 22/22 processes on 11 fixed states. [Protocol and measurements](validation/fixed-r4-iqtree-20261123/README.md)

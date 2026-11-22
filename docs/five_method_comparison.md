@@ -1,3 +1,17 @@
+## Structured DTL residual verification (2026-11-23)
+
+All five methods completed the 112 registered inputs across 20 families under the common 60-second wall ceiling and nominal SPR radius five. Aioi used up to 500,000 evaluations and 100 rounds. All 336 aioi processes ran the candidate Release executable on the shared macOS host. The 224 GeneRax results reused verified execution keys and inventories measured on November 22 on that host. All 560 rows succeeded. There were zero missing, partial, failed or timed-out rows. Tree hashes, parameters, scores, evaluation counts and accuracy metrics matched the preceding build. The table gives family means under each method’s own stopping rule. The Linux AArch64 fast path has separate 10,000-tip measurements.
+
+| Method | Success | Normalized RF | Quartet error | Root correct | Wall s | Peak MiB |
+|---|---:|---:|---:|---:|---:|---:|
+| GeneRax DL | 112/112 | 0.1300 | 0.0628 | 0.5188 | 0.202 | 11.25 |
+| GeneRax DTL | 112/112 | 0.0981 | 0.0466 | 0.5250 | 0.209 | 11.30 |
+| aioi DL | 112/112 | 0.1336 | 0.0667 | 0.5188 | 1.391 | 6.99 |
+| aioi DTL | 112/112 | 0.1046 | 0.0510 | 0.5250 | 1.510 | 7.02 |
+| aioi DTLX | 112/112 | 0.0866 | 0.0426 | 0.5188 | 4.478 | 8.93 |
+
+[10,000-tip Linux measurements and numerical checks](validation/tree-transfer-residual-20261123/README.md) · [Five-method audit and method denominators](validation/tree-transfer-residual-20261123/measurements.json)
+
 ## Bounded native FreeRate tip observations (2026-11-23)
 
 The registered JC benchmark covers 112 inputs across 20 families. Each of the five methods completed 112/112 with a 60-second wall ceiling and nominal SPR radius five. Aioi had an additional limit of 500,000 evaluations and 100 rounds. The 336 aioi executions used the candidate binary. The 224 GeneRax executions reused exact execution keys and verified inventories from November 22, 2026 on the same host. No rows were missing, failed, partial or timed out. Tree hashes, fitted parameters, objectives, accuracy metrics and work counts matched the preceding build. Times in the table are family means under each method’s own stopping rule.

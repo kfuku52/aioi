@@ -1,5 +1,9 @@
 #include "aioi/detail/tree_transfer_solve.hpp"
 #include "aioi/error.hpp"
+#include "aioi/memory.hpp"
+#include <cfloat>
+#include <cstdint>
+#include <cstring>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -100,6 +104,88 @@ std::vector<double> TreeTransferSolve::solve(const std::vector<double>& source,d
         throw Error(ExitCode::numerical,"Tree-transfer RHS size or tolerance mismatch");
     auto result=source;solve_inplace(result,tolerance);return result;
 }
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+namespace {
+// Bound the residual recomputed from the returned doubles. The binary64
+// endpoints also enclose every possible rounded result of the ordinary
+// binary128 verifier under the same rounding mode. Overlapping the tolerance
+// boundary sends the entire RHS through that verifier.
+bool normal_arm_fp_environment() noexcept {
+    std::uint64_t fpcr=0;
+    __asm__ volatile("mrs %0, fpcr" : "=r"(fpcr));
+    // Disable the shortcut for directed rounding, traps, flushed inputs or
+    // results, and alternative floating-point behavior.
+    constexpr std::uint64_t special=(3ULL<<22)|(1ULL<<24)|(0x1fULL<<8)|(1ULL<<15)|3ULL;
+    return (fpcr & special)==0;
+}
+struct ResidualRange { double lo,hi; };
+struct ResidualBound {
+    // For normal binary64 values this padding exceeds one ULP. The minimum
+    // normal term also encloses rounding in the subnormal range.
+    static double down(double x) noexcept {
+        return x-(std::abs(x)*0x1p-51+std::numeric_limits<double>::min());
+    }
+    static double up(double x) noexcept {
+        return x+(std::abs(x)*0x1p-51+std::numeric_limits<double>::min());
+    }
+    static ResidualRange add(ResidualRange a,ResidualRange b) noexcept {
+        return {down(a.lo+b.lo),up(a.hi+b.hi)};
+    }
+    static ResidualRange sub(ResidualRange a,ResidualRange b) noexcept {
+        return {down(a.lo-b.hi),up(a.hi-b.lo)};
+    }
+    static ResidualRange product(double c,ResidualRange b) noexcept {
+        return {down(c*b.lo),up(c*b.hi)};
+    }
+};
+}
+bool TreeTransferSolve::residual_enclosed(const std::vector<double>& x,const std::vector<long double>& rhs,double threshold) const {
+    if(!(threshold>0 && std::isfinite(threshold))) return false;
+    // Nonfinite bounds return to the established numerical check. A special zero
+    // coefficient must not turn an infinite intermediate into a certified zero.
+    // Elimination has finished with node_source_. The fallback residual and
+    // the next RHS overwrite each element before using it. Store both
+    // binary64 bounds in one dead binary128 slot using byte copies only.
+    static_assert(sizeof(long double)==sizeof(ResidualRange));
+    auto store=[&](NodeId id,ResidualRange value) {
+        std::memcpy(&node_source_[id],&value,sizeof(value));
+    };
+    auto load=[&](NodeId id) {
+        ResidualRange value;
+        std::memcpy(&value,&node_source_[id],sizeof(value));
+        return value;
+    };
+    for(auto id:leaves_) store(id,{x[id],x[id]});
+    for(const auto& f:forks_) {
+        auto subtotal=ResidualBound::add({x[f.id],x[f.id]},load(f.left));
+        store(f.id,ResidualBound::add(subtotal,load(f.right)));
+    }
+    store(root_,{0,0});
+    for(auto it=forks_.rbegin();it!=forks_.rend();++it) {
+        const auto in=load(it->id);
+        const auto left=ResidualBound::add(in,load(it->right));
+        const auto right=ResidualBound::add(in,load(it->left));
+        store(it->left,left);
+        store(it->right,right);
+    }
+    auto diagonal_term=[&](NodeId id) {
+        return ResidualBound::sub(ResidualBound::product(diagonal_[id],{x[id],x[id]}),
+                                  ResidualBound::product(recipient_[id],load(id)));
+    };
+    const auto inside=[&](ResidualRange range,double original) {
+        range=ResidualBound::sub(range,{original,original});
+        return range.lo>=-threshold && range.hi<=threshold && range.lo<=range.hi;
+    };
+    for(auto id:leaves_) if(!inside(diagonal_term(id),static_cast<double>(rhs[id]))) return false;
+    for(const auto& f:forks_) {
+        auto row=diagonal_term(f.id);
+        row=ResidualBound::sub(row,ResidualBound::product(left_[f.id],{x[f.left],x[f.left]}));
+        row=ResidualBound::sub(row,ResidualBound::product(right_[f.id],{x[f.right],x[f.right]}));
+        if(!inside(row,static_cast<double>(rhs[f.id]))) return false;
+    }
+    return true;
+}
+#endif
 void TreeTransferSolve::solve_inplace(std::vector<double>& result,double tolerance) const {
     const auto& source=result;
     if(source.size()!=size_||!(tolerance>0&&std::isfinite(tolerance)))
@@ -145,6 +231,13 @@ void TreeTransferSolve::solve_inplace(std::vector<double>& result,double toleran
         result[id]=static_cast<double>(node_gain_[id]*incoming_[id]+node_source_[id]);valid&=std::isfinite(result[id]);
     }
     if(!valid) throw Error(ExitCode::numerical,"Nonfinite tree-transfer solution value");
+#if defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && LDBL_MANT_DIG == 113 && DBL_MANT_DIG == 53 && defined(NDEBUG) && defined(__OPTIMIZE__) && !defined(__FAST_MATH__)
+    if(size_>=1023 && !MemoryBudget::current() && normal_arm_fp_environment() &&
+       residual_enclosed(result,total_source_,tolerance*std::max(norm,1e-100))) {
+        restore.committed=true;
+        return;
+    }
+#endif
     // Recompute recipient sums from the returned doubles, independently of the
     // elimination's incoming values. No total-minus-path subtraction or clipping.
     // Node/left elimination sources are dead after the solution pass. Reuse
