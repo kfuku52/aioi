@@ -1,3 +1,9 @@
+## Empirical 10,000-species R4 regression panel (2026-11-22)
+
+Kew release 4.0 provides a deposited nuclear coding alignment and gene tree covering 16,594 angiosperms. A registered, reproducible 10,000-species selection yields 1,416 nucleotide columns and 472 homologous protein columns. Both models ran under sequence-only radius-four defaults. At matched work, 6d9720bd and an interleaved-sweep prototype reproduced all fitted model parameters, tree bytes and sequence log likelihoods exactly (587,894 GTR and 255,963 LG evaluations). Independent 120-CPU-second runs stopped at different branch updates. All eight runs returned verified partials. This empirical control complements the synthetic 10,000-copy / 1,000-species reconciliation benchmark.
+
+[Paired scores and resource measurements](validation/kew-4471-10k-20261122/README.md)
+
 ## BEAGLE root scale precision on large trees (2026-11-22)
 
 A 10,000-tip GTR+R4 + DTL run could lose its output at a short CPU cutoff. Grouping per-node BEAGLE log scales reduced the sequence discrepancy against the retained native score from 1.27 × 10⁻⁷ to 9.31 × 10⁻¹⁰ at 181,581 evaluations. All three fixed-work replays retained the exact tree, and two independent 15-second runs returned verified partials. On the separate 10,000-tip scalar regression both fresh and cached BEAGLE errors fell from 8.70 × 10⁻⁷ to 3.73 × 10⁻⁹. The same absolute 10⁻⁷ verification check applies. Four matched-work GTR+R4/LG+R4 sequence-only and joint controls preserved trees and fitted models. Release passed 78/78 tests and the 560-fit standing comparison.

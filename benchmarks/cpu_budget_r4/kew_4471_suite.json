@@ -1,0 +1,73 @@
+{
+  "name": "Kew 4.0 locus 4471 paired sequence-only control",
+  "release": "https://sftp.kew.org/pub/treeoflife/releases/4.0/",
+  "sources": [
+    {
+      "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/fasta/alignments/4471.dna.aln.fasta",
+      "file": "4471.dna.aln.fasta",
+      "bytes": 25060293,
+      "sha256": "de60c5c8c65ea76241d7cc5e5fcbecf436a7765ec3d72d97890859d65942936d"
+    },
+    {
+      "source": "https://sftp.kew.org/pub/treeoflife/releases/4.0/tree/gene/4471.tree",
+      "file": "4471.tree",
+      "bytes": 1281711,
+      "sha256": "d1cd6a99aaebecac285c20393ddf1fbab64e93f5c4c37a1798699703f070f44a"
+    }
+  ],
+  "taxa": 10000,
+  "minimum_called_codons": 236,
+  "rank_prefix": "kew-4.0-4471-v1|",
+  "expected": {
+    "locus": "4471 D2HGDH",
+    "records": 16594,
+    "unique_species": 16594,
+    "tree_tips": 16594,
+    "eligible": 11526,
+    "excluded": {
+      "partial_gap": 771,
+      "coverage": 3327,
+      "stop": 757,
+      "unmatched_tree": 213
+    },
+    "tips": 10000,
+    "dna_columns": 1416,
+    "protein_columns": 472,
+    "label_map_sha256": "c4e7653dc30bfe87cffe710b133600f3f251b8f3a0bbc0ad50da7c722455f930",
+    "inputs": {
+      "dna": {
+        "gene.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "species.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952",
+        "alignment.fa": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5"
+      },
+      "aa": {
+        "gene.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "species.nwk": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping.tsv": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952",
+        "alignment.fa": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac"
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "mode": "default sequence-only",
+      "models": [
+        "GTR+R4",
+        "LG+R4"
+      ],
+      "search_cpu_seconds": 120,
+      "threads": 1
+    },
+    {
+      "mode": "unlimited-radius SPR sequence-only",
+      "models": [
+        "GTR+R4",
+        "LG+R4"
+      ],
+      "search_cpu_seconds": 300,
+      "threads": 1
+    }
+  ],
+  "rf_reference": "published gene topology restricted to the sampled species"
+}

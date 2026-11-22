@@ -57,3 +57,21 @@ compares the preceding and revised binaries at one and four workers and
 checks scaling to eight. Its cumulative patch applies to the base commit.
 
 The [large-family pruning comparison](../../docs/validation/r4-pruning-kernels-20261122/README.md) includes standard single-worker LG+R4 builds and matched four-worker GTR+R4 and LG+R4 trials.
+
+## Empirical 10,000-species sequence-only control
+
+Kew Tree of Life release 4.0 provides an aligned nuclear coding locus and its gene tree. The registered control uses locus 4471 (D2HGDH), the first numeric locus in that release. Among 16,594 deposited sequences, 11,526 met the coverage, codon and tree-label criteria. A fixed hash order selects 10,000 species. GTR+R4 and LG+R4 use the same specimens, 1,416 nucleotide columns and their 472 translated amino acid columns, and the same induced tree and starting branch lengths. RF measures movement from the published tree. [Kew release](https://sftp.kew.org/pub/treeoflife/releases/4.0/) · [Suite, selection and checksums](kew_4471_suite.json)
+
+Run the following from the repository root with DendroPy 5.1.3. The preparation checks the two deposited files, the selected label map and every generated inference input against the recorded SHA-256. Each directory must be new except the download cache.
+
+```sh
+python3 benchmarks/cpu_budget_r4/kew_control.py --source-cache /tmp/kew4-source --directory /tmp/kew4-4471
+d=/tmp/kew4-4471/dna
+aioi infer --alignment "$d/alignment.fa" --gene-tree "$d/gene.nwk" \
+    --species-tree "$d/species.nwk" --mapping "$d/mapping.tsv" --datatype dna \
+    --model GTR+R4 --reconciliation none --root-search fixed --root-support off \
+    --threads 1 --max-rounds 10000 --max-evaluations 1000000000 \
+    --max-cpu-seconds 120 --prefix /tmp/kew4-dna
+```
+
+For protein use the `aa` directory, `--datatype aa --model LG+R4`, and a distinct prefix. The standard sequence-only radius is four. The separately registered unlimited-radius comparison supplies `--spr-radius 0` and 300 search CPU seconds. The required species-tree input and identity mapping serve the sequence-only CLI. The 1,000-species reconciliation target remains the synthetic, multicopy gene family described above.

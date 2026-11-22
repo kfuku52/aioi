@@ -1,0 +1,308 @@
+{
+  "suite": "benchmarks/cpu_budget_r4/kew_4471_suite.json",
+  "date": "2026-11-22",
+  "host": "Apple M2 Max, macOS 27.0.1, one worker, shared with other computations",
+  "baseline": "6d9720bd",
+  "comparison": "interleaved branch-sweep prototype with the same grouped BEAGLE verifier; schedule inactive at radius 4",
+  "reproduced_input_inventory": true,
+  "cohorts": [
+    {
+      "datatype": "dna",
+      "fixed_evaluations": 587894,
+      "time_capped": [
+        {
+          "binary_sha256": "0b311848b7e3f76c4ed43650c73a1db26266cfa078538ca2f06b786790356084",
+          "exit": 6,
+          "stop": "max-cpu-seconds",
+          "score": -1583880.7202518224,
+          "evaluations": 587894,
+          "branch_updates": 29725,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 130.37396483396878,
+          "process_cpu": 121.94629900000001,
+          "peak_rss": 5904777216,
+          "patterns": 1414,
+          "tree_sha256": "8ec91fc2723e44d33e0dff46b2f8635a5bdecb03a5fa5d18b183123624efc70e",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "scale2"
+        },
+        {
+          "binary_sha256": "31630f6de3f80c1c1a424b37310ab31ed78197f3d1db9fea7dd7eda28784b95c",
+          "exit": 6,
+          "stop": "max-cpu-seconds",
+          "score": -1583872.5909667923,
+          "evaluations": 606886,
+          "branch_updates": 30629,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 143.00814283301588,
+          "process_cpu": 121.972583,
+          "peak_rss": 9184051200,
+          "patterns": 1414,
+          "tree_sha256": "f6d53484a644c0642c606d7f03a4dd14f0c922e7db0fcfe8285000b2fea4312a",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "split2"
+        }
+      ],
+      "matched_work": [
+        {
+          "binary_sha256": "0b311848b7e3f76c4ed43650c73a1db26266cfa078538ca2f06b786790356084",
+          "exit": 6,
+          "stop": "max-evaluations",
+          "score": -1583880.719050219,
+          "evaluations": 587894,
+          "branch_updates": 29726,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 169.4608917919686,
+          "process_cpu": 124.96394500000001,
+          "peak_rss": 5019664384,
+          "patterns": 1414,
+          "tree_sha256": "c3153512665081302b46eb5d7a7176c721a5d53e428f1b131c065ae001635b87",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "scale2"
+        },
+        {
+          "binary_sha256": "31630f6de3f80c1c1a424b37310ab31ed78197f3d1db9fea7dd7eda28784b95c",
+          "exit": 6,
+          "stop": "max-evaluations",
+          "score": -1583880.719050219,
+          "evaluations": 587894,
+          "branch_updates": 29726,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 130.78877216699766,
+          "process_cpu": 124.462692,
+          "peak_rss": 5931810816,
+          "patterns": 1414,
+          "tree_sha256": "c3153512665081302b46eb5d7a7176c721a5d53e428f1b131c065ae001635b87",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "split2"
+        }
+      ],
+      "matched_tree_model_scores": true
+    },
+    {
+      "datatype": "aa",
+      "fixed_evaluations": 255963,
+      "time_capped": [
+        {
+          "binary_sha256": "0b311848b7e3f76c4ed43650c73a1db26266cfa078538ca2f06b786790356084",
+          "exit": 6,
+          "stop": "max-cpu-seconds",
+          "score": -584584.6607148487,
+          "evaluations": 279615,
+          "branch_updates": 13526,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 133.61364487500396,
+          "process_cpu": 126.151173,
+          "peak_rss": 8980316160,
+          "patterns": 472,
+          "tree_sha256": "6d640677044de4036410698ca03ca7b4389486ff5b4ec469e5a6cf66daaeebac",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "scale2"
+        },
+        {
+          "binary_sha256": "31630f6de3f80c1c1a424b37310ab31ed78197f3d1db9fea7dd7eda28784b95c",
+          "exit": 6,
+          "stop": "max-cpu-seconds",
+          "score": -585147.1637086724,
+          "evaluations": 255963,
+          "branch_updates": 12328,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 137.88957929203752,
+          "process_cpu": 126.297233,
+          "peak_rss": 7436730368,
+          "patterns": 472,
+          "tree_sha256": "a01e592cdbc4f3da1fc8cba8ecafdc8c004cb5bab420a7c4b9c309f08c318d23",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "split2"
+        }
+      ],
+      "matched_work": [
+        {
+          "binary_sha256": "0b311848b7e3f76c4ed43650c73a1db26266cfa078538ca2f06b786790356084",
+          "exit": 6,
+          "stop": "max-evaluations",
+          "score": -585147.1637086724,
+          "evaluations": 255963,
+          "branch_updates": 12328,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 120.36837533401558,
+          "process_cpu": 115.089815,
+          "peak_rss": 7729414144,
+          "patterns": 472,
+          "tree_sha256": "a01e592cdbc4f3da1fc8cba8ecafdc8c004cb5bab420a7c4b9c309f08c318d23",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "scale2"
+        },
+        {
+          "binary_sha256": "31630f6de3f80c1c1a424b37310ab31ed78197f3d1db9fea7dd7eda28784b95c",
+          "exit": 6,
+          "stop": "max-evaluations",
+          "score": -585147.1637086724,
+          "evaluations": 255963,
+          "branch_updates": 12328,
+          "topology_candidates": 0,
+          "first_topology_update_cpu": null,
+          "rf_from_published": 0,
+          "wall": 170.87244387500687,
+          "process_cpu": 124.518027,
+          "peak_rss": 7130464256,
+          "patterns": 472,
+          "tree_sha256": "a01e592cdbc4f3da1fc8cba8ecafdc8c004cb5bab420a7c4b9c309f08c318d23",
+          "rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "input_sha256": {
+            "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "gene_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+            "alignment": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+            "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+          },
+          "arm": "split2"
+        }
+      ],
+      "matched_tree_model_scores": true
+    }
+  ]
+}
