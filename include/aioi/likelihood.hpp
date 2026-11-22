@@ -82,6 +82,19 @@ public:
     std::string backend() const;
 private:
     friend class ParameterEstimator;
+    // Scoped to a sequence parameter fit with constant topology and lengths.
+    class FixedModelFit {
+    public:
+        FixedModelFit(SequenceLikelihood&, const Tree&, const Model&);
+        ~FixedModelFit();
+        double evaluate();
+    private:
+        struct Workspace;
+        SequenceLikelihood& owner_;
+        const Tree& tree_;
+        bool use_classes_;
+        std::unique_ptr<Workspace> workspace_;
+    };
     void update_site_categories(const Model&,const SubstitutionParameters&);
     bool uses_free_rate() const;
     double evaluate_impl(const Tree&,const CandidateTreeView*,double* ordered_accumulator=nullptr);

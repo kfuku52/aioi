@@ -264,6 +264,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
+    SequenceLikelihood::FixedModelFit fixed(model_.sequence, tree, report_.model);
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
     // Q/ASRV invalidates every transition matrix before the next pruning pass.
@@ -315,7 +316,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             candidate.free_rate_rates={(1-3*step)/anchor,(1-step)/anchor,(1+step)/anchor,1.};
             install(candidate);
             auto trial=score;
-            trial.sequence=model_.sequence.evaluate(tree);
+            trial.sequence=fixed.evaluate();
             trial.update_objective();
             if(trial.objective>score.objective) {
                 score=trial;
@@ -332,7 +333,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             if(!consume()) return false;auto candidate=original;
             for(std::size_t i=0;i<axes.size();++i) axes[i].set(candidate,values[i]);
             install(candidate);
-            auto s=score;s.sequence=model_.sequence.evaluate(tree);s.update_objective();f=s.objective;
+            auto s=score;s.sequence=fixed.evaluate();s.update_objective();f=s.objective;
             if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
         };
         const auto best=maximize_quasi_newton(x,score.objective,low,high,trial);
@@ -347,7 +348,7 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             auto trial=[&](double x,double& f) {
                 if(!consume()) return false;
                 auto candidate=original;axis.set(candidate,x);install(candidate);
-                auto s=score;s.sequence=model_.sequence.evaluate(tree);s.update_objective();f=s.objective;
+                auto s=score;s.sequence=fixed.evaluate();s.update_objective();f=s.objective;
                 if(f>best_score.objective) {best_parameters=candidate;best_score=s;}return true;
             };
             const auto best=maximize_bounded(axis.low,axis.high,axis.get(original),score.objective,trial,2e-5,40);

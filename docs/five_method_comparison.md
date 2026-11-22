@@ -1,3 +1,17 @@
+## Fixed-tree FreeRate model fits (2026-11-22)
+
+The registered 112 JC datasets from 20 families used a common 60-second wall ceiling, one worker, and nominal radius five. Aioi had caps of 500,000 evaluations and 100 rounds. All 336 aioi runs used the candidate executable. The 224 GeneRax rows reused the same host’s November 22 results with verified execution keys and output inventories. All 560 succeeded, with zero failed, missing, partial or timed-out runs. All fitted parameters, objectives, scientific metrics, tree hashes and native work counts matched 1c16f13a. Times and RSS are family means under each method’s stopping rule.
+
+| Method | Successful / total | Reused | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112/112 | 112 | 0.1300 | 0.0628 | 0.2019 | 11.255 | — |
+| GeneRax_DTL | 112/112 | 112 | 0.0981 | 0.0466 | 0.2095 | 11.300 | — |
+| aioi_DL | 112/112 | 0 | 0.1336 | 0.0667 | 0.4344 | 6.962 | — |
+| aioi_DTL | 112/112 | 0 | 0.1046 | 0.0510 | 0.4500 | 6.972 | — |
+| aioi_DTLX | 112/112 | 0 | 0.0866 | 0.0426 | 1.3990 | 9.001 | 0.1716 |
+
+[10,000-tip results, numerical checks and five-method audit](validation/compact-r4-model-fit-20261122/README.md)
+
 ## Contiguous repeated DNA partials (2026-11-22)
 
 The registered 112 JC inputs from 20 families ran with a common 60-second wall ceiling, nominal SPR radius five and one worker. Aioi had caps of 500,000 evaluations and 100 rounds. All 336 native runs used the candidate binary. The 224 GeneRax timings were reused from the same host on November 22 after exact execution-key and output inventory verification. All 560 runs succeeded, with zero failed, missing, partial or timed-out rows. Tree hashes, objectives, scientific metrics, fitted parameters and native evaluation counts agreed with 6d9720bd. Times and RSS are family means under each method’s own stopping rule.

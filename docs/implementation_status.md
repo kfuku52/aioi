@@ -1,3 +1,7 @@
+## Fixed-tree FreeRate model fits at 10,000 tips (2026-11-22)
+
+Aioi reuses exact subtree site classes across model parameter trials for supported native GTR+R4 and LG+R4 fits. On Linux AArch64, two fixed-work asymmetric GTR+R4 runs per executable reduced mean whole-process CPU from 263.68 to 245.14 seconds with identical trees, fitted parameters and scores. The standing comparison passed 560/560, the macOS Release suite passed 78/78, and sanitized scorer comparisons matched the full native likelihood bit for bit on 30 states. [Full-search and optimizer timings, empirical Kew data, eligibility, accuracy and replicate counts](validation/compact-r4-model-fit-20261122/README.md)
+
 ## FreeRate DNA repeat reuse at 10,000 tips (2026-11-22)
 
 The native scalar pruning path copies a repeated DNA site across all rate categories at once. In fixed-work single-worker GTR+R4 searches, mean process CPU fell 14.2% on the registered multicopy family and 14.5% on the independent heterogeneous family. All 20 scheduled GTR+R4 and LG+R4 fits returned verified partials with identical fitted coefficients, score components, work counts and tree bytes across versions. One additional interrupted Kew attempt was rerun. The 90 numerical checks matched byte for byte, CTest passed 78/78 and the standing comparison passed 560/560. [Per-input runtime, memory, numerical checks and limits](validation/dna-repeat-rows-20261122/README.md)

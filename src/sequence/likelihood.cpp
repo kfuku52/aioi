@@ -1,4 +1,5 @@
 #include "aioi/likelihood.hpp"
+#include "fixed_model_pattern_classes.hpp"
 #include "aioi/detail/codon.hpp"
 #include "aioi/tree_update.hpp"
 #include "aioi/timing.hpp"
@@ -42,6 +43,18 @@ constexpr bool native_fixed_rows=false;
 #endif
 // Vectorize independent output states. Every state retains the original
 // ascending input-state sum, normalization and log-scale addition order.
+#if defined(__aarch64__) && defined(__apple_build_version__) && __clang_major__ == 21 && defined(NDEBUG) && defined(__OPTIMIZE__)
+constexpr bool ordered_arm_protein = true;
+#else
+constexpr bool ordered_arm_protein = false;
+#endif
+// These release kernels were compared against the full native workspace on
+// each target. Other configurations keep the ordinary model-fit evaluator.
+#if defined(__linux__) && (defined(__aarch64__) || defined(__x86_64__)) && defined(__GNUC__) && !defined(__clang__) && __GNUC__ == 13 && defined(NDEBUG) && defined(__OPTIMIZE__)
+constexpr bool compact_model_fit_supported = true;
+#else
+constexpr bool compact_model_fit_supported = ordered_arm_protein;
+#endif
 template<std::size_t N>
 std::array<double,N*N> transpose_native(const double* matrix) {
     std::array<double,N*N> out;
@@ -49,11 +62,11 @@ std::array<double,N*N> transpose_native(const double* matrix) {
         out[j*N+i]=matrix[i*N+j];
     return out;
 }
-template<std::size_t N,bool arm_protein=false>
-void native_inside_rows(double* out,double* scales,const double* a,const double* as,
+template<std::size_t N,bool arm_protein,bool indexed>
+void native_inside_class_rows(double* out,double* scales,const double* a,const double* as,
                         const double* c,const double* cs,const double* am,const double* cm,
                         std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives,
-                        bool a_tip,bool c_tip) {
+                        bool a_tip,bool c_tip,const detail::FixedModelPatternClasses::ChildClasses* children) {
     std::array<double,N*N> at{},ct{};
     if(!identity) {at=transpose_native<N>(am);ct=transpose_native<N>(cm);}
     for(std::size_t site=0;site<sites;++site) {
@@ -62,8 +75,11 @@ void native_inside_rows(double* out,double* scales,const double* a,const double*
             const auto source=representatives[site]*cats+cat;
             std::copy_n(out+source*N,N,out+offset);scales[k]=scales[source];continue;
         }
-        const auto a_offset=(a_tip?site:k)*N,c_offset=(c_tip?site:k)*N;
-        scales[k]=as[k]+cs[k];
+        const std::size_t a_site=indexed?children[site][0]:site;
+        const std::size_t c_site=indexed?children[site][1]:site;
+        const auto ak=a_site*cats+cat,ck=c_site*cats+cat;
+        const auto a_offset=(a_tip?a_site:ak)*N,c_offset=(c_tip?c_site:ck)*N;
+        scales[k]=as[ak]+cs[ck];
         double maximum=0;
         if(identity) {
             for(std::size_t i=0;i<N;++i) {
@@ -107,6 +123,14 @@ void native_inside_rows(double* out,double* scales,const double* a,const double*
             scales[k]+=std::log(maximum);
         } else scales[k]=-std::numeric_limits<double>::infinity();
     }
+}
+template<std::size_t N,bool arm_protein=false>
+void native_inside_rows(double* out,double* scales,const double* a,const double* as,
+                        const double* c,const double* cs,const double* am,const double* cm,
+                        std::size_t sites,std::size_t cats,std::size_t cat,bool identity,const std::size_t* representatives,
+                        bool a_tip,bool c_tip) {
+    native_inside_class_rows<N,arm_protein,false>(out,scales,a,as,c,cs,am,cm,sites,cats,cat,
+                                                  identity,representatives,a_tip,c_tip,nullptr);
 }
 #if defined(AIOI_NATIVE_AVX20_ENABLED) && AIOI_NATIVE_AVX20_ENABLED
 bool native_avx20_available() {
@@ -1273,6 +1297,118 @@ std::size_t SequenceLikelihood::pattern_count() const {return impl_->patterns.ma
 std::size_t SequenceLikelihood::site_block_patterns() const {return impl_->block_patterns?impl_->block_patterns:impl_->patterns.masks.size();}
 std::string SequenceLikelihood::backend() const {return impl_->backend;}
 bool SequenceLikelihood::uses_free_rate() const {return impl_->substitution.free_rate;}
+namespace {
+// Expand the root classes in global site order. Preserve the order of every
+// floating-point sum, including when several global sites share a root row.
+double weighted_root_log_likelihood(const Substitution& model, std::span<const double> weights,
+                                    std::span<const double> partials, std::span<const double> scales,
+                                    bool tip, std::span<const std::uint32_t> classes, double initial) {
+    const auto categories = model.rates.size();
+    std::vector<double> log_weights(categories);
+    for (std::size_t cat = 0; cat < categories; ++cat)
+        if (model.weights[cat] > 0) log_weights[cat] = std::log(model.weights[cat]);
+    double result = initial;
+    for (std::size_t site = 0; site < weights.size(); ++site) {
+        const std::size_t row = classes.empty() ? site : classes[site];
+        double mixture = -std::numeric_limits<double>::infinity();
+        for (std::size_t cat = 0; cat < categories; ++cat) {
+            if (model.weights[cat] <= 0) continue;
+            const auto k = row * categories + cat;
+            const auto offset = (tip ? row : k) * model.states;
+            double probability = 0;
+            for (std::size_t i = 0; i < model.states; ++i)
+                probability += model.frequencies[i] * partials[offset + i];
+            if (probability > 0)
+                mixture = logadd(mixture, log_weights[cat] + std::log(probability) + scales[k]);
+        }
+        result += weights[site] * mixture;
+    }
+    if (std::isnan(result) || result == std::numeric_limits<double>::infinity())
+        throw Error(ExitCode::numerical, "Invalid sequence log likelihood");
+    return result;
+}
+}
+
+struct SequenceLikelihood::FixedModelFit::Workspace {
+    struct Buffer {
+        std::vector<double> partials;
+        std::vector<double> scales;
+    };
+    detail::FixedModelPatternClasses classes;
+    std::vector<Buffer> buffers;
+
+    Workspace(const Tree& tree, const Impl& kernel)
+        : classes(tree, kernel.patterns, kernel.taxa), buffers(classes.slot_sizes.size()) {
+        for (std::size_t i = 0; i < buffers.size(); ++i) {
+            const auto rows = classes.slot_sizes[i] * 4;
+            buffers[i].partials.resize(rows * kernel.substitution.states);
+            buffers[i].scales.resize(rows);
+        }
+    }
+
+    template<std::size_t States>
+    double score(const Tree& tree, Impl& kernel) {
+        const auto& model = kernel.substitution;
+        {
+            TimingScope timing(TimingPhase::native_prepare);
+            timing_count(TimingCounter::sequence_checked_rows, classes.order.size());
+            timing_count(TimingCounter::native_partials, classes.order.size());
+            timing_count(TimingCounter::native_matrices, classes.order.size() - 1);
+            for (const NodeId id : classes.order) {
+                const auto& node = tree.nodes[id];
+                const auto& entry = classes.nodes[id];
+                auto& dst = buffers[entry.slot];
+                if (node.leaf()) {
+                    for (std::size_t site = 0; site < entry.masks.size(); ++site) {
+                        for (std::size_t i = 0; i < States; ++i)
+                            dst.partials[site * States + i] = (entry.masks[site] >> i) & 1U;
+                    }
+                    std::fill_n(dst.scales.begin(), entry.masks.size() * 4, 0.);
+                    continue;
+                }
+                const auto left = node.children[0];
+                const auto right = node.children[1];
+                const auto& a = buffers[classes.nodes[left].slot];
+                const auto& b = buffers[classes.nodes[right].slot];
+                std::array<double, States * States> left_matrix, right_matrix;
+                for (std::size_t cat = 0; cat < 4; ++cat) {
+                    const auto rate = model.rates[cat];
+                    kernel.copy_transition(tree.nodes[left].length.value_or(.1) * rate, left_matrix);
+                    kernel.copy_transition(tree.nodes[right].length.value_or(.1) * rate, right_matrix);
+                    native_inside_class_rows<States, States == 20 && ordered_arm_protein, true>(
+                        dst.partials.data(), dst.scales.data(), a.partials.data(), a.scales.data(),
+                        b.partials.data(), b.scales.data(), left_matrix.data(), right_matrix.data(),
+                        entry.children.size(), 4, cat, rate == 0, nullptr,
+                        tree.nodes[left].leaf(), tree.nodes[right].leaf(), entry.children.data());
+                }
+            }
+        }
+        const auto& root = buffers[classes.nodes[tree.root].slot];
+        return weighted_root_log_likelihood(model, kernel.patterns.weights, root.partials, root.scales,
+                                            tree.nodes[tree.root].leaf(), classes.root_classes, 0);
+    }
+};
+
+SequenceLikelihood::FixedModelFit::FixedModelFit(SequenceLikelihood& owner, const Tree& tree, const Model& model)
+    : owner_(owner), tree_(tree), use_classes_(false) {
+    const auto& kernel = *owner.impl_;
+    use_classes_ = compact_model_fit_supported && kernel.shared_root && !kernel.block_patterns && !MemoryBudget::current() && !tree.unrooted &&
+                   model.asrv == "free-rate" && model.categories == 4 && !model.invariant &&
+                   ((model.base == "GTR" && kernel.substitution.states == 4) ||
+                    (model.base == "LG" && kernel.substitution.states == 20)) &&
+                   kernel.substitution.free_rate && kernel.substitution.rates.size() == 4 &&
+                   kernel.patterns.weights.size() >= 64 &&
+                   kernel.patterns.weights.size() <= std::numeric_limits<std::uint32_t>::max();
+}
+SequenceLikelihood::FixedModelFit::~FixedModelFit() = default;
+double SequenceLikelihood::FixedModelFit::evaluate() {
+    if (!use_classes_) return owner_.evaluate(tree_);
+    TimingScope timing(TimingPhase::sequence_evaluate);
+    auto& kernel = *owner_.impl_;
+    Impl::FailureGuard recovery{kernel};
+    if (!workspace_) workspace_ = std::make_unique<Workspace>(tree_, kernel);
+    return kernel.substitution.states == 4 ? workspace_->score<4>(tree_, kernel) : workspace_->score<20>(tree_, kernel);
+}
 void SequenceLikelihood::release_workspace() noexcept {impl_->release_workspace();}
 void SequenceLikelihood::update_site_categories(const Model& model,const SubstitutionParameters& parameters) {
     auto next=impl_->substitution;
@@ -1598,22 +1734,9 @@ double SequenceLikelihood::evaluate_impl(const Tree& tree,const CandidateTreeVie
         // Nonincremental final verification below uses fresh full BEAGLE
         // partials and scaling independently of this native arithmetic.
         impl_->prepare_native(tree,consecutive?&changed:nullptr);
-        const auto& s=impl_->substitution;const auto cats=s.rates.size(),sites=impl_->patterns.masks.size();
-        const auto values=impl_->native_partials[tree.root],scales=impl_->native_scales[tree.root];
-        const bool root_tip=impl_->compact_tip(tree.root);
-        std::vector<double> log_weights(cats);
-        for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) log_weights[cat]=std::log(s.weights[cat]);
-        double result=ordered_accumulator?*ordered_accumulator:0;
-        for(std::size_t site=0;site<sites;++site) {
-            double mixture=-std::numeric_limits<double>::infinity();
-            for(std::size_t cat=0;cat<cats;++cat) if(s.weights[cat]>0) {
-                const auto k=site*cats+cat,offset=(root_tip?site:k)*s.states;double probability=0;
-                for(std::size_t i=0;i<s.states;++i) probability+=s.frequencies[i]*values[offset+i];
-                if(probability>0) mixture=logadd(mixture,log_weights[cat]+std::log(probability)+scales[k]);
-            }
-            result+=impl_->patterns.weights[site]*mixture;
-        }
-        if(std::isnan(result)||result==std::numeric_limits<double>::infinity()) throw Error(ExitCode::numerical,"Invalid sequence log likelihood");
+        const double result=weighted_root_log_likelihood(impl_->substitution,impl_->patterns.weights,
+            impl_->native_partials[tree.root],impl_->native_scales[tree.root],impl_->compact_tip(tree.root),
+            {},ordered_accumulator?*ordered_accumulator:0);
         if(ordered_accumulator) *ordered_accumulator=result;
         remember();return result;
     }

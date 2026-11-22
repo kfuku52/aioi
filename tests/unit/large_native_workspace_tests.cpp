@@ -1,4 +1,4 @@
-#include "aioi/search.hpp"
+#include "aioi/parameters.hpp"
 #include "aioi/sha256.hpp"
 #include <algorithm>
 #include <cmath>
@@ -22,6 +22,56 @@ void near(double a,double b) {
     if(!std::isfinite(a)||!std::isfinite(b)||std::abs(a-b)>1e-7)
         throw std::runtime_error("Large shared-root likelihood differs from independent BEAGLE");
 }
+void fixed_r4_parameter_trials() {
+    constexpr unsigned tips = 1000;
+    for (const auto datatype : {aioi::Datatype::dna, aioi::Datatype::aa}) {
+        aioi::ValidationReport report;
+        auto& alignment = report.alignment;
+        alignment.datatype = datatype;
+        alignment.columns = alignment.sites = 75;
+        const unsigned states = datatype == aioi::Datatype::dna ? 4 : 20;
+        std::mt19937 rng(44039);
+        for (unsigned tip = 0; tip < tips; ++tip) {
+            auto& row = alignment.masks["t" + std::to_string(tip)];
+            for (unsigned site = 0; site < alignment.sites; ++site) {
+                const unsigned state = tip % 8 ? (site + tip / 8) % states : rng() % states;
+                auto mask = std::uint64_t{1} << state;
+                if ((tip + site) % 71 == 0) mask |= std::uint64_t{1} << ((state + 1) % states);
+                row.push_back(mask);
+            }
+        }
+        report.model = aioi::parse_model(states == 4 ? "GTR+R4" : "LG+R4", datatype);
+        report.reconciliation = "none";
+        aioi::SubstitutionParameters parameters;
+        parameters.free_rate_rates = {0, .25, .25, 1.};
+        parameters.free_rate_weights = {1, 2, 3, 1};
+        auto model = aioi::make_substitution(report.model, datatype, parameters);
+        aioi::SequenceLikelihood sequence(alignment, model, true, true);
+        if (sequence.pattern_count() < 64) throw std::runtime_error("Model fit needs at least 64 site patterns");
+        aioi::SearchModel search{sequence};
+        aioi::DtlParameters rates;
+        std::unique_ptr<aioi::ReconciliationBackend> no_reconciliation;
+        aioi::ParameterEstimator estimator(report, {}, "uniform", true, false, parameters,
+                                          rates, no_reconciliation, search);
+        auto tree = aioi::parse_newick(subtree(0, tips) + ";", false);
+        for (unsigned topology = 0; topology < 2; ++topology) {
+            if (topology) {
+                aioi::NniCandidates candidates(tree);
+                if (!candidates.next()) throw std::runtime_error("Missing test NNI");
+                tree = candidates.tree();
+                tree.nodes[tree.nodes[tree.root].children.front()].length = 1e-10;
+            }
+            auto score = aioi::score_tree(tree, sequence, nullptr, 0);
+            std::size_t used = 0;
+            const bool complete = estimator.fit_sequence(tree, score, used, 7, true);
+            if (complete || used != 7) throw std::runtime_error("Unexpected R4 model fit work");
+            aioi::SequenceLikelihood fresh(alignment, aioi::make_substitution(report.model, datatype, parameters), false);
+            near(score.sequence, fresh.evaluate(tree));
+            if (score.sequence != sequence.evaluate(tree))
+                throw std::runtime_error("Retained R4 fit changed the native log likelihood");
+        }
+    }
+}
 void large_root_scale_accuracy() {
     constexpr unsigned count=4096;
     auto tree=aioi::parse_newick(subtree(0,count)+";",false);
@@ -42,6 +92,7 @@ void large_root_scale_accuracy() {
 }
 int main() {try {
     large_root_scale_accuracy();
+    fixed_r4_parameter_trials();
     constexpr unsigned tips=1000,sites=67;
     std::mt19937 rng(2026102309);
     const std::string alphabet="ARNDCQEGHILKMFPSTWYVBZX?-";
