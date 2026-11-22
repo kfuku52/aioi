@@ -1,3 +1,6 @@
+#include "aioi/detail/verification_workers.hpp"
+#include <thread>
+#include <exception>
 #include "aioi/detail/dense_lu.hpp"
 #include "aioi/error.hpp"
 #include "aioi/timing.hpp"
@@ -79,22 +82,22 @@ std::vector<double> DenseLu::positive_witness(double margin) const {
 }
 std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vector<double>>& rhs) const {
     if(!reference_) unsupported("Batched LU is an independent reference-only policy");
-    std::vector<std::vector<double>> results;results.reserve(rhs.size());
+    std::vector<std::vector<double>> results(rhs.size());
     for(const auto& row:rhs) if(row.size()!=n_) throw Error(ExitCode::numerical,"Dense LU right-hand-side size mismatch");
-    for(std::size_t start=0;start<rhs.size();start+=tile_width) {
+    auto tile_solve=[&](std::size_t start,std::vector<double>& tile,std::vector<double>& source) {
         const auto width=std::min(tile_width,rhs.size()-start);
-        if(width==1) {results.push_back(solve(rhs[start]));continue;}
+        if(width==1) {results[start]=solve(rhs[start]);return;}
         TimingScope solve_timing(TimingPhase::dtl_dense_solve);
         timing_count(TimingCounter::reference_lu_batches);timing_count(TimingCounter::reference_lu_batched_rhs,width);
         timing_max(TimingCounter::reference_lu_max_batch_width,width);
         std::array<double,tile_width> norm{},residual{};
         {TimingScope phase(TimingPhase::reference_lu_batch_pack);
-        tile_.assign(n_*tile_width,0);source_.assign(n_*tile_width,0);
+        tile.assign(n_*tile_width,0);source.assign(n_*tile_width,0);
         for(std::size_t i=0;i<n_;++i) for(std::size_t r=0;r<width;++r) {
-            source_[i*tile_width+r]=tile_[i*tile_width+r]=rhs[start+r][i];norm[r]=std::max(norm[r],std::abs(rhs[start+r][i]));
+            source[i*tile_width+r]=tile[i*tile_width+r]=rhs[start+r][i];norm[r]=std::max(norm[r],std::abs(rhs[start+r][i]));
         }}
         {TimingScope phase(TimingPhase::reference_lu_pivots);
-        for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile_[k*tile_width+r],tile_[pivots_[k]*tile_width+r]);}
+        for(std::size_t k=0;k<n_;++k) if(pivots_[k]!=k) for(std::size_t r=0;r<tile_width;++r) std::swap(tile[k*tile_width+r],tile[pivots_[k]*tile_width+r]);}
         {TimingScope phase(TimingPhase::reference_lu_forward);
         // Independent rows share completed RHS loads over their common prefix.
         // Within each row j still increases exactly as in scalar substitution.
@@ -103,30 +106,30 @@ std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vect
         for(std::size_t begin=0;begin<n_;begin+=forward_rows) {
             const auto count=std::min(forward_rows,n_-begin);
             std::array<std::array<double,tile_width>,forward_rows> rows;
-            for(std::size_t row=0;row<count;++row) std::copy_n(tile_.data()+(begin+row)*tile_width,tile_width,rows[row].begin());
+            for(std::size_t row=0;row<count;++row) std::copy_n(tile.data()+(begin+row)*tile_width,tile_width,rows[row].begin());
             for(std::size_t j=0;j<begin;++j) for(std::size_t row=0;row<count;++row) {
                 const auto coefficient=a_[(begin+row)*n_+j];
-                for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
+                for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile[j*tile_width+r];
             }
             for(std::size_t row=0;row<count;++row) {
                 const auto i=begin+row;
                 for(std::size_t j=begin;j<i;++j) {
                     const auto coefficient=a_[i*n_+j];
-                    for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile_[j*tile_width+r];
+                    for(std::size_t r=0;r<tile_width;++r) rows[row][r]-=coefficient*tile[j*tile_width+r];
                 }
-                std::copy(rows[row].begin(),rows[row].end(),tile_.data()+i*tile_width);
+                std::copy(rows[row].begin(),rows[row].end(),tile.data()+i*tile_width);
             }
         }}
         {TimingScope phase(TimingPhase::reference_lu_backward);
         for(std::size_t i=n_;i-->0;) {
             std::array<double,tile_width> row;
-            std::copy_n(tile_.data()+i*tile_width,tile_width,row.begin());
+            std::copy_n(tile.data()+i*tile_width,tile_width,row.begin());
             for(std::size_t j=i+1;j<n_;++j) {
                 const auto coefficient=a_[i*n_+j];
-                for(std::size_t r=0;r<tile_width;++r) row[r]-=coefficient*tile_[j*tile_width+r];
+                for(std::size_t r=0;r<tile_width;++r) row[r]-=coefficient*tile[j*tile_width+r];
             }
             for(std::size_t r=0;r<tile_width;++r) row[r]/=a_[i*n_+i];
-            std::copy(row.begin(),row.end(),tile_.data()+i*tile_width);
+            std::copy(row.begin(),row.end(),tile.data()+i*tile_width);
         }}
         {TimingScope phase(TimingPhase::reference_lu_residual);
         // Retain the j order of each dot product; adjacent rows share RHS
@@ -138,17 +141,47 @@ std::vector<std::vector<double>> DenseLu::solve_many(const std::vector<std::vect
             for(std::size_t j=0;j<n_;++j) {
                 for(std::size_t row=0;row<count;++row) {
                     const auto coefficient=original_[(begin+row)*n_+j];
-                    for(std::size_t r=0;r<tile_width;++r) value[row][r]+=coefficient*tile_[j*tile_width+r];
+                    for(std::size_t r=0;r<tile_width;++r) value[row][r]+=coefficient*tile[j*tile_width+r];
                 }
             }
             for(std::size_t row=0;row<count;++row) for(std::size_t r=0;r<width;++r)
-                residual[r]=std::max(residual[r],std::abs(value[row][r]-source_[(begin+row)*tile_width+r]));
+                residual[r]=std::max(residual[r],std::abs(value[row][r]-source[(begin+row)*tile_width+r]));
         }
         // Never replace per-column relative residuals with a pooled/global norm.
         for(std::size_t r=0;r<width;++r) if(residual[r]>1e-10*std::max(norm[r],1e-100)) throw Error(ExitCode::numerical,"Branching-process linear solve residual exceeds tolerance");}
         {TimingScope phase(TimingPhase::reference_lu_batch_pack);
-        for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile_[i*tile_width+r];results.push_back(std::move(column));}}
+        for(std::size_t r=0;r<width;++r) {std::vector<double> column(n_);for(std::size_t i=0;i<n_;++i) column[i]=tile[i*tile_width+r];results[start+r]=std::move(column);}}
+    };
+    const auto count=(rhs.size()+tile_width-1)/tile_width;
+    const auto lanes=std::min<std::size_t>(count,verification_workers);
+    if(lanes<=1) {
+        for(std::size_t i=0;i<count;++i) tile_solve(i*tile_width,tile_,source_);
+        return results;
     }
+    // Final verification alone enables this scope. Each matrix is immutable.
+    // Finish all writes and propagate the first failing original-order tile.
+    auto* session=TimingSession::current();
+    std::vector<TimingSession::WorkerMetrics> metrics(lanes-1);
+    std::vector<std::exception_ptr> failures(count);
+    auto run=[&](std::size_t lane,std::vector<double>& tile,std::vector<double>& source) {
+        for(std::size_t i=lane;i<count;i+=lanes) {
+            try { tile_solve(i*tile_width,tile,source); }
+            catch(...) { failures[i]=std::current_exception(); }
+        }
+    };
+    std::vector<std::jthread> pool;
+    for(std::size_t lane=1;lane<lanes;++lane) {
+        pool.emplace_back([&,lane] {
+            TimingSession local(session!=nullptr);
+            std::vector<double> tile,source;
+            run(lane,tile,source);
+            if(session) metrics[lane-1]=local.worker_metrics();
+        });
+    }
+    run(0,tile_,source_);
+    pool.clear();
+    if(session) for(const auto& metric:metrics) session->merge_worker(metric,static_cast<unsigned>(lanes));
+    for(const auto& failure:failures) if(failure) std::rethrow_exception(failure);
     return results;
 }
 std::size_t DenseLu::working_memory_bytes() const {

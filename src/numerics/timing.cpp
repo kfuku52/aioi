@@ -48,6 +48,20 @@ TimingSession::TimingSession(bool enabled):enabled_(enabled) {
 TimingSession::~TimingSession() {
     if(enabled_) {assert(!active_scope);assert(active_session==this);active_session=nullptr;}
 }
+TimingSession* TimingSession::current() noexcept { return active_session; }
+void TimingSession::merge_worker(const WorkerMetrics& worker,unsigned concurrency) noexcept {
+    threads_=std::max(threads_,concurrency);
+    for(std::size_t i=0;i<phases_.size();++i) {
+        const auto& source=worker.phases[i];auto& dest=phases_[i];
+        dest.calls+=source.calls;dest.inclusive_ns+=source.inclusive_ns;dest.exclusive_ns+=source.exclusive_ns;
+        dest.max_ns=std::max(dest.max_ns,source.max_ns);dest.unwound_calls+=source.unwound_calls;
+    }
+    for(std::size_t i=0;i<counters_.size();++i) {
+        if(i==static_cast<std::size_t>(TimingCounter::dtl_max_iterations) ||
+           i==static_cast<std::size_t>(TimingCounter::reference_lu_max_batch_width)) counters_[i]=std::max(counters_[i],worker.counters[i]);
+        else counters_[i]+=worker.counters[i];
+    }
+}
 TimingScope::TimingScope(TimingPhase phase) noexcept:session_(active_session),phase_(phase) {
     if(session_) {parent_=active_scope;exceptions_=std::uncaught_exceptions();start_=std::chrono::steady_clock::now();active_scope=this;}
 }
@@ -73,8 +87,8 @@ std::string TimingSession::json() const {
     std::ostringstream out;out<<std::setprecision(17);
     std::uint64_t exclusive=0;for(const auto& metric:phases_) exclusive+=metric.exclusive_ns;
     out<<"{\"schema_version\":\"0.1.0\",\"kind\":\"opt_in_process_wall_profile\",\"enabled\":"<<(enabled_?"true":"false")
-       <<",\"clock\":\"steady_clock\",\"threads\":1,\"scope\":\"all_generations_in_this_session\",\"units\":\"seconds\","
-       <<"\"inclusive_times_overlap\":true,\"exclusive_sum_seconds\":"<<static_cast<double>(exclusive)*1e-9
+       <<",\"clock\":\"steady_clock\",\"threads\":"<<threads_<<",\"scope\":\"all_generations_in_this_session\",\"units\":\"seconds\","
+       <<(threads_>1?"\"exclusive_sum_includes_overlapping_workers\":true,":"")<<"\"inclusive_times_overlap\":true,\"exclusive_sum_seconds\":"<<static_cast<double>(exclusive)*1e-9
        <<",\"phases\":{";
     for(std::size_t i=0;i<phase_names.size();++i) {
         if(i) out<<',';const auto& m=phases_[i];

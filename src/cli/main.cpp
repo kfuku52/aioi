@@ -104,8 +104,8 @@ evaluate preserves the tree and requires all gene substitution branch lengths.
 Optional --profile-timing writes all-generation wall times/counters to a separate JSON.
 infer --progress-log writes flushed JSONL snapshots every 30 seconds by default.
 --progress-interval accepts 0.001..86400 seconds and requires --progress-log.
-Inclusive timings overlap; exclusive timings partition the measured run window.
-Single effective CPU thread only (--threads 1), deterministic search (--seed 0).
+Inclusive timings overlap. Exclusive timings are summed across active workers.
+Infer accepts --threads N (default 1). Large undated DTL final verification and rate diagnostics use up to four workers. Search uses one worker (--seed 0).
 --memory-limit plans the whole-process budget with safety reserve, automatically
 sizes caches and streams site patterns when needed. Explicit cache sizes are
 ceilings. RSS is checked; this option does not install an OS hard RSS limit.
@@ -219,7 +219,11 @@ aioi::ValidationOptions arguments(int argc, char** argv,aioi::AnalysisOptions* a
             else if(name=="--profile-timing") analysis->profile_timing=value;
             else if(name=="--progress-log") {if(value.empty()) aioi::invalid("progress-log requires a nonempty path");analysis->progress_log=value;}
             else if(name=="--progress-interval") {const double n=aioi::parse_number(value,name);if(n<.001||n>86400) aioi::invalid("progress-interval must be in [0.001,86400] seconds");analysis->progress_interval=n;}
-            else if(name=="--threads") {if(value!="1") aioi::unsupported("Baseline supports --threads 1 only");}
+            else if(name=="--threads") {
+                const double n=aioi::parse_number(value,name);
+                if(n<1 || n>std::numeric_limits<unsigned>::max() || std::floor(n)!=n) aioi::invalid("--threads requires a positive integer");
+                analysis->threads=static_cast<unsigned>(n);
+            }
             else if(name=="--seed") {if(value!="0") aioi::unsupported("Deterministic baseline supports --seed 0 only");}
             else if(name=="--branch-optimization") {if(value!="on"&&value!="off") aioi::invalid("branch-optimization must be on or off");analysis->search.optimize_branches=value=="on";}
             else if(name=="--sequence-seed") {if(value!="on"&&value!="off") aioi::invalid("sequence-seed must be on or off");analysis->sequence_seed=value=="on";}

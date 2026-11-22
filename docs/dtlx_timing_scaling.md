@@ -102,6 +102,8 @@ build-timing/aioi infer \
   --profile-timing .validation/example-timing.json
 ```
 
+大規模な非年代付き・定率DTLで `infer --threads 4` を指定すると、最終照合と率の診断で複数のworkerを利用できる。workerの実行時間が重なる場合は `exclusive_sum_includes_overlapping_workers` が真になる。利用者が待つ時間はプロセス全体の経過時間で比較する。 [10,000先端での計測](validation/parallel-dtl-verification-20261123/README.md)
+
 `steady_clock`の時間を秒で出力する。各処理の`calls`、`inclusive_seconds`、
 `exclusive_seconds`、`max_seconds`、例外で終了した`unwound_calls`を記録する。
 inclusiveは子処理を含むため重なる。全exclusiveの和は`run`のinclusiveと一致する。

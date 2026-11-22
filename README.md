@@ -193,6 +193,13 @@ Latent tree/reconciliation are unavailable; no completed marker is emitted.
 Build the development-only benchmark with `-DAIOI_BUILD_BENCHMARKS=ON`, then run
 `build/aioi_benchmark new-output-directory`. It generates a deterministic
 50-species/100-sequence workload and separates sequence/DTL/DTLX timings.
+
+`infer --threads 4` can parallelize final reconciliation verification and
+rate diagnostics for constant-rate undated DTL fits with at least 1,000
+sequences. The search uses one worker. The default is one worker, the upper
+limit is four, and explicit memory limits use the serial path. The run JSON
+records requested and effective worker counts.
+
 Optional `--profile-timing JSON_PATH` on `infer`/`evaluate` records all-generation
 process wall times and counters in a separate sidecar; it is disabled by default.
 For future inference runs, `infer --progress-log run.progress.jsonl

@@ -45,6 +45,13 @@ public:
     ~TimingSession();
     TimingSession(const TimingSession&)=delete;
     TimingSession& operator=(const TimingSession&)=delete;
+    struct WorkerMetrics {
+        std::array<TimingMetric,static_cast<std::size_t>(TimingPhase::count)> phases{};
+        std::array<std::uint64_t,static_cast<std::size_t>(TimingCounter::count)> counters{};
+    };
+    static TimingSession* current() noexcept;
+    WorkerMetrics worker_metrics() const noexcept { return {phases_,counters_}; }
+    void merge_worker(const WorkerMetrics&,unsigned concurrency) noexcept;
     std::string json() const;
     bool enabled() const {return enabled_;}
     const auto& phases() const {return phases_;}
@@ -53,6 +60,7 @@ private:
     friend class TimingScope;
     friend void timing_count(TimingCounter,std::uint64_t) noexcept;
     friend void timing_max(TimingCounter,std::uint64_t) noexcept;
+    unsigned threads_=1;
     bool enabled_;
     std::array<TimingMetric,static_cast<std::size_t>(TimingPhase::count)> phases_{};
     std::array<std::uint64_t,static_cast<std::size_t>(TimingCounter::count)> counters_{};

@@ -1,3 +1,4 @@
+#include "aioi/detail/verification_workers.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/likelihood.hpp"
@@ -885,7 +886,7 @@ ReconciliationScore UndatedDtl::evaluate_batched(const Tree& tree,double eta) co
         levels[heights[id]].push_back(id);
     }
     std::vector<Inside> f(tree.nodes.size());ReconciliationScore score;
-    constexpr std::size_t nodes_per_chunk=8;
+    const std::size_t nodes_per_chunk=detail::DenseLu::tile_width*detail::verification_workers;
     for(std::size_t start=0;start<levels[0].size();start+=nodes_per_chunk) {
         const auto end=std::min(start+nodes_per_chunk,levels[0].size());std::vector<std::vector<double>> sources;
         for(std::size_t k=start;k<end;++k) {

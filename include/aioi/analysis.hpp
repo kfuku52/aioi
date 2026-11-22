@@ -38,6 +38,7 @@ struct AnalysisOptions {
     std::string root_model="circulation";
     bool automatic_evaluations=false,automatic_rounds=false;
     std::optional<double> max_cpu_seconds;
+    unsigned threads=1;
 };
 int run_analysis(const AnalysisOptions&,bool infer);
 }

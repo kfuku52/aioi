@@ -1,4 +1,5 @@
 #include "aioi/detail/dense_lu.hpp"
+#include "aioi/detail/verification_workers.hpp"
 #include "aioi/error.hpp"
 #include "aioi/reconciliation.hpp"
 #include "aioi/search.hpp"
@@ -33,8 +34,25 @@ std::string balanced(const char* prefix,unsigned a,unsigned b) {
     return "("+balanced(prefix,a,m)+","+balanced(prefix,m,b)+")";
 }
 std::string ladder(unsigned n) {std::string value="g0";for(unsigned i=1;i<n;++i) value="("+value+",g"+std::to_string(i)+")";return value;}
+void check_parallel_tiles() {
+    aioi::TimingSession session(true);
+    aioi::TimingScope run(aioi::TimingPhase::run);
+    aioi::detail::DenseLu lu({4.,1.,-.25,1.,3.,.5,-.25,.5,2.},true);
+    for(unsigned columns:{9u,19u,32u,35u}) {
+        std::vector<std::vector<double>> rhs;
+        for(unsigned c=0;c<columns;++c) rhs.push_back({double(c),double(c%5)-1.,-double(c+1)});
+        const auto serial=lu.solve_many(rhs);
+        aioi::detail::VerificationWorkers workers(4);
+        expect(lu.solve_many(rhs)==serial,"Parallel dense tiles changed solutions or order");
+    }
+    run.finish();
+    expect(session.json().find("\"exclusive_sum_includes_overlapping_workers\":true")!=std::string::npos,
+           "Parallel timing must report overlapping worker scopes");
+}
+
 }
 int main() {try {
+    check_parallel_tiles();
     std::uint64_t matrix_digest=14695981039346656037ULL;
     std::mt19937 rng(2026101601);aioi::TimingSession session(true);aioi::TimingScope run(aioi::TimingPhase::run);
     for(unsigned n:{1u,2u,3u,4u,5u,7u,31u,65u,129u,257u}) {

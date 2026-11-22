@@ -1,3 +1,7 @@
+## Parallel final verification and rate diagnostics in undated DTL (2026-11-23)
+
+`infer --threads 4` parallelizes independent dense verification tiles and diagnostic parameter points in large constant-rate undated DTL fits. The default uses one worker. On the registered 1,000-species, 10,000-tip family, elapsed time at fixed work fell from 210.07 to 164.59 seconds for GTR+R4 and from 261.64 to 221.83 seconds for LG+R4. All 15 fixed-work processes reproduced their control's scientific outputs, including trees with branch lengths and likelihood components. Four additional search-CPU-limited fits returned verified partial results. Checks passed for 97 reference-enabled CTests, 24 macOS CLI cases, four ThreadSanitizer runs and the 560-run five-method comparison. [Timing, CPU and memory](validation/parallel-dtl-verification-20261123/README.md)
+
 ## Time to baseline objective in the 10,000-tip R4 benchmark (2026-11-23)
 
 The paired CPU-budget runner records the first accepted NNI/SPR and the first recorded primary-search state reaching the verified baseline score. Five native CLI smoke runs covered paired and single-binary output. A separate 421-snapshot replay checked all 14 bounded Linux fits across seven conditions, including two crossings inside a branch sweep. With 120 search CPU seconds on the asymmetric GTR+R4 input, 7970c0b3 improved RF from 106 to 66 relative to 899a80c8 but finished 98,148.65 joint log units behind it. [Paired results, timing definitions and stopping limits](validation/r4-score-trajectories-20261123/README.md)
@@ -133,7 +137,7 @@ production control on scores, returned tree, estimates and search trace. At
 10,000 tips the one- and four-worker traces matched on all 39,965 DNA and
 39,934 protein branch rescoring events. Sixteen threshold/mixed-mask
 controls, two ThreadSanitizer fits, ten selected CTests and the 560-fit
-standing control passed. The production CLI still exposes one compute thread.
+standing control passed. The production build in that comparison accepted one compute thread.
 
 [Raw observations, implementation and reproduction](validation/branch-site-rescore-20261122/README.md) ·
 [Standing five-method control](five_method_comparison.md)

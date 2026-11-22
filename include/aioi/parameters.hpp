@@ -18,6 +18,7 @@ public:
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts);
     std::string diagnostics(const Tree&);
+    std::string diagnostics(const Tree&,unsigned requested_workers);
 private:
     bool fit_impl(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_only);
     class BackendOwner {

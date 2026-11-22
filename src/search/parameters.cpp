@@ -1,10 +1,15 @@
 #include "aioi/detail/cpu_budget.hpp"
 #include "aioi/parameters.hpp"
+#include "aioi/detail/verification_workers.hpp"
+#include "aioi/memory.hpp"
 #include "aioi/dated.hpp"
 #include "aioi/progress.hpp"
 #include "aioi/timing.hpp"
 #include "aioi/optimize.hpp"
 #include "aioi/error.hpp"
+#include <atomic>
+#include <exception>
+#include <thread>
 #include <algorithm>
 #include <bit>
 #include <cmath>
@@ -360,12 +365,71 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
     }
     return true;
 }
-std::string ParameterEstimator::diagnostics(const Tree& tree) {
+std::string ParameterEstimator::diagnostics(const Tree& tree) { return diagnostics(tree,1); }
+std::string ParameterEstimator::diagnostics(const Tree& tree,unsigned requested_workers) {
+    if(!requested_workers) invalid("A positive diagnostic worker count is required");
+    const bool parallel=requested_workers>1 && !MemoryBudget::current() && report_.reconciliation=="DTL" &&
+                        report_.dtl_mode=="undated" && report_.undated_branch_model=="constant" &&
+                        report_.alignment.masks.size()>=1000;
+    const unsigned workers=parallel?std::min(requested_workers,detail::max_postsearch_workers):1;
     const double rate_upper=report_.dtl_mode=="dated"?100/report_.time->scale:20;
     TimingScope timing(TimingPhase::parameter_diagnostics);
     std::ostringstream out;out<<std::setprecision(17);
     out<<"{\"optimizer\":\"coupled_rates_eta_simplex_brent_and_projected_DNA_BFGS\",\"global_optimum_certified\":false,\"prior\":{\"kind\":"<<json_string(model_.eta_hint?"explicit_linear_plus_empirical_quadratic_eta_penalty":"explicit_linear_eta_penalty")<<",\"lambda\":"<<model_.eta_penalty<<",\"normalization_constant_included\":false},\"eta_hint_starts\":"<<eta_hint_starts_<<",\"eta_precision\":"<<model_.eta_precision<<",\"eta_center\":"<<model_.eta_center<<",\"trials\":"<<trials_<<",\"DTL_backend_builds\":"<<backend_builds_<<",\"DTL_backend_reuses\":"<<backend_reuses_<<",\"DTL_rate_score_reuses\":"<<rate_score_hits_<<",\"DTL_rate_backend_hits\":"<<rate_backend_hits_<<",\"DTL_rate_cache_evictions\":"<<rate_evictions_<<",\"DTL_rate_cache_peak_accounted_bytes\":"<<rate_peak_bytes_<<",\"DTL_rate_cache_entry_limit\":4,\"DTL_rate_retired_entry_limit\":3,\"DTL_rate_active_backend_excluded_from_byte_cap\":true,\"DTL_rate_cache_accounting_limit_bytes\":4194304,\"DTL_rate_score_entry_limit\":512,\"improving_trials\":"<<updates_<<",\"infeasible_trials\":"<<infeasible_<<",\"bounds\":{"<<json_string(report_.dtl_mode=="dated"?"rates_per_internal_time":"undated_propensities")<<":[0,"<<(report_.dtl_mode=="dated"?100:20)<<"],\"eta\":[0,1],\"frequency_logratios_to_T\":[-11.5,11.5],\"relative_GTR_exchangeabilities\":[0.0001,10000],\"GTR_GT_anchor\":1,\"kappa\":[0.01,100],"<<(report_.alignment.datatype==Datatype::codon?"\"omega\":[0.001,100],":"")<<"\"gamma_shape\":[0.01,100],\"invariant_fraction\":[0,0.99]},\"conditional_slices\":[";
     const double boundary_scale=report_.dtl_mode=="dated"?report_.time->scale:1;
+    auto points_for=[&](unsigned axis,double estimate) {
+        std::vector<double> points=axis==3?std::vector<double>{0,.05,.2,.5,1,estimate}:std::vector<double>{0,.01,.1,1,5,20,estimate};
+        if(axis!=3&&report_.dtl_mode=="dated") {points={0,.01/report_.time->scale,.1/report_.time->scale,1/report_.time->scale,5/report_.time->scale,100/report_.time->scale,estimate};}
+        std::sort(points.begin(),points.end());points.erase(std::unique(points.begin(),points.end()),points.end());return points;
+    };
+    struct DiagnosticPoint {
+        unsigned axis;
+        double value;
+        DtlParameters candidate;
+        double score=std::numeric_limits<double>::quiet_NaN();
+        std::exception_ptr error{};
+    };
+    std::vector<DiagnosticPoint> changed_points;
+    if(workers>1 && dtl_) {
+        for(unsigned axis=0;axis<3;++axis) {
+            if(axis==1 && !reconciliation_has_transfer(report_.reconciliation)) continue;
+            auto base=rates_;const double est=rate(base,axis);
+            for(double x:points_for(axis,est)) {
+                if(x==est) continue;
+                auto candidate=base;rate(candidate,axis)=x;
+                changed_points.push_back({axis,x,candidate});
+            }
+        }
+        std::atomic<std::size_t> next=0;
+        auto score_changed=[&] {
+            for(;;) {
+                const auto i=next.fetch_add(1,std::memory_order_relaxed);
+                if(i>=changed_points.size()) break;
+                auto& test=changed_points[i];
+                try {
+                    const auto generation=make_dtl(test.candidate);
+                    test.score=generation->evaluate(tree,model_.eta).log_likelihood;
+                } catch(const Error& e) {
+                    if(e.code()!=ExitCode::input) test.error=std::current_exception();
+                } catch(...) { test.error=std::current_exception(); }
+            }
+        };
+        const auto inside=InsideCacheBudget::current();
+        auto* session=TimingSession::current();
+        std::vector<TimingSession::WorkerMetrics> metrics(workers-1);
+        std::vector<std::jthread> pool;
+        for(unsigned w=1;w<workers;++w) {
+            pool.emplace_back([&,w] {
+                InsideCacheBudget inside_budget(inside);
+                TimingSession worker(session!=nullptr);
+                score_changed();
+                if(session) metrics[w-1]=worker.worker_metrics();
+            });
+        }
+        score_changed();pool.clear();
+        if(session) for(const auto& metric:metrics) session->merge_worker(metric,workers);
+    }
+    std::size_t next_changed=0;
     bool comma=false;
     if(dtl_) for(unsigned axis=0;axis<4;++axis) {
         if((axis==1&&!reconciliation_has_transfer(report_.reconciliation))||(axis==3&&!estimate_eta_)) continue;
@@ -373,13 +437,19 @@ std::string ParameterEstimator::diagnostics(const Tree& tree) {
         const char* name=axis==0?"duplication":axis==1?"transfer":axis==2?"loss":"eta";
         auto p=rates_;const double estimate=axis==3?model_.eta:rate(p,axis),upper=axis==3?1:rate_upper;
         out<<"{\"parameter\":"<<json_string(name)<<",\"estimate\":"<<estimate<<",\"at_lower_bound\":"<<(estimate*(axis==3?1:boundary_scale)<=1e-5?"true":"false")<<",\"at_upper_bound\":"<<((upper-estimate)*(axis==3?1:boundary_scale)<=1e-3?"true":"false")<<",\"points\":[";
-        std::vector<double> points=axis==3?std::vector<double>{0,.05,.2,.5,1,estimate}:std::vector<double>{0,.01,.1,1,5,20,estimate};
-        if(axis!=3&&report_.dtl_mode=="dated") {points={0,.01/report_.time->scale,.1/report_.time->scale,1/report_.time->scale,5/report_.time->scale,100/report_.time->scale,estimate};}
-        std::sort(points.begin(),points.end());points.erase(std::unique(points.begin(),points.end()),points.end());bool pc=false;
+        const auto points=points_for(axis,estimate);bool pc=false;
         for(double x:points) {
             if(pc) out<<",";pc=true;auto candidate=rates_;double eta=model_.eta;if(axis==3) eta=x;else rate(candidate,axis)=x;
             out<<"{\"value\":"<<x<<",\"log_reconciliation\":";
-            ++profiles_;try {std::unique_ptr<ReconciliationBackend> changed;const ReconciliationBackend* backend=dtl_.get();if(candidate.duplication!=rates_.duplication||candidate.transfer!=rates_.transfer||candidate.loss!=rates_.loss) {changed=make_dtl(candidate);backend=changed.get();}const double ll=backend->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
+            ++profiles_;
+            if(workers>1 && axis<3 && x!=estimate) {
+                const auto& point=changed_points.at(next_changed++);
+                if(point.axis!=axis || point.value!=x) throw std::logic_error("Diagnostic point ordering changed");
+                if(point.error) std::rethrow_exception(point.error);
+                if(std::isfinite(point.score)) out<<point.score;else out<<"null";
+                out<<"}";continue;
+            }
+            try {std::unique_ptr<ReconciliationBackend> changed;const ReconciliationBackend* backend=dtl_.get();if(candidate.duplication!=rates_.duplication||candidate.transfer!=rates_.transfer||candidate.loss!=rates_.loss) {changed=make_dtl(candidate);backend=changed.get();}const double ll=backend->evaluate(tree,eta).log_likelihood;if(std::isfinite(ll)) out<<ll;else out<<"null";}catch(const Error& e) {if(e.code()!=ExitCode::input) throw;out<<"null";}out<<"}";
         }
         out<<"]}";
     }
