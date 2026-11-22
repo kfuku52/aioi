@@ -15,10 +15,12 @@ The empirical Kew locus 4471 subset has 10,000 tips and uses sequence-only ML wi
 | Linux asymmetric GTR+R4 | 554,103 | 1 / 1 | 253.33 / 253.56 / 5.276 | 243.93 / 243.98 / 2.550 | -3.7% |
 | Linux Kew GTR+R4 | 180,000 | 1 / 1 | 47.62 / 47.72 / 6.001 | 43.75 / 43.80 / 3.837 | -8.1% |
 | Linux Kew LG+R4 | 160,000 | 1 / 1 | OOM | 166.27 / 166.34 / 6.050 | — |
-| macOS 1T Kew GTR+R4 | 776,185 | 1 / 1 | 226.39 / 322.63 / 3.754 | 222.67 / 418.48 / 3.201 | -1.6% |
-| macOS 1T asymmetric LG+R4 | 481,325 | 1 / 1 | 142.94 / 207.19 / 4.223 | 141.34 / 216.44 / 3.792 | -1.1% |
-| macOS 1T asymmetric GTR+R4 | 554,103 | 1 / 1 | 113.07 / 135.55 / 5.373 | 112.52 / 166.67 / 3.782 | -0.5% |
-| macOS 1T Kew LG+R4 | 255,963 | 1 / 0 | 135.45 / 187.25 / 6.838 | pending | — |
+| macOS 1T Kew GTR+R4 | 776,185 | 2 / 2 | 224.59 / 351.77 / 4.032 | 221.02 / 452.26 / 3.647 | -1.6% |
+| macOS 1T asymmetric LG+R4 | 481,325 | 2 / 2 | 144.19 / 270.98 / 4.633 | 142.08 / 268.64 / 3.180 | -1.5% |
+| macOS 1T asymmetric GTR+R4 | 554,103 | 2 / 2 | 112.60 / 196.84 / 5.327 | 112.43 / 199.01 / 3.263 | -0.1% |
+| macOS 1T Kew LG+R4 | 255,963 | 1 / 1 | 135.45 / 187.25 / 6.838 | 133.03 / 213.26 / 5.024 | -1.8% |
+| macOS 1T held-out LG+R4 | 160,000 | 1 / 1 | 56.39 / 94.73 / 4.186 | 55.57 / 87.65 / 3.099 | -1.5% |
+| macOS 1T registered GTR+R4 | 160,000 | 1 / 1 | 38.44 / 65.49 / 3.755 | 37.42 / 62.95 / 2.249 | -2.7% |
 
 Values are arithmetic means over the indicated observations. The Linux baseline used a fresh ddd32ec4 process in the preceding experiment when available, otherwise the earlier same-host November 22 panel. Time-varying host load affects wall time and CPU. OOM denotes a SIGKILL with a recorded cgroup oom_kill increment before a verified result could be written. The capped precursor completed 8/9 Linux runs across both arms, including empirical protein at 160,000 evaluations. Its high-depth public-access slowdown was addressed before the final implementation.
 
@@ -26,14 +28,14 @@ The scoped candidate completed the Linux empirical DNA run at 188.51 CPU seconds
 
 ## Coverage
 
-Snapshot recorded 2026-11-22T14:26:34.792963+00:00. Pending includes scheduled and running jobs. The limits are 1,800 wall seconds on Linux and 2,400 wall seconds on macOS.
+Snapshot recorded 2026-11-22T15:06:17.803423+00:00. Pending includes scheduled and running jobs. The limits are 1,800 wall seconds on Linux and 2,400 wall seconds on macOS.
 
 | Workload | Scheduled | Verified at work limit | OOM | Other failure / timeout | Unsupported / skipped | Pending |
 |---|---:|---:|---:|---:|---:|---:|
 | Earlier Linux reference panel | 10 | 8 | 2 | 0 | 0 | 0 |
 | Linux experimental depth-limit panel | 9 | 8 | 1 | 0 | 0 | 0 |
 | Linux implementation in this commit | 5 | 5 | 0 | 0 | 0 | 0 |
-| macOS one thread, both implementations | 18 | 7 | 0 | 0 | 0 | 11 |
+| macOS one thread, both implementations | 18 | 18 | 0 | 0 | 0 | 0 |
 | macOS four-thread interface | 10 | 0 | 0 | 0 | 1 / 9 | 0 |
 
 The macOS Release suite passed 83/83. The affected Linux AArch64 test passed 1/1 and the macOS Release ASan/UBSan test passed 1/1 with leak detection disabled. Release and sanitized comparisons each matched the immediate baseline bit for bit on all 240 edge-profile records, including coefficients, derivatives, rates with zero and tied classes, branch changes, label swaps, topology edits and workspace release at depths up to 138. Maximum absolute log-likelihood difference from independent BEAGLE was below 9 × 10⁻¹¹. Public profile stress passed 8/8 processes, including repeated and alternating distant edges at depth 480. The production CLI accepts one thread. A four-thread preflight returned exit 3, and the nine remaining four-thread attempts were skipped. Earlier macOS multiworker measurements used a separate experimental executable. The previously scheduled 18 single-worker macOS runs of the first depth-limited prototype were superseded before measurement and replaced by the 18 scoped runs above.
