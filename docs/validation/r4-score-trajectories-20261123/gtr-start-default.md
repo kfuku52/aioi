@@ -25,7 +25,7 @@ The earlier implementation on family B gained only 25.72 at 120 seconds. Both im
 
 ## Historical comparison to 899a80c8
 
-The archive includes 10 matched historical targets for the 16 new search outputs, measured on the same shared host on November 23 JST. At packaging, the six targets for B, including its repeated short pair, awaited the separate one-worker macOS benchmark. At 120 seconds, family A gained 54,258 joint log units relative to 899a80c8, with RF 66 versus 106. The new run first reached that historical terminal objective at 25.46 search CPU seconds. The candidate used four workers and the historical binary used one. Both Kew runs used one worker and the 120-second gain was 28,752 sequence log units. The 15-second LG control on family A scored 0.80 lower than the historical output. Each target records its original execution, inventory, and dates in the archive.
+All 16 short-run outputs now have matched historical targets measured on the same shared macOS host. At 120 search CPU seconds, A and B improved on 899a80c8 by 54,258 and 32,269 joint log units. RF fell from 106 to 66 on A and from 120 to 66 on B. The new runs first reached the historical terminal scores at 25.46 and 48.83 search CPU seconds. Both new multicopy fits used four workers and the historical fits used one. The two B short-order repetitions at 15 seconds gained 127,140 and 127,626 joint units and reached the same historical target at 2.01 and 1.66 seconds. Both Kew runs used one worker and the 120-second gain was 28,752 sequence log units. The 15-second LG control on family A scored 0.80 lower than the historical output. Each target records the original execution, inventory and date in the archive.
 
 ## Verification
 
@@ -49,3 +49,15 @@ IQ-TREE 3.1.4 and the native checkout separately scored all eight returned state
 | Multicopy A | LG+R4 | 15 | Sister-pair start | -1314004.123226 | +0.000000000 | +0.000026348 |
 
 All 16 external-process evaluations succeeded. The largest absolute deviation was 0.000039303 log units for IQ-TREE and 0.000000001 for the native replay. The two engines assess the sequence component conditionally on each returned state. End-to-end topology search and the DTL component are evaluated separately. [Eight fitted models and trees, fixed-state commands and output fingerprints](gtr-terminal-replay.json.gz)
+
+## Independent multicopy B at 600 search CPU seconds
+
+With one worker for all three fits, the new start recovered the same unrooted topology as its immediate parent and finished 2.62 joint log units below it. It improved on historical 899a80c8 by 12,191.70 joint units and first reached the historical terminal score at 71.26 search CPU seconds. The immediate parent reached that same target at 196.85 seconds. This 600-second cohort and the four-worker 120-second cohort have different thread settings.
+
+| Version | Final joint log likelihood | RF to truth | First accepted topology change, search CPU s | Whole CPU s | Wall s | Peak GiB |
+|---|---:|---:|---:|---:|---:|---:|
+| 899a80c8 | -2,830,234.57 | 120 | — | 623.99 | 1297.21 | 5.25 |
+| Immediate parent | -2,818,040.25 | 68 | 56.93 | 628.02 | 1429.85 | 2.15 |
+| Sister-pair start | -2,818,042.87 | 68 | 68.43 | 629.83 | 2187.65 | 1.58 |
+
+All three returned verified partial fits at their CPU ceiling. The immediate parent and new start had identical reconciliation and ascertainment terms. Scoring all nine tree/model combinations in aioi and IQ-TREE reproduced the sequence scores within 0.0001. On the reported branch lengths, swapping the model and averaging its effect on both trees gave +0.84 sequence log units for the new model. The branch-length contribution averaged −3.46. Optimizing a common branch multiplier on each pairing changed these contributions to −3.02 and +0.39. The terminal difference after scale optimization was −2.63. The four fast scale profiles used 6–7 full traversals per pairing and recovered the same best observed scores as the 49–50-traversal reference. This comparison covers the first of five registered longer-run cohorts. [Three returned trees, score trajectories, independent replays and scale profiles](long-b600-crossover.json.gz)

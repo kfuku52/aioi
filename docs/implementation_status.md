@@ -1,3 +1,7 @@
+## The GTR start on independent multicopy DNA at 600 CPU seconds (2026-11-23)
+
+With 10,000 tips, 1,000 species and one worker, the new and preceding versions recovered the same topology (RF 68) and differed by 2.62 joint log units in favor of the preceding version. The new start exceeded historical 899a80c8 by 12,192 joint units and reached its 600-second score at 71.26 search CPU seconds. Nine tree/model combinations and eight rescaled states were independently evaluated with native aioi and IQ-TREE. Historical targets are now available for all 16 earlier short runs. [Timings, RSS, historical scores and branch-scale analysis](validation/r4-score-trajectories-20261123/gtr-start-default.md#independent-multicopy-b-at-600-search-cpu-seconds)
+
 ## Moving sequence-model fitting ahead by one branch sweep (2026-11-23)
 
 At 120 search CPU seconds on the 10,000-tip multicopy simulation, shortening the initial sweep schedule advanced the first SPR to 35.72 seconds from 62.87 under GTR+R4 and to about 53 from 100 under LG+R4. The shorter fits ended 7,158 and 5,105 joint log units lower, at the same RF 66. At 410,000 evaluations, the GTR result favored the shorter schedule by 16,319 units at RF 66 versus 106. The shorter schedule improved four of ten timed conditions and the default retains two initial sweeps. All 36 searches and 22 boundary checks returned verified partials. [Individual gains, empirical controls, timings, RSS and historical targets](validation/r4-score-trajectories-20261123/sweep-allocation.md)
