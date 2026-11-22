@@ -1,3 +1,7 @@
+## Independent multicopy topology-schedule follow-up (2026-11-23)
+
+The 16 new prototype executions reused the exact multigraft executable previously checked on the 112 common families. Its five-method benchmark recorded 112 successes each for GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX. All 336 native records and 224 inventory-verified external records matched the reference scientific fields, with zero missing, timed-out, failed or partial canonical results. The four separate 10,000-tip historical fits reached their search CPU limits. [Executions and complete method-by-family keys](validation/r4-score-trajectories-20261123/independent-topology-work.json.gz)
+
 ## Independent multicopy leaf-column verifier (2026-11-23)
 
 The integrated verifier executable completed the common 112 inputs for each of GeneRax DL, GeneRax DTL, aioi DL, aioi DTL and aioi DTLX. Family-mean wall seconds were 0.202, 0.209, 0.939, 0.974, 3.105 in that order. All 336 native executions ran on the shared macOS host. The 224 GeneRax results reused verified November 22 execution keys and inventories. Every scientific field and counted evaluation matched the prior suite, with zero failures, partials, missing rows or timeouts at the common 60-second wall ceiling. [10,000-tip measurements and complete canonical records](validation/r4-score-trajectories-20261123/leaf-columns.md)

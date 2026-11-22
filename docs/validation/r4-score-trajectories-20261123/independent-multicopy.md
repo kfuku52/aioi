@@ -37,3 +37,34 @@ CPU, wall and RSS pairs below are Q / early screen + SPR. The reach columns give
 Of 36 planned processes, 35 returned verified budget-limited results (exit 6). The 120-second historical LG process was killed by SIGKILL and its cgroup OOM-kill counter rose by one. It returned no verified likelihood or tree, so the 120-second LG comparison has no historical target. No process hit the wall timeout, and all 36 execution outcomes are represented. The archive contains commands, source and executable identities, library and input hashes, objective components, RF and quartet checks, progress timings, cgroup observations, and output inventories. [All 36 measurements](independent-multicopy.json.gz) · [First-family and empirical experiments](linux-six-arm.md)
 
 The follow-up isolated an early topology proposal from its starting FreeRate model. Both alphabets reached RF 66 with the isolated proposal on family B. [Move-only scores, correct-start controls and empirical contrasts](early-spr-linux.md)
+
+## Two or three early SPR moves on independent family B
+
+This macOS comparison used the same 10,000 gene copies mapped to 1,000 species and the same simulated truth as the GNU study above. It compared historical 899a80c8 and four schedules in a single frozen experimental executable. All four schedules used the same initial rate screen and accepted an early SPR only after its full joint score improved. Each fit used one worker and the registered 15- or 120-second search CPU ceiling. All 20 runs returned verified partial fits. Four historical runs and 16 prototype runs completed, with zero failures or wall timeouts.
+
+| Model | Search CPU limit, s | Schedule | Joint log likelihood | Gain vs 899a80c8 | RF to truth | First SPR, search CPU s | Whole CPU s |
+|---|---:|---|---:|---:|---:|---:|---:|
+| GTR+R4 | 15 | 899a80c8 | -3,011,095.14 | +0.00 | 120 | — | 39.31 |
+| GTR+R4 | 15 | One early | -2,846,313.95 | +164,781.20 | 66 | 2.94 | 39.91 |
+| GTR+R4 | 15 | Two early | -2,845,931.70 | +165,163.44 | 28 | 2.82 | 40.23 |
+| GTR+R4 | 15 | Three early | -2,845,848.64 | +165,246.50 | 8 | 2.70 | 40.21 |
+| GTR+R4 | 15 | Second after a branch prefix | -2,845,969.09 | +165,126.05 | 28 | 2.75 | 40.17 |
+| LG+R4 | 15 | 899a80c8 | -1,348,190.92 | +0.00 | 120 | — | 42.78 |
+| LG+R4 | 15 | One early | -1,329,794.65 | +18,396.27 | 68 | 5.26 | 42.96 |
+| LG+R4 | 15 | Two early | -1,329,710.80 | +18,480.12 | 28 | 5.17 | 43.22 |
+| LG+R4 | 15 | Three early | -1,329,695.54 | +18,495.38 | 8 | 5.28 | 43.22 |
+| LG+R4 | 15 | Second after a branch prefix | -1,329,926.36 | +18,264.56 | 28 | 5.58 | 43.53 |
+| GTR+R4 | 120 | 899a80c8 | -2,853,582.26 | +0.00 | 120 | — | 144.48 |
+| GTR+R4 | 120 | One early | -2,818,637.30 | +34,944.96 | 66 | 2.71 | 148.08 |
+| GTR+R4 | 120 | Two early | -2,818,333.78 | +35,248.48 | 28 | 2.62 | 147.74 |
+| GTR+R4 | 120 | Three early | -2,820,913.22 | +32,669.04 | 8 | 2.73 | 148.10 |
+| GTR+R4 | 120 | Second after a branch prefix | -2,818,333.24 | +35,249.02 | 28 | 2.76 | 148.00 |
+| LG+R4 | 120 | 899a80c8 | -1,320,012.79 | +0.00 | 120 | — | 148.37 |
+| LG+R4 | 120 | One early | -1,309,829.57 | +10,183.22 | 68 | 5.36 | 151.64 |
+| LG+R4 | 120 | Two early | -1,309,572.52 | +10,440.26 | 28 | 5.19 | 151.32 |
+| LG+R4 | 120 | Three early | -1,310,051.04 | +9,961.75 | 8 | 5.04 | 150.93 |
+| LG+R4 | 120 | Second after a branch prefix | -1,309,572.52 | +10,440.26 | 28 | 5.19 | 151.11 |
+
+At 120 search CPU seconds the third early move reduced RF from 28 to 8 with both models. Compared with two moves, the three-move GTR fit changed the joint log likelihood by -2,579.44, including -2,593.80 in the sequence term and +14.35 in reconciliation. The corresponding LG differences were -478.51, -492.87 and +14.35. At 15 seconds the third move improved both RF and the joint criterion under both models. RF is measured against known simulated truth. The joint objective also depends on the fitted branch lengths and model parameters at the stopping time. Both alphabets share this family’s three deliberately perturbed clades, so their RF results describe the same starting topology.
+
+The GTR two- and three-move trees had 10,648,229,535 and 61,770,960 discordant quartets, respectively, out of 416,416,712,497,500. The LG two- and three-move trees had 10,602,108,276 and 15,649,701 discordant quartets, respectively, out of 416,416,712,497,500. These exact counts use the same reference and tip set for all arms. [All fitted states, exact quartet counts, scores, historical crossings, time and memory](independent-topology-work.json.gz)

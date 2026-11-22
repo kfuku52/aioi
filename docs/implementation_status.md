@@ -1,3 +1,7 @@
+## Early SPR count on an independent multicopy family (2026-11-23)
+
+In 20 one-worker 10,000-tip searches with known truth, three early SPR moves recovered RF 8 under GTR+R4 and LG+R4, versus RF 28 with two. The third move improved joint likelihood at 15 search CPU seconds under both models. The 120-second joint scores and exact quartet errors are recorded for every schedule. [All five schedules, resource use and scores](validation/r4-score-trajectories-20261123/independent-multicopy.md#two-or-three-early-spr-moves-on-independent-family-b)
+
 ## Shared observations in the independent DTL verifier (2026-11-23)
 
 On two 10,000-tip multicopy families, sharing dense solutions for identical species observations reduced the physical solve count from 19,999 to 10,999 while preserving each tip’s independent residual check. All nine fixed-work macOS pairs returned identical scientific outputs. Four-worker process CPU fell from 221.34 to 212.23 seconds for GTR+R4 and 144.56 to 137.73 for LG+R4 on family A. [Integrated and component measurements, memory, and regression controls](validation/r4-score-trajectories-20261123/leaf-columns.md)
