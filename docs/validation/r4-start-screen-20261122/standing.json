@@ -1,0 +1,141 @@
+{
+  "audit": {
+    "status": "verified",
+    "checks": {
+      "complete_cache_inventories": 560,
+      "exact_process_peak_rss": 560,
+      "command_contracts": 560,
+      "generax_model_rate_contract": 224,
+      "independent_RF": 1120,
+      "native_schema_budget_trace": 336,
+      "independent_family_means": 5
+    },
+    "rows": 560,
+    "datasets": 112,
+    "statuses": {
+      "success": 560
+    },
+    "reused": 336,
+    "protocol_sha256": "2a16b880d58e7cf24ab92d02d977771d439b96b3ce119db9c9954367ebb60f91"
+  },
+  "methods": [
+    {
+      "method": "GeneRax_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1299934012066365,
+      "quartet_error": 0.06276176244635998,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.2019354812837264,
+      "process_peak_rss_bytes": 11801395.2,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1299934012066365
+    },
+    {
+      "method": "GeneRax_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 0,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.09807079562594269,
+      "quartet_error": 0.0466387189307081,
+      "root_correct": 0.525,
+      "wall_seconds": 0.2094988392709638,
+      "process_peak_rss_bytes": 11849216,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.09807079562594269
+    },
+    {
+      "method": "aioi_DL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 112,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.1335510935143288,
+      "quartet_error": 0.06667175091420448,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.29247786692030786,
+      "process_peak_rss_bytes": 7136153.6,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.1335510935143288
+    },
+    {
+      "method": "aioi_DTL",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 112,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.10457720588235295,
+      "quartet_error": 0.050984578609385114,
+      "root_correct": 0.525,
+      "wall_seconds": 0.30923052091493447,
+      "process_peak_rss_bytes": 7157248,
+      "eta_absolute_error": null,
+      "complete_only_rf": 0.10457720588235295
+    },
+    {
+      "method": "aioi_DTLX",
+      "runs": 112,
+      "statuses": {
+        "success": 112
+      },
+      "reused": 112,
+      "imported": 0,
+      "eligible": 112,
+      "common_pairs": 112,
+      "complete_pairs": 112,
+      "unrooted_rf_normalized": 0.08661434766214178,
+      "quartet_error": 0.042575181955986904,
+      "root_correct": 0.51875,
+      "wall_seconds": 0.9605721983978583,
+      "process_peak_rss_bytes": 9167462.4,
+      "eta_absolute_error": 0.17163938692496686,
+      "complete_only_rf": 0.08661434766214178
+    }
+  ],
+  "compared_to": "899a80c8 regular binary, 2026-11-22",
+  "agreement": {
+    "metrics": {
+      "matched": 560,
+      "total": 560
+    },
+    "tree_sha256": {
+      "matched": 560,
+      "total": 560
+    },
+    "objective": {
+      "matched": 560,
+      "total": 560
+    },
+    "counted_evaluations": {
+      "matched": 336,
+      "total": 336
+    },
+    "eta": {
+      "matched": 560,
+      "total": 560
+    }
+  }
+}

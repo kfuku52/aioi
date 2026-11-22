@@ -423,9 +423,16 @@ int run_analysis(const AnalysisOptions& requested,bool infer) {
     search_model.eta_penalty=options.x_penalty;
     search_model.profile_root_eta=options.root_eta_profile&&ml&&reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto";
     std::unique_ptr<ParameterEstimator> estimator;
+    bool screen_r4_starts=infer && free_rate && report.model.categories==4 && !report.model.invariant &&
+        (report.model.base=="GTR" || report.model.base=="LG") && !free_rates_supplied &&
+        report.alignment.masks.size()>=1000;
     if(ml) {
         estimator=std::make_unique<ParameterEstimator>(report,parse_mapping(read_text(options.input.mapping)),options.input.origin,options.input.ascertainment=="at-least-one",reconciliation_has_x1(report.reconciliation)&&options.input.x_rate=="auto",substitution_parameters,parameters,dtl,search_model,true,options.rate_optimizer=="analytic");
-        if(report.model.base!="JC"||report.model.asrv!="constant"||report.model.invariant) search_model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {return estimator->fit_sequence(t,s,n,budget);};
+        if(report.model.base!="JC"||report.model.asrv!="constant"||report.model.invariant) search_model.fit_sequence_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {
+            const bool first_screen=screen_r4_starts;
+            screen_r4_starts=false;
+            return estimator->fit_sequence(t,s,n,budget,first_screen);
+        };
         search_model.fit_parameters=[&](const Tree& t,JointScore& s,std::size_t& n,std::size_t budget) {return estimator->fit(t,s,n,budget);};
     }
     std::unique_ptr<LocalMscGuide> local_guide;double local_profile_seconds=0;

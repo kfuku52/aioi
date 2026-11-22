@@ -1,3 +1,17 @@
+## FreeRate initialization control (2026-11-22)
+
+The regular binary completed all 560 fits across the registered 112 JC inputs and 20 families. All five methods used one worker, nominal SPR radius five and a 60-second wall ceiling. Aioi had 500,000 counted evaluations and 100 rounds. Each method completed early under its own stopping rule. The 336 aioi records were collected with the final binary on the same shared host on 2026-11-22 and reused by exact execution key and verified output inventory in the final audit. The 224 GeneRax timings in that audit were fresh. Partial, missing, failed and timed-out rows were zero. All 560 trees, objectives and accuracy metrics matched the preceding normal build.
+
+| Method | Success / total | Reused | RF | Quartet error | Wall s | Peak MiB | Eta MAE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| GeneRax_DL | 112 / 112 | 0 | 0.1300 | 0.0628 | 0.2019 | 11.2547 | — |
+| GeneRax_DTL | 112 / 112 | 0 | 0.0981 | 0.0466 | 0.2095 | 11.3003 | — |
+| aioi_DL | 112 / 112 | 112 | 0.1336 | 0.0667 | 0.2925 | 6.8056 | — |
+| aioi_DTL | 112 / 112 | 112 | 0.1046 | 0.0510 | 0.3092 | 6.8257 | — |
+| aioi_DTLX | 112 / 112 | 112 | 0.0866 | 0.0426 | 0.9606 | 8.7428 | 0.1716 |
+
+[Independent audit and prior-build agreement](validation/r4-start-screen-20261122/standing.json) · [10,000-tip target](validation/r4-start-screen-20261122/README.md)
+
 ## Normal and experimental R4 kernel controls (2026-11-22)
 
 Each executable completed all 560 registered fits on 112 JC inputs from 20 families. Each method used one worker, nominal SPR radius five and a 60-second wall ceiling. Aioi used limits of 500,000 evaluations and 100 rounds. There were zero partial, failed, missing or timed-out fits in either suite. Both inventories and all 560 final trees, objectives and accuracy metrics per suite were independently checked against the preceding parallel R4 run. All 336 applicable aioi parameter, evaluation-count and stop-reason records per suite matched. Wall times and RSS are family-balanced.

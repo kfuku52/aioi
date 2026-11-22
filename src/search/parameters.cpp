@@ -247,6 +247,9 @@ bool ParameterEstimator::fit(const Tree& tree,JointScore& score,std::size_t& eva
     const bool complete=fit_sequence(tree,score,evaluations,budget);first_=false;return complete;
 }
 bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget) {
+    return fit_sequence(tree,score,evaluations,budget,false);
+}
+bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts) {
     TimingScope timing(TimingPhase::sequence_parameter_fit);
     auto consume=[&]() {if(evaluations>=budget || detail::CpuBudget::expired()) return false;++evaluations;++trials_;progress_poll();return true;};
     // Sequence likelihood is independent of reconciliation parameters. Updating
@@ -288,6 +291,27 @@ bool ParameterEstimator::fit_sequence(const Tree& tree,JointScore& score,std::si
             if(report_.alignment.datatype==Datatype::codon) installed_codon=key;
         }
     };
+    if(screen_r4_starts) {
+        // The ordinary start spans widely separated rates. Test two narrower
+        // spreads on the same branch lengths before taking finite differences.
+        auto candidate=substitution_;
+        candidate.free_rate_weights.assign(4,1.);
+        for(double step:{.05,.005}) {
+            if(!consume()) {install(substitution_);return false;}
+            const double anchor=1+3*step;
+            candidate.free_rate_rates={(1-3*step)/anchor,(1-step)/anchor,(1+step)/anchor,1.};
+            install(candidate);
+            auto trial=score;
+            trial.sequence=model_.sequence.evaluate(tree);
+            trial.update_objective();
+            if(trial.objective>score.objective) {
+                score=trial;
+                substitution_=candidate;
+                ++updates_;
+            }
+        }
+        install(substitution_);
+    }
     if(axes.size()>1) {
         const auto original=substitution_;auto best_parameters=original;auto best_score=score;
         std::vector<double> x,low,high;for(const auto& axis:axes) {x.push_back(axis.get(original));low.push_back(axis.low);high.push_back(axis.high);}

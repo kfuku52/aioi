@@ -1,0 +1,760 @@
+{
+  "host": "macOS-27.0.1-arm64-arm-64bit",
+  "binary_sha256": {
+    "final": "d4a7046f9d636fe7bf27132d5ac5439ac1c3b52f2564a5b142607c0a267dff5c",
+    "baseline": "15ada2994b73269ef822143dee38e5fea4ee6027f685347cc38716f923b2144b"
+  },
+  "cases": [
+    {
+      "datatype": "dna",
+      "tips": 10000,
+      "species": 1000,
+      "condition": "work",
+      "limit": 544616,
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "a68d9c981d4ea4fd4d0a427350b3350a8815b76fa465044a5b593d23a2513226"
+      },
+      "arms": {
+        "baseline": {
+          "wall_seconds": 89.907509292,
+          "process_cpu_seconds": 87.240924,
+          "rss_bytes": 5383782400,
+          "search_cpu": null,
+          "evaluations": 544616,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39965,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -5204401.087794777,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -5247734.803235334,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.13658654112256263,
+            0.4760808872736532,
+            1.0008655820961212,
+            2.384721534533722
+          ],
+          "category_weights": [
+            0.24960275280158795,
+            0.24959905718485506,
+            0.2508830090562242,
+            0.2499151809573329
+          ],
+          "run_sha256": "7b8041979b7b59c8c143182013afa44bd8a87eb3c7f8332704838affbe978dcb",
+          "status": "budget_exhausted",
+          "exit": 6
+        },
+        "final": {
+          "wall_seconds": 93.231599,
+          "process_cpu_seconds": 90.060502,
+          "rss_bytes": 6016811008,
+          "search_cpu": null,
+          "evaluations": 544616,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39965,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -5203339.431337091,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -5246673.1467776485,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.9887168990558141,
+            0.9980145034998597,
+            1.006063952901627,
+            1.0072051512114497
+          ],
+          "category_weights": [
+            0.2500046512743295,
+            0.25000464785445176,
+            0.24999820930520933,
+            0.24999249156600944
+          ],
+          "run_sha256": "4f41c9694216e13173be173f4367596e93bf1ab96df8504d07e1e718786b28c7",
+          "status": "budget_exhausted",
+          "exit": 6
+        }
+      },
+      "delta_joint": 1061.6564576858655
+    },
+    {
+      "datatype": "aa",
+      "tips": 10000,
+      "species": 1000,
+      "condition": "work",
+      "limit": 504122,
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "6781c88b52a7a100d268d76992dd74d55555f4714fdf8693a3dcc708851ab0b4"
+      },
+      "arms": {
+        "baseline": {
+          "wall_seconds": 112.468393333,
+          "process_cpu_seconds": 110.5775,
+          "rss_bytes": 8563982336,
+          "search_cpu": null,
+          "evaluations": 504122,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39934,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2913422.449745148,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -2956756.1651857053,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.13706634169456694,
+            0.4765963412237317,
+            0.9996126088002094,
+            2.386596758732943
+          ],
+          "category_weights": [
+            0.2499726373419145,
+            0.24997390731892308,
+            0.25005724851020955,
+            0.24999620682895285
+          ],
+          "run_sha256": "140218ea3e74fbc0b4e951fd5652cd4ecb98a8d9ee9d63378f59dccb161da6fd",
+          "status": "budget_exhausted",
+          "exit": 6
+        },
+        "final": {
+          "wall_seconds": 120.156536291,
+          "process_cpu_seconds": 115.98620600000001,
+          "rss_bytes": 8481685504,
+          "search_cpu": null,
+          "evaluations": 504122,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39934,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2909333.346634332,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -2952667.0620748894,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.79304175279166,
+            0.8939492403101722,
+            1.0646842770898122,
+            1.249031225430001
+          ],
+          "category_weights": [
+            0.2505185015153479,
+            0.250047663440403,
+            0.24958376443515295,
+            0.24985007060909625
+          ],
+          "run_sha256": "130e42fad8390ee6405ab932e3f26a742d4a02d3eccb91bdddb0a8d5bf10f6de",
+          "status": "budget_exhausted",
+          "exit": 6
+        }
+      },
+      "delta_joint": 4089.103110815864
+    },
+    {
+      "datatype": "dna",
+      "tips": 10000,
+      "species": 1000,
+      "condition": "cpu",
+      "limit": 300,
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "a68d9c981d4ea4fd4d0a427350b3350a8815b76fa465044a5b593d23a2513226"
+      },
+      "arms": {
+        "baseline": {
+          "wall_seconds": 324.110412333,
+          "process_cpu_seconds": 319.33501,
+          "rss_bytes": 5694865408,
+          "search_cpu": {
+            "limit_seconds": 300,
+            "search_seconds": 300.222573,
+            "search_wall_seconds": 304.355550708,
+            "overshoot_seconds": 0.22257300000001123,
+            "verification_seconds": 15.989039999999989,
+            "post_verification_through_report_seconds": 2.964456000000041,
+            "through_report_seconds": 319.17606900000004
+          },
+          "evaluations": 545460,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39965,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -5203336.968168536,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -5246670.683609094,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.004883026751319099,
+            0.9900803746656951,
+            1.0000519856019987,
+            1.620557095923027
+          ],
+          "category_weights": [
+            6.273854107403221e-05,
+            0.0005124528971537225,
+            0.9993997324951024,
+            2.5076066669881708e-05
+          ],
+          "run_sha256": "a5be98c877a071503cb35ed1de1fe7d14dfff67ac1e35c1433642de0592ea149",
+          "status": "budget_exhausted",
+          "exit": 6
+        },
+        "final": {
+          "wall_seconds": 326.764409709,
+          "process_cpu_seconds": 319.07537299999996,
+          "rss_bytes": 5695471616,
+          "search_cpu": {
+            "limit_seconds": 300,
+            "search_seconds": 300.09578999999997,
+            "search_wall_seconds": 307.338000667,
+            "overshoot_seconds": 0.0957899999999654,
+            "verification_seconds": 15.73659600000002,
+            "post_verification_through_report_seconds": 3.1267560000000003,
+            "through_report_seconds": 318.959142
+          },
+          "evaluations": 545436,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39965,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -5203336.924396008,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -5246670.639836566,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.9999986354003859,
+            1.000000103986381,
+            1.0000004436586507,
+            1.00000068406368
+          ],
+          "category_weights": [
+            0.20726045625991768,
+            0.3404201130041651,
+            0.2578432378700896,
+            0.1944761928658275
+          ],
+          "run_sha256": "c8edf8a582f448e57475560864b74bc95b9ec70a2d1aff9c239118f3eac55896",
+          "status": "budget_exhausted",
+          "exit": 6
+        }
+      },
+      "delta_joint": 0.04377252794802189
+    },
+    {
+      "datatype": "aa",
+      "tips": 10000,
+      "species": 1000,
+      "condition": "cpu",
+      "limit": 300,
+      "input_sha256": {
+        "species-tree": "3c27e7ffa09371b9eb8ed5f29e8f9ffb9d3787e1ea8a3fd40c378cecee8c7943",
+        "gene-tree": "48b85b3166d3f92c91b5979a1659e2b0a02499aae8d1f2d92862fb7b1434ea64",
+        "mapping": "0e5d42808489835785253921544a75603150e4ea63950c2893589995c8cdaff7",
+        "alignment": "6781c88b52a7a100d268d76992dd74d55555f4714fdf8693a3dcc708851ab0b4"
+      },
+      "arms": {
+        "baseline": {
+          "wall_seconds": 327.876079,
+          "process_cpu_seconds": 319.995401,
+          "rss_bytes": 8035614720,
+          "search_cpu": {
+            "limit_seconds": 300,
+            "search_seconds": 300.266433,
+            "search_wall_seconds": 307.841668709,
+            "overshoot_seconds": 0.26643300000000636,
+            "verification_seconds": 16.730925000000013,
+            "post_verification_through_report_seconds": 2.8738649999999666,
+            "through_report_seconds": 319.871223
+          },
+          "evaluations": 504393,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39934,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2909461.192487641,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -2952794.907928198,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.8714074113768844,
+            1.0623795551008774,
+            1.278749403497177,
+            2.4782296652436506
+          ],
+          "category_weights": [
+            0.48533363392331846,
+            0.382101191514305,
+            0.1312124697952622,
+            0.0013527047671143275
+          ],
+          "run_sha256": "0f4d72f4e19cc79829d66b54bbf28ce7df47db4013a49296a990565440b70c9b",
+          "status": "budget_exhausted",
+          "exit": 6
+        },
+        "final": {
+          "wall_seconds": 328.73500308399997,
+          "process_cpu_seconds": 320.34566,
+          "rss_bytes": 7659847680,
+          "search_cpu": {
+            "limit_seconds": 300,
+            "search_seconds": 300.180685,
+            "search_wall_seconds": 307.990368625,
+            "overshoot_seconds": 0.18068499999998267,
+            "verification_seconds": 17.101890000000026,
+            "post_verification_through_report_seconds": 2.969908999999973,
+            "through_report_seconds": 320.252484
+          },
+          "evaluations": 504391,
+          "root_candidates": 0,
+          "topology_candidates": 0,
+          "moves": 0,
+          "branch_updates": 39934,
+          "rounds": 0,
+          "first_topology_snapshot_cpu_s": null,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -2909236.1340454565,
+            "log_reconciliation": -43333.71544055748,
+            "log_ascertainment_correction": 0.1682822301687421,
+            "log_parameter_prior": 0,
+            "objective_value": -2952569.849486014,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 7.275957614183426e-12,
+          "category_rates": [
+            0.8211245151560814,
+            0.9296089037374854,
+            1.1052337289682228,
+            1.3337717543282532
+          ],
+          "category_weights": [
+            0.20596795628966016,
+            0.37287647824635134,
+            0.33902467517199164,
+            0.08213089029199681
+          ],
+          "run_sha256": "dd303ad16a78ad24475984e8cf2f247c85d45d3cdc316aaae045452382068f5a",
+          "status": "budget_exhausted",
+          "exit": 6
+        }
+      },
+      "delta_joint": 225.0584421842359
+    },
+    {
+      "datatype": "dna",
+      "tips": 1000,
+      "species": 250,
+      "condition": "heterogeneous",
+      "limit": 90,
+      "input_sha256": {
+        "species-tree": "6141b0a58d84098ed4d08a8935eb574b351a532d45c30652d346e4a0d30d4340",
+        "gene-tree": "4454bf5a4d71b24476944556730d13576cd82526a77a01492d84fb00a76f94ea",
+        "mapping": "627bdc4f47b4237ef7622d703792a8659f2ccac092c2297eaee08301a1b0244d",
+        "alignment": "913f22f6b6aae9c1e12b28007cd9c6a6686f6aea6ebd3ce5df09877964584aaf"
+      },
+      "arms": {
+        "baseline": {
+          "wall_seconds": 93.26904166700001,
+          "process_cpu_seconds": 90.348549,
+          "rss_bytes": 698335232,
+          "search_cpu": {
+            "limit_seconds": 90,
+            "search_seconds": 90.034519,
+            "search_wall_seconds": 92.923131209,
+            "overshoot_seconds": 0.034519000000003075,
+            "verification_seconds": 0.14773300000000233,
+            "post_verification_through_report_seconds": 0.15056899999999018,
+            "through_report_seconds": 90.332821
+          },
+          "evaluations": 169058,
+          "root_candidates": 1997,
+          "topology_candidates": 70933,
+          "moves": 0,
+          "branch_updates": 7945,
+          "rounds": 1,
+          "first_topology_snapshot_cpu_s": 32.032396,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -447748.49295610894,
+            "log_reconciliation": -3770.456060943055,
+            "log_ascertainment_correction": 0.16827969157038372,
+            "log_parameter_prior": 0,
+            "objective_value": -451518.949017052,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 0,
+          "category_rates": [
+            0.08982759702821233,
+            0.4075456840708232,
+            1.080932350851325,
+            2.468384817653411
+          ],
+          "category_weights": [
+            0.25324923709304936,
+            0.2521056159547258,
+            0.2497151472086401,
+            0.24492999974358468
+          ],
+          "run_sha256": "ad4c5a41e20dab1885b5fef664d317134b8cc775cba6cb6f189615c6f8d26fb1",
+          "status": "budget_exhausted",
+          "exit": 6
+        },
+        "final": {
+          "wall_seconds": 91.62272725000001,
+          "process_cpu_seconds": 90.324549,
+          "rss_bytes": 687030272,
+          "search_cpu": {
+            "limit_seconds": 90,
+            "search_seconds": 90.02795400000001,
+            "search_wall_seconds": 91.314044583,
+            "overshoot_seconds": 0.02795400000000825,
+            "verification_seconds": 0.14791200000000515,
+            "post_verification_through_report_seconds": 0.1414439999999928,
+            "through_report_seconds": 90.31731
+          },
+          "evaluations": 171917,
+          "root_candidates": 1997,
+          "topology_candidates": 73790,
+          "moves": 0,
+          "branch_updates": 7945,
+          "rounds": 1,
+          "first_topology_snapshot_cpu_s": 31.429561,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -447748.49295610894,
+            "log_reconciliation": -3770.456060943055,
+            "log_ascertainment_correction": 0.16827969157038372,
+            "log_parameter_prior": 0,
+            "objective_value": -451518.949017052,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 0,
+          "category_rates": [
+            0.08982759702821233,
+            0.4075456840708232,
+            1.080932350851325,
+            2.468384817653411
+          ],
+          "category_weights": [
+            0.25324923709304936,
+            0.2521056159547258,
+            0.2497151472086401,
+            0.24492999974358468
+          ],
+          "run_sha256": "6b37aa2ec62e52749a7525b4c5a1e9bf362dceb01d37e6fbf0127485f142c7c8",
+          "status": "budget_exhausted",
+          "exit": 6
+        }
+      },
+      "delta_joint": 0.0
+    },
+    {
+      "datatype": "aa",
+      "tips": 1000,
+      "species": 250,
+      "condition": "heterogeneous",
+      "limit": 90,
+      "input_sha256": {
+        "species-tree": "6141b0a58d84098ed4d08a8935eb574b351a532d45c30652d346e4a0d30d4340",
+        "gene-tree": "4454bf5a4d71b24476944556730d13576cd82526a77a01492d84fb00a76f94ea",
+        "mapping": "627bdc4f47b4237ef7622d703792a8659f2ccac092c2297eaee08301a1b0244d",
+        "alignment": "a2be15d56fef54bfb222fa347dc58078dbe0f8b9cf0a38e67c1a62ba7eb4e4ca"
+      },
+      "arms": {
+        "baseline": {
+          "wall_seconds": 91.9771665,
+          "process_cpu_seconds": 90.451651,
+          "rss_bytes": 915881984,
+          "search_cpu": {
+            "limit_seconds": 90,
+            "search_seconds": 90.0193,
+            "search_wall_seconds": 91.51474725,
+            "overshoot_seconds": 0.019300000000001205,
+            "verification_seconds": 0.2741660000000081,
+            "post_verification_through_report_seconds": 0.1397800000000018,
+            "through_report_seconds": 90.43324600000001
+          },
+          "evaluations": 131687,
+          "root_candidates": 1997,
+          "topology_candidates": 46538,
+          "moves": 0,
+          "branch_updates": 7888,
+          "rounds": 1,
+          "first_topology_snapshot_cpu_s": 35.301477,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -262828.19763906585,
+            "log_reconciliation": -3770.456060943055,
+            "log_ascertainment_correction": 0.16827969157038372,
+            "log_parameter_prior": 0,
+            "objective_value": -266598.65370000893,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 0,
+          "category_rates": [
+            0.07404567573883389,
+            0.3192593587442294,
+            0.9991983404327405,
+            2.523703750018276
+          ],
+          "category_weights": [
+            0.23256747311813564,
+            0.24832659211231203,
+            0.2666902957097524,
+            0.25241563905979986
+          ],
+          "run_sha256": "bf0f228eb0d24ba3e72093b429fdad9704712a4ae497244dfc1694fa6415dfca",
+          "status": "budget_exhausted",
+          "exit": 6
+        },
+        "final": {
+          "wall_seconds": 93.381440542,
+          "process_cpu_seconds": 90.498463,
+          "rss_bytes": 884539392,
+          "search_cpu": {
+            "limit_seconds": 90,
+            "search_seconds": 90.018882,
+            "search_wall_seconds": 92.854327291,
+            "overshoot_seconds": 0.01888200000000495,
+            "verification_seconds": 0.3134809999999959,
+            "post_verification_through_report_seconds": 0.14996100000000467,
+            "through_report_seconds": 90.482324
+          },
+          "evaluations": 128726,
+          "root_candidates": 1997,
+          "topology_candidates": 43575,
+          "moves": 0,
+          "branch_updates": 7888,
+          "rounds": 1,
+          "first_topology_snapshot_cpu_s": 36.905222,
+          "RF_from_start": 0,
+          "scores": {
+            "feasible": true,
+            "log_sequence": -262828.19763906585,
+            "log_reconciliation": -3770.456060943055,
+            "log_ascertainment_correction": 0.16827969157038372,
+            "log_parameter_prior": 0,
+            "objective_value": -266598.65370000893,
+            "objective_kind": "joint_tree_ml"
+          },
+          "reconciliation_verification_delta": 0,
+          "category_rates": [
+            0.07404567573883389,
+            0.3192593587442294,
+            0.9991983404327405,
+            2.523703750018276
+          ],
+          "category_weights": [
+            0.23256747311813564,
+            0.24832659211231203,
+            0.2666902957097524,
+            0.25241563905979986
+          ],
+          "run_sha256": "bd63fc562270485760b5e4b40a46b0901a327ff8b67658065518f1a89bd66cba",
+          "status": "budget_exhausted",
+          "exit": 6
+        }
+      },
+      "delta_joint": 0.0
+    }
+  ],
+  "oracle": {
+    "fixed": [
+      {
+        "model": "JC+R4",
+        "independent_error": 0.0
+      },
+      {
+        "model": "JC+R4+I",
+        "independent_error": 0.0
+      },
+      {
+        "model": "JC+R2",
+        "independent_error": 1.7877823665912729e-09
+      },
+      {
+        "model": "HKY+R4",
+        "independent_error": 2.842170943040401e-14
+      },
+      {
+        "model": "HKY+R4+I",
+        "independent_error": 0.0
+      },
+      {
+        "model": "HKY+R2",
+        "independent_error": 1.8812329471984413e-09
+      },
+      {
+        "model": "GTR+R4",
+        "independent_error": 0.0
+      },
+      {
+        "model": "GTR+R4+I",
+        "independent_error": 0.0
+      },
+      {
+        "model": "GTR+R2",
+        "independent_error": 1.7877823665912729e-09
+      },
+      {
+        "model": "LG+R4",
+        "independent_error": 1.8474111129762605e-13
+      },
+      {
+        "model": "LG+R4+I",
+        "independent_error": 1.0658141036401503e-13
+      },
+      {
+        "model": "LG+R2",
+        "independent_error": 7.459277640009532e-11
+      },
+      {
+        "model": "WAG+R4",
+        "independent_error": 2.1316282072803006e-14
+      },
+      {
+        "model": "WAG+R4+I",
+        "independent_error": 3.552713678800501e-14
+      },
+      {
+        "model": "WAG+R2",
+        "independent_error": 5.489653176482534e-11
+      }
+    ],
+    "invalid_cases": 9,
+    "ml": [
+      {
+        "model": "JC+R4",
+        "fixed_tree_gain": 0.6806535809254939,
+        "fixed_tree_ml": -126.31803130558241,
+        "replay_error": 0.0
+      },
+      {
+        "model": "LG+R4+I",
+        "fixed_tree_gain": 3.8524392792851216,
+        "fixed_tree_ml": -40.680682993160154,
+        "replay_error": 0.0
+      }
+    ],
+    "iqtree": [
+      {
+        "datatype": "dna",
+        "mode": "fixed",
+        "iqtree": -126.9987,
+        "aioi": -126.9986848865079,
+        "aioi_minus_iqtree": 1.5113492096929804e-05
+      },
+      {
+        "datatype": "dna",
+        "mode": "fixed+I",
+        "iqtree": -127.214,
+        "aioi": -127.21397843028382,
+        "aioi_minus_iqtree": 2.1569716182057164e-05
+      },
+      {
+        "datatype": "dna",
+        "mode": "ml",
+        "status": "unsupported_fixed_lengths",
+        "aioi": -126.9914273264687
+      },
+      {
+        "datatype": "aa",
+        "mode": "fixed",
+        "iqtree": -45.4416,
+        "aioi": -45.44162606897315,
+        "aioi_minus_iqtree": -2.6068973149051544e-05
+      },
+      {
+        "datatype": "aa",
+        "mode": "fixed+I",
+        "iqtree": -44.5331,
+        "aioi": -44.533122272445276,
+        "aioi_minus_iqtree": -2.2272445278304076e-05
+      },
+      {
+        "datatype": "aa",
+        "mode": "ml",
+        "status": "unsupported_fixed_lengths",
+        "aioi": -41.20759729357073
+      }
+    ],
+    "aioi_sha256": "d4a7046f9d636fe7bf27132d5ac5439ac1c3b52f2564a5b142607c0a267dff5c",
+    "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f"
+  }
+}

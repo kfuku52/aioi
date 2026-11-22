@@ -15,6 +15,7 @@ public:
         std::unique_ptr<UndatedDtl>&,SearchModel&,bool reuse_rate_trials=true,bool analytic_rates=false);
     bool fit(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
     bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget);
+    bool fit_sequence(const Tree&,JointScore&,std::size_t& evaluations,std::size_t budget,bool screen_r4_starts);
     std::string diagnostics(const Tree&);
 private:
     class BackendOwner {

@@ -1,3 +1,9 @@
+## FreeRate starting-point screening (2026-11-22)
+
+The regular Release binary screens two additional FreeRate mixtures once after the first branch sweeps on default GTR+R4 and LG+R4 starts with at least 1,000 tips. On two 10,000-tip synthetic alignments the joint log likelihood improved by 1,061.66 and 4,089.10 at the earlier fixed evaluation ceilings. At 300 search CPU seconds the gains were 0.044 and 225.06. The fixed-work runs took 3.3 and 7.7 additional wall seconds on the shared host. Both trees retained their starting topology. The 1,000-tip heterogeneous, correct-topology controls reproduced the previous scores and splits. All 78 native CTests passed, including interruptions during candidate selection, and the independent FreeRate oracle and 560-fit standing audit passed.
+
+[Results, limits and reproduction](validation/r4-start-screen-20261122/README.md) · [Five-method results](five_method_comparison.md)
+
 ## Apple arm64 FreeRate pruning (2026-11-22)
 
 The regular single-worker Release build on Apple Clang 21 vectorizes the parent-state calculations in large protein FreeRate families. A 1,000-species, 10,000-gene-tip LG+R4 fit took 107.46 s versus 160.28 s at the same evaluation ceiling (one pair). The native regression checks raw edge coefficients and also evaluates the tree independently with BEAGLE. The normal Release test suite passed 78/78 and the focused Release ASan/UBSan test passed.

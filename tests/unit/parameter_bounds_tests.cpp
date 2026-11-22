@@ -4,7 +4,46 @@
 #include <iostream>
 #include <stdexcept>
 
+void check_r4_budget(bool mismatches) {
+    aioi::ValidationReport report;
+    report.model=aioi::parse_model("GTR+R4",aioi::Datatype::dna);
+    report.alignment=aioi::parse_fasta(mismatches?">a\nAAAA\n>b\nCCCC\n":">a\nAAAA\n>b\nAAAA\n","dna");
+    report.reconciliation="none";
+    const auto tree=aioi::parse_newick("(a:.25,b:.25);",false);
+    const auto patterns=aioi::compress_patterns(report.alignment);
+    auto reference=[&](const aioi::SubstitutionParameters& parameters) {
+        return aioi::reference_sequence_log_likelihood(tree,patterns,
+            aioi::make_substitution(report.model,aioi::Datatype::dna,parameters));
+    };
+    aioi::SubstitutionParameters original;
+    auto medium=original, narrow=original;
+    medium.free_rate_rates={.85,.95,1.05,1.15};
+    narrow.free_rate_rates={.985,.995,1.005,1.015};
+    medium.free_rate_weights=narrow.free_rate_weights={1,1,1,1};
+    const auto initial=reference(original);
+    if((reference(medium)>initial)!=mismatches || (reference(narrow)>reference(medium))!=mismatches)
+        throw std::runtime_error("Fixture did not distinguish R4 starts");
+    for(std::size_t budget=0;budget<=2;++budget) {
+        auto parameters=original;
+        aioi::SequenceLikelihood sequence(report.alignment,aioi::make_substitution(report.model,aioi::Datatype::dna,parameters));
+        aioi::SearchModel model{sequence};
+        aioi::DtlParameters rates;
+        std::unique_ptr<aioi::ReconciliationBackend> backend;
+        aioi::ParameterEstimator estimator(report,{},"uniform",true,false,parameters,rates,backend,model);
+        auto score=aioi::score_tree(tree,sequence,nullptr,0);
+        std::size_t used=0;
+        if(estimator.fit_sequence(tree,score,used,budget,true) || used!=budget)
+            throw std::runtime_error("R4 screen exceeded the evaluation budget");
+        const double best=mismatches && budget>0?reference(budget==1?medium:narrow):initial;
+        if(std::abs(score.sequence-best)>1e-10 || std::abs(reference(parameters)-best)>1e-10 ||
+           std::abs(sequence.evaluate(tree)-best)>1e-10)
+            throw std::runtime_error("Interrupted R4 screen lost the best scored state");
+    }
+}
+
 int main() {try {
+    check_r4_budget(false);
+    check_r4_budget(true);
     aioi::ValidationReport report;
     report.model=aioi::parse_model("HKY",aioi::Datatype::dna);
     report.reconciliation="none";
