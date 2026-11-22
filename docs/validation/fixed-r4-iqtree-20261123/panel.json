@@ -1,5 +1,5 @@
 {
-  "timing": "Historical fixed-state evaluation on macOS arm64, 2026-11-23 JST, one thread per engine. Fitted states came from Linux AArch64. RSS bytes are process high-water marks; CPU and wall cover each whole child.",
+  "timing": "Historical fixed-state evaluation on macOS arm64, 2026-11-23 JST, one thread per engine. The Kew 4471 and asymmetric fitted states came from Linux AArch64. Family-specific provenance accompanies the TL17 state. RSS bytes are process high-water marks; CPU and wall cover each whole child.",
   "iqtree_version": "3.1.4",
   "native_parent": "be16aea4",
   "native_scorer_sha256": "41e39e36a9ec63d43e8eec51a3a02ca0f6adf2c119fb6f1ad6fb5836c1183673",
@@ -197,7 +197,28 @@
           "search_stop": "max-evaluations",
           "evaluations": 160000,
           "fit_binary_sha256": "058c893b5d618aacdf6db27902c454aa92e1f38e43d335ca108ebbab63e9f077",
-          "frequencies": null,
+          "frequencies": [
+            0.07906592093407908,
+            0.05594094405905594,
+            0.04197695802304198,
+            0.053051946948053055,
+            0.012936987063012939,
+            0.040766959233040766,
+            0.07158592841407159,
+            0.05733694266305734,
+            0.022354977645022357,
+            0.06215693784306216,
+            0.09908090091909909,
+            0.0645999354000646,
+            0.022950977049022953,
+            0.042301957698042306,
+            0.04403995596004404,
+            0.0611969388030612,
+            0.05328694671305329,
+            0.012065987934012068,
+            0.034154965845034156,
+            0.06914693085306915
+          ],
           "exchangeabilities": null,
           "category_rates": [
             0.13695378264465718,
@@ -437,7 +458,28 @@
           "search_stop": "max-evaluations",
           "evaluations": 481325,
           "fit_binary_sha256": "058c893b5d618aacdf6db27902c454aa92e1f38e43d335ca108ebbab63e9f077",
-          "frequencies": null,
+          "frequencies": [
+            0.07906592093407908,
+            0.05594094405905594,
+            0.04197695802304198,
+            0.053051946948053055,
+            0.012936987063012939,
+            0.040766959233040766,
+            0.07158592841407159,
+            0.05733694266305734,
+            0.022354977645022357,
+            0.06215693784306216,
+            0.09908090091909909,
+            0.0645999354000646,
+            0.022950977049022953,
+            0.042301957698042306,
+            0.04403995596004404,
+            0.0611969388030612,
+            0.05328694671305329,
+            0.012065987934012068,
+            0.034154965845034156,
+            0.06914693085306915
+          ],
           "exchangeabilities": null,
           "category_rates": [
             0.13695378264465718,
@@ -484,6 +526,90 @@
         "species_tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
         "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
       }
+    },
+    {
+      "case": "kew-4691",
+      "datatype": "aa",
+      "states": [
+        {
+          "tree": "kew-4691-aa-0.nwk.gz",
+          "newick_sha256": "29965c6a5ea4e8e0762ea28c4d145e345b70fdbf86521f7e1f58ecfaa2bb84b3",
+          "original_newick_sha256": "5c52b27a0b09b37eb0548ed4bfe0906e99a8183096f73c7db6da1597f1a9bc98",
+          "fit_report_sha256": "2d1f6b992fabb277c630bcbbe6777b1a33047f15a5a4550ff788b95a6ed53f60",
+          "sequence_from_search": -210530.47785547125,
+          "search_stop": "max-cpu-seconds",
+          "evaluations": 98836,
+          "fit_binary_sha256": "c3da92e7c8dfcb3399a8267da0fdf5df8523e04f60df6ccb70987bee67af4661",
+          "frequencies": [
+            0.07906592093407908,
+            0.05594094405905594,
+            0.04197695802304198,
+            0.053051946948053055,
+            0.012936987063012939,
+            0.040766959233040766,
+            0.07158592841407159,
+            0.05733694266305734,
+            0.022354977645022357,
+            0.06215693784306216,
+            0.09908090091909909,
+            0.0645999354000646,
+            0.022950977049022953,
+            0.042301957698042306,
+            0.04403995596004404,
+            0.0611969388030612,
+            0.05328694671305329,
+            0.012065987934012068,
+            0.034154965845034156,
+            0.06914693085306915
+          ],
+          "exchangeabilities": null,
+          "category_rates": [
+            0.13695378264465716,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 1735
+        }
+      ],
+      "observations": [
+        {
+          "tree": 0,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -210530.47785547122,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 5.690612,
+              "wall_seconds": 19.005884792015422,
+              "peak_rss_bytes": 3518939136
+            },
+            "iqtree": {
+              "log_sequence": -210530.4779,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.6502219999999999,
+              "wall_seconds": 5.216038499958813,
+              "peak_rss_bytes": 1796145152
+            }
+          },
+          "iqtree_minus_aioi": -4.4528773287311196e-05
+        }
+      ],
+      "inputs": {
+        "alignment": "e2e5c73d6ed494a08d45675d2d5dbd733aca848fbd47e5e30344407c344b63d0",
+        "species_tree": "164533d3e65160dd7455ece4a68d5c6bb47640c8d43a2d943f580618ca85f662",
+        "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      },
+      "timing": "2026-11-23 JST, macOS arm64. The 15-search-CPU-second TL17 fit and both fixed-state scores ran on macOS. The fit used the prototype with the sampled grid off. The reference sequence evaluator was fa77fc78.",
+      "native_scorer_sha256": "226d44be6b3fc2d565c7142e4e4f2a0e8da8cfb6b0403dbd6c0d78d299128bd5"
     }
   ]
 }

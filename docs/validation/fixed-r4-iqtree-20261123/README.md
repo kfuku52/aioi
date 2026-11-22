@@ -1,6 +1,6 @@
 # Independent likelihood checks on fitted 10,000-tip trees
 
-Aioi and IQ-TREE 3.1.4 scored ten supplied tree/model combinations on the paired Kew 4471 and asymmetric multicopy families. Both engines used the same alignment, topology, branch lengths, substitution matrix and four FreeRate categories. All 20 evaluations completed. The largest absolute difference in total sequence log likelihood was 0.000045, within the rounding of the IQ-TREE text report to four decimal places.
+Aioi and IQ-TREE 3.1.4 scored ten supplied tree/model combinations on the paired Kew 4471 and asymmetric multicopy families. The replay fixes the alignment, topology, branch lengths, substitution frequencies and exchangeabilities, and all four FreeRate categories. All 20 evaluations completed. The largest absolute difference in total sequence log likelihood was 0.000045, within the rounding of the IQ-TREE text report to four decimal places.
 
 | Family | Model | Tree/model combinations | Largest absolute log-likelihood difference |
 |---|---|---:|---:|
@@ -8,6 +8,10 @@ Aioi and IQ-TREE 3.1.4 scored ten supplied tree/model combinations on the paired
 | Kew 4471 | LG+R4 | 1 | 0.0000091 |
 | Asymmetric, 1,000 species and 10,000 gene tips | GTR+R4 | 4 | 0.0000412 |
 | Asymmetric | LG+R4 | 1 | 0.0000033 |
+
+## Matching empirical protein frequencies
+
+The two LG implementations have identical exchangeability ratios to within 7.2 × 10⁻¹⁵. Their normalized stationary frequencies differ by up to 5.74 × 10⁻⁹. On two 10,000-tip TL17 trees, requesting IQ-TREE's built-in LG frequencies produced total log-likelihood differences of 0.000145 and 0.000156. Supplying all 20 frequencies from the aioi fit reduced these to 0.000045 and 0.000044. Supplying the entire native matrix independently reproduced both IQ-TREE scores. The replay now passes the fitted frequencies explicitly. [IQ-TREE 3.1.4 protein models](https://github.com/iqtree/iqtree3/blob/v3.1.4/model/modelprotein.cpp) · [Fixed-model measurements](matched-lg.json)
 
 ## Source of the improvement on DNA
 
@@ -37,3 +41,9 @@ python3 benchmarks/cpu_budget_r4/compare_fixed_states.py \
 The replay checks the alignment, species tree, mapping and fitted tree hashes. It writes a row for each tree/model pair and checks both the archived score and direct agreement between engines. The historical process measurements, including executable digests, are in [panel.json](panel.json). The Kew and simulated input protocols describe the original samples. [Kew input](../kew-4471-10k-20261122/README.md) · [Asymmetric suite](../../../benchmarks/cpu_budget_r4/asymmetric_suite.json)
 
 A fresh replay using the bounded tip-observation build `fa77fc78` and IQ-TREE 3.1.4 reproduced all ten registered states. All 20 processes exited successfully. [Replay measurements](replay.json)
+
+To include the TL17 tree on which the named-LG comparison exceeded the 0.0001 tolerance, prepare the held-out input and add `--kew-4691 /tmp/kew4691` to the replay command above. This adds one fixed state and two scoring processes. [Input registration](../../../benchmarks/cpu_budget_r4/kew_4691_suite.json)
+
+```sh
+python3 benchmarks/cpu_budget_r4/kew_control.py --locus 4691 --source-cache /tmp/kew-downloads --directory /tmp/kew4691
+```

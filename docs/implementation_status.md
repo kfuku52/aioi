@@ -1,3 +1,7 @@
+## Matching LG frequencies in the fixed-state replay (2026-11-23)
+
+The fixed-state comparison now supplies IQ-TREE with the 20 stationary frequencies from the fitted aioi LG model. On held-out TL17, the engines differed by up to 0.000156 in total sequence log likelihood when each used its built-in LG frequencies. Matching the frequencies brought both fits within 0.000045, including an independent full-matrix reconstruction. The expanded replay passed 22/22 processes on 11 fixed states. [Protocol and measurements](validation/fixed-r4-iqtree-20261123/README.md)
+
 ## Held-out empirical 10,000-tip FreeRate input (2026-11-23)
 
 The CPU-budget benchmark now rebuilds Kew release 4.0 locus 4691 (TL17) with `kew_control.py --locus 4691`. The deposited alignment and tree yielded 15,344 eligible species. The registered 10,000-species sample has 552 nucleotide or 184 amino acid sites. A fresh build of each registered locus reproduced its label map, both alignments, both gene/species tree pairs, and both mappings byte for byte. The comparison measures sequence-only searches against a shared empirical starting topology. [Protocol and reproduction command](../benchmarks/cpu_budget_r4/README.md#empirical-10000-species-sequence-only-control)

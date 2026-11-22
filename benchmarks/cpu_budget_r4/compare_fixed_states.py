@@ -22,13 +22,17 @@ def commands(args, datatype, model, data, tree):
     substitution = "GTR" if dna else "LG"
     iq_model = substitution
     rate_flags = []
+    frequencies = model["frequencies"]
+    if not frequencies or len(frequencies) != (4 if dna else 20):
+        raise ValueError("The fixed model must include its fitted state frequencies")
     if dna:
         exchange = model["exchangeabilities"]
         if exchange[-1] != 1:
             raise ValueError("This panel uses GT as the unit GTR exchangeability")
-        frequencies = formatted(model["frequencies"])
-        iq_model += "{" + formatted(exchange[:5]) + "}+F{" + frequencies + "}"
-        rate_flags += ["--exchangeabilities", formatted(exchange), "--frequencies", frequencies]
+        iq_model += "{" + formatted(exchange[:5]) + "}"
+        rate_flags += ["--exchangeabilities", formatted(exchange),
+                       "--frequencies", formatted(frequencies)]
+    iq_model += "+F{" + formatted(frequencies) + "}"
     rates = model["category_rates"]
     weights = model["category_weights"]
     iq_model += "+R4{" + formatted(x for pair in zip(weights, rates) for x in pair) + "}"
@@ -57,6 +61,7 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for flag in ["--aioi", "--iqtree", "--kew", "--asymmetric", "--directory"]:
         cli.add_argument(flag, required=True, type=Path)
+    cli.add_argument("--kew-4691", type=Path, help="Also check the held-out TL17 LG state")
     args = cli.parse_args()
     args.aioi = args.aioi.resolve(strict=True)
     args.iqtree = args.iqtree.resolve(strict=True)
@@ -66,9 +71,13 @@ def main():
     results = []
     failures = 0
     hashes = {"aioi": digest(args.aioi), "iqtree": digest(args.iqtree)}
+    inputs = {"kew": args.kew, "asym": args.asymmetric, "kew-4691": args.kew_4691}
     for family in suite["families"]:
         case, datatype = family["case"], family["datatype"]
-        data = (args.kew if case == "kew" else args.asymmetric).resolve() / datatype
+        directory = inputs[case]
+        if directory is None:
+            continue
+        data = directory.resolve() / datatype
         for key, name in [("alignment", "alignment.fa"), ("species_tree", "species.nwk"), ("mapping", "mapping.tsv")]:
             if digest(data / name) != family["inputs"][key]:
                 raise ValueError(f"{case}/{datatype}/{name} differs from the registered input")
