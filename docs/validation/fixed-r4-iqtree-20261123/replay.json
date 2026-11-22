@@ -1,0 +1,242 @@
+{
+  "aioi_commit": "fa77fc78",
+  "aioi_sha256": "226d44be6b3fc2d565c7142e4e4f2a0e8da8cfb6b0403dbd6c0d78d299128bd5",
+  "iqtree_version": "3.1.4",
+  "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+  "date_utc": "2026-11-22",
+  "system": "Darwin arm64",
+  "attempts": 20,
+  "exit_zero": 20,
+  "cases": [
+    {
+      "case": "kew",
+      "datatype": "dna",
+      "tree": 0,
+      "model": 0,
+      "iqtree_minus_aioi": -3.7227291613817215e-06,
+      "engines": {
+        "aioi": {
+          "log_sequence": -1583892.8662962774,
+          "exit": 0,
+          "wall_seconds": 5.52355537499534,
+          "process_cpu_seconds": 2.843952,
+          "peak_rss_bytes": 5442306048
+        },
+        "iqtree": {
+          "log_sequence": -1583892.8663,
+          "exit": 0,
+          "wall_seconds": 3.8610332920216024,
+          "process_cpu_seconds": 2.004743,
+          "peak_rss_bytes": 2236137472
+        }
+      }
+    },
+    {
+      "case": "kew",
+      "datatype": "dna",
+      "tree": 0,
+      "model": 1,
+      "iqtree_minus_aioi": -4.495074972510338e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -1528892.2980550493,
+          "exit": 0,
+          "wall_seconds": 5.830032833968289,
+          "process_cpu_seconds": 2.952368,
+          "peak_rss_bytes": 5444239360
+        },
+        "iqtree": {
+          "log_sequence": -1528892.2981,
+          "exit": 0,
+          "wall_seconds": 4.29641879099654,
+          "process_cpu_seconds": 2.011551,
+          "peak_rss_bytes": 2235629568
+        }
+      }
+    },
+    {
+      "case": "kew",
+      "datatype": "dna",
+      "tree": 1,
+      "model": 0,
+      "iqtree_minus_aioi": -4.1236868128180504e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -1584161.5869587632,
+          "exit": 0,
+          "wall_seconds": 7.904044584021904,
+          "process_cpu_seconds": 3.016538,
+          "peak_rss_bytes": 5447090176
+        },
+        "iqtree": {
+          "log_sequence": -1584161.587,
+          "exit": 0,
+          "wall_seconds": 4.506514750013594,
+          "process_cpu_seconds": 2.0183429999999998,
+          "peak_rss_bytes": 2235121664
+        }
+      }
+    },
+    {
+      "case": "kew",
+      "datatype": "dna",
+      "tree": 1,
+      "model": 1,
+      "iqtree_minus_aioi": 2.044951543211937e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -1528660.7616204496,
+          "exit": 0,
+          "wall_seconds": 5.718660790997092,
+          "process_cpu_seconds": 2.752993,
+          "peak_rss_bytes": 5446713344
+        },
+        "iqtree": {
+          "log_sequence": -1528660.7616,
+          "exit": 0,
+          "wall_seconds": 4.163448708015494,
+          "process_cpu_seconds": 1.970901,
+          "peak_rss_bytes": 2234155008
+        }
+      }
+    },
+    {
+      "case": "kew",
+      "datatype": "aa",
+      "tree": 0,
+      "model": 0,
+      "iqtree_minus_aioi": -9.029288776218891e-06,
+      "engines": {
+        "aioi": {
+          "log_sequence": -587316.3057909707,
+          "exit": 0,
+          "wall_seconds": 28.137394040997606,
+          "process_cpu_seconds": 12.945682,
+          "peak_rss_bytes": 7028310016
+        },
+        "iqtree": {
+          "log_sequence": -587316.3058,
+          "exit": 0,
+          "wall_seconds": 10.32101704197703,
+          "process_cpu_seconds": 3.537395,
+          "peak_rss_bytes": 3712860160
+        }
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "dna",
+      "tree": 0,
+      "model": 0,
+      "iqtree_minus_aioi": 4.1109975427389145e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -2853234.47104111,
+          "exit": 0,
+          "wall_seconds": 3.063467458006926,
+          "process_cpu_seconds": 1.498008,
+          "peak_rss_bytes": 2696216576
+        },
+        "iqtree": {
+          "log_sequence": -2853234.471,
+          "exit": 0,
+          "wall_seconds": 2.143390916986391,
+          "process_cpu_seconds": 1.176553,
+          "peak_rss_bytes": 1256456192
+        }
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "dna",
+      "tree": 0,
+      "model": 1,
+      "iqtree_minus_aioi": -1.0077375918626785e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -2727285.5909899226,
+          "exit": 0,
+          "wall_seconds": 3.026729459001217,
+          "process_cpu_seconds": 1.508578,
+          "peak_rss_bytes": 2701754368
+        },
+        "iqtree": {
+          "log_sequence": -2727285.591,
+          "exit": 0,
+          "wall_seconds": 2.162256458948832,
+          "process_cpu_seconds": 1.137782,
+          "peak_rss_bytes": 1255211008
+        }
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "dna",
+      "tree": 1,
+      "model": 0,
+      "iqtree_minus_aioi": 3.6953017115592957e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -2854384.185636953,
+          "exit": 0,
+          "wall_seconds": 2.6309274999657646,
+          "process_cpu_seconds": 1.398275,
+          "peak_rss_bytes": 2698182656
+        },
+        "iqtree": {
+          "log_sequence": -2854384.1856,
+          "exit": 0,
+          "wall_seconds": 2.265570082992781,
+          "process_cpu_seconds": 1.1297659999999998,
+          "peak_rss_bytes": 1255424000
+        }
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "dna",
+      "tree": 1,
+      "model": 1,
+      "iqtree_minus_aioi": 3.633182495832443e-05,
+      "engines": {
+        "aioi": {
+          "log_sequence": -2726912.2473363318,
+          "exit": 0,
+          "wall_seconds": 2.504901916021481,
+          "process_cpu_seconds": 1.3627559999999999,
+          "peak_rss_bytes": 2718056448
+        },
+        "iqtree": {
+          "log_sequence": -2726912.2473,
+          "exit": 0,
+          "wall_seconds": 2.0948024169774726,
+          "process_cpu_seconds": 1.102793,
+          "peak_rss_bytes": 1255079936
+        }
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "aa",
+      "tree": 0,
+      "model": 0,
+      "iqtree_minus_aioi": -3.275228664278984e-06,
+      "engines": {
+        "aioi": {
+          "log_sequence": -1289245.8005967247,
+          "exit": 0,
+          "wall_seconds": 13.894088457978796,
+          "process_cpu_seconds": 6.869574999999999,
+          "peak_rss_bytes": 3712450560
+        },
+        "iqtree": {
+          "log_sequence": -1289245.8006,
+          "exit": 0,
+          "wall_seconds": 3.867467208998278,
+          "process_cpu_seconds": 1.9617799999999999,
+          "peak_rss_bytes": 2275426304
+        }
+      }
+    }
+  ]
+}

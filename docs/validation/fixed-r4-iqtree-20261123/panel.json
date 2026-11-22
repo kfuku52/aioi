@@ -1,0 +1,489 @@
+{
+  "timing": "Historical fixed-state evaluation on macOS arm64, 2026-11-23 JST, one thread per engine. Fitted states came from Linux AArch64. RSS bytes are process high-water marks; CPU and wall cover each whole child.",
+  "iqtree_version": "3.1.4",
+  "native_parent": "be16aea4",
+  "native_scorer_sha256": "41e39e36a9ec63d43e8eec51a3a02ca0f6adf2c119fb6f1ad6fb5836c1183673",
+  "iqtree_sha256": "c5bc5423664cde56253cf58c8c07dfce86fec8177daf55c50d799e275d0b7a9f",
+  "families": [
+    {
+      "case": "kew",
+      "datatype": "dna",
+      "states": [
+        {
+          "tree": "kew-dna-0.nwk.gz",
+          "newick_sha256": "cb80c9cd18e4f191e7b89326aa71241477ac05640d3422737917199ab8e05669",
+          "original_newick_sha256": "96a6856794e49526f52fed0bee3fdfaffa6ecfb8f4beb1db587d4752d899e8ec",
+          "fit_report_sha256": "285c54ef888766219b4cf918c4875005509a268b43509020177bdab1e67de012",
+          "sequence_from_search": -1583892.8662962792,
+          "search_stop": "max-cpu-seconds",
+          "evaluations": 551799,
+          "fit_binary_sha256": "058c893b5d618aacdf6db27902c454aa92e1f38e43d335ca108ebbab63e9f077",
+          "frequencies": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "exchangeabilities": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "category_rates": [
+            0.13695378264465718,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 1317
+        },
+        {
+          "tree": "kew-dna-1.nwk.gz",
+          "newick_sha256": "91f8d7f6c3d3044993958ead9c62c509d4a279e8c18d5729cdac3af0d746084f",
+          "original_newick_sha256": "d8dff8683b0769f2b7a135b53ceca7186e22d88e6d3ff3fc00de9463cfc42d04",
+          "fit_report_sha256": "63510fca15600500bf400bb8bba4ffd1c3b7d1b1472e68933fe692c7bc6f5583",
+          "sequence_from_search": -1528660.7616204394,
+          "search_stop": "max-cpu-seconds",
+          "evaluations": 529887,
+          "fit_binary_sha256": "3304dfb143cdfff652d6e60267653149b31791d5676769b7ae1a70ce930045e8",
+          "frequencies": [
+            0.28464972894680973,
+            0.1761039077237611,
+            0.23890207948254077,
+            0.3003442838468884
+          ],
+          "exchangeabilities": [
+            1.6182598011417089,
+            3.4080071914069108,
+            1.2102558865680189,
+            1.470310104504702,
+            4.875329129091914,
+            1
+          ],
+          "category_rates": [
+            0.13695378264465718,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 1337
+        }
+      ],
+      "observations": [
+        {
+          "tree": 0,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -1583892.8662962774,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 2.8823499999999997,
+              "wall_seconds": 5.211272457963787,
+              "peak_rss_bytes": 5445206016
+            },
+            "iqtree": {
+              "log_sequence": -1583892.8663,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.8771269999999998,
+              "wall_seconds": 3.616267749981489,
+              "peak_rss_bytes": 2236809216
+            }
+          },
+          "iqtree_minus_aioi": -3.7227291613817215e-06
+        },
+        {
+          "tree": 0,
+          "model": 1,
+          "engines": {
+            "aioi": {
+              "log_sequence": -1528892.2980550493,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 2.776396,
+              "wall_seconds": 5.533938125008717,
+              "peak_rss_bytes": 5449908224
+            },
+            "iqtree": {
+              "log_sequence": -1528892.2981,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.996913,
+              "wall_seconds": 4.273046916001476,
+              "peak_rss_bytes": 2234400768
+            }
+          },
+          "iqtree_minus_aioi": -4.495074972510338e-05
+        },
+        {
+          "tree": 1,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -1584161.5869587632,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 2.752936,
+              "wall_seconds": 5.271666415967047,
+              "peak_rss_bytes": 5443076096
+            },
+            "iqtree": {
+              "log_sequence": -1584161.587,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 2.036957,
+              "wall_seconds": 3.7480355829466134,
+              "peak_rss_bytes": 2236071936
+            }
+          },
+          "iqtree_minus_aioi": -4.1236868128180504e-05
+        },
+        {
+          "tree": 1,
+          "model": 1,
+          "engines": {
+            "aioi": {
+              "log_sequence": -1528660.7616204496,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 2.7554659999999997,
+              "wall_seconds": 5.660780834034085,
+              "peak_rss_bytes": 5444206592
+            },
+            "iqtree": {
+              "log_sequence": -1528660.7616,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.999019,
+              "wall_seconds": 4.038330874987878,
+              "peak_rss_bytes": 2235187200
+            }
+          },
+          "iqtree_minus_aioi": 2.044951543211937e-05
+        }
+      ],
+      "inputs": {
+        "alignment": "bd21366fb9b62a9cd07b04cb40e23b7edb376f202670d00543bc5e3adfa88dc5",
+        "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      }
+    },
+    {
+      "case": "kew",
+      "datatype": "aa",
+      "states": [
+        {
+          "tree": "kew-aa-0.nwk.gz",
+          "newick_sha256": "0cfd8ec39d707bb9a9f930bfb64f73bc499f5f2c860f9444d9663085d603877d",
+          "original_newick_sha256": "cacb8423ee5912feb563174627a029d58a6ae4993f485012fdf0a24a78219ab3",
+          "fit_report_sha256": "1dd5914ac26202c36eed50651310858f06a803668181ec82cf48c6cda7673538",
+          "sequence_from_search": -587316.3057909703,
+          "search_stop": "max-evaluations",
+          "evaluations": 160000,
+          "fit_binary_sha256": "058c893b5d618aacdf6db27902c454aa92e1f38e43d335ca108ebbab63e9f077",
+          "frequencies": null,
+          "exchangeabilities": null,
+          "category_rates": [
+            0.13695378264465718,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 1529
+        }
+      ],
+      "observations": [
+        {
+          "tree": 0,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -587316.3057909707,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 12.584448,
+              "wall_seconds": 27.088729957991745,
+              "peak_rss_bytes": 7038140416
+            },
+            "iqtree": {
+              "log_sequence": -587316.3058,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 3.1818929999999996,
+              "wall_seconds": 6.77347070898395,
+              "peak_rss_bytes": 3712614400
+            }
+          },
+          "iqtree_minus_aioi": -9.029288776218891e-06
+        }
+      ],
+      "inputs": {
+        "alignment": "a98ac31a8bc470222e463a879370f36e9c4bc00b12789ce5b4a4828f193191ac",
+        "species_tree": "7ea444763a62b92c778eebe01b5ada651983cf88147c8fcaf32b358283a0d0ae",
+        "mapping": "ef949059ff0a2651748851cb57a3292854c8f46dbf845db9b16c9a75cc29b952"
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "dna",
+      "states": [
+        {
+          "tree": "asym-dna-0.nwk.gz",
+          "newick_sha256": "b0ec8969502b9fa566b5cf7b72921ba0a7d168fed473d435ad54735032106128",
+          "original_newick_sha256": "c6f7cca7eac1cb5af21be1a0a6684362cb8a823960e05f1489a13d307ed10671",
+          "fit_report_sha256": "c34a11dca9481eeca8751c95249608426a1272e6ebff4acea12074c3f34e070f",
+          "sequence_from_search": -2853234.471041111,
+          "search_stop": "max-cpu-seconds",
+          "evaluations": 553913,
+          "fit_binary_sha256": "058c893b5d618aacdf6db27902c454aa92e1f38e43d335ca108ebbab63e9f077",
+          "frequencies": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "exchangeabilities": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "category_rates": [
+            0.13695378264465718,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 17
+        },
+        {
+          "tree": "asym-dna-1.nwk.gz",
+          "newick_sha256": "468f6b675bc70a2da18c1c7c52fdc603cb052749fce54f1045601d47d6f17b95",
+          "original_newick_sha256": "f7b579534b906b4bc639c39645e308e63e83848d94f26d69f7d6f9a417d5229a",
+          "fit_report_sha256": "ebd8fbc01e326081671d49bd584950f63268c475daa9b7c5546b9fa00cc60861",
+          "sequence_from_search": -2726912.247336329,
+          "search_stop": "max-cpu-seconds",
+          "evaluations": 520651,
+          "fit_binary_sha256": "3304dfb143cdfff652d6e60267653149b31791d5676769b7ae1a70ce930045e8",
+          "frequencies": [
+            0.29351651672377743,
+            0.19669749465111463,
+            0.2427963991322401,
+            0.26698958949286783
+          ],
+          "exchangeabilities": [
+            1.2055010673374438,
+            3.5299560923746385,
+            0.8392277040565398,
+            0.8325119134217986,
+            2.6958195804074263,
+            1
+          ],
+          "category_rates": [
+            0.13695378264465718,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 18
+        }
+      ],
+      "observations": [
+        {
+          "tree": 0,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -2853234.47104111,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.4185439999999998,
+              "wall_seconds": 2.829190749966074,
+              "peak_rss_bytes": 2699132928
+            },
+            "iqtree": {
+              "log_sequence": -2853234.471,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.190161,
+              "wall_seconds": 2.747828208026476,
+              "peak_rss_bytes": 1255964672
+            }
+          },
+          "iqtree_minus_aioi": 4.1109975427389145e-05
+        },
+        {
+          "tree": 0,
+          "model": 1,
+          "engines": {
+            "aioi": {
+              "log_sequence": -2727285.5909899226,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.435739,
+              "wall_seconds": 2.6393162080203183,
+              "peak_rss_bytes": 2699771904
+            },
+            "iqtree": {
+              "log_sequence": -2727285.591,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.19902,
+              "wall_seconds": 2.6106159999617375,
+              "peak_rss_bytes": 1255178240
+            }
+          },
+          "iqtree_minus_aioi": -1.0077375918626785e-05
+        },
+        {
+          "tree": 1,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -2854384.185636953,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.4625309999999998,
+              "wall_seconds": 3.0383393329684623,
+              "peak_rss_bytes": 2698592256
+            },
+            "iqtree": {
+              "log_sequence": -2854384.1856,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.185946,
+              "wall_seconds": 2.7728032079758123,
+              "peak_rss_bytes": 1255571456
+            }
+          },
+          "iqtree_minus_aioi": 3.6953017115592957e-05
+        },
+        {
+          "tree": 1,
+          "model": 1,
+          "engines": {
+            "aioi": {
+              "log_sequence": -2726912.2473363318,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.4022670000000002,
+              "wall_seconds": 2.6587770839687437,
+              "peak_rss_bytes": 2698051584
+            },
+            "iqtree": {
+              "log_sequence": -2726912.2473,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.179632,
+              "wall_seconds": 2.5723249170114286,
+              "peak_rss_bytes": 1255604224
+            }
+          },
+          "iqtree_minus_aioi": 3.633182495832443e-05
+        }
+      ],
+      "inputs": {
+        "alignment": "d14ffa781c04c60a855e634810eba374f5a49010ba671e688a525dadd7ca4cca",
+        "species_tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+        "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+      }
+    },
+    {
+      "case": "asym",
+      "datatype": "aa",
+      "states": [
+        {
+          "tree": "asym-aa-0.nwk.gz",
+          "newick_sha256": "6de3a3931a452023bf8b9b633393aaffae55fae596ded8db29f65f0a115d4092",
+          "original_newick_sha256": "f42ff88e06c0645382b386b821e0dd4f8ea47bae82a8b0cdb72ad8f42835d475",
+          "fit_report_sha256": "2bc5c7940541cb1a74077d53e738f5ab197834343655dbbe560c36c4bd948567",
+          "sequence_from_search": -1289245.8005967261,
+          "search_stop": "max-evaluations",
+          "evaluations": 481325,
+          "fit_binary_sha256": "058c893b5d618aacdf6db27902c454aa92e1f38e43d335ca108ebbab63e9f077",
+          "frequencies": null,
+          "exchangeabilities": null,
+          "category_rates": [
+            0.13695378264465718,
+            0.4767518562354523,
+            0.9999999999999987,
+            2.3862943611198917
+          ],
+          "category_weights": [
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "branches_below_iqtree_floor": 173
+        }
+      ],
+      "observations": [
+        {
+          "tree": 0,
+          "model": 0,
+          "engines": {
+            "aioi": {
+              "log_sequence": -1289245.8005967247,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 6.886521,
+              "wall_seconds": 14.284156792040449,
+              "peak_rss_bytes": 3943104512
+            },
+            "iqtree": {
+              "log_sequence": -1289245.8006,
+              "exit": 0,
+              "timed_out": false,
+              "process_cpu_seconds": 1.8165879999999999,
+              "wall_seconds": 3.2188866249634884,
+              "peak_rss_bytes": 2275426304
+            }
+          },
+          "iqtree_minus_aioi": -3.275228664278984e-06
+        }
+      ],
+      "inputs": {
+        "alignment": "9da34521ab8a185f8bb24374ead6203af5a35039ccac33df4b15d6494e6389ff",
+        "species_tree": "85f0bd5c320747926865fa51be0e323b66ef0a035ef7e8575b05142c23faecd5",
+        "mapping": "1b552933a276afcab5d5a549b9376fdd7b7dc0afa2b9c383dff8d7b0fb2c73e1"
+      }
+    }
+  ]
+}

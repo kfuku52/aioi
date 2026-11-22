@@ -1,3 +1,7 @@
+## Cross-engine checks of 10,000-tip fitted states (2026-11-23)
+
+On two families, aioi and IQ-TREE 3.1.4 evaluated ten fixed GTR+R4 or LG+R4 tree/model combinations. The largest absolute difference in total sequence log likelihood was 0.000045. Crossing the fitted GTR models with both sets of branch lengths quantified the contributions to the short-search gain. The archived states cover fixed-state scoring and do not establish search convergence. [Fitted trees, model parameters and independent replay](validation/fixed-r4-iqtree-20261123/README.md)
+
 ## Bounded native FreeRate tip observations (2026-11-23)
 
 On the 10,000-tip empirical Kew locus at fixed work, bounded native tip observations reduced GNU/Linux whole-process peak RSS from 4.109 to 3.410 GiB for LG+R4 and from 3.020 to 2.600 GiB for GTR+R4. Returned model, tree, diagnostics, scores and work matched the prior binary. The registered five-method suite passed 560/560. [Coverage, asymmetric DTL results, tests and timings](validation/native-tip-observations-20261123/README.md)

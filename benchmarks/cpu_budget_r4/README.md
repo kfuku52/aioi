@@ -116,3 +116,7 @@ these fields before comparing times. The reported CPU and wall seconds cover
 the full parameter-fit call, including any per-fit setup. Initial scoring and
 the independent final BEAGLE check run outside this interval. Whole-search
 timing and topology recovery use the inference benchmarks above.
+
+The [fixed-state IQ-TREE comparison](../../docs/validation/fixed-r4-iqtree-20261123/README.md)
+replays ten sequence log likelihoods from 10,000-tip fits, including crossed
+GTR models and branch lengths. The panel includes the fitted states and commands.

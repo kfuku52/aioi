@@ -1,0 +1,116 @@
+"""Rescore the registered 10,000-tip fitted states with aioi and IQ-TREE."""
+import argparse
+import gzip
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+
+from run import digest, measured
+
+
+PANEL = Path(__file__).resolve().parents[2] / "docs/validation/fixed-r4-iqtree-20261123/panel.json"
+
+
+def formatted(values):
+    return ",".join(format(x, ".17g") for x in values)
+
+
+def commands(args, datatype, model, data, tree):
+    dna = datatype == "dna"
+    substitution = "GTR" if dna else "LG"
+    iq_model = substitution
+    rate_flags = []
+    if dna:
+        exchange = model["exchangeabilities"]
+        if exchange[-1] != 1:
+            raise ValueError("This panel uses GT as the unit GTR exchangeability")
+        frequencies = formatted(model["frequencies"])
+        iq_model += "{" + formatted(exchange[:5]) + "}+F{" + frequencies + "}"
+        rate_flags += ["--exchangeabilities", formatted(exchange), "--frequencies", frequencies]
+    rates = model["category_rates"]
+    weights = model["category_weights"]
+    iq_model += "+R4{" + formatted(x for pair in zip(weights, rates) for x in pair) + "}"
+    return {
+        "aioi": [args.aioi, "evaluate", "--alignment", data / "alignment.fa", "--species-tree", data / "species.nwk",
+                 "--mapping", data / "mapping.tsv", "--gene-tree", tree, "--datatype", datatype,
+                 "--model", substitution + "+R4", "--reconciliation", "none", "--parameter-mode", "fixed",
+                 "--root-support", "off", *rate_flags, "--free-rate-rates", formatted(rates),
+                 "--free-rate-weights", formatted(weights)],
+        "iqtree": [args.iqtree, "-s", data / "alignment.fa", "-st", datatype.upper(), "-m", iq_model,
+                   "-te", tree, "-blfix", "-blmin", "1e-12", "--keep-ident", "-n", "0", "-T", "1", "-seed", "7"],
+    }
+
+
+def score(engine, output):
+    if engine == "aioi":
+        return json.loads((output / "fit.run.json").read_text())["scores"]["log_sequence"]
+    report = (output / "fit.iqtree").read_text()
+    match = re.search(r"^Log-likelihood of the tree:\s*([-+.0-9Ee]+)", report, re.MULTILINE)
+    if not match:
+        raise ValueError("Missing fixed-tree log likelihood in the IQ-TREE report")
+    return float(match[1])
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    for flag in ["--aioi", "--iqtree", "--kew", "--asymmetric", "--directory"]:
+        cli.add_argument(flag, required=True, type=Path)
+    args = cli.parse_args()
+    args.aioi = args.aioi.resolve(strict=True)
+    args.iqtree = args.iqtree.resolve(strict=True)
+    output = args.directory.resolve()
+    output.mkdir(parents=True, exist_ok=False)
+    suite = json.loads(PANEL.read_text())
+    results = []
+    failures = 0
+    hashes = {"aioi": digest(args.aioi), "iqtree": digest(args.iqtree)}
+    for family in suite["families"]:
+        case, datatype = family["case"], family["datatype"]
+        data = (args.kew if case == "kew" else args.asymmetric).resolve() / datatype
+        for key, name in [("alignment", "alignment.fa"), ("species_tree", "species.nwk"), ("mapping", "mapping.tsv")]:
+            if digest(data / name) != family["inputs"][key]:
+                raise ValueError(f"{case}/{datatype}/{name} differs from the registered input")
+        trees = []
+        for state in family["states"]:
+            tree = output / state["tree"][:-3]
+            with gzip.open(PANEL.parent / state["tree"], "rb") as stream:
+                encoded = stream.read()
+            if hashlib.sha256(encoded).hexdigest() != state["newick_sha256"]:
+                raise ValueError(f"Wrong tree or branch lengths for {tree.name}")
+            tree.write_bytes(encoded)
+            trees.append(tree)
+        for obs in family["observations"]:
+            ti, mi = obs["tree"], obs["model"]
+            row = {"case": case, "datatype": datatype, "tree": ti, "model": mi, "engines": {}}
+            for eng, cmd in commands(args, datatype, family["states"][mi], data, trees[ti]).items():
+                dest = output / f"{case}-{datatype}-tree{ti}-model{mi}-{eng}"
+                dest.mkdir()
+                call = [str(x) for x in [*cmd, "--prefix", dest / "fit"]]
+                run = measured(call, dest, 900)
+                run.update(command=call, executable_sha256=hashes[eng])
+                if run["exit"] == 0 and not run["timed_out"]:
+                    try:
+                        ll = score(eng, dest)
+                        if not math.isfinite(ll):
+                            raise ValueError("Nonfinite log likelihood")
+                        run["log_sequence"] = ll
+                        tolerance = 1e-6 if eng == "aioi" else 1e-4
+                        run["matches_recorded"] = abs(ll - obs["engines"][eng]["log_sequence"]) <= tolerance
+                    except (OSError, ValueError, TypeError, KeyError) as error:
+                        run["score_error"] = str(error)
+                row["engines"][eng] = run
+            native, iq = (row["engines"][name] for name in ["aioi", "iqtree"])
+            if all(r.get("matches_recorded") for r in [native, iq]):
+                row["iqtree_minus_aioi"] = iq["log_sequence"] - native["log_sequence"]
+            row["passed"] = abs(row.get("iqtree_minus_aioi", math.inf)) <= 1e-4
+            failures += not row["passed"]
+            results.append(row)
+            (output / "results.json").write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
+            print(case, datatype, ti, mi, row["passed"], flush=True)
+    return int(failures > 0)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
