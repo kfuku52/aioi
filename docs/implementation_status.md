@@ -1,3 +1,7 @@
+## Effect of absolute branch length on fitted FreeRate comparisons (2026-11-23)
+
+On Kew 4757, independently optimizing one common length multiplier at each fitted tree/model pairing reduced the primary LG+R4 model–branch interaction from 2,474.17 to 0.0012 log units at 15 search CPU seconds and from 2,501.06 to 0.0092 at 120. All six model/ceiling/order comparisons retained their winner. The 24 profiles used 460 additional full-alignment evaluations outside the search budgets. The public replay verified all 24 scaled Newicks with native aioi and IQ-TREE 3.1.4 within 0.000052 log units. [Scale profiles and reproduction](validation/fixed-r4-iqtree-20261123/kew-4757.md#profiling-a-common-multiplier-on-all-branch-lengths)
+
 ## Six-arm Linux search budgets on 10,000 tips (2026-11-23)
 
 Across 86 registered fits, 84 returned independently verified partial results and two historical LG+R4 processes were killed by the Linux OOM killer. An experimental early FreeRate screen improved the result over the same binary with the screen disabled in six of six 15-second conditions and three of six 120-second conditions. Its verified 15-second fits exceeded the historical 120-second terminal scores on asymmetric joint GTR+R4 and Kew 4757 sequence GTR+R4, using 72.77 versus 187.29 and 15.56 versus 120.93 total process CPU seconds, respectively. Both matched LG comparisons fell below the longer historical fit. [Scores, RF, memory, time and inventory](validation/r4-score-trajectories-20261123/linux-six-arm.md)

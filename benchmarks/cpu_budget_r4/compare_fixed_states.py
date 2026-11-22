@@ -57,6 +57,20 @@ def score(engine, output):
     return float(match[1])
 
 
+def scale_tree(tree, output, observation):
+    factor = observation["branch_multiplier"]
+    if not math.isfinite(factor) or factor <= 0:
+        raise ValueError("Invalid registered branch multiplier")
+    # These hash-verified Newicks use simple tip labels and numeric edge lengths.
+    values = re.sub(r"(?<=:)[0-9.eE+\-]+", lambda match: format(float(match[0]) * factor, ".17g"),
+                    tree.read_text())
+    encoded = values.encode()
+    if hashlib.sha256(encoded).hexdigest() != observation["scaled_tree_sha256"]:
+        raise ValueError(f"Scaled branch lengths differ for {tree.name}")
+    output.write_bytes(encoded)
+    return output
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     for flag in ["--aioi", "--iqtree", "--directory"]:
@@ -65,24 +79,27 @@ def main():
     cli.add_argument("--asymmetric", type=Path, help="Prepared asymmetric multicopy input")
     cli.add_argument("--kew-4691", type=Path, help="Prepared Kew TL17 input")
     cli.add_argument("--kew-4757", type=Path, help="Prepared independent Kew 4757 input")
+    cli.add_argument("--scaled-branches", action="store_true",
+                     help="Replay the registered fits with a common multiplier on all branch lengths")
     args = cli.parse_args()
     inputs = {"kew": args.kew, "asym": args.asymmetric, "kew-4691": args.kew_4691, "kew-4757": args.kew_4757}
     if not any(inputs.values()):
         cli.error("supply at least one prepared family directory")
+    suite = json.loads(PANEL.read_text())
+    observation_key = "scaled_observations" if args.scaled_branches else "observations"
+    families = [f for f in suite["families"] if inputs[f["case"]] and f.get(observation_key)]
+    if not families:
+        cli.error("the selected families have no registered branch-scale fits")
     args.aioi = args.aioi.resolve(strict=True)
     args.iqtree = args.iqtree.resolve(strict=True)
     output = args.directory.resolve()
     output.mkdir(parents=True, exist_ok=False)
-    suite = json.loads(PANEL.read_text())
     results = []
     failures = 0
     hashes = {"aioi": digest(args.aioi), "iqtree": digest(args.iqtree)}
-    for family in suite["families"]:
+    for family in families:
         case, datatype = family["case"], family["datatype"]
-        directory = inputs[case]
-        if directory is None:
-            continue
-        data = directory.resolve() / datatype
+        data = inputs[case].resolve() / datatype
         for key, name in [("alignment", "alignment.fa"), ("species_tree", "species.nwk"), ("mapping", "mapping.tsv")]:
             if digest(data / name) != family["inputs"][key]:
                 raise ValueError(f"{case}/{datatype}/{name} differs from the registered input")
@@ -95,10 +112,14 @@ def main():
                 raise ValueError(f"Wrong tree or branch lengths for {tree.name}")
             tree.write_bytes(encoded)
             trees.append(tree)
-        for obs in family["observations"]:
+        for obs in family[observation_key]:
             ti, mi = obs["tree"], obs["model"]
             row = {"case": case, "datatype": datatype, "tree": ti, "model": mi, "engines": {}}
-            for eng, cmd in commands(args, datatype, family["states"][mi], data, trees[ti]).items():
+            tree = trees[ti]
+            if args.scaled_branches:
+                tree = scale_tree(tree, output / f"{case}-{datatype}-tree{ti}-model{mi}-scaled.nwk", obs)
+                row["branch_multiplier"] = obs["branch_multiplier"]
+            for eng, cmd in commands(args, datatype, family["states"][mi], data, tree).items():
                 dest = output / f"{case}-{datatype}-tree{ti}-model{mi}-{eng}"
                 dest.mkdir()
                 call = [str(x) for x in [*cmd, "--prefix", dest / "fit"]]
